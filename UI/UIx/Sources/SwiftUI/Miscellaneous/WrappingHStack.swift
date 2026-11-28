@@ -17,6 +17,9 @@ public struct WrappingHStack: Layout {
         /// The minimal size of the view.
         var minSize: CGSize
 
+        /// Each subview's unconstrained size, to tell which ones wrapped.
+        var idealSizes: [CGSize]
+
         /// The cached rows, with the input they were arranged from.
         var rows: (input: RowsInput, rows: [Row])?
     }
@@ -70,11 +73,12 @@ public struct WrappingHStack: Layout {
     public var fitContentWidth: Bool
 
     public func makeCache(subviews: Subviews) -> Cache {
-        Cache(minSize: minSize(subviews: subviews))
+        Cache(minSize: minSize(subviews: subviews), idealSizes: idealSizes(subviews: subviews))
     }
 
     public func updateCache(_ cache: inout Cache, subviews: Subviews) {
         cache.minSize = minSize(subviews: subviews)
+        cache.idealSizes = idealSizes(subviews: subviews)
         cache.rows = nil
     }
 
@@ -157,9 +161,7 @@ extension WrappingHStack {
         var alignmentOffset: CGFloat
         var firstTextBaseline: CGFloat?
         var lastTextBaseline: CGFloat?
-        /// Whether the subview wrapped, narrower and taller than it is unconstrained, like a long text. It takes a
-        /// row of its own: a neighbor beside it would sit next to its first line, not after its last. iOS 17
-        /// measures wrapped text at its widest line, which can leave room for a neighbor on that row.
+        /// Narrower and taller than its ideal size: it wrapped, so it takes a row of its own.
         var wraps = false
     }
 
@@ -198,9 +200,9 @@ extension WrappingHStack {
             return []
         }
 
-        let items = subviews.map { subview in
+        let items = zip(subviews, cache.idealSizes).map { subview, ideal in
             let dimensions = subview.dimensions(in: proposal)
-            let ideal = subview.sizeThatFits(.unspecified)
+            // A fixed-height proposal can keep a wrapped subview at its ideal height, which disables wrap detection.
             return Item(
                 size: CGSize(width: dimensions.width, height: dimensions.height),
                 alignmentOffset: dimensions[alignment.vertical],
@@ -226,8 +228,7 @@ extension WrappingHStack {
             }
 
             let size = items[index].size
-            // A wrapped item gets a row of its own. Empty items, like a format's empty leading or trailing text,
-            // stay on the row they're in.
+            // Empty items, like a format's empty leading or trailing text, stay on the row they're in.
             let rowHasWrappedItem = currentRow.elements.contains { $0.item.wraps }
             let separatesWrappedItem = size.width > 0 && (rowHasWrappedItem || (items[index].wraps && currentX > 0))
 
@@ -278,6 +279,10 @@ extension WrappingHStack {
         cache.rows = (input, rows)
 
         return rows
+    }
+
+    private func idealSizes(subviews: Subviews) -> [CGSize] {
+        subviews.map { $0.sizeThatFits(.unspecified) }
     }
 
     private func minSize(subviews: Subviews) -> CGSize {

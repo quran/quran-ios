@@ -39,10 +39,20 @@ final class WrappingHStackTests: XCTestCase {
         }
     }
 
-    /// A reading bookmark toast's "Reading bookmark removed from Al-Kahf, Page 300" put the sura name beside
-    /// the first line of the wrapped text on iOS 17, which measures wrapped text at its widest line.
+    /// A reading bookmark toast drew "Reading bookmark Al-Kahf / removed from / , Page 300": iOS 17 measures
+    /// wrapped text at its widest line, which left room for the sura name beside the first line.
     func test_wrappedItem_takesItsOwnRow() throws {
         guard #available(iOS 16.0, *) else { throw XCTSkip("WrappingHStack needs iOS 16") }
+        let font = Font.subheadline.weight(.semibold)
+        let text = "Reading bookmark removed from "
+        // Wide enough for the sura name beside "Reading bookmark", too narrow for " removed" there, so the text
+        // wraps after "bookmark" and leaves room on its first line.
+        let firstLine = width(Text("Reading bookmark").font(font))
+        let sura = width(Text("Al-Kahf").font(font))
+        let nextWord = width(Text(" removed").font(font))
+        try XCTSkipUnless(sura + 2 < nextWord, "Font metrics leave no width that reproduces the layout")
+        let stackWidth = firstLine + (sura + nextWord) / 2
+
         let recorder = PlacementRecorder()
         let stack = WrappingHStack(
             alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline),
@@ -50,29 +60,32 @@ final class WrappingHStackTests: XCTestCase {
             verticalSpacing: 0,
             fitContentWidth: true
         ) {
-            // MultipartText formats start with an empty part, which mustn't take a row of its own.
-            RecordingLayout(id: -2, recorder: recorder) { Text("") }
-            RecordingLayout(id: 0, recorder: recorder) { Text("Reading bookmark removed from ") }
-            RecordingLayout(id: 1, recorder: recorder) { Text("Al-Kahf") }
-            RecordingLayout(id: 2, recorder: recorder) { Text(", Page 300") }
-            RecordingLayout(id: -3, recorder: recorder) { Text("") }
+            // MultipartText formats start and end with empty parts, which mustn't take rows of their own.
+            RecordingLayout(id: ToastPart.leadingEmpty, recorder: recorder) { Text("") }
+            RecordingLayout(id: ToastPart.text, recorder: recorder) { Text(text) }
+            RecordingLayout(id: ToastPart.sura, recorder: recorder) { Text("Al-Kahf") }
+            RecordingLayout(id: ToastPart.page, recorder: recorder) { Text(", Page 300") }
+            RecordingLayout(id: ToastPart.trailingEmpty, recorder: recorder) { Text("") }
         }
-        .font(.subheadline.weight(.semibold))
-        .frame(width: 208)
+        .font(font)
+        .frame(width: stackWidth)
         .environment(\.layoutDirection, .leftToRight)
 
         let renderer = ImageRenderer(content: stack)
         _ = renderer.uiImage
 
-        let wrapped = try XCTUnwrap(recorder.items[0])
-        let sura = try XCTUnwrap(recorder.items[1])
-        let empty = try XCTUnwrap(recorder.items[-2])
+        let wrapped = try XCTUnwrap(recorder.items[ToastPart.text])
+        let suraName = try XCTUnwrap(recorder.items[ToastPart.sura])
+        let page = try XCTUnwrap(recorder.items[ToastPart.page])
+        let leadingEmpty = try XCTUnwrap(recorder.items[ToastPart.leadingEmpty])
+        let trailingEmpty = try XCTUnwrap(recorder.items[ToastPart.trailingEmpty])
         XCTAssertGreaterThan(wrapped.lastBaseline, wrapped.firstBaseline, "The text should wrap")
-        XCTAssertEqual(wrapped.firstBaseline, empty.firstBaseline, accuracy: 0.01)
-        XCTAssertEqual(sura.frame.minX, wrapped.frame.minX, accuracy: 0.01)
-        XCTAssertGreaterThanOrEqual(sura.frame.minY, wrapped.frame.maxY - 0.01)
-        let trailingEmpty = try XCTUnwrap(recorder.items[-3])
-        XCTAssertEqual(trailingEmpty.firstBaseline, sura.firstBaseline, accuracy: 0.01, "An empty part adds no row")
+        XCTAssertEqual(leadingEmpty.firstBaseline, wrapped.firstBaseline, accuracy: 0.01, "An empty part adds no row")
+        XCTAssertEqual(suraName.frame.minX, wrapped.frame.minX, accuracy: 0.01)
+        XCTAssertGreaterThanOrEqual(suraName.frame.minY, wrapped.frame.maxY - 0.01)
+        XCTAssertEqual(page.firstBaseline, suraName.firstBaseline, accuracy: 0.01)
+        XCTAssertEqual(page.frame.minX, suraName.frame.maxX, accuracy: 0.01)
+        XCTAssertEqual(trailingEmpty.firstBaseline, suraName.firstBaseline, accuracy: 0.01, "An empty part adds no row")
     }
 
     // MARK: Private
@@ -118,6 +131,15 @@ final class WrappingHStackTests: XCTestCase {
             .sizeThatFits(in: CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude))
             .width
     }
+}
+
+/// Recording ids for the reading bookmark toast's parts.
+private enum ToastPart {
+    static let leadingEmpty = 10
+    static let text = 11
+    static let sura = 12
+    static let page = 13
+    static let trailingEmpty = 14
 }
 
 private struct PlacedItem {

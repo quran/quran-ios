@@ -90,6 +90,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         .fade
     }
 
+    /// Matches the page, whose theme can be dark while the system is light, or light while it's dark.
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        ThemeService.shared.themeStyle.statusBarStyle(compatibleWith: traitCollection)
+    }
+
     override func loadView() {
         view = QuranView()
     }
@@ -127,6 +132,15 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             registerForTraitChanges(traits) { (self: Self, _: UITraitCollection) in
                 self.updateContentVerticalBarContent()
             }
+        }
+        setupStatusBarStyle()
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        // A theme or appearance change overrides the window's style; the status bar follows the page.
+        if traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle {
+            setNeedsStatusBarAppearanceUpdate()
         }
     }
 
@@ -174,6 +188,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         interactor.$contentStatus
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in self?.updateContentStatus($0) }
+            .store(in: &cancellables)
+    }
+
+    /// Themes that keep the window's style, such as Paper to Original, change the page without a trait change.
+    func setupStatusBarStyle() {
+        ThemeService.shared.themeStylePublisher
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.setNeedsStatusBarAppearanceUpdate() }
             .store(in: &cancellables)
     }
 

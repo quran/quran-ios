@@ -654,6 +654,9 @@
 "notes.editor.edited" = "ویرایش‌شده %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "حذف یادداشت";
+"notes.editor.discard.title" = "تغییرات دور ریخته شود؟";
+"notes.editor.discard.confirm" = "دور ریختن";
+"notes.editor.discard.keep-editing" = "ادامهٔ ویرایش";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "یادداشت شما";
 // Metadata: Translated by ChatGPT; human review required.

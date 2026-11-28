@@ -636,6 +636,9 @@
 "notes.editor.edited" = "%@ өңделді";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Жазбаны жою";
+"notes.editor.discard.title" = "Өзгерістерді тастау керек пе?";
+"notes.editor.discard.confirm" = "Тастау";
+"notes.editor.discard.keep-editing" = "Өңдеуді жалғастыру";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "СІЗДІҢ ЖАЗБАҢЫЗ";
 // Metadata: Translated by ChatGPT; human review required.

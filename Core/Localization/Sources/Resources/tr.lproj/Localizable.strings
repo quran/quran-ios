@@ -595,6 +595,9 @@
 "notes.editor.edited" = "%@ düzenlendi";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Notu sil";
+"notes.editor.discard.title" = "Değişiklikler atılsın mı?";
+"notes.editor.discard.confirm" = "Değişiklikleri at";
+"notes.editor.discard.keep-editing" = "Düzenlemeye devam et";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "NOTUNUZ";
 // Metadata: Translated by ChatGPT; human review required.

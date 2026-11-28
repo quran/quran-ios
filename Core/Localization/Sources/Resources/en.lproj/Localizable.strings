@@ -292,6 +292,9 @@
 "notes.delete-note.alert.body" = "This note will be deleted.";
 "notes.editor.edited" = "Edited %@";
 "notes.editor.delete" = "Delete note";
+"notes.editor.discard.title" = "Discard changes?";
+"notes.editor.discard.confirm" = "Discard";
+"notes.editor.discard.keep-editing" = "Keep Editing";
 "notes.editor.note-divider" = "YOUR NOTE";
 "notes.icloud.alert.title" = "iCloud Sync";
 "notes.icloud.alert.body" = "The app uses iCloud to sync bookmarks & notes across your devices. You can disable it from your device's iCloud settings.";

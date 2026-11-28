@@ -654,6 +654,9 @@
 "notes.editor.edited" = "%@ tahrirlandi";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Eslatmani o‘chirish";
+"notes.editor.discard.title" = "O‘zgarishlardan voz kechilsinmi?";
+"notes.editor.discard.confirm" = "Voz kechish";
+"notes.editor.discard.keep-editing" = "Tahrirlashni davom ettirish";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "ESLATMANGIZ";
 // Metadata: Translated by ChatGPT; human review required.

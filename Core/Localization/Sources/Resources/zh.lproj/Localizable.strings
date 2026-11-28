@@ -657,6 +657,9 @@
 "notes.editor.edited" = "编辑于 %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "删除笔记";
+"notes.editor.discard.title" = "放弃更改？";
+"notes.editor.discard.confirm" = "放弃";
+"notes.editor.discard.keep-editing" = "继续编辑";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "你的笔记";
 // Metadata: Translated by ChatGPT; human review required.

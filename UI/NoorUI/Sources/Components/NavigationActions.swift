@@ -33,6 +33,16 @@ public enum NavigationBarButton {
         button(systemItem: .close, tintColor: .label, action: action)
     }
 
+    /// Backs out of an editing flow without committing it, opposite Done. Like Done, it keeps its place when
+    /// the bar runs out of room, so backing out never hides in an overflow menu.
+    public static func cancel(action: @escaping @MainActor @Sendable () -> Void) -> UIBarButtonItem {
+        let button = button(systemItem: .cancel, tintColor: .label, action: action)
+        if #available(iOS 27.0, *) {
+            button.visibilityPriority = .high
+        }
+        return button
+    }
+
     public static func add(
         accessibilityLabel: String,
         action: @escaping @MainActor @Sendable () -> Void

@@ -42,6 +42,19 @@ extension UIViewController {
         present(alert, animated: true)
     }
 
+    /// Asks before throwing away unsaved note edits. On iPad the sheet points at `sourceItem`, like Cancel.
+    public func confirmDiscardNoteChanges(sourceItem: UIBarButtonItem, discard: @escaping () -> Void) {
+        let alert = UIAlertController(
+            title: l("notes.editor.discard.title"),
+            message: nil,
+            preferredStyle: .actionSheet
+        )
+        alert.addAction(UIAlertAction(title: l("notes.editor.discard.confirm"), style: .destructive) { _ in discard() })
+        alert.addAction(UIAlertAction(title: l("notes.editor.discard.keep-editing"), style: .cancel))
+        alert.popoverPresentationController?.barButtonItem = sourceItem
+        present(alert, animated: true)
+    }
+
     public func showNoteMinimumLengthAlert(minimumLength: Int) {
         showNoteLengthAlert(
             title: l("notes.minimum-length.alert.title"),

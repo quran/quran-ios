@@ -148,7 +148,7 @@ Harici SD kartı kullanmak istediğinizden emin misiniz?\"";
 "notification_channel_download" = "\"Kur'an indirme\"";
 "notification_download_canceled" = "İndirme iptal edildi";
 "old_page_bookmarks" = "Eski sayfa işaretleri";
-"page_description" = "sayfa  %1$@, cüz %2$@";
+"page_description" = "sayfa %1$@, cüz %2$@";
 "pause" = "Duraklat";
 "play" = "Dinle";
 "play_apply" = "Uygula";

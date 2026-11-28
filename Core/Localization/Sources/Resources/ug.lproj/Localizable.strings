@@ -655,6 +655,9 @@
 "notes.editor.edited" = "%@ تەھرىرلەندى";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "خاتىرىنى ئۆچۈرۈش";
+"notes.editor.discard.title" = "ئۆزگەرتىشلەرنى تاشلامسىز؟";
+"notes.editor.discard.confirm" = "تاشلاش";
+"notes.editor.discard.keep-editing" = "تەھرىرلەشنى داۋاملاشتۇرۇش";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "خاتىرىڭىز";
 // Metadata: Translated by ChatGPT; human review required.

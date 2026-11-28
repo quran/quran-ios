@@ -90,9 +90,10 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         .fade
     }
 
-    /// Matches the page, whose theme can be dark while the system is light, or light while it's dark.
+    /// Follows the window's interface style, which the theme sets: dark for Quiet or the Dark appearance, light for
+    /// the Light appearance, and the system's otherwise. On iOS 17 `.default` kept the old style after it changed.
     override var preferredStatusBarStyle: UIStatusBarStyle {
-        ThemeService.shared.themeStyle.statusBarStyle(compatibleWith: traitCollection)
+        traitCollection.userInterfaceStyle == .dark ? .lightContent : .darkContent
     }
 
     override func loadView() {
@@ -132,13 +133,15 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             registerForTraitChanges(traits) { (self: Self, _: UITraitCollection) in
                 self.updateContentVerticalBarContent()
             }
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in
+                self.setNeedsStatusBarAppearanceUpdate()
+            }
         }
-        setupStatusBarStyle()
     }
 
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
-        // A theme or appearance change overrides the window's style; the status bar follows the page.
+        guard #unavailable(iOS 17.0) else { return }
         if traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle {
             setNeedsStatusBarAppearanceUpdate()
         }
@@ -188,14 +191,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         interactor.$contentStatus
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in self?.updateContentStatus($0) }
-            .store(in: &cancellables)
-    }
-
-    /// Themes that keep the window's style, such as Paper to Original, change the page without a trait change.
-    func setupStatusBarStyle() {
-        ThemeService.shared.themeStylePublisher
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.setNeedsStatusBarAppearanceUpdate() }
             .store(in: &cancellables)
     }
 

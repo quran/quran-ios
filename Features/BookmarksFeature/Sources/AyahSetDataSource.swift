@@ -24,7 +24,8 @@ struct AyahSetContent {
 protocol AyahSetDataSource {
     var initialContent: AyahSetContent { get }
 
-    func contentSequence() -> AnyAsyncSequence<AyahSetContent>
+    /// Emits the latest content after every change, and `nil` once the set no longer exists.
+    func contentSequence() -> AnyAsyncSequence<AyahSetContent?>
     func removeAyahs(_ ayahs: [AyahNumber]) async throws
     /// Removes every ayah, including any added since the content was read.
     func removeAllAyahs() async throws
@@ -45,19 +46,15 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
 
     let initialContent: AyahSetContent
 
-    func contentSequence() -> AnyAsyncSequence<AyahSetContent> {
+    func contentSequence() -> AnyAsyncSequence<AyahSetContent?> {
         let collectionID = collectionID
-        let initialContent = initialContent
         return .init(
             readingPreferences.readings()
                 .flatMapLatest { [service] reading in
                     service.collectionsSequence(quran: reading.quran)
                 }
-                .map { collections in
-                    guard let collection = collections.first(where: { $0.id == collectionID }) else {
-                        return initialContent
-                    }
-                    return Self.content(collection)
+                .map { collections -> AyahSetContent? in
+                    collections.first { $0.id == collectionID }.map(Self.content)
                 }
         )
     }
@@ -107,14 +104,14 @@ struct HighlightAyahSetDataSource: AyahSetDataSource {
 
     let initialContent: AyahSetContent
 
-    func contentSequence() -> AnyAsyncSequence<AyahSetContent> {
+    func contentSequence() -> AnyAsyncSequence<AyahSetContent?> {
         let color = color
         return .init(
             readingPreferences.readings()
                 .flatMapLatest { [service] reading in
                     service.highlightsSequence(quran: reading.quran)
                 }
-                .map { highlights in
+                .map { highlights -> AyahSetContent? in
                     let ayahs = highlights
                         .filter { $0.value == color }
                         .map(\.key)

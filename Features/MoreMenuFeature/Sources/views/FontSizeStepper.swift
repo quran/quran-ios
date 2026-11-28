@@ -15,6 +15,8 @@ struct FontSizeStepper: View {
     // MARK: Internal
 
     @Binding var fontSize: FontSize
+    /// Translation text adds the in-app size to the system size, so some steps change nothing on screen.
+    var followsSystemSize = false
     let range = Array(FontSize.allCases.sorted().reversed())
 
     @ScaledMetric var cornerRadius = Dimensions.cornerRadius
@@ -26,27 +28,27 @@ struct FontSizeStepper: View {
             HStack(spacing: 0) {
                 // Decrease button (smaller A)
                 stepperButton {
-                    guard currentSizeIndex > 0 else {
-                        logger.error("FontSizeStepper: Cannot decrease font size beyond 0 index.")
+                    guard let smaller else {
+                        logger.error("FontSizeStepper: Cannot decrease font size beyond \(fontSize).")
                         return
                     }
-                    fontSize = range[currentSizeIndex - 1]
+                    fontSize = smaller
                 }
                 .font(.body)
-                .disabled(currentSizeIndex == 0)
+                .disabled(smaller == nil)
 
                 Divider()
 
                 // Increase button (larger A)
                 stepperButton {
-                    guard currentSizeIndex < range.count - 1 else {
-                        logger.error("FontSizeStepper: Cannot increase font size beyond \(range.count - 1) index.")
+                    guard let larger else {
+                        logger.error("FontSizeStepper: Cannot increase font size beyond \(fontSize).")
                         return
                     }
-                    fontSize = range[currentSizeIndex + 1]
+                    fontSize = larger
                 }
                 .font(.title2)
-                .disabled(currentSizeIndex == range.count - 1)
+                .disabled(larger == nil)
             }
             .padding(.vertical, defaultSpacing)
             .background(
@@ -74,7 +76,32 @@ struct FontSizeStepper: View {
         }
     }
 
+    /// The nearest size in `direction` (-1 smaller, 1 larger) that changes the displayed text, if any.
+    /// With `systemSize`, sizes that clamp to the same displayed size are skipped, so no tap is a dead tap.
+    static func nextSize(from fontSize: FontSize, direction: Int, systemSize: DynamicTypeSize?) -> FontSize? {
+        let range = Array(FontSize.allCases.sorted().reversed())
+        guard let index = range.firstIndex(of: fontSize) else {
+            return nil
+        }
+        let candidates = direction < 0 ? Array(range[..<index].reversed()) : Array(range[(index + 1)...])
+        guard let systemSize else {
+            return candidates.first
+        }
+        let displayed = fontSize.dynamicTypeSize(relativeTo: systemSize)
+        return candidates.first { $0.dynamicTypeSize(relativeTo: systemSize) != displayed }
+    }
+
     // MARK: Private
+
+    @Environment(\.dynamicTypeSize) private var systemSize
+
+    private var smaller: FontSize? {
+        Self.nextSize(from: fontSize, direction: -1, systemSize: followsSystemSize ? systemSize : nil)
+    }
+
+    private var larger: FontSize? {
+        Self.nextSize(from: fontSize, direction: 1, systemSize: followsSystemSize ? systemSize : nil)
+    }
 
     @State private var dotsSize: CGSize = .zero
 

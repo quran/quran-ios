@@ -13,7 +13,7 @@ extension FontSize {
     ///
     /// The in-app size reads as chosen at the default system size, Large, and every system step away from Large
     /// moves it one step too, up to the accessibility sizes.
-    func dynamicTypeSize(relativeTo systemSize: DynamicTypeSize) -> DynamicTypeSize {
+    public func dynamicTypeSize(relativeTo systemSize: DynamicTypeSize) -> DynamicTypeSize {
         let sizes = DynamicTypeSize.allCases
         let index = dynamicTypeSize.index + systemSize.index - DynamicTypeSize.large.index
         return sizes[min(max(index, 0), sizes.count - 1)]

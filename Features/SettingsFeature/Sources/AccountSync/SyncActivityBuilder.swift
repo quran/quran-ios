@@ -18,9 +18,12 @@ import UIKit
 struct SyncActivityBuilder {
     let container: AppDependencies
 
-    func build(navigationController: UINavigationController?) -> UIViewController {
+    /// - Parameter showsEveryHeldItem: Lists every held item, as the sign-out warning counts them, rather than the
+    ///   shown ones.
+    func build(navigationController: UINavigationController?, showsEveryHeldItem: Bool) -> UIViewController {
         let viewModel = SyncActivityViewModel(
             quranDataService: container.quranDataService,
+            showsEveryHeldItem: showsEveryHeldItem,
             editor: heldItemEditor(navigationController: navigationController)
         )
         let viewController = UIHostingController(rootView: SyncActivityView(viewModel: viewModel))

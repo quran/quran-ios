@@ -271,6 +271,42 @@ final class SyncActivityTests: XCTestCase {
         XCTAssertFalse(SyncStatusSummary(activity, style: .card).hasHeldItems)
     }
 
+    /// The first sync of an account lists Favorites as not yet linked until its download links it; that isn't
+    /// something to review.
+    func test_cardSummary_hasNoHeldItems_whileTheFirstSyncLinksFavorites() {
+        let activity = SyncActivity(status: .syncing, heldItems: unlinkedFavorites())
+
+        let summary = SyncStatusSummary(activity, style: .card)
+
+        XCTAssertEqual(summary.icon, .syncing)
+        XCTAssertFalse(summary.hasHeldItems)
+    }
+
+    func test_shownHeldItems_leavesOutUnlinkedFavorites_untilASyncSucceeds() {
+        let tooShort = heldItem(.note, id: "n1", reason: .tooShort)
+        let error = MobileSyncRunError(kind: .network, httpStatus: nil, serverCode: nil, message: "offline")
+        let failed = SyncActivity(status: .failed(at: date(100), error: error), heldItems: unlinkedFavorites() + [tooShort])
+
+        XCTAssertEqual(failed.shownHeldItems, [tooShort])
+        XCTAssertTrue(SyncStatusSummary(failed, style: .card).hasHeldItems)
+    }
+
+    /// A sync that succeeded and still didn't link Favorites means the server has no copy, so it shows.
+    func test_shownHeldItems_keepsUnlinkedFavorites_afterASyncSucceeded() {
+        let activity = SyncActivity(runs: [makeRun(.succeeded, endedAt: 100)], heldItems: unlinkedFavorites())
+
+        XCTAssertEqual(activity.shownHeldItems, unlinkedFavorites())
+        XCTAssertTrue(SyncStatusSummary(activity, style: .card).hasHeldItems)
+    }
+
+    /// Reviewing instead of signing out lists everything sign-out deletes, Favorites included.
+    func test_listedHeldItems_includesUnlinkedFavorites_whenShowingEvery() {
+        let activity = SyncActivity(status: .syncing, heldItems: unlinkedFavorites())
+
+        XCTAssertEqual(activity.listedHeldItems(showsEvery: true), unlinkedFavorites())
+        XCTAssertEqual(activity.listedHeldItems(showsEvery: false), [])
+    }
+
     func test_cardSummary_saysWhatSyncs_whileSyncing() {
         let summary = SyncStatusSummary(SyncActivity(status: .syncing), style: .card)
 
@@ -381,6 +417,12 @@ func heldItem(
         httpStatus: nil,
         serverCode: nil
     )
+}
+
+/// Favorites before a sync links it, and a verse in it waiting on it.
+func unlinkedFavorites() -> [MobileSyncHeldItem] {
+    let favorites = heldItem(.collection, id: "fav", reason: .notYetLinked)
+    return [favorites, heldItem(.collectionBookmark, id: "1:1", collectionID: "fav", reason: .waitingOnParent, waitingOn: favorites)]
 }
 
 func date(_ seconds: TimeInterval) -> Date {

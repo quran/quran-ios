@@ -27,46 +27,21 @@ public struct HighlightColorPicker: View {
     // MARK: Public
 
     public var body: some View {
-        GeometryReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: spacing) {
-                    ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                        colorButton(
-                            color: color,
-                            isSelected: selectedColor == color,
-                            isPartiallySelected: partiallySelectedColors.contains(color),
-                            accessibilityLabel: color.localizedName
-                        )
-                    }
-
-                    if let onRemove {
-                        HStack(spacing: spacing) {
-                            Capsule()
-                                .fill(Color.separator)
-                                .frame(width: 2, height: dividerHeight)
-                                .accessibilityHidden(true)
-
-                            AsyncButton(action: onRemove) {
-                                Text(lAndroid("remove_button"))
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(Color.systemRed)
-                                    .frame(minHeight: minimumTapLength)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(l("ayah.menu.delete-highlight"))
-                        }
-                        .fixedSize()
-                        .transition(.opacity.combined(with: .move(edge: .trailing)))
-                    }
-                }
-                .frame(minWidth: proxy.size.width, alignment: .center)
-                .animation(
-                    accessibilityReduceMotion ? nil : NoorAnimation.standard,
-                    value: onRemove != nil
-                )
-            }
+        SingleAxisGeometryReader { width in
+            content(width: width)
         }
-        .frame(height: max(minimumTapLength, circleLength))
+        .overlay {
+            // Measures the Remove button, so the layout knows whether it fits beside the colors.
+            removeButton(showsDivider: true)
+                .hidden()
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+                .onSizeChange { removeWidth = $0.width }
+        }
+        .animation(
+            accessibilityReduceMotion ? nil : NoorAnimation.standard,
+            value: onRemove != nil
+        )
     }
 
     // MARK: Private
@@ -76,6 +51,72 @@ public struct HighlightColorPicker: View {
     @ScaledMetric private var selectedStrokeWidth = 3.0
     @ScaledMetric private var dividerHeight = 24.0
     @ScaledMetric private var spacing = 8.0
+    @ScaledMetric private var checkmarkSize = 17.0
+    @ScaledMetric private var minimumInlineCircleLength = 28.0
+    @State private var removeWidth: CGFloat = 0
+
+    /// Keeps Remove beside the colors while each color still gets a reasonable slot, shrinking the circles to fit,
+    /// and otherwise moves it to its own line, so nothing is ever clipped.
+    @ViewBuilder
+    private func content(width: CGFloat) -> some View {
+        let count = CGFloat(HighlightColor.sortedColors.count)
+        let inlineSlot = (width - removeWidth - spacing * count) / count
+        if onRemove != nil, inlineSlot >= minimumInlineCircleLength {
+            HStack(spacing: spacing) {
+                colors(slot: inlineSlot)
+                removeButton(showsDivider: true)
+            }
+            .frame(maxWidth: .infinity)
+        } else {
+            VStack(spacing: spacing) {
+                colors(slot: (width - spacing * (count - 1)) / count)
+                removeButton(showsDivider: false)
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    /// - Parameter slot: The most width each color can take.
+    private func colors(slot: CGFloat) -> some View {
+        let slot = max(0, slot)
+        return HStack(spacing: spacing) {
+            ForEach(HighlightColor.sortedColors, id: \.self) { color in
+                colorButton(
+                    color: color,
+                    circleLength: min(circleLength, slot),
+                    tapWidth: min(max(minimumTapLength, circleLength), slot),
+                    isSelected: selectedColor == color,
+                    isPartiallySelected: partiallySelectedColors.contains(color),
+                    accessibilityLabel: color.localizedName
+                )
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func removeButton(showsDivider: Bool) -> some View {
+        if let onRemove {
+            HStack(spacing: spacing) {
+                if showsDivider {
+                    Capsule()
+                        .fill(Color.separator)
+                        .frame(width: 2, height: dividerHeight)
+                        .accessibilityHidden(true)
+                }
+
+                AsyncButton(action: onRemove) {
+                    Text(lAndroid("remove_button"))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Color.systemRed)
+                        .frame(minHeight: minimumTapLength)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(l("ayah.menu.delete-highlight"))
+            }
+            .fixedSize()
+            .transition(.opacity.combined(with: .move(edge: .trailing)))
+        }
+    }
 
     private let selectedColor: HighlightColor?
     private let partiallySelectedColors: Set<HighlightColor>
@@ -84,6 +125,8 @@ public struct HighlightColorPicker: View {
 
     private func colorButton(
         color: HighlightColor,
+        circleLength: CGFloat,
+        tapWidth: CGFloat,
         isSelected: Bool,
         isPartiallySelected: Bool,
         accessibilityLabel: String
@@ -99,7 +142,7 @@ public struct HighlightColorPicker: View {
 
                 if isSelected {
                     NoorSystemImage.checkmark.image
-                        .font(.body.weight(.bold))
+                        .font(.system(size: min(checkmarkSize, circleLength / 2), weight: .bold))
                         .foregroundStyle(selectionColor)
                 }
 
@@ -119,7 +162,8 @@ public struct HighlightColorPicker: View {
                 }
             }
             .frame(width: circleLength, height: circleLength)
-            .minimumTouchTarget()
+            .frame(width: tapWidth, height: max(minimumTapLength, circleLength))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)

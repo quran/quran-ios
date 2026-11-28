@@ -77,6 +77,7 @@ public struct AudioBannerViewUI: View {
             }
         }
         .font(.title2)
+        .dynamicTypeSize(...AudioControlMetrics.maximumBannerTextSize)
         .frame(maxWidth: maxWidth)
         .audioBannerBackground()
     }

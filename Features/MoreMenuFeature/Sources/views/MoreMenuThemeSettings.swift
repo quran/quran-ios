@@ -22,6 +22,8 @@ final class ThemeSettingsController<V: View>: UIHostingController<V> {
             sheetPresentationController.prefersEdgeAttachedInCompactHeight = true
             sheetPresentationController.widthFollowsPreferredContentSizeWhenEdgeAttached = true
             sheetPresentationController.detents = [.medium(), .large()]
+            // At accessibility text sizes the content far outgrows the medium detent.
+            sheetPresentationController.selectedDetentIdentifier = Self.initialDetent(for: traitCollection.preferredContentSizeCategory)
 
             // Keep the SwiftUI scroll view and the sheet's detent gesture independent.
             // UIKit otherwise adjusts the scroll view from _UISheetInteraction while
@@ -38,6 +40,10 @@ final class ThemeSettingsController<V: View>: UIHostingController<V> {
     override func preferredContentSizeDidChange(forChildContentContainer container: UIContentContainer) {
         super.preferredContentSizeDidChange(forChildContentContainer: container)
         preferredContentSize = container.preferredContentSize
+    }
+
+    static func initialDetent(for contentSizeCategory: UIContentSizeCategory) -> UISheetPresentationController.Detent.Identifier {
+        contentSizeCategory.isAccessibilityCategory ? .large : .medium
     }
 }
 
@@ -99,16 +105,25 @@ private struct FontSizeView: View {
     @Binding var size: FontSize
     @Binding var labelSize: CGSize
 
-    var body: some View {
-        HStack(spacing: 30) {
-            Text(label)
-                .fixedSize()
-                .onSizeChange {
-                    labelSize = $0
-                }
-                .frame(width: labelWidth, alignment: .leading)
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-            FontSizeStepper(fontSize: $size)
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading) {
+                Text(label)
+                FontSizeStepper(fontSize: $size)
+            }
+        } else {
+            HStack(spacing: 30) {
+                Text(label)
+                    .fixedSize()
+                    .onSizeChange {
+                        labelSize = $0
+                    }
+                    .frame(width: labelWidth, alignment: .leading)
+
+                FontSizeStepper(fontSize: $size)
+            }
         }
     }
 }
@@ -121,6 +136,7 @@ private struct MoreMenuThemeSettingsView: View {
 
     @State private var arabicLabelSize: CGSize = .zero
     @State private var translationLabelSize: CGSize = .zero
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Leaves room for the font size stepper's level dots, which show below the stepper.
     @ScaledMetric var fontSizeRowSpacing = 22.0
@@ -166,11 +182,19 @@ private struct MoreMenuThemeSettingsView: View {
                     }
 
                     VStack(spacing: 0) {
-                        HStack {
-                            SectionHeader(header: l("theme.styles"))
-                            Spacer()
+                        if dynamicTypeSize.isAccessibilitySize {
+                            VStack(alignment: .leading) {
+                                SectionHeader(header: l("theme.styles"))
+                                AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        } else {
+                            HStack {
+                                SectionHeader(header: l("theme.styles"))
+                                Spacer()
 
-                            AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
+                                AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
+                            }
                         }
 
                         ThemeStyleSelector(selectedStyle: $viewModel.themeStyle)

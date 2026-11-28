@@ -58,6 +58,29 @@ final class AudioBannerLayoutTests: XCTestCase {
         }
     }
 
+    // MARK: Accessibility Sizes
+
+    func test_optionsButton_stopsGrowingPastTheControlsMaximumTextSize() {
+        let maximum = AudioControlMetrics.maximumControlTextSize
+        let button = AudioOptionsButton(summary: options, action: {}).font(.title2)
+
+        XCTAssertEqual(fittingSize(button, .accessibility5), fittingSize(button, maximum))
+        XCTAssertGreaterThan(fittingSize(button, maximum).height, fittingSize(button, .large).height)
+    }
+
+    func test_readyToPlayBanner_growsALittleThenStops() {
+        let actions = AudioBannerActions(
+            play: {}, pause: {}, resume: {}, stop: {}, backward: {}, forward: {},
+            cancelDownloading: {}, reciters: {}, more: {}, setPlaybackRate: { _ in }
+        )
+        let banner = AudioBannerViewUI(state: .readyToPlay(reciter: "Husary"), actions: actions, options: AudioOptionsSummary())
+
+        let atMaximum = fittingSize(banner, AudioControlMetrics.maximumBannerTextSize).height
+
+        XCTAssertGreaterThan(atMaximum, fittingSize(banner, .large).height)
+        XCTAssertEqual(fittingSize(banner, .accessibility5).height, atMaximum)
+    }
+
     // MARK: Private
 
     /// On first show, the old playing banner looped only at the largest size, so keep it in the list.

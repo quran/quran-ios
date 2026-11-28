@@ -13,4 +13,12 @@ final class ThemeSettingsControllerTests: XCTestCase {
         let sheet = try XCTUnwrap(sut.sheetPresentationController)
         XCTAssertFalse(sheet.prefersScrollingExpandsWhenScrolledToEdge)
     }
+
+    func testAccessibilityTextSizesOpenTheSheetFullHeight() {
+        typealias Controller = ThemeSettingsController<EmptyView>
+        XCTAssertEqual(Controller.initialDetent(for: .large), .medium)
+        XCTAssertEqual(Controller.initialDetent(for: .extraExtraExtraLarge), .medium)
+        XCTAssertEqual(Controller.initialDetent(for: .accessibilityMedium), .large)
+        XCTAssertEqual(Controller.initialDetent(for: .accessibilityExtraExtraExtraLarge), .large)
+    }
 }

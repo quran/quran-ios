@@ -27,6 +27,8 @@ private struct ThemeStyleOptionView: View {
                     .font(.largeTitle)
 
                 Text(themeStyle.localizedName)
+                    // Long names shrink at accessibility sizes, where tiles stop widening.
+                    .minimumScaleFactor(0.5)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .aspectRatio(1, contentMode: .fit)
@@ -54,9 +56,13 @@ public struct ThemeStyleSelector: View {
         _selectedStyle = selectedStyle
     }
 
-    let columns = [
-        GridItem(.adaptive(minimum: 100)),
-    ]
+    /// Grows with the text, but stops short of one tile per row on phones.
+    @ScaledMetric private var minimumTileWidth = 100.0
+    private let maximumMinimumTileWidth = 160.0
+
+    var columns: [GridItem] {
+        [GridItem(.adaptive(minimum: min(minimumTileWidth, maximumMinimumTileWidth)))]
+    }
 
     let styles = ThemeStyle.styles
 

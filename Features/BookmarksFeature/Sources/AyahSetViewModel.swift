@@ -161,7 +161,7 @@ final class AyahSetViewModel: ObservableObject {
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
 
-    /// Deleting here also makes the content sequence report the set gone, so only the first one ends the screen.
+    /// Deleting here also makes the content sequence report the set gone.
     private func endDeletedDataSource() {
         guard !isDataSourceDeleted else {
             return

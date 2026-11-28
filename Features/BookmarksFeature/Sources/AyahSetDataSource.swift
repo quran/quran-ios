@@ -22,7 +22,6 @@ struct AyahSetContent {
 
 @MainActor
 protocol AyahSetDataSource {
-    /// The content shown until `contentSequence()` emits.
     var initialContent: AyahSetContent { get }
 
     /// Emits the latest content after every change, and `nil` once the set no longer exists.
@@ -47,8 +46,6 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
 
     let initialContent: AyahSetContent
 
-    /// Emits `nil` once the collection is gone, such as when another device deletes it or signing out
-    /// replaces every collection.
     func contentSequence() -> AnyAsyncSequence<AyahSetContent?> {
         let collectionID = collectionID
         return .init(

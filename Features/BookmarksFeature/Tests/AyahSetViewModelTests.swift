@@ -313,6 +313,66 @@ final class AyahSetViewModelTests: XCTestCase {
         XCTAssertNil(sut.error)
     }
 
+    func test_start_signingOutReplacesFavorites_endsTheScreen() async throws {
+        let service = makeService()
+        let stored = try await storedCollections { $0.contains { $0.collection.isDefault } }
+        let favoritesID = try XCTUnwrap(stored.first { $0.collection.isDefault }).collection.id
+        try await service.addAyahs(try ayahs([(2, 10)]), toCollectionWithID: favoritesID)
+        let favorites = try await storedCollection(id: favoritesID, bookmarkCount: 1)
+        let ended = expectation(description: "Ends the screen")
+        let sut = makeSUT(collection: favorites, service: service, collectionDeleted: { ended.fulfill() })
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+
+        // Signing out deletes every collection and seeds a new, empty Favorites.
+        try await database.reset()
+
+        await fulfillment(of: [ended], timeout: 2)
+        let reseeded = try await storedCollections { $0.contains { $0.collection.isDefault } }
+        XCTAssertNotEqual(try XCTUnwrap(reseeded.first { $0.collection.isDefault }).collection.id, favoritesID)
+        XCTAssertNil(sut.error)
+    }
+
+    func test_start_collectionRenamedElsewhere_refreshesWithoutEndingTheScreen() async throws {
+        let service = makeService()
+        try await service.createCollection(named: "Personal")
+        let personal = try await collection(named: "Personal")
+        var didEnd = false
+        let sut = makeSUT(collection: personal, service: service, collectionDeleted: { didEnd = true })
+        let renamed = expectation(description: "Shows the new name")
+        let observation = sut.$content
+            .filter { $0.title == "Duas" }
+            .prefix(1)
+            .sink { _ in renamed.fulfill() }
+        let task = Task { await sut.start() }
+        defer {
+            task.cancel()
+            observation.cancel()
+        }
+
+        try await service.renameCollection(id: personal.id, to: "Duas")
+
+        await fulfillment(of: [renamed], timeout: 2)
+        XCTAssertFalse(didEnd)
+        XCTAssertNil(sut.error)
+    }
+
+    func test_deleteDataSource_whileObserving_endsTheScreenOnce() async throws {
+        let service = makeService()
+        try await service.createCollection(named: "Personal")
+        let personal = try await collection(named: "Personal")
+        var endCount = 0
+        let sut = makeSUT(collection: personal, service: service, collectionDeleted: { endCount += 1 })
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+
+        await sut.deleteDataSource()
+        await task.value
+
+        XCTAssertEqual(endCount, 1)
+        XCTAssertNil(sut.error)
+    }
+
     func test_navigateToBookmark_navigatesToBookmarkedAyah() async throws {
         let service = makeService()
         try await service.createCollection(named: "Highlights")

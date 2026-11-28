@@ -102,8 +102,7 @@ private struct NoteEditorContent: View {
 
     private var quranText: some View {
         let text: MultipartText = "\(quran: note.ayahText, font: note.reading.quranFont, color: .clear, lineLimit: 2)"
-        // Arabic starts at the right edge in every UI language, so the frame lays out inside the forced
-        // right-to-left direction, where leading is the right edge.
+        // Lay out inside the forced right-to-left direction so Arabic starts at the right edge in every language.
         return text
             .view(ofSize: .footnote, alignment: .leading)
             .foregroundColor(.secondaryLabel)

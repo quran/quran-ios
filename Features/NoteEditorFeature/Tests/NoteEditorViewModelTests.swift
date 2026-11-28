@@ -235,16 +235,6 @@ final class NoteEditorViewModelTests: NoteEditorTestCase {
         XCTAssertTrue(sut.listener.didDismiss)
     }
 
-    func test_createDelete_dismissesWithoutRemovingSyncedNote() async throws {
-        let sut = makeSyncSUT(mode: .create(verses: [ayah(1)]))
-
-        await sut.viewModel.forceDelete()
-
-        let notes = try await storedNotes()
-        XCTAssertTrue(notes.isEmpty)
-        XCTAssertTrue(sut.listener.didDismiss)
-    }
-
     func test_editDelete_removesSyncedNoteAndDismisses() async throws {
         let note = try await createStoredNote(body: "Stored note")
         let sut = makeSyncSUT(mode: .edit(note))

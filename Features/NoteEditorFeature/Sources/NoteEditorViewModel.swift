@@ -75,6 +75,8 @@ final class NoteEditorViewModel {
     weak var listener: NoteEditorListener?
     @Published private(set) var reading: Reading
     @Published private(set) var textLengthLimitError: TextLengthLimitError?
+    /// Whether Done is saving, so Cancel waits for it.
+    @Published private(set) var isSaving = false
 
     var minimumNoteBodyLength: Int { Self.minimumNoteBodyLength }
 
@@ -107,9 +109,14 @@ final class NoteEditorViewModel {
         !hasChanges || !hasNoteText || canSubmitNote
     }
 
-    /// Text differs from the stored note, or anything typed into a new one. Legacy notes count a new color too.
-    var hasUnsavedChanges: Bool {
-        hasChanges
+    /// Text differs from the stored note, or a new note has text that isn't just whitespace.
+    /// Legacy notes count a new color too.
+    var hasChanges: Bool {
+        #if QURAN_SYNC
+        return hasTextChanges
+        #else
+        return hasTextChanges || (editableNote?.selectedColor ?? note.color) != note.color
+        #endif
     }
 
     /// Unsaved changes block swipe-to-dismiss so the swipe asks to discard them, like Cancel.
@@ -117,7 +124,8 @@ final class NoteEditorViewModel {
         !hasChanges
     }
 
-    /// Only a saved note can be deleted; a new one is backed out of with Cancel.
+    /// A new synced note is backed out of with Cancel. Legacy notes keep Delete, which also removes the
+    /// highlight that opening the editor added.
     var canDeleteNote: Bool {
         #if QURAN_SYNC
         if case .edit = mode {
@@ -125,8 +133,7 @@ final class NoteEditorViewModel {
         }
         return false
         #else
-        // Opening the editor on plain verses highlights them first, so a legacy note without text is new.
-        return !(note.text ?? "").isEmpty
+        return true
         #endif
     }
 
@@ -181,6 +188,8 @@ final class NoteEditorViewModel {
             return false
         }
 
+        isSaving = true
+        defer { isSaving = false }
         do {
             #if QURAN_SYNC
             analytics.logEvent("UpdateNoteVersesNum", value: Set(verses).count.description)
@@ -240,8 +249,8 @@ final class NoteEditorViewModel {
     func forceDelete() async {
         logger.info("NoteEditor: force delete note")
         #if QURAN_SYNC
+        // Delete shows only for a saved note.
         guard case .edit(let note) = mode else {
-            listener?.dismissNoteEditor()
             return
         }
         #endif
@@ -295,12 +304,13 @@ final class NoteEditorViewModel {
         noteText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private var hasChanges: Bool {
-        #if QURAN_SYNC
+    /// Saving stores the text as typed, so an edited note compares it as is. A note with no text yet
+    /// counts only text that isn't whitespace, which saving wouldn't keep as a note either.
+    private var hasTextChanges: Bool {
+        guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return hasNoteText
+        }
         return noteText != body
-        #else
-        return noteText != body || (editableNote?.selectedColor ?? note.color) != note.color
-        #endif
     }
 
     private var selectedColor: HighlightColor {

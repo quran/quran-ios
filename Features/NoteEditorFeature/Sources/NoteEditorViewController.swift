@@ -36,6 +36,7 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
 
         presentationController?.delegate = self
         observeTextLengthLimitErrors()
+        observeSaving()
 
         Task {
             do {
@@ -59,7 +60,17 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
 
     private let viewModel: NoteEditorViewModel
     private var cancellables: Set<AnyCancellable> = []
-    private var cancelButton: UIBarButtonItem?
+    private lazy var cancelButton = NavigationBarButton.cancel { [weak self] in
+        self?.cancel()
+    }
+
+    private func observeSaving() {
+        viewModel.$isSaving
+            .sink { [weak self] isSaving in
+                self?.cancelButton.isEnabled = !isSaving
+            }
+            .store(in: &cancellables)
+    }
 
     private func observeTextLengthLimitErrors() {
         viewModel.$textLengthLimitError
@@ -71,15 +82,12 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     private func setNote(_ note: EditableNote) {
-        var delete: (@MainActor @Sendable () async -> Void)?
-        if viewModel.canDeleteNote {
-            delete = { [weak self] in await self?.delete() }
-        }
+        let delete: @MainActor @Sendable () async -> Void = { [weak self] in await self?.delete() }
         let noteEditor = NoteEditorView(
             note: note,
             showsColors: viewModel.showsColors,
             done: { [weak self] in self?.done() },
-            delete: delete
+            delete: viewModel.canDeleteNote ? delete : nil
         )
         let viewController = UIHostingController(rootView: noteEditor)
         let navigationController = buildNavigationController(rootViewController: viewController, note: note)
@@ -90,10 +98,6 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         let doneButton = NavigationBarButton.done { [weak self] in
             self?.done()
         }
-        let cancelButton = NavigationBarButton.cancel { [weak self] in
-            self?.cancel()
-        }
-        self.cancelButton = cancelButton
 
         let title: MultipartText = "\(ayahRanges: note.ayahRanges)"
         let titleLabel = UILabel()
@@ -103,6 +107,7 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
 
         rootViewController.navigationItem.largeTitleDisplayMode = .never
         rootViewController.navigationItem.titleView = titleLabel
+        // iPhone Duo's vertical bar stacks the leading item above the trailing one: Cancel above Done.
         rootViewController.navigationItem.leftBarButtonItem = cancelButton
         rootViewController.navigationItem.rightBarButtonItem = doneButton
 
@@ -132,7 +137,10 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     private func cancel() {
-        guard !viewModel.cancel(), let cancelButton else {
+        guard !viewModel.isSaving else {
+            return
+        }
+        if viewModel.cancel() {
             return
         }
         logger.info("NoteEditor: confirm discarding changes")

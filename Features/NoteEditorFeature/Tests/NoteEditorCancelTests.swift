@@ -1,18 +1,5 @@
-import Analytics
-import AnalyticsFake
-#if QURAN_SYNC
-import AuthenticationClientFake
-import FeaturesSupport
-import Localization
-import MobileSyncTestSupport
-import SystemDependenciesFake
-#endif
-import QuranAnnotations
-import QuranKit
-import QuranResources
-import QuranTextKit
+import Combine
 import XCTest
-@testable import AnnotationsService
 @testable import NoorUI
 @testable import NoteEditorFeature
 
@@ -24,7 +11,8 @@ final class NoteEditorCancelTests: NoteEditorTestCase {
         let sut = makeSyncSUT(mode: .edit(note))
         _ = try await sut.viewModel.fetchNote()
 
-        XCTAssertFalse(sut.viewModel.hasUnsavedChanges)
+        XCTAssertFalse(sut.viewModel.hasChanges)
+        XCTAssertTrue(sut.viewModel.allowsInteractiveDismissal)
         XCTAssertTrue(sut.viewModel.cancel())
 
         XCTAssertTrue(sut.listener.didDismiss)
@@ -44,13 +32,26 @@ final class NoteEditorCancelTests: NoteEditorTestCase {
         XCTAssertTrue(notes.isEmpty)
     }
 
-    func test_cancelEditedNote_asksThenDiscardKeepsStoredNoteInSync() async throws {
+    func test_whitespaceInNewNote_isNotAChangeInSync() async throws {
+        let sut = makeSyncSUT(mode: .create(verses: [ayah(1)]))
+        let editableNote = try await sut.viewModel.fetchNote()
+        editableNote.note = "  \n "
+
+        XCTAssertFalse(sut.viewModel.hasChanges)
+        XCTAssertTrue(sut.viewModel.allowsInteractiveDismissal)
+        XCTAssertTrue(sut.viewModel.cancel())
+        XCTAssertTrue(sut.listener.didDismiss)
+    }
+
+    /// Cancel and a blocked swipe both ask first; Discard then leaves the stored note as it was.
+    func test_cancelEditedNote_blocksSwipeAndAsksThenDiscardKeepsStoredNoteInSync() async throws {
         let note = try await createStoredNote(body: "Stored note")
         let sut = makeSyncSUT(mode: .edit(note))
         let editableNote = try await sut.viewModel.fetchNote()
         editableNote.note = "Updated note"
 
-        XCTAssertTrue(sut.viewModel.hasUnsavedChanges)
+        XCTAssertTrue(sut.viewModel.hasChanges)
+        XCTAssertFalse(sut.viewModel.allowsInteractiveDismissal)
         XCTAssertFalse(sut.viewModel.cancel())
         XCTAssertFalse(sut.listener.didDismiss)
 
@@ -78,24 +79,22 @@ final class NoteEditorCancelTests: NoteEditorTestCase {
         XCTAssertTrue(sut.toasts.shown.isEmpty)
     }
 
-    /// A swipe on unsaved text is blocked so it can ask to discard, instead of saving as it used to.
-    func test_swipeWithChanges_isBlockedAndAsksInsteadOfSavingInSync() async throws {
-        let note = try await createStoredNote(body: "Stored note")
-        let sut = makeSyncSUT(mode: .edit(note))
-        let editableNote = try await sut.viewModel.fetchNote()
-        editableNote.note = "Updated note"
-
-        XCTAssertFalse(sut.viewModel.allowsInteractiveDismissal)
-        XCTAssertFalse(sut.viewModel.cancel())
-
-        let notes = try await storedNotes()
-        XCTAssertEqual(notes.map(\.text), ["Stored note"])
-        XCTAssertFalse(sut.listener.didDismiss)
-    }
-
     func test_canDeleteNote_onlyForSavedNotesInSync() {
         XCTAssertFalse(makeSyncSUT(mode: .create(verses: [ayah(1)])).viewModel.canDeleteNote)
         XCTAssertTrue(makeSyncSUT(mode: .edit(syncedNote(body: "Stored note"))).viewModel.canDeleteNote)
+    }
+
+    func test_isSaving_onlyWhileDoneSaves() async throws {
+        let sut = makeSyncSUT(mode: .create(verses: [ayah(1)]))
+        let editableNote = try await sut.viewModel.fetchNote()
+        editableNote.note = "A new note"
+        var states: [Bool] = []
+        let cancellable = sut.viewModel.$isSaving.sink { states.append($0) }
+
+        await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
+
+        cancellable.cancel()
+        XCTAssertEqual(states, [false, true, false])
     }
     #else
     func test_cancelWithoutChanges_dismissesWithoutSavingInLegacy() async throws {
@@ -109,11 +108,13 @@ final class NoteEditorCancelTests: NoteEditorTestCase {
         XCTAssertTrue(sut.noteService.removedVerses.isEmpty)
     }
 
-    func test_cancelEditedNote_asksThenDiscardSavesNothingInLegacy() async throws {
+    /// Cancel and a blocked swipe both ask first; Discard then saves nothing.
+    func test_cancelEditedNote_blocksSwipeAndAsksThenDiscardSavesNothingInLegacy() async throws {
         let sut = makeLegacySUT(noteBody: "Stored note", color: .blue)
         let editableNote = try await sut.viewModel.fetchNote()
         editableNote.note = "Updated note"
 
+        XCTAssertFalse(sut.viewModel.allowsInteractiveDismissal)
         XCTAssertFalse(sut.viewModel.cancel())
         XCTAssertFalse(sut.listener.didDismiss)
 
@@ -138,20 +139,25 @@ final class NoteEditorCancelTests: NoteEditorTestCase {
         XCTAssertTrue(sut.noteService.removedVerses.isEmpty)
     }
 
-    func test_swipeWithChanges_isBlockedAndAsksInsteadOfSavingInLegacy() async throws {
-        let sut = makeLegacySUT(noteBody: "Stored note")
+    func test_whitespaceInEmptyNote_isNotAChangeInLegacy() async throws {
+        let sut = makeLegacySUT(noteBody: "")
         let editableNote = try await sut.viewModel.fetchNote()
-        editableNote.note = "Updated note"
+        editableNote.note = "   "
 
-        XCTAssertFalse(sut.viewModel.allowsInteractiveDismissal)
-        XCTAssertFalse(sut.viewModel.cancel())
-
-        XCTAssertTrue(sut.noteService.setNoteCalls.isEmpty)
-        XCTAssertFalse(sut.listener.didDismiss)
+        XCTAssertFalse(sut.viewModel.hasChanges)
+        XCTAssertTrue(sut.viewModel.cancel())
     }
 
-    func test_canDeleteNote_onlyForNotesWithSavedTextInLegacy() {
-        XCTAssertFalse(makeLegacySUT(noteBody: "").viewModel.canDeleteNote)
+    /// Delete stays for a highlight without text, so the editor can still remove it.
+    func test_canDeleteNote_evenWithoutTextInLegacy() async {
+        let sut = makeLegacySUT(noteBody: "")
+        XCTAssertTrue(sut.viewModel.canDeleteNote)
         XCTAssertTrue(makeLegacySUT(noteBody: "Stored note").viewModel.canDeleteNote)
-    } #endif
+
+        await sut.viewModel.forceDelete()
+
+        XCTAssertEqual(sut.noteService.removedVerses, [[ayah(1), ayah(2)]])
+        XCTAssertTrue(sut.listener.didDismiss)
+    }
+    #endif
 }

@@ -171,6 +171,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
         nameAlert = .editing
     }
 
+    /// Creates the collection and adds the sheet's ayahs to it.
     /// - Returns: The sign-in reminder to show after the collection is created.
     func createPendingCollection() async -> Toast? {
         let name = newCollectionName.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -178,12 +179,9 @@ final class BookmarkAyahsViewModel: ObservableObject {
             return nil
         }
 
+        let id: String
         do {
-            try await ayahBookmarkCollectionService.createCollection(named: name)
-            newCollectionName = ""
-            nameAlert = .hidden
-            retireCollectionsIntro()
-            return await signInNudge.toast(after: .collection)
+            id = try await ayahBookmarkCollectionService.createCollection(named: name)
         } catch {
             if let nameError = CollectionNameError(error) {
                 logger.info("Quran Sync: bookmark collection name rejected. \(nameError.logDescription)")
@@ -194,6 +192,12 @@ final class BookmarkAyahsViewModel: ObservableObject {
             }
             return nil
         }
+
+        newCollectionName = ""
+        nameAlert = .hidden
+        retireCollectionsIntro()
+        await addVerses(toNewCollectionWithID: id)
+        return await signInNudge.toast(after: .collection)
     }
 
     // MARK: Private
@@ -208,6 +212,33 @@ final class BookmarkAyahsViewModel: ObservableObject {
     private func retireCollectionsIntro() {
         guard !preferences.isCollectionsIntroRetired else { return }
         preferences.isCollectionsIntroRetired = true
+    }
+
+    /// Shows the new row checked while the ayahs are written, so it doesn't flash unchecked.
+    private func addVerses(toNewCollectionWithID id: String) async {
+        guard !verses.isEmpty else {
+            return
+        }
+
+        collectionSelections[id] = .selected
+        updatingCollectionIDs.insert(id)
+        defer { updatingCollectionIDs.remove(id) }
+
+        do {
+            for verse in verses {
+                try await ayahBookmarkCollectionService.addAyahBookmarkToCollection(collectionId: id, ayah: verse)
+            }
+            logger.info("Quran Sync: added \(verses.count) ayah(s) to the new bookmark collection")
+        } catch {
+            if let collection = collections.first(where: { $0.id == id }) {
+                collectionSelections[id] = Self.collectionSelection(for: verses, in: collection)
+            } else {
+                collectionSelections[id] = nil
+            }
+            guard !(error is CancellationError) else { return }
+            logger.error("Quran Sync: failed to add ayahs to the new bookmark collection: \(error)")
+            self.error = error
+        }
     }
 
     private func updateCollections(_ collections: [AyahBookmarkCollection]) {

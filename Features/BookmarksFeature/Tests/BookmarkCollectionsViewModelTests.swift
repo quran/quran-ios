@@ -269,6 +269,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         XCTAssertEqual(collections.count, 2)
         XCTAssertTrue(collections.contains { $0.collection.isDefault })
         XCTAssertTrue(collections.contains { $0.collection.name == "Personal" })
+        XCTAssertEqual(collections.first { $0.collection.name == "Personal" }?.bookmarks.count, 0)
         XCTAssertNil(sut.error)
     }
 

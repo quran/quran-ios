@@ -33,6 +33,13 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
         XCTAssertTrue(collections.contains { $0.collection.name == "Personal" })
     }
 
+    func test_createCollection_returnsNewCollectionID() async throws {
+        let id = try await service.createCollection(named: "Personal")
+
+        let collection = try await storedCollection(named: "Personal")
+        XCTAssertEqual(id, collection.collection.id)
+    }
+
     func test_removeCollection_deletesPersistedCollection() async throws {
         try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")

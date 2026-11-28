@@ -23,7 +23,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_createCollection_persistsCollection() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
 
         let collections = try await storedCollections { collections in
             collections.contains { $0.collection.name == "Personal" }
@@ -41,7 +41,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_removeCollection_deletesPersistedCollection() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")
 
         try await service.removeCollection(id: collection.collection.id)
@@ -53,7 +53,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_addAndRemoveAyahBookmark_persistsCollectionMembership() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")
 
         try await service.addAyahBookmarkToCollection(
@@ -76,7 +76,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_addAyahs_persistsOnlyMissingUniqueAyahs() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollection(named: "Personal")
 
         try await service.addAyahs(
@@ -89,8 +89,8 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_removeAyahs_removesOnlyRequestedCollectionMemberships() async throws {
-        try await service.createCollection(named: "Personal")
-        try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Study")
         let personal = try await storedCollection(named: "Personal")
         let study = try await storedCollection(named: "Study")
         for number in [1, 2] {
@@ -107,7 +107,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_removeAllAyahs_emptiesReadOnlyFavoritesAndKeepsOtherMemberships() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await storedCollection(named: "Personal")
         let stored = try await storedCollections { $0.contains { $0.collection.isDefault } }
         let favoritesID = try XCTUnwrap(stored.first { $0.collection.isDefault }).collection.id
@@ -147,7 +147,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_collectionsSequence_mapsAyahsToTheGivenQuran() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollection(named: "Personal")
         try await service.addAyahBookmarkToCollection(collectionId: stored.collection.id, ayah: ayah(1))
         _ = try await storedCollection(named: "Personal") { $0.bookmarks.count == 1 }
@@ -162,7 +162,7 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_removeAyahs_matchesAyahsFromTheirOwnQuran() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollection(named: "Personal")
         let indoPakAyah = try XCTUnwrap(AyahNumber(quran: .hafsIndoPak, sura: 1, ayah: 1))
         try await service.addAyahs([indoPakAyah], toCollectionWithID: stored.collection.id)
@@ -190,12 +190,12 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
 
     func test_createCollection_throwsTextLengthLimitErrorForBlankName() async {
         await assertThrows(TextLengthLimitError(field: .collectionName, bound: .tooShort, limit: 1)) {
-            try await service.createCollection(named: "   ")
+            _ = try await service.createCollection(named: "   ")
         }
     }
 
     func test_renameCollection_throwsTextLengthLimitErrorAndKeepsName() async throws {
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")
 
         await assertThrows(TextLengthLimitError(field: .collectionName, bound: .tooLong, limit: 255)) {
@@ -207,12 +207,12 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_createCollection_throwsDuplicateCollectionNameErrorWithoutAddingCollection() async throws {
-        try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Study")
         let study = try await storedCollection(named: "Study")
 
         for name in [" study ", "STUDY"] {
             await assertThrows(DuplicateCollectionNameError(name: "Study")) {
-                try await service.createCollection(named: name)
+                _ = try await service.createCollection(named: name)
             }
         }
 
@@ -221,20 +221,20 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
     }
 
     func test_createCollection_allowsNameOfRemovedCollection() async throws {
-        try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Study")
         let removed = try await storedCollection(named: "Study")
         try await service.removeCollection(id: removed.collection.id)
         _ = try await storedCollections { !$0.contains { $0.collection.name == "Study" } }
 
-        try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Study")
 
         let collections = try await storedCollections { $0.contains { $0.collection.name == "Study" } }
         XCTAssertEqual(collections.filter { $0.collection.name == "Study" }.count, 1)
     }
 
     func test_renameCollection_throwsDuplicateCollectionNameErrorAndKeepsName() async throws {
-        try await service.createCollection(named: "Study")
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")
 
         await assertThrows(DuplicateCollectionNameError(name: "Study")) {
@@ -247,9 +247,9 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
 
     func test_createAndRenameCollection_throwReservedCollectionNameError() async throws {
         await assertThrows(ReservedCollectionNameError(name: "system:notes")) {
-            try await service.createCollection(named: "system:notes")
+            _ = try await service.createCollection(named: "system:notes")
         }
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await storedCollection(named: "Personal")
 
         await assertThrows(ReservedCollectionNameError(name: "Favorites")) {

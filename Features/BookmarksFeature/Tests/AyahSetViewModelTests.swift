@@ -30,7 +30,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_start_observesCollectionsFromMobileSyncDatabase() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollections {
             $0.contains { !$0.collection.isDefault }
         }
@@ -55,7 +55,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_start_loadsArabicTextForCollectionBookmarks() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let storedCollection = try await firstCollection()
         let ayah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: 1))
         try await service.addAyahBookmarkToCollection(
@@ -81,7 +81,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_content_userCollectionHasNoHeader() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Duas")
+        _ = try await service.createCollection(named: "Duas")
         let created = try await firstCollection()
         try await service.addAyahBookmarkToCollection(
             collectionId: created.id,
@@ -96,7 +96,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_deleteBookmark_removesOldPageBookmarkFromMobileSyncDatabaseAndItsHeader() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         var stored = try await storedCollections()
         let storedCollection = try XCTUnwrap(
             stored.first { $0.collection.name == oldPageBookmarksCollectionName }
@@ -145,7 +145,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_renamePendingCollection_updatesRealMobileSyncDatabase() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await firstCollection()
         let sut = makeSUT(collection: collection, service: service)
         sut.pendingName = " Duas "
@@ -159,7 +159,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_renamePending_unchangedOldPageBookmarksNameDoesNotWrite() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let collection = try await collection(named: oldPageBookmarksCollectionName)
         let before = try await storedCollections()
         let lastUpdated = try XCTUnwrap(before.first { $0.collection.id == collection.id }).collection.lastUpdated
@@ -179,7 +179,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_renamePending_hidesAlertAfterRejectedNameIsFixed() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await firstCollection()
         let sut = makeSUT(collection: collection, service: service)
         sut.presentRename()
@@ -202,8 +202,8 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_presentRename_afterRejectionRestoresTitle() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Study")
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await collection(named: "Personal")
         let sut = makeSUT(collection: personal, service: service)
         sut.presentRename()
@@ -220,7 +220,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_renamePending_keepsTooLongNameAndShowsLimit() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await firstCollection()
         let sut = makeSUT(collection: collection, service: service)
         let longName = String(repeating: "a", count: 256)
@@ -242,8 +242,8 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_renamePending_keepsDuplicateNameAndShowsWhichCollectionHasIt() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Study")
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await collection(named: "Personal")
         let sut = makeSUT(collection: personal, service: service)
         sut.presentRename()
@@ -262,7 +262,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_requestDeleteCollection_deletesEmptyCollectionAndNotifiesListener() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let collection = try await firstCollection()
         var didDeleteCollection = false
         let sut = makeSUT(
@@ -284,7 +284,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_requestDeleteCollection_requiresConfirmationForNonEmptyCollection() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let storedCollection = try await firstCollection()
         try await service.addAyahBookmarkToCollection(
             collectionId: storedCollection.id,
@@ -315,7 +315,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_navigateToBookmark_navigatesToBookmarkedAyah() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Highlights")
+        _ = try await service.createCollection(named: "Highlights")
         let storedCollection = try await firstCollection()
         let ayah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 255))
         try await service.addAyahBookmarkToCollection(
@@ -389,7 +389,7 @@ final class AyahSetViewModelTests: XCTestCase {
         let madaniAyah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 255))
         let indoPakAyah = try XCTUnwrap(AyahNumber(quran: .hafsIndoPak, sura: 2, ayah: 255))
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await collection(named: "Personal")
         try await service.addAyahBookmarkToCollection(collectionId: personal.id, ayah: madaniAyah)
         let sut = makeSUT(collection: personal, service: service)
@@ -413,7 +413,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_removeAllAyahs_emptiesUserCollectionAndKeepsIt() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await collection(named: "Personal")
         try await service.addAyahs(try ayahs([(1, 1), (2, 255)]), toCollectionWithID: personal.id)
         let collection = try await storedCollection(id: personal.id, bookmarkCount: 2)
@@ -467,7 +467,7 @@ final class AyahSetViewModelTests: XCTestCase {
 
     func test_removeAllAyahs_exitsEditMode() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await collection(named: "Personal")
         try await service.addAyahs(try ayahs([(1, 1)]), toCollectionWithID: personal.id)
         let collection = try await storedCollection(id: personal.id, bookmarkCount: 1)

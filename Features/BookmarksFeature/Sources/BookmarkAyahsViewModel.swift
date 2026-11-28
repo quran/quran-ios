@@ -138,28 +138,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
         case .mixed, .unselected:
             .selected
         }
-        collectionSelections[id] = selection
-        updatingCollectionIDs.insert(id)
-        defer { updatingCollectionIDs.remove(id) }
-
-        do {
-            switch selection {
-            case .mixed:
-                return
-            case .selected:
-                try await ayahBookmarkCollectionService.addAyahs(verses, toCollectionWithID: id)
-            case .unselected:
-                try await ayahBookmarkCollectionService.removeAyahs(verses, fromCollectionWithID: id)
-            }
-            logger.info("Quran Sync: updated bookmark collection membership for \(verses.count) ayah(s)")
-            retireCollectionsIntro()
-        } catch is CancellationError {
-            collectionSelections[id] = previousSelection
-        } catch {
-            logger.error("Bookmarks: failed to update collection: \(error)")
-            collectionSelections[id] = previousSelection
-            self.error = error
-        }
+        await updateMembership(ofCollectionWithID: id, to: selection, from: previousSelection)
     }
 
     func isUpdatingCollection(_ collection: AyahBookmarkCollection) -> Bool {
@@ -172,7 +151,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
     }
 
     /// Creates the collection and adds the sheet's ayahs to it.
-    /// - Returns: The sign-in reminder to show after the collection is created.
+    /// - Returns: The sign-in reminder to show after the collection is created and filled.
     func createPendingCollection() async -> Toast? {
         let name = newCollectionName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty else {
@@ -196,7 +175,9 @@ final class BookmarkAyahsViewModel: ObservableObject {
         newCollectionName = ""
         nameAlert = .hidden
         retireCollectionsIntro()
-        await addVerses(toNewCollectionWithID: id)
+        guard await addVerses(toNewCollectionWithID: id) else {
+            return nil
+        }
         return await signInNudge.toast(after: .collection)
     }
 
@@ -214,30 +195,44 @@ final class BookmarkAyahsViewModel: ObservableObject {
         preferences.isCollectionsIntroRetired = true
     }
 
-    /// Shows the new row checked while the ayahs are written, so it doesn't flash unchecked.
-    private func addVerses(toNewCollectionWithID id: String) async {
+    private func addVerses(toNewCollectionWithID id: String) async -> Bool {
         guard !verses.isEmpty else {
-            return
+            return true
         }
+        return await updateMembership(ofCollectionWithID: id, to: .selected, from: .unselected)
+    }
 
-        collectionSelections[id] = .selected
+    /// Shows `selection` while the ayahs are written, and restores `previousSelection` if the write fails.
+    @discardableResult
+    private func updateMembership(
+        ofCollectionWithID id: String,
+        to selection: CollectionSelection,
+        from previousSelection: CollectionSelection
+    ) async -> Bool {
+        collectionSelections[id] = selection
         updatingCollectionIDs.insert(id)
         defer { updatingCollectionIDs.remove(id) }
 
         do {
-            for verse in verses {
-                try await ayahBookmarkCollectionService.addAyahBookmarkToCollection(collectionId: id, ayah: verse)
+            switch selection {
+            case .mixed:
+                return false
+            case .selected:
+                try await ayahBookmarkCollectionService.addAyahs(verses, toCollectionWithID: id)
+            case .unselected:
+                try await ayahBookmarkCollectionService.removeAyahs(verses, fromCollectionWithID: id)
             }
-            logger.info("Quran Sync: added \(verses.count) ayah(s) to the new bookmark collection")
+            logger.info("Quran Sync: updated bookmark collection membership for \(verses.count) ayah(s)")
+            retireCollectionsIntro()
+            return true
+        } catch is CancellationError {
+            collectionSelections[id] = previousSelection
+            return false
         } catch {
-            if let collection = collections.first(where: { $0.id == id }) {
-                collectionSelections[id] = Self.collectionSelection(for: verses, in: collection)
-            } else {
-                collectionSelections[id] = nil
-            }
-            guard !(error is CancellationError) else { return }
-            logger.error("Quran Sync: failed to add ayahs to the new bookmark collection: \(error)")
+            logger.error("Bookmarks: failed to update collection: \(error)")
+            collectionSelections[id] = previousSelection
             self.error = error
+            return false
         }
     }
 

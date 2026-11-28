@@ -82,7 +82,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
     }
 
     func test_start_observesCollectionsSeparatelyFromHighlights() async throws {
-        try await collectionService.createCollection(named: "Duas")
+        _ = try await collectionService.createCollection(named: "Duas")
         var iterator = collectionService.collectionsSequence(quran: .hafsMadani1405).makeAsyncIterator()
         let collections = try await iterator.next() ?? []
         let duas = try XCTUnwrap(collections.first { $0.name == "Duas" })

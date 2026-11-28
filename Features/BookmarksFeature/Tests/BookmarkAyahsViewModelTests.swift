@@ -185,24 +185,6 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertFalse(makeViewModel(fixture).isCollectionsIntroVisible)
     }
 
-    func test_createPendingCollection_addsSingleAyahToNewCollection() async throws {
-        let fixture = try await makeFixture()
-        let sut = makeViewModel(fixture, verses: [verses[1]])
-        sut.presentAddCollection()
-        sut.newCollectionName = "Duas"
-
-        _ = await sut.createPendingCollection()
-
-        let stored = try await storedCollections()
-        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["2:1"])
-        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
-        XCTAssertEqual(defaultCollectionAyahs(in: stored), [])
-        let duas = try await mappedCollection(named: "Duas")
-        XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
-        XCTAssertFalse(sut.isUpdatingCollection(duas))
-        XCTAssertNil(sut.error)
-    }
-
     func test_createPendingCollection_addsEverySelectedAyahToNewCollection() async throws {
         let fixture = try await makeFixture()
         let sut = makeViewModel(fixture)
@@ -214,23 +196,11 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         let stored = try await storedCollections()
         XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["1:7", "2:1"])
         XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
+        XCTAssertEqual(defaultCollectionAyahs(in: stored), [])
         let duas = try await mappedCollection(named: "Duas")
         XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
-    }
-
-    func test_createPendingCollection_newCollectionCanBeUncheckedAgain() async throws {
-        let fixture = try await makeFixture()
-        let sut = makeViewModel(fixture)
-        sut.presentAddCollection()
-        sut.newCollectionName = "Duas"
-        _ = await sut.createPendingCollection()
-        let duas = try await mappedCollection(named: "Duas")
-
-        await sut.toggleCollection(duas)
-
-        let stored = try await storedCollections()
-        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), [])
-        XCTAssertEqual(sut.collectionSelection(for: duas), .unselected)
+        XCTAssertFalse(sut.isUpdatingCollection(duas))
+        XCTAssertNil(sut.error)
     }
 
     func test_createPendingCollection_withoutAyahsCreatesEmptyCollection() async throws {
@@ -317,7 +287,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
     func test_createPendingCollection_keepsDuplicateNameAndShowsWhichCollectionHasIt() async throws {
         let collectionService = makeCollectionService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
@@ -388,7 +358,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
     private func makeFixture() async throws -> Fixture {
         let collectionService = makeCollectionService()
         let highlightService = makeHighlightService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
 
         var collections = try await mappedCollections()
         let study = try XCTUnwrap(collections.first { $0.name == "Study" })

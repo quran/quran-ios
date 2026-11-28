@@ -717,6 +717,10 @@
 // VoiceOver label for the Home button that reverses the surah and juz list order.
 // Metadata: Translated by AI; human review required.
 "home.sort-order.reverse" = "Sıralamayı ters çevir";
+// Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title.
+"home.suras" = "Sureler";
+// Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title.
+"home.juzs" = "Cüzler";
 
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";

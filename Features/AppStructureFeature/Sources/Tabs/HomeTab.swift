@@ -50,7 +50,7 @@ private final class HomeTabInteractor: TabInteractor {
 private final class HomeTabViewController: TabViewController {
     override func getTabBarItem() -> UITabBarItem {
         UITabBarItem(
-            title: "\(lAndroid("quran_sura")) / \(lAndroid("quran_juz2"))",
+            title: "\(l("home.suras")) / \(l("home.juzs"))",
             image: NoorSystemImage.book.uiImage,
             selectedImage: NoorSystemImage.bookFilled.uiImage
         )

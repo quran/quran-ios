@@ -52,8 +52,8 @@ final class HomeViewController: UIHostingController<HomeView> {
     }
 
     private func configureSegmentedControl() {
-        segmentedControl.insertSegment(withTitle: lAndroid("quran_sura"), at: 0, animated: false)
-        segmentedControl.insertSegment(withTitle: lAndroid("quran_juz2"), at: 1, animated: false)
+        segmentedControl.insertSegment(withTitle: l("home.suras"), at: 0, animated: false)
+        segmentedControl.insertSegment(withTitle: l("home.juzs"), at: 1, animated: false)
         segmentedControl.selectedSegmentIndex = viewModel.type.rawValue
         segmentedControl.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
         navigationItem.titleView = segmentedControl
@@ -104,9 +104,9 @@ final class HomeViewController: UIHostingController<HomeView> {
         let type = HomeViewType(rawValue: segmentedControl.selectedSegmentIndex) ?? .suras
         switch type {
         case .suras:
-            navigationItem.title = lAndroid("quran_sura")
+            navigationItem.title = l("home.suras")
         case .juzs:
-            navigationItem.title = lAndroid("quran_juz2")
+            navigationItem.title = l("home.juzs")
         }
         viewModel.type = type
     }

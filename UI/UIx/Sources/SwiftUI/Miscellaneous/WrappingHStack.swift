@@ -17,6 +17,9 @@ public struct WrappingHStack: Layout {
         /// The minimal size of the view.
         var minSize: CGSize
 
+        /// Each subview's unconstrained size, to tell which ones wrapped.
+        var idealSizes: [CGSize]
+
         /// The cached rows, with the input they were arranged from.
         var rows: (input: RowsInput, rows: [Row])?
     }
@@ -70,11 +73,12 @@ public struct WrappingHStack: Layout {
     public var fitContentWidth: Bool
 
     public func makeCache(subviews: Subviews) -> Cache {
-        Cache(minSize: minSize(subviews: subviews))
+        Cache(minSize: minSize(subviews: subviews), idealSizes: idealSizes(subviews: subviews))
     }
 
     public func updateCache(_ cache: inout Cache, subviews: Subviews) {
         cache.minSize = minSize(subviews: subviews)
+        cache.idealSizes = idealSizes(subviews: subviews)
         cache.rows = nil
     }
 
@@ -157,6 +161,8 @@ extension WrappingHStack {
         var alignmentOffset: CGFloat
         var firstTextBaseline: CGFloat?
         var lastTextBaseline: CGFloat?
+        /// Narrower and taller than its ideal size: it wrapped, so it takes a row of its own.
+        var wraps = false
     }
 
     /// Everything the rows depend on, so cached rows are reused only for the same input.
@@ -194,13 +200,15 @@ extension WrappingHStack {
             return []
         }
 
-        let items = subviews.map { subview in
+        let items = zip(subviews, cache.idealSizes).map { subview, ideal in
             let dimensions = subview.dimensions(in: proposal)
+            // A fixed-height proposal can keep a wrapped subview at its ideal height, which disables wrap detection.
             return Item(
                 size: CGSize(width: dimensions.width, height: dimensions.height),
                 alignmentOffset: dimensions[alignment.vertical],
                 firstTextBaseline: dimensions[explicit: .firstTextBaseline],
-                lastTextBaseline: dimensions[explicit: .lastTextBaseline]
+                lastTextBaseline: dimensions[explicit: .lastTextBaseline],
+                wraps: dimensions.width < ideal.width - 0.5 && dimensions.height > ideal.height + 0.5
             )
         }
 
@@ -220,8 +228,11 @@ extension WrappingHStack {
             }
 
             let size = items[index].size
+            // Empty items, like a format's empty leading or trailing text, stay on the row they're in.
+            let rowHasWrappedItem = currentRow.elements.contains { $0.item.wraps }
+            let separatesWrappedItem = size.width > 0 && (rowHasWrappedItem || (items[index].wraps && currentX > 0))
 
-            if currentX + size.width + spacing > proposal.width ?? .infinity,
+            if currentX + size.width + spacing > proposal.width ?? .infinity || separatesWrappedItem,
                !currentRow.elements.isEmpty
             {
                 currentRow.width = currentX
@@ -268,6 +279,10 @@ extension WrappingHStack {
         cache.rows = (input, rows)
 
         return rows
+    }
+
+    private func idealSizes(subviews: Subviews) -> [CGSize] {
+        subviews.map { $0.sizeThatFits(.unspecified) }
     }
 
     private func minSize(subviews: Subviews) -> CGSize {

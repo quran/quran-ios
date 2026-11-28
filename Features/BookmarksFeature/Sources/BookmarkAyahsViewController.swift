@@ -41,9 +41,29 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         }
 
         let label = UILabel()
-        label.attributedText = title.attributedString(ofSize: .body)
+        label.attributedText = Self.cappingFontSize(of: title.attributedString(ofSize: .body))
         label.accessibilityLabel = title.accessibilityText
         navigationItem.titleView = label
+    }
+
+    /// Stops the title growing past the largest non-accessibility size, like the system's navigation titles, so
+    /// accessibility sizes don't truncate it to the sura name. Scales every run alike to keep the sura font's proportions.
+    private static func cappingFontSize(of title: NSAttributedString) -> NSAttributedString {
+        let maxSize = UIFont.preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge)
+        ).pointSize
+        let scale = maxSize / UIFont.preferredFont(forTextStyle: .body).pointSize
+        guard scale < 1 else {
+            return title
+        }
+        let result = NSMutableAttributedString(attributedString: title)
+        result.enumerateAttribute(.font, in: NSRange(location: 0, length: result.length)) { value, range, _ in
+            if let font = value as? UIFont {
+                result.addAttribute(.font, value: font.withSize(font.pointSize * scale), range: range)
+            }
+        }
+        return result
     }
 
     private func configureDoneButton() {

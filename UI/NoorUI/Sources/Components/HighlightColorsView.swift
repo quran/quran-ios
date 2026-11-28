@@ -34,6 +34,7 @@ public struct HighlightColorsView: View {
     private let selectColor: (HighlightColor) -> Void
     private let removeAll: ((HighlightColor) -> Void)?
     @Environment(\.editMode) private var editMode
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var horizontalContentWidth: CGFloat = 0
     @State private var labelWidth: CGFloat = 0
     @ScaledMetric private var spacing = 8
@@ -44,42 +45,13 @@ public struct HighlightColorsView: View {
     public var body: some View {
         if !items.isEmpty {
             SingleAxisGeometryReader { width in
-                let tileWidth = max(0, (width - spacing * CGFloat(items.count - 1)) / CGFloat(items.count))
-                let contentWidth = max(0, tileWidth - inset * 2)
-                let horizontal = horizontalContentWidth > 0 && contentWidth >= horizontalContentWidth
-                let showsLabel = labelWidth > 0 && contentWidth >= labelWidth
-
-                return HStack(spacing: spacing) {
-                    ForEach(items) { item in
-                        tile(item) {
-                            Group {
-                                if horizontal {
-                                    horizontalContent(item)
-                                } else {
-                                    VStack(spacing: spacing * 0.75) {
-                                        countCircle(item, size: min(circleSize, contentWidth))
-                                        if showsLabel {
-                                            label(item)
-                                        }
-                                    }
-                                }
-                            }
-                            .frame(width: contentWidth)
-                            .padding(inset)
-                            .contentShape(Rectangle())
-                        }
-                        .background(Color(uiColor: .tertiarySystemGroupedBackground))
-                        .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityAddTraits(.isButton)
-                        .accessibilityLabel(item.color.localizedName)
-                        .accessibilityValue(NumberFormatter.shared.format(item.count))
-                        .accessibilityIdentifier("collections.color.\(item.color)")
-                        .modifier(DeleteAllAccessibilityAction(deleteAll: removeAllAction(for: item)))
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        accessibilityTiles(width: width)
+                    } else {
+                        compactTiles(width: width)
                     }
                 }
-                // Accept a narrower proposal when rotating back from landscape.
-                .frame(minWidth: 0, maxWidth: .infinity)
             }
             .overlay {
                 measurements
@@ -92,6 +64,76 @@ public struct HighlightColorsView: View {
             .listRowSeparator(.hidden)
         }
     }
+
+    /// One row of tiles that share the width, each shrinking its content to fit.
+    private func compactTiles(width: CGFloat) -> some View {
+        let tileWidth = max(0, (width - spacing * CGFloat(items.count - 1)) / CGFloat(items.count))
+        let contentWidth = max(0, tileWidth - inset * 2)
+        let horizontal = horizontalContentWidth > 0 && contentWidth >= horizontalContentWidth
+        let showsLabel = labelWidth > 0 && contentWidth >= labelWidth
+
+        return HStack(spacing: spacing) {
+            ForEach(items) { item in
+                tile(item) {
+                    Group {
+                        if horizontal {
+                            horizontalContent(item)
+                        } else {
+                            VStack(spacing: spacing * 0.75) {
+                                countCircle(item, size: min(circleSize, contentWidth))
+                                if showsLabel {
+                                    label(item)
+                                }
+                            }
+                        }
+                    }
+                    .frame(width: contentWidth)
+                    .padding(inset)
+                    .contentShape(Rectangle())
+                }
+                .modifier(TileStyle(item: item, cornerRadius: cornerRadius, deleteAll: removeAllAction(for: item)))
+            }
+        }
+        // Accept a narrower proposal when rotating back from landscape.
+        .frame(minWidth: 0, maxWidth: .infinity)
+    }
+
+    /// At accessibility sizes, side-by-side tiles leave no room for the dots, so each tile takes the full width.
+    /// The name goes beside the dot when it fits, and below it otherwise.
+    private func accessibilityTiles(width: CGFloat) -> some View {
+        let contentWidth = max(0, width - inset * 2)
+        let horizontal = horizontalContentWidth > 0 && contentWidth >= horizontalContentWidth
+        return VStack(spacing: spacing) {
+            ForEach(items) { item in
+                tile(item) {
+                    Group {
+                        if horizontal {
+                            horizontalContent(item)
+                        } else {
+                            VStack(alignment: .leading, spacing: spacing * 0.75) {
+                                countCircle(item, size: tileCircleSize)
+                                Text(item.color.localizedName)
+                                    .font(.body.weight(.semibold))
+                                    .foregroundColor(.label)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(inset)
+                    .contentShape(Rectangle())
+                }
+                .modifier(TileStyle(item: item, cornerRadius: cornerRadius, deleteAll: removeAllAction(for: item)))
+            }
+        }
+    }
+
+    /// The dot's size, which stops growing at accessibility sizes so the tiles keep room for the names.
+    private var tileCircleSize: CGFloat {
+        min(circleSize, maxAccessibilityCircleSize)
+    }
+
+    private let maxAccessibilityCircleSize: CGFloat = 64
 
     /// A tile that offers Delete All presents its own menu on long-press. The list row holds every tile, so a
     /// `contextMenu` on each would become one menu for the whole row, lifting all tiles and using the first one's menu.
@@ -127,7 +169,7 @@ public struct HighlightColorsView: View {
 
     private func horizontalContent(_ item: Item) -> some View {
         HStack(spacing: spacing) {
-            countCircle(item, size: circleSize)
+            countCircle(item, size: tileCircleSize)
             Text(item.color.localizedName)
                 .font(.body.weight(.semibold))
                 .foregroundColor(.label)
@@ -194,6 +236,25 @@ private struct TileMenuStyle: ViewModifier {
         } else {
             content.menuStyle(.borderlessButton)
         }
+    }
+}
+
+/// A tile's background and its single accessibility element.
+private struct TileStyle: ViewModifier {
+    let item: HighlightColorsView.Item
+    let cornerRadius: CGFloat
+    let deleteAll: (@MainActor () -> Void)?
+
+    func body(content: Content) -> some View {
+        content
+            .background(Color(uiColor: .tertiarySystemGroupedBackground))
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(item.color.localizedName)
+            .accessibilityValue(NumberFormatter.shared.format(item.count))
+            .accessibilityIdentifier("collections.color.\(item.color)")
+            .modifier(DeleteAllAccessibilityAction(deleteAll: deleteAll))
     }
 }
 

@@ -22,6 +22,8 @@ struct QuranComAccountCard: View {
     @ScaledMetric private var signInTopPadding = 4.0
     @ScaledMetric private var footnoteVerticalPadding = 12.0
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     let accountState: QuranComAccountState
     let status: SyncStatusSummary
     let openAccountAction: Action
@@ -94,25 +96,25 @@ struct QuranComAccountCard: View {
     private func authenticatedContent(profile: AccountProfile) -> some View {
         VStack(spacing: 0) {
             Button(action: openAccountAction) {
-                HStack(spacing: headerSpacing) {
-                    AccountAvatar(profile: profile, length: profileAvatarSize)
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(profile.name ?? profile.email ?? l("setting.quran_account.signed_in"))
-                            .font(.headline)
-                            .foregroundStyle(Color.label)
-
-                        if profile.name != nil, let email = profile.email {
-                            Text(email)
-                                .font(.subheadline)
-                                .foregroundStyle(Color.secondaryLabel)
-                                .lineLimit(1)
+                Group {
+                    // At accessibility sizes the avatar and chevron leave the name too narrow, so it goes below them.
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: headerSpacing) {
+                            HStack(spacing: headerSpacing) {
+                                AccountAvatar(profile: profile, length: min(profileAvatarSize, maxAccessibilityAvatarSize))
+                                Spacer(minLength: 0)
+                                chevron
+                            }
+                            profileText(profile)
+                        }
+                    } else {
+                        HStack(spacing: headerSpacing) {
+                            AccountAvatar(profile: profile, length: profileAvatarSize)
+                            profileText(profile)
+                            Spacer(minLength: 0)
+                            chevron
                         }
                     }
-
-                    Spacer(minLength: 0)
-
-                    chevron
                 }
                 .padding(cardPadding)
                 .contentShape(Rectangle())
@@ -134,37 +136,50 @@ struct QuranComAccountCard: View {
         }
     }
 
+    /// The largest the avatar grows at accessibility sizes, so it doesn't take the card's height from the text.
+    private let maxAccessibilityAvatarSize = 88.0
+
+    private func profileText(_ profile: AccountProfile) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(profile.name ?? profile.email ?? l("setting.quran_account.signed_in"))
+                .font(.headline)
+                .foregroundStyle(Color.label)
+
+            if profile.name != nil, let email = profile.email {
+                Text(email)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.secondaryLabel)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+            }
+        }
+    }
+
     /// Opens Account & Sync from anywhere on the row except the Sync now capsule. The navigation button sits
     /// behind the row and the row's text ignores hit testing, so taps fall through to it, while the capsule,
     /// drawn on top, keeps its own taps and never highlights the row, even while it's disabled.
     private var statusRow: some View {
-        HStack(spacing: headerSpacing) {
-            if let icon = status.icon {
-                SyncStatusIcon(icon: icon)
-                    .font(.title3)
-                    .frame(width: statusIconSize, height: statusIconSize)
-                    .allowsHitTesting(false)
+        Group {
+            // At accessibility sizes the icon, capsule, and chevron leave the status too narrow, so it stacks.
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: headerSpacing) {
+                    HStack(spacing: headerSpacing) {
+                        statusIcon
+                        Spacer(minLength: 0)
+                        chevron
+                            .allowsHitTesting(false)
+                    }
+                    statusText
+                    syncNowButton
+                }
+            } else {
+                HStack(spacing: headerSpacing) {
+                    statusIcon
+                    statusText
+                    syncNowButton
+                    chevron
+                        .allowsHitTesting(false)
+                }
             }
-
-            VStack(alignment: .leading, spacing: 0) {
-                Text(status.title)
-                    .font(.body)
-                    .foregroundStyle(titleColor)
-                Text(status.detail)
-                    .font(.footnote)
-                    .foregroundStyle(Color.secondaryLabel)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .allowsHitTesting(false)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityHint(l("sync.account.title"))
-            .accessibilityAction { openAccountAction() }
-
-            syncNowButton
-
-            chevron
-                .allowsHitTesting(false)
         }
         .padding(.horizontal, cardPadding)
         .padding(.top, rowVerticalPadding)
@@ -177,6 +192,32 @@ struct QuranComAccountCard: View {
             .buttonStyle(BackgroundHighlightingStyle())
             .accessibilityHidden(true)
         }
+    }
+
+    @ViewBuilder private var statusIcon: some View {
+        if let icon = status.icon {
+            SyncStatusIcon(icon: icon)
+                .font(.title3)
+                .frame(width: statusIconSize, height: statusIconSize)
+                .allowsHitTesting(false)
+        }
+    }
+
+    private var statusText: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(status.title)
+                .font(.body)
+                .foregroundStyle(titleColor)
+            Text(status.detail)
+                .font(.footnote)
+                .foregroundStyle(Color.secondaryLabel)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(l("sync.account.title"))
+        .accessibilityAction { openAccountAction() }
     }
 
     private var syncNowButton: some View {

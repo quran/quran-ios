@@ -90,6 +90,12 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         .fade
     }
 
+    /// Follows the window's interface style, which the theme sets: dark for Quiet or the Dark appearance, light for
+    /// the Light appearance, and the system's otherwise. On iOS 17 `.default` kept the old style after it changed.
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        traitCollection.userInterfaceStyle == .dark ? .lightContent : .darkContent
+    }
+
     override func loadView() {
         view = QuranView()
     }
@@ -127,6 +133,17 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             registerForTraitChanges(traits) { (self: Self, _: UITraitCollection) in
                 self.updateContentVerticalBarContent()
             }
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in
+                self.setNeedsStatusBarAppearanceUpdate()
+            }
+        }
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard #unavailable(iOS 17.0) else { return }
+        if traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle {
+            setNeedsStatusBarAppearanceUpdate()
         }
     }
 

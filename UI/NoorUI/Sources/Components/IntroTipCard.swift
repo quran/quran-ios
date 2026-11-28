@@ -21,19 +21,24 @@ public struct IntroTipCard: View {
     }
 
     public var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: contentSpacing) {
-            image.image
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Color.accentColor)
-                .accessibilityHidden(true)
-
-            Text(text)
-                .font(.subheadline)
-                .foregroundStyle(Color.label)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
-
-            closeButton
+        Group {
+            // At accessibility sizes the icon and close button leave the text too narrow, so the text goes below them.
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: contentSpacing) {
+                    HStack(alignment: .center, spacing: contentSpacing) {
+                        icon
+                        Spacer(minLength: 0)
+                        closeButton
+                    }
+                    textView
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: contentSpacing) {
+                    icon
+                    textView
+                    closeButton
+                }
+            }
         }
         .padding(containerPadding)
         .background(
@@ -42,9 +47,26 @@ public struct IntroTipCard: View {
         )
     }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private let image: NoorSystemImage
     private let text: String
     private let dismiss: () -> Void
+
+    private var icon: some View {
+        image.image
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Color.accentColor)
+            .accessibilityHidden(true)
+    }
+
+    private var textView: some View {
+        Text(text)
+            .font(.subheadline)
+            .foregroundStyle(Color.label)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
 
     private var closeButton: some View {
         Button(action: dismiss) {

@@ -22,8 +22,10 @@ final class ThemeSettingsController<V: View>: UIHostingController<V> {
             sheetPresentationController.prefersEdgeAttachedInCompactHeight = true
             sheetPresentationController.widthFollowsPreferredContentSizeWhenEdgeAttached = true
             sheetPresentationController.detents = [.medium(), .large()]
-            // At accessibility text sizes the content far outgrows the medium detent.
-            sheetPresentationController.selectedDetentIdentifier = Self.initialDetent(for: traitCollection.preferredContentSizeCategory)
+            // At accessibility text sizes the content far outgrows the medium detent. The sheet isn't in a window
+            // yet, so its presenter has the text size.
+            let traits = presentingViewController?.traitCollection ?? traitCollection
+            sheetPresentationController.selectedDetentIdentifier = Self.initialDetent(for: traits.preferredContentSizeCategory)
 
             // Keep the SwiftUI scroll view and the sheet's detent gesture independent.
             // UIKit otherwise adjusts the scroll view from _UISheetInteraction while

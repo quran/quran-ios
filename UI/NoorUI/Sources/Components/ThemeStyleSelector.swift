@@ -56,12 +56,15 @@ public struct ThemeStyleSelector: View {
         _selectedStyle = selectedStyle
     }
 
-    /// Grows with the text, but stops short of one tile per row on phones.
-    @ScaledMetric private var minimumTileWidth = 100.0
-    private let maximumMinimumTileWidth = 160.0
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private let minimumTileWidth = 100.0
+    /// Wider tiles keep the names readable at accessibility sizes, still two to a row on phones.
+    private let accessibilityMinimumTileWidth = 160.0
 
     var columns: [GridItem] {
-        [GridItem(.adaptive(minimum: min(minimumTileWidth, maximumMinimumTileWidth)))]
+        let minimum = dynamicTypeSize.isAccessibilitySize ? accessibilityMinimumTileWidth : minimumTileWidth
+        return [GridItem(.adaptive(minimum: minimum))]
     }
 
     let styles = ThemeStyle.styles

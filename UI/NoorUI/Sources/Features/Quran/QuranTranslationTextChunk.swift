@@ -43,7 +43,7 @@ public struct QuranTranslationTextChunk: View {
     public var body: some View {
         Text(string)
             .font(font)
-            .dynamicTypeSize(followingSystem: fontSize)
+            .translationDynamicTypeSize(fontSize)
             .textAlignment(follows: characterDirection)
             .padding(.top, firstChunk ? topPadding : 0)
             .readableInsetsPadding(.horizontal)

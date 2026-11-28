@@ -81,6 +81,20 @@ final class AudioBannerLayoutTests: XCTestCase {
         XCTAssertEqual(fittingSize(banner, .accessibility5).height, atMaximum)
     }
 
+    func test_bannerWidth_stopsGrowingWithItsText() {
+        let actions = AudioBannerActions(
+            play: {}, pause: {}, resume: {}, stop: {}, backward: {}, forward: {},
+            cancelDownloading: {}, reciters: {}, more: {}, setPlaybackRate: { _ in }
+        )
+        let banner = AudioBannerViewUI(state: .readyToPlay(reciter: "Husary"), actions: actions, options: AudioOptionsSummary())
+        let proposal = CGSize(width: 3000, height: 874)
+        func width(_ size: DynamicTypeSize) -> CGFloat {
+            UIHostingController(rootView: banner.environment(\.dynamicTypeSize, size)).sizeThatFits(in: proposal).width
+        }
+
+        XCTAssertEqual(width(.accessibility5), width(AudioControlMetrics.maximumBannerTextSize))
+    }
+
     // MARK: Private
 
     /// On first show, the old playing banner looped only at the largest size, so keep it in the list.

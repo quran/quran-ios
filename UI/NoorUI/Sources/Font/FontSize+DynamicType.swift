@@ -15,20 +15,34 @@ extension FontSize {
     /// moves it one step too, up to the accessibility sizes.
     func dynamicTypeSize(relativeTo systemSize: DynamicTypeSize) -> DynamicTypeSize {
         let sizes = DynamicTypeSize.allCases
-        guard let selected = sizes.firstIndex(of: dynamicTypeSize),
-              let system = sizes.firstIndex(of: systemSize),
-              let base = sizes.firstIndex(of: .large)
-        else {
-            return dynamicTypeSize
+        let index = dynamicTypeSize.index + systemSize.index - DynamicTypeSize.large.index
+        return sizes[min(max(index, 0), sizes.count - 1)]
+    }
+}
+
+private extension DynamicTypeSize {
+    var index: Int {
+        switch self {
+        case .xSmall: 0
+        case .small: 1
+        case .medium: 2
+        case .large: 3
+        case .xLarge: 4
+        case .xxLarge: 5
+        case .xxxLarge: 6
+        case .accessibility1: 7
+        case .accessibility2: 8
+        case .accessibility3: 9
+        case .accessibility4: 10
+        case .accessibility5: 11
+        @unknown default: 3
         }
-        let index = min(max(selected + system - base, sizes.startIndex), sizes.index(before: sizes.endIndex))
-        return sizes[index]
     }
 }
 
 extension View {
-    /// Sizes text with an in-app font size on top of the system text size.
-    public func dynamicTypeSize(followingSystem fontSize: FontSize) -> some View {
+    /// Sizes translation text with the in-app font size on top of the system text size.
+    public func translationDynamicTypeSize(_ fontSize: FontSize) -> some View {
         modifier(SystemRelativeDynamicTypeSize(fontSize: fontSize))
     }
 }

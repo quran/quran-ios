@@ -33,7 +33,7 @@ public struct QuranTranslationFootnoteChunk: View {
         Text(verbatim: marker.map { "\($0) \(text[chunk])" } ?? String(text[chunk]))
             .themedSecondaryForeground()
             .font(font)
-            .dynamicTypeSize(followingSystem: fontSize)
+            .translationDynamicTypeSize(fontSize)
             .textAlignment(follows: characterDirection)
             .padding(.top, marker == nil ? 0 : topPadding)
             .readableInsetsPadding(.horizontal)

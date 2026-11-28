@@ -40,6 +40,12 @@ struct AppBuilder {
             isAppIconAvailable: container.appIconService().isAvailable
         )
         appViewControllerReference.value = appViewController
+        #if QURAN_SYNC
+        appViewController.accountTabsReset = AccountTabsReset(
+            authenticationStateChanges: container.authenticationClient.authenticationStateChanges,
+            tabBarController: appViewController
+        )
+        #endif
         return appViewController
     }
 

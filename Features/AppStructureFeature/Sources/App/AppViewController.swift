@@ -57,6 +57,10 @@ class AppViewController: UITabBarController, UITabBarControllerDelegate, AppPres
 
     // MARK: Internal
 
+    #if QURAN_SYNC
+    var accountTabsReset: AccountTabsReset?
+    #endif
+
     override func viewDidLoad() {
         super.viewDidLoad()
         delegate = self

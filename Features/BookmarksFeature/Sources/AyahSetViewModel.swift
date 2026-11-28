@@ -45,6 +45,11 @@ final class AyahSetViewModel: ObservableObject {
         do {
             try await loadAyahTexts(for: content.ayahs)
             for try await content in dataSource.contentSequence() {
+                guard let content else {
+                    logger.info("Bookmarks: ayah set no longer exists")
+                    endDeletedDataSource()
+                    return
+                }
                 self.content = content
                 try await loadAyahTexts(for: content.ayahs)
             }
@@ -141,7 +146,7 @@ final class AyahSetViewModel: ObservableObject {
         }
         do {
             try await dataSource.delete()
-            dataSourceDeleted()
+            endDeletedDataSource()
         } catch {
             self.error = error
         }
@@ -154,6 +159,16 @@ final class AyahSetViewModel: ObservableObject {
     private let readingPreferences = ReadingPreferences.shared
     private let navigateToAyah: (AyahNumber) -> Void
     private let dataSourceDeleted: () -> Void
+    private var isDataSourceDeleted = false
+
+    /// Deleting here also makes the content sequence report the set gone, so only the first one ends the screen.
+    private func endDeletedDataSource() {
+        guard !isDataSourceDeleted else {
+            return
+        }
+        isDataSourceDeleted = true
+        dataSourceDeleted()
+    }
 
     private func loadAyahTexts(for ayahs: [AyahNumber]) async throws {
         guard !ayahs.isEmpty else {

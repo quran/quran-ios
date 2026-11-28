@@ -130,7 +130,7 @@ public struct HighlightColorsView: View {
 
     /// The dot's size, which stops growing at accessibility sizes so the tiles keep room for the names.
     private var tileCircleSize: CGFloat {
-        dynamicTypeSize.isAccessibilitySize ? min(circleSize, maxAccessibilityCircleSize) : circleSize
+        min(circleSize, maxAccessibilityCircleSize)
     }
 
     private let maxAccessibilityCircleSize: CGFloat = 64

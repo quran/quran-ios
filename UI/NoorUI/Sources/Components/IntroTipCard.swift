@@ -31,7 +31,10 @@ public struct IntroTipCard: View {
                         closeButton
                     }
                     textView
+                        // VoiceOver reads the tip before Close, as in the side-by-side layout.
+                        .accessibilitySortPriority(1)
                 }
+                .accessibilityElement(children: .contain)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: contentSpacing) {
                     icon

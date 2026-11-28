@@ -52,39 +52,48 @@ public struct HighlightColorPicker: View {
     @ScaledMetric private var dividerHeight = 24.0
     @ScaledMetric private var spacing = 8.0
     @ScaledMetric private var checkmarkSize = 17.0
-    @ScaledMetric private var minimumInlineCircleLength = 28.0
     @State private var removeWidth: CGFloat = 0
 
-    /// Keeps Remove beside the colors while each color still gets a reasonable slot, shrinking the circles to fit,
-    /// and otherwise moves it to its own line, so nothing is ever clipped.
+    /// Keeps Remove beside the colors while every color keeps a full tap area, and otherwise moves it to its own line,
+    /// so nothing is ever clipped.
     @ViewBuilder
     private func content(width: CGFloat) -> some View {
-        let count = CGFloat(HighlightColor.sortedColors.count)
-        let inlineSlot = (width - removeWidth - spacing * count) / count
-        if onRemove != nil, inlineSlot >= minimumInlineCircleLength {
-            HStack(spacing: spacing) {
-                colors(slot: inlineSlot)
+        let layout = HighlightColorPickerLayout(
+            width: width,
+            colorCount: HighlightColor.sortedColors.count,
+            removeWidth: onRemove == nil ? nil : removeWidth,
+            circleLength: circleLength,
+            spacing: spacing,
+            minimumTapLength: minimumTapLength
+        )
+        if layout.isRemoveInline {
+            HStack(spacing: 0) {
+                colors(layout)
                 removeButton(showsDivider: true)
+                    .transition(removeTransition)
             }
             .frame(maxWidth: .infinity)
         } else {
             VStack(spacing: spacing) {
-                colors(slot: (width - spacing * (count - 1)) / count)
+                colors(layout)
                 removeButton(showsDivider: false)
+                    .transition(removeTransition)
             }
             .frame(maxWidth: .infinity)
         }
     }
 
-    /// - Parameter slot: The most width each color can take.
-    private func colors(slot: CGFloat) -> some View {
-        let slot = max(0, slot)
-        return HStack(spacing: spacing) {
+    private var removeTransition: AnyTransition {
+        .opacity.combined(with: .move(edge: .trailing))
+    }
+
+    private func colors(_ layout: HighlightColorPickerLayout) -> some View {
+        // The tap areas touch; the gap between circles is inside them.
+        HStack(spacing: 0) {
             ForEach(HighlightColor.sortedColors, id: \.self) { color in
                 colorButton(
                     color: color,
-                    circleLength: min(circleLength, slot),
-                    tapWidth: min(max(minimumTapLength, circleLength), slot),
+                    layout: layout,
                     isSelected: selectedColor == color,
                     isPartiallySelected: partiallySelectedColors.contains(color),
                     accessibilityLabel: color.localizedName
@@ -114,7 +123,6 @@ public struct HighlightColorPicker: View {
                 .accessibilityLabel(l("ayah.menu.delete-highlight"))
             }
             .fixedSize()
-            .transition(.opacity.combined(with: .move(edge: .trailing)))
         }
     }
 
@@ -125,8 +133,7 @@ public struct HighlightColorPicker: View {
 
     private func colorButton(
         color: HighlightColor,
-        circleLength: CGFloat,
-        tapWidth: CGFloat,
+        layout: HighlightColorPickerLayout,
         isSelected: Bool,
         isPartiallySelected: Bool,
         accessibilityLabel: String
@@ -142,7 +149,7 @@ public struct HighlightColorPicker: View {
 
                 if isSelected {
                     NoorSystemImage.checkmark.image
-                        .font(.system(size: min(checkmarkSize, circleLength / 2), weight: .bold))
+                        .font(.system(size: min(checkmarkSize, layout.circleLength / 2), weight: .bold))
                         .foregroundStyle(selectionColor)
                 }
 
@@ -161,8 +168,8 @@ public struct HighlightColorPicker: View {
                         )
                 }
             }
-            .frame(width: circleLength, height: circleLength)
-            .frame(width: tapWidth, height: max(minimumTapLength, circleLength))
+            .frame(width: layout.circleLength, height: layout.circleLength)
+            .frame(width: layout.slotWidth, height: layout.tapHeight)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

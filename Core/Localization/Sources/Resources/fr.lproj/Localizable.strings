@@ -652,6 +652,9 @@
 "notes.editor.edited" = "Modifiée %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Supprimer la note";
+"notes.editor.discard.title" = "Abandonner les modifications ?";
+"notes.editor.discard.confirm" = "Abandonner";
+"notes.editor.discard.keep-editing" = "Continuer à modifier";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "VOTRE NOTE";
 // Metadata: Translated by ChatGPT; human review required.

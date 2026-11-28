@@ -52,13 +52,14 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     func presentationControllerDidAttemptToDismiss(_ presentationController: UIPresentationController) {
-        done()
+        cancel()
     }
 
     // MARK: Private
 
     private let viewModel: NoteEditorViewModel
     private var cancellables: Set<AnyCancellable> = []
+    private var cancelButton: UIBarButtonItem?
 
     private func observeTextLengthLimitErrors() {
         viewModel.$textLengthLimitError
@@ -70,11 +71,15 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     private func setNote(_ note: EditableNote) {
+        var delete: (@MainActor @Sendable () async -> Void)?
+        if viewModel.canDeleteNote {
+            delete = { [weak self] in await self?.delete() }
+        }
         let noteEditor = NoteEditorView(
             note: note,
             showsColors: viewModel.showsColors,
             done: { [weak self] in self?.done() },
-            delete: { [weak self] in await self?.delete() }
+            delete: delete
         )
         let viewController = UIHostingController(rootView: noteEditor)
         let navigationController = buildNavigationController(rootViewController: viewController, note: note)
@@ -85,6 +90,10 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         let doneButton = NavigationBarButton.done { [weak self] in
             self?.done()
         }
+        let cancelButton = NavigationBarButton.cancel { [weak self] in
+            self?.cancel()
+        }
+        self.cancelButton = cancelButton
 
         let title: MultipartText = "\(ayahRanges: note.ayahRanges)"
         let titleLabel = UILabel()
@@ -94,6 +103,7 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
 
         rootViewController.navigationItem.largeTitleDisplayMode = .never
         rootViewController.navigationItem.titleView = titleLabel
+        rootViewController.navigationItem.leftBarButtonItem = cancelButton
         rootViewController.navigationItem.rightBarButtonItem = doneButton
 
         let navigationController = UINavigationController(rootViewController: rootViewController)
@@ -118,6 +128,16 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
 
         Task {
             await viewModel.commitEditsAndExit(dismissOnSave: true)
+        }
+    }
+
+    private func cancel() {
+        guard !viewModel.cancel(), let cancelButton else {
+            return
+        }
+        logger.info("NoteEditor: confirm discarding changes")
+        confirmDiscardNoteChanges(sourceItem: cancelButton) { [weak self] in
+            self?.viewModel.discardChangesAndExit()
         }
     }
 

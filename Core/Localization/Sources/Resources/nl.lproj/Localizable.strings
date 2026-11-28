@@ -569,6 +569,9 @@
 "notes.editor.edited" = "Bewerkt %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Notitie verwijderen";
+"notes.editor.discard.title" = "Wijzigingen weggooien?";
+"notes.editor.discard.confirm" = "Weggooien";
+"notes.editor.discard.keep-editing" = "Doorgaan met wijzigen";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "JOUW NOTITIE";
 // Metadata: Translated by ChatGPT; human review required.

@@ -17,22 +17,8 @@ import XCTest
 @testable import NoteEditorFeature
 
 @MainActor
-final class NoteEditorViewModelTests: XCTestCase {
+final class NoteEditorViewModelTests: NoteEditorTestCase {
     #if QURAN_SYNC
-    private let database = MobileSyncTestDatabase.shared
-
-    override func setUp() async throws {
-        try await super.setUp()
-        try await database.reset()
-        SyncSignInNudgePreferences.shared.reset()
-    }
-
-    override func tearDown() async throws {
-        SyncSignInNudgePreferences.shared.reset()
-        try await database.reset()
-        try await super.tearDown()
-    }
-
     func test_newNoteSave_showsSignInToastWhenSignedOut() async throws {
         let sut = makeSyncSUT(mode: .create(verses: [ayah(1)]))
         let editableNote = try await sut.viewModel.fetchNote()
@@ -113,7 +99,6 @@ final class NoteEditorViewModelTests: XCTestCase {
         let didSave = await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
 
         XCTAssertFalse(sut.viewModel.canDismissNote)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertFalse(didSave)
         let notes = try await storedNotes()
         XCTAssertTrue(notes.isEmpty)
@@ -148,7 +133,6 @@ final class NoteEditorViewModelTests: XCTestCase {
         let didFinish = await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
 
         XCTAssertTrue(sut.viewModel.canDismissNote)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertTrue(didFinish)
         let notes = try await storedNotes()
         XCTAssertTrue(notes.isEmpty)
@@ -205,7 +189,7 @@ final class NoteEditorViewModelTests: XCTestCase {
         XCTAssertEqual(notes.map(\.text), ["Stored note"])
     }
 
-    func test_allowsInteractiveDismissal_onlyWhenNothingNeedsSavingInSync() async throws {
+    func test_allowsInteractiveDismissal_onlyWithoutUnsavedChangesInSync() async throws {
         let empty = makeSyncSUT(mode: .create(verses: [ayah(1)]))
         _ = try await empty.viewModel.fetchNote()
         XCTAssertTrue(empty.viewModel.allowsInteractiveDismissal)
@@ -232,7 +216,6 @@ final class NoteEditorViewModelTests: XCTestCase {
 
         XCTAssertTrue(didSave)
         XCTAssertTrue(sut.viewModel.canDismissNote)
-        XCTAssertTrue(sut.viewModel.shouldAutoSaveOnDismiss)
         let notes = try await storedNotes()
         XCTAssertEqual(notes.map(\.text), ["Updated note"])
         XCTAssertFalse(sut.listener.didDismiss)
@@ -247,7 +230,6 @@ final class NoteEditorViewModelTests: XCTestCase {
         let notes = try await storedNotes()
 
         XCTAssertTrue(didFinish)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertEqual(notes, [note])
         XCTAssertTrue(sut.analytics.events.isEmpty)
         XCTAssertTrue(sut.listener.didDismiss)
@@ -342,7 +324,6 @@ final class NoteEditorViewModelTests: XCTestCase {
         let didSave = await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
 
         XCTAssertFalse(sut.viewModel.canDismissNote)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertFalse(didSave)
         XCTAssertTrue(sut.noteService.setNoteCalls.isEmpty)
         XCTAssertFalse(sut.listener.didDismiss)
@@ -371,7 +352,6 @@ final class NoteEditorViewModelTests: XCTestCase {
         let didFinish = await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
 
         XCTAssertTrue(sut.viewModel.canDismissNote)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertTrue(didFinish)
         XCTAssertEqual(sut.noteService.setNoteCalls, [
             .init(note: "", verses: [ayah(1), ayah(2)], color: .green),
@@ -414,7 +394,6 @@ final class NoteEditorViewModelTests: XCTestCase {
 
         XCTAssertTrue(didSave)
         XCTAssertTrue(sut.viewModel.canDismissNote)
-        XCTAssertTrue(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertEqual(sut.noteService.setNoteCalls.count, 1)
         XCTAssertFalse(sut.listener.didDismiss)
     }
@@ -426,12 +405,11 @@ final class NoteEditorViewModelTests: XCTestCase {
         let didFinish = await sut.viewModel.commitEditsAndExit(dismissOnSave: true)
 
         XCTAssertTrue(didFinish)
-        XCTAssertFalse(sut.viewModel.shouldAutoSaveOnDismiss)
         XCTAssertTrue(sut.noteService.setNoteCalls.isEmpty)
         XCTAssertTrue(sut.listener.didDismiss)
     }
 
-    func test_allowsInteractiveDismissal_onlyWhenNothingNeedsSavingInLegacy() async throws {
+    func test_allowsInteractiveDismissal_onlyWithoutUnsavedChangesInLegacy() async throws {
         let sut = makeLegacySUT(noteBody: "Stored note")
         let editableNote = try await sut.viewModel.fetchNote()
         XCTAssertTrue(sut.viewModel.allowsInteractiveDismissal)
@@ -464,149 +442,4 @@ final class NoteEditorViewModelTests: XCTestCase {
         XCTAssertEqual(note.endAyah, ayah(3))
     }
     #endif
-
-    private static let quran = Quran.hafsMadani1405
-
-    private static func ayah(_ number: Int) -> AyahNumber {
-        AyahNumber(quran: quran, sura: 1, ayah: number)!
-    }
-
-    private func ayah(_ number: Int) -> AyahNumber {
-        Self.ayah(number)
-    }
-
-    #if QURAN_SYNC
-    private func makeSyncSUT(
-        mode: NoteEditorMode
-    ) -> (
-        viewModel: NoteEditorViewModel,
-        noteService: MobileSyncNoteService,
-        analytics: AnalyticsLibrarySpy,
-        listener: ListenerSpy,
-        toasts: ToastSpy
-    ) {
-        let noteService = MobileSyncNoteService(quranDataService: database.quranDataService)
-        let analytics = AnalyticsLibrarySpy()
-        let listener = ListenerSpy()
-        let toasts = ToastSpy()
-        let viewModel = NoteEditorViewModel(
-            noteService: noteService,
-            analytics: analytics,
-            mode: mode,
-            textService: textService,
-            signInNudge: makeSignInNudge(),
-            showToast: { toasts.shown.append($0) }
-        )
-        viewModel.listener = listener
-        return (viewModel, noteService, analytics, listener, toasts)
-    }
-
-    private func makeSignInNudge() -> SyncSignInNudge {
-        SyncSignInNudge(
-            authenticationClient: AuthenticationClientFake(),
-            analytics: AnalyticsLibrarySpy(),
-            time: SystemTimeFake(),
-            signInViewControllers: { [] }
-        )
-    }
-
-    private func syncedNote(
-        localId: String = "note-1",
-        body: String,
-        verses: Set<AyahNumber>? = nil,
-        modifiedDate: Date = Date(timeIntervalSince1970: 1)
-    ) -> Note {
-        Note(
-            id: localId,
-            text: body,
-            verses: verses ?? [ayah(1), ayah(2)],
-            modifiedDate: modifiedDate
-        )
-    }
-
-    private func createStoredNote(
-        body: String,
-        startAyah: AyahNumber? = nil,
-        endAyah: AyahNumber? = nil
-    ) async throws -> Note {
-        let service = MobileSyncNoteService(quranDataService: database.quranDataService)
-        try await service.createNote(
-            body: body,
-            startAyah: startAyah ?? ayah(1),
-            endAyah: endAyah ?? ayah(2)
-        )
-        let notes = try await storedNotes()
-        return try XCTUnwrap(notes.first)
-    }
-
-    private func storedNotes() async throws -> [Note] {
-        let service = MobileSyncNoteService(quranDataService: database.quranDataService)
-        var iterator = service.notesSequence(quran: Self.quran).makeAsyncIterator()
-        return try await iterator.next() ?? []
-    }
-    #else
-    private func makeLegacySUT(
-        noteBody: String,
-        color: HighlightColor = .pink,
-        modifiedDate: Date = Date(timeIntervalSince1970: 1)
-    ) -> (viewModel: NoteEditorViewModel, noteService: LegacyNoteServiceFake, listener: ListenerSpy) {
-        let noteService = LegacyNoteServiceFake()
-        let listener = ListenerSpy()
-        let note = Note(
-            verses: [ayah(2), ayah(1)],
-            modifiedDate: modifiedDate,
-            text: noteBody,
-            color: color
-        )
-        let viewModel = NoteEditorViewModel(
-            noteService: noteService,
-            note: note,
-            textService: textService
-        )
-        viewModel.listener = listener
-        return (viewModel, noteService, listener)
-    }
-    #endif
-
-    private var textService: QuranTextDataService {
-        QuranTextDataService(
-            databasesURL: URL(fileURLWithPath: "/tmp/unavailable-translations-database"),
-            quranFileURL: QuranResources.quranUthmaniV2Database
-        )
-    }
 }
-
-#if QURAN_SYNC
-private final class ToastSpy {
-    var shown: [Toast] = []
-}
-#endif
-
-private final class ListenerSpy: NoteEditorListener {
-    var didDismiss = false
-
-    func dismissNoteEditor() {
-        didDismiss = true
-    }
-}
-
-#if !QURAN_SYNC
-private final class LegacyNoteServiceFake: NoteEditorLegacyServicing {
-    struct SetNoteCall: Equatable {
-        let note: String
-        let verses: [AyahNumber]
-        let color: HighlightColor
-    }
-
-    private(set) var setNoteCalls: [SetNoteCall] = []
-    private(set) var removedVerses: [[AyahNumber]] = []
-
-    func setNote(_ note: String, verses: [AyahNumber], color: HighlightColor) async throws {
-        setNoteCalls.append(.init(note: note, verses: verses, color: color))
-    }
-
-    func removeNotes(with verses: [AyahNumber]) async throws {
-        removedVerses.append(verses.sorted())
-    }
-}
-#endif

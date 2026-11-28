@@ -107,13 +107,27 @@ final class NoteEditorViewModel {
         !hasChanges || !hasNoteText || canSubmitNote
     }
 
-    var shouldAutoSaveOnDismiss: Bool {
-        canSubmitNote && hasChanges
+    /// Text differs from the stored note, or anything typed into a new one. Legacy notes count a new color too.
+    var hasUnsavedChanges: Bool {
+        hasChanges
     }
 
-    /// Unsaved text blocks swipe-to-dismiss so the save runs on screen and a rejected save can't lose the text.
+    /// Unsaved changes block swipe-to-dismiss so the swipe asks to discard them, like Cancel.
     var allowsInteractiveDismissal: Bool {
-        canDismissNote && !shouldAutoSaveOnDismiss
+        !hasChanges
+    }
+
+    /// Only a saved note can be deleted; a new one is backed out of with Cancel.
+    var canDeleteNote: Bool {
+        #if QURAN_SYNC
+        if case .edit = mode {
+            return true
+        }
+        return false
+        #else
+        // Opening the editor on plain verses highlights them first, so a legacy note without text is new.
+        return !(note.text ?? "").isEmpty
+        #endif
     }
 
     func fetchNote() async throws -> EditableNote {
@@ -204,6 +218,23 @@ final class NoteEditorViewModel {
             crasher.recordError(error, reason: "Failed to set note")
             return false
         }
+    }
+
+    /// Closes without saving when nothing changed. Returns false when the changes need a discard confirmation.
+    @discardableResult
+    func cancel() -> Bool {
+        logger.info("NoteEditor: cancel tapped")
+        guard !hasChanges else {
+            return false
+        }
+        listener?.dismissNoteEditor()
+        return true
+    }
+
+    /// Closes without saving the edits, leaving the stored note as it was.
+    func discardChangesAndExit() {
+        logger.info("NoteEditor: discard changes")
+        listener?.dismissNoteEditor()
     }
 
     func forceDelete() async {

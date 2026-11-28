@@ -33,6 +33,11 @@ public enum NavigationBarButton {
         button(systemItem: .close, tintColor: .label, action: action)
     }
 
+    /// Backs out of an editing flow without committing it, opposite Done.
+    public static func cancel(action: @escaping @MainActor @Sendable () -> Void) -> UIBarButtonItem {
+        button(systemItem: .cancel, tintColor: .label, action: action)
+    }
+
     public static func add(
         accessibilityLabel: String,
         action: @escaping @MainActor @Sendable () -> Void

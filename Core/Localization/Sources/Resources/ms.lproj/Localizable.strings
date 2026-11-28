@@ -635,6 +635,9 @@
 "notes.editor.edited" = "Disunting %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Padam nota";
+"notes.editor.discard.title" = "Buang perubahan?";
+"notes.editor.discard.confirm" = "Buang";
+"notes.editor.discard.keep-editing" = "Teruskan mengedit";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "NOTA ANDA";
 // Metadata: Translated by ChatGPT; human review required.

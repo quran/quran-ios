@@ -566,6 +566,9 @@
 "notes.editor.edited" = "Đã chỉnh sửa %@";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Xóa ghi chú";
+"notes.editor.discard.title" = "Loại bỏ các thay đổi?";
+"notes.editor.discard.confirm" = "Loại bỏ";
+"notes.editor.discard.keep-editing" = "Tiếp tục sửa";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "GHI CHÚ CỦA BẠN";
 // Metadata: Translated by ChatGPT; human review required.

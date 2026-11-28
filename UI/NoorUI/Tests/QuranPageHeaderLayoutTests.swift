@@ -142,6 +142,13 @@ final class QuranPageHeaderLayoutTests: XCTestCase {
         }
     }
 
+    /// The header sits under the reader's bars, so it must not outgrow them at accessibility sizes.
+    func test_header_stopsGrowingPastThePageChromeTextSize() {
+        let maximum = ContentDimension.maximumPageChromeTextSize
+        XCTAssertGreaterThan(headerHeight(width: 1000, maximum), headerHeight(width: 1000, .large))
+        XCTAssertEqual(headerHeight(width: 1000, .accessibility5), headerHeight(width: 1000, maximum), accuracy: 0.5)
+    }
+
     // MARK: Private
 
     private let suras = Quran.hafsMadani1405.pages[603].suras

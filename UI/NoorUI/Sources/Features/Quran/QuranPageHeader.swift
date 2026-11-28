@@ -25,6 +25,7 @@ public struct QuranPageHeader: View {
 
     public var body: some View {
         textRow
+            .dynamicTypeSize(...ContentDimension.maximumPageChromeTextSize)
             .readableInsetsPadding(readableInsetEdges)
             .padding(.bottom, ContentDimension.interSpacing)
     }

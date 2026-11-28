@@ -22,6 +22,7 @@ public struct QuranPageFooter: View {
             Text(page)
             Spacer()
         }
+        .dynamicTypeSize(...ContentDimension.maximumPageChromeTextSize)
         .padding(.top, ContentDimension.interSpacing)
         .readableInsetsPadding(readableInsetEdges)
     }

@@ -57,7 +57,6 @@ public struct AudioBannerViewUI: View {
     private let state: AudioBannerState
     private let actions: AudioBannerActions
     private let options: AudioOptionsSummary
-    @ScaledMetric private var maxWidth = 500
 
     public init(state: AudioBannerState, actions: AudioBannerActions, options: AudioOptionsSummary) {
         self.state = state
@@ -66,6 +65,19 @@ public struct AudioBannerViewUI: View {
     }
 
     public var body: some View {
+        // Capped outside the content, so its scaled width and corner radius follow the capped size too.
+        AudioBannerContent(state: state, actions: actions, options: options)
+            .dynamicTypeSize(...AudioControlMetrics.maximumBannerTextSize)
+    }
+}
+
+private struct AudioBannerContent: View {
+    let state: AudioBannerState
+    let actions: AudioBannerActions
+    let options: AudioOptionsSummary
+    @ScaledMetric private var maxWidth = 500
+
+    var body: some View {
         ZStack {
             switch state {
             case .playing(let paused, let rate):

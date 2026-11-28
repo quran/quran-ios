@@ -33,7 +33,7 @@ public struct QuranArabicText: View {
             quranFont: quranFont,
             fontOverrides: ayahMarkerFontOverrides
         )
-        .dynamicTypeSize(fontSize.dynamicTypeSize)
+        .readerDynamicTypeSize(fontSize)
         .textAlignment(follows: .rightToLeft)
         .padding(.bottom, bottomPadding)
         .readableInsetsPadding(.horizontal)

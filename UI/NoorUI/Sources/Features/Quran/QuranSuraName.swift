@@ -30,16 +30,27 @@ public struct QuranSuraName: View {
             NoorImage.suraHeader.image.resizable()
                 .aspectRatio(contentMode: .fit)
                 .overlay {
-                    let name: MultipartText = "\(sura: sura, nameStyle: .decorated)"
-                    name.view(ofSize: .title3, alignment: .center, allowsWrapping: false)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.3)
+                    QuranSuraBannerName(sura: sura)
                 }
             QuranTextView(besmAllah, quranFont: quranFont)
-                .dynamicTypeSize(besmAllahFontSize.dynamicTypeSize)
+                .readerDynamicTypeSize(besmAllahFontSize)
         }
         .padding(.bottom, bottomPadding)
         .padding(.top, topPadding)
         .readableInsetsPadding(.horizontal)
+    }
+}
+
+/// The sura name inside the banner frame.
+struct QuranSuraBannerName: View {
+    let sura: Sura
+
+    var body: some View {
+        let name: MultipartText = "\(sura: sura, nameStyle: .decorated)"
+        name.view(ofSize: .title3, alignment: .center, allowsWrapping: false)
+            .lineLimit(1)
+            .minimumScaleFactor(0.3)
+            // The frame follows the page width, not the text, so the name stops growing where the page header does.
+            .dynamicTypeSize(...ContentDimension.maximumPageChromeTextSize)
     }
 }

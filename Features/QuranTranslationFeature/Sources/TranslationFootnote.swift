@@ -38,7 +38,7 @@ struct TranslationFootnote: View, Identifiable {
             ScrollView {
                 Text(text)
                     .font(translation.textFont)
-                    .dynamicTypeSize(translationFontSize.dynamicTypeSize)
+                    .readerDynamicTypeSize(translationFontSize)
                     .padding()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

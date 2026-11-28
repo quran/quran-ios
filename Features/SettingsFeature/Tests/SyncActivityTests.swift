@@ -299,6 +299,14 @@ final class SyncActivityTests: XCTestCase {
         XCTAssertTrue(SyncStatusSummary(activity, style: .card).hasHeldItems)
     }
 
+    /// Reviewing instead of signing out lists everything sign-out deletes, Favorites included.
+    func test_listedHeldItems_includesUnlinkedFavorites_whenShowingEvery() {
+        let activity = SyncActivity(status: .syncing, heldItems: unlinkedFavorites())
+
+        XCTAssertEqual(activity.listedHeldItems(showsEvery: true), unlinkedFavorites())
+        XCTAssertEqual(activity.listedHeldItems(showsEvery: false), [])
+    }
+
     func test_cardSummary_saysWhatSyncs_whileSyncing() {
         let summary = SyncStatusSummary(SyncActivity(status: .syncing), style: .card)
 

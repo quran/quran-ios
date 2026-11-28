@@ -14,8 +14,9 @@ import VLogging
 final class SyncActivityViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    init(quranDataService: MobileSyncDataService, editor: HeldItemEditor) {
+    init(quranDataService: MobileSyncDataService, showsEveryHeldItem: Bool, editor: HeldItemEditor) {
         self.quranDataService = quranDataService
+        self.showsEveryHeldItem = showsEveryHeldItem
         self.editor = editor
     }
 
@@ -23,12 +24,14 @@ final class SyncActivityViewModel: ObservableObject {
 
     /// Fixes the held items.
     let editor: HeldItemEditor
+    /// Whether the list shows every held item, as the sign-out warning counted them, rather than the shown ones.
+    let showsEveryHeldItem: Bool
 
     @Published private(set) var activity = SyncActivity()
     @Published private(set) var lookup = HeldItemLookup()
 
     var heldRows: [HeldItemRow] {
-        HeldItemRow.rows(for: activity.shownHeldItems, lookup: lookup)
+        HeldItemRow.rows(for: activity.listedHeldItems(showsEvery: showsEveryHeldItem), lookup: lookup)
     }
 
     /// Every run MobileSync keeps, the newest first.

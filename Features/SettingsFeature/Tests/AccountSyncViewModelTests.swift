@@ -8,6 +8,7 @@ import Foundation
 import Localization
 import MobileSync
 import MobileSyncTestSupport
+import SwiftUI
 import UIKit
 import XCTest
 @testable import SettingsFeature
@@ -100,6 +101,21 @@ final class AccountSyncViewModelTests: XCTestCase {
 
         XCTAssertEqual(navigationController.viewControllers.count, 2)
         XCTAssertEqual(navigationController.topViewController?.title, l("sync.activity.title"))
+    }
+
+    /// After Review from the sign-out warning, Show all lists every held item the warning counted.
+    func test_showActivity_listsEveryHeldItem_afterReviewingInsteadOfSigningOut() throws {
+        let navigationController = UINavigationController(rootViewController: UIViewController())
+        let sut = makeSUT(client: signedInClient(email: "user@example.com"), navigationController: navigationController)
+        sut.showActivity()
+        let shown = try XCTUnwrap(navigationController.topViewController as? UIHostingController<SyncActivityView>)
+        XCTAssertFalse(shown.rootView.viewModel.showsEveryHeldItem)
+
+        sut.reviewUnsyncedItems()
+        sut.showActivity()
+
+        let every = try XCTUnwrap(navigationController.topViewController as? UIHostingController<SyncActivityView>)
+        XCTAssertTrue(every.rootView.viewModel.showsEveryHeldItem)
     }
 
     /// The test database has no signed-in session, so MobileSync fetches nothing; the refresh still runs to its end.

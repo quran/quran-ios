@@ -87,6 +87,12 @@ struct SyncActivity: Equatable {
         return heldItems.filter { $0.reason != .notYetLinked && $0.waitingOn?.reason != .notYetLinked }
     }
 
+    /// The held items a Not syncing list shows: every one when `showsEvery`, as the sign-out warning counts them,
+    /// otherwise the ``shownHeldItems``.
+    func listedHeldItems(showsEvery: Bool) -> [MobileSyncHeldItem] {
+        showsEvery ? heldItems : shownHeldItems
+    }
+
     /// Every held item the user can fix: the ones that don't just wait on another held item. Sign-out deletes them,
     /// so its warning counts these.
     var blockingItems: [MobileSyncHeldItem] {

@@ -71,7 +71,7 @@ final class AccountSyncViewModel: ObservableObject {
     }
 
     var heldRows: [HeldItemRow] {
-        HeldItemRow.rows(for: showsEveryHeldItem ? activity.heldItems : activity.shownHeldItems, lookup: lookup)
+        HeldItemRow.rows(for: activity.listedHeldItems(showsEvery: showsEveryHeldItem), lookup: lookup)
     }
 
     var recentRuns: [SyncRunRow] {
@@ -96,7 +96,7 @@ final class AccountSyncViewModel: ObservableObject {
     func showActivity() {
         logger.info("Account & Sync: show Sync activity")
         navigationController?.pushViewController(
-            syncActivityBuilder.build(navigationController: navigationController),
+            syncActivityBuilder.build(navigationController: navigationController, showsEveryHeldItem: showsEveryHeldItem),
             animated: true
         )
     }

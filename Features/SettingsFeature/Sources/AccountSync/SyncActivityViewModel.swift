@@ -28,7 +28,7 @@ final class SyncActivityViewModel: ObservableObject {
     @Published private(set) var lookup = HeldItemLookup()
 
     var heldRows: [HeldItemRow] {
-        HeldItemRow.rows(for: activity.heldItems, lookup: lookup)
+        HeldItemRow.rows(for: activity.shownHeldItems, lookup: lookup)
     }
 
     /// Every run MobileSync keeps, the newest first.

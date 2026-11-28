@@ -68,7 +68,7 @@ final class AccountSyncViewModel: ObservableObject {
     }
 
     var heldRows: [HeldItemRow] {
-        HeldItemRow.rows(for: activity.heldItems, lookup: lookup)
+        HeldItemRow.rows(for: activity.shownHeldItems, lookup: lookup)
     }
 
     var recentRuns: [SyncRunRow] {

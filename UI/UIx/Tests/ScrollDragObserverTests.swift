@@ -112,6 +112,30 @@ final class ScrollDragObserverTests: XCTestCase {
         XCTAssertEqual(drags, 0)
     }
 
+    func test_dragEndRunsEndActionOnceTheScrollSettles() throws {
+        var ends = 0
+        let host = host(
+            ScrollView {
+                Color.clear.frame(height: 2000)
+            }
+            .onScrollDragEnded { ends += 1 }
+        )
+        defer { host.window.isHidden = true }
+        let observer = try XCTUnwrap(host.content.findSubview(ofType: ScrollDragObserverView.self))
+
+        // An end without a drag that could scroll, such as after a programmatic scroll, is ignored.
+        observer.panGestureChanged(PanGesture(state: .ended))
+        drainMainQueue()
+        XCTAssertEqual(ends, 0)
+
+        observer.panGestureChanged(PanGesture(state: .began))
+        observer.panGestureChanged(PanGesture(state: .ended))
+        XCTAssertEqual(ends, 0)
+        drainMainQueue()
+
+        XCTAssertEqual(ends, 1)
+    }
+
     func test_observesModifiedScrollViewInsteadOfAnEarlierHorizontalOne() throws {
         let host = host(
             VStack(spacing: 0) {

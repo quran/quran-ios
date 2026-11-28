@@ -33,10 +33,12 @@ public final class ContentTranslationViewModel: ObservableObject {
     public init(
         localTranslationsRetriever: LocalTranslationsRetriever,
         dataService: QuranTextDataService,
-        overlayService: VerseOverlayService
+        overlayService: VerseOverlayService,
+        readerPositions: TranslationReaderPositions
     ) {
         self.dataService = dataService
         self.overlayService = overlayService
+        self.readerPositions = readerPositions
         self.localTranslationsRetriever = localTranslationsRetriever
         reading = ReadingPreferences.shared.reading
         arabicFontSize = fontSizePreferences.arabicFontSize
@@ -163,6 +165,14 @@ public final class ContentTranslationViewModel: ObservableObject {
     @Published var footnote: TranslationFootnote?
 
     @Published var scrollToItem: TranslationItemId?
+
+    /// The reader's verse for rebuilt content to scroll back to, once it loads.
+    @Published private(set) var readerVerseToRestore: AyahNumber?
+
+    /// The verse at the top of the page after the reader scrolled it.
+    var readerVerse: AyahNumber? {
+        page.flatMap(readerPositions.verse(on:))
+    }
 
     var translations: [Translation] {
         loadedContent.translations
@@ -346,6 +356,23 @@ public final class ContentTranslationViewModel: ObservableObject {
         }
     }
 
+    /// The reader's scroll came to rest; remember the verse at the top of the page.
+    func onReaderScrollEnded() {
+        guard let page else {
+            return
+        }
+        let itemIds = Set(items(quranFont: reading.quranFont).map(\.id))
+        let topItem = tracker.itemsFromVisibleTop { itemIds.contains($0) }
+            // A separator ends the verse above it; the reader is at the verse below.
+            .first { !$0.isSeparator }
+        // The page header has no verse: the reader is back at the top.
+        readerPositions.setVerse(topItem?.ayah, on: page)
+    }
+
+    func onReaderVerseRestored() {
+        readerVerseToRestore = nil
+    }
+
     func openURL(_ url: TranslationURL) {
         switch url {
         case .footnote(let translationId, let sura, let ayah, let footnoteIndex):
@@ -365,11 +392,16 @@ public final class ContentTranslationViewModel: ObservableObject {
         translations: [Translation],
         verseTexts: [AyahNumber: VerseText]
     ) {
+        let isFirstContent = loadedContent.verses.isEmpty
         loadedContent = LoadedTranslationContent(
             verses: verses,
             translations: translations,
             verseTexts: verseTexts
         )
+        // New content for a page the reader scrolled, such as after switching to side-by-side pages.
+        if isFirstContent, let readerVerse {
+            readerVerseToRestore = readerVerse
+        }
         scrollToVerseIfNeeded()
     }
 
@@ -382,12 +414,17 @@ public final class ContentTranslationViewModel: ObservableObject {
     private var isVisible = false
     private var recordedRowCount = 0
     private let overlayService: VerseOverlayService
+    private let readerPositions: TranslationReaderPositions
     private let dataService: QuranTextDataService
     private let localTranslationsRetriever: LocalTranslationsRetriever
     private let readingPreferences = ReadingPreferences.shared
     private let selectedTranslationsPreferences = SelectedTranslationsPreferences.shared
     private let contentStatePreferences = QuranContentStatePreferences.shared
     private let fontSizePreferences = FontSizePreferences.shared
+
+    private var page: Page? {
+        verses.first?.page
+    }
 
     private func arabicText(verse: AyahNumber, verseText: VerseText, quranFont: QuranFont) -> TranslationArabicText {
         let arabicVerseNumber = NumberFormatter.arabicNumberFormatter.format(verse.ayah)
@@ -501,6 +538,9 @@ public final class ContentTranslationViewModel: ObservableObject {
         }
         logger.info("Quran Translation: scrollToVerseIfNeeded \(ayah.nonLocalizedDescription)")
         scrollToItem = item.id
+        // The scroll target takes over from the reader's place.
+        readerVerseToRestore = nil
+        readerPositions.setVerse(nil, on: ayah.page)
         // Scroll to the navigation target once; later reloads keep the reader's position.
         overlayService.consumeNavigationTarget(ayah)
     }

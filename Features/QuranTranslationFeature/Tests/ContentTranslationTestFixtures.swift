@@ -14,12 +14,16 @@ import TranslationService
 
 /// A view model whose data services find no files, so tests commit content directly.
 @MainActor
-func makeContentTranslationViewModel(overlayService: VerseOverlayService = .init()) -> ContentTranslationViewModel {
+func makeContentTranslationViewModel(
+    overlayService: VerseOverlayService = .init(),
+    readerPositions: TranslationReaderPositions = .init()
+) -> ContentTranslationViewModel {
     let unavailableURL = URL(fileURLWithPath: "/tmp/unavailable-quran-translation-test")
     return ContentTranslationViewModel(
         localTranslationsRetriever: .init(databasesURL: unavailableURL),
         dataService: .init(databasesURL: unavailableURL, quranFileURL: unavailableURL),
-        overlayService: overlayService
+        overlayService: overlayService,
+        readerPositions: readerPositions
     )
 }
 

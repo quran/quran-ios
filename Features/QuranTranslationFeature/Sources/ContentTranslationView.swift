@@ -40,6 +40,9 @@ public struct ContentTranslationView: View {
             highlights: viewModel.highlights,
             scrollToItem: viewModel.scrollToItem,
             onReaderScroll: { viewModel.onReaderScroll() },
+            readerVerseToRestore: viewModel.readerVerseToRestore,
+            onReaderScrollEnded: { viewModel.onReaderScrollEnded() },
+            onReaderVerseRestored: { viewModel.onReaderVerseRestored() },
             tracker: viewModel.tracker,
             footnote: $viewModel.footnote,
             openURL: { viewModel.openURL($0) },
@@ -53,6 +56,9 @@ public struct ContentTranslationView: View {
             highlights: viewModel.highlights,
             scrollToItem: viewModel.scrollToItem,
             onReaderScroll: { viewModel.onReaderScroll() },
+            readerVerseToRestore: viewModel.readerVerseToRestore,
+            onReaderScrollEnded: { viewModel.onReaderScrollEnded() },
+            onReaderVerseRestored: { viewModel.onReaderVerseRestored() },
             tracker: viewModel.tracker,
             footnote: $viewModel.footnote,
             openURL: { viewModel.openURL($0) }
@@ -85,6 +91,9 @@ private struct ContentTranslationViewBody: View {
     let highlights: [AyahNumber: Color]
     let scrollToItem: TranslationItemId?
     let onReaderScroll: () -> Void
+    let readerVerseToRestore: AyahNumber?
+    let onReaderScrollEnded: () -> Void
+    let onReaderVerseRestored: () -> Void
     let tracker: CollectionTracker<TranslationItemId>
 
     @Binding var footnote: TranslationFootnote?
@@ -113,5 +122,18 @@ private struct ContentTranslationViewBody: View {
         .quranScrolling(scrollToValue: scrollToItem, onReaderScroll: onReaderScroll) { item in
             items.contains { $0.id == item } ? item : nil
         }
+        .keepingReaderVerse(
+            itemToRestore: item(of: readerVerseToRestore),
+            onScrollEnded: onReaderScrollEnded,
+            onRestored: onReaderVerseRestored
+        )
+    }
+
+    /// The verse's first row, such as its sura name, once it's rendered.
+    private func item(of verse: AyahNumber?) -> TranslationItemId? {
+        guard let verse else {
+            return nil
+        }
+        return items.first { $0.id.ayah == verse && !$0.id.isSeparator }?.id
     }
 }

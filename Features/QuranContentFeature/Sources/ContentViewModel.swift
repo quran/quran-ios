@@ -291,8 +291,9 @@ public final class ContentViewModel: ObservableObject {
     }
 
     private func visiblePagesUpdated() {
-        // Forget the navigation when the reader leaves its page.
+        // Forget the navigation and the translation reader's place when the reader leaves their page.
         navigationHighlighter.visiblePagesChanged(to: visiblePages)
+        deps.translationDataSourceBuilder.visiblePagesChanged(to: visiblePages)
 
         let pages = visiblePages
         let isTranslationView = deps.quranContentStatePreferences.quranMode == .translation

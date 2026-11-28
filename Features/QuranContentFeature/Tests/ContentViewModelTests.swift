@@ -272,7 +272,8 @@ final class ContentViewModelTests: XCTestCase {
         let viewModel = ContentTranslationViewModel(
             localTranslationsRetriever: .init(databasesURL: unavailableURL),
             dataService: .init(databasesURL: unavailableURL, quranFileURL: unavailableURL),
-            overlayService: service
+            overlayService: service,
+            readerPositions: TranslationReaderPositions()
         )
         let verses = verse(1).page.verses
         viewModel.verses = verses

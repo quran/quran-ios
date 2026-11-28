@@ -17,7 +17,17 @@ extension View {
     /// keyboard scrolling, or a status-bar tap.
     public func onScrollDragBegan(perform action: @escaping () -> Void) -> some View {
         background(
-            ScrollDragObserver(action: action)
+            ScrollDragObserver(action: action, endAction: nil)
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+        )
+    }
+
+    /// Calls `action` once the scrolling from a drag that `onScrollDragBegan` would report comes to rest,
+    /// after any deceleration.
+    public func onScrollDragEnded(perform action: @escaping () -> Void) -> some View {
+        background(
+            ScrollDragObserver(action: {}, endAction: action)
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
         )
@@ -26,13 +36,15 @@ extension View {
 
 private struct ScrollDragObserver: UIViewRepresentable {
     let action: () -> Void
+    let endAction: (() -> Void)?
 
     func makeUIView(context: Context) -> ScrollDragObserverView {
-        ScrollDragObserverView(action: action)
+        ScrollDragObserverView(action: action, endAction: endAction)
     }
 
     func updateUIView(_ view: ScrollDragObserverView, context: Context) {
         view.action = action
+        view.endAction = endAction
         // SwiftUI may have inserted or replaced the scroll view. It usually calls this on each body
         // update because the action's captured context changes, though that's undocumented; layout
         // and window changes remain the fallback.
@@ -47,8 +59,9 @@ private struct ScrollDragObserver: UIViewRepresentable {
 final class ScrollDragObserverView: UIView {
     // MARK: Lifecycle
 
-    init(action: @escaping () -> Void) {
+    init(action: @escaping () -> Void, endAction: (() -> Void)? = nil) {
         self.action = action
+        self.endAction = endAction
         super.init(frame: .zero)
         isHidden = true
         isUserInteractionEnabled = false
@@ -62,6 +75,7 @@ final class ScrollDragObserverView: UIView {
     // MARK: Internal
 
     var action: () -> Void
+    var endAction: (() -> Void)?
     private(set) weak var scrollView: UIScrollView?
 
     override func didMoveToWindow() {
@@ -89,15 +103,51 @@ final class ScrollDragObserverView: UIView {
 
     @objc
     func panGestureChanged(_ gesture: UIPanGestureRecognizer) {
-        // Content that fits still bounces before iOS 16.4's `scrollBounceBehavior(.basedOnSize)`.
-        if gesture.state == .began, let scrollView, scrollView.canScrollContentVertically {
-            action()
+        switch gesture.state {
+        case .began:
+            // Content that fits still bounces before iOS 16.4's `scrollBounceBehavior(.basedOnSize)`.
+            if let scrollView, scrollView.canScrollContentVertically {
+                isObservingDrag = true
+                settleGeneration += 1
+                action()
+            }
+        case .ended, .cancelled, .failed:
+            if isObservingDrag {
+                isObservingDrag = false
+                endActionWhenScrollSettles(generation: settleGeneration)
+            }
+        default:
+            break
         }
     }
 
     // MARK: Private
 
+    private static let settleCheckInterval: TimeInterval = 0.05
+
     private var isScrollViewUpdateScheduled = false
+    private var isObservingDrag = false
+    /// Bumped by each drag, so a newer drag cancels the older one's wait.
+    private var settleGeneration = 0
+
+    /// Calls the end action once the scroll view stops decelerating. Its delegate belongs to SwiftUI,
+    /// so poll instead of waiting for `scrollViewDidEndDecelerating`.
+    private func endActionWhenScrollSettles(generation: Int) {
+        guard endAction != nil else {
+            return
+        }
+        // Check on a later turn: the scroll view starts decelerating when its own pan target runs.
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleCheckInterval) { [weak self] in
+            guard let self, generation == settleGeneration, !isObservingDrag else {
+                return
+            }
+            if let scrollView, scrollView.isDecelerating {
+                endActionWhenScrollSettles(generation: generation)
+            } else {
+                endAction?()
+            }
+        }
+    }
 
     private func updateScrollViewOrRetry() {
         // SwiftUI can insert or lay out the scroll view after its background, such as moving it after

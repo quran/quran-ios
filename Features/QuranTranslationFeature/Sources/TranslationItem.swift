@@ -23,6 +23,13 @@ enum TranslationItemId: Hashable, Sendable {
     case translationTextChunk(AyahNumber, translationId: Translation.ID, chunkIndex: Int)
     case translationFootnoteChunk(AyahNumber, translationId: Translation.ID, footnoteIndex: Int, chunkIndex: Int)
 
+    var isSeparator: Bool {
+        if case .separator = self {
+            return true
+        }
+        return false
+    }
+
     var ayah: AyahNumber? {
         switch self {
         case .pageHeader, .pageFooter:

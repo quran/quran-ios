@@ -15,13 +15,15 @@ import SwiftUI
 import TranslationService
 
 public struct ContentTranslationBuilder {
-    private let container: AppDependencies
-    private let overlayService: VerseOverlayService
+    // MARK: Lifecycle
 
     public init(container: AppDependencies, overlayService: VerseOverlayService) {
         self.container = container
         self.overlayService = overlayService
+        readerPositions = TranslationReaderPositions()
     }
+
+    // MARK: Public
 
     #if QURAN_SYNC
     @MainActor
@@ -35,6 +37,18 @@ public struct ContentTranslationBuilder {
     }
     #endif
 
+    /// Forgets the reader's place on pages they left.
+    @MainActor
+    public func visiblePagesChanged(to pages: [Page]) {
+        readerPositions.visiblePagesChanged(to: pages)
+    }
+
+    // MARK: Private
+
+    private let container: AppDependencies
+    private let overlayService: VerseOverlayService
+    private let readerPositions: TranslationReaderPositions
+
     @MainActor
     private func makeViewModel(at page: Page) -> ContentTranslationViewModel {
         let dataService = QuranTextDataService(
@@ -46,7 +60,8 @@ public struct ContentTranslationBuilder {
         let viewModel = ContentTranslationViewModel(
             localTranslationsRetriever: localTranslationsRetriever,
             dataService: dataService,
-            overlayService: overlayService
+            overlayService: overlayService,
+            readerPositions: readerPositions
         )
         viewModel.verses = page.verses
         return viewModel

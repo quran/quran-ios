@@ -88,7 +88,8 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
         await waitUntilScrolled(list)
 
         // XCTest can't drive the list's pan gesture, so run what its `.began` runs.
-        try XCTUnwrap(list.window.findSubview(ofType: ScrollDragObserverView.self)).action()
+        let dragObserver = list.window.findSubviews(ofType: ScrollDragObserverView.self).first { $0.endAction == nil }
+        try XCTUnwrap(dragObserver).action()
         scrollToTop(list.scrollView)
         resize(list.window, to: CGSize(width: 420, height: 460))
         try? await Task.sleep(nanoseconds: 500_000_000)

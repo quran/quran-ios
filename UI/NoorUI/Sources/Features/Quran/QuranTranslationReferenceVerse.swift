@@ -27,7 +27,7 @@ public struct QuranTranslationReferenceVerse: View {
     public var body: some View {
         Text(lFormat("translation.text.see-referenced-verse", reference.ayah))
             .font(.body)
-            .translationDynamicTypeSize(fontSize)
+            .readerDynamicTypeSize(fontSize)
             .textAlignment(follows: characterDirection)
             .padding(.top, topPadding)
             .readableInsetsPadding(.horizontal)

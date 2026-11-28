@@ -41,8 +41,8 @@ private extension DynamicTypeSize {
 }
 
 extension View {
-    /// Sizes translation text with the in-app font size on top of the system text size.
-    public func translationDynamicTypeSize(_ fontSize: FontSize) -> some View {
+    /// Sizes the translation view's text with an in-app font size on top of the system text size.
+    public func readerDynamicTypeSize(_ fontSize: FontSize) -> some View {
         modifier(SystemRelativeDynamicTypeSize(fontSize: fontSize))
     }
 }

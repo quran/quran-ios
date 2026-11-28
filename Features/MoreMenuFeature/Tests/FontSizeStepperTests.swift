@@ -4,22 +4,13 @@ import XCTest
 @testable import MoreMenuFeature
 
 final class FontSizeStepperTests: XCTestCase {
-    func test_withoutSystemSize_stepsToTheNeighborUpToTheEnds() {
-        XCTAssertEqual(FontSizeStepper.nextSize(from: .large, direction: -1, systemSize: nil), .medium)
-        XCTAssertEqual(FontSizeStepper.nextSize(from: .large, direction: 1, systemSize: nil), .xLarge)
-        XCTAssertNil(FontSizeStepper.nextSize(from: .xSmall, direction: -1, systemSize: nil))
-        XCTAssertNil(FontSizeStepper.nextSize(from: .accessibility5, direction: 1, systemSize: nil))
-    }
-
-    func test_atTheDefaultSystemSize_stepsLikeWithoutIt() {
-        for fontSize in FontSize.allCases {
-            for direction in [-1, 1] {
-                XCTAssertEqual(
-                    FontSizeStepper.nextSize(from: fontSize, direction: direction, systemSize: .large),
-                    FontSizeStepper.nextSize(from: fontSize, direction: direction, systemSize: nil),
-                    "\(fontSize) \(direction)"
-                )
-            }
+    func test_atTheDefaultSystemSize_stepsToTheNeighborUpToTheEnds() {
+        let sizes = Array(FontSize.allCases.sorted().reversed())
+        for (index, fontSize) in sizes.enumerated() {
+            let smaller = index > 0 ? sizes[index - 1] : nil
+            let larger = index < sizes.count - 1 ? sizes[index + 1] : nil
+            XCTAssertEqual(FontSizeStepper.nextSize(from: fontSize, direction: -1, systemSize: .large), smaller, "\(fontSize)")
+            XCTAssertEqual(FontSizeStepper.nextSize(from: fontSize, direction: 1, systemSize: .large), larger, "\(fontSize)")
         }
     }
 

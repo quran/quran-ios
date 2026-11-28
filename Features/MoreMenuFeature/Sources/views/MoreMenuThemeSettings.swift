@@ -104,7 +104,6 @@ private struct AppearanceModeSelectorButton: View {
 private struct FontSizeView: View {
     let label: String
     let labelWidth: CGFloat
-    var followsSystemSize = false
     @Binding var size: FontSize
     @Binding var labelSize: CGSize
 
@@ -114,7 +113,7 @@ private struct FontSizeView: View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading) {
                 Text(label)
-                FontSizeStepper(fontSize: $size, followsSystemSize: followsSystemSize)
+                FontSizeStepper(fontSize: $size)
             }
         } else {
             HStack(spacing: 30) {
@@ -125,7 +124,7 @@ private struct FontSizeView: View {
                     }
                     .frame(width: labelWidth, alignment: .leading)
 
-                FontSizeStepper(fontSize: $size, followsSystemSize: followsSystemSize)
+                FontSizeStepper(fontSize: $size)
             }
         }
     }
@@ -174,7 +173,6 @@ private struct MoreMenuThemeSettingsView: View {
                             FontSizeView(
                                 label: l("menu.translationFontSize"),
                                 labelWidth: fontSizeLabelWidth,
-                                followsSystemSize: true,
                                 size: $viewModel.translationFontSize,
                                 labelSize: $translationLabelSize
                             )

@@ -26,7 +26,7 @@ public struct QuranTranslatorName: View {
         Text(verbatim: "- \(name)")
             .themedSecondaryForeground()
             .font(.footnote)
-            .translationDynamicTypeSize(fontSize)
+            .readerDynamicTypeSize(fontSize)
             .textAlignment(follows: characterDirection)
             .padding(.bottom, bottomPadding)
             .readableInsetsPadding(.horizontal)

@@ -14,9 +14,8 @@ import VLogging
 struct FontSizeStepper: View {
     // MARK: Internal
 
+    /// The reader adds the in-app size to the system text size, so some steps change nothing on screen.
     @Binding var fontSize: FontSize
-    /// Translation text adds the in-app size to the system size, so some steps change nothing on screen.
-    var followsSystemSize = false
     let range = Array(FontSize.allCases.sorted().reversed())
 
     @ScaledMetric var cornerRadius = Dimensions.cornerRadius
@@ -77,16 +76,13 @@ struct FontSizeStepper: View {
     }
 
     /// The nearest size in `direction` (-1 smaller, 1 larger) that changes the displayed text, if any.
-    /// With `systemSize`, sizes that clamp to the same displayed size are skipped, so no tap is a dead tap.
-    static func nextSize(from fontSize: FontSize, direction: Int, systemSize: DynamicTypeSize?) -> FontSize? {
+    /// Sizes that clamp to the same displayed size at `systemSize` are skipped, so no tap is a dead tap.
+    static func nextSize(from fontSize: FontSize, direction: Int, systemSize: DynamicTypeSize) -> FontSize? {
         let range = Array(FontSize.allCases.sorted().reversed())
         guard let index = range.firstIndex(of: fontSize) else {
             return nil
         }
         let candidates = direction < 0 ? Array(range[..<index].reversed()) : Array(range[(index + 1)...])
-        guard let systemSize else {
-            return candidates.first
-        }
         let displayed = fontSize.dynamicTypeSize(relativeTo: systemSize)
         return candidates.first { $0.dynamicTypeSize(relativeTo: systemSize) != displayed }
     }
@@ -96,11 +92,11 @@ struct FontSizeStepper: View {
     @Environment(\.dynamicTypeSize) private var systemSize
 
     private var smaller: FontSize? {
-        Self.nextSize(from: fontSize, direction: -1, systemSize: followsSystemSize ? systemSize : nil)
+        Self.nextSize(from: fontSize, direction: -1, systemSize: systemSize)
     }
 
     private var larger: FontSize? {
-        Self.nextSize(from: fontSize, direction: 1, systemSize: followsSystemSize ? systemSize : nil)
+        Self.nextSize(from: fontSize, direction: 1, systemSize: systemSize)
     }
 
     @State private var dotsSize: CGSize = .zero

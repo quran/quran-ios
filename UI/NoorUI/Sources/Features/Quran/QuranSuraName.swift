@@ -36,7 +36,7 @@ public struct QuranSuraName: View {
                         .minimumScaleFactor(0.3)
                 }
             QuranTextView(besmAllah, quranFont: quranFont)
-                .dynamicTypeSize(besmAllahFontSize.dynamicTypeSize)
+                .readerDynamicTypeSize(besmAllahFontSize)
         }
         .padding(.bottom, bottomPadding)
         .padding(.top, topPadding)

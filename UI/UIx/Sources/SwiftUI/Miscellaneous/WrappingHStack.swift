@@ -157,6 +157,10 @@ extension WrappingHStack {
         var alignmentOffset: CGFloat
         var firstTextBaseline: CGFloat?
         var lastTextBaseline: CGFloat?
+        /// Whether the subview wrapped, narrower and taller than it is unconstrained, like a long text. It takes a
+        /// row of its own: a neighbor beside it would sit next to its first line, not after its last. iOS 17
+        /// measures wrapped text at its widest line, which can leave room for a neighbor on that row.
+        var wraps = false
     }
 
     /// Everything the rows depend on, so cached rows are reused only for the same input.
@@ -196,11 +200,13 @@ extension WrappingHStack {
 
         let items = subviews.map { subview in
             let dimensions = subview.dimensions(in: proposal)
+            let ideal = subview.sizeThatFits(.unspecified)
             return Item(
                 size: CGSize(width: dimensions.width, height: dimensions.height),
                 alignmentOffset: dimensions[alignment.vertical],
                 firstTextBaseline: dimensions[explicit: .firstTextBaseline],
-                lastTextBaseline: dimensions[explicit: .lastTextBaseline]
+                lastTextBaseline: dimensions[explicit: .lastTextBaseline],
+                wraps: dimensions.width < ideal.width - 0.5 && dimensions.height > ideal.height + 0.5
             )
         }
 
@@ -220,8 +226,12 @@ extension WrappingHStack {
             }
 
             let size = items[index].size
+            // A wrapped item gets a row of its own. Empty items, like a format's empty leading or trailing text,
+            // stay on the row they're in.
+            let rowHasWrappedItem = currentRow.elements.contains { $0.item.wraps }
+            let separatesWrappedItem = size.width > 0 && (rowHasWrappedItem || (items[index].wraps && currentX > 0))
 
-            if currentX + size.width + spacing > proposal.width ?? .infinity,
+            if currentX + size.width + spacing > proposal.width ?? .infinity || separatesWrappedItem,
                !currentRow.elements.isEmpty
             {
                 currentRow.width = currentX

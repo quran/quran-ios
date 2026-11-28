@@ -39,6 +39,42 @@ final class WrappingHStackTests: XCTestCase {
         }
     }
 
+    /// A reading bookmark toast's "Reading bookmark removed from Al-Kahf, Page 300" put the sura name beside
+    /// the first line of the wrapped text on iOS 17, which measures wrapped text at its widest line.
+    func test_wrappedItem_takesItsOwnRow() throws {
+        guard #available(iOS 16.0, *) else { throw XCTSkip("WrappingHStack needs iOS 16") }
+        let recorder = PlacementRecorder()
+        let stack = WrappingHStack(
+            alignment: Alignment(horizontal: .leading, vertical: .firstTextBaseline),
+            horizontalSpacing: 0,
+            verticalSpacing: 0,
+            fitContentWidth: true
+        ) {
+            // MultipartText formats start with an empty part, which mustn't take a row of its own.
+            RecordingLayout(id: -2, recorder: recorder) { Text("") }
+            RecordingLayout(id: 0, recorder: recorder) { Text("Reading bookmark removed from ") }
+            RecordingLayout(id: 1, recorder: recorder) { Text("Al-Kahf") }
+            RecordingLayout(id: 2, recorder: recorder) { Text(", Page 300") }
+            RecordingLayout(id: -3, recorder: recorder) { Text("") }
+        }
+        .font(.subheadline.weight(.semibold))
+        .frame(width: 208)
+        .environment(\.layoutDirection, .leftToRight)
+
+        let renderer = ImageRenderer(content: stack)
+        _ = renderer.uiImage
+
+        let wrapped = try XCTUnwrap(recorder.items[0])
+        let sura = try XCTUnwrap(recorder.items[1])
+        let empty = try XCTUnwrap(recorder.items[-2])
+        XCTAssertGreaterThan(wrapped.lastBaseline, wrapped.firstBaseline, "The text should wrap")
+        XCTAssertEqual(wrapped.firstBaseline, empty.firstBaseline, accuracy: 0.01)
+        XCTAssertEqual(sura.frame.minX, wrapped.frame.minX, accuracy: 0.01)
+        XCTAssertGreaterThanOrEqual(sura.frame.minY, wrapped.frame.maxY - 0.01)
+        let trailingEmpty = try XCTUnwrap(recorder.items[-3])
+        XCTAssertEqual(trailingEmpty.firstBaseline, sura.firstBaseline, accuracy: 0.01, "An empty part adds no row")
+    }
+
     // MARK: Private
 
     private struct Placement {

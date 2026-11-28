@@ -185,6 +185,38 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertFalse(makeViewModel(fixture).isCollectionsIntroVisible)
     }
 
+    func test_createPendingCollection_addsEverySelectedAyahToNewCollection() async throws {
+        let fixture = try await makeFixture()
+        let sut = makeViewModel(fixture)
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        _ = await sut.createPendingCollection()
+
+        let stored = try await storedCollections()
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["1:7", "2:1"])
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
+        XCTAssertEqual(defaultCollectionAyahs(in: stored), [])
+        let duas = try await mappedCollection(named: "Duas")
+        XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
+        XCTAssertFalse(sut.isUpdatingCollection(duas))
+        XCTAssertNil(sut.error)
+    }
+
+    func test_createPendingCollection_withoutAyahsCreatesEmptyCollection() async throws {
+        let fixture = try await makeFixture()
+        let sut = makeViewModel(fixture, verses: [])
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        _ = await sut.createPendingCollection()
+
+        let stored = try await storedCollections()
+        XCTAssertTrue(stored.contains { $0.collection.name == "Duas" })
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), [])
+        XCTAssertNil(sut.error)
+    }
+
     func test_titleShowsSingleAyah() {
         let title = BookmarkAyahsViewController.title(for: [verses[0]])
 
@@ -255,7 +287,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
     func test_createPendingCollection_keepsDuplicateNameAndShowsWhichCollectionHasIt() async throws {
         let collectionService = makeCollectionService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
@@ -275,6 +307,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertNil(sut.error)
         let collections = try await storedCollections()
         XCTAssertEqual(collections.count, 2)
+        XCTAssertEqual(bookmarkedAyahs(in: collections, named: "Study"), [])
     }
 
     func test_createPendingCollection_showsSignInToastWhenSignedOut() async {
@@ -325,7 +358,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
     private func makeFixture() async throws -> Fixture {
         let collectionService = makeCollectionService()
         let highlightService = makeHighlightService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
 
         var collections = try await mappedCollections()
         let study = try XCTUnwrap(collections.first { $0.name == "Study" })
@@ -337,9 +370,9 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         return (collectionService, highlightService, collections, try await storedHighlights(using: highlightService))
     }
 
-    private func makeViewModel(_ fixture: Fixture) -> BookmarkAyahsViewModel {
+    private func makeViewModel(_ fixture: Fixture, verses: [AyahNumber]? = nil) -> BookmarkAyahsViewModel {
         BookmarkAyahsViewModel(
-            verses: verses,
+            verses: verses ?? self.verses,
             collections: fixture.collections,
             highlights: fixture.highlights,
             analytics: AnalyticsLibrarySpy(),
@@ -354,6 +387,16 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
             from: try await storedCollections(),
             quran: .hafsMadani1405
         )
+    }
+
+    private func mappedCollection(named name: String) async throws -> AyahBookmarkCollection {
+        let collections = try await mappedCollections()
+        return try XCTUnwrap(collections.first { $0.name == name })
+    }
+
+    private func defaultCollectionAyahs(in collections: [MobileSyncCollectionWithBookmarks]) -> Set<String> {
+        let collection = collections.first { $0.collection.isDefault }
+        return Set(collection?.bookmarks.map { "\($0.sura):\($0.ayah)" } ?? [])
     }
 
     private func storedCollections() async throws -> [MobileSyncCollectionWithBookmarks] {

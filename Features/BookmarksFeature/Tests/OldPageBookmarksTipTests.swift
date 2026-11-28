@@ -116,7 +116,7 @@ final class OldPageBookmarksTipTests: BookmarkCollectionsTestCase {
 
     private func addOldPageBookmarks(withAyah: Bool) async throws {
         let service = makeService()
-        try await service.createCollection(named: AyahBookmarkCollection.oldPageBookmarksName)
+        _ = try await service.createCollection(named: AyahBookmarkCollection.oldPageBookmarksName)
         guard withAyah else {
             return
         }

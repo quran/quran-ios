@@ -165,7 +165,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_collectionsViewController_showsEditButtonForOldPageBookmarks() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let sut = makeSUT(collectionService: service)
         let viewController = BookmarkCollectionsViewController(viewModel: sut)
         var cancellable: AnyCancellable?
@@ -269,6 +269,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         XCTAssertEqual(collections.count, 2)
         XCTAssertTrue(collections.contains { $0.collection.isDefault })
         XCTAssertTrue(collections.contains { $0.collection.name == "Personal" })
+        XCTAssertEqual(collections.first { $0.collection.name == "Personal" }?.bookmarks.count, 0)
         XCTAssertNil(sut.error)
     }
 
@@ -346,7 +347,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_createPendingCollection_keepsDuplicateNameAndShowsWhichCollectionHasIt() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Study")
         let sut = makeSUT(collectionService: service)
         sut.presentAddCollection()
         sut.nameAlert = .hidden
@@ -364,7 +365,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_requestDeleteCollection_deletesEmptyCollectionWithoutConfirmation() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollections()
         let collection = try XCTUnwrap(
             AyahBookmarkCollectionService.collections(from: stored, quran: .hafsMadani1405)
@@ -400,7 +401,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_requestDeleteCollection_requiresConfirmationBeforeDeletingNonEmptyCollection() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         var stored = try await storedCollections {
             $0.contains { $0.collection.name == "Personal" }
         }
@@ -437,7 +438,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_start_readsOldPageBookmarkCountFromMobileSync() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let collection = try await storedCollection(named: oldPageBookmarksCollectionName)
         try await service.addAyahBookmarkToCollection(
             collectionId: collection.collection.id,
@@ -454,7 +455,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_start_updatesOldPageBookmarkCount_whenMobileSyncChanges() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let collection = try await storedCollection(named: oldPageBookmarksCollectionName)
         let sut = makeSUT(collectionService: service)
         let task = Task { await sut.start() }
@@ -503,7 +504,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         readingPreferences.reading = .hafs_1405
         defer { readingPreferences.reading = originalReading }
         let collectionService = makeService()
-        try await collectionService.createCollection(named: "Personal")
+        _ = try await collectionService.createCollection(named: "Personal")
         let stored = try await storedCollections { $0.contains { $0.collection.name == "Personal" } }
         let personal = try XCTUnwrap(stored.first { $0.collection.name == "Personal" })
         let madaniAyah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 255))
@@ -724,7 +725,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_showCollection_pushesCollectionViewController() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollections()
         let collection = try XCTUnwrap(
             AyahBookmarkCollectionService.collections(from: stored, quran: .hafsMadani1405)
@@ -756,7 +757,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_renamePendingCollection_renamesCollectionInMobileSync() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await storedAyahBookmarkCollection { $0.name == "Personal" }
         let sut = makeSUT(collectionService: service)
         sut.presentRenameCollection(personal)
@@ -776,8 +777,8 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_renamePendingCollection_rejectsDuplicateName() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Study")
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Study")
+        _ = try await service.createCollection(named: "Personal")
         let personal = try await storedAyahBookmarkCollection { $0.name == "Personal" }
         let sut = makeSUT(collectionService: service)
         sut.presentRenameCollection(personal)
@@ -813,7 +814,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_renamePendingCollection_unchangedOldPageBookmarksNameDoesNotWrite() async throws {
         let service = makeService()
-        try await service.createCollection(named: oldPageBookmarksCollectionName)
+        _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let oldPageBookmarks = try await storedAyahBookmarkCollection { $0.kind == .oldPageBookmarks }
         let before = try await storedCollections()
         let lastUpdated = try XCTUnwrap(before.first { $0.collection.id == oldPageBookmarks.id }).collection.lastUpdated
@@ -833,7 +834,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_userCollection_canBeRenamedAndHasNoRemoveAll() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let empty = try await storedAyahBookmarkCollection { $0.name == "Personal" }
         try await service.addAyahs([try ayah(1, 1)], toCollectionWithID: empty.id)
         let personal = try await storedAyahBookmarkCollection { $0.id == empty.id && $0.bookmarks.count == 1 }

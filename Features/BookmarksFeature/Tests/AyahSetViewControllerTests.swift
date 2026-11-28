@@ -57,7 +57,7 @@ final class AyahSetViewControllerTests: XCTestCase {
 
     func test_removeAllAyahs_removesTheLeadingItem() async throws {
         let service = makeService()
-        try await service.createCollection(named: "Personal")
+        _ = try await service.createCollection(named: "Personal")
         let personalID = try await storedCollection { $0.name == "Personal" }.id
         try await service.addAyahs([try ayah(1, 1)], toCollectionWithID: personalID)
         let personal = try await storedCollection { $0.id == personalID && $0.bookmarks.count == 1 }

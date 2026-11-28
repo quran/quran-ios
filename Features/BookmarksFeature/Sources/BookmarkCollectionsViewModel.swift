@@ -197,7 +197,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
 
         do {
-            try await ayahBookmarkCollectionService.createCollection(named: name)
+            _ = try await ayahBookmarkCollectionService.createCollection(named: name)
             nameAlert = .hidden
             return await signInNudge.toast(after: .collection)
         } catch {

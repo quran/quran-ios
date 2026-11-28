@@ -22,10 +22,10 @@ public struct AyahBookmarkCollectionService {
 
     /// - Throws: `ReservedCollectionNameError` when the name is reserved, `DuplicateCollectionNameError` when
     ///   another collection has the name, and `TextLengthLimitError` when the name is too short or too long.
-    public func createCollection(named name: String) async throws {
-        _ = try await mapCollectionErrors {
+    public func createCollection(named name: String) async throws -> String {
+        try await mapCollectionErrors {
             try await quranDataService.createCollection(named: name)
-        }
+        }.id
     }
 
     public func addAyahBookmarkToCollection(collectionId: String, ayah: AyahNumber) async throws {

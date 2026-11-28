@@ -280,7 +280,6 @@ final class SyncActivityTests: XCTestCase {
 
         XCTAssertEqual(summary.icon, .syncing)
         XCTAssertFalse(summary.hasHeldItems)
-        XCTAssertEqual(activity.shownHeldItems, [])
     }
 
     func test_shownHeldItems_leavesOutUnlinkedFavorites_untilASyncSucceeds() {
@@ -413,7 +412,7 @@ func heldItem(
 }
 
 /// Favorites before a sync links it, and a verse in it waiting on it.
-private func unlinkedFavorites() -> [MobileSyncHeldItem] {
+func unlinkedFavorites() -> [MobileSyncHeldItem] {
     let favorites = heldItem(.collection, id: "fav", reason: .notYetLinked)
     return [favorites, heldItem(.collectionBookmark, id: "1:1", collectionID: "fav", reason: .waitingOnParent, waitingOn: favorites)]
 }

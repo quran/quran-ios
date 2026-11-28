@@ -54,6 +54,9 @@ final class AccountSyncViewModel: ObservableObject {
     @Published private(set) var unsyncedItems: MobileSyncUnsyncedItemCounts?
     /// Set to scroll to the items that don't sync; the view clears it once it has.
     @Published var scrollsToHeldItems = false
+    /// Whether the Not syncing list shows every held item, as the sign-out warning counted them, rather than the
+    /// shown ones. Set once the user reviews them instead of signing out.
+    @Published private(set) var showsEveryHeldItem = false
     @Published var error: Error?
 
     /// The profile fetch the Manage account page's closing started, if any.
@@ -68,7 +71,7 @@ final class AccountSyncViewModel: ObservableObject {
     }
 
     var heldRows: [HeldItemRow] {
-        HeldItemRow.rows(for: activity.shownHeldItems, lookup: lookup)
+        HeldItemRow.rows(for: showsEveryHeldItem ? activity.heldItems : activity.shownHeldItems, lookup: lookup)
     }
 
     var recentRuns: [SyncRunRow] {
@@ -139,6 +142,8 @@ final class AccountSyncViewModel: ObservableObject {
     /// Stays on this screen instead of signing out, showing the items that don't sync when there are any.
     func reviewUnsyncedItems() {
         logger.info("Quran Sync: reviewing unsynced items instead of signing out")
+        // Sign-out deletes every held item, so the list shows each one the warning counted.
+        showsEveryHeldItem = true
         scrollsToHeldItems = signOutWarning.showsHeldItems
     }
 

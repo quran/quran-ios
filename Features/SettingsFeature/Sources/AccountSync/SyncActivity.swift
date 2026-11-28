@@ -75,9 +75,11 @@ struct SyncActivity: Equatable {
         return max(at, lastRun ?? at)
     }
 
-    /// The held items to show. A sync links Favorites to the server's copy, so MobileSync lists it as not yet linked,
-    /// with the verses in it waiting on it, from the moment the first sync of an account starts until its download
-    /// arrives. That clears on its own, so it shows only once a sync has succeeded and still didn't link it.
+    /// The held items the card and the Not syncing list show. Leaves out Favorites, which only a download links, and
+    /// what waits on it, until a sync has succeeded.
+    ///
+    /// `lastSynced` comes from MobileSync's history, which keeps only the latest 100 runs, so it is `nil` again after
+    /// 100 failed runs in a row. That's fine: the first successful sync linked Favorites, so nothing is left out.
     var shownHeldItems: [MobileSyncHeldItem] {
         guard lastSynced == nil else {
             return heldItems
@@ -85,8 +87,14 @@ struct SyncActivity: Equatable {
         return heldItems.filter { $0.reason != .notYetLinked && $0.waitingOn?.reason != .notYetLinked }
     }
 
-    /// The held items the user can fix: the shown ones that don't just wait on another held item.
+    /// Every held item the user can fix: the ones that don't just wait on another held item. Sign-out deletes them,
+    /// so its warning counts these.
     var blockingItems: [MobileSyncHeldItem] {
+        heldItems.filter { $0.waitingOn == nil }
+    }
+
+    /// The ``blockingItems`` that ``shownHeldItems`` keeps.
+    var blockingShownItems: [MobileSyncHeldItem] {
         shownHeldItems.filter { $0.waitingOn == nil }
     }
 

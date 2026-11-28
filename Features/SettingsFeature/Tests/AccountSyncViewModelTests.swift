@@ -241,6 +241,7 @@ final class AccountSyncViewModelTests: XCTestCase {
         sut.reviewUnsyncedItems()
 
         XCTAssertFalse(sut.scrollsToHeldItems)
+        XCTAssertTrue(sut.showsEveryHeldItem)
         XCTAssertEqual(signOuts, 0)
         XCTAssertEqual(navigationController.viewControllers.count, 2)
         observation.cancel()
@@ -265,6 +266,20 @@ final class AccountSyncViewModelTests: XCTestCase {
         )
         XCTAssertTrue(warning.offersReview)
         XCTAssertTrue(warning.showsHeldItems)
+    }
+
+    /// Signing out during the first sync deletes Favorites' unsynced verses too, though the card doesn't flag them.
+    func test_signOutWarning_countsUnlinkedFavorites_whileTheFirstSyncRuns() {
+        let activity = SyncActivity(status: .syncing, heldItems: unlinkedFavorites())
+
+        let warning = SignOutWarning(unsynced: MobileSyncUnsyncedItemCounts(pending: 0, held: 2), activity: activity)
+
+        XCTAssertEqual(
+            warning.message,
+            [lFormat("sync.sign-out.held-waiting", 1, 1), l("sync.sign-out.unsynced-lost")].joined(separator: "\n")
+        )
+        XCTAssertTrue(warning.showsHeldItems)
+        XCTAssertFalse(SyncStatusSummary(activity, style: .card).hasHeldItems)
     }
 
     func test_signOutWarning_countsItemsThatCannotSync() {

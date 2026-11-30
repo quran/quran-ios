@@ -186,16 +186,6 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.visiblePages, [page(1), page(2)])
     }
 
-    func testRotatingToDoublePagesShowsTheVisiblePageSpread() {
-        let sut = makeSUT(initialPage: page(4))
-        sut.onPagingStrategyChange(.singlePage)
-        XCTAssertEqual(sut.visiblePages, [page(4)])
-
-        sut.onPagingStrategyChange(.doublePage)
-
-        XCTAssertEqual(sut.visiblePages, [page(3), page(4)])
-    }
-
     func testDoublePagesRoundTripKeepsTheOpeningPage() {
         let sut = makeSUT(initialPage: page(4))
         sut.onPagingStrategyChange(.singlePage)

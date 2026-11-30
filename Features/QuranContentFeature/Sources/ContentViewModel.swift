@@ -121,7 +121,7 @@ public final class ContentViewModel: ObservableObject {
 
     @Published public var visiblePages: [Page] {
         didSet {
-            // A swipe lands on pages without the anchor; anchor at the page, or the spread's first page.
+            // A swipe moves off the anchor; re-anchor at the first visible page.
             if !visiblePages.contains(anchorPage), let firstPage = visiblePages.first {
                 anchorPage = firstPage
             }
@@ -217,11 +217,8 @@ public final class ContentViewModel: ObservableObject {
         }
     }
 
-    /// Makes the visible pages the pages the pagination shows with the reader's page, such as both pages of
-    /// its spread, and that page alone when going back to single pages.
-    ///
-    /// Pagination writes the visible pages only when the reader swipes, so the opening page, or the
-    /// pages shown before rotating, would otherwise stay the visible pages.
+    /// Pagination writes the visible pages only on swipes, so without this the opening page, or the
+    /// pages shown before rotating, would stay the visible pages.
     func onPagingStrategyChange(_ pagingStrategy: PagingStrategy) {
         self.pagingStrategy = pagingStrategy
         showPages(anchoredAt: anchorPage)
@@ -258,10 +255,8 @@ public final class ContentViewModel: ObservableObject {
     private let navigationHighlighter: NavigationHighlighter
     /// The layout pages last appeared in; nil until they first appear.
     private var contentLayout: ContentLayout?
-    /// The pagination the reader's window size picks.
     private var pagingStrategy = PagingStrategy.singlePage
-    /// The page the reader is on, always one of the visible pages: the opening page, the navigated,
-    /// played, or selected verse's page, or the page swiped to. Single pages show it after a spread.
+    /// The page the reader is on, always one of the visible pages. Single pages show it after a spread.
     private var anchorPage: Page
 
     private var longPressData: LongPressData? {

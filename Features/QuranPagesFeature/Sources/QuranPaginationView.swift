@@ -175,7 +175,6 @@ private struct QuranDoublePaginationView<Content: View>: View {
         stride(from: 0, to: pages.count, by: 2).map(doublePage(at:))
     }
 
-    /// The spread showing the page at `pageIndex`.
     private func doublePage(at pageIndex: Int) -> DoublePage {
         let spread = PagingStrategy.doublePage.visibleIndices(at: pageIndex, count: pages.count)
         return DoublePage(first: pages[spread.lowerBound], second: pages[spread.upperBound - 1])

@@ -211,6 +211,9 @@ struct QuranReferenceView: View {
             ViewThatFits(in: .horizontal) {
                 oneLine
                 stacked
+                if reference.localizedName(locale: locale) != nil, reference.showsArabicName(locale: locale) {
+                    nameAboveArabicName
+                }
             }
         } else {
             oneLine
@@ -235,6 +238,21 @@ struct QuranReferenceView: View {
                 }
             }
         )
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// For a name too wide to share a line with its Arabic name, which then goes on a line of its own under it,
+    /// instead of beside the name's wrapped lines.
+    private var nameAboveArabicName: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            localizedName
+            labeled(arabicName)
+            if let coordinate = reference.coordinate(locale: locale) {
+                coordinateText(coordinate)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(reference.accessibilityText)
         .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -277,12 +295,19 @@ struct QuranReferenceView: View {
     }
 
     @ViewBuilder private var suraName: some View {
+        localizedName
+        arabicName
+    }
+
+    @ViewBuilder private var localizedName: some View {
         if let localizedName = reference.localizedName(locale: locale) {
             // A nil weight would drop one set by an enclosing view, like a toast's semibold title.
             let name = Text(localizedName).font(size.plainFont)
             emphasizesSura ? name.fontWeight(.heavy) : name
         }
+    }
 
+    @ViewBuilder private var arabicName: some View {
         if reference.showsArabicName(locale: locale) {
             switch reference.arabicName {
             case .decoratedGlyph(let text):

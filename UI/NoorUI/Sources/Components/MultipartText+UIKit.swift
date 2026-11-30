@@ -26,6 +26,44 @@ extension MultipartText {
         }
         return result
     }
+
+    /// The text at `size`, stopping its growth at `maximumContentSizeCategory`, for titles in bars that don't grow
+    /// with the text, like the system's navigation titles.
+    public func attributedString(
+        ofSize size: FontSize,
+        maximumContentSizeCategory: UIContentSizeCategory
+    ) -> NSAttributedString {
+        Self.cappingFontSizes(
+            of: attributedString(ofSize: size),
+            textStyle: size.uiTextStyle,
+            currentPointSize: size.plainUIFont.pointSize,
+            maximumContentSizeCategory: maximumContentSizeCategory
+        )
+    }
+
+    /// Scales every run alike, to keep the sura font's proportions to the text around it.
+    static func cappingFontSizes(
+        of text: NSAttributedString,
+        textStyle: UIFont.TextStyle,
+        currentPointSize: CGFloat,
+        maximumContentSizeCategory: UIContentSizeCategory
+    ) -> NSAttributedString {
+        let maximumPointSize = UIFont.preferredFont(
+            forTextStyle: textStyle,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: maximumContentSizeCategory)
+        ).pointSize
+        let scale = maximumPointSize / currentPointSize
+        guard scale < 1 else {
+            return text
+        }
+        let result = NSMutableAttributedString(attributedString: text)
+        result.enumerateAttribute(.font, in: NSRange(location: 0, length: result.length)) { value, range, _ in
+            if let font = value as? UIFont {
+                result.addAttribute(.font, value: font.withSize(font.pointSize * scale), range: range)
+            }
+        }
+        return result
+    }
 }
 
 private extension TextPart {

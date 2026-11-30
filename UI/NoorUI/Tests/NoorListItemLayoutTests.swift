@@ -92,6 +92,22 @@ final class NoorListItemLayoutTests: XCTestCase {
     }
 
     @MainActor
+    func test_subheadingReference_wrapsBesidePageNumberAtAccessibilitySizes() {
+        guard #available(iOS 17.0, *) else { return }
+        let ayah = Quran.hafsMadani1405.suras[17].verses[53]
+        let width: CGFloat = 345
+        let row = NoorListItem(subheading: "\(ayah: ayah)", title: "Page 300", accessory: .text("300"))
+            .environment(\.locale, Locale(identifier: "en"))
+            .environment(\.dynamicTypeSize, .accessibility5)
+            .typesettingLanguage(Locale.Language(identifier: "en"))
+
+        let size = UIHostingController(rootView: row)
+            .sizeThatFits(in: CGSize(width: width, height: CGFloat.greatestFiniteMagnitude))
+
+        XCTAssertLessThanOrEqual(size.width, width)
+    }
+
+    @MainActor
     private func fittingHeight(_ content: some View, dynamicTypeSize: DynamicTypeSize = .large) -> CGFloat {
         let width: CGFloat = 345
         let controller = UIHostingController(

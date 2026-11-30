@@ -253,7 +253,7 @@ public struct NoorListItem: View {
                             }
 
                             if let subheading {
-                                subheading.view(ofSize: .caption)
+                                subheading.view(ofSize: .caption, wrapsWideReferences: true)
                                     .foregroundColor(Color.secondaryLabel)
                             }
                         }
@@ -273,7 +273,7 @@ public struct NoorListItem: View {
                     .environment(\.layoutDirection, .rightToLeft)
                 }
 
-                title.view(ofSize: .body, allowsWrapping: titleAllowsWrapping)
+                title.view(ofSize: .body, allowsWrapping: titleAllowsWrapping, wrapsWideReferences: true)
                     .foregroundColor(titleColor ?? .primary)
 
                 if let rightSubtitle {
@@ -350,7 +350,7 @@ public struct NoorListItem: View {
 
     @ViewBuilder
     private func subtitleText(_ subtitle: Subtitle, textFont: MultipartText.FontSize) -> some View {
-        subtitle.text.view(ofSize: textFont)
+        subtitle.text.view(ofSize: textFont, wrapsWideReferences: true)
             .foregroundColor(.secondaryLabel)
     }
 

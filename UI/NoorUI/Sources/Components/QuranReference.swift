@@ -186,12 +186,14 @@ struct QuranReferenceView: View {
         reference: QuranReference,
         size: MultipartText.FontSize,
         emphasizesSura: Bool = false,
-        wrapsWhenNarrow: Bool = false
+        wrapsWhenNarrow: Bool = false,
+        trailingPunctuation: String? = nil
     ) {
         self.reference = reference
         self.size = size
         self.emphasizesSura = emphasizesSura
         self.wrapsWhenNarrow = wrapsWhenNarrow
+        self.trailingPunctuation = trailingPunctuation
     }
 
     // MARK: Internal
@@ -202,6 +204,9 @@ struct QuranReferenceView: View {
     /// Whether a reference wider than the space it gets moves its coordinate under a wrapping name,
     /// instead of overflowing. Where it fits, it keeps its one-line layout.
     let wrapsWhenNarrow: Bool
+    /// Punctuation that ends the reference's last line, such as the comma after a sura name. It never starts a
+    /// line of its own, and the reference's size includes it.
+    let trailingPunctuation: String?
 
     @Environment(\.locale) private var locale
     @ScaledMetric private var spacing = 4
@@ -210,9 +215,14 @@ struct QuranReferenceView: View {
         if wrapsWhenNarrow, #available(iOS 16.0, *) {
             ViewThatFits(in: .horizontal) {
                 oneLine
-                stacked
-                if reference.localizedName(locale: locale) != nil, reference.showsArabicName(locale: locale) {
-                    nameAboveArabicName
+                if let punctuated = punctuatedNameOnly {
+                    labeled(nameJoinedWithPunctuation(punctuated.name, punctuated.punctuation))
+                    labeled(nameThenPunctuation(punctuated.name, punctuated.punctuation))
+                } else {
+                    stacked
+                    if reference.localizedName(locale: locale) != nil, reference.showsArabicName(locale: locale) {
+                        nameAboveArabicName
+                    }
                 }
             }
         } else {
@@ -223,18 +233,24 @@ struct QuranReferenceView: View {
     // MARK: Private
 
     private var oneLine: some View {
-        labeled(names)
+        labeled(endingWithPunctuation(names))
             .fixedSize()
     }
 
     private var stacked: some View {
         labeled(
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .firstTextBaseline, spacing: spacing) {
-                    suraName
-                }
                 if let coordinate = reference.coordinate(locale: locale) {
-                    coordinateText(coordinate)
+                    HStack(alignment: .firstTextBaseline, spacing: spacing) {
+                        suraName
+                    }
+                    endingWithPunctuation(coordinateText(coordinate))
+                } else {
+                    endingWithPunctuation(
+                        HStack(alignment: .firstTextBaseline, spacing: spacing) {
+                            suraName
+                        }
+                    )
                 }
             }
         )
@@ -246,9 +262,11 @@ struct QuranReferenceView: View {
     private var nameAboveArabicName: some View {
         VStack(alignment: .leading, spacing: 0) {
             localizedName
-            labeled(arabicName)
             if let coordinate = reference.coordinate(locale: locale) {
-                coordinateText(coordinate)
+                labeled(arabicName)
+                endingWithPunctuation(coordinateText(coordinate))
+            } else {
+                labeled(endingWithPunctuation(arabicName))
             }
         }
         .accessibilityElement(children: .ignore)
@@ -294,6 +312,82 @@ struct QuranReferenceView: View {
         }
     }
 
+    /// `content` and the punctuation after it, on `content`'s only line.
+    @ViewBuilder
+    private func endingWithPunctuation(_ content: some View) -> some View {
+        if let trailingPunctuation {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                content
+                PlainTextPartView(text: trailingPunctuation)
+                    .font(size.plainFont)
+                    .fixedSize()
+            }
+        } else {
+            content
+        }
+    }
+
+    /// A name, with no Arabic name or coordinate, and the punctuation after it.
+    private var punctuatedNameOnly: (name: String, punctuation: String)? {
+        guard let trailingPunctuation,
+              let name = reference.localizedName(locale: locale),
+              reference.coordinate(locale: locale) == nil,
+              !reference.showsArabicName(locale: locale)
+        else {
+            return nil
+        }
+        return (name, trailingPunctuation)
+    }
+
+    /// One text, so its line breaking keeps the punctuation on the name's last line. It fits only where the name's
+    /// last word and the punctuation fit a line together: otherwise the text would break before the punctuation.
+    private func nameJoinedWithPunctuation(_ name: String, _ trailingPunctuation: String) -> some View {
+        let (punctuation, space) = Self.splittingTrailingWhitespace(trailingPunctuation)
+        let lastWord = name.split { $0.isWhitespace || $0 == "-" }.last.map(String.init) ?? name
+        return ZStack(alignment: .topLeading) {
+            HStack(alignment: .lastTextBaseline, spacing: 0) {
+                nameText(name) + Text(punctuation).font(size.plainFont)
+                if !space.isEmpty {
+                    // A right-to-left text leaves its trailing space out of its width, so the space is its own text.
+                    Text(space)
+                        .font(size.plainFont)
+                        .fixedSize()
+                }
+            }
+            // Leaves the width this layout needs to the last word.
+            .frame(minWidth: 0, idealWidth: 0, alignment: .leading)
+
+            (nameText(lastWord) + Text(punctuation).font(size.plainFont))
+                .fixedSize()
+                .hidden()
+                .accessibilityHidden(true)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// A name too narrow for its last word and the punctuation together breaks inside a word, and the punctuation
+    /// follows the wrapped name rather than start a line.
+    private func nameThenPunctuation(_ name: String, _ punctuation: String) -> some View {
+        HStack(alignment: .lastTextBaseline, spacing: 0) {
+            nameText(name)
+            PlainTextPartView(text: punctuation)
+                .font(size.plainFont)
+                .fixedSize()
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private static func splittingTrailingWhitespace(_ text: String) -> (content: String, space: String) {
+        let end = text.lastIndex { !$0.isWhitespace }.map { text.index(after: $0) } ?? text.startIndex
+        return (String(text[..<end]), String(text[end...]))
+    }
+
+    private func nameText(_ name: String) -> Text {
+        // A nil weight would drop one set by an enclosing view, like a toast's semibold title.
+        let text = Text(name).font(size.plainFont)
+        return emphasizesSura ? text.fontWeight(.heavy) : text
+    }
+
     @ViewBuilder private var suraName: some View {
         localizedName
         arabicName
@@ -301,9 +395,7 @@ struct QuranReferenceView: View {
 
     @ViewBuilder private var localizedName: some View {
         if let localizedName = reference.localizedName(locale: locale) {
-            // A nil weight would drop one set by an enclosing view, like a toast's semibold title.
-            let name = Text(localizedName).font(size.plainFont)
-            emphasizesSura ? name.fontWeight(.heavy) : name
+            nameText(localizedName)
         }
     }
 

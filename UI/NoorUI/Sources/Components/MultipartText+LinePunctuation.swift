@@ -13,26 +13,17 @@ struct PunctuatedPartView: View {
     let wrapsReferences: Bool
 
     var body: some View {
-        if wrapsReferences, part.isReference, #available(iOS 16.0, *) {
-            ViewThatFits(in: .horizontal) {
-                joined(wrapsReferences: false)
-                // Too wide for the line with its punctuation, the reference wraps, and the punctuation follows its
-                // last line.
-                joined(wrapsReferences: true)
-            }
+        if part.isReference {
+            // A reference that wraps ends its last line with the punctuation.
+            TextPartView(part: part, size: size, wrapsReferences: wrapsReferences, trailingPunctuation: punctuation)
         } else {
-            joined(wrapsReferences: false)
-        }
-    }
-
-    // MARK: Private
-
-    private func joined(wrapsReferences: Bool) -> some View {
-        HStack(alignment: wrapsReferences ? .lastTextBaseline : .firstTextBaseline, spacing: 0) {
-            TextPartView(part: part, size: size, wrapsReferences: wrapsReferences)
-            PlainTextPartView(text: punctuation)
-                .font(size.plainFont)
-                .fixedSize()
+            // An unbreakable group keeps its line.
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
+                TextPartView(part: part, size: size)
+                PlainTextPartView(text: punctuation)
+                    .font(size.plainFont)
+                    .fixedSize()
+            }
         }
     }
 }

@@ -98,6 +98,27 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertEqual(rendered.ink.lines.filter(\.endsWithComma).count, 1)
     }
 
+    /// Chinese's full-width comma is about as wide as a letter pair, so the name it follows wraps sooner.
+    func test_view_chineseComma_neverStartsALine() async throws {
+        guard #available(iOS 17.0, *) else { return }
+
+        let rendered = try await MainActor.run {
+            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
+            let width = name.width + 1
+            let page = Quran.hafsMadani1405.pages[41]
+            let text = MultipartText.format("%1$@，%2$@", arguments: ["\(sura: page.startSura)", .text("第42页")])
+            let view = text.view(ofSize: .body, wrapsWideReferences: true)
+                .typesettingLanguage(Locale.Language(identifier: "zh-Hans"))
+            return try (width: width, ink: TextInk(rendering: pinned(view), width: width))
+        }
+
+        XCTAssertLessThanOrEqual(rendered.ink.size.width, rendered.width)
+        XCTAssertGreaterThan(rendered.ink.lines.count, 1)
+        for (index, line) in rendered.ink.lines.enumerated() {
+            XCTAssertFalse(line.startsWithPunctuation, "Line \(index + 1) starts with punctuation")
+        }
+    }
+
     /// The group's size includes its punctuation.
     func test_punctuatedPart_sizeIncludesThePunctuation() async {
         guard #available(iOS 17.0, *) else { return }

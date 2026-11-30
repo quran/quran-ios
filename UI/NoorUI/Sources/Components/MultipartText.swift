@@ -68,6 +68,8 @@ struct TextPartView: View {
     let size: MultipartText.FontSize
     /// Off inside unbreakable groups, which keep their parts on one line.
     var wrapsReferences = false
+    /// Punctuation that ends a reference's last line, such as the comma after a sura name.
+    var trailingPunctuation: String?
 
     var body: some View {
         switch part {
@@ -83,14 +85,16 @@ struct TextPartView: View {
                 reference: .sura(sura, nameStyle: nameStyle),
                 size: size,
                 emphasizesSura: emphasizesSura,
-                wrapsWhenNarrow: wrapsReferences
+                wrapsWhenNarrow: wrapsReferences,
+                trailingPunctuation: trailingPunctuation
             )
         case .ayah(let ayah, let emphasizesSura, let nameStyle):
             QuranReferenceView(
                 reference: .ayah(ayah, nameStyle: nameStyle),
                 size: size,
                 emphasizesSura: emphasizesSura,
-                wrapsWhenNarrow: wrapsReferences
+                wrapsWhenNarrow: wrapsReferences,
+                trailingPunctuation: trailingPunctuation
             )
         case .suras(let suras, let nameStyle):
             SuraNamesView(suras: suras, nameStyle: nameStyle, size: size)
@@ -98,7 +102,8 @@ struct TextPartView: View {
             QuranReferenceView(
                 reference: .ayahs(ayahs, nameStyle: nameStyle),
                 size: size,
-                wrapsWhenNarrow: wrapsReferences
+                wrapsWhenNarrow: wrapsReferences,
+                trailingPunctuation: trailingPunctuation
             )
         case .accessibilityLabeled(let parts, _), .unbreakable(let parts):
             HStack(alignment: .firstTextBaseline, spacing: 0) {

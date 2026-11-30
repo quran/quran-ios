@@ -73,7 +73,7 @@ public final class SyncSignInNudge {
             // The toast keeps the reminder alive, as its screen can close before the user taps.
             action: ToastAction(title: l("sync.nudge.sign-in"), appearance: .quranID) { [self] in
                 preferences.isStopped = true
-                Task {
+                signInTask = Task {
                     await signIn(after: item, from: presenters)
                 }
             },
@@ -84,6 +84,11 @@ public final class SyncSignInNudge {
             duration: 6
         )
     }
+
+    // MARK: Internal
+
+    /// The sign-in that the toast's Sign In started. Exposed for tests to await.
+    private(set) var signInTask: Task<Void, Never>?
 
     // MARK: Private
 

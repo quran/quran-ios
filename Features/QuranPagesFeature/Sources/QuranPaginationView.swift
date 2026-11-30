@@ -12,6 +12,23 @@ import SwiftUI
 public enum PagingStrategy {
     case singlePage
     case doublePage
+
+    // MARK: Public
+
+    /// The pages this strategy shows together with `page`: the page alone, or its spread of two.
+    public func visiblePages(containing page: Page, in pages: [Page]) -> [Page] {
+        switch self {
+        case .singlePage:
+            return [page]
+        case .doublePage:
+            guard let index = pages.firstIndex(of: page) else {
+                return [page]
+            }
+            // Spreads pair pages in order from the first, like `QuranDoublePaginationView.doublePages`.
+            let first = index - index % 2
+            return Array(pages[first ..< min(first + 2, pages.count)])
+        }
+    }
 }
 
 public struct QuranPaginationView<Content: View>: View {

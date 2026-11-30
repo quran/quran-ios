@@ -101,8 +101,8 @@ public final class ContentViewModel: ObservableObject {
             // within that emission would be overwritten, so react once the change is stored.
             .receive(on: scheduler)
             .sink { [weak self] oldValue, newValue in
-                if let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
-                    self?.visiblePages = [ayah.page]
+                if let self, let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
+                    visiblePages = pages(containing: ayah.page)
                 }
             }
             .store(in: &cancellables)
@@ -212,6 +212,21 @@ public final class ContentViewModel: ObservableObject {
         }
     }
 
+    /// Makes the visible pages the pages the pagination shows, such as both pages of a spread.
+    ///
+    /// Pagination writes the visible pages only when the reader swipes, so the opening page, or the
+    /// pages shown before rotating, would otherwise stay the visible pages.
+    func onPagingStrategyChange(_ pagingStrategy: PagingStrategy) {
+        self.pagingStrategy = pagingStrategy
+        guard let firstPage = visiblePages.first else {
+            return
+        }
+        let shownPages = pages(containing: firstPage)
+        if shownPages != visiblePages {
+            visiblePages = shownPages
+        }
+    }
+
     func onVisiblePageChanged() {
         listener?.contentViewDidChangeVisiblePage()
     }
@@ -243,6 +258,8 @@ public final class ContentViewModel: ObservableObject {
     private let navigationHighlighter: NavigationHighlighter
     /// The layout pages last appeared in; nil until they first appear.
     private var contentLayout: ContentLayout?
+    /// The pagination the reader's window size picks.
+    private var pagingStrategy = PagingStrategy.singlePage
 
     private var longPressData: LongPressData? {
         didSet {
@@ -260,6 +277,10 @@ public final class ContentViewModel: ObservableObject {
             swap(&start, &end)
         }
         return start.array(to: end)
+    }
+
+    private func pages(containing page: Page) -> [Page] {
+        pagingStrategy.visiblePages(containing: page, in: deps.quran.pages)
     }
 
     private func configureInitialPage() {

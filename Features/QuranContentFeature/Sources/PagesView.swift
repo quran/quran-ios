@@ -46,6 +46,8 @@ struct PagesView: View {
                 .onAppear { viewModel.onPageContentAppear(pagingStrategy: strategy) }
             }
             .id(viewModel.quranMode)
+            // Page content appears out of order while rotating, so follow the strategy itself.
+            .onChangeWithInitial(of: strategy, perform: viewModel.onPagingStrategyChange)
         }
         // Measure without the keyboard. A keyboard, even one shown by a presented editor,
         // would make portrait look landscape and flip the reader to double pages.

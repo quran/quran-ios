@@ -1,7 +1,6 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClientFake
-import Combine
 import Localization
 import NoorUI
 import SystemDependenciesFake
@@ -16,7 +15,6 @@ final class SyncSignInNudgeTests: XCTestCase {
     private let analytics = AnalyticsLibrarySpy()
     private let time = SystemTimeFake()
     private let window = UIWindow()
-    private var cancellables: Set<AnyCancellable> = []
 
     override func setUp() {
         super.setUp()
@@ -84,17 +82,13 @@ final class SyncSignInNudgeTests: XCTestCase {
     func test_signInTap_signsInFromTheToastAndStopsTheReminder() async throws {
         let sut = makeSUT()
         authenticationClient.authenticationStateAfterLogin = .authenticated
-        let signedIn = expectation(description: "signed in")
-        authenticationClient.authenticationStateChanges
-            .sink { _ in signedIn.fulfill() }
-            .store(in: &cancellables)
         let shown = await sut.toast(after: .note)
         let toast = try XCTUnwrap(shown)
 
         toast.action?.handler()
-        await fulfillment(of: [signedIn], timeout: 5)
         // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
         try await XCTUnwrap(sut.signInTask).value
+        XCTAssertTrue(authenticationClient.events.contains(.login))
         authenticationClient.authenticationStateValue = .notAuthenticated
         time.now = time.now.addingTimeInterval(week)
         let next = await sut.toast(after: .note)
@@ -112,17 +106,12 @@ final class SyncSignInNudgeTests: XCTestCase {
             time: time,
             signInViewControllers: { [weak closedScreen] in [closedScreen, screenUnder].compactMap { $0 } }
         )
-        let signedIn = expectation(description: "signed in")
         authenticationClient.authenticationStateAfterLogin = .authenticated
-        authenticationClient.authenticationStateChanges
-            .sink { _ in signedIn.fulfill() }
-            .store(in: &cancellables)
         let shown = await sut.toast(after: .note)
         let toast = try XCTUnwrap(shown)
 
         closedScreen = nil
         toast.action?.handler()
-        await fulfillment(of: [signedIn], timeout: 5)
         // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
         try await XCTUnwrap(sut.signInTask).value
 

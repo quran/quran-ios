@@ -196,7 +196,29 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.visiblePages, [page(3), page(4)])
     }
 
-    func testRotatingToSinglePagesShowsTheSpreadFirstPage() {
+    func testDoublePagesRoundTripKeepsTheOpeningPage() {
+        let sut = makeSUT(initialPage: page(4))
+        sut.onPagingStrategyChange(.singlePage)
+
+        sut.onPagingStrategyChange(.doublePage)
+        sut.onPagingStrategyChange(.singlePage)
+
+        XCTAssertEqual(sut.visiblePages, [page(4)])
+    }
+
+    func testDoublePagesRoundTripKeepsTheNavigatedVerse() {
+        let navigated = page(4).firstVerse
+        let sut = makeSUT(initialPage: page(4), navigationAyah: navigated)
+        sut.onPagingStrategyChange(.singlePage)
+
+        sut.onPagingStrategyChange(.doublePage)
+        sut.onPagingStrategyChange(.singlePage)
+
+        XCTAssertEqual(sut.visiblePages, [page(4)])
+        XCTAssertEqual(service.overlays.navigationHighlight, navigated)
+    }
+
+    func testSinglePagesAfterSwipingToASpreadShowItsFirstPage() {
         let sut = makeSUT(initialPage: page(1))
         sut.onPagingStrategyChange(.doublePage)
         sut.visiblePages = [page(3), page(4)]
@@ -206,7 +228,7 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.visiblePages, [page(3)])
     }
 
-    func testPlaybackOnDoublePagesShowsThePlayingVerseSpread() {
+    func testPlaybackOnDoublePagesShowsThePlayingVerseSpreadThenItsPage() {
         let playing = page(6).firstVerse
         let sut = makeSUT(initialPage: page(1))
         sut.onPagingStrategyChange(.doublePage)
@@ -215,6 +237,10 @@ final class ContentViewModelTests: XCTestCase {
         scheduler.advance()
 
         XCTAssertEqual(sut.visiblePages, [page(5), page(6)])
+
+        sut.onPagingStrategyChange(.singlePage)
+
+        XCTAssertEqual(sut.visiblePages, [page(6)])
     }
 
     // MARK: Dim Other Ayahs
@@ -281,8 +307,8 @@ final class ContentViewModelTests: XCTestCase {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 
-    /// Opens at the navigated `verse(1)`, or at `initialPage` without navigating.
-    private func makeSUT(initialPage: Page? = nil) -> ContentViewModel {
+    /// Opens navigated to `verse(1)`, or at `initialPage` navigated to `navigationAyah`.
+    private func makeSUT(initialPage: Page? = nil, navigationAyah: AyahNumber? = nil) -> ContentViewModel {
         let deps = ContentViewModel.Deps(
             analytics: AnalyticsLibrarySpy(),
             lastPageUpdater: LastPageUpdater(service: container.lastPageService()),
@@ -291,11 +317,8 @@ final class ContentViewModelTests: XCTestCase {
             imageDataSourceBuilder: ContentImageBuilder(container: container, overlayService: service),
             translationDataSourceBuilder: ContentTranslationBuilder(container: container, overlayService: service)
         )
-        let input = QuranInput(
-            initialPage: initialPage ?? verse(1).page,
-            lastPage: nil,
-            navigationAyah: initialPage == nil ? verse(1) : nil
-        )
+        let input = initialPage.map { QuranInput(initialPage: $0, lastPage: nil, navigationAyah: navigationAyah) }
+            ?? QuranInput(initialPage: verse(1).page, lastPage: nil, navigationAyah: verse(1))
         return ContentViewModel(deps: deps, input: input, scheduler: scheduler.eraseToAnyScheduler())
     }
 }

@@ -219,6 +219,7 @@
         </dict>
     </dict>
     <!-- Ayahs in a surah, in the Home surah list. -->
+    <!-- Metadata: Translated by AI; human review required. -->
     <key>quran.ayahs.count</key>
     <dict>
         <key>NSStringLocalizedFormatKey</key>
@@ -230,9 +231,9 @@
             <key>NSStringFormatValueTypeKey</key>
             <string>d</string>
             <key>one</key>
-            <string>%d سۈرە</string>
+            <string>%d ئايەت</string>
             <key>other</key>
-            <string>%d سۈرە</string>
+            <string>%d ئايەت</string>
         </dict>
     </dict>
 </dict>

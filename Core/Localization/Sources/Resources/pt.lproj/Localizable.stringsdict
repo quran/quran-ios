@@ -232,7 +232,7 @@
             <key>one</key>
             <string>%1$d versículo</string>
             <key>other</key>
-            <string>versículos</string>
+            <string>%d versículos</string>
         </dict>
     </dict>
 </dict>

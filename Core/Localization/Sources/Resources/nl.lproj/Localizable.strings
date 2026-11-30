@@ -735,7 +735,7 @@
 "accessibility.section.expand" = "Sectie uitklappen";
 // Recent pages heading with a localized page count.
 // Metadata: Translated by AI; human review required.
-"home.recent-pages.title" = "Recente pagina\\'s (%@)";
+"home.recent-pages.title" = "Recente pagina's (%@)";
 // VoiceOver label for the Home button that reverses the surah and juz list order.
 // Metadata: Translated by AI; human review required.
 "home.sort-order.reverse" = "Volgorde omkeren";

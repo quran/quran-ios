@@ -41,6 +41,37 @@ final class LocalizationCatalogTests: XCTestCase {
         }
     }
 
+    func testLocalizableStringsdictPluralFormsMatchEnglishPlaceholders() throws {
+        let english = try stringsdict(for: "en")
+
+        for localization in supportedLocalizations where localization != "en" {
+            for (key, value) in try stringsdict(for: localization) {
+                let localizedEntry = try XCTUnwrap(value as? [String: Any], "\(localization) \(key)")
+                let englishEntry = try XCTUnwrap(english[key] as? [String: Any], "en \(key)")
+                for (variable, rules) in localizedEntry where variable != "NSStringLocalizedFormatKey" {
+                    let localizedRules = try XCTUnwrap(rules as? [String: String], "\(localization) \(key) \(variable)")
+                    let englishRules = try XCTUnwrap(
+                        englishEntry[variable] as? [String: String],
+                        "\(localization) \(key) has a plural variable English lacks: \(variable)."
+                    )
+                    let englishTokens = formatTokens(in: englishRules["other", default: ""])
+                    for (category, form) in localizedRules where !category.hasPrefix("NSString") {
+                        let tokens = formatTokens(in: form)
+                        // Other forms may spell out the number, such as "One verse", but never add a placeholder.
+                        if category == "other" {
+                            XCTAssertEqual(tokens, englishTokens, "\(localization) \(key) \(variable) other: \(form)")
+                        } else {
+                            XCTAssertTrue(
+                                Set(tokens).isSubset(of: englishTokens),
+                                "\(localization) \(key) \(variable) \(category): \(form)"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     func testReferenceFormatsUseEachLocalizationsComma() throws {
         let commas = [
             "ar": "، ",

@@ -214,7 +214,7 @@
             <key>one</key>
             <string>1 soera gedownload</string>
             <key>other</key>
-            <string>%1$d soera\'s gedownload</string>
+            <string>%1$d soera's gedownload</string>
         </dict>
     </dict>
     <!-- Ayahs in a surah, in the Home surah list. -->

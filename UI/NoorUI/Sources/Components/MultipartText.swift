@@ -475,10 +475,23 @@ private struct MultiPartTextView: View {
     let wrapsWideReferences: Bool
 
     var body: some View {
-        let parts = allowsWrapping ? text.parts.flatMap(\.wrappingParts) : text.parts
+        let parts = allowsWrapping
+            ? WrappingPart.keepingPunctuationWithPreviousPart(text.parts.flatMap(\.wrappingParts))
+            : text.parts.map { WrappingPart(part: $0) }
+        let wrapsReferences = allowsWrapping && wrapsWideReferences
         wrap {
             ForEach(0 ..< parts.count, id: \.self) { i in
-                TextPartView(part: parts[i], size: size, wrapsReferences: allowsWrapping && wrapsWideReferences)
+                if let punctuation = parts[i].trailingPunctuation {
+                    // The punctuation ends the part's last line, so a wrapped reference keeps it after its coordinate.
+                    HStack(alignment: .lastTextBaseline, spacing: 0) {
+                        TextPartView(part: parts[i].part, size: size, wrapsReferences: wrapsReferences)
+                        PlainTextPartView(text: punctuation)
+                            .font(size.plainFont)
+                            .fixedSize()
+                    }
+                } else {
+                    TextPartView(part: parts[i].part, size: size, wrapsReferences: wrapsReferences)
+                }
             }
         }
         .accessibilityElement(children: .ignore)

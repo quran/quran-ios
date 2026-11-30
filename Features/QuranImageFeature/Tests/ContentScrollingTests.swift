@@ -265,7 +265,9 @@ final class ContentScrollingTests: XCTestCase {
             object: nil
         )
         expectation.expectationDescription = description
-        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 5)
+        // The first test to put a Quran page on screen also pays the process's one-time setup, such as the
+        // page ink shader's, which takes several seconds on CI's simulator. A met predicate ends the wait early.
+        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 30)
         XCTAssertEqual(result, .completed, "\(description): \(diagnostics())")
     }
 

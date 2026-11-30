@@ -4,7 +4,8 @@
 
 import SwiftUI
 
-/// A part with the punctuation that follows it, which never starts the next line on its own.
+/// A reference, or an unbreakable group, with the punctuation that follows it, which never starts the next line
+/// on its own. Its size includes the punctuation, which never draws outside it.
 struct PunctuatedPartView: View {
     let part: TextPart
     let punctuation: String
@@ -12,47 +13,37 @@ struct PunctuatedPartView: View {
     let wrapsReferences: Bool
 
     var body: some View {
-        if #available(iOS 16.0, *) {
+        if wrapsReferences, part.isReference, #available(iOS 16.0, *) {
             ViewThatFits(in: .horizontal) {
-                together
-                // The part fits the line but its punctuation doesn't: the punctuation hangs past the line's end, as
-                // in print, rather than starting the next line or breaking a word of the part.
-                hanging
-                if wrapsReferences {
-                    // A reference too wide for the line wraps, and its last line ends with the punctuation.
-                    HStack(alignment: .lastTextBaseline, spacing: 0) {
-                        TextPartView(part: part, size: size, wrapsReferences: true)
-                        punctuationText
-                    }
-                }
+                joined(wrapsReferences: false)
+                // Too wide for the line with its punctuation, the reference wraps, and the punctuation follows its
+                // last line.
+                joined(wrapsReferences: true)
             }
         } else {
-            together
+            joined(wrapsReferences: false)
         }
     }
 
     // MARK: Private
 
-    private var together: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 0) {
-            TextPartView(part: part, size: size)
-            punctuationText
+    private func joined(wrapsReferences: Bool) -> some View {
+        HStack(alignment: wrapsReferences ? .lastTextBaseline : .firstTextBaseline, spacing: 0) {
+            TextPartView(part: part, size: size, wrapsReferences: wrapsReferences)
+            PlainTextPartView(text: punctuation)
+                .font(size.plainFont)
+                .fixedSize()
         }
     }
+}
 
-    /// Takes only the part's width, so a wrapping layout fits it on the line the part fits.
-    private var hanging: some View {
-        TextPartView(part: part, size: size)
-            .overlay(alignment: Alignment(horizontal: .trailing, vertical: .lastTextBaseline)) {
-                punctuationText
-                    .alignmentGuide(.trailing) { $0[.leading] }
-            }
-    }
-
-    private var punctuationText: some View {
-        PlainTextPartView(text: punctuation)
-            .font(size.plainFont)
-            .fixedSize()
+private extension TextPart {
+    /// A part that can wrap its coordinate under its name.
+    var isReference: Bool {
+        switch self {
+        case .sura, .ayah, .ayahs: true
+        default: false
+        }
     }
 }
 
@@ -66,7 +57,8 @@ struct WrappingPart {
 
     // MARK: Internal
 
-    /// Moves the punctuation that starts a plain part, and the space after it, onto the part before it.
+    /// Moves the punctuation that starts a plain part, and the space after it, onto the plain text, reference or
+    /// unbreakable group before it. Punctuation after highlighted or Quran text keeps its own part.
     static func keepingPunctuationWithPreviousPart(_ parts: [TextPart]) -> [WrappingPart] {
         var result: [WrappingPart] = []
         for part in parts {
@@ -78,11 +70,15 @@ struct WrappingPart {
                 result.append(WrappingPart(part: part))
                 continue
             }
-            if case .plain(let previousText) = result[previous].part, result[previous].trailingPunctuation == nil {
+            switch result[previous].part {
+            case .plain(let previousText) where result[previous].trailingPunctuation == nil:
                 // Plain text takes the punctuation in, so its own line breaking keeps the two together.
                 result[previous] = WrappingPart(part: .plain(text: previousText + punctuation))
-            } else {
+            case .sura, .ayah, .suras, .ayahs, .accessibilityLabeled, .unbreakable:
                 result[previous].trailingPunctuation = (result[previous].trailingPunctuation ?? "") + punctuation
+            case .plain, .highlighting, .quran:
+                result.append(WrappingPart(part: part))
+                continue
             }
             if !rest.isEmpty {
                 result.append(WrappingPart(part: .plain(text: rest)))

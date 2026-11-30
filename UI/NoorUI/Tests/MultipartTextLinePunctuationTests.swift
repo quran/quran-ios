@@ -68,23 +68,54 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertEqual(parts.map(\.trailingPunctuation), [nil, nil])
     }
 
+    func test_punctuationAfterHighlightedText_keepsItsOwnPart() {
+        let highlighted: MultipartText = "\("Page 42", highlighting: [])"
+        let text = MultipartText.format("%1$@, %2$@", arguments: [highlighted, .text("Juz' 3")])
+        let parts = nonEmpty(WrappingPart.keepingPunctuationWithPreviousPart(text.parts))
+
+        XCTAssertEqual(parts.map { $0.part.rawValue(locale: english) }, ["Page 42", ", ", "Juz' 3"])
+        XCTAssertEqual(parts.map(\.trailingPunctuation), [nil, nil, nil])
+    }
+
     // MARK: Layout
 
-    /// The comma hangs past the line's end, instead of starting the next line or breaking the name at its hyphen.
-    func test_view_atTheSuraNameWidth_keepsTheNameWholeOnItsLine() async {
+    /// "Al-Baqarah" fits the line but "Al-Baqarah, " doesn't. The comma used to start the second line.
+    func test_view_atTheSuraNameWidth_neverStartsALineWithTheComma() async throws {
         guard #available(iOS 17.0, *) else { return }
 
-        let sizes = await MainActor.run {
+        let rendered = try await MainActor.run {
             let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
-            // Wide enough for the name alone, too narrow for its comma after it.
             let width = name.width + 1
-            let text = fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width)
-            return (width: width, line: name.height, text: text)
+            return try (width: width, ink: TextInk(rendering: pinned(pageLocation.view(ofSize: .body, wrapsWideReferences: true)), width: width))
         }
 
-        XCTAssertLessThanOrEqual(sizes.text.width, sizes.width)
-        // The name, then "Page 42".
-        XCTAssertEqual(sizes.text.height, 2 * sizes.line, accuracy: sizes.line / 2)
+        XCTAssertLessThanOrEqual(rendered.ink.size.width, rendered.width)
+        XCTAssertGreaterThan(rendered.ink.lines.count, 1)
+        for (index, line) in rendered.ink.lines.enumerated() {
+            XCTAssertFalse(line.startsWithPunctuation, "Line \(index + 1) starts with punctuation")
+        }
+        // The comma is drawn inside the reported size, at the end of a line.
+        XCTAssertEqual(rendered.ink.lines.filter(\.endsWithComma).count, 1)
+    }
+
+    /// The group's size includes its punctuation.
+    func test_punctuatedPart_sizeIncludesThePunctuation() async {
+        guard #available(iOS 17.0, *) else { return }
+
+        let widths = await MainActor.run {
+            let sura = Quran.hafsMadani1405.pages[41].startSura
+            let part = TextPart.sura(sura, emphasizesSura: false)
+            return (
+                punctuated: fittingSize(
+                    PunctuatedPartView(part: part, punctuation: ", ", size: .body, wrapsReferences: true),
+                    width: .greatestFiniteMagnitude
+                ).width,
+                part: fittingSize(TextPartView(part: part, size: .body), width: .greatestFiniteMagnitude).width,
+                punctuation: fittingSize(Text(", ").font(.body), width: .greatestFiniteMagnitude).width
+            )
+        }
+
+        XCTAssertEqual(widths.punctuated, widths.part + widths.punctuation, accuracy: 0.5)
     }
 
     /// A name too wide for the line wraps, and stays within it.
@@ -136,13 +167,17 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
     }
 
     @available(iOS 17.0, *)
-    @MainActor
-    private func fittingSize(_ content: some View, width: CGFloat) -> CGSize {
-        let pinned = content
+    private func pinned(_ content: some View) -> some View {
+        content
             .environment(\.locale, english)
             .dynamicTypeSize(.large)
             .typesettingLanguage(Locale.Language(identifier: "en"))
-        return UIHostingController(rootView: pinned)
+    }
+
+    @available(iOS 17.0, *)
+    @MainActor
+    private func fittingSize(_ content: some View, width: CGFloat) -> CGSize {
+        UIHostingController(rootView: pinned(content))
             .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
     }
 }

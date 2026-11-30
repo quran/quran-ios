@@ -87,7 +87,7 @@ public final class SyncSignInNudge {
 
     // MARK: Internal
 
-    /// The sign-in that the toast's Sign In started last, which still writes preferences after the tap returns.
+    /// The toast's last sign-in, which still writes preferences after the tap returns.
     private(set) var signInTask: Task<Void, Never>?
 
     // MARK: Private

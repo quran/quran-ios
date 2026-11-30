@@ -86,7 +86,6 @@ final class SyncSignInNudgeTests: XCTestCase {
         let toast = try XCTUnwrap(shown)
 
         toast.action?.handler()
-        // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
         try await XCTUnwrap(sut.signInTask).value
         XCTAssertTrue(authenticationClient.events.contains(.login))
         authenticationClient.authenticationStateValue = .notAuthenticated
@@ -112,7 +111,6 @@ final class SyncSignInNudgeTests: XCTestCase {
 
         closedScreen = nil
         toast.action?.handler()
-        // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
         try await XCTUnwrap(sut.signInTask).value
 
         XCTAssertTrue(authenticationClient.events.contains(.login))

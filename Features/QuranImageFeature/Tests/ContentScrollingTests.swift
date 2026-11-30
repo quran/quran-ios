@@ -181,7 +181,6 @@ final class ContentScrollingTests: XCTestCase {
         XCTAssertEqual(scrollView.contentOffset.y, -scrollView.adjustedContentInset.top, accuracy: 1)
     }
 
-    /// Whether this test process has drawn a Quran image on screen.
     private static var hasDrawnPageInk = false
 
     private var animationsWereEnabled = true
@@ -237,8 +236,8 @@ final class ContentScrollingTests: XCTestCase {
         }
     }
 
-    /// The first Quran image a process draws on screen sets up the page ink shader, which blocks the main
-    /// thread for seconds on CI's simulator. Pay that once here, so the tests' scroll waits don't.
+    /// The first page-ink draw in the default quiet theme sets up its shader, which can take seconds.
+    /// Pay that once here so the scroll waits don't.
     private func drawPageInkOnce() async {
         guard !Self.hasDrawnPageInk else {
             return
@@ -249,7 +248,6 @@ final class ContentScrollingTests: XCTestCase {
             UIColor.black.setFill()
             context.fill(CGRect(origin: .zero, size: size))
         }
-        // Like the tests' pages, it takes the default quiet theme, which draws through the shader.
         let host = host(QuranThemedImage(image: ink))
         defer { host.window.isHidden = true }
         // Core Animation commits the drawing at the end of the current main-queue turn.

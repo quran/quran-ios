@@ -292,6 +292,7 @@
 "audio.repeat.each-verse" = "ھەر بىر ئايەتنى ئاڭلاڭ:";
 "audio.repeat.verses-range" = "بىر يۈرۈش ئايەتلەرنى ئاڭلاڭ:";
 // The repeat count that repeats until playback stops.
+// Metadata: Translated by AI; human review required.
 "audio.repeat.loop" = "توختىماي";
 
 // MARK: - Bookmarks

@@ -72,6 +72,7 @@
 // A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
 "quran.juz.name" = "第%1$@卷";
 // A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+// Metadata: Translated by AI; human review required.
 "quran.sura.title" = "苏拉 %1$@";
 // A surah revealed in Makkah, in the Home surah list.
 "quran.sura.makki" = "麦加章";
@@ -296,6 +297,7 @@
 "audio.repeat.each-verse" = "听听每一段经文。";
 "audio.repeat.verses-range" = "听听这组阿亚特。";
 // The repeat count that repeats until playback stops.
+// Metadata: Translated by AI; human review required.
 "audio.repeat.loop" = "循环";
 
 // MARK: - Bookmarks

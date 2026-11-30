@@ -201,6 +201,7 @@
         </dict>
     </dict>
     <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <!-- Metadata: Translated by AI; human review required. -->
     <key>audio-manager.surahs-downloaded</key>
     <dict>
         <key>NSStringLocalizedFormatKey</key>

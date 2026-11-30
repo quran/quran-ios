@@ -292,6 +292,7 @@
 "audio.repeat.each-verse" = "repite cada Ayah:";
 "audio.repeat.verses-range" = "Escucha el conjunto de ayat:";
 // The repeat count that repeats until playback stops.
+// Metadata: Translated by AI; human review required.
 "audio.repeat.loop" = "en bucle";
 
 // MARK: - Bookmarks

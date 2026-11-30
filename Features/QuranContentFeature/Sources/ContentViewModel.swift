@@ -68,6 +68,7 @@ public final class ContentViewModel: ObservableObject {
         self.deps = deps
         self.input = input
 
+        anchorPage = input.initialPage
         visiblePages = [input.initialPage]
 
         let overlayService = deps.overlayService
@@ -101,8 +102,8 @@ public final class ContentViewModel: ObservableObject {
             // within that emission would be overwritten, so react once the change is stored.
             .receive(on: scheduler)
             .sink { [weak self] oldValue, newValue in
-                if let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
-                    self?.visiblePages = [ayah.page]
+                if let self, let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
+                    showPages(anchoredAt: ayah.page)
                 }
             }
             .store(in: &cancellables)
@@ -120,6 +121,10 @@ public final class ContentViewModel: ObservableObject {
 
     @Published public var visiblePages: [Page] {
         didSet {
+            // A swipe moves off the anchor; re-anchor at the first visible page.
+            if !visiblePages.contains(anchorPage), let firstPage = visiblePages.first {
+                anchorPage = firstPage
+            }
             visiblePagesUpdated()
         }
     }
@@ -212,6 +217,13 @@ public final class ContentViewModel: ObservableObject {
         }
     }
 
+    /// Pagination writes the visible pages only on swipes, so without this the opening page, or the
+    /// pages shown before rotating, would stay the visible pages.
+    func onPagingStrategyChange(_ pagingStrategy: PagingStrategy) {
+        self.pagingStrategy = pagingStrategy
+        showPages(anchoredAt: anchorPage)
+    }
+
     func onVisiblePageChanged() {
         listener?.contentViewDidChangeVisiblePage()
     }
@@ -243,6 +255,9 @@ public final class ContentViewModel: ObservableObject {
     private let navigationHighlighter: NavigationHighlighter
     /// The layout pages last appeared in; nil until they first appear.
     private var contentLayout: ContentLayout?
+    private var pagingStrategy = PagingStrategy.singlePage
+    /// The page the reader is on, always one of the visible pages. Single pages show it after a spread.
+    private var anchorPage: Page
 
     private var longPressData: LongPressData? {
         didSet {
@@ -260,6 +275,14 @@ public final class ContentViewModel: ObservableObject {
             swap(&start, &end)
         }
         return start.array(to: end)
+    }
+
+    private func showPages(anchoredAt page: Page) {
+        anchorPage = page
+        let pages = pagingStrategy.visiblePages(containing: page, in: deps.quran.pages)
+        if pages != visiblePages {
+            visiblePages = pages
+        }
     }
 
     private func configureInitialPage() {

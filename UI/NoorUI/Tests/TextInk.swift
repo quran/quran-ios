@@ -127,3 +127,23 @@ struct TextInk {
         return Line(minY: minY, maxY: maxY, blobs: blobs)
     }
 }
+
+/// English text at a fixed text size and typesetting language, so widths don't move with simulator settings.
+enum EnglishLayout {
+    static let locale = Locale(identifier: "en-CA")
+
+    @available(iOS 17.0, *)
+    static func pinned(_ content: some View, _ dynamicTypeSize: DynamicTypeSize = .large) -> some View {
+        content
+            .environment(\.locale, locale)
+            .dynamicTypeSize(dynamicTypeSize)
+            .typesettingLanguage(Locale.Language(identifier: "en"))
+    }
+
+    @available(iOS 17.0, *)
+    @MainActor
+    static func fittingSize(_ content: some View, width: CGFloat, _ dynamicTypeSize: DynamicTypeSize = .large) -> CGSize {
+        UIHostingController(rootView: pinned(content, dynamicTypeSize))
+            .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+    }
+}

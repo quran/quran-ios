@@ -70,6 +70,8 @@ struct TextPartView: View {
     var wrapsReferences = false
     /// Punctuation that ends a reference's last line, such as the comma after a sura name.
     var trailingPunctuation: String?
+    /// Draws only a reference's part that can't break, with its punctuation.
+    var rendersReferenceTail = false
 
     var body: some View {
         switch part {
@@ -86,7 +88,8 @@ struct TextPartView: View {
                 size: size,
                 emphasizesSura: emphasizesSura,
                 wrapsWhenNarrow: wrapsReferences,
-                trailingPunctuation: trailingPunctuation
+                trailingPunctuation: trailingPunctuation,
+                rendersTailOnly: rendersReferenceTail
             )
         case .ayah(let ayah, let emphasizesSura, let nameStyle):
             QuranReferenceView(
@@ -94,7 +97,8 @@ struct TextPartView: View {
                 size: size,
                 emphasizesSura: emphasizesSura,
                 wrapsWhenNarrow: wrapsReferences,
-                trailingPunctuation: trailingPunctuation
+                trailingPunctuation: trailingPunctuation,
+                rendersTailOnly: rendersReferenceTail
             )
         case .suras(let suras, let nameStyle):
             SuraNamesView(suras: suras, nameStyle: nameStyle, size: size)
@@ -103,7 +107,8 @@ struct TextPartView: View {
                 reference: .ayahs(ayahs, nameStyle: nameStyle),
                 size: size,
                 wrapsWhenNarrow: wrapsReferences,
-                trailingPunctuation: trailingPunctuation
+                trailingPunctuation: trailingPunctuation,
+                rendersTailOnly: rendersReferenceTail
             )
         case .accessibilityLabeled(let parts, _), .unbreakable(let parts):
             HStack(alignment: .firstTextBaseline, spacing: 0) {
@@ -480,26 +485,71 @@ private struct MultiPartTextView: View {
     let wrapsWideReferences: Bool
 
     var body: some View {
-        let parts = allowsWrapping
-            ? WrappingPart.keepingPunctuationWithPreviousPart(text.parts.flatMap(\.wrappingParts))
-            : text.parts.map { WrappingPart(part: $0) }
+        let parts = allowsWrapping ? text.parts.flatMap(\.wrappingParts) : text.parts
         let wrapsReferences = allowsWrapping && wrapsWideReferences
-        wrap {
-            ForEach(0 ..< parts.count, id: \.self) { i in
-                if let punctuation = parts[i].trailingPunctuation {
-                    PunctuatedPartView(
-                        part: parts[i].part,
-                        punctuation: punctuation,
-                        size: size,
-                        wrapsReferences: wrapsReferences
-                    )
-                } else {
-                    TextPartView(part: parts[i].part, size: size, wrapsReferences: wrapsReferences)
+        Group {
+            if let punctuated = punctuatedParts(parts), #available(iOS 16.0, *) {
+                // Keeps punctuation on the line before only where no word has to break for it. Otherwise the
+                // punctuation is a part of its own, as at other text sizes.
+                ViewThatFits(in: .horizontal) {
+                    ZStack(alignment: Alignment(horizontal: alignment.horizontal, vertical: .top)) {
+                        wrap {
+                            ForEach(0 ..< punctuated.count, id: \.self) { i in
+                                TextPartView(
+                                    part: punctuated[i].part,
+                                    size: size,
+                                    wrapsReferences: wrapsReferences,
+                                    trailingPunctuation: punctuated[i].trailingPunctuation
+                                )
+                            }
+                        }
+                        .frame(minWidth: 0, idealWidth: 0)
+
+                        // The narrowest line each punctuated reference needs sets this layout's ideal width.
+                        ForEach(0 ..< punctuated.count, id: \.self) { i in
+                            if let punctuation = punctuated[i].trailingPunctuation {
+                                TextPartView(
+                                    part: punctuated[i].part,
+                                    size: size,
+                                    wrapsReferences: wrapsReferences,
+                                    trailingPunctuation: punctuation,
+                                    rendersReferenceTail: true
+                                )
+                                .fixedSize()
+                                .hidden()
+                            }
+                        }
+                    }
+                    wrapped(parts, wrapsReferences: wrapsReferences)
                 }
+            } else {
+                wrapped(parts, wrapsReferences: wrapsReferences)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text.accessibilityText)
+    }
+
+    // MARK: Private
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At accessibility sizes, the parts with the punctuation that can't start a line kept with the reference before
+    /// it, or `nil` where no reference is followed by such punctuation.
+    private func punctuatedParts(_ parts: [TextPart]) -> [WrappingPart]? {
+        guard allowsWrapping, dynamicTypeSize.isAccessibilitySize else {
+            return nil
+        }
+        let punctuated = WrappingPart.keepingPunctuationWithPreviousPart(parts)
+        return punctuated.contains { $0.trailingPunctuation != nil } ? punctuated : nil
+    }
+
+    private func wrapped(_ parts: [TextPart], wrapsReferences: Bool) -> some View {
+        wrap {
+            ForEach(0 ..< parts.count, id: \.self) { i in
+                TextPartView(part: parts[i], size: size, wrapsReferences: wrapsReferences)
+            }
+        }
     }
 
     /// Parts share a baseline, so a decorated sura name's glyph lines up with the text around it.

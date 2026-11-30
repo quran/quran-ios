@@ -84,9 +84,9 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         guard #available(iOS 17.0, *) else { return }
 
         let rendered = try await MainActor.run {
-            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
-            let width = name.width + 1
-            return try (width: width, ink: TextInk(rendering: pinned(pageLocation.view(ofSize: .body, wrapsWideReferences: true)), width: width))
+            let width = EnglishLayout.fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude, accessibility).width + 1
+            let view = pageLocation.view(ofSize: .body, wrapsWideReferences: true)
+            return try (width: width, ink: TextInk(rendering: EnglishLayout.pinned(view, accessibility), width: width))
         }
 
         XCTAssertLessThanOrEqual(rendered.ink.size.width, rendered.width)
@@ -98,18 +98,28 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertEqual(rendered.ink.lines.filter(\.endsWithComma).count, 1)
     }
 
+    /// Normal text sizes keep the layout they had before: the punctuation is a part of its own.
+    func test_view_atLargeSize_keepsThePunctuationAsItsOwnPart() async throws {
+        guard #available(iOS 17.0, *) else { return }
+
+        let rendered = try await MainActor.run {
+            let width = EnglishLayout.fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude).width + 1
+            let view = pageLocation.view(ofSize: .body, wrapsWideReferences: true)
+            return try TextInk(rendering: EnglishLayout.pinned(view), width: width)
+        }
+
+        XCTAssertEqual(rendered.lines.count, 2)
+        XCTAssertEqual(rendered.lines.last?.startsWithPunctuation, true)
+    }
+
     /// Chinese's full-width comma is about as wide as a letter pair, so the name it follows wraps sooner.
     func test_view_chineseComma_neverStartsALine() async throws {
         guard #available(iOS 17.0, *) else { return }
 
         let rendered = try await MainActor.run {
-            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
-            let width = name.width + 1
-            let page = Quran.hafsMadani1405.pages[41]
-            let text = MultipartText.format("%1$@，%2$@", arguments: ["\(sura: page.startSura)", .text("第42页")])
-            let view = text.view(ofSize: .body, wrapsWideReferences: true)
-                .typesettingLanguage(Locale.Language(identifier: "zh-Hans"))
-            return try (width: width, ink: TextInk(rendering: pinned(view), width: width))
+            let tail = EnglishLayout.fittingSize(chinese(Text("Baqarah，").font(.body)), width: .greatestFiniteMagnitude, accessibility)
+            let width = tail.width + 2
+            return try (width: width, ink: TextInk(rendering: EnglishLayout.pinned(chinese(chinesePageLocation), accessibility), width: width))
         }
 
         XCTAssertLessThanOrEqual(rendered.ink.size.width, rendered.width)
@@ -119,24 +129,44 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         }
     }
 
-    /// The group's size includes its punctuation.
-    func test_punctuatedPart_sizeIncludesThePunctuation() async {
+    /// Too narrow for "Baqarah，", the name keeps its words whole, and the comma is a part of its own.
+    func test_view_tooNarrowForTheLastWordAndComma_neverBreaksTheWord() async throws {
+        guard #available(iOS 17.0, *) else { return }
+
+        let rendered = try await MainActor.run {
+            let word = try TextInk(rendering: EnglishLayout.pinned(chinese(Text("Baqarah").font(.body)), accessibility), width: .greatestFiniteMagnitude)
+            let width = word.size.width + 2
+            let text = try TextInk(rendering: EnglishLayout.pinned(chinese(chinesePageLocation), accessibility), width: width)
+            return (word: word, width: width, text: text)
+        }
+
+        XCTAssertLessThanOrEqual(rendered.text.size.width, rendered.width)
+        let wordBlobs = try XCTUnwrap(rendered.word.lines.first?.blobs.count)
+        XCTAssertTrue(rendered.text.lines.contains { $0.blobs.count == wordBlobs }, "\"Baqarah\" isn't whole on a line")
+    }
+
+    /// The reference's size includes its punctuation.
+    func test_punctuatedReference_sizeIncludesThePunctuation() async {
         guard #available(iOS 17.0, *) else { return }
 
         let widths = await MainActor.run {
-            let sura = Quran.hafsMadani1405.pages[41].startSura
-            let part = TextPart.sura(sura, emphasizesSura: false)
+            let reference = QuranReference.sura(Quran.hafsMadani1405.pages[41].startSura)
             return (
-                punctuated: fittingSize(
-                    PunctuatedPartView(part: part, punctuation: ", ", size: .body, wrapsReferences: true),
-                    width: .greatestFiniteMagnitude
+                punctuated: EnglishLayout.fittingSize(
+                    QuranReferenceView(reference: reference, size: .body, trailingPunctuation: ", "),
+                    width: .greatestFiniteMagnitude,
+                    accessibility
                 ).width,
-                part: fittingSize(TextPartView(part: part, size: .body), width: .greatestFiniteMagnitude).width,
-                punctuation: fittingSize(Text(", ").font(.body), width: .greatestFiniteMagnitude).width
+                reference: EnglishLayout.fittingSize(
+                    QuranReferenceView(reference: reference, size: .body),
+                    width: .greatestFiniteMagnitude,
+                    accessibility
+                ).width,
+                punctuation: EnglishLayout.fittingSize(Text(", ").font(.body), width: .greatestFiniteMagnitude, accessibility).width
             )
         }
 
-        XCTAssertEqual(widths.punctuated, widths.part + widths.punctuation, accuracy: 0.5)
+        XCTAssertEqual(widths.punctuated, widths.reference + widths.punctuation, accuracy: 0.5)
     }
 
     /// A name too wide for the line wraps, and stays within it.
@@ -144,9 +174,9 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         guard #available(iOS 17.0, *) else { return }
 
         let sizes = await MainActor.run {
-            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
+            let name = EnglishLayout.fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude, accessibility)
             let width = name.width - 10
-            let text = fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width)
+            let text = EnglishLayout.fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width, accessibility)
             return (width: width, line: name.height, text: text)
         }
 
@@ -159,8 +189,8 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
 
         let sizes = await MainActor.run {
             (
-                fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: 1000),
-                fittingSize(pageLocation.view(ofSize: .body, allowsWrapping: false), width: 1000)
+                EnglishLayout.fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: 2000, accessibility),
+                EnglishLayout.fittingSize(pageLocation.view(ofSize: .body, allowsWrapping: false), width: 2000, accessibility)
             )
         }
 
@@ -170,12 +200,25 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
 
     // MARK: Private
 
-    private let english = Locale(identifier: "en-CA")
+    private let english = EnglishLayout.locale
+    private let accessibility = DynamicTypeSize.accessibility1
 
     /// Mirrors `"quran.page.location" = "%1$@, %2$@"`.
     private var pageLocation: MultipartText {
         let page = Quran.hafsMadani1405.pages[41]
         return MultipartText.format("%1$@, %2$@", arguments: ["\(sura: page.startSura)", .text("Page 42")])
+    }
+
+    /// Mirrors the Chinese `"quran.page.location" = "%1$@，%2$@"`.
+    private var chinesePageLocation: some View {
+        let page = Quran.hafsMadani1405.pages[41]
+        return MultipartText.format("%1$@，%2$@", arguments: ["\(sura: page.startSura)", .text("第42页")])
+            .view(ofSize: .body, wrapsWideReferences: true)
+    }
+
+    @available(iOS 17.0, *)
+    private func chinese(_ content: some View) -> some View {
+        content.typesettingLanguage(Locale.Language(identifier: "zh-Hans"))
     }
 
     /// Drops a format's empty parts, which take no room.
@@ -185,20 +228,5 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
 
     private func split(_ text: String) -> (punctuation: String, rest: String)? {
         WrappingPart.splittingLeadingPunctuation(text)
-    }
-
-    @available(iOS 17.0, *)
-    private func pinned(_ content: some View) -> some View {
-        content
-            .environment(\.locale, english)
-            .dynamicTypeSize(.large)
-            .typesettingLanguage(Locale.Language(identifier: "en"))
-    }
-
-    @available(iOS 17.0, *)
-    @MainActor
-    private func fittingSize(_ content: some View, width: CGFloat) -> CGSize {
-        UIHostingController(rootView: pinned(content))
-            .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
     }
 }

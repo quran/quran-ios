@@ -202,6 +202,12 @@ public struct NoorListItem: View {
     @State private var currentTask: Task<Void, Never>? = nil
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// At accessibility sizes, a sura or ayah reference wider than its column wraps instead of overflowing the row.
+    /// Other sizes keep the one-line references they always had.
+    private var wrapsWideReferences: Bool {
+        dynamicTypeSize.isAccessibilitySize
+    }
+
     /// The trailing subtitle drawn under the title instead of beside it.
     ///
     /// At accessibility sizes, a title and a trailing value can't share one line
@@ -253,7 +259,7 @@ public struct NoorListItem: View {
                             }
 
                             if let subheading {
-                                subheading.view(ofSize: .caption, wrapsWideReferences: true)
+                                subheading.view(ofSize: .caption, wrapsWideReferences: wrapsWideReferences)
                                     .foregroundColor(Color.secondaryLabel)
                             }
                         }
@@ -273,7 +279,7 @@ public struct NoorListItem: View {
                     .environment(\.layoutDirection, .rightToLeft)
                 }
 
-                title.view(ofSize: .body, allowsWrapping: titleAllowsWrapping, wrapsWideReferences: true)
+                title.view(ofSize: .body, allowsWrapping: titleAllowsWrapping, wrapsWideReferences: wrapsWideReferences)
                     .foregroundColor(titleColor ?? .primary)
 
                 if let rightSubtitle {
@@ -350,7 +356,7 @@ public struct NoorListItem: View {
 
     @ViewBuilder
     private func subtitleText(_ subtitle: Subtitle, textFont: MultipartText.FontSize) -> some View {
-        subtitle.text.view(ofSize: textFont, wrapsWideReferences: true)
+        subtitle.text.view(ofSize: textFont, wrapsWideReferences: wrapsWideReferences)
             .foregroundColor(.secondaryLabel)
     }
 

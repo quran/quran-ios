@@ -2,41 +2,7 @@
 //  MultipartText+LinePunctuation.swift
 //
 
-import SwiftUI
-
-/// A reference, or an unbreakable group, with the punctuation that follows it, which never starts the next line
-/// on its own. Its size includes the punctuation, which never draws outside it.
-struct PunctuatedPartView: View {
-    let part: TextPart
-    let punctuation: String
-    let size: MultipartText.FontSize
-    let wrapsReferences: Bool
-
-    var body: some View {
-        if part.isReference {
-            // A reference that wraps ends its last line with the punctuation.
-            TextPartView(part: part, size: size, wrapsReferences: wrapsReferences, trailingPunctuation: punctuation)
-        } else {
-            // An unbreakable group keeps its line.
-            HStack(alignment: .firstTextBaseline, spacing: 0) {
-                TextPartView(part: part, size: size)
-                PlainTextPartView(text: punctuation)
-                    .font(size.plainFont)
-                    .fixedSize()
-            }
-        }
-    }
-}
-
-private extension TextPart {
-    /// A part that can wrap its coordinate under its name.
-    var isReference: Bool {
-        switch self {
-        case .sura, .ayah, .ayahs: true
-        default: false
-        }
-    }
-}
+import Foundation
 
 /// A part of a wrapping `MultipartText`, with the punctuation after it that mustn't start a line.
 ///
@@ -48,8 +14,9 @@ struct WrappingPart {
 
     // MARK: Internal
 
-    /// Moves the punctuation that starts a plain part, and the space after it, onto the plain text, reference or
-    /// unbreakable group before it. Punctuation after highlighted or Quran text keeps its own part.
+    /// Moves the punctuation that starts a plain part, and the space after it, onto the plain text or the sura or
+    /// ayah reference before it. Punctuation after other parts, such as an unbreakable group, highlighted text or
+    /// Quran text, keeps its own part.
     static func keepingPunctuationWithPreviousPart(_ parts: [TextPart]) -> [WrappingPart] {
         var result: [WrappingPart] = []
         for part in parts {
@@ -65,9 +32,9 @@ struct WrappingPart {
             case .plain(let previousText) where result[previous].trailingPunctuation == nil:
                 // Plain text takes the punctuation in, so its own line breaking keeps the two together.
                 result[previous] = WrappingPart(part: .plain(text: previousText + punctuation))
-            case .sura, .ayah, .suras, .ayahs, .accessibilityLabeled, .unbreakable:
+            case .sura, .ayah, .ayahs:
                 result[previous].trailingPunctuation = (result[previous].trailingPunctuation ?? "") + punctuation
-            case .plain, .highlighting, .quran:
+            case .plain, .highlighting, .quran, .suras, .accessibilityLabeled, .unbreakable:
                 result.append(WrappingPart(part: part))
                 continue
             }

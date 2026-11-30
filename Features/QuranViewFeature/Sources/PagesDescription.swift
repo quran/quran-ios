@@ -19,7 +19,7 @@ extension [Page] {
         let lastPage = pageNumbers.max()!
         let juz = NumberFormatter.shared.format(map(\.startJuz).min()!.juzNumber)
         if firstPage == lastPage {
-            return lFormat("page_description", table: .android, language: language, NumberFormatter.shared.format(firstPage), juz)
+            return lFormat("quran.page.description", language: language, NumberFormatter.shared.format(firstPage), juz)
         }
         return lFormat(
             "quran.pages.description",

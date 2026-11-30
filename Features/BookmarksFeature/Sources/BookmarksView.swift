@@ -111,7 +111,7 @@ struct BookmarksView_Previews: PreviewProvider {
                         return {}
                     }
                 )
-                .navigationTitle(lAndroid("menu_bookmarks"))
+                .navigationTitle(l("tab.bookmarks"))
                 .toolbar {
                     if items.isEmpty {
                         Button("Populate") { items = Self.staticItems }

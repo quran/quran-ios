@@ -54,7 +54,7 @@ struct QuranComAccountCard: View {
             .redacted(reason: .placeholder)
             .allowsHitTesting(false)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(lAndroid("loading"))
+            .accessibilityLabel(l("accessibility.loading"))
     }
 
     /// Quran Foundation's entry card for Quran ID, in the system fonts.

@@ -1,5 +1,5 @@
 /*
-  Quran iOS app localization. Other localizations are from Android repo.
+  Quran iOS app localization. Suras.strings and Readers.strings are imported from the Android repo.
  */
 
 
@@ -9,6 +9,13 @@
 "button.delete" = "Delete";
 // VoiceOver label for an overflow (…) button that opens more options.
 "button.more" = "More";
+"button.cancel" = "Cancel";
+"button.ok" = "OK";
+"button.remove" = "Remove";
+"button.retry" = "Retry";
+"button.undo" = "Undo";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Loading…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -45,6 +52,22 @@
 "quran.ayah.number" = "Ayah %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "Pages %1$@–%2$@, Juz' %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "Page %1$@, Juz' %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Juz' %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "Surah %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Makki";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Madani";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // IndoPak sura names
 "quran.sura-name.indopak.17" = "Banī Isrā’īl";
@@ -63,6 +86,9 @@
 "translation.text-type.translation" = "Translation";
 "translation.text-type.transliteration" = "Transliteration";
 "translation.selectedTranslations" = "Selected";
+"translation.downloadedTranslations" = "Downloaded";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Translations";
 "translation.translator" = "Translator: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -84,6 +110,8 @@
 "search.popular.title" = "Try searching with";
 "search.placeholder.text" = "Surah, verse, translation, tafseer, and numbers";
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "No results found for \"%@\"";
 
 // MARK: - Settings
 
@@ -168,6 +196,9 @@
 // MARK: - Tabs
 
 "tab.notes" = "Notes";
+"tab.bookmarks" = "Bookmarks";
+"tab.search" = "Search";
+"tab.settings" = "Settings";
 
 // MARK: - Update
 
@@ -202,6 +233,9 @@
 "audio.playback-speed" = "Playback Speed";
 "audio.play-up-to" = "Play up to";
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Page";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
 "audio.end-at.custom" = "Custom";
 "audio.end-at.description" = "Choosing an option other than Custom also updates your Play up to setting.";
 
@@ -219,6 +253,7 @@
 "audio.playback.footer.juz" = "Playback continues to the end of the current Juz'. With streaming off, those verses download first; streaming saves space but needs an internet connection.";
 "audio.playback.footer.quran" = "Playback continues to the end of the Quran. With streaming off, those verses download first; streaming saves space but needs an internet connection.";
 "audio-manager.stream-hint" = "To play without downloading, turn on Stream Audio in Audio Playback.";
+"audio-manager.title" = "Audio Manager";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 
@@ -233,6 +268,15 @@
 "audio.repetition-delay.3s" = "3s";
 "audio.repetition-delay.5s" = "5s";
 "audio.repetition-delay.10s" = "10s";
+"audio.play" = "Play";
+"audio.pause" = "Pause";
+"audio.stop" = "Stop";
+"audio.range.from" = "From";
+"audio.range.to" = "To";
+"audio.repeat.each-verse" = "Play each verse:";
+"audio.repeat.verses-range" = "Play set of verses:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "loop";
 
 // MARK: - Bookmarks
 
@@ -268,6 +312,7 @@
 // Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Are you sure you want to remove all “%@” highlights?";
 "bookmarks.collections.ayahs.open-hint" = "Opens this ayah in the Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "No Bookmarks";
 "bookmarks.collections.ayahs.no-data.text" = "Ayahs you bookmark while reading will appear here.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Ayahs you highlight in %@ while reading will appear here.";
 "bookmarks.editor.collection.unselected" = "Not selected";

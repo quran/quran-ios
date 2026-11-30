@@ -41,19 +41,6 @@ final class LocalizationCatalogTests: XCTestCase {
         }
     }
 
-    func testRequiredAndroidStringsExistInEveryLocalization() throws {
-        let requiredAndroidKeys = try requiredAndroidKeys()
-        for localization in supportedLocalizations {
-            let availableKeys = Set(try strings(named: "Android", for: localization).keys)
-                .union(try stringsdict(named: "Android", for: localization).keys)
-            let missingKeys = requiredAndroidKeys.subtracting(availableKeys)
-            XCTAssertTrue(
-                missingKeys.isEmpty,
-                "\(localization) is missing used Android strings: \(missingKeys.sorted())."
-            )
-        }
-    }
-
     func testReferenceFormatsUseEachLocalizationsComma() throws {
         let commas = [
             "ar": "، ",
@@ -73,18 +60,6 @@ final class LocalizationCatalogTests: XCTestCase {
                     localized[key, default: ""].contains(referenceComma),
                     "\(localization) \(key) is missing \(referenceComma)"
                 )
-            }
-        }
-    }
-
-    func testAyahNumberFollowsAndroidExceptChineseWordOrder() throws {
-        for localization in supportedLocalizations {
-            let ayahNumber = try strings(for: localization)["quran.ayah.number", default: ""]
-            let android = try strings(named: "Android", for: localization)["quran_ayah", default: ""]
-            if localization == "zh" {
-                XCTAssertEqual(ayahNumber, "第%1$d节")
-            } else {
-                XCTAssertEqual(ayahNumber, android, "\(localization) quran.ayah.number differs from Android's quran_ayah")
             }
         }
     }
@@ -201,17 +176,6 @@ final class LocalizationCatalogTests: XCTestCase {
         return try XCTUnwrap(propertyList as? [String: Value])
     }
 
-    private func requiredAndroidKeys() throws -> Set<String> {
-        let configurationURL = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("Generator/AndroidImport.json")
-        let data = try Data(contentsOf: configurationURL)
-        return try JSONDecoder()
-            .decode(AndroidImportConfiguration.self, from: data)
-            .requiredKeys
-    }
-
     private func formatTokens(in value: String) -> [String] {
         let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?([@d])"#)
         let readerExpression = try! NSRegularExpression(pattern: #"%%Readers:[^%]+%%"#)
@@ -238,8 +202,4 @@ final class LocalizationCatalogTests: XCTestCase {
         }
         return (formatTokens + readerTokens).sorted()
     }
-}
-
-private struct AndroidImportConfiguration: Decodable {
-    let requiredKeys: Set<String>
 }

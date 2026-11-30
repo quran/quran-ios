@@ -35,7 +35,7 @@ struct AudioToolbarItemFactory {
     /// Shows pause or resume on an item that stays in the bar, so VoiceOver keeps its focus when it's tapped.
     static func update(playPauseItem item: UIBarButtonItem, paused: Bool) {
         item.image = (paused ? NoorSystemImage.play : .pause).uiImage
-        item.accessibilityLabel = paused ? lAndroid("play") : lAndroid("pause")
+        item.accessibilityLabel = paused ? l("audio.play") : l("audio.pause")
     }
 
     /// - Parameters:
@@ -51,12 +51,12 @@ struct AudioToolbarItemFactory {
         // Each group shares one capsule.
         let groups: [[UIBarButtonItem]] = switch state {
         case .readyToPlay:
-            [[button(.play, lAndroid("play"), .play, highPriority: true)], [optionsItem(options)]]
+            [[button(.play, l("audio.play"), .play, highPriority: true)], [optionsItem(options)]]
         case .playing(_, let rate):
             switch layout {
             case .full:
                 [
-                    [button(.stop, lAndroid("stop"), .stop)],
+                    [button(.stop, l("audio.stop"), .stop)],
                     [rateItem(rate)],
                     transportItems(playPauseItem),
                     [optionsItem(options)],
@@ -139,7 +139,7 @@ struct AudioToolbarItemFactory {
         let optionsAction = action(.audioOptions, l("audio.options"), .showOptions)
         optionsAction.subtitle = options.hasNonDefaultValues ? options.text : nil
         let children = skipping + [
-            UIMenu(options: .displayInline, children: [action(.stop, lAndroid("stop"), .stop)]),
+            UIMenu(options: .displayInline, children: [action(.stop, l("audio.stop"), .stop)]),
             rateMenu(rate, inline: false),
             UIMenu(options: .displayInline, children: [action(.reciter, l("audio.reciter"), .showReciters), optionsAction]),
         ]

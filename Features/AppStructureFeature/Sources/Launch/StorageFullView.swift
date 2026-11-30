@@ -37,7 +37,7 @@ struct StorageFullView: View {
                         .foregroundColor(.secondaryLabel)
                         .padding(.bottom)
 
-                    ProminentRoundedButton(label: lAndroid("download_retry"), action: retry)
+                    ProminentRoundedButton(label: l("button.retry"), action: retry)
                 }
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: maxContentWidth)

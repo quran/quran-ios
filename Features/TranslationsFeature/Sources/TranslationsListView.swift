@@ -75,7 +75,7 @@ private struct TranslationsListViewUI: View {
             )
 
             TranslationsListSection(
-                title: lAndroid("downloaded_translations"),
+                title: l("translation.downloadedTranslations"),
                 items: downloadedTranslations,
                 listItem: { item in
                     listItem(item, downloaded: true, image: .init(.checkmark_unchecked, color: .tertiaryLabel)) {

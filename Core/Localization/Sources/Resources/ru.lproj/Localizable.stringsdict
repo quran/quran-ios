@@ -248,5 +248,47 @@
             <string>%2$d подождут до тех пор.</string>
         </dict>
     </dict>
+    <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@surahs@</string>
+        <key>surahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Загружено %1$d сура</string>
+            <key>few</key>
+            <string>Загружено %1$d суры</string>
+            <key>many</key>
+            <string>Загружено %1$d сур</string>
+            <key>other</key>
+            <string>Загружено %1$d сур</string>
+        </dict>
+    </dict>
+    <!-- Ayahs in a surah, in the Home surah list. -->
+    <key>quran.ayahs.count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d аят</string>
+            <key>few</key>
+            <string>%d аятa</string>
+            <key>many</key>
+            <string>%d аятов</string>
+            <key>other</key>
+            <string>%d аятов</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

@@ -75,7 +75,7 @@ public struct QuranIDButtonLabel: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Self.accessibilityTitle)
-        .accessibilityValue(isInProgress ? lAndroid("loading") : "")
+        .accessibilityValue(isInProgress ? l("accessibility.loading") : "")
         // Voice Control matches the visible title too, such as "Sign In" in a toast.
         .accessibilityInputLabels(inputLabels)
     }

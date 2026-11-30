@@ -9,6 +9,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Ko‘proq";
+"button.cancel" = "Bekor qilish";
+"button.ok" = "OK";
+"button.remove" = "Oʻchirish";
+"button.retry" = "Qayta harakat qilish";
+"button.undo" = "Bekor qilish";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Yuklanmoqda…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -56,6 +63,22 @@
 "quran.ayah.number" = "%1$d-oyat";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "%1$@–%2$@-bet, %3$@-juz";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "%1$@-bet, %2$@-juz";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "%1$@-juz";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "%1$@ surasi";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Makkiy";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Madaniy";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -65,6 +88,9 @@
 "translation.text-type.transliteration" = "Transliteratsiya";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Tanlangan";
+"translation.downloadedTranslations" = "Saqlab olingan";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Tarjimalar";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.translator" = "Tarjimon: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
@@ -94,6 +120,8 @@
 "search.placeholder.text" = "Sura, oyat, tarjima, tafsir va raqamlar";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "\"%@\" boʻyicha natija topilmadi";
 
 // MARK: - Settings
 
@@ -213,6 +241,9 @@
 
 // Metadata: Translated by ChatGPT; human review required.
 "tab.notes" = "Eslatmalar";
+"tab.bookmarks" = "Xatchoʻplar";
+"tab.search" = "Izlash";
+"tab.settings" = "Sozlamalar";
 
 // MARK: - Update
 
@@ -253,6 +284,15 @@
 "audio.select-start-verse" = "Boshlang'ich oyatni tanlang";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Yakuniy oyatni tanlang";
+"audio.play" = "Chalish";
+"audio.pause" = "Pauza";
+"audio.stop" = "Toʻxtatish";
+"audio.range.from" = "Boshi";
+"audio.range.to" = "Oxiri";
+"audio.repeat.each-verse" = "Har bir oyatni:";
+"audio.repeat.verses-range" = "Oyatlar toʻplamini:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "davomiy";
 
 // MARK: - Bookmarks
 
@@ -466,6 +506,9 @@
 "audio.play-up-to" = "Chalish chegarasi";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Sahifa";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Maxsus";
 // Metadata: Translated by AI; human review required.
@@ -517,6 +560,7 @@
 "audio.playback.footer.quran" = "Ijro Qurʼon oxirigacha davom etadi. Internet orqali ijro oʻchiq boʻlsa, bu oyatlar avval yuklab olinadi; internet orqali ijro joyni tejaydi, ammo internet aloqasini talab qiladi.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Yuklab olmasdan ijro etish uchun “Audio ijrosi” boʻlimida “Audioni internet orqali ijro etish” sozlamasini yoqing.";
+"audio-manager.title" = "Audio menejer";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -566,6 +610,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "O‘qish paytida xatcho‘p qo‘ygan oyatlaringiz shu yerda ko‘rinadi.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Bu oyatni Qur’onda ochadi.";
+"bookmarks.collections.ayahs.no-data.title" = "Xatchoʻplar mavjud emas";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Ajratilganlar";
 // Metadata: Translated by ChatGPT; human review required.

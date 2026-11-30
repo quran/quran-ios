@@ -47,7 +47,7 @@ struct ErrorAlertModifier: ViewModifier {
                     return Alert(
                         title: Text(l("error.dialog.title")),
                         message: Text(error.getErrorDescription()),
-                        primaryButton: .default(Text(lAndroid("download_retry"))) {
+                        primaryButton: .default(Text(l("button.retry"))) {
                             Task {
                                 await retry()
                             }

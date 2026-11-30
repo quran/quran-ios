@@ -111,8 +111,8 @@ private struct HomeViewUI: View {
     }
 
     func suraView(_ sura: Sura) -> some View {
-        let ayahsString = lFormat("verses", table: .android, sura.verses.count)
-        let suraType = sura.isMakki ? lAndroid("makki") : lAndroid("madani")
+        let ayahsString = lFormat("quran.ayahs.count", sura.verses.count)
+        let suraType = sura.isMakki ? l("quran.sura.makki") : l("quran.sura.madani")
         var subtitleComponents = [suraType, ayahsString]
         if !Locale.preferredLanguageLocale.isArabicLanguage {
             subtitleComponents.insert(sura.localizedTranslatedName(), at: 0)

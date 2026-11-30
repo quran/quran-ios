@@ -9,6 +9,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "تېخىمۇ كۆپ";
+"button.cancel" = "ۋاز كەچ";
+"button.ok" = "جەزملە";
+"button.remove" = "چىقىرىۋەت";
+"button.retry" = "قايتا سىنا";
+"button.undo" = "يېنىۋال";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "يۈكلەۋاتىدۇ…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = "، ";
 
@@ -56,6 +63,22 @@
 "quran.ayah.number" = "%1$d-ئايەت";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "%1$@–%2$@-بەت، %3$@-پارە";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "%1$@-بەت، %2$@-پارە";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "%1$@ -پارە";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "سۈرە %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "مەككە";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "مەدىنە";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -65,6 +88,9 @@
 "translation.text-type.transliteration" = "يېزىق ئۆزگەرتىش";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "تاللانغان";
+"translation.downloadedTranslations" = "چۈشۈرۈلدى";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "تەرجىمىلەر";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.translator" = "تەرجىمان: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
@@ -94,6 +120,8 @@
 "search.placeholder.text" = "سۈرە، ئايەت، تەرجىمە، تەپسىر ۋە سانلار";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "(%2$d) %1$@";
+// Search with no results: %@ is the search term.
+"search.no-results" = "\"%@\" نىڭ نەتىجىلىرى تېپىلمىدى";
 
 // MARK: - Settings
 
@@ -213,6 +241,9 @@
 
 // Metadata: Translated by ChatGPT; human review required.
 "tab.notes" = "ئىزاھاتلار";
+"tab.bookmarks" = "خەتكۈچلەر";
+"tab.search" = "ئىزدە";
+"tab.settings" = "تەڭشەكلەر";
 
 // MARK: - Update
 
@@ -253,6 +284,15 @@
 "audio.select-start-verse" = "باشلانغۇچ ئايەتنى تاللاڭ";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "ئاخىرقى ئايەتنى تاللاڭ";
+"audio.play" = "قويۇش";
+"audio.pause" = "ۋاقتىنچە توختاش";
+"audio.stop" = "توختا";
+"audio.range.from" = "ئايەتتىن";
+"audio.range.to" = "ئايەتكىچە";
+"audio.repeat.each-verse" = "ھەر بىر ئايەتنى ئاڭلاڭ:";
+"audio.repeat.verses-range" = "بىر يۈرۈش ئايەتلەرنى ئاڭلاڭ:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "توختىماي";
 
 // MARK: - Bookmarks
 
@@ -467,6 +507,9 @@
 "audio.play-up-to" = "قويۇش چېكى";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ ھىزب";
+"audio.play-up-to.page" = "بەت";
+"audio.play-up-to.hizb" = "ھىزب";
+"audio.play-up-to.juz" = "پارە";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "ئىختىيارىي";
 // Metadata: Translated by AI; human review required.
@@ -518,6 +561,7 @@
 "audio.playback.footer.quran" = "قويۇش قۇرئاننىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "چۈشۈرمەي قويۇش ئۈچۈن، «ئاۋاز قويۇش» دا «ئاۋازنى تور ئارقىلىق قويۇش» نى ئېچىڭ.";
+"audio-manager.title" = "ئاۋاز تەڭشەكلىرى";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -567,6 +611,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "ئوقۇش جەريانىدا خەتكۈچلىگەن ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "بۇ ئايەتنى قۇرئاندا ئاچىدۇ.";
+"bookmarks.collections.ayahs.no-data.title" = "خەتكۈچ يوق";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "يورۇتۇشلار";
 // Metadata: Translated by ChatGPT; human review required.

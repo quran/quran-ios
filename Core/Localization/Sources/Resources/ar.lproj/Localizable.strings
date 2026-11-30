@@ -6,6 +6,13 @@
 "button.delete" = "حذف";
 // VoiceOver label for an overflow (…) button that opens more options.
 "button.more" = "المزيد";
+"button.cancel" = "إلغاء";
+"button.ok" = "موافق";
+"button.remove" = "احذف";
+"button.retry" = "أعد المحاولة";
+"button.undo" = "تراجع";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "جاري التحميل…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = "، ";
 
@@ -41,6 +48,22 @@
 "quran.ayah.number" = "آية %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "صفحات %1$@–%2$@، جزء %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "صفحة %1$@، جزء %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "الجزء %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "سُورَةُ %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "مكية";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "مدنية";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "ربع";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "نصف";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "ثلاثة أرباع";
 
 // IndoPak sura names
 "quran.sura-name.indopak.17" = "بَنِي إِسْرَائِيل";
@@ -54,6 +77,9 @@
 "translation.text-type.translation" = "الترجمة إلى الإنجليزية";
 "translation.text-type.transliteration" = "نسخ الحروف للإنجليزية";
 "translation.selectedTranslations" = "المختار";
+"translation.downloadedTranslations" = "الملفات المحملة";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "التفسير والترجمة";
 "translation.translator" = "المفسر: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -72,6 +98,8 @@
 "search.popular.title" = "اختبر البحث بإستخدام";
 "search.placeholder.text" = "سور أو آيات أو تفاسير أو ترجمات أو الأرقام";
 "search.result.count" = "(%2$d) %1$@";
+// Search with no results: %@ is the search term.
+"search.no-results" = "لا توجد نتائج ل \"%@\"";
 
 // MARK: - Settings
 
@@ -156,6 +184,9 @@
 // MARK: - Tabs
 
 "tab.notes" = "الملاحظات";
+"tab.bookmarks" = "المرجعيات";
+"tab.search" = "بحث";
+"tab.settings" = "الإعدادات";
 
 // MARK: - Update
 
@@ -199,6 +230,7 @@
 "audio.playback.footer.juz" = "يستمر التشغيل حتى نهاية الجزء الحالي. إذا كان «تشغيل الصوت عبر الإنترنت» مُعطّلًا، تُنزَّل تلك الآيات أولًا؛ التشغيل عبر الإنترنت يوفر المساحة لكنه يتطلب اتصالًا بالإنترنت.";
 "audio.playback.footer.quran" = "يستمر التشغيل حتى نهاية القرآن. إذا كان «تشغيل الصوت عبر الإنترنت» مُعطّلًا، تُنزَّل تلك الآيات أولًا؛ التشغيل عبر الإنترنت يوفر المساحة لكنه يتطلب اتصالًا بالإنترنت.";
 "audio-manager.stream-hint" = "للتشغيل دون تنزيل، فعّل «تشغيل الصوت عبر الإنترنت» في «تشغيل الصوتيات».";
+"audio-manager.title" = "إدارة الصوتيات";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 "audio.delay.off" = "إيقاف";
@@ -213,6 +245,15 @@
 
 "audio.verse-delay" = "التوقف بعد كل آية";
 "audio.verse-delay.description" = "اختر مدة التوقف بعد كل آية. عند ١×، يتوقف التشغيل تقريبًا بقدر مدة الآية، مما يمنحك وقتًا للتكرار أو الحفظ قبل المتابعة.";
+"audio.play" = "تشغيل";
+"audio.pause" = "وقف مؤقت";
+"audio.stop" = "إيقاف";
+"audio.range.from" = "من";
+"audio.range.to" = "إلى";
+"audio.repeat.each-verse" = "تشغيل كل آية:";
+"audio.repeat.verses-range" = "تشغيل مجموعة الآيات:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "لانهائي";
 
 // MARK: - Bookmarks
 
@@ -241,6 +282,7 @@
 // Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "هل أنت متأكد من رغبتك في إزالة جميع التظليلات باللون “%@”؟";
 "bookmarks.collections.ayahs.open-hint" = "يفتح هذه الآية في القرآن.";
+"bookmarks.collections.ayahs.no-data.title" = "لا توجد أي مرجعيات";
 "bookmarks.collections.ayahs.no-data.text" = "ستظهر هنا الآيات التي تضيف لها إشارة مرجعية أثناء القراءة.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "ستظهر هنا الآيات التي تميّزها باللون %@ أثناء القراءة.";
 "bookmarks.old-page-bookmarks" = "إشارات الصفحات المرجعية القديمة";
@@ -425,6 +467,9 @@
 // Audio
 "audio.play-up-to" = "تشغيل الصوت لنهاية";
 "audio.play-up-to.quarter" = "ربع الحزب";
+"audio.play-up-to.page" = "الصفحة";
+"audio.play-up-to.hizb" = "الحزب";
+"audio.play-up-to.juz" = "الجزء";
 "audio.end-at.custom" = "مخصص";
 "audio.end-at.description" = "اختيار أي خيار غير «مخصص» يحدّث أيضًا إعداد «تشغيل الصوت لنهاية».";
 "audio.reciter" = "القارئ";

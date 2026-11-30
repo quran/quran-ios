@@ -11,6 +11,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Daha fazla";
+"button.cancel" = "İptal";
+"button.ok" = "Tamam";
+"button.remove" = "Kaldır";
+"button.retry" = "Tekrar dene";
+"button.undo" = "Geri alma";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Yükleniyor…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -51,6 +58,22 @@
 "quran.ayah.number" = "%1$d.âyet";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "sayfa %1$@–%2$@, cüz %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "sayfa %1$@, cüz %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Cüz %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "%1$@ suresi";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Mekkî";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Medenî";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -58,6 +81,9 @@
 "translation.text-type.transliteration" = "Okunuşu";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Seçildi";
+"translation.downloadedTranslations" = "Yüklendi";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Meâller";
 "translation.translator" = "Çevirmen: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -80,6 +106,8 @@
 "search.placeholder.text" = "Sure, ayet, meal, tefsir, and numaralar";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "Bir sonuç bulunamadı \"%@\"";
 
 // MARK: - Settings
 
@@ -184,6 +212,9 @@
 // MARK: - Tabs
 
 "tab.notes" = "Notlar";
+"tab.bookmarks" = "Sayfa işaretleri";
+"tab.search" = "Ara";
+"tab.settings" = "Ayarlar";
 
 // MARK: - Update
 
@@ -214,6 +245,15 @@
 
 "audio.select-start-verse" = "Başlangıç Ayetini Seçin";
 "audio.select-end-verse" = "Son Ayeti Seçin";
+"audio.play" = "Dinle";
+"audio.pause" = "Duraklat";
+"audio.stop" = "Durdur";
+"audio.range.from" = "Başlangıç";
+"audio.range.to" = "Son";
+"audio.repeat.each-verse" = "Her âyeti";
+"audio.repeat.verses-range" = "âyetler grubu:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "sürekli";
 
 // MARK: - Bookmarks
 
@@ -407,6 +447,9 @@
 "audio.play-up-to" = "Oynatma limiti";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Sayfa";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Cüz";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Özel";
 // Metadata: Translated by AI; human review required.
@@ -458,6 +501,7 @@
 "audio.playback.footer.quran" = "Oynatma, Kur'an'ın sonuna kadar devam eder. Çevrimiçi oynatma kapalıyken bu ayetler önce indirilir; çevrimiçi oynatma yer tasarrufu sağlar ancak internet bağlantısı gerektirir.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "İndirmeden oynatmak için “Ses oynatma” bölümünde “Sesi çevrimiçi oynat” seçeneğini açın.";
+"audio-manager.title" = "Ses yöneticisi";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -507,6 +551,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "Okurken yer imi eklediğiniz ayetler burada görünür.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Bu ayeti Kur’an’da açar.";
+"bookmarks.collections.ayahs.no-data.title" = "Sayfa işareti yok";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Vurgular";
 // Metadata: Translated by ChatGPT; human review required.

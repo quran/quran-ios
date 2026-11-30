@@ -17,7 +17,7 @@ extension Runs {
     var localizedDescription: String {
         switch self {
         case .finite(let count): return NumberFormatter.shared.format(count) + "×"
-        case .indefinite: return lAndroid("repeatValues[3]")
+        case .indefinite: return l("audio.repeat.loop")
         }
     }
 }

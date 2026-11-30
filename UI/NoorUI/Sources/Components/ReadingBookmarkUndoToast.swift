@@ -52,7 +52,7 @@ public enum ReadingBookmarkUndoToast {
             message,
             subtitle: subtitle,
             icon: icon,
-            action: ToastAction(title: lAndroid("undo"), handler: undo),
+            action: ToastAction(title: l("button.undo"), handler: undo),
             duration: duration
         )
     }

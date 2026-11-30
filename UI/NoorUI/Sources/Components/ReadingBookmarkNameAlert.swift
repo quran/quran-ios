@@ -34,7 +34,7 @@ public extension View {
             presenting: slot.wrappedValue
         ) { slot in
             TextField(lFormat("bookmarks.reading.name.accessibility-label", slot.displayName), text: name)
-            Button(lAndroid("cancel"), role: .cancel) {}
+            Button(l("button.cancel"), role: .cancel) {}
             Button(l("bookmarks.collections.rename")) {
                 Task { await submit(slot) }
             }

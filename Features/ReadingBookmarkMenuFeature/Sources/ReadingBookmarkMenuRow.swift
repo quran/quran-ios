@@ -212,7 +212,7 @@ private extension ReadingBookmarkMenuRow.Action {
     var title: String {
         switch self {
         case .remove:
-            lAndroid("remove_button")
+            l("button.remove")
         case .moveHere:
             l("bookmarks.reading.move-here")
         case .setHere:

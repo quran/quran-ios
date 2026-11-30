@@ -203,7 +203,7 @@ public struct NoorListItem: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// At accessibility sizes, a sura or ayah reference wider than its column wraps instead of overflowing the row.
-    /// Other sizes keep the one-line references they always had.
+    /// Other sizes keep references on one line.
     private var wrapsWideReferences: Bool {
         dynamicTypeSize.isAccessibilitySize
     }

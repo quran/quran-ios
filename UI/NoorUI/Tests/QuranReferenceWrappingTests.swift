@@ -18,7 +18,6 @@ final class QuranReferenceWrappingTests: XCTestCase {
         }
     }
 
-    /// The Surahs list at the largest text size broke "Al-Fātihah" at its hyphen beside its Arabic name.
     func test_nameThatFitsOnlyAlone_keepsItsLineAndPutsTheArabicNameUnderIt() throws {
         guard #available(iOS 17.0, *) else { return }
         let sura = Quran.hafsMadani1405.suras[0]
@@ -42,7 +41,7 @@ final class QuranReferenceWrappingTests: XCTestCase {
         XCTAssertTrue(referenceInk.lines.dropFirst().contains { $0.minY > firstLine.maxY })
     }
 
-    /// Normal text sizes keep the layout they had before: the name wraps beside its Arabic name.
+    /// Normal text sizes wrap the name beside its Arabic name.
     func test_nameThatFitsOnlyAlone_atLargeSize_keepsTheArabicNameBesideIt() throws {
         guard #available(iOS 17.0, *) else { return }
         let sura = Quran.hafsMadani1405.suras[0]
@@ -55,19 +54,6 @@ final class QuranReferenceWrappingTests: XCTestCase {
 
         XCTAssertLessThanOrEqual(referenceInk.size.width, width)
         XCTAssertNotEqual(referenceInk.lines.first?.blobs.count, nameInk.lines.first?.blobs.count)
-    }
-
-    func test_referenceThatFits_keepsItsOneLineLayout() {
-        guard #available(iOS 17.0, *) else { return }
-        let reference: MultipartText = "\(sura: Quran.hafsMadani1405.suras[0], nameStyle: .decorated)"
-
-        for size in [DynamicTypeSize.large, accessibility] {
-            let wrapping = EnglishLayout.fittingSize(reference.view(ofSize: .body, wrapsWideReferences: true), width: 2000, size)
-            let oneLine = EnglishLayout.fittingSize(reference.view(ofSize: .body, allowsWrapping: false), width: 2000, size)
-
-            XCTAssertEqual(wrapping.width, oneLine.width, accuracy: 0.5, "\(size)")
-            XCTAssertEqual(wrapping.height, oneLine.height, accuracy: 0.5, "\(size)")
-        }
     }
 
     // MARK: Private

@@ -7,7 +7,6 @@ import XCTest
 @testable import NoorUI
 
 final class MultipartTextFontCapTests: XCTestCase {
-    /// The reader's title grew past its navigation bar at the largest text size.
     func test_cappingFontSizes_scalesEveryRunDownToTheMaximumSize() throws {
         let largest = font(.subheadline, .accessibilityExtraExtraExtraLarge)
         let text = NSMutableAttributedString(string: "Al-Kahf", attributes: [.font: largest])

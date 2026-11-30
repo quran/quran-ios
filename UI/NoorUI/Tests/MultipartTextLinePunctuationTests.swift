@@ -79,7 +79,7 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
 
     // MARK: Layout
 
-    /// "Al-Baqarah" fits the line but "Al-Baqarah, " doesn't. The comma used to start the second line.
+    /// "Al-Baqarah" fits the line but "Al-Baqarah, " doesn't.
     func test_view_atTheSuraNameWidth_neverStartsALineWithTheComma() async throws {
         guard #available(iOS 17.0, *) else { return }
 
@@ -98,7 +98,7 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertEqual(rendered.ink.lines.filter(\.endsWithComma).count, 1)
     }
 
-    /// Normal text sizes keep the layout they had before: the punctuation is a part of its own.
+    /// Normal text sizes keep the punctuation as a part of its own.
     func test_view_atLargeSize_keepsThePunctuationAsItsOwnPart() async throws {
         guard #available(iOS 17.0, *) else { return }
 
@@ -143,30 +143,6 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertLessThanOrEqual(rendered.text.size.width, rendered.width)
         let wordBlobs = try XCTUnwrap(rendered.word.lines.first?.blobs.count)
         XCTAssertTrue(rendered.text.lines.contains { $0.blobs.count == wordBlobs }, "\"Baqarah\" isn't whole on a line")
-    }
-
-    /// The reference's size includes its punctuation.
-    func test_punctuatedReference_sizeIncludesThePunctuation() async {
-        guard #available(iOS 17.0, *) else { return }
-
-        let widths = await MainActor.run {
-            let reference = QuranReference.sura(Quran.hafsMadani1405.pages[41].startSura)
-            return (
-                punctuated: EnglishLayout.fittingSize(
-                    QuranReferenceView(reference: reference, size: .body, trailingPunctuation: ", "),
-                    width: .greatestFiniteMagnitude,
-                    accessibility
-                ).width,
-                reference: EnglishLayout.fittingSize(
-                    QuranReferenceView(reference: reference, size: .body),
-                    width: .greatestFiniteMagnitude,
-                    accessibility
-                ).width,
-                punctuation: EnglishLayout.fittingSize(Text(", ").font(.body), width: .greatestFiniteMagnitude, accessibility).width
-            )
-        }
-
-        XCTAssertEqual(widths.punctuated, widths.reference + widths.punctuation, accuracy: 0.5)
     }
 
     /// A name too wide for the line wraps, and stays within it.

@@ -17,7 +17,6 @@ final class QuranIDButtonLabelLayoutTests: XCTestCase {
         XCTAssertEqual(size.height, 48, accuracy: 1)
     }
 
-    /// The mark beside the title used to leave the title one or two letters wide on a phone.
     func test_accessibilitySize_givesTheTitleThePhoneWidth() {
         guard #available(iOS 17.0, *) else { return }
         let label = fittingSize(QuranIDButtonLabel(title, style: .adaptive), .accessibility5, width: phoneWidth)

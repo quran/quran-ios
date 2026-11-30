@@ -91,7 +91,6 @@ final class NoorListItemLayoutTests: XCTestCase {
         XCTAssertEqual(rowHeight, titleHeight, accuracy: 1)
     }
 
-    /// A search result's "Al-Kahf 18:54" overflowed the row beside its page number, clipping both ends of the row.
     @MainActor
     func test_subheadingReference_wrapsBesidePageNumberAtAccessibilitySizes() {
         guard #available(iOS 17.0, *) else { return }

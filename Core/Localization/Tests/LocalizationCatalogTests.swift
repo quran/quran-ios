@@ -118,7 +118,7 @@ final class LocalizationCatalogTests: XCTestCase {
     }
 
     func testChineseUsesFullWidthColonsAndParentheses() throws {
-        // Chinese puts the ayah number inside 第…节, unlike Android's quran_ayah.
+        // Chinese wraps the ayah number in 第…节.
         XCTAssertEqual(try strings(for: "zh")["quran.ayah.number"], "第%1$d节")
         // A colon between two numbers, such as an ayah coordinate "%d:%d", stays half-width.
         let numericColon = try NSRegularExpression(pattern: #"(\d|%(\d+\$)?[@d]):(?=\d|%)"#)

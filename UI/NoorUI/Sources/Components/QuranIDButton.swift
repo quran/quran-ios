@@ -214,16 +214,9 @@ extension ButtonStyle where Self == QuranIDButtonStyle {
 }
 
 private extension QuranIDButtonLabel.Size {
-    var uiTextStyle: UIFont.TextStyle {
-        switch self {
-        case .regular: .headline
-        case .compact: .subheadline
-        }
-    }
-
     /// `value` scaled for xxxLarge, the largest text size before the accessibility sizes.
     func maximumMetric(_ value: CGFloat) -> CGFloat {
-        UIFontMetrics(forTextStyle: uiTextStyle).scaledValue(
+        UIFontMetrics(forTextStyle: textStyle.uiTextStyle).scaledValue(
             for: value,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge)
         )
@@ -269,6 +262,25 @@ private extension QuranIDButtonLabel.Size {
         switch self {
         case .regular: 20
         case .compact: 12
+        }
+    }
+}
+
+private extension Font.TextStyle {
+    var uiTextStyle: UIFont.TextStyle {
+        switch self {
+        case .largeTitle: .largeTitle
+        case .title: .title1
+        case .title2: .title2
+        case .title3: .title3
+        case .headline: .headline
+        case .subheadline: .subheadline
+        case .body: .body
+        case .callout: .callout
+        case .footnote: .footnote
+        case .caption: .caption1
+        case .caption2: .caption2
+        @unknown default: .body
         }
     }
 }

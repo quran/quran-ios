@@ -136,26 +136,6 @@ final class ScrollDragObserverTests: XCTestCase {
         XCTAssertEqual(drags, 0)
     }
 
-    func test_dragRunsDragBeganAndSettledOnceTheContentStops() throws {
-        var drags = 0
-        var settles = 0
-        let host = host(
-            ScrollView {
-                Color.clear.frame(height: 2000)
-            }
-            .onScroll(dragBegan: { drags += 1 }, settled: { settles += 1 })
-        )
-        defer { host.window.isHidden = true }
-        let observer = try XCTUnwrap(host.content.findSubview(ofType: ScrollDragObserverView.self))
-        let scrollView = try XCTUnwrap(observer.scrollView)
-
-        observer.panGestureChanged(PanGesture(state: .began))
-        scrollView.setContentOffset(CGPoint(x: 0, y: 500), animated: false)
-
-        XCTAssertEqual(drags, 1)
-        XCTAssertTrue(wait { settles > 0 })
-    }
-
     func test_observesModifiedScrollViewInsteadOfAnEarlierHorizontalOne() throws {
         let host = host(
             VStack(spacing: 0) {

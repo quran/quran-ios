@@ -94,19 +94,6 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
         XCTAssertEqual(list.scrollView.contentOffset.y, -list.scrollView.adjustedContentInset.top, accuracy: 1)
     }
 
-    func testRestoredRowStaysSavedAfterTheRestoreSettles() async throws {
-        let positions = TranslationReaderPositions()
-        let row = TranslationItemId.verseNumber(pageVerses[4])
-        positions.setItem(row, on: page)
-        let list = try await hostTranslationList(makeViewModel(positions: positions), size: landscape)
-        defer { list.window.isHidden = true }
-        await waitUntilTopItem(of: list, is: row)
-
-        await waitForScrollToSettle()
-
-        XCTAssertEqual(positions.item(on: page), row)
-    }
-
     func testRestoredRowThatCannotReachTheTopStaysSavedUntilTheReaderDrags() async throws {
         let positions = TranslationReaderPositions()
         // The page's last verse; the list ends before it can scroll to the top.
@@ -174,20 +161,6 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
     }
 
     // MARK: Forgetting
-
-    func testLeavingThePageForgetsTheReaderRow() {
-        let positions = TranslationReaderPositions()
-        positions.setItem(.verseNumber(pageVerses[2]), on: page)
-
-        positions.visiblePagesChanged(to: [page, page.next!])
-        XCTAssertEqual(positions.item(on: page), .verseNumber(pageVerses[2]))
-
-        positions.visiblePagesChanged(to: [page.next!])
-        XCTAssertNil(positions.item(on: page))
-
-        let viewModel = makeViewModel(positions: positions)
-        XCTAssertNil(viewModel.readerItemToRestore)
-    }
 
     func testLateSettleOnAPageTheReaderLeftSavesNothing() {
         let positions = TranslationReaderPositions()

@@ -161,7 +161,11 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
             firstLineFont: .systemFont(ofSize: 15, weight: .light),
             secondLineFont: .boldSystemFont(ofSize: 15)
         )
-        titleView.firstLineAttributedText = firstLine.attributedString(ofSize: .subheadline)
+        // The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
+        titleView.firstLineAttributedText = firstLine.attributedString(
+            ofSize: .subheadline,
+            maximumContentSizeCategory: .extraExtraExtraLarge
+        )
         titleView.secondLine = secondLine
         titleView.isAccessibilityElement = true
         titleView.accessibilityLabel = accessibilityLabel

@@ -424,7 +424,7 @@ extension MultipartText.FontSize {
         return -max(0, excessLineHeight / 2)
     }
 
-    private var uiTextStyle: UIFont.TextStyle {
+    var uiTextStyle: UIFont.TextStyle {
         switch self {
         case .title3: .title3
         case .body: .body

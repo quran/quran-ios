@@ -572,7 +572,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             )
             quranView?.navigationItem.subtitle = pageDescription
         } else {
-            titleView?.firstLineAttributedText = suraReference.attributedString(ofSize: .subheadline)
+            // The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
+            titleView?.firstLineAttributedText = suraReference.attributedString(
+                ofSize: .subheadline,
+                maximumContentSizeCategory: .extraExtraExtraLarge
+            )
             titleView?.secondLine = pageDescription
             titleView?.isAccessibilityElement = true
             titleView?.accessibilityLabel = [suraReference.accessibilityText, pageDescription].joined(separator: l("list.separator"))

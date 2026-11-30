@@ -1,5 +1,6 @@
 import AnnotationsService
 import ImageService
+import NoorUI
 import QuranGeometry
 import QuranKit
 import ReadingService
@@ -11,6 +12,11 @@ import XCTest
 
 @MainActor
 final class ContentScrollingTests: XCTestCase {
+    override func setUp() async throws {
+        try await super.setUp()
+        await drawPageInkOnce()
+    }
+
     override func setUp() {
         super.setUp()
         // The package test runner has no window scene to drive scroll animations.
@@ -175,6 +181,9 @@ final class ContentScrollingTests: XCTestCase {
         XCTAssertEqual(scrollView.contentOffset.y, -scrollView.adjustedContentInset.top, accuracy: 1)
     }
 
+    /// Whether this test process has drawn a Quran image on screen.
+    private static var hasDrawnPageInk = false
+
     private var animationsWereEnabled = true
 
     private struct ScrolledPageImage {
@@ -228,6 +237,29 @@ final class ContentScrollingTests: XCTestCase {
         }
     }
 
+    /// The first Quran image a process draws on screen sets up the page ink shader, which blocks the main
+    /// thread for seconds on CI's simulator. Pay that once here, so the tests' scroll waits don't.
+    private func drawPageInkOnce() async {
+        guard !Self.hasDrawnPageInk else {
+            return
+        }
+        Self.hasDrawnPageInk = true
+        let size = CGSize(width: 64, height: 16)
+        let ink = UIGraphicsImageRenderer(size: size).image { context in
+            UIColor.black.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }
+        // Like the tests' pages, it takes the default quiet theme, which draws through the shader.
+        let host = host(QuranThemedImage(image: ink))
+        defer { host.window.isHidden = true }
+        // Core Animation commits the drawing at the end of the current main-queue turn.
+        for _ in 0 ..< 3 {
+            await withCheckedContinuation { continuation in
+                DispatchQueue.main.async { continuation.resume() }
+            }
+        }
+    }
+
     /// XCTest can't drive the scroll view's pan gesture, so run what its `.began` runs.
     private func beginReaderDrag(in view: UIView) throws {
         let observer = try XCTUnwrap(view.findSubview(ofType: ScrollDragObserverView.self))
@@ -265,9 +297,7 @@ final class ContentScrollingTests: XCTestCase {
             object: nil
         )
         expectation.expectationDescription = description
-        // The first test to put a Quran page on screen also pays the process's one-time setup, such as the
-        // page ink shader's, which takes several seconds on CI's simulator. A met predicate ends the wait early.
-        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 30)
+        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 5)
         XCTAssertEqual(result, .completed, "\(description): \(diagnostics())")
     }
 

@@ -70,8 +70,7 @@ class TranslationVerseViewModel: ObservableObject {
         let viewModel = ContentTranslationViewModel(
             localTranslationsRetriever: localTranslationsRetriever,
             dataService: dataService,
-            overlayService: overlayService,
-            readerPositions: readerPositions
+            overlayService: overlayService
         )
         viewModel.showHeaderAndFooter = false
         viewModel.verses = [verse]
@@ -83,6 +82,5 @@ class TranslationVerseViewModel: ObservableObject {
     private let localTranslationsRetriever: LocalTranslationsRetriever
     private let dataService: QuranTextDataService
     private let overlayService = VerseOverlayService()
-    private let readerPositions = TranslationReaderPositions()
     private let actions: TranslationVerseActions
 }

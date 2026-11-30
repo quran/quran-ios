@@ -111,6 +111,17 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(service.overlays.navigationTarget, verse(1))
     }
 
+    func testModeChangeForgetsTheTranslationReaderPositions() {
+        let sut = makeSUT()
+        let positions = sut.deps.translationDataSourceBuilder.readerPositions
+        let page = verse(1).page
+        positions.setItem(.verseNumber(verse(3)), on: page)
+
+        QuranContentStatePreferences.shared.quranMode = .translation
+
+        XCTAssertNil(positions.item(on: page))
+    }
+
     func testPaginationChangeScrollsRebuiltContentToTheNavigatedVerse() {
         let sut = makeSUT()
         sut.onPageContentAppear(pagingStrategy: .singlePage)
@@ -272,8 +283,7 @@ final class ContentViewModelTests: XCTestCase {
         let viewModel = ContentTranslationViewModel(
             localTranslationsRetriever: .init(databasesURL: unavailableURL),
             dataService: .init(databasesURL: unavailableURL, quranFileURL: unavailableURL),
-            overlayService: service,
-            readerPositions: TranslationReaderPositions()
+            overlayService: service
         )
         let verses = verse(1).page.verses
         viewModel.verses = verses

@@ -86,15 +86,23 @@ public final class CollectionTracker<Item: Hashable> {
         return nil
     }
 
-    /// The visible items that `isIncluded` accepts, from the top of the scroll view holding them down.
+    /// The tracked collection's visible items, from the top of its scroll view down, or none while
+    /// it's out of a window.
     ///
-    /// Side-by-side collections can share the tracker's view hierarchy, so `isIncluded` picks this
-    /// collection's own items. The top excludes the scroll view's content inset, such as the safe area.
-    public func itemsFromVisibleTop(where isIncluded: (Item) -> Bool) -> [Item] {
-        let views = visibleViews.filter { isIncluded($0.item) }
-        guard let scrollView = views.first?.enclosingScrollView else {
+    /// The top excludes the scroll view's content inset, such as the safe area. Side-by-side collections
+    /// can share the tracker's view hierarchy, so only the scroll view under the tracked collection counts.
+    public func itemsFromVisibleTop() -> [Item] {
+        guard let view, view.window != nil else {
             return []
         }
+        let center = view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
+        let scrollView = visibleViews.lazy
+            .compactMap(\.enclosingScrollView)
+            .first { $0.convert($0.bounds, to: nil).contains(center) }
+        guard let scrollView else {
+            return []
+        }
+        let views = visibleViews.filter { $0.enclosingScrollView === scrollView }
         let top = scrollView.contentOffset.y + scrollView.adjustedContentInset.top
         let bottom = scrollView.contentOffset.y + scrollView.bounds.height - scrollView.adjustedContentInset.bottom
         return views

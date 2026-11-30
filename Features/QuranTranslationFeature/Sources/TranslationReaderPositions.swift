@@ -7,10 +7,10 @@
 
 import QuranKit
 
-/// The verse at the top of each translation page after the reader scrolled it, so a resized or
-/// rebuilt page, such as after switching between single and side-by-side pages, keeps the reader's place.
+/// The row at the top of each translation page after scrolling settled, so a rebuilt page, such as
+/// after switching between single and side-by-side pages, keeps the reader's place.
 ///
-/// Positions are kept by verse rather than by offset, because the text reflows at a new width.
+/// Positions are kept by row rather than by offset, because the text reflows at a new width.
 /// A page's position is forgotten once the reader leaves it, so returning to it later starts at its top.
 @MainActor
 public final class TranslationReaderPositions {
@@ -20,19 +20,23 @@ public final class TranslationReaderPositions {
 
     // MARK: Internal
 
-    func verse(on page: Page) -> AyahNumber? {
-        verses[page]
+    func item(on page: Page) -> TranslationItemId? {
+        items[page]
     }
 
-    func setVerse(_ verse: AyahNumber?, on page: Page) {
-        verses[page] = verse
+    func setItem(_ item: TranslationItemId?, on page: Page) {
+        items[page] = item
     }
 
     func visiblePagesChanged(to pages: [Page]) {
-        verses = verses.filter { pages.contains($0.key) }
+        items = items.filter { pages.contains($0.key) }
+    }
+
+    func removeAll() {
+        items = [:]
     }
 
     // MARK: Private
 
-    private var verses: [Page: AyahNumber] = [:]
+    private var items: [Page: TranslationItemId] = [:]
 }

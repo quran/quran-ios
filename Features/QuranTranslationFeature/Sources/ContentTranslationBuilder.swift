@@ -43,11 +43,20 @@ public struct ContentTranslationBuilder {
         readerPositions.visiblePagesChanged(to: pages)
     }
 
+    /// Forgets the reader's place on every page, such as when switching between Arabic and translation.
+    @MainActor
+    public func forgetReaderPositions() {
+        readerPositions.removeAll()
+    }
+
+    // MARK: Internal
+
+    let readerPositions: TranslationReaderPositions
+
     // MARK: Private
 
     private let container: AppDependencies
     private let overlayService: VerseOverlayService
-    private let readerPositions: TranslationReaderPositions
 
     @MainActor
     private func makeViewModel(at page: Page) -> ContentTranslationViewModel {

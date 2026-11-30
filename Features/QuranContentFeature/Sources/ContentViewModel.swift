@@ -109,7 +109,11 @@ public final class ContentViewModel: ObservableObject {
             .store(in: &cancellables)
         $quranMode
             .dropFirst()
-            .sink { [weak self] _ in self?.updateQuranModeCrashContext() }
+            .sink { [weak self] _ in
+                self?.updateQuranModeCrashContext()
+                // The other mode's pages start at their top.
+                self?.deps.translationDataSourceBuilder.forgetReaderPositions()
+            }
             .store(in: &cancellables)
 
         updateQuranModeCrashContext()

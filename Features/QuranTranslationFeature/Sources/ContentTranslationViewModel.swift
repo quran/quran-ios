@@ -30,11 +30,12 @@ struct LoadedTranslationContent {
 public final class ContentTranslationViewModel: ObservableObject {
     // MARK: Lifecycle
 
+    /// Without `readerPositions`, the content doesn't keep the reader's place when rebuilt.
     public init(
         localTranslationsRetriever: LocalTranslationsRetriever,
         dataService: QuranTextDataService,
         overlayService: VerseOverlayService,
-        readerPositions: TranslationReaderPositions
+        readerPositions: TranslationReaderPositions? = nil
     ) {
         self.dataService = dataService
         self.overlayService = overlayService
@@ -132,6 +133,7 @@ public final class ContentTranslationViewModel: ObservableObject {
         didSet {
             crashContext.setQuranMode("translation", selectedTranslationCount: selectedTranslations.count)
             recordListUpdate(reason: "selection_changed")
+            forgetReaderPositionIfChanged(oldValue, selectedTranslations)
         }
     }
 
@@ -143,15 +145,26 @@ public final class ContentTranslationViewModel: ObservableObject {
         didSet { recordListUpdate(reason: "translation_expanded") }
     }
 
-    @Published var translationFontSize: FontSize
-    @Published var arabicFontSize: FontSize
+    @Published var translationFontSize: FontSize {
+        didSet { forgetReaderPositionIfChanged(oldValue, translationFontSize) }
+    }
+
+    @Published var arabicFontSize: FontSize {
+        didSet { forgetReaderPositionIfChanged(oldValue, arabicFontSize) }
+    }
 
     @Published var showArabicText: Bool {
-        didSet { recordListUpdate(reason: "arabic_text_visibility_changed") }
+        didSet {
+            recordListUpdate(reason: "arabic_text_visibility_changed")
+            forgetReaderPositionIfChanged(oldValue, showArabicText)
+        }
     }
 
     @Published var showFootnotes: Bool {
-        didSet { recordListUpdate(reason: "footnotes_visibility_changed") }
+        didSet {
+            recordListUpdate(reason: "footnotes_visibility_changed")
+            forgetReaderPositionIfChanged(oldValue, showFootnotes)
+        }
     }
 
     @Published var highlights: [AyahNumber: Color]
@@ -166,13 +179,8 @@ public final class ContentTranslationViewModel: ObservableObject {
 
     @Published var scrollToItem: TranslationItemId?
 
-    /// The reader's verse for rebuilt content to scroll back to, once it loads.
-    @Published private(set) var readerVerseToRestore: AyahNumber?
-
-    /// The verse at the top of the page after the reader scrolled it.
-    var readerVerse: AyahNumber? {
-        page.flatMap(readerPositions.verse(on:))
-    }
+    /// The reader's row for rebuilt content to scroll back to, once it loads.
+    @Published private(set) var readerItemToRestore: TranslationItemId?
 
     var translations: [Translation] {
         loadedContent.translations
@@ -354,23 +362,33 @@ public final class ContentTranslationViewModel: ObservableObject {
         if scrollToItem != nil {
             scrollToItem = nil
         }
+        // The reader takes over from a restore that hasn't run yet.
+        if readerItemToRestore != nil {
+            readerItemToRestore = nil
+        }
     }
 
-    /// The reader's scroll came to rest; remember the verse at the top of the page.
-    func onReaderScrollEnded() {
-        guard let page else {
+    /// Scrolling came to rest, whatever moved it; remember the row at the top of the page.
+    func onScrollSettled() {
+        // A pending restore still shows the page's top rather than the reader's place.
+        guard isVisible, readerItemToRestore == nil, let page, let readerPositions else {
             return
         }
-        let itemIds = Set(items(quranFont: reading.quranFont).map(\.id))
-        let topItem = tracker.itemsFromVisibleTop { itemIds.contains($0) }
-            // A separator ends the verse above it; the reader is at the verse below.
-            .first { !$0.isSeparator }
-        // The page header has no verse: the reader is back at the top.
-        readerPositions.setVerse(topItem?.ayah, on: page)
+        // A separator ends the verse above it; the reader is at the row below.
+        guard let topItem = tracker.itemsFromVisibleTop().first(where: { !$0.isSeparator }) else {
+            // Not laid out in a window: keep the last place rather than guess.
+            return
+        }
+        if case .pageHeader = topItem {
+            // The reader is back at the top.
+            readerPositions.setItem(nil, on: page)
+        } else {
+            readerPositions.setItem(topItem, on: page)
+        }
     }
 
-    func onReaderVerseRestored() {
-        readerVerseToRestore = nil
+    func onReaderItemRestored() {
+        readerItemToRestore = nil
     }
 
     func openURL(_ url: TranslationURL) {
@@ -399,8 +417,8 @@ public final class ContentTranslationViewModel: ObservableObject {
             verseTexts: verseTexts
         )
         // New content for a page the reader scrolled, such as after switching to side-by-side pages.
-        if isFirstContent, let readerVerse {
-            readerVerseToRestore = readerVerse
+        if isFirstContent, let page, let item = readerPositions?.item(on: page) {
+            readerItemToRestore = renderedItem(for: item)
         }
         scrollToVerseIfNeeded()
     }
@@ -414,7 +432,7 @@ public final class ContentTranslationViewModel: ObservableObject {
     private var isVisible = false
     private var recordedRowCount = 0
     private let overlayService: VerseOverlayService
-    private let readerPositions: TranslationReaderPositions
+    private let readerPositions: TranslationReaderPositions?
     private let dataService: QuranTextDataService
     private let localTranslationsRetriever: LocalTranslationsRetriever
     private let readingPreferences = ReadingPreferences.shared
@@ -424,6 +442,30 @@ public final class ContentTranslationViewModel: ObservableObject {
 
     private var page: Page? {
         verses.first?.page
+    }
+
+    /// `item` when it's still rendered, or else the first row of its verse, such as when its
+    /// translation is no longer selected.
+    private func renderedItem(for item: TranslationItemId) -> TranslationItemId? {
+        let itemIds = items(quranFont: reading.quranFont).map(\.id)
+        if itemIds.contains(item) {
+            return item
+        }
+        guard let verse = item.ayah else {
+            return nil
+        }
+        return itemIds.first { $0.ayah == verse && !$0.isSeparator }
+    }
+
+    /// Content reloaded in place, such as at a new font size, moves the rows under the reader's place.
+    private func forgetReaderPositionIfChanged<Value: Equatable>(_ oldValue: Value, _ newValue: Value) {
+        guard oldValue != newValue else {
+            return
+        }
+        readerItemToRestore = nil
+        if let page {
+            readerPositions?.setItem(nil, on: page)
+        }
     }
 
     private func arabicText(verse: AyahNumber, verseText: VerseText, quranFont: QuranFont) -> TranslationArabicText {
@@ -538,9 +580,8 @@ public final class ContentTranslationViewModel: ObservableObject {
         }
         logger.info("Quran Translation: scrollToVerseIfNeeded \(ayah.nonLocalizedDescription)")
         scrollToItem = item.id
-        // The scroll target takes over from the reader's place.
-        readerVerseToRestore = nil
-        readerPositions.setVerse(nil, on: ayah.page)
+        // The scroll target takes over from the reader's place; its scroll records the new place once it settles.
+        readerItemToRestore = nil
         // Scroll to the navigation target once; later reloads keep the reader's position.
         overlayService.consumeNavigationTarget(ayah)
     }

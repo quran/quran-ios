@@ -231,7 +231,7 @@ final class ContentScrollingTests: XCTestCase {
     /// XCTest can't drive the scroll view's pan gesture, so run what its `.began` runs.
     private func beginReaderDrag(in view: UIView) throws {
         let observer = try XCTUnwrap(view.findSubview(ofType: ScrollDragObserverView.self))
-        observer.action()
+        try XCTUnwrap(observer.dragBeganAction)()
     }
 
     private func scrollToTop(_ scrollView: UIScrollView) {

@@ -16,18 +16,19 @@ extension View {
     /// scroll view's pan gesture: programmatic ones such as `ScrollViewProxy.scrollTo`, VoiceOver and
     /// keyboard scrolling, or a status-bar tap.
     public func onScrollDragBegan(perform action: @escaping () -> Void) -> some View {
-        background(
-            ScrollDragObserver(action: action, endAction: nil)
-                .accessibilityHidden(true)
-                .allowsHitTesting(false)
-        )
+        onScroll(dragBegan: action)
     }
 
-    /// Calls `action` once the scrolling from a drag that `onScrollDragBegan` would report comes to rest,
-    /// after any deceleration.
-    public func onScrollDragEnded(perform action: @escaping () -> Void) -> some View {
+    /// Observes the vertical `ScrollView` or `List` this modifier is applied to.
+    ///
+    /// - Parameters:
+    ///   - dragBegan: Called when the user starts a drag that can scroll it, as `onScrollDragBegan` describes.
+    ///   - settled: Called once it stops moving after any scroll, whatever moved it: a drag and its
+    ///     deceleration, `ScrollViewProxy.scrollTo`, VoiceOver and keyboard scrolling, or a status-bar tap.
+    ///     It isn't called while the content is out of a window.
+    public func onScroll(dragBegan: (() -> Void)? = nil, settled: (() -> Void)? = nil) -> some View {
         background(
-            ScrollDragObserver(action: {}, endAction: action)
+            ScrollDragObserver(dragBeganAction: dragBegan, settledAction: settled)
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
         )
@@ -35,16 +36,16 @@ extension View {
 }
 
 private struct ScrollDragObserver: UIViewRepresentable {
-    let action: () -> Void
-    let endAction: (() -> Void)?
+    let dragBeganAction: (() -> Void)?
+    let settledAction: (() -> Void)?
 
     func makeUIView(context: Context) -> ScrollDragObserverView {
-        ScrollDragObserverView(action: action, endAction: endAction)
+        ScrollDragObserverView(dragBeganAction: dragBeganAction, settledAction: settledAction)
     }
 
     func updateUIView(_ view: ScrollDragObserverView, context: Context) {
-        view.action = action
-        view.endAction = endAction
+        view.dragBeganAction = dragBeganAction
+        view.settledAction = settledAction
         // SwiftUI may have inserted or replaced the scroll view. It usually calls this on each body
         // update because the action's captured context changes, though that's undocumented; layout
         // and window changes remain the fallback.
@@ -52,16 +53,17 @@ private struct ScrollDragObserver: UIViewRepresentable {
     }
 }
 
-/// Watches the pan gesture of the scroll view that the observer is the background of.
+/// Watches the pan gesture and the content offset of the scroll view that the observer is the background of.
 ///
 /// Adding a target to the pan gesture doesn't change how the scroll view scrolls,
-/// unlike a SwiftUI drag gesture on the scrolling content.
+/// unlike a SwiftUI drag gesture on the scrolling content. The scroll view's delegate belongs to
+/// SwiftUI, so its content offset tells when scrolling settles.
 final class ScrollDragObserverView: UIView {
     // MARK: Lifecycle
 
-    init(action: @escaping () -> Void, endAction: (() -> Void)? = nil) {
-        self.action = action
-        self.endAction = endAction
+    init(dragBeganAction: (() -> Void)?, settledAction: (() -> Void)? = nil) {
+        self.dragBeganAction = dragBeganAction
+        self.settledAction = settledAction
         super.init(frame: .zero)
         isHidden = true
         isUserInteractionEnabled = false
@@ -74,8 +76,8 @@ final class ScrollDragObserverView: UIView {
 
     // MARK: Internal
 
-    var action: () -> Void
-    var endAction: (() -> Void)?
+    var dragBeganAction: (() -> Void)?
+    var settledAction: (() -> Void)?
     private(set) weak var scrollView: UIScrollView?
 
     override func didMoveToWindow() {
@@ -103,48 +105,40 @@ final class ScrollDragObserverView: UIView {
 
     @objc
     func panGestureChanged(_ gesture: UIPanGestureRecognizer) {
-        switch gesture.state {
-        case .began:
-            // Content that fits still bounces before iOS 16.4's `scrollBounceBehavior(.basedOnSize)`.
-            if let scrollView, scrollView.canScrollContentVertically {
-                isObservingDrag = true
-                settleGeneration += 1
-                action()
-            }
-        case .ended, .cancelled, .failed:
-            if isObservingDrag {
-                isObservingDrag = false
-                endActionWhenScrollSettles(generation: settleGeneration)
-            }
-        default:
-            break
+        // Content that fits still bounces before iOS 16.4's `scrollBounceBehavior(.basedOnSize)`.
+        if gesture.state == .began, let scrollView, scrollView.canScrollContentVertically {
+            dragBeganAction?()
         }
     }
 
     // MARK: Private
 
-    private static let settleCheckInterval: TimeInterval = 0.05
+    /// How long the content offset stays put before scrolling counts as settled.
+    private static let settleDelay: TimeInterval = 0.15
 
     private var isScrollViewUpdateScheduled = false
-    private var isObservingDrag = false
-    /// Bumped by each drag, so a newer drag cancels the older one's wait.
+    private var contentOffsetObservation: NSKeyValueObservation?
+    /// Bumped by each move, so only the wait after the latest one reports.
     private var settleGeneration = 0
 
-    /// Calls the end action once the scroll view stops decelerating. Its delegate belongs to SwiftUI,
-    /// so poll instead of waiting for `scrollViewDidEndDecelerating`.
-    private func endActionWhenScrollSettles(generation: Int) {
-        guard endAction != nil else {
+    private func scrollViewMoved() {
+        guard settledAction != nil, window != nil else {
             return
         }
-        // Check on a later turn: the scroll view starts decelerating when its own pan target runs.
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleCheckInterval) { [weak self] in
-            guard let self, generation == settleGeneration, !isObservingDrag else {
+        settleGeneration += 1
+        settledActionWhenScrollSettles(generation: settleGeneration)
+    }
+
+    /// Calls the settled action once the content offset stops changing and no finger holds the content.
+    private func settledActionWhenScrollSettles(generation: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay) { [weak self] in
+            guard let self, generation == settleGeneration, window != nil, let scrollView else {
                 return
             }
-            if let scrollView, scrollView.isDecelerating {
-                endActionWhenScrollSettles(generation: generation)
+            if scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating {
+                settledActionWhenScrollSettles(generation: generation)
             } else {
-                endAction?()
+                settledAction?()
             }
         }
     }
@@ -172,6 +166,14 @@ final class ScrollDragObserverView: UIView {
         }
         scrollView?.panGestureRecognizer.removeTarget(self, action: #selector(panGestureChanged(_:)))
         newScrollView?.panGestureRecognizer.addTarget(self, action: #selector(panGestureChanged(_:)))
+        contentOffsetObservation = newScrollView?.observe(\.contentOffset, options: [.old, .new]) { [weak self] _, change in
+            guard change.oldValue != change.newValue else {
+                return
+            }
+            MainActor.assumeIsolated {
+                self?.scrollViewMoved()
+            }
+        }
         scrollView = newScrollView
     }
 

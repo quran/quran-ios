@@ -7,6 +7,7 @@
 
 import AnnotationsService
 import QuranKit
+import QuranText
 import SwiftUI
 import XCTest
 @testable import QuranTranslationFeature
@@ -26,62 +27,168 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
         super.tearDown()
     }
 
-    func testResizedListKeepsTheReaderVerse() async throws {
-        let list = try hostList(positions: TranslationReaderPositions(), size: landscape)
-        defer { list.window.isHidden = true }
-        let verse = try readerScrolls(list)
+    // MARK: Restoring
 
-        // Such as Split View narrowing the window without switching to single pages.
-        resize(list.window, to: portrait)
-
-        await waitUntilTopVerse(of: list, is: verse)
+    func testPageRebuiltInLandscapeScrollsBackToTheReaderRow() async throws {
+        try await assertRebuiltPageScrollsBackToTheReaderRow(from: portrait, to: landscape)
     }
 
-    func testPageRebuiltInLandscapeScrollsBackToTheReaderVerse() async throws {
-        try await assertRebuiltPageScrollsBackToTheReaderVerse(from: portrait, to: landscape)
+    func testPageRebuiltInPortraitScrollsBackToTheReaderRow() async throws {
+        try await assertRebuiltPageScrollsBackToTheReaderRow(from: landscape, to: portrait)
     }
 
-    func testPageRebuiltInPortraitScrollsBackToTheReaderVerse() async throws {
-        try await assertRebuiltPageScrollsBackToTheReaderVerse(from: landscape, to: portrait)
-    }
-
-    func testLeavingThePageForgetsTheReaderVerse() {
+    func testContentLoadedAfterThePageAppearsScrollsBackToTheReaderRow() async throws {
         let positions = TranslationReaderPositions()
-        positions.setVerse(pageVerses[2], on: page)
+        let row = TranslationItemId.verseNumber(pageVerses[4])
+        positions.setItem(row, on: page)
+        // Like a rebuilt page, whose content loads once its view's task runs.
+        let viewModel = makeContentTranslationViewModel(readerPositions: positions)
+        viewModel.verses = pageVerses
+        let list = try await hostTranslationList(viewModel, size: landscape)
+        defer { list.window.isHidden = true }
+        XCTAssertNil(topItem(of: list))
 
-        positions.visiblePagesChanged(to: [page, page.next!])
-        XCTAssertEqual(positions.verse(on: page), pageVerses[2])
+        commitContent(to: viewModel)
 
-        positions.visiblePagesChanged(to: [page.next!])
-        XCTAssertNil(positions.verse(on: page))
+        await waitUntilTopItem(of: list, is: row)
+        XCTAssertNil(viewModel.readerItemToRestore)
+    }
+
+    func testRestoreKeepsTheReaderRowInsideALongVerse() async throws {
+        let positions = TranslationReaderPositions()
+        // A verse shown in several translations spans many rows; the reader was at its last translation.
+        let row = TranslationItemId.translationTextChunk(pageVerses[2], translationId: 3, chunkIndex: 0)
+        positions.setItem(row, on: page)
+
+        let list = try await hostTranslationList(makeViewModel(positions: positions, translationCount: 3), size: landscape)
+        defer { list.window.isHidden = true }
+
+        await waitUntilTopItem(of: list, is: row)
+    }
+
+    func testRestoreFallsBackToTheVerseWhenItsRowIsGone() {
+        let positions = TranslationReaderPositions()
+        // Such as a row of a translation that's no longer selected.
+        positions.setItem(.translationTextChunk(pageVerses[3], translationId: 9, chunkIndex: 0), on: page)
 
         let viewModel = makeViewModel(positions: positions)
-        XCTAssertNil(viewModel.readerVerseToRestore)
+
+        XCTAssertEqual(viewModel.readerItemToRestore, .verseNumber(pageVerses[3]))
     }
 
-    func testNavigationTakesOverFromTheReaderVerse() async {
+    func testDragBeforeTheRestoreRunsKeepsTheReaderWhereTheyAre() async throws {
         let positions = TranslationReaderPositions()
-        positions.setVerse(pageVerses[2], on: page)
+        positions.setItem(.verseNumber(pageVerses[4]), on: page)
+        let viewModel = makeContentTranslationViewModel(readerPositions: positions)
+        viewModel.verses = pageVerses
+        let list = try await hostTranslationList(viewModel, size: landscape)
+        defer { list.window.isHidden = true }
+
+        commitContent(to: viewModel)
+        // Render the restore target, which schedules its scroll for a later turn.
+        list.window.layoutIfNeeded()
+        readerStartsDragging(list)
+        try await Task.sleep(nanoseconds: 500_000_000)
+
+        XCTAssertNil(viewModel.readerItemToRestore)
+        XCTAssertEqual(list.scrollView.contentOffset.y, -list.scrollView.adjustedContentInset.top, accuracy: 1)
+    }
+
+    // MARK: Recording
+
+    func testScrollWithoutADragRecordsTheRowItSettlesOn() async throws {
+        let positions = TranslationReaderPositions()
+        let list = try await hostTranslationList(makeViewModel(positions: positions), size: portrait)
+        defer { list.window.isHidden = true }
+        _ = try await readerScrolls(list, positions: positions)
+
+        // Such as a status-bar tap, which scrolls without the pan gesture.
+        list.scrollView.setContentOffset(CGPoint(x: 0, y: -list.scrollView.adjustedContentInset.top), animated: false)
+
+        // The page header has no row to return to: the reader is back at the top.
+        await waitUntil("Saved: \(String(describing: positions.item(on: page)))") { [page] in
+            positions.item(on: page) == nil
+        }
+    }
+
+    func testSettlingWithoutLaidOutRowsKeepsTheReaderRow() {
+        let positions = TranslationReaderPositions()
+        let viewModel = makeViewModel(positions: positions)
+        let row = TranslationItemId.verseNumber(pageVerses[4])
+        positions.setItem(row, on: page)
+        viewModel.onAppear()
+
+        // The list isn't in a window, so nothing can be measured.
+        viewModel.onScrollSettled()
+
+        XCTAssertEqual(positions.item(on: page), row)
+    }
+
+    func testSettlingOnAPageThatDisappearedKeepsTheReaderRow() async throws {
+        let positions = TranslationReaderPositions()
+        let list = try await hostTranslationList(makeViewModel(positions: positions), size: portrait)
+        defer { list.window.isHidden = true }
+        let row = try await readerScrolls(list, positions: positions)
+
+        list.viewModel.onDisappear()
+        list.scrollView.setContentOffset(CGPoint(x: 0, y: -list.scrollView.adjustedContentInset.top), animated: false)
+        list.viewModel.onScrollSettled()
+
+        XCTAssertEqual(positions.item(on: page), row)
+    }
+
+    // MARK: Forgetting
+
+    func testLeavingThePageForgetsTheReaderRow() {
+        let positions = TranslationReaderPositions()
+        positions.setItem(.verseNumber(pageVerses[2]), on: page)
+
+        positions.visiblePagesChanged(to: [page, page.next!])
+        XCTAssertEqual(positions.item(on: page), .verseNumber(pageVerses[2]))
+
+        positions.visiblePagesChanged(to: [page.next!])
+        XCTAssertNil(positions.item(on: page))
+
+        let viewModel = makeViewModel(positions: positions)
+        XCTAssertNil(viewModel.readerItemToRestore)
+    }
+
+    func testNewFontSizeForgetsTheReaderRow() {
+        let positions = TranslationReaderPositions()
+        let viewModel = makeViewModel(positions: positions)
+        positions.setItem(.verseNumber(pageVerses[2]), on: page)
+
+        viewModel.translationFontSize = viewModel.translationFontSize == .large ? .medium : .large
+
+        XCTAssertNil(positions.item(on: page))
+    }
+
+    func testNewTranslationSelectionForgetsTheReaderRow() {
+        let positions = TranslationReaderPositions()
+        let viewModel = makeViewModel(positions: positions)
+        positions.setItem(.verseNumber(pageVerses[2]), on: page)
+
+        viewModel.selectedTranslations = viewModel.selectedTranslations + [9999]
+
+        XCTAssertNil(positions.item(on: page))
+    }
+
+    func testNavigationTakesOverFromTheReaderRow() async {
+        let positions = TranslationReaderPositions()
+        positions.setItem(.verseNumber(pageVerses[2]), on: page)
         let service = VerseOverlayService()
         service.overlays.navigationTarget = pageVerses[5]
         let viewModel = makeViewModel(positions: positions, overlayService: service)
-        XCTAssertEqual(viewModel.readerVerseToRestore, pageVerses[2])
+        XCTAssertEqual(viewModel.readerItemToRestore, .verseNumber(pageVerses[2]))
 
         viewModel.onAppear()
         await drainMainQueue()
 
         XCTAssertEqual(viewModel.scrollToItem?.ayah, pageVerses[5])
-        XCTAssertNil(viewModel.readerVerseToRestore)
-        XCTAssertNil(positions.verse(on: page))
+        XCTAssertNil(viewModel.readerItemToRestore)
     }
 
     // MARK: Private
-
-    private struct HostedList {
-        let window: UIWindow
-        let scrollView: UIScrollView
-        let viewModel: ContentTranslationViewModel
-    }
 
     private let portrait = CGSize(width: 375, height: 500)
     private let landscape = CGSize(width: 900, height: 500)
@@ -92,90 +199,60 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
     /// Page 3's translation with long text, already loaded.
     private func makeViewModel(
         positions: TranslationReaderPositions,
-        overlayService: VerseOverlayService = .init()
+        overlayService: VerseOverlayService = .init(),
+        translationCount: Int = 1
     ) -> ContentTranslationViewModel {
         let viewModel = makeContentTranslationViewModel(overlayService: overlayService, readerPositions: positions)
-        let longText = String(repeating: "A long translation line that wraps. ", count: 12)
         viewModel.verses = pageVerses
-        viewModel.commitLoadedContent(
-            verses: pageVerses,
-            translations: [makeTranslation(id: 1)],
-            verseTexts: Dictionary(uniqueKeysWithValues: pageVerses.map { verse in
-                (verse, makeVerseText(translationCount: 1) { _ in longText })
-            })
-        )
+        commitContent(to: viewModel, translationCount: translationCount)
         return viewModel
     }
 
+    private func commitContent(to viewModel: ContentTranslationViewModel, translationCount: Int = 1) {
+        let longText = String(repeating: "A long translation line that wraps. ", count: 12)
+        viewModel.commitLoadedContent(
+            verses: pageVerses,
+            translations: (1 ... translationCount).map { makeTranslation(id: $0) },
+            verseTexts: Dictionary(uniqueKeysWithValues: pageVerses.map { verse in
+                (verse, makeVerseText(translationCount: translationCount) { _ in longText })
+            })
+        )
+    }
+
     /// Switching between single and side-by-side pages builds the page's content again at the new size.
-    private func assertRebuiltPageScrollsBackToTheReaderVerse(from oldSize: CGSize, to newSize: CGSize) async throws {
+    private func assertRebuiltPageScrollsBackToTheReaderRow(from oldSize: CGSize, to newSize: CGSize) async throws {
         let positions = TranslationReaderPositions()
-        let oldList = try hostList(positions: positions, size: oldSize)
-        let verse = try readerScrolls(oldList)
+        let oldList = try await hostTranslationList(makeViewModel(positions: positions), size: oldSize)
+        let row = try await readerScrolls(oldList, positions: positions)
         oldList.window.isHidden = true
 
-        let newList = try hostList(positions: positions, size: newSize)
+        let newList = try await hostTranslationList(makeViewModel(positions: positions), size: newSize)
         defer { newList.window.isHidden = true }
 
-        await waitUntilTopVerse(of: newList, is: verse)
-        XCTAssertNil(newList.viewModel.readerVerseToRestore)
+        await waitUntilTopItem(of: newList, is: row)
+        XCTAssertNil(newList.viewModel.readerItemToRestore)
     }
 
-    private func hostList(positions: TranslationReaderPositions, size: CGSize) throws -> HostedList {
-        let viewModel = makeViewModel(positions: positions)
-        #if QURAN_SYNC
-        let view = ContentTranslationView(viewModel: viewModel, onAyahNumberTapped: nil)
-        #else
-        let view = ContentTranslationView(viewModel: viewModel)
-        #endif
-        let controller = UIHostingController(rootView: view.ignoresSafeArea())
-        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
-        window.rootViewController = controller
-        window.makeKeyAndVisible()
-        window.layoutIfNeeded()
-        let scrollView = try XCTUnwrap(window.findSubview(ofType: UICollectionView.self) ?? window.findSubview(ofType: UITableView.self))
-        return HostedList(window: window, scrollView: scrollView, viewModel: viewModel)
-    }
-
-    /// Scrolls the list mid-page as the reader would, and returns the verse left at the top.
-    private func readerScrolls(_ list: HostedList) throws -> AyahNumber {
-        let observers = list.window.findSubviews(ofType: ScrollDragObserverView.self)
-        let endObserver = try XCTUnwrap(observers.first { $0.endAction != nil })
+    /// Scrolls the list mid-page, and returns the row recorded at the top once the scroll settles.
+    private func readerScrolls(_ list: HostedTranslationList, positions: TranslationReaderPositions) async throws -> TranslationItemId {
         list.scrollView.setContentOffset(CGPoint(x: 0, y: 1200 - list.scrollView.adjustedContentInset.top), animated: false)
         list.window.layoutIfNeeded()
 
-        // XCTest can't drive the list's pan gesture, so run what its settled scroll runs.
-        try XCTUnwrap(endObserver.endAction)()
-
-        let verse = try XCTUnwrap(list.viewModel.readerVerse)
-        XCTAssertEqual(topVerse(of: list), verse)
-        XCTAssertGreaterThan(verse, pageVerses[1])
-        return verse
+        await waitUntil("Saved: \(String(describing: positions.item(on: page))), top: \(String(describing: topItem(of: list)))") { [page] in
+            positions.item(on: page) != nil && positions.item(on: page) == self.topItem(of: list)
+        }
+        let row = try XCTUnwrap(positions.item(on: page))
+        XCTAssertGreaterThan(try XCTUnwrap(row.ayah), pageVerses[1])
+        return row
     }
 
-    private func topVerse(of list: HostedList) -> AyahNumber? {
-        list.viewModel.tracker.itemsFromVisibleTop { _ in true }
-            .first { !$0.isSeparator }?
-            .ayah
+    private func topItem(of list: HostedTranslationList) -> TranslationItemId? {
+        list.viewModel.tracker.itemsFromVisibleTop().first { !$0.isSeparator }
     }
 
-    private func waitUntilTopVerse(of list: HostedList, is verse: AyahNumber) async {
-        let expectation = XCTNSPredicateExpectation(
-            predicate: NSPredicate { [self] _, _ in
-                MainActor.assumeIsolated { topVerse(of: list) == verse }
-            },
-            object: nil
-        )
-        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 5)
-        XCTAssertEqual(
-            result,
-            .completed,
-            "Top verse: \(topVerse(of: list)?.nonLocalizedDescription ?? "none"), expected \(verse.nonLocalizedDescription)"
-        )
-    }
-
-    private func resize(_ window: UIWindow, to size: CGSize) {
-        window.frame = CGRect(origin: .zero, size: size)
-        window.layoutIfNeeded()
+    private func waitUntilTopItem(of list: HostedTranslationList, is item: TranslationItemId) async {
+        await waitUntil("Top: \(String(describing: topItem(of: list))), expected \(item)") {
+            self.topItem(of: list) == item
+        }
     }
 }

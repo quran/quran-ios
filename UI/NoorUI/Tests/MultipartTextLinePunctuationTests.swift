@@ -60,19 +60,46 @@ final class MultipartTextLinePunctuationTests: XCTestCase {
         XCTAssertEqual(parts.map(\.trailingPunctuation), [nil])
     }
 
+    func test_punctuationAfterPlainText_joinsTheText() {
+        let text = MultipartText.format("%1$@%2$@", arguments: [.text("Page 42"), .text(", Juz' 3")])
+        let parts = nonEmpty(WrappingPart.keepingPunctuationWithPreviousPart(text.parts))
+
+        XCTAssertEqual(parts.map { $0.part.rawValue(locale: english) }, ["Page 42, ", "Juz' 3"])
+        XCTAssertEqual(parts.map(\.trailingPunctuation), [nil, nil])
+    }
+
     // MARK: Layout
 
-    func test_view_atTheSuraNameWidth_staysWithinTheLine() async {
+    /// The comma hangs past the line's end, instead of starting the next line or breaking the name at its hyphen.
+    func test_view_atTheSuraNameWidth_keepsTheNameWholeOnItsLine() async {
         guard #available(iOS 17.0, *) else { return }
 
         let sizes = await MainActor.run {
-            let nameWidth = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude).width
+            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
             // Wide enough for the name alone, too narrow for its comma after it.
-            let width = nameWidth + 1
-            return (width, fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width))
+            let width = name.width + 1
+            let text = fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width)
+            return (width: width, line: name.height, text: text)
         }
 
-        XCTAssertLessThanOrEqual(sizes.1.width, sizes.0)
+        XCTAssertLessThanOrEqual(sizes.text.width, sizes.width)
+        // The name, then "Page 42".
+        XCTAssertEqual(sizes.text.height, 2 * sizes.line, accuracy: sizes.line / 2)
+    }
+
+    /// A name too wide for the line wraps, and stays within it.
+    func test_view_narrowerThanTheSuraName_wrapsTheName() async {
+        guard #available(iOS 17.0, *) else { return }
+
+        let sizes = await MainActor.run {
+            let name = fittingSize(Text("Al-Baqarah").font(.body), width: .greatestFiniteMagnitude)
+            let width = name.width - 10
+            let text = fittingSize(pageLocation.view(ofSize: .body, wrapsWideReferences: true), width: width)
+            return (width: width, line: name.height, text: text)
+        }
+
+        XCTAssertLessThanOrEqual(sizes.text.width, sizes.width)
+        XCTAssertGreaterThan(sizes.text.height, 2.5 * sizes.line)
     }
 
     func test_view_thatFitsOneLine_keepsItsOneLineLayout() async {

@@ -2,7 +2,59 @@
 //  MultipartText+LinePunctuation.swift
 //
 
-import Foundation
+import SwiftUI
+
+/// A part with the punctuation that follows it, which never starts the next line on its own.
+struct PunctuatedPartView: View {
+    let part: TextPart
+    let punctuation: String
+    let size: MultipartText.FontSize
+    let wrapsReferences: Bool
+
+    var body: some View {
+        if #available(iOS 16.0, *) {
+            ViewThatFits(in: .horizontal) {
+                together
+                // The part fits the line but its punctuation doesn't: the punctuation hangs past the line's end, as
+                // in print, rather than starting the next line or breaking a word of the part.
+                hanging
+                if wrapsReferences {
+                    // A reference too wide for the line wraps, and its last line ends with the punctuation.
+                    HStack(alignment: .lastTextBaseline, spacing: 0) {
+                        TextPartView(part: part, size: size, wrapsReferences: true)
+                        punctuationText
+                    }
+                }
+            }
+        } else {
+            together
+        }
+    }
+
+    // MARK: Private
+
+    private var together: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            TextPartView(part: part, size: size)
+            punctuationText
+        }
+    }
+
+    /// Takes only the part's width, so a wrapping layout fits it on the line the part fits.
+    private var hanging: some View {
+        TextPartView(part: part, size: size)
+            .overlay(alignment: Alignment(horizontal: .trailing, vertical: .lastTextBaseline)) {
+                punctuationText
+                    .alignmentGuide(.trailing) { $0[.leading] }
+            }
+    }
+
+    private var punctuationText: some View {
+        PlainTextPartView(text: punctuation)
+            .font(size.plainFont)
+            .fixedSize()
+    }
+}
 
 /// A part of a wrapping `MultipartText`, with the punctuation after it that mustn't start a line.
 ///
@@ -26,7 +78,12 @@ struct WrappingPart {
                 result.append(WrappingPart(part: part))
                 continue
             }
-            result[previous].trailingPunctuation = (result[previous].trailingPunctuation ?? "") + punctuation
+            if case .plain(let previousText) = result[previous].part, result[previous].trailingPunctuation == nil {
+                // Plain text takes the punctuation in, so its own line breaking keeps the two together.
+                result[previous] = WrappingPart(part: .plain(text: previousText + punctuation))
+            } else {
+                result[previous].trailingPunctuation = (result[previous].trailingPunctuation ?? "") + punctuation
+            }
             if !rest.isEmpty {
                 result.append(WrappingPart(part: .plain(text: rest)))
             }

@@ -61,7 +61,7 @@ public struct HighlightingRange {
     }
 }
 
-private struct TextPartView: View {
+struct TextPartView: View {
     // MARK: Internal
 
     let part: TextPart
@@ -482,13 +482,12 @@ private struct MultiPartTextView: View {
         wrap {
             ForEach(0 ..< parts.count, id: \.self) { i in
                 if let punctuation = parts[i].trailingPunctuation {
-                    // The punctuation ends the part's last line, so a wrapped reference keeps it after its coordinate.
-                    HStack(alignment: .lastTextBaseline, spacing: 0) {
-                        TextPartView(part: parts[i].part, size: size, wrapsReferences: wrapsReferences)
-                        PlainTextPartView(text: punctuation)
-                            .font(size.plainFont)
-                            .fixedSize()
-                    }
+                    PunctuatedPartView(
+                        part: parts[i].part,
+                        punctuation: punctuation,
+                        size: size,
+                        wrapsReferences: wrapsReferences
+                    )
                 } else {
                     TextPartView(part: parts[i].part, size: size, wrapsReferences: wrapsReferences)
                 }

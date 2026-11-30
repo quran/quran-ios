@@ -93,6 +93,8 @@ final class SyncSignInNudgeTests: XCTestCase {
 
         toast.action?.handler()
         await fulfillment(of: [signedIn], timeout: 5)
+        // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
+        try await XCTUnwrap(sut.signInTask).value
         authenticationClient.authenticationStateValue = .notAuthenticated
         time.now = time.now.addingTimeInterval(week)
         let next = await sut.toast(after: .note)
@@ -121,6 +123,8 @@ final class SyncSignInNudgeTests: XCTestCase {
         closedScreen = nil
         toast.action?.handler()
         await fulfillment(of: [signedIn], timeout: 5)
+        // Signing in stops the reminder after the sign-in finishes, so let it finish before the next test resets.
+        try await XCTUnwrap(sut.signInTask).value
 
         XCTAssertTrue(authenticationClient.events.contains(.login))
         XCTAssertEqual(analytics.events.last, .init(name: "QuranSyncSignIn", value: "note_saved_toast"))

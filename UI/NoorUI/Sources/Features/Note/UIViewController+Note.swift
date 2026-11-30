@@ -18,7 +18,7 @@ extension UIViewController {
             message: l("notes.delete.alert.body"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: lAndroid("cancel"), style: .cancel) { _ in cancel() })
+        alert.addAction(UIAlertAction(title: l("button.cancel"), style: .cancel) { _ in cancel() })
         alert.addAction(UIAlertAction(title: l("button.delete"), style: .destructive) { _ in
             Task {
                 await delete()
@@ -33,7 +33,7 @@ extension UIViewController {
             message: l("notes.delete-note.alert.body"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: lAndroid("cancel"), style: .cancel) { _ in cancel() })
+        alert.addAction(UIAlertAction(title: l("button.cancel"), style: .cancel) { _ in cancel() })
         alert.addAction(UIAlertAction(title: l("button.delete"), style: .destructive) { _ in
             Task {
                 await delete()
@@ -82,7 +82,7 @@ extension UIViewController {
 
     private func showNoteLengthAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: lAndroid("dialog_ok"), style: .default, handler: nil))
+        alert.addAction(UIAlertAction(title: l("button.ok"), style: .default, handler: nil))
         present(alert, animated: true)
     }
 
@@ -92,7 +92,7 @@ extension UIViewController {
             message: l("notes.icloud.alert.body"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: lAndroid("dialog_ok"), style: .default, handler: nil))
+        alert.addAction(UIAlertAction(title: l("button.ok"), style: .default, handler: nil))
         present(alert, animated: true)
     }
 }

@@ -11,6 +11,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Thêm";
+"button.cancel" = "Hủy";
+"button.ok" = "OK";
+"button.remove" = "Xóa";
+"button.retry" = "Thử lại";
+"button.undo" = "Hoàn tác";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Đang tải…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -51,6 +58,22 @@
 "quran.ayah.number" = "Ayah %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "Trang %1$@–%2$@, Juz' %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "Trang %1$@, Juz' %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Juz' %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "Surah %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Makki";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Madani";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -58,6 +81,9 @@
 "translation.text-type.transliteration" = "Phiên âm";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Đã chọn";
+"translation.downloadedTranslations" = "Đã tải";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Bản dịch";
 "translation.translator" = "Dịch giả: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -78,6 +104,8 @@
 "search.popular.title" = "Thử tìm kiếm với";
 "search.placeholder.text" = "Surah, câu kinh, bản dịch, tafseer và số";
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "Không kết quả cho \"%@\"";
 
 // MARK: - Settings
 
@@ -179,6 +207,9 @@
 // MARK: - Tabs
 
 "tab.notes" = "Ghi chú";
+"tab.bookmarks" = "Đánh dấu";
+"tab.search" = "Tìm kiếm";
+"tab.settings" = "Cài đặt";
 
 // MARK: - Update
 
@@ -209,6 +240,15 @@
 
 "audio.select-start-verse" = "Chọn Câu Đầu";
 "audio.select-end-verse" = "Chọn Câu Cuối";
+"audio.play" = "Phát";
+"audio.pause" = "Nghỉ";
+"audio.stop" = "Dừng";
+"audio.range.from" = "Từ";
+"audio.range.to" = "Đến";
+"audio.repeat.each-verse" = "Lần phát từng câu:";
+"audio.repeat.verses-range" = "Lần phát cả bộ câu:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "lặp";
 
 // MARK: - Bookmarks
 
@@ -378,6 +418,9 @@
 "audio.play-up-to" = "Phát đến";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Trang";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Tùy chỉnh";
 // Metadata: Translated by AI; human review required.
@@ -429,6 +472,7 @@
 "audio.playback.footer.quran" = "Phát tiếp đến cuối Kinh Quran. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Để phát mà không cần tải xuống, hãy bật “Phát trực tuyến âm thanh” trong “Phát âm thanh”.";
+"audio-manager.title" = "Quản lý Âm thanh";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -478,6 +522,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "Các ayah bạn đánh dấu khi đọc sẽ xuất hiện ở đây.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Mở ayah này trong Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Không có Đánh dấu";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Tô sáng";
 // Metadata: Translated by ChatGPT; human review required.

@@ -40,7 +40,7 @@ final class TranslationsViewController: UIHostingController<TranslationsListView
     }
 
     private func initialize() {
-        title = lAndroid("prefs_translations")
+        title = l("translation.list.title")
 
         editController = NavigationEditModeController(
             navigationItem: navigationItem,

@@ -11,6 +11,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Meer";
+"button.cancel" = "Annuleer";
+"button.ok" = "OK";
+"button.remove" = "Verwijder";
+"button.retry" = "Opnieuw Proberen";
+"button.undo" = "Ongedaan maken";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Laden…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -51,6 +58,22 @@
 "quran.ayah.number" = "Ayah %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "Pagina's %1$@–%2$@, Juz' %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "Pagina %1$@, Juz' %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Juz' %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "Soera %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Makki";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Madani";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -58,6 +81,9 @@
 "translation.text-type.transliteration" = "Transliteratie";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Geselecteerd";
+"translation.downloadedTranslations" = "Gedownload";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Vertalingen";
 "translation.translator" = "Vertaler: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -78,6 +104,8 @@
 "search.popular.title" = "Probeer te zoeken met";
 "search.placeholder.text" = "Soera, vers, vertaling, tafseer en nummers";
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "Geen resultaten gevonden voor \"%@\"";
 
 // MARK: - Settings
 
@@ -179,6 +207,9 @@
 // MARK: - Tabs
 
 "tab.notes" = "Notities";
+"tab.bookmarks" = "Bladwijzers";
+"tab.search" = "Zoeken";
+"tab.settings" = "Instellingen";
 
 // MARK: - Update
 
@@ -209,6 +240,15 @@
 
 "audio.select-start-verse" = "Selecteer Beginvers";
 "audio.select-end-verse" = "Selecteer Eindvers";
+"audio.play" = "Afspelen";
+"audio.pause" = "Pauzeren";
+"audio.stop" = "Onderbreken";
+"audio.range.from" = "Van";
+"audio.range.to" = "Naar";
+"audio.repeat.each-verse" = "Speel elke vers af:";
+"audio.repeat.verses-range" = "Speel een set van verzen af:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "lus";
 
 // MARK: - Bookmarks
 
@@ -381,6 +421,9 @@
 "audio.play-up-to" = "Afspelen tot";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Pagina";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Aangepast";
 // Metadata: Translated by AI; human review required.
@@ -432,6 +475,7 @@
 "audio.playback.footer.quran" = "Het afspelen gaat door tot het einde van de Koran. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Zet ‘Audio streamen’ aan in ‘Audioweergave’ om af te spelen zonder te downloaden.";
+"audio-manager.title" = "Geluid Manager";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -481,6 +525,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "Ayahs die je tijdens het lezen als bladwijzer opslaat, verschijnen hier.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Opent deze ayah in de Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Geen bladwijzers";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Markeringen";
 // Metadata: Translated by ChatGPT; human review required.
@@ -690,7 +735,7 @@
 "accessibility.section.expand" = "Sectie uitklappen";
 // Recent pages heading with a localized page count.
 // Metadata: Translated by AI; human review required.
-"home.recent-pages.title" = "Recente pagina\\'s (%@)";
+"home.recent-pages.title" = "Recente pagina's (%@)";
 // VoiceOver label for the Home button that reverses the surah and juz list order.
 // Metadata: Translated by AI; human review required.
 "home.sort-order.reverse" = "Volgorde omkeren";

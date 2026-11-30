@@ -28,7 +28,6 @@ public enum Language: String {
 
 public enum Table: String {
     case localizable = "Localizable"
-    case android = "Android"
     case suras = "Suras"
     case readers = "Readers"
 }
@@ -57,8 +56,4 @@ private func localizedString(_ key: String, table: Table = .localizable, languag
         let bundle = Bundle(path: path)
     else { return key }
     return NSLocalizedString(key, tableName: table.rawValue, bundle: bundle, comment: "")
-}
-
-public func lAndroid(_ key: String, language: Language? = nil) -> String {
-    l(key, table: .android, language: language)
 }

@@ -84,7 +84,7 @@ private struct AyahSetContentView: View {
 
     private var emptyState: some View {
         NoorListEmptyState(
-            title: lAndroid("bookmarks_list_empty"),
+            title: l("bookmarks.collections.ayahs.no-data.title"),
             text: emptyStateText,
             image: viewModel.content.highlightColor == nil ? .star : .colorSwatch,
             style: .prominent(

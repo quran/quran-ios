@@ -149,7 +149,7 @@ private struct SettingsRootViewUI: View {
 
                 NoorListItem(
                     image: .init(.downloads),
-                    title: .text(lAndroid("audio_manager")),
+                    title: .text(l("audio-manager.title")),
                     accessory: .disclosureIndicator,
                     action: .sync { navigateToAudioManager() }
                 )
@@ -158,7 +158,7 @@ private struct SettingsRootViewUI: View {
             NoorBasicSection {
                 NoorListItem(
                     image: .init(.translation),
-                    title: .text(lAndroid("prefs_translations")),
+                    title: .text(l("translation.list.title")),
                     accessory: .disclosureIndicator,
                     action: .sync { navigateToTranslationsList() }
                 )

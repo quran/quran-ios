@@ -114,7 +114,7 @@ public struct HighlightColorPicker: View {
                 }
 
                 AsyncButton(action: onRemove) {
-                    Text(lAndroid("remove_button"))
+                    Text(l("button.remove"))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Color.systemRed)
                         .frame(minHeight: minimumTapLength)

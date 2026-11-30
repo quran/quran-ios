@@ -55,7 +55,7 @@ public struct ContentStatusView: View {
                 .font(.callout)
                 .padding(.bottom)
             Button(action: retry) {
-                Text(lAndroid("download_retry"))
+                Text(l("button.retry"))
             }
         }
     }

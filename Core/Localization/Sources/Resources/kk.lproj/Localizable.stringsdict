@@ -200,5 +200,39 @@
             <string>%2$d элемент сол уақытқа дейін күтеді.</string>
         </dict>
     </dict>
+    <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@surahs@</string>
+        <key>surahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>1 сүре жазылды</string>
+            <key>other</key>
+            <string>%1$d сүре жазылды</string>
+        </dict>
+    </dict>
+    <!-- Ayahs in a surah, in the Home surah list. -->
+    <key>quran.ayahs.count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>1 аят</string>
+            <key>other</key>
+            <string>%d аят</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

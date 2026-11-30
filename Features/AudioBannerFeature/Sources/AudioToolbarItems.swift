@@ -65,7 +65,7 @@ public final class AudioToolbarItems {
     private var paused = false
     private var progressButton: UIButton?
 
-    private lazy var playPauseItem = NavigationBarButton.secondary(image: .pause, accessibilityLabel: lAndroid("pause")) {
+    private lazy var playPauseItem = NavigationBarButton.secondary(image: .pause, accessibilityLabel: l("audio.pause")) {
         [weak self] in
         guard let self else { return }
         perform(paused ? .resume : .pause)
@@ -144,7 +144,7 @@ public final class AudioToolbarItems {
     private func makeProgressItem() -> UIBarButtonItem {
         // The ring shows in a bar only as a custom view, which carries its own VoiceOver label.
         let item = UIBarButtonItem(customView: downloadProgressButton)
-        item.menuRepresentation = UIAction(title: lAndroid("cancel"), image: NoorSystemImage.cancel.uiImage) { [weak self] _ in
+        item.menuRepresentation = UIAction(title: l("button.cancel"), image: NoorSystemImage.cancel.uiImage) { [weak self] _ in
             self?.perform(.cancelDownload)
         }
         return item

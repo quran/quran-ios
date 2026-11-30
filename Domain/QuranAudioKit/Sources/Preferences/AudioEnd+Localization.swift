@@ -15,17 +15,17 @@ extension AudioEnd {
     public var name: String {
         switch self {
         case .juz:
-            return lAndroid("quran_juz2")
+            return l("audio.play-up-to.juz")
         case .sura:
             return l("surah")
         case .page:
-            return lAndroid("quran_page")
+            return l("audio.play-up-to.page")
         case .quran:
             return l("quran_alquran")
         case .quarter:
             return l("audio.play-up-to.quarter")
         case .hizb:
-            return lAndroid("quran_hizb")
+            return l("audio.play-up-to.hizb")
         }
     }
 }

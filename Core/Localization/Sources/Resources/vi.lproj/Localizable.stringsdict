@@ -176,5 +176,39 @@
             <string>%2$d mục khác phải chờ đến lúc đó.</string>
         </dict>
     </dict>
+    <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@surahs@</string>
+        <key>surahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>1 surah đã tải</string>
+            <key>other</key>
+            <string>%1$d surahs đã tải</string>
+        </dict>
+    </dict>
+    <!-- Ayahs in a surah, in the Home surah list. -->
+    <key>quran.ayahs.count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Một câu</string>
+            <key>other</key>
+            <string>%d câu</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

@@ -152,7 +152,7 @@ private struct AyahMenuViewList: View {
         switch group {
         case .playback:
             Row(
-                title: lAndroid("play"),
+                title: l("audio.play"),
                 subtitle: .text(dataObject.playSubtitle),
                 action: dataObject.actions.play
             ) {

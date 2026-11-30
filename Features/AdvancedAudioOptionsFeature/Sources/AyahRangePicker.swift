@@ -22,7 +22,7 @@ struct AyahRangePicker: View {
     var body: some View {
         Group {
             BoundaryRow(
-                title: lAndroid("from"),
+                title: l("audio.range.from"),
                 image: .rangeStart,
                 verse: fromVerse,
                 isExpanded: expandedBoundary == .from
@@ -39,7 +39,7 @@ struct AyahRangePicker: View {
             }
 
             BoundaryRow(
-                title: lAndroid("to"),
+                title: l("audio.range.to"),
                 image: .rangeEnd,
                 verse: toVerse,
                 isExpanded: expandedBoundary == .to

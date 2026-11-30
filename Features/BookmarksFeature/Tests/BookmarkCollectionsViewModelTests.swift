@@ -537,7 +537,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let toast = await sut.deleteReadingBookmark(bookmark)
 
         await waitUntilStoredReadingBookmarks { !$0.contains { $0.slot == .orange } }
-        XCTAssertEqual(toast?.action?.title, lAndroid("undo"))
+        XCTAssertEqual(toast?.action?.title, l("button.undo"))
         XCTAssertNil(sut.error)
     }
 

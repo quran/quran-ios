@@ -9,6 +9,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "更多";
+"button.cancel" = "取消";
+"button.ok" = "确认";
+"button.remove" = "移除";
+"button.retry" = "重试";
+"button.undo" = "撤销";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "正在载入…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = "，";
 
@@ -60,6 +67,23 @@
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 // Metadata: Translated by AI; human review required.
 "quran.pages.description" = "第%3$@卷，第%1$@至%2$@页";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "第%2$@卷，第%1$@页";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "第%1$@卷";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+// Metadata: Translated by AI; human review required.
+"quran.sura.title" = "苏拉 %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "麦加章";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "麦地那章";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -69,6 +93,9 @@
 "translation.text-type.transliteration" = "音译";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "已选";
+"translation.downloadedTranslations" = "已经下载";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "译文";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.translator" = "译者：";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
@@ -98,6 +125,8 @@
 "search.placeholder.text" = "章节、经文、翻译、注释和数字";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@（%d）";
+// Search with no results: %@ is the search term.
+"search.no-results" = "未搜索到\"%@\"";
 
 // MARK: - Settings
 
@@ -217,6 +246,9 @@
 
 // Metadata: Translated by ChatGPT; human review required.
 "tab.notes" = "笔记";
+"tab.bookmarks" = "收藏";
+"tab.search" = "搜索";
+"tab.settings" = "设置";
 
 // MARK: - Update
 
@@ -257,6 +289,16 @@
 "audio.select-start-verse" = "选择起始经文";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "选择结束经文";
+"audio.play" = "播放";
+"audio.pause" = "暂停";
+"audio.stop" = "停止";
+"audio.range.from" = "来自";
+"audio.range.to" = "拟";
+"audio.repeat.each-verse" = "听听每一段经文。";
+"audio.repeat.verses-range" = "听听这组阿亚特。";
+// The repeat count that repeats until playback stops.
+// Metadata: Translated by AI; human review required.
+"audio.repeat.loop" = "循环";
 
 // MARK: - Bookmarks
 
@@ -469,6 +511,9 @@
 "audio.play-up-to" = "播放到";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼段落";
+"audio.play-up-to.page" = "页";
+"audio.play-up-to.hizb" = "段落";
+"audio.play-up-to.juz" = "卷";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "自定义";
 // Metadata: Translated by AI; human review required.
@@ -520,6 +565,7 @@
 "audio.playback.footer.quran" = "播放将持续到古兰经末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "如需不下载直接播放，请在“音频播放”中开启“流式播放音频”。";
+"audio-manager.title" = "音频经理";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -569,6 +615,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "阅读时加入书签的经文会显示在这里。";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "在《古兰经》中打开这节经文。";
+"bookmarks.collections.ayahs.no-data.title" = "没有收藏";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "高亮";
 // Metadata: Translated by ChatGPT; human review required.

@@ -293,5 +293,55 @@
             <string>%2$d عنصر آخر لا يمكن مزامنته حتى ذلك الحين.</string>
         </dict>
     </dict>
+    <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@surahs@</string>
+        <key>surahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>لم يتم تحميل سور بعد‎</string>
+            <key>one</key>
+            <string>تم تحميل سورة واحده</string>
+            <key>two</key>
+            <string>تم تحميل سورتان</string>
+            <key>few</key>
+            <string>تم تحميل %1$d سور</string>
+            <key>many</key>
+            <string>تم تحميل %1$d سورة</string>
+            <key>other</key>
+            <string>تم تحميل %1$d سورة</string>
+        </dict>
+    </dict>
+    <!-- Ayahs in a surah, in the Home surah list. -->
+    <key>quran.ayahs.count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>آية</string>
+            <key>one</key>
+            <string>آية</string>
+            <key>two</key>
+            <string>آيتان</string>
+            <key>few</key>
+            <string>%d آيات</string>
+            <key>many</key>
+            <string>%d آية</string>
+            <key>other</key>
+            <string>%d آية</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

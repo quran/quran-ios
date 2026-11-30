@@ -12,6 +12,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Lagi";
+"button.cancel" = "Batal";
+"button.ok" = "OK";
+"button.remove" = "Hapus";
+"button.retry" = "Cuba semula";
+"button.undo" = "Batalkan";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Memuat…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -54,6 +61,22 @@
 "quran.ayah.number" = "Ayat %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "Halaman %1$@–%2$@, Juz' %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "Halaman %1$@, Juz' %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Juz' %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "Surah %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Makkiyah";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Madaniyah";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -61,6 +84,9 @@
 "translation.text-type.transliteration" = "Transliterasi";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Terpilih";
+"translation.downloadedTranslations" = "Telah dimuat turun";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Terjemahan";
 "translation.translator" = "Penterjemah: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
 "translation.share.heading" = "• %@:";
@@ -85,6 +111,8 @@
 "search.placeholder.text" = "Surah, ayat, terjemahan, tafsir dan nombor";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "Tidak dijumpai \"%@\"";
 
 // MARK: - Settings
 
@@ -196,6 +224,9 @@
 
 // Metadata: Translated by ChatGPT; human review required.
 "tab.notes" = "Nota";
+"tab.bookmarks" = "Penanda";
+"tab.search" = "Cari";
+"tab.settings" = "Tetapan";
 
 // MARK: - Update
 
@@ -236,6 +267,15 @@
 "audio.select-start-verse" = "Pilih ayat permulaan";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Pilih ayat penutup";
+"audio.play" = "Mainkan";
+"audio.pause" = "Pause";
+"audio.stop" = "Hentikan";
+"audio.range.from" = "Dari";
+"audio.range.to" = "Sehingga";
+"audio.repeat.each-verse" = "Mainkan setiap ayat:";
+"audio.repeat.verses-range" = "Mainkan set ayat:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "Ulang";
 
 // MARK: - Bookmarks
 
@@ -447,6 +487,9 @@
 "audio.play-up-to" = "Main sehingga";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Halaman";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Tersuai";
 // Metadata: Translated by AI; human review required.
@@ -498,6 +541,7 @@
 "audio.playback.footer.quran" = "Main balik diteruskan hingga akhir Al-Quran. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Untuk main tanpa memuat turun, hidupkan “Strim audio” dalam “Main balik audio”.";
+"audio-manager.title" = "Pengurus Audio";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -547,6 +591,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Sorotan";
 // Metadata: Translated by ChatGPT; human review required.

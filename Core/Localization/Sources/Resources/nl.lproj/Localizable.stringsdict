@@ -200,5 +200,39 @@
             <string>%2$d andere wachten zolang.</string>
         </dict>
     </dict>
+    <!-- Downloaded surahs of a reciter in Audio Downloads. -->
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@surahs@</string>
+        <key>surahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>1 soera gedownload</string>
+            <key>other</key>
+            <string>%1$d soera's gedownload</string>
+        </dict>
+    </dict>
+    <!-- Ayahs in a surah, in the Home surah list. -->
+    <key>quran.ayahs.count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Eén vers</string>
+            <key>other</key>
+            <string>%d verzen</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

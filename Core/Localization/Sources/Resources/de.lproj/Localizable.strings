@@ -9,6 +9,13 @@
 // VoiceOver label for an overflow (…) button that opens more options.
 // Metadata: Translated by AI; human review required.
 "button.more" = "Mehr";
+"button.cancel" = "Abbrechen";
+"button.ok" = "Ok";
+"button.remove" = "Entfernen";
+"button.retry" = "Nochmals versuchen";
+"button.undo" = "Rückgängig machen";
+// VoiceOver label or value while something loads.
+"accessibility.loading" = "Lade…";
 // Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
 "list.separator.comma" = ", ";
 
@@ -56,6 +63,22 @@
 "quran.ayah.number" = "Vers %1$d";
 // The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
 "quran.pages.description" = "Seiten %1$@–%2$@, Juz' %3$@";
+// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+"quran.page.description" = "Seite %1$@, Juz' %2$@";
+// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+"quran.juz.name" = "Juz' %1$@";
+// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+"quran.sura.title" = "Sure %1$@";
+// A surah revealed in Makkah, in the Home surah list.
+"quran.sura.makki" = "Mekkanisch";
+// A surah revealed in Madinah, in the Home surah list.
+"quran.sura.madani" = "Medinensisch";
+// The fraction in a quarter reference, such as "¼ Hizb 3".
+"quran.quarter.one-quarter" = "¼";
+// The fraction in a quarter reference, such as "½ Hizb 3".
+"quran.quarter.half" = "½";
+// The fraction in a quarter reference, such as "¾ Hizb 3".
+"quran.quarter.three-quarters" = "¾";
 
 // MARK: - Translation
 
@@ -65,6 +88,9 @@
 "translation.text-type.transliteration" = "Transliteration";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Ausgewählt";
+"translation.downloadedTranslations" = "Heruntergeladen";
+// Title of the translations screen and its Settings row.
+"translation.list.title" = "Übersetzungen";
 // Metadata: Translated by ChatGPT; human review required.
 "translation.translator" = "Übersetzer: ";
 // In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
@@ -94,6 +120,8 @@
 "search.placeholder.text" = "Sure, Vers, Übersetzung, Tafsir und Nummern";
 // Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
+// Search with no results: %@ is the search term.
+"search.no-results" = "Es wurden keine Resultate für \"%@\" gefunden.";
 
 // MARK: - Settings
 
@@ -213,6 +241,9 @@
 
 // Metadata: Translated by ChatGPT; human review required.
 "tab.notes" = "Notizen";
+"tab.bookmarks" = "Lesezeichen";
+"tab.search" = "Suche";
+"tab.settings" = "Einstellungen";
 
 // MARK: - Update
 
@@ -253,6 +284,15 @@
 "audio.select-start-verse" = "Startvers auswählen";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Endvers auswählen";
+"audio.play" = "Abspielen";
+"audio.pause" = "Pause";
+"audio.stop" = "Stoppen";
+"audio.range.from" = "Von";
+"audio.range.to" = "Bis";
+"audio.repeat.each-verse" = "Abspielen Sie jede Ayah:";
+"audio.repeat.verses-range" = "Abspielen einer Reihe von Ayat:";
+// The repeat count that repeats until playback stops.
+"audio.repeat.loop" = "unendlich";
 
 // MARK: - Bookmarks
 
@@ -464,6 +504,9 @@
 "audio.play-up-to" = "Abspielen bis";
 // Metadata: Translated by AI; human review required.
 "audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Seite";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
 // Metadata: Translated by ChatGPT; human review required.
 "audio.end-at.custom" = "Benutzerdefiniert";
 // Metadata: Translated by AI; human review required.
@@ -515,6 +558,7 @@
 "audio.playback.footer.quran" = "Die Wiedergabe läuft bis zum Ende des Korans. Ohne Streaming werden diese Verse zuerst heruntergeladen; Streaming spart Speicherplatz, braucht aber eine Internetverbindung.";
 // Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Um ohne Herunterladen abzuspielen, aktiviere „Audio streamen“ unter „Audiowiedergabe“.";
+"audio-manager.title" = "Audioverwaltung";
 // Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
 // Metadata: Translated by ChatGPT; human review required.
@@ -564,6 +608,7 @@
 "bookmarks.collections.ayahs.no-data.text" = "Ayahs, die du beim Lesen mit einem Lesezeichen versiehst, erscheinen hier.";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.ayahs.open-hint" = "Öffnet diese Ayah im Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Keine Lesezeichen";
 // Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Hervorhebungen";
 // Metadata: Translated by ChatGPT; human review required.

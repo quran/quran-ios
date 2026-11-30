@@ -105,16 +105,19 @@ func waitUntil(
     _ message: @autoclosure () -> String = "",
     file: StaticString = #filePath,
     line: UInt = #line,
-    _ condition: @escaping @MainActor () -> Bool
+    _ condition: @MainActor () -> Bool
 ) async {
-    let expectation = XCTNSPredicateExpectation(
-        predicate: NSPredicate { _, _ in
-            MainActor.assumeIsolated { condition() }
-        },
-        object: nil
-    )
-    let result = await XCTWaiter.fulfillment(of: [expectation], timeout: timeout)
-    XCTAssertEqual(result, .completed, message(), file: file, line: line)
+    let deadline = Date().addingTimeInterval(timeout)
+    // Polls often, yielding the main actor to the scrolls and layout between checks.
+    while !condition(), Date() < deadline {
+        try? await Task.sleep(nanoseconds: 10_000_000)
+    }
+    XCTAssertTrue(condition(), message(), file: file, line: line)
+}
+
+/// Lets a scroll that already ran settle, so tests can check what settling saved.
+func waitForScrollToSettle() async {
+    try? await Task.sleep(nanoseconds: 500_000_000)
 }
 
 /// Starts a drag on the list as the reader would.

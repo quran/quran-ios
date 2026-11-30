@@ -94,6 +94,42 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
         XCTAssertEqual(list.scrollView.contentOffset.y, -list.scrollView.adjustedContentInset.top, accuracy: 1)
     }
 
+    func testRestoredRowStaysSavedAfterTheRestoreSettles() async throws {
+        let positions = TranslationReaderPositions()
+        let row = TranslationItemId.verseNumber(pageVerses[4])
+        positions.setItem(row, on: page)
+        let list = try await hostTranslationList(makeViewModel(positions: positions), size: landscape)
+        defer { list.window.isHidden = true }
+        await waitUntilTopItem(of: list, is: row)
+
+        await waitForScrollToSettle()
+
+        XCTAssertEqual(positions.item(on: page), row)
+    }
+
+    func testRestoredRowThatCannotReachTheTopStaysSavedUntilTheReaderDrags() async throws {
+        let positions = TranslationReaderPositions()
+        // The page's last verse; the list ends before it can scroll to the top.
+        let row = TranslationItemId.verseNumber(try XCTUnwrap(pageVerses.last))
+        positions.setItem(row, on: page)
+        let list = try await hostTranslationList(makeViewModel(positions: positions), size: landscape)
+        defer { list.window.isHidden = true }
+        let scrollView = list.scrollView
+        await waitUntil("Restores to the end: offset=\(scrollView.contentOffset)") {
+            list.viewModel.readerItemToRestore == nil && scrollView.contentOffset.y > 0
+        }
+        XCTAssertNotEqual(topItem(of: list), row)
+
+        await waitForScrollToSettle()
+        XCTAssertEqual(positions.item(on: page), row)
+
+        readerStartsDragging(list)
+        scrollView.setContentOffset(CGPoint(x: 0, y: scrollView.contentOffset.y - 300), animated: false)
+        await waitUntil("Saved: \(String(describing: positions.item(on: page)))") { [page] in
+            positions.item(on: page) != row && positions.item(on: page) == self.topItem(of: list)
+        }
+    }
+
     // MARK: Recording
 
     func testScrollWithoutADragRecordsTheRowItSettlesOn() async throws {
@@ -153,39 +189,77 @@ final class ContentTranslationReaderPositionTests: XCTestCase {
         XCTAssertNil(viewModel.readerItemToRestore)
     }
 
-    func testNewFontSizeForgetsTheReaderRow() {
+    func testLateSettleOnAPageTheReaderLeftSavesNothing() {
         let positions = TranslationReaderPositions()
-        let viewModel = makeViewModel(positions: positions)
-        positions.setItem(.verseNumber(pageVerses[2]), on: page)
+        positions.visiblePagesChanged(to: [page.next!])
 
-        viewModel.translationFontSize = viewModel.translationFontSize == .large ? .medium : .large
+        positions.setItem(.verseNumber(pageVerses[2]), on: page)
 
         XCTAssertNil(positions.item(on: page))
     }
 
-    func testNewTranslationSelectionForgetsTheReaderRow() {
+    // MARK: Reloading in place
+
+    func testNewFontSizeKeepsTheReaderRowForTheRebuiltPage() {
         let positions = TranslationReaderPositions()
         let viewModel = makeViewModel(positions: positions)
-        positions.setItem(.verseNumber(pageVerses[2]), on: page)
+        let row = TranslationItemId.verseNumber(pageVerses[2])
+        positions.setItem(row, on: page)
 
-        viewModel.selectedTranslations = viewModel.selectedTranslations + [9999]
+        // The list reloads in place and keeps its offset.
+        viewModel.translationFontSize = viewModel.translationFontSize == .large ? .medium : .large
 
-        XCTAssertNil(positions.item(on: page))
+        XCTAssertEqual(positions.item(on: page), row)
+        XCTAssertEqual(makeViewModel(positions: positions).readerItemToRestore, row)
+    }
+
+    func testNewTranslationSelectionKeepsTheReaderRowForTheRebuiltPage() {
+        let positions = TranslationReaderPositions()
+        let viewModel = makeViewModel(positions: positions, translationCount: 3)
+        let row = TranslationItemId.translationTextChunk(pageVerses[2], translationId: 3, chunkIndex: 0)
+        positions.setItem(row, on: page)
+
+        viewModel.selectedTranslations = [1]
+
+        XCTAssertEqual(positions.item(on: page), row)
+        // The row's translation is gone from the rebuilt page, so it returns to the row's verse.
+        XCTAssertEqual(makeViewModel(positions: positions).readerItemToRestore, .verseNumber(pageVerses[2]))
+    }
+
+    // MARK: Navigation
+
+    func testRememberedNavigationGivesWayToTheReaderRowInRebuiltContent() async {
+        let positions = TranslationReaderPositions()
+        let row = TranslationItemId.verseNumber(pageVerses[2])
+        positions.setItem(row, on: page)
+        let service = VerseOverlayService()
+        // Rebuilt content gets the navigation it scrolled to earlier, before the reader scrolled on to `row`.
+        service.overlays.navigationTarget = pageVerses[5]
+
+        let viewModel = makeViewModel(positions: positions, overlayService: service)
+        viewModel.onAppear()
+        await drainMainQueue()
+
+        XCTAssertEqual(viewModel.readerItemToRestore, row)
+        XCTAssertNil(viewModel.scrollToItem)
+        XCTAssertNil(service.overlays.navigationTarget)
     }
 
     func testNavigationTakesOverFromTheReaderRow() async {
         let positions = TranslationReaderPositions()
         positions.setItem(.verseNumber(pageVerses[2]), on: page)
         let service = VerseOverlayService()
-        service.overlays.navigationTarget = pageVerses[5]
         let viewModel = makeViewModel(positions: positions, overlayService: service)
-        XCTAssertEqual(viewModel.readerItemToRestore, .verseNumber(pageVerses[2]))
-
         viewModel.onAppear()
+        await drainMainQueue()
+
+        service.overlays.navigationTarget = pageVerses[5]
         await drainMainQueue()
 
         XCTAssertEqual(viewModel.scrollToItem?.ayah, pageVerses[5])
         XCTAssertNil(viewModel.readerItemToRestore)
+        // Content rebuilt before the navigation's scroll settles follows the navigation, not the older row.
+        XCTAssertNil(positions.item(on: page))
     }
 
     // MARK: Private

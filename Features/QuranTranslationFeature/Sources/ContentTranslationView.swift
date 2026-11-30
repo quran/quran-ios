@@ -122,7 +122,7 @@ private struct ContentTranslationViewBody: View {
         .quranScrolling(scrollToValue: scrollToItem, onReaderScroll: onReaderScroll) { item in
             items.contains { $0.id == item } ? item : nil
         }
-        .keepingReaderVerse(
+        .keepingReaderRow(
             itemToRestore: readerItemToRestore,
             onScrollSettled: onScrollSettled,
             onRestored: onReaderItemRestored

@@ -13,10 +13,10 @@ import QuranKit
 /// Positions are kept by row rather than by offset, because the text reflows at a new width.
 /// A page's position is forgotten once the reader leaves it, so returning to it later starts at its top.
 @MainActor
-public final class TranslationReaderPositions {
+final class TranslationReaderPositions {
     // MARK: Lifecycle
 
-    public nonisolated init() {}
+    nonisolated init() {}
 
     // MARK: Internal
 
@@ -24,11 +24,16 @@ public final class TranslationReaderPositions {
         items[page]
     }
 
+    /// Saves `item` for `page`, unless the reader already left it, such as a late settle while it leaves.
     func setItem(_ item: TranslationItemId?, on page: Page) {
+        if let visiblePages, !visiblePages.contains(page) {
+            return
+        }
         items[page] = item
     }
 
     func visiblePagesChanged(to pages: [Page]) {
+        visiblePages = pages
         items = items.filter { pages.contains($0.key) }
     }
 
@@ -39,4 +44,6 @@ public final class TranslationReaderPositions {
     // MARK: Private
 
     private var items: [Page: TranslationItemId] = [:]
+    /// Unknown until the reader's pages first change, so every page counts until then.
+    private var visiblePages: [Page]?
 }

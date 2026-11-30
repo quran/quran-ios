@@ -77,8 +77,22 @@ final class ScrollDragObserverView: UIView {
     // MARK: Internal
 
     var dragBeganAction: (() -> Void)?
-    var settledAction: (() -> Void)?
-    private(set) weak var scrollView: UIScrollView?
+
+    var settledAction: (() -> Void)? {
+        didSet {
+            if (oldValue == nil) != (settledAction == nil) {
+                updateContentOffsetObservation()
+            }
+        }
+    }
+
+    private(set) weak var scrollView: UIScrollView? {
+        didSet {
+            if oldValue !== scrollView {
+                updateContentOffsetObservation()
+            }
+        }
+    }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
@@ -118,29 +132,47 @@ final class ScrollDragObserverView: UIView {
 
     private var isScrollViewUpdateScheduled = false
     private var contentOffsetObservation: NSKeyValueObservation?
-    /// Bumped by each move, so only the wait after the latest one reports.
-    private var settleGeneration = 0
+    /// The wait after the latest move; each move restarts it.
+    private var pendingSettle: DispatchWorkItem?
 
-    private func scrollViewMoved() {
-        guard settledAction != nil, window != nil else {
+    /// Watches the content offset only while there's a settled action to call.
+    private func updateContentOffsetObservation() {
+        pendingSettle?.cancel()
+        pendingSettle = nil
+        guard settledAction != nil, let scrollView else {
+            contentOffsetObservation = nil
             return
         }
-        settleGeneration += 1
-        settledActionWhenScrollSettles(generation: settleGeneration)
+        contentOffsetObservation = scrollView.observe(\.contentOffset, options: [.old, .new]) { [weak self] _, change in
+            guard change.oldValue != change.newValue else {
+                return
+            }
+            MainActor.assumeIsolated {
+                self?.scheduleSettle()
+            }
+        }
     }
 
     /// Calls the settled action once the content offset stops changing and no finger holds the content.
-    private func settledActionWhenScrollSettles(generation: Int) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay) { [weak self] in
-            guard let self, generation == settleGeneration, window != nil, let scrollView else {
+    private func scheduleSettle() {
+        pendingSettle?.cancel()
+        guard window != nil else {
+            pendingSettle = nil
+            return
+        }
+        let settle = DispatchWorkItem { [weak self] in
+            guard let self, window != nil, let scrollView else {
                 return
             }
             if scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating {
-                settledActionWhenScrollSettles(generation: generation)
+                scheduleSettle()
             } else {
+                pendingSettle = nil
                 settledAction?()
             }
         }
+        pendingSettle = settle
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay, execute: settle)
     }
 
     private func updateScrollViewOrRetry() {
@@ -166,14 +198,6 @@ final class ScrollDragObserverView: UIView {
         }
         scrollView?.panGestureRecognizer.removeTarget(self, action: #selector(panGestureChanged(_:)))
         newScrollView?.panGestureRecognizer.addTarget(self, action: #selector(panGestureChanged(_:)))
-        contentOffsetObservation = newScrollView?.observe(\.contentOffset, options: [.old, .new]) { [weak self] _, change in
-            guard change.oldValue != change.newValue else {
-                return
-            }
-            MainActor.assumeIsolated {
-                self?.scrollViewMoved()
-            }
-        }
         scrollView = newScrollView
     }
 

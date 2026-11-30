@@ -1,5 +1,5 @@
 //
-//  ReaderVerseKeeping.swift
+//  ReaderRowKeeping.swift
 //
 //
 //  Created by Mohamed Afifi on 2026-11-28.
@@ -13,7 +13,7 @@ import UIx
 /// such as after switching between single and side-by-side pages.
 ///
 /// Resizing the same list keeps its rows' offset, so it needs no scroll.
-private struct ReaderVerseKeepingModifier<ID: Hashable>: ViewModifier {
+private struct ReaderRowKeepingModifier<ID: Hashable>: ViewModifier {
     let itemToRestore: ID?
     let onScrollSettled: () -> Void
     let onRestored: () -> Void
@@ -49,12 +49,12 @@ extension View {
     /// Scrolls `itemToRestore` to the top when it's set, then calls `onRestored`.
     ///
     /// `onScrollSettled` runs when scrolling comes to rest, whatever moved it, to remember the reader's place.
-    func keepingReaderVerse(
+    func keepingReaderRow(
         itemToRestore: (some Hashable)?,
         onScrollSettled: @escaping () -> Void,
         onRestored: @escaping () -> Void
     ) -> some View {
-        modifier(ReaderVerseKeepingModifier(
+        modifier(ReaderRowKeepingModifier(
             itemToRestore: itemToRestore,
             onScrollSettled: onScrollSettled,
             onRestored: onRestored

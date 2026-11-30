@@ -47,21 +47,22 @@ public struct QuranIDButtonLabel: View {
 
     public var body: some View {
         let colors = colors
-        HStack(spacing: spacing) {
-            colors.mark.image
-                .resizable()
-                .scaledToFit()
-                .frame(width: markSize, height: markSize)
-
-            Text(title)
-                .font(size.font)
-                .foregroundStyle(colors.text)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                // On a phone, the mark beside the title leaves the title so narrow that its words break mid-word,
+                // so the mark goes above it. Where the title fits beside the mark on one line, as on iPad, it stays.
+                if #available(iOS 16.0, *) {
+                    ViewThatFits(in: .horizontal) {
+                        sideBySide(colors, titleFitsOneLine: true)
+                        stacked(colors)
+                    }
+                } else {
+                    stacked(colors)
+                }
+            } else {
+                sideBySide(colors, titleFitsOneLine: false)
+            }
         }
-        .padding(.leading, markInset)
-        .padding(.trailing, trailingPadding)
-        .padding(.vertical, markInset)
         .background(colors.fill, in: shape)
         .overlay {
             if let border = colors.border {
@@ -106,6 +107,7 @@ public struct QuranIDButtonLabel: View {
     private static let minimumTapHeight: CGFloat = 44
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @ScaledMetric private var markSize: CGFloat
     @ScaledMetric private var markInset: CGFloat
@@ -126,7 +128,52 @@ public struct QuranIDButtonLabel: View {
 
     /// A capsule while the title fits on one line, and a rounded rectangle with the same end radius once it wraps.
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: markSize / 2 + markInset, style: .continuous)
+        RoundedRectangle(cornerRadius: cappedMarkSize / 2 + cappedMarkInset, style: .continuous)
+    }
+
+    // The mark and the space around it stop growing at xxxLarge, leaving the title the room at accessibility sizes.
+    private var cappedMarkSize: CGFloat { min(markSize, size.maximumMetric(size.markSize)) }
+    private var cappedMarkInset: CGFloat { min(markInset, size.maximumMetric(size.markInset)) }
+    private var cappedSpacing: CGFloat { min(spacing, size.maximumMetric(size.spacing)) }
+    private var cappedTrailingPadding: CGFloat { min(trailingPadding, size.maximumMetric(size.trailingPadding)) }
+
+    private func mark(_ colors: Colors) -> some View {
+        colors.mark.image
+            .resizable()
+            .scaledToFit()
+            .frame(width: cappedMarkSize, height: cappedMarkSize)
+    }
+
+    private func titleText(_ colors: Colors) -> some View {
+        Text(title)
+            .font(size.font)
+            .foregroundStyle(colors.text)
+    }
+
+    /// `titleFitsOneLine` keeps the title on one line, so the layout doesn't fit rather than break the title.
+    private func sideBySide(_ colors: Colors, titleFitsOneLine: Bool) -> some View {
+        HStack(spacing: cappedSpacing) {
+            mark(colors)
+
+            titleText(colors)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: titleFitsOneLine, vertical: true)
+        }
+        .padding(.leading, cappedMarkInset)
+        .padding(.trailing, cappedTrailingPadding)
+        .padding(.vertical, cappedMarkInset)
+    }
+
+    private func stacked(_ colors: Colors) -> some View {
+        VStack(spacing: cappedSpacing) {
+            mark(colors)
+
+            titleText(colors)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, cappedTrailingPadding)
+        .padding(.vertical, cappedTrailingPadding / 2)
     }
 
     private var colors: Colors {
@@ -167,6 +214,21 @@ extension ButtonStyle where Self == QuranIDButtonStyle {
 }
 
 private extension QuranIDButtonLabel.Size {
+    var uiTextStyle: UIFont.TextStyle {
+        switch self {
+        case .regular: .headline
+        case .compact: .subheadline
+        }
+    }
+
+    /// `value` scaled for xxxLarge, the largest text size before the accessibility sizes.
+    func maximumMetric(_ value: CGFloat) -> CGFloat {
+        UIFontMetrics(forTextStyle: uiTextStyle).scaledValue(
+            for: value,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .extraExtraExtraLarge)
+        )
+    }
+
     var textStyle: Font.TextStyle {
         switch self {
         case .regular: .headline

@@ -332,6 +332,13 @@
     {
       "target" : {
         "containerPath" : "container:",
+        "identifier" : "QuranPagesFeatureTests",
+        "name" : "QuranPagesFeatureTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
         "identifier" : "QuranImageFeatureTests",
         "name" : "QuranImageFeatureTests"
       }

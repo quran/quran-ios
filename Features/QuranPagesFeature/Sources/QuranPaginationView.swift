@@ -17,16 +17,22 @@ public enum PagingStrategy {
 
     /// The pages this strategy shows together with `page`: the page alone, or its spread of two.
     public func visiblePages(containing page: Page, in pages: [Page]) -> [Page] {
+        guard let index = pages.firstIndex(of: page) else {
+            return [page]
+        }
+        return Array(pages[visibleIndices(at: index, count: pages.count)])
+    }
+
+    // MARK: Internal
+
+    /// The indices of the pages shown together with the page at `index`. Spreads pair pages in order from the first.
+    func visibleIndices(at index: Int, count: Int) -> Range<Int> {
         switch self {
         case .singlePage:
-            return [page]
+            return index ..< index + 1
         case .doublePage:
-            guard let index = pages.firstIndex(of: page) else {
-                return [page]
-            }
-            // Spreads pair pages in order from the first, like `QuranDoublePaginationView.doublePages`.
             let first = index - index % 2
-            return Array(pages[first ..< min(first + 2, pages.count)])
+            return first ..< min(first + 2, count)
         }
     }
 }
@@ -155,7 +161,7 @@ private struct QuranDoublePaginationView<Content: View>: View {
         Binding(
             get: {
                 let pageIndex = selection.first.flatMap { pages.firstIndex(of: $0) } ?? 0
-                return doublePages[pageIndex / 2]
+                return doublePage(at: pageIndex)
             },
             set: {
                 let newSelection = [$0.first, $0.second]
@@ -166,9 +172,13 @@ private struct QuranDoublePaginationView<Content: View>: View {
     }
 
     private var doublePages: [DoublePage] {
-        stride(from: 0, to: pages.count, by: 2).map {
-            DoublePage(first: pages[$0], second: pages[$0 + 1])
-        }
+        stride(from: 0, to: pages.count, by: 2).map(doublePage(at:))
+    }
+
+    /// The spread showing the page at `pageIndex`.
+    private func doublePage(at pageIndex: Int) -> DoublePage {
+        let spread = PagingStrategy.doublePage.visibleIndices(at: pageIndex, count: pages.count)
+        return DoublePage(first: pages[spread.lowerBound], second: pages[spread.upperBound - 1])
     }
 }
 

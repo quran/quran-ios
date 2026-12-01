@@ -13,9 +13,8 @@ import UIx
 
 /// Tells people updating from 3.0 that sync moved from iCloud to Quran ID, on the "Nightfall" sky.
 ///
-/// It looks the same whatever the app accent or appearance. One top-aligned column holds the orbit,
-/// the headline, the benefits and the sign-in actions, and scrolls when it's taller than the screen.
-/// In landscape on iPhone the orbit sits beside the column.
+/// It looks the same whatever the app accent or appearance. In landscape on iPhone the orbit sits
+/// beside the column.
 @MainActor
 struct SyncRevealView: View {
     // MARK: Internal
@@ -61,10 +60,9 @@ struct SyncRevealView: View {
     private static let minimumTapLength: CGFloat = 44
     /// The default `.padding()` length.
     private static let defaultPadding: CGFloat = 16
-    /// The most of the screen width each side margin takes, so narrow windows keep their text.
+    /// Caps each side margin's share of narrow screens.
     private static let largestSideMarginShare: CGFloat = 0.115
-    /// Viewport heights over which the stacked orbit and gaps shrink to `smallestTightening` of their
-    /// size, so short screens such as iPhone SE show the actions through Not Now without scrolling.
+    /// The orbit and gaps shrink across these heights so iPhone SE shows through Not Now unscrolled.
     private static let tighteningHeights: ClosedRange<CGFloat> = 640 ... 740
     private static let smallestTightening: CGFloat = 0.6
 
@@ -72,9 +70,9 @@ struct SyncRevealView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.layoutDirection) private var layoutDirection
 
-    // Spacing, which grows with .largeTitle so accessibility sizes give the room to the text.
+    // Spacing scales with .largeTitle so accessibility sizes give the room to the text.
     @ScaledMetric(relativeTo: .body) private var sideMargin = 44.0
-    /// The least room between the column and the top or bottom screen edge.
+    /// The least gap to the top and bottom screen edges.
     @ScaledMetric(relativeTo: .largeTitle) private var edgeMargin = 16.0
     @ScaledMetric(relativeTo: .largeTitle) private var blockSpacing = 42.0
     @ScaledMetric(relativeTo: .largeTitle) private var signInSpacing = 22.0
@@ -82,7 +80,7 @@ struct SyncRevealView: View {
     @ScaledMetric(relativeTo: .body) private var benefitTextSpacing = 3.0
     @ScaledMetric(relativeTo: .subheadline) private var chipSpacing = 6.0
     @ScaledMetric(relativeTo: .title) private var titleTopPadding = 10.0
-    /// A comfortable line length on iPad that widens with the text.
+    /// A comfortable line length on iPad.
     @ScaledMetric(relativeTo: .body) private var contentMaxWidth = 440.0
 
     // Type
@@ -102,23 +100,21 @@ struct SyncRevealView: View {
     // Controls
     @ScaledMetric(relativeTo: .subheadline) private var chipHorizontalPadding = 14.0
     @ScaledMetric(relativeTo: .subheadline) private var chipVerticalPadding = 3.0
-    /// Half the one-line chip's height, so it's a capsule that rounds off gently once it wraps.
+    /// Half the one-line height, so a wrapped chip stays gently rounded.
     @ScaledMetric(relativeTo: .subheadline) private var chipCornerRadius = 12.0
     @ScaledMetric(relativeTo: .footnote) private var notNowHorizontalPadding = 16.0
-    /// How tall Not Now looks; its tap target is at least 44.
+    /// Not Now's visual height; its tap target is at least 44.
     @ScaledMetric(relativeTo: .footnote) private var notNowHeight = 32.0
 
-    /// Whether the column is taller than its viewport, measured after the first layout so the
-    /// change flashes the scroll indicators.
+    /// Measured after the first layout, so turning true flashes the scroll indicators.
     @State private var overflows = false
 
     // MARK: Layout
 
-    /// The column at the top of the screen, with the actions in it. Spare height on tall phones opens
-    /// the top margin and the gap above the actions a little, and the rest stays below the column.
+    /// Spare height opens the top margin and the gap above the actions a little; the rest stays below.
     private func stacked(_ size: CGSize, safeArea: EdgeInsets) -> some View {
         let margin = sideMargin(screenWidth: size.width)
-        let columnWidth = min(size.width - 2 * margin, contentMaxWidth)
+        let columnWidth = max(0, min(size.width - 2 * margin, contentMaxWidth))
         // The sign-in button can use the screen width inside the default padding.
         let buttonOverhang = max(0, (size.width - 2 * Self.defaultPadding - columnWidth) / 2)
         return scrolling { viewportHeight in
@@ -140,8 +136,7 @@ struct SyncRevealView: View {
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: columnWidth)
-            // The status bar's and home indicator's insets are margin enough; where they're missing,
-            // such as the top of a folded iPhone Duo, the screen edge keeps a minimum margin.
+            // Safe-area insets are margin enough; edges without one (a folded Duo's top) get `edgeMargin`.
             .padding(.top, max(0, edgeMargin - safeArea.top))
             .padding(.bottom, max(0, edgeMargin - safeArea.bottom))
             .onSizeChange { overflows = $0.height > viewportHeight }
@@ -166,8 +161,7 @@ struct SyncRevealView: View {
         }
     }
 
-    /// Lays `content` out on the screen, where its spacers share the spare height, or scrolls it from
-    /// the top when it's taller than the screen.
+    /// Fits `content` on the screen, or scrolls it from the top when it's taller.
     private func scrolling(@ViewBuilder _ content: @escaping (CGFloat) -> some View) -> some View {
         GeometryReader { viewport in
             let height = viewport.size.height
@@ -198,8 +192,7 @@ struct SyncRevealView: View {
         return Self.smallestTightening + (1 - Self.smallestTightening) * min(1, max(0, progress))
     }
 
-    /// The design's margin, which grows with the text, within a share of narrow screens. At
-    /// accessibility sizes the text takes the room instead.
+    /// The design's margin, capped on narrow screens; accessibility sizes give the room to the text.
     private func sideMargin(screenWidth: CGFloat) -> CGFloat {
         if dynamicTypeSize.isAccessibilitySize {
             return Self.defaultPadding
@@ -234,7 +227,6 @@ struct SyncRevealView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// "Moving from iCloud to Quran ID", in a thin outline.
     private var chip: some View {
         let shape = RoundedRectangle(cornerRadius: chipCornerRadius, style: .continuous)
         return Text(l("new.sync_reveal.chip"))
@@ -246,7 +238,7 @@ struct SyncRevealView: View {
             .overlay(shape.strokeBorder(Color.white.opacity(0.25), lineWidth: 1))
     }
 
-    /// What signing in brings, as leading-aligned rows.
+    /// What signing in brings.
     private var benefits: some View {
         VStack(alignment: .leading, spacing: benefitsSpacing) {
             benefit(
@@ -265,15 +257,13 @@ struct SyncRevealView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// A small symbol leading the title, with the detail under both. The symbol is part of the title's
-    /// text, so a long title wraps under it and the detail lines up with it at every size.
+    /// The symbol is part of the title's text, so a long title wraps under it at every size.
     private func benefit(systemImage: NoorSystemImage, title: String, subtitle: String) -> some View {
         let symbol = Text(systemImage.image)
             .font(.system(size: benefitSymbolSize))
             .foregroundColor(TextColor.symbol)
         let titleText = Text(verbatim: title)
-        // Interpolated values are isolated, so the symbol and title leave the reading direction to the
-        // literal's direction mark, which puts the symbol on the leading side in either direction.
+        // Interpolations are isolated, so the literal's direction mark keeps the symbol leading.
         let headline = layoutDirection == .rightToLeft
             ? Text("\u{200F}\(symbol) \(titleText)")
             : Text("\u{200E}\(symbol) \(titleText)")
@@ -287,7 +277,7 @@ struct SyncRevealView: View {
                 .foregroundStyle(TextColor.benefitDetail)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        // Reads the title and its detail as one element, without the symbol's name.
+        // One VoiceOver element, without the symbol's name.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(subtitle)
@@ -295,8 +285,7 @@ struct SyncRevealView: View {
 
     // MARK: Actions
 
-    /// The sign-in button may reach `buttonOverhang` past each side of the column, so long titles stay
-    /// on one line while the text keeps the column's margins.
+    /// The sign-in button may reach `buttonOverhang` past each column side so long titles fit one line.
     private func actions(buttonOverhang: CGFloat = 0, spacing: CGFloat) -> some View {
         VStack(spacing: spacing) {
             Button(action: onSignIn) {
@@ -304,8 +293,7 @@ struct SyncRevealView: View {
                 QuranIDButtonLabel()
             }
             .buttonStyle(.quranID)
-            // Centers the hugging pill in the widened room; without it, a pill narrower than both overhangs
-            // clamps the padded width to zero and sits off to the leading side.
+            // Centers the pill, which otherwise clamps to zero width when narrower than both overhangs.
             .frame(maxWidth: .infinity)
             .padding(.horizontal, -buttonOverhang)
 
@@ -328,7 +316,6 @@ struct SyncRevealView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// Looks `notNowHeight` tall in the column, with a tap target of at least 44 points.
     private var notNowButton: some View {
         let tapHeight = max(Self.minimumTapLength, notNowHeight)
         return Button(action: onNotNow) {
@@ -345,7 +332,7 @@ struct SyncRevealView: View {
         .padding(.vertical, -(tapHeight - notNowHeight) / 2)
     }
 
-    /// The Quran ID caption, with "Quran.com" in gold where the translation keeps it.
+    /// "Quran.com" in gold, where the translation keeps it.
     private var quranIDCaption: AttributedString {
         var caption = AttributedString(l("quran_id.footnote"))
         if let range = caption.range(of: "Quran.com") {
@@ -366,8 +353,7 @@ struct SyncRevealView: View {
     }
 }
 
-/// A line height like the design's: `spacing` between lines, and half of it above the first line and
-/// below the last.
+/// The design's line height: `spacing` between lines and half of it above and below.
 private struct LineHeight: ViewModifier {
     let spacing: CGFloat
 

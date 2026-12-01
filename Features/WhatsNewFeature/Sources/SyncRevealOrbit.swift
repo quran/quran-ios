@@ -8,8 +8,7 @@
 import NoorUI
 import SwiftUI
 
-/// The app's gold calligraphy inside a faint ring, with the places that sync on it:
-/// iPhone on the left, iPad on the right, and Quran.com at the bottom.
+/// The app's gold calligraphy inside a faint ring, with the places that sync on it.
 ///
 /// It's fixed artwork that the screen scales as a whole; only its labels follow the text size.
 /// It's decorative: the copy beneath says the same thing, so VoiceOver skips it.
@@ -22,7 +21,6 @@ struct SyncRevealOrbit: View {
     var body: some View {
         ZStack {
             Circle()
-                // Fades in from nothing at the top, like the design.
                 .strokeBorder(
                     LinearGradient(
                         stops: [
@@ -80,7 +78,7 @@ struct SyncRevealOrbit: View {
 
     private static let ringLength: CGFloat = 154
     private static let nodeLength: CGFloat = 32
-    /// The point size that draws the symbols within the design's 16-point icon boxes.
+    /// Draws the symbols within the design's 16-point icon boxes.
     private static let symbolSize: CGFloat = 14
     /// The glyph asset pads its calligraphy, which draws about 79 × 76 at this size.
     private static let glyphLength: CGFloat = 106
@@ -99,7 +97,6 @@ struct SyncRevealOrbit: View {
     }
 
     private func node(symbol: NoorSystemImage, label: String, at place: Place) -> some View {
-        // Quran.com is gold, the devices white.
         let isQuranCom = place == .bottom
         let symbolColor = isQuranCom ? Palette.gold : Color.white.opacity(0.92)
         let strokeColor = isQuranCom ? Palette.gold.opacity(0.5) : Color.white.opacity(0.5)
@@ -131,7 +128,7 @@ struct SyncRevealOrbit: View {
     }
 }
 
-/// A small monospaced, letter-spaced label, spelled as given: "iPHONE" keeps its lowercase "i".
+/// Spelled as given, so "iPHONE" keeps its lowercase "i".
 private struct SyncRevealOrbitLabel: View {
     // MARK: Internal
 

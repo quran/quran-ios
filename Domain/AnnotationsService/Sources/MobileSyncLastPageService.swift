@@ -33,7 +33,7 @@ public struct MobileSyncLastPageService: LastPageService {
                     }
                     return $0.modifiedOn > $1.modifiedOn
                 }
-                // Sessions are per verse, so several can land on one page; keep the newest.
+                // Sessions are per verse, so keep only the newest on each page.
                 var seenPages = Set<Page>()
                 let newestPerPage = sorted.filter { seenPages.insert($0.page).inserted }
                 return Array(newestPerPage.prefix(Self.maxNumberOfLastPages))
@@ -62,7 +62,7 @@ public struct MobileSyncLastPageService: LastPageService {
 
     // MARK: Private
 
-    private static let maxNumberOfLastPages = 10
+    private nonisolated static let maxNumberOfLastPages = 10
 
     private let quranDataService: MobileSyncDataService
 

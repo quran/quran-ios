@@ -261,7 +261,7 @@ final class MobileSyncLastPageServiceTests: XCTestCase {
     func test_lastPagesDedupesPagesBeforeLimitingToTen() async throws {
         let quran = Quran.hafsMadani1405
         let pages = (1 ... 10).map { quran.pages[$0 * 10] }
-        // pages[1] has two sessions, so without dedupe it fills two of the ten rows and pushes out pages[0].
+        // pages[1] has two sessions; pages[0] must still make the ten.
         let duplicateVerse = try XCTUnwrap(pages[1].verses.dropFirst().first)
         let verses = [pages[0].firstVerse, pages[1].firstVerse, duplicateVerse] + pages.dropFirst(2).map(\.firstVerse)
         for (index, verse) in verses.enumerated() {

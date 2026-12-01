@@ -226,27 +226,57 @@ final class MobileSyncLastPageServiceTests: XCTestCase {
         await fulfillment(of: [secondObserverPublishedSecondPage], timeout: 2)
     }
 
-    func test_lastPagesUsesSessionIdentityForSessionsOnSamePage() async throws {
+    func test_lastPagesKeepsNewestSessionPerPage() async throws {
         let quran = Quran.hafsMadani1405
-        let page = quran.pages[10]
-        let verses = page.verses
-        XCTAssertGreaterThan(verses.count, 1)
-        let first = try await database.quranDataService.addReadingSession(
-            sura: verses[0].sura.suraNumber,
-            ayah: verses[0].ayah,
+        let firstVerse = try XCTUnwrap(AyahNumber(quran: quran, sura: 2, ayah: 283))
+        let otherVerse = try XCTUnwrap(AyahNumber(quran: quran, sura: 2, ayah: 286))
+        XCTAssertEqual(firstVerse.page.pageNumber, 49)
+        XCTAssertEqual(otherVerse.page, firstVerse.page)
+        let otherPage = quran.pages[10]
+        _ = try await database.quranDataService.addReadingSession(
+            sura: firstVerse.sura.suraNumber,
+            ayah: firstVerse.ayah,
             timestamp: Date(timeIntervalSince1970: 1)
         )
-        let second = try await database.quranDataService.addReadingSession(
-            sura: verses[1].sura.suraNumber,
-            ayah: verses[1].ayah,
+        let newer = try await database.quranDataService.addReadingSession(
+            sura: otherVerse.sura.suraNumber,
+            ayah: otherVerse.ayah,
+            timestamp: Date(timeIntervalSince1970: 3)
+        )
+        let other = try await database.quranDataService.addReadingSession(
+            sura: otherPage.firstVerse.sura.suraNumber,
+            ayah: otherPage.firstVerse.ayah,
             timestamp: Date(timeIntervalSince1970: 2)
         )
         var iterator = service.lastPages(quran: quran).makeAsyncIterator()
 
-        let lastPages = try await iterator.next()
+        let value = try await iterator.next()
+        let lastPages = try XCTUnwrap(value)
 
-        XCTAssertEqual(lastPages?.map(\.page), [page, page])
-        XCTAssertEqual(Set(lastPages?.map(\.id) ?? []), Set([first.id, second.id]))
+        XCTAssertEqual(lastPages.map(\.page), [firstVerse.page, otherPage])
+        XCTAssertEqual(lastPages.map(\.id), [newer.id, other.id])
+        XCTAssertEqual(lastPages.map(\.modifiedOn), [newer.lastUpdated, other.lastUpdated])
+    }
+
+    func test_lastPagesDedupesPagesBeforeLimitingToTen() async throws {
+        let quran = Quran.hafsMadani1405
+        let pages = (1 ... 10).map { quran.pages[$0 * 10] }
+        // pages[1] has two sessions, so without dedupe it fills two of the ten rows and pushes out pages[0].
+        let duplicateVerse = try XCTUnwrap(pages[1].verses.dropFirst().first)
+        let verses = [pages[0].firstVerse, pages[1].firstVerse, duplicateVerse] + pages.dropFirst(2).map(\.firstVerse)
+        for (index, verse) in verses.enumerated() {
+            _ = try await database.quranDataService.addReadingSession(
+                sura: verse.sura.suraNumber,
+                ayah: verse.ayah,
+                timestamp: Date(timeIntervalSince1970: TimeInterval(index + 1))
+            )
+        }
+        var iterator = service.lastPages(quran: quran).makeAsyncIterator()
+
+        let value = try await iterator.next()
+        let lastPages = try XCTUnwrap(value)
+
+        XCTAssertEqual(lastPages.map(\.page), Array(pages.reversed()))
     }
 
     func test_lastPagesMapsCoordinatesInRequestedQuran() async throws {

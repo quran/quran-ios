@@ -24,7 +24,7 @@ public class AppWhatsNewController {
     /// - Parameters:
     ///   - launchVersion: How this launch relates to the previous one,
     ///     captured before the launch commits the current app version.
-    ///   - appIconCatalog: The app's icons. The reveals show its default icon.
+    ///   - appIconCatalog: The app's icons. The app icon reveal shows its default icon.
     ///   - authenticationClient: Signed-in users skip the sync reveal; its Sign In signs in with it.
     public init(
         analytics: AnalyticsLibrary,
@@ -246,7 +246,6 @@ public class AppWhatsNewController {
         }
 
         let viewController = SyncRevealViewController(
-            icon: appIconCatalog.defaultOption.previewImage,
             onSignIn: { [weak self] in
                 dismiss(.signIn) { parent in
                     self?.signIn(from: parent)

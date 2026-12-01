@@ -106,9 +106,7 @@ public enum NoorSystemImage: String {
 
     // MARK: Sync reveal
 
-    case syncAcrossDevices = "arrow.triangle.2.circlepath"
-    case iCloud = "icloud"
-    case migrationArrow = "arrow.forward"
+    case study = "graduationcap"
     case iPhone = "iphone"
     case iPad = "ipad"
 
@@ -120,7 +118,6 @@ public enum NoorSystemImage: String {
     public static var delete: NoorSystemImage { .cancel }
     public static var autoTheme: NoorSystemImage { .appearance }
     public static var syncRunFailed: NoorSystemImage { .closeCircle }
-    public static var study: NoorSystemImage { .book }
     public static var website: NoorSystemImage { .translation }
 
     public var image: Image {

@@ -93,11 +93,15 @@ final class MobileSyncNoteServiceTests: XCTestCase {
         XCTAssertTrue(notes.isEmpty)
     }
 
-    func test_createNote_measuresBodyAsTheServerEscapesIt() async {
-        // 2,001 ampersands are 10,005 characters once escaped as `&amp;`.
+    func test_createNote_measuresBodyAsPlainText() async throws {
+        // The server checks the length before it encodes `&` as `&amp;`.
         await assertThrows(TextLengthLimitError(field: .noteBody, bound: .tooLong, limit: 10000)) {
-            try await service.createNote(body: String(repeating: "&", count: 2001), startAyah: ayah(1), endAyah: ayah(1))
+            try await service.createNote(body: String(repeating: "a", count: 10000) + "&", startAyah: ayah(1), endAyah: ayah(1))
         }
+
+        try await service.createNote(body: String(repeating: "&", count: 10000), startAyah: ayah(1), endAyah: ayah(1))
+        let note = try await storedNote()
+        XCTAssertEqual(note.text, String(repeating: "&", count: 10000))
     }
 
     func test_updateNote_throwsTextLengthLimitErrorAndKeepsStoredBody() async throws {

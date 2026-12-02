@@ -262,7 +262,6 @@
 
 "notes.no-data.title" = "Thêm Tô sáng Ayah...";
 "notes.no-data.text" = "Chạm và giữ vào một Ayah. Bạn có thể mở rộng lựa chọn để bao gồm nhiều Ayat, sau đó chạm vào nút Đánh dấu.";
-"notes.verses-count" = "(+%d ayat)";
 "notes.delete.alert.title" = "Xóa Tô sáng";
 "notes.delete.alert.body" = "Ghi chú liên quan cũng sẽ bị xóa.";
 "notes.icloud.alert.title" = "Đồng bộ iCloud";
@@ -843,12 +842,6 @@
 "sync.run.trigger.app-start" = "Khởi động ứng dụng";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Đăng nhập";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "Đã gửi %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "Đã nhận %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "Giữ lại %@";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Tạm dừng gửi";
 // A sync's details: it was stopped before it finished, such as by another sync.

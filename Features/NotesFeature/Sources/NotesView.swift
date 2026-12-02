@@ -254,7 +254,7 @@ private struct NotesViewUI: View {
         #endif
         let noteText = item.noteText.trimmingCharacters(in: .whitespacesAndNewlines)
         return NoteCard(
-            reference: subheadingText(for: note),
+            reference: subheadingText(for: item),
             location: "\(page.startJuz.localizedName) · \(page.localizedName)",
             quranText: quranText(item),
             noteText: noteText.isEmpty ? nil : titleText(for: noteText),
@@ -284,13 +284,14 @@ private struct NotesViewUI: View {
         return "\(noteText, highlighting: ranges)"
     }
 
-    private func subheadingText(for note: Note) -> MultipartText {
+    private func subheadingText(for item: NoteItem) -> MultipartText {
+        let note = item.note
         // A note from Quran.com can span suras; search matches any of them, so emphasize when any matches.
         let suras = Set(note.verses.map(\.sura))
         let emphasizesSura = suras.contains { !highlightRanges(in: $0.localizedName()).isEmpty }
         let ayahText: MultipartText = "\(ayah: note.startAyah, emphasizingSura: emphasizesSura)"
-        if note.verses.count > 1 {
-            return "\(ayahText) \(lFormat("notes.verses-count", note.verses.count - 1))"
+        if let additionalVersesText = item.additionalVersesText {
+            return "\(ayahText) \(additionalVersesText)"
         } else {
             return ayahText
         }

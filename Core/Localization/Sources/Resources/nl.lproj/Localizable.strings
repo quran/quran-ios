@@ -262,7 +262,6 @@
 
 "notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
 "notes.no-data.text" = "Tik op een Ayah en houd deze vast. U kunt de selectie uitbreiden om meerdere Ayat op te nemen en tik vervolgens op de bladwijzerknop.";
-"notes.verses-count" = "(+%d ayat)";
 "notes.delete.alert.title" = "Hoogtepunt verwijderen";
 "notes.delete.alert.body" = "De bijbehorende notitie zal ook worden verwijderd.";
 "notes.icloud.alert.title" = "iCloud-synchronisatie";
@@ -846,12 +845,6 @@
 "sync.run.trigger.app-start" = "App gestart";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Inloggen";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ verzonden";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ ontvangen";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ tegengehouden";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Verzenden gepauzeerd";
 // A sync's details: it was stopped before it finished, such as by another sync.

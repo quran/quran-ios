@@ -311,8 +311,6 @@
 // Metadata: Translated by ChatGPT; human review required.
 "notes.no-data.text" = "Tippen und halten Sie auf eine Ayah. Sie können die Auswahl erweitern, um mehrere Ayat einzuschließen, und dann auf die Lesezeichen-Taste tippen.";
 // Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d Verse)";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.title" = "Highlight löschen";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.body" = "Die zugehörige Notiz wird ebenfalls gelöscht.";
@@ -929,12 +927,6 @@
 "sync.run.trigger.app-start" = "App-Start";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Anmeldung";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ gesendet";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ empfangen";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ zurückgehalten";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Senden pausiert";
 // A sync's details: it was stopped before it finished, such as by another sync.

@@ -311,8 +311,6 @@
 // Metadata: Translated by ChatGPT; human review required.
 "notes.no-data.text" = "Нажмите и удерживайте Аят. Вы можете расширить выбор, чтобы включить несколько Аятов, затем нажмите на кнопку закладки.";
 // Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d аятов)";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.title" = "Удалить выделение";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.body" = "Связанная заметка также будет удалена.";
@@ -929,12 +927,6 @@
 "sync.run.trigger.app-start" = "Запуск приложения";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Вход";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "Отправлено: %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "Получено: %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "Задержано: %@";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Отправка приостановлена";
 // A sync's details: it was stopped before it finished, such as by another sync.

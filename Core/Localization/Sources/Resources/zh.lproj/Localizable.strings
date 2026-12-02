@@ -317,8 +317,6 @@
 // Metadata: Translated by ChatGPT; human review required.
 "notes.no-data.text" = "长按一节经文。您可以扩展选择以包含多个经文，然后点击书签按钮。";
 // Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "（+%d 节经文）";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.title" = "删除高亮";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.body" = "关联的笔记也将被删除。";
@@ -936,12 +934,6 @@
 "sync.run.trigger.app-start" = "应用启动";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "登录";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "已发送 %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "已接收 %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "已暂留 %@";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "已暂停发送";
 // A sync's details: it was stopped before it finished, such as by another sync.

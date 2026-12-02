@@ -311,8 +311,6 @@
 // Metadata: Translated by ChatGPT; human review required.
 "notes.no-data.text" = "Oyat ustiga bosing va ushlab turing. Tanlovni bir nechta oyatlarni o'z ichiga oladigan qilib kengaytirishingiz mumkin, keyin xatcho'p tugmasini bosing.";
 // Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d oyat)";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.title" = "Ta'kidni o'chirish";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.body" = "Bog'liq eslatma ham o'chiriladi.";
@@ -931,12 +929,6 @@
 "sync.run.trigger.app-start" = "Ilova ishga tushdi";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Kirish";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ ta yuborildi";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ ta qabul qilindi";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ ta ushlab qolindi";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Yuborish to‘xtatilgan";
 // A sync's details: it was stopped before it finished, such as by another sync.

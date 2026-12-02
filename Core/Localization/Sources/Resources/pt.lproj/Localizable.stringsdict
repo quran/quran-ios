@@ -235,5 +235,77 @@
             <string>%d versículos</string>
         </dict>
     </dict>
+    <!-- A note's ayahs in the Notes list: how many more ayahs it covers after the first. -->
+    <!-- Metadata: Translated by ChatGPT; human review required. -->
+    <key>notes.verses-count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>(+%d ayah)</string>
+            <key>other</key>
+            <string>(+%d ayats)</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it sent to Quran.com. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.sent</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d enviado</string>
+            <key>other</key>
+            <string>%d enviados</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it received from Quran.com. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.received</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d recebido</string>
+            <key>other</key>
+            <string>%d recebidos</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many items didn't sync. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.held</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@items@</string>
+        <key>items</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d retido</string>
+            <key>other</key>
+            <string>%d retidos</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

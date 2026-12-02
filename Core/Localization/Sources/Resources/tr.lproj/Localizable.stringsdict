@@ -228,5 +228,73 @@
             <string>%d âyet</string>
         </dict>
     </dict>
+    <!-- A note's ayahs in the Notes list: how many more ayahs it covers after the first. -->
+    <key>notes.verses-count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>(+%d ayet)</string>
+            <key>other</key>
+            <string>(+%d ayet)</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it sent to Quran.com. -->
+    <key>sync.run.sent</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d gönderildi</string>
+            <key>other</key>
+            <string>%d gönderildi</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it received from Quran.com. -->
+    <key>sync.run.received</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d alındı</string>
+            <key>other</key>
+            <string>%d alındı</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many items didn't sync. -->
+    <key>sync.run.held</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@items@</string>
+        <key>items</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d bekletildi</string>
+            <key>other</key>
+            <string>%d bekletildi</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

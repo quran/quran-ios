@@ -290,5 +290,90 @@
             <string>%d аятов</string>
         </dict>
     </dict>
+    <!-- A note's ayahs in the Notes list: how many more ayahs it covers after the first. -->
+    <!-- Metadata: Translated by ChatGPT; human review required. -->
+    <key>notes.verses-count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>(+%d аят)</string>
+            <key>few</key>
+            <string>(+%d аята)</string>
+            <key>many</key>
+            <string>(+%d аятов)</string>
+            <key>other</key>
+            <string>(+%d аята)</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it sent to Quran.com. -->
+    <key>sync.run.sent</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Отправлено: %d</string>
+            <key>few</key>
+            <string>Отправлено: %d</string>
+            <key>many</key>
+            <string>Отправлено: %d</string>
+            <key>other</key>
+            <string>Отправлено: %d</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it received from Quran.com. -->
+    <key>sync.run.received</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Получено: %d</string>
+            <key>few</key>
+            <string>Получено: %d</string>
+            <key>many</key>
+            <string>Получено: %d</string>
+            <key>other</key>
+            <string>Получено: %d</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many items didn't sync. -->
+    <key>sync.run.held</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@items@</string>
+        <key>items</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>Задержано: %d</string>
+            <key>few</key>
+            <string>Задержано: %d</string>
+            <key>many</key>
+            <string>Задержано: %d</string>
+            <key>other</key>
+            <string>Задержано: %d</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

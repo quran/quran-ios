@@ -343,5 +343,109 @@
             <string>%d آية</string>
         </dict>
     </dict>
+    <!-- A note's ayahs in the Notes list: how many more ayahs it covers after the first. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>notes.verses-count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>(+%d آية)</string>
+            <key>one</key>
+            <string>(+آية واحدة)</string>
+            <key>two</key>
+            <string>(+آيتان)</string>
+            <key>few</key>
+            <string>(+%d آيات)</string>
+            <key>many</key>
+            <string>(+%d آية)</string>
+            <key>other</key>
+            <string>(+%d آية)</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it sent to Quran.com. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.sent</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>أُرسل %d</string>
+            <key>one</key>
+            <string>أُرسل %d</string>
+            <key>two</key>
+            <string>أُرسل %d</string>
+            <key>few</key>
+            <string>أُرسل %d</string>
+            <key>many</key>
+            <string>أُرسل %d</string>
+            <key>other</key>
+            <string>أُرسل %d</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it received from Quran.com. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.received</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>استُلم %d</string>
+            <key>one</key>
+            <string>استُلم %d</string>
+            <key>two</key>
+            <string>استُلم %d</string>
+            <key>few</key>
+            <string>استُلم %d</string>
+            <key>many</key>
+            <string>استُلم %d</string>
+            <key>other</key>
+            <string>استُلم %d</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many items didn't sync. -->
+    <!-- Metadata: Translated by AI; human review required. -->
+    <key>sync.run.held</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@items@</string>
+        <key>items</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>zero</key>
+            <string>%d عنصر معلّق</string>
+            <key>one</key>
+            <string>عنصر واحد معلّق</string>
+            <key>two</key>
+            <string>عنصران معلّقان</string>
+            <key>few</key>
+            <string>%d عناصر معلّقة</string>
+            <key>many</key>
+            <string>%d عنصرًا معلّقًا</string>
+            <key>other</key>
+            <string>%d عنصر معلّق</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

@@ -41,23 +41,33 @@ final class NoteItemTests: XCTestCase {
     }
     #endif
 
+    func test_additionalVersesText_isNilForOneAyah() {
+        XCTAssertNil(item(note: note(ayahs: 1 ... 1)).additionalVersesText)
+    }
+
+    /// It counts the ayahs after the first, and one more ayah is singular: "(+1 ayah)", not "(+1 ayat)".
+    func test_additionalVersesText_countsTheAyahsAfterTheFirst() {
+        XCTAssertEqual(item(note: note(ayahs: 1 ... 2)).additionalVersesText, "(+1 ayah)")
+        XCTAssertEqual(item(note: note(ayahs: 1 ... 4)).additionalVersesText, "(+3 ayat)")
+    }
+
     private func item(note: Note) -> NoteItem {
         NoteItem(note: note, quranText: "Verse text")
     }
 
     #if QURAN_SYNC
-    private func note(id: String, body: String) -> Note {
+    private func note(id: String = "note", body: String = "Note body", ayahs: ClosedRange<Int> = 1 ... 1) -> Note {
         Note(
             id: id,
             text: body,
-            verses: [ayah],
+            verses: verses(ayahs),
             modifiedDate: Date()
         )
     }
     #else
-    private func note(body: String?) -> Note {
+    private func note(body: String? = nil, ayahs: ClosedRange<Int> = 1 ... 1) -> Note {
         Note(
-            verses: [ayah],
+            verses: verses(ayahs),
             modifiedDate: Date(),
             text: body,
             color: .pink
@@ -65,7 +75,8 @@ final class NoteItemTests: XCTestCase {
     }
     #endif
 
-    private var ayah: AyahNumber {
-        AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: 1)!
+    /// Al-Fatihah ayahs in `range`.
+    private func verses(_ range: ClosedRange<Int>) -> Set<AyahNumber> {
+        Set(range.map { AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: $0)! })
     }
 }

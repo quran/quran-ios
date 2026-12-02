@@ -97,7 +97,14 @@ final class SyncActivityRowsTests: XCTestCase {
         let row = SyncRunRow(makeRun(.succeeded, endedAt: 100, pushed: 3, pulled: 1))
 
         XCTAssertEqual(row.outcome, .succeeded)
-        XCTAssertEqual(row.detail, [lFormat("sync.run.sent", "3"), lFormat("sync.run.received", "1")].joined(separator: l("sync.separator")))
+        XCTAssertEqual(row.detail, [lFormat("sync.run.sent", 3), lFormat("sync.run.received", 1)].joined(separator: l("sync.separator")))
+    }
+
+    /// The counts reach the strings as numbers, so each language picks its plural form, such as French "1 envoyé".
+    func test_runDetail_countsWhatItSentReceivedAndHeld() {
+        let row = SyncRunRow(makeRun(.succeeded, endedAt: 100, pushed: 1, pulled: 2, held: 1))
+
+        XCTAssertEqual(row.detail, "Sent 1 · Received 2 · 1 held back")
     }
 
     func test_runDetail_saysUpToDate_whenNothingChanged() {
@@ -116,7 +123,7 @@ final class SyncActivityRowsTests: XCTestCase {
         let row = SyncRunRow(makeRun(.pulledOnly, endedAt: 100, pulled: 4))
 
         XCTAssertEqual(row.outcome, .partial)
-        XCTAssertEqual(row.detail, [lFormat("sync.run.received", "4"), l("sync.run.sending-paused")].joined(separator: l("sync.separator")))
+        XCTAssertEqual(row.detail, [lFormat("sync.run.received", 4), l("sync.run.sending-paused")].joined(separator: l("sync.separator")))
     }
 
     func test_runTitle_showsWhenAndWhy() {

@@ -267,7 +267,6 @@
 
 "notes.no-data.title" = "Vurgulanan ayetler kaydediliyor...";
 "notes.no-data.text" = "Ayete dokunup basılı tutun. Birden fazla ayet seçmek için parmağınızı sürükleyebilirsiniz, sonrasında tekrar Ayraç butonuna basın.";
-"notes.verses-count" = "(+%d ayet)";
 "notes.delete.alert.title" = "Vurguyu silin";
 "notes.delete.alert.body" = "İlgili not silinecek.";
 "notes.icloud.alert.title" = "iCloud Senkronizasyonu";
@@ -872,12 +871,6 @@
 "sync.run.trigger.app-start" = "Uygulama açılışı";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Oturum açma";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ gönderildi";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ alındı";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ bekletildi";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Gönderme duraklatıldı";
 // A sync's details: it was stopped before it finished, such as by another sync.

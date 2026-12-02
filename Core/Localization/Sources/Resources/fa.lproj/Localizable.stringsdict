@@ -234,5 +234,74 @@
             <string>%d آیه</string>
         </dict>
     </dict>
+    <!-- A note's ayahs in the Notes list: how many more ayahs it covers after the first. -->
+    <!-- Metadata: Translated by ChatGPT; human review required. -->
+    <key>notes.verses-count</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@ayahs@</string>
+        <key>ayahs</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>(+%d آیه)</string>
+            <key>other</key>
+            <string>(+%d آیه)</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it sent to Quran.com. -->
+    <key>sync.run.sent</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d ارسال شد</string>
+            <key>other</key>
+            <string>%d ارسال شد</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many changes it received from Quran.com. -->
+    <key>sync.run.received</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@changes@</string>
+        <key>changes</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d دریافت شد</string>
+            <key>other</key>
+            <string>%d دریافت شد</string>
+        </dict>
+    </dict>
+    <!-- A sync's details: how many items didn't sync. -->
+    <key>sync.run.held</key>
+    <dict>
+        <key>NSStringLocalizedFormatKey</key>
+        <string>%#@items@</string>
+        <key>items</key>
+        <dict>
+            <key>NSStringFormatSpecTypeKey</key>
+            <string>NSStringPluralRuleType</string>
+            <key>NSStringFormatValueTypeKey</key>
+            <string>d</string>
+            <key>one</key>
+            <string>%d نگه داشته شد</string>
+            <key>other</key>
+            <string>%d نگه داشته شد</string>
+        </dict>
+    </dict>
 </dict>
 </plist>

@@ -309,7 +309,6 @@
 
 "notes.no-data.title" = "إضافة آيات مرجعية...";
 "notes.no-data.text" = "اضغط مع الاستمرار على الآيات. يمكنك تمديد التحديد ليشمل عدة آيات ، ثم اضغط على زر الإشارة المرجعية.";
-"notes.verses-count" = "(+%d آيات)";
 "notes.new" = "ملاحظة جديدة";
 "notes.delete.alert.title" = "حذف الإشارة المرجعية";
 "notes.delete.alert.body" = "سيتم حذف الملاحظة أيضًا.";
@@ -661,12 +660,6 @@
 "sync.run.trigger.app-start" = "بدء التطبيق";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "تسجيل الدخول";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "أُرسل %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "استُلم %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ معلّقة";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "الإرسال متوقف مؤقتًا";
 // A sync's details: it was stopped before it finished, such as by another sync.

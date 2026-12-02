@@ -312,8 +312,6 @@
 // Metadata: Translated by ChatGPT; human review required.
 "notes.no-data.text" = "بىر ئايەتكە بېسىپ تۇتۇڭ. بىرنەچچە ئايەتنى ئۆز ئىچىگە ئالىدىغان قىلىپ تاللاشنى كېڭەيتەلەيسىز، ئاندىن خەتكۈچ توپچىسىنى بېسىڭ.";
 // Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d ئايەت)";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.title" = "ئەڭ ياخشىسىنى ئۆچۈرۈش";
 // Metadata: Translated by ChatGPT; human review required.
 "notes.delete.alert.body" = "مۇناسىۋەتلىك ئىزاھاتمۇ ئۆچۈرۈلىدۇ.";
@@ -933,12 +931,6 @@
 "sync.run.trigger.app-start" = "ئەپ قوزغىلىشى";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "كىرىش";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ يوللاندى";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ تاپشۇرۇۋېلىندى";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ توختىتىپ قويۇلدى";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "يوللاش ۋاقىتلىق توختىدى";
 // A sync's details: it was stopped before it finished, such as by another sync.

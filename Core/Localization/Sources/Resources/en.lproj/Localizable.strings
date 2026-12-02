@@ -329,7 +329,6 @@
 
 "notes.no-data.title" = "Adding Ayah Highlights...";
 "notes.no-data.text" = "Tap and hold on an Ayah. You can extend the selection to include multiple Ayat, then tap the Bookmark button.";
-"notes.verses-count" = "(+%d ayat)";
 "notes.new" = "New Note";
 "notes.delete.alert.title" = "Delete Highlight";
 "notes.delete.alert.body" = "The associated note will also be deleted.";
@@ -666,12 +665,6 @@
 "sync.run.trigger.app-start" = "App start";
 // What started a sync: the user signed in.
 "sync.run.trigger.sign-in" = "Sign-in";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "Sent %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "Received %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ held back";
 // A sync's details: it received changes but didn't send this device's changes.
 "sync.run.sending-paused" = "Sending paused";
 // A sync's details: it was stopped before it finished, such as by another sync.

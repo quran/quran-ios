@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import Localization
 import QuranAnnotations
 import QuranText
 
@@ -28,6 +29,12 @@ struct NoteItem: Equatable, Identifiable {
         #else
         note.text ?? ""
         #endif
+    }
+
+    /// The ayahs after the first, such as "(+2 ayat)", or nil for a note on one ayah.
+    var additionalVersesText: String? {
+        let additional = note.verses.count - 1
+        return additional > 0 ? lFormat("notes.verses-count", additional) : nil
     }
 }
 

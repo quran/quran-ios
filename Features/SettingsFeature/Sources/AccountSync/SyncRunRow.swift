@@ -60,13 +60,13 @@ struct SyncRunRow: Identifiable, Equatable {
             break
         }
         if run.pushed > 0 {
-            parts.append(lFormat("sync.run.sent", NumberFormatter.shared.format(run.pushed)))
+            parts.append(lFormat("sync.run.sent", run.pushed))
         }
         if run.pulled > 0 {
-            parts.append(lFormat("sync.run.received", NumberFormatter.shared.format(run.pulled)))
+            parts.append(lFormat("sync.run.received", run.pulled))
         }
         if run.held > 0 {
-            parts.append(lFormat("sync.run.held", NumberFormatter.shared.format(run.held)))
+            parts.append(lFormat("sync.run.held", run.held))
         }
         switch run.result {
         case .pulledOnly:

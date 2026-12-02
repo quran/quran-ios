@@ -14,7 +14,7 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         guard #available(iOS 17.0, *) else { return }
         let row = ReadingBookmarkMenuRow(
             item: .init(slot: .orange, name: nil, placement: .ayah(Quran.hafsMadani1405.suras[59].verses[12])),
-            target: .page(Quran.hafsMadani1405.pages[1]),
+            currentPlacements: [.page(Quran.hafsMadani1405.pages[1])],
             isFirstRun: false,
             name: .constant(""),
             isEnabled: true,
@@ -96,7 +96,7 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
             draftNames: .constant([:]),
             editMode: .constant(.inactive),
             items: items,
-            target: .page(page),
+            currentPlacements: [.page(page)],
             isFirstRun: isFirstRun,
             isEnabled: true,
             start: {},

@@ -460,9 +460,10 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
 
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect) {
         logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
+        // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
         let viewController = deps.readingBookmarkMenuBuilder.build(
             page: page,
-            pages: visiblePages
+            pages: [page]
         )
         presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
     }

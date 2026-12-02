@@ -24,7 +24,7 @@ struct ReadingBookmarkMenuView: View {
             draftNames: $viewModel.draftNames,
             editMode: viewModel.editModeBinding,
             items: viewModel.items,
-            target: viewModel.target.placement,
+            currentPlacements: viewModel.target.currentPlacements,
             isFirstRun: viewModel.isFirstRun,
             isEnabled: !viewModel.isMutating,
             start: { await viewModel.start() },
@@ -54,7 +54,7 @@ struct ReadingBookmarkMenuContent: View {
     @Binding var editMode: EditMode
 
     let items: [ReadingBookmarkMenuViewModel.Item]
-    let target: PlacedReadingBookmark.Placement
+    let currentPlacements: [PlacedReadingBookmark.Placement]
     let isFirstRun: Bool
     let isEnabled: Bool
     let start: AsyncAction
@@ -78,7 +78,7 @@ struct ReadingBookmarkMenuContent: View {
                     ForEach(items) { item in
                         ReadingBookmarkMenuRow(
                             item: item,
-                            target: target,
+                            currentPlacements: currentPlacements,
                             isFirstRun: isFirstRun,
                             name: Binding(
                                 get: { draftNames[item.slot] ?? item.name ?? "" },
@@ -175,7 +175,7 @@ struct ReadingBookmarkMenuContent: View {
                 placement: .unplaced
             ),
         ],
-        target: .page(Quran.hafsMadani1405.pages[0]),
+        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: false,
         isEnabled: true,
         start: {},
@@ -190,7 +190,7 @@ struct ReadingBookmarkMenuContent: View {
         draftNames: .constant([:]),
         editMode: .constant(.inactive),
         items: ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, placement: .unplaced) },
-        target: .page(Quran.hafsMadani1405.pages[0]),
+        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: true,
         isEnabled: true,
         start: {},

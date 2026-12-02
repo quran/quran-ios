@@ -21,7 +21,8 @@ struct ReadingBookmarkMenuRow: View {
     }
 
     let item: ReadingBookmarkMenuViewModel.Item
-    let target: PlacedReadingBookmark.Placement
+    /// The placements that count as "here", like both pages of an iPad spread.
+    let currentPlacements: [PlacedReadingBookmark.Placement]
     let isFirstRun: Bool
     @Binding var name: String
     let isEnabled: Bool
@@ -41,9 +42,9 @@ struct ReadingBookmarkMenuRow: View {
         case .unplaced:
             .setHere
         case .ayah(let ayah):
-            target == .ayah(ayah) ? .remove : .moveHere
+            currentPlacements.contains(.ayah(ayah)) ? .remove : .moveHere
         case .page(let page):
-            target == .page(page) ? .remove : .moveHere
+            currentPlacements.contains(.page(page)) ? .remove : .moveHere
         }
     }
 
@@ -198,7 +199,7 @@ struct ReadingBookmarkMenuRow: View {
             name: nil,
             placement: .page(Quran.hafsMadani1405.pages[0])
         ),
-        target: .page(Quran.hafsMadani1405.pages[0]),
+        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: false,
         name: .constant(""),
         isEnabled: true,

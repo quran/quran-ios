@@ -18,15 +18,27 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     }
 
     enum Target {
+        /// A page the menu saves to, and every page on screen with it, like both pages of an iPad spread.
         case pages(Page, [Page])
         case ayah(AyahNumber)
 
+        /// Where the menu saves a new bookmark, or moves one that's elsewhere.
         var placement: PlacedReadingBookmark.Placement {
             switch self {
             case .pages(let page, _):
                 .page(page)
             case .ayah(let ayah):
                 .ayah(ayah)
+            }
+        }
+
+        /// The placements that count as "here": a bookmark on any of them is saved here, not moved.
+        var currentPlacements: [PlacedReadingBookmark.Placement] {
+            switch self {
+            case .pages(let page, let pages):
+                ([page] + pages.filter { $0 != page }).map(PlacedReadingBookmark.Placement.page)
+            case .ayah(let ayah):
+                [.ayah(ayah)]
             }
         }
 
@@ -158,7 +170,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
         do {
             let previousBookmark = bookmark(in: slot).flatMap(PlacedReadingBookmark.init)
-            if let bookmark = previousBookmark, bookmark.placement == placement {
+            if let bookmark = previousBookmark, target.currentPlacements.contains(bookmark.placement) {
                 let clearedBookmark = try await service.clearReadingBookmark(in: slot)
                 storedBookmarks.removeAll { $0.slot == slot }
                 storedBookmarks.append(clearedBookmark)

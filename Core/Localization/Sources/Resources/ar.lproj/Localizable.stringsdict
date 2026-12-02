@@ -211,17 +211,17 @@
             <key>NSStringFormatValueTypeKey</key>
             <string>d</string>
             <key>zero</key>
-            <string>%d تغيير ما زال بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>%d تغيير ما زال بانتظار المزامنة مع Quran.com.</string>
             <key>one</key>
-            <string>تغيير واحد ما زال بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>تغيير واحد ما زال بانتظار المزامنة مع Quran.com.</string>
             <key>two</key>
-            <string>تغييران ما زالا بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>تغييران ما زالا بانتظار المزامنة مع Quran.com.</string>
             <key>few</key>
-            <string>%d تغييرات ما زالت بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>%d تغييرات ما زالت بانتظار المزامنة مع Quran.com.</string>
             <key>many</key>
-            <string>%d تغييرًا ما زال بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>%d تغييرًا ما زال بانتظار المزامنة مع Quran.com.</string>
             <key>other</key>
-            <string>%d تغيير ما زال بانتظار المزامنة مع قرآن.كوم.</string>
+            <string>%d تغيير ما زال بانتظار المزامنة مع Quran.com.</string>
         </dict>
     </dict>
     <!-- Sign-out warning: how many items don't sync until the user fixes them, which signing out loses. -->

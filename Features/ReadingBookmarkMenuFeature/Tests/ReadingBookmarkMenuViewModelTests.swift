@@ -283,6 +283,40 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
     }
 
+    func test_spreadTarget_selectSlotOnOtherVisiblePage_removesItInsteadOfMoving() async throws {
+        let firstPage = Quran.hafsMadani1405.pages[298]
+        let secondPage = Quran.hafsMadani1405.pages[299]
+        try await service.addReadingBookmark(at: .page(secondPage), slot: .orange)
+        let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
+        let startTask = await start(sut)
+        defer { startTask.cancel() }
+
+        XCTAssertEqual(sut.target.currentPlacements, [.page(firstPage), .page(secondPage)])
+
+        let toast = await sut.select(.orange)
+        let storedBookmark = try await storedBookmark(in: .orange)
+
+        XCTAssertEqual(storedBookmark?.placement, .unplaced)
+        XCTAssertEqual(
+            toast?.message.accessibilityText,
+            lFormat("ayah.menu.reading-bookmark.removed", "Al-Kahf, Page 300")
+        )
+    }
+
+    func test_spreadTarget_selectSlotPlacedElsewhere_movesItToTargetPage() async throws {
+        let firstPage = Quran.hafsMadani1405.pages[298]
+        let secondPage = Quran.hafsMadani1405.pages[299]
+        try await service.addReadingBookmark(at: .page(Quran.hafsMadani1405.pages[10]), slot: .orange)
+        let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
+        let startTask = await start(sut)
+        defer { startTask.cancel() }
+
+        _ = await sut.select(.orange)
+        let storedBookmark = try await storedBookmark(in: .orange)
+
+        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
+    }
+
     func test_selectUnsetSlotAtPageTarget_toastNamesPageWithItsFirstSura() async {
         let page = Quran.hafsMadani1405.pages[199]
         let sut = makeSUT(target: .pages(page, [page]))

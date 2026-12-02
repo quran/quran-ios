@@ -35,21 +35,20 @@ public enum QuranPageChromeStyle {
         return pageColorScheme == .dark ? palette.capped(atLuminanceOf: UIColor(text)) : palette
     }
 
-    /// Dark palettes have no marker fill, so the ring and digits sit straight on the inverted page.
     public func palette(for colorScheme: ColorScheme) -> QuranPageChromePalette {
         switch (self, colorScheme) {
         case (.blue, .dark):
-            QuranPageChromePalette(header: 0x73AFFA, markerRing: 0x73AFFA, markerFill: nil, markerText: 0x93C5FD)
+            QuranPageChromePalette(header: 0x73AFFA, markerRing: 0x73AFFA, markerText: 0x93C5FD)
         case (.blue, _):
-            QuranPageChromePalette(header: 0x2563EB, markerRing: 0x2563EB, markerFill: 0xEFF6FF, markerText: 0x1D4ED8)
+            QuranPageChromePalette(header: 0x2563EB, markerRing: 0x2563EB, markerText: 0x1D4ED8)
         case (.green, .dark):
-            QuranPageChromePalette(header: 0x10B981, markerRing: 0x10B981, markerFill: nil, markerText: 0x34D399)
+            QuranPageChromePalette(header: 0x10B981, markerRing: 0x10B981, markerText: 0x34D399)
         case (.green, _):
-            QuranPageChromePalette(header: 0x047857, markerRing: 0x047857, markerFill: 0xECFDF5, markerText: 0x047857)
+            QuranPageChromePalette(header: 0x047857, markerRing: 0x047857, markerText: 0x047857)
         case (.bronze, .dark):
-            QuranPageChromePalette(header: 0xD6A85C, markerRing: 0xD6A85C, markerFill: nil, markerText: 0xEBC98A)
+            QuranPageChromePalette(header: 0xD6A85C, markerRing: 0xD6A85C, markerText: 0xEBC98A)
         case (.bronze, _):
-            QuranPageChromePalette(header: 0x8B5E1A, markerRing: 0x8B5E1A, markerFill: 0xFBF3E4, markerText: 0x7A5214)
+            QuranPageChromePalette(header: 0x8B5E1A, markerRing: 0x8B5E1A, markerText: 0x7A5214)
         }
     }
 }
@@ -57,19 +56,17 @@ public enum QuranPageChromeStyle {
 public struct QuranPageChromePalette {
     // MARK: Lifecycle
 
-    init(header: Int, markerRing: Int, markerFill: Int?, markerText: Int) {
+    init(header: Int, markerRing: Int, markerText: Int) {
         self.init(
             header: UIColor(rgb: header),
             markerRing: UIColor(rgb: markerRing),
-            markerFill: markerFill.map(UIColor.init(rgb:)) ?? .clear,
             markerText: UIColor(rgb: markerText)
         )
     }
 
-    private init(header: UIColor, markerRing: UIColor, markerFill: UIColor, markerText: UIColor) {
+    private init(header: UIColor, markerRing: UIColor, markerText: UIColor) {
         headerColor = header
         markerRingColor = markerRing
-        markerFillColor = markerFill
         markerTextColor = markerText
     }
 
@@ -77,7 +74,6 @@ public struct QuranPageChromePalette {
 
     public var header: Color { Color(uiColor: headerColor) }
     public var markerRing: Color { Color(uiColor: markerRingColor) }
-    public var markerFill: Color { Color(uiColor: markerFillColor) }
     public var markerText: Color { Color(uiColor: markerTextColor) }
 
     // MARK: Internal
@@ -86,7 +82,6 @@ public struct QuranPageChromePalette {
         QuranPageChromePalette(
             header: headerColor.capped(atLuminanceOf: text),
             markerRing: markerRingColor.capped(atLuminanceOf: text),
-            markerFill: markerFillColor,
             markerText: markerTextColor.capped(atLuminanceOf: text)
         )
     }
@@ -95,7 +90,6 @@ public struct QuranPageChromePalette {
 
     private let headerColor: UIColor
     private let markerRingColor: UIColor
-    private let markerFillColor: UIColor
     private let markerTextColor: UIColor
 }
 

@@ -30,6 +30,11 @@ final class HomeViewController: UIHostingController<HomeView> {
 
     // MARK: Internal
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateLargeTitleDisplayMode()
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         viewModel.setListVisible(true)
@@ -49,6 +54,20 @@ final class HomeViewController: UIHostingController<HomeView> {
     private func initialize() {
         configureSegmentedControl()
         configureNavigationBarButtons()
+        if #available(iOS 27.1, *) {
+            registerForTraitChanges(
+                UITraitCollection.systemTraitsAffectingVerticalBarEdge
+            ) { (self: Self, _: UITraitCollection) in
+                self.updateLargeTitleDisplayMode()
+            }
+        }
+    }
+
+    /// With a vertical bar, like iPhone Duo's folded screen, the segmented control and the large title share a strip that
+    /// scrolls with the list, and going back to Home from a scrolled screen makes UIKit resize it forever. The segmented
+    /// control already names the list, so drop the large title there. Choose Mushaf inherits this mode.
+    private func updateLargeTitleDisplayMode() {
+        navigationItem.largeTitleDisplayMode = traitCollection.hasVerticalBar ? .never : .automatic
     }
 
     private func configureSegmentedControl() {

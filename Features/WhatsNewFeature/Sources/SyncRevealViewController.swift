@@ -13,8 +13,8 @@ import UIKit
 final class SyncRevealViewController: UIHostingController<SyncRevealView> {
     // MARK: Lifecycle
 
-    init(icon: Image, onSignIn: @escaping () -> Void, onNotNow: @escaping () -> Void) {
-        super.init(rootView: SyncRevealView(icon: icon, onSignIn: onSignIn, onNotNow: onNotNow))
+    init(onSignIn: @escaping () -> Void, onNotNow: @escaping () -> Void) {
+        super.init(rootView: SyncRevealView(onSignIn: onSignIn, onNotNow: onNotNow))
         modalPresentationStyle = .fullScreen
         modalTransitionStyle = .crossDissolve
         isModalInPresentation = true

@@ -992,28 +992,26 @@
 "sync.nudge.subtitle" = "ئۇنى Quran.com ۋە بارلىق ئۈسكۈنىلىرىڭىزدە كۆرۈش ئۈچۈن كىرىڭ.";
 // Sign-in reminder toast button that starts signing in to Quran.com.
 "sync.nudge.sign-in" = "كىرىش";
-// What's New sync reveal chip, before an arrow and "Quran.com": sync is moving from iCloud to Quran.com. Keep "iCloud" in English.
-"new.sync_reveal.chip.from_icloud" = "iCloud دىن يۆتكىلىش";
-// How VoiceOver reads the What's New sync reveal chip. Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.chip.accessibility" = "iCloud دىن Quran.com غا يۆتكىلىش";
+// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
+"new.sync_reveal.chip" = "iCloud دىن Quran ID غا يۆتكىلىش";
 // What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
 "new.sync_reveal.title" = "قۇرئانىڭىز ھەمىشە ئۇلىنىشتا";
-// What's New sync reveal benefit title, after a sync icon: the user's reading place follows them on every device.
+// What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
 "new.sync_reveal.every_device.title" = "ھەر بىر ئۈسكۈنىدە ئوقۇغان يېرىڭىز";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "خەتكۈچ، ئىزاھات ۋە ئوقۇش ئىلگىرىلىشىڭىز iCloud دىن Quran.com غا يۆتكىلىدۇ.";
-// What's New sync reveal benefit title, after a book icon: study more on Quran.com without losing the reading place.
-"new.sync_reveal.go_deeper.title" = "ئورنىڭىزنى يوقاتماي چوڭقۇرلاپ ئوقۇڭ";
-// What's New sync reveal benefit detail under "Go deeper without losing your place": Quran.com opens tafsir, reflections and lessons at the ayah the user stopped on. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "Quran.com دىكى تەپسىر، تەپەككۇر ۋە دەرسلەر، توختىغان ئايىتىڭىزدە.";
+// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
+"new.sync_reveal.every_device.subtitle" = "خەتكۈچ، ئىزاھات ۋە ئوقۇش ئىلگىرىلىشىڭىزنى iPhone، iPad ۋە Quran.com دا كۆرۈڭ";
+// What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
+"new.sync_reveal.go_deeper.title" = "ئوقۇشتىن چۈشىنىشكىچە";
+// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
+"new.sync_reveal.go_deeper.subtitle" = "ئوخشاش ئايەتنى Quran.com دا ئېچىپ، تەپسىرى، تەپەككۇر، دەرسلەر ۋە باشقىلىرىنى ئوقۇڭ";
 // What's New sync reveal button that closes it without signing in.
 "new.sync_reveal.not_now" = "ھازىر ئەمەس";
-// What's New sync reveal footnote on iPhone.
-"new.sync_reveal.footnote.iphone" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ iPhone دا قالىدۇ.";
-// What's New sync reveal footnote on iPad.
-"new.sync_reveal.footnote.ipad" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ iPad تا قالىدۇ.";
-// What's New sync reveal footnote on Mac.
-"new.sync_reveal.footnote.mac" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ Mac تا قالىدۇ.";
+// What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
+"new.sync_reveal.footnote.iphone" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ iPhone دا قالىدۇ";
+// What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
+"new.sync_reveal.footnote.ipad" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ iPad تا قالىدۇ";
+// What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
+"new.sync_reveal.footnote.mac" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ Mac تا قالىدۇ";
 // Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
 "quran_id.sign_in" = "Quran ID بىلەن كىرىش";
 // Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
@@ -1021,4 +1019,4 @@
 // Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
 "quran_id.entry.subtitle" = "قۇرئان ئەپى، Quran.com ۋە باشقا ئۇلانغان ئەپلەردىكى سەپىرىڭىزنى ماسقەدەملەڭ.";
 // Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات.";
+"quran_id.footnote" = "Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات";

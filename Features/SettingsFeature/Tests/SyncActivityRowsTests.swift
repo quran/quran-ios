@@ -100,11 +100,12 @@ final class SyncActivityRowsTests: XCTestCase {
         XCTAssertEqual(row.detail, [lFormat("sync.run.sent", 3), lFormat("sync.run.received", 1)].joined(separator: l("sync.separator")))
     }
 
-    /// The counts reach the strings as numbers, so each language picks its plural form, such as French "1 envoyé".
+    /// The counts, including the held one, reach the strings as numbers, so each language picks its plural form.
     func test_runDetail_countsWhatItSentReceivedAndHeld() {
         let row = SyncRunRow(makeRun(.succeeded, endedAt: 100, pushed: 1, pulled: 2, held: 1))
 
-        XCTAssertEqual(row.detail, "Sent 1 · Received 2 · 1 held back")
+        let parts = [lFormat("sync.run.sent", 1), lFormat("sync.run.received", 2), lFormat("sync.run.held", 1)]
+        XCTAssertEqual(row.detail, parts.joined(separator: l("sync.separator")))
     }
 
     func test_runDetail_saysUpToDate_whenNothingChanged() {

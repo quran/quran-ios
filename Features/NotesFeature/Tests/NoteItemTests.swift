@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Localization
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -45,10 +46,10 @@ final class NoteItemTests: XCTestCase {
         XCTAssertNil(item(note: note(ayahs: 1 ... 1)).additionalVersesText)
     }
 
-    /// It counts the ayahs after the first, and one more ayah is singular: "(+1 ayah)", not "(+1 ayat)".
+    /// The count reaches the plural string as a number, so each language picks its form.
     func test_additionalVersesText_countsTheAyahsAfterTheFirst() {
-        XCTAssertEqual(item(note: note(ayahs: 1 ... 2)).additionalVersesText, "(+1 ayah)")
-        XCTAssertEqual(item(note: note(ayahs: 1 ... 4)).additionalVersesText, "(+3 ayat)")
+        XCTAssertEqual(item(note: note(ayahs: 1 ... 2)).additionalVersesText, lFormat("notes.verses-count", 1))
+        XCTAssertEqual(item(note: note(ayahs: 1 ... 4)).additionalVersesText, lFormat("notes.verses-count", 3))
     }
 
     private func item(note: Note) -> NoteItem {

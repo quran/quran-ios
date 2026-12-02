@@ -30,6 +30,11 @@ final class HomeViewController: UIHostingController<HomeView> {
 
     // MARK: Internal
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateLargeTitleDisplayMode()
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         viewModel.setListVisible(true)
@@ -49,6 +54,18 @@ final class HomeViewController: UIHostingController<HomeView> {
     private func initialize() {
         configureSegmentedControl()
         configureNavigationBarButtons()
+        if #available(iOS 27.1, *) {
+            registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _: UITraitCollection) in
+                self.updateLargeTitleDisplayMode()
+            }
+        }
+    }
+
+    /// In a vertical bar, like iPhone Duo's folded screen, the segmented control and the large title share one strip
+    /// that scrolls away with the list. Going back to Home from a scrolled screen then makes UIKit resize that strip
+    /// forever, so the app hangs. The segmented control already names the list there, so drop the large title.
+    private func updateLargeTitleDisplayMode() {
+        navigationItem.largeTitleDisplayMode = traitCollection.hasVerticalBar ? .never : .automatic
     }
 
     private func configureSegmentedControl() {

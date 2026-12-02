@@ -17,10 +17,6 @@ public struct AyahNumberView: View {
 
     public var body: some View {
         ZStack {
-            Circle()
-                .fill(palette.markerFill)
-                .padding(5)
-
             ayahRing
                 .foregroundColor(palette.markerRing)
 

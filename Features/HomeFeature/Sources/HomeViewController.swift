@@ -55,15 +55,17 @@ final class HomeViewController: UIHostingController<HomeView> {
         configureSegmentedControl()
         configureNavigationBarButtons()
         if #available(iOS 27.1, *) {
-            registerForTraitChanges(UITraitCollection.systemTraitsAffectingVerticalBarEdge) { (self: Self, _: UITraitCollection) in
+            registerForTraitChanges(
+                UITraitCollection.systemTraitsAffectingVerticalBarEdge
+            ) { (self: Self, _: UITraitCollection) in
                 self.updateLargeTitleDisplayMode()
             }
         }
     }
 
-    /// In a vertical bar, like iPhone Duo's folded screen, the segmented control and the large title share one strip
-    /// that scrolls away with the list. Going back to Home from a scrolled screen then makes UIKit resize that strip
-    /// forever, so the app hangs. The segmented control already names the list there, so drop the large title.
+    /// With a vertical bar, like iPhone Duo's folded screen, the segmented control and the large title share a strip that
+    /// scrolls with the list, and going back to Home from a scrolled screen makes UIKit resize it forever. The segmented
+    /// control already names the list, so drop the large title there. Choose Mushaf inherits this mode.
     private func updateLargeTitleDisplayMode() {
         navigationItem.largeTitleDisplayMode = traitCollection.hasVerticalBar ? .never : .automatic
     }

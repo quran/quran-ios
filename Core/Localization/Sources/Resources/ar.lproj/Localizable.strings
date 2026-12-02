@@ -20,12 +20,12 @@
 
 "error.dialog.title" = "خطأ";
 "error.message.connection_lost" = "فقد الإتصال بشبكة الإنترنت. من فضلك تحرك إلى مكان به إشارة أفضل.";
-"error.message.international_roaming_off" = "لا يسمح باستخدام التجوال الدولي. من فضلك قم بتغيير إعدادات خدمة التجوال الدولي، أو إتصل بالإنترنت عن طريق Wi-Fi.";
-"error.message.not_connected_to_internet" = "لا يوجد إتصال بشبكة الإنترنت. من فضلك قم بتشغيل Wi-Fi، أو السماح باتصال البيانات الخلوية.";
+"error.message.international_roaming_off" = "لا يسمح باستخدام التجوال الدولي. من فضلك قم بتغيير إعدادات خدمة التجوال الدولي، أو إتصل بالإنترنت عن طريق واي فاي.";
+"error.message.not_connected_to_internet" = "لا يوجد إتصال بشبكة الإنترنت. من فضلك قم بتشغيل واي فاي، أو السماح باتصال البيانات الخلوية.";
 "error.message.general" = "عفوا. حدث خطأ، حاول مرة اخرى.";
 "error.message.no_disk_space" = "لا توجد مساحة كافيه في ذاكرة الهاتف لحفظ التنزيلات.";
 "error.storage-full.title" = "لا توجد مساحة تخزين كافية";
-"error.storage-full.message" = "لا يمكن لتطبيق القرآن فتح الإشارات المرجعية والملاحظات لأن مساحة التخزين في جهازك ممتلئة. أفرغ بعض المساحة، ثم أعد المحاولة.";
+"error.storage-full.message" = "لا يمكن لتطبيق قرآن فتح الإشارات المرجعية والملاحظات لأن مساحة التخزين في جهازك ممتلئة. أفرغ بعض المساحة، ثم أعد المحاولة.";
 
 // MARK: - Quran
 
@@ -149,7 +149,7 @@
 "theme.light" = "فاتح";
 "theme.dark" = "داكن";
 "theme.match_device" = "مطابقة الجهاز";
-"theme.auto.message" = "سوف يلتزم تطبيق القرآن بإعداد مظهر iPhone الخاص بك";
+"theme.auto.message" = "سوف يلتزم تطبيق قرآن بإعداد مظهر جهاز آيفون الخاص بك";
 "theme.appearance" = "المظهر";
 // Heading for the reading theme choices.
 "theme.styles" = "السمات";
@@ -204,7 +204,7 @@
 
 // MARK: - Audio
 
-"audio.playing.action.modify" = "تغير";
+"audio.playing.action.modify" = "عدّل";
 // Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
 "audio.playing.toast" = "تشغيل %@";
 // Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
@@ -320,8 +320,8 @@
 "notes.editor.discard.confirm" = "تجاهل";
 "notes.editor.discard.keep-editing" = "متابعة التعديل";
 "notes.editor.note-divider" = "ملاحظتك";
-"notes.icloud.alert.title" = "مزامنة iCloud";
-"notes.icloud.alert.body" = "يستخدم التطبيق iCloud لمزامنة الإشارات المرجعية والملاحظات عبر أجهزتك. يمكنك تعطيله من جهازك من خلال إعدادات iCloud.";
+"notes.icloud.alert.title" = "مزامنة آي كلاود";
+"notes.icloud.alert.body" = "يستخدم التطبيق آي كلاود لمزامنة الإشارات المرجعية والملاحظات عبر أجهزتك. يمكنك تعطيله من جهازك من خلال إعدادات آي كلاود.";
 "notes.search.placeholder.text" = "ابحث في ملاحظاتك";
 "notes.search.no-results.title" = "لا توجد ملاحظات تطابق \"%@\"";
 "notes.search.no-results.text" = "جرب كلمة مختلفة من ملاحظة قمت بحفظها أو اسم سورة.";
@@ -431,7 +431,7 @@
 
 // New app icon
 "new.app_icon.title" = "أيقونتنا الجديدة هنا";
-"new.app_icon.body" = "يحمل تطبيق القرآن الآن العلامة المشتركة لعائلة من الأدوات المبنية حول كلام الله. علاماتك المرجعية وملاحظاتك وتقدّمك في مكانها كما تركتها تمامًا.";
+"new.app_icon.body" = "يحمل تطبيق قرآن الآن العلامة المشتركة لعائلة من الأدوات المبنية حول كلام الله. علاماتك المرجعية وملاحظاتك وتقدّمك في مكانها كما تركتها تمامًا.";
 "new.app_icon.choose_another" = "اختر أيقونة أخرى";
 
 // Reading layouts
@@ -710,15 +710,15 @@
 // Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
 "sync.nudge.subtitle" = "سجّل الدخول لتجدها على Quran.com وجميع أجهزتك.";
 // Sign-in reminder toast button that starts signing in to Quran.com.
-"sync.nudge.sign-in" = "تسجيل الدخول";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
-"new.sync_reveal.chip" = "الانتقال من iCloud إلى Quran ID";
+"sync.nudge.sign-in" = "سجّل الدخول";
+// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Write "iCloud" and "Quran ID" in Arabic script: آي كلاود، حساب قرآن.
+"new.sync_reveal.chip" = "الانتقال من آي كلاود إلى حساب قرآن";
 // What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
 "new.sync_reveal.title" = "مصحفك متّصل بكل أجهزتك";
 // What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
 "new.sync_reveal.every_device.title" = "موضع قراءتك على كل أجهزتك";
 // What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "اطّلع على علاماتك المرجعية وملاحظاتك وتقدّم قراءتك على iPhone وiPad وQuran.com";
+"new.sync_reveal.every_device.subtitle" = "اطّلع على علاماتك المرجعية وملاحظاتك وتقدّم قراءتك على آيفون وآيباد وQuran.com";
 // What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
 "new.sync_reveal.go_deeper.title" = "من القراءة إلى الفهم";
 // What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
@@ -726,16 +726,16 @@
 // What's New sync reveal button that closes it without signing in.
 "new.sync_reveal.not_now" = "ليس الآن";
 // What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.iphone" = "دون تسجيل الدخول، تبقى بياناتك على جهاز iPhone هذا فقط";
+"new.sync_reveal.footnote.iphone" = "دون تسجيل الدخول، تبقى بياناتك على جهاز آيفون هذا فقط";
 // What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.ipad" = "دون تسجيل الدخول، تبقى بياناتك على جهاز iPad هذا فقط";
+"new.sync_reveal.footnote.ipad" = "دون تسجيل الدخول، تبقى بياناتك على جهاز آيباد هذا فقط";
 // What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.mac" = "دون تسجيل الدخول، تبقى بياناتك على جهاز Mac هذا فقط";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
-"quran_id.sign_in" = "تسجيل الدخول باستخدام Quran ID";
+"new.sync_reveal.footnote.mac" = "دون تسجيل الدخول، تبقى بياناتك على جهاز ماك هذا فقط";
+// Button that signs in to Quran.com with a Quran ID account. Write "Quran ID" in Arabic script: حساب قرآن.
+"quran_id.sign_in" = "سجّل الدخول بحساب قرآن";
 // Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
 "quran_id.entry.title" = "خذ مصحفك معك أينما ذهبت";
 // Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
-"quran_id.entry.subtitle" = "زامن رحلتك عبر تطبيق القرآن وموقع Quran.com والتطبيقات المتصلة الأخرى.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "حساب مجاني من Quran Foundation، المؤسسة غير الربحية التي تقف وراء Quran.com";
+"quran_id.entry.subtitle" = "زامن رحلتك عبر تطبيق قرآن وموقع Quran.com والتطبيقات المرتبطة الأخرى.";
+// Footnote under the "Sign in with Quran ID" button. Write "Quran Foundation" in Arabic script: مؤسسة قرآن. Keep "Quran.com" in English.
+"quran_id.footnote" = "حساب مجاني من مؤسسة قرآن، الجهة غير الربحية التي تقف وراء Quran.com";

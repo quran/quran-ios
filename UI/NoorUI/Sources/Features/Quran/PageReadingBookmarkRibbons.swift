@@ -17,7 +17,7 @@ extension View {
     /// Tapping the ribbons calls `onTap` with their frame in global coordinates.
     public func pageReadingBookmarkRibbons(
         page: Page,
-        bookmarks: [PlacedReadingBookmark],
+        bookmarks: [ReadingBookmarkIndicator],
         onTap: @escaping (CGRect) -> Void
     ) -> some View {
         background {
@@ -35,7 +35,7 @@ struct PageReadingBookmarkRibbons: View {
     // MARK: Internal
 
     let page: Page
-    let bookmarks: [PlacedReadingBookmark]
+    let bookmarks: [ReadingBookmarkIndicator]
     let onTap: (CGRect) -> Void
 
     var body: some View {
@@ -106,7 +106,7 @@ private struct PageReadingBookmarkRibbonsPreview: View {
     var body: some View {
         VStack(spacing: 0) {
             QuranPageHeader(quarterName: "Juz 1", suras: page.suras)
-                .pageReadingBookmarkRibbons(page: page, bookmarks: slots.map { .preview($0, at: .page(page)) }) { _ in tapCount += 1 }
+                .pageReadingBookmarkRibbons(page: page, bookmarks: slots.map { .init($0) }) { _ in tapCount += 1 }
             Spacer()
             Text("The ribbons hang from the screen's top edge, behind the page header.")
                 .font(.footnote)

@@ -86,14 +86,14 @@ extension VerseOverlays {
         if collectionVerses.contains(verse) {
             indicators.insert(.collection)
         }
-        for bookmark in readingBookmarks where bookmark.isAt(verse) {
+        for bookmark in Self.ordered(readingBookmarks.filter { $0.isAt(verse) }) {
             indicators.insert(.readingBookmark(bookmark))
         }
         return indicators
     }
 
     /// The reading bookmarks on each bookmarked ayah, in `ReadingBookmarkSlot.allCases` order.
-    public var readingBookmarksByVerse: [AyahNumber: [PlacedReadingBookmark]] {
+    public var readingBookmarksByVerse: [AyahNumber: [ReadingBookmarkIndicator]] {
         var bookmarksByVerse: [AyahNumber: [PlacedReadingBookmark]] = [:]
         for bookmark in readingBookmarks {
             if case .ayah(let ayah) = bookmark.placement {
@@ -104,13 +104,15 @@ extension VerseOverlays {
     }
 
     /// The reading bookmarks placed on `page` itself, in `ReadingBookmarkSlot.allCases` order.
-    public func pageReadingBookmarks(on page: Page) -> [PlacedReadingBookmark] {
+    public func pageReadingBookmarks(on page: Page) -> [ReadingBookmarkIndicator] {
         Self.ordered(readingBookmarks.filter { $0.placement == .page(page) })
     }
 
     /// One bookmark per slot, in `ReadingBookmarkSlot.allCases` order.
-    private static func ordered(_ bookmarks: [PlacedReadingBookmark]) -> [PlacedReadingBookmark] {
-        ReadingBookmarkSlot.allCases.compactMap { slot in bookmarks.first { $0.slot == slot } }
+    private static func ordered(_ bookmarks: [PlacedReadingBookmark]) -> [ReadingBookmarkIndicator] {
+        ReadingBookmarkSlot.allCases.compactMap { slot in
+            bookmarks.first { $0.slot == slot }.map { ReadingBookmarkIndicator($0) }
+        }
     }
     #endif
 

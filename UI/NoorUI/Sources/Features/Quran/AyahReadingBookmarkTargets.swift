@@ -18,7 +18,7 @@ public struct AyahReadingBookmarkTargets: View {
 
     public init(
         markers: [AyahMarkerPlacement],
-        bookmarks: [AyahNumber: [PlacedReadingBookmark]],
+        bookmarks: [AyahNumber: [ReadingBookmarkIndicator]],
         pressedAyah: Binding<AyahNumber?>,
         onTap: @escaping (AyahNumber, CGPoint) -> Void
     ) {
@@ -70,14 +70,14 @@ public struct AyahReadingBookmarkTargets: View {
     @Binding private var pressedAyah: AyahNumber?
 
     private let markers: [AyahMarkerPlacement]
-    private let bookmarks: [AyahNumber: [PlacedReadingBookmark]]
+    private let bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let onTap: (AyahNumber, CGPoint) -> Void
 }
 
 /// An invisible button that opens the ayah menu for a bookmarked marker.
 struct AyahReadingBookmarkButton: View {
     let ayah: AyahNumber
-    let bookmarks: [PlacedReadingBookmark]
+    let bookmarks: [ReadingBookmarkIndicator]
     let size: CGSize
     var onPressedChange: (Bool) -> Void = { _ in }
     let action: (CGPoint) -> Void

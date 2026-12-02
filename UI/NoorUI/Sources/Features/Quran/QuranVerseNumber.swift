@@ -94,8 +94,8 @@ public struct QuranVerseNumber: View {
     VStack(spacing: 0) {
         let verse = Quran.hafsMadani1405.suras[1].verses[7]
         let bookmarks: Set<AyahIndicator> = [
-            .readingBookmark(.preview(.teal, at: .ayah(verse))),
-            .readingBookmark(.preview(.orange, at: .ayah(verse), name: "Khatmah")),
+            .readingBookmark(.init(.teal)),
+            .readingBookmark(.init(.orange, name: "Khatmah")),
             .collection,
             .note,
         ]

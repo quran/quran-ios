@@ -64,8 +64,8 @@ final class ContentOverlayTests: XCTestCase {
         service: VerseOverlayService,
         page: Page,
         objectWillChange: ObservableObjectPublisher,
-        ayahReadingBookmarks: () -> [AyahNumber: [PlacedReadingBookmark]],
-        pageReadingBookmarks: () -> [PlacedReadingBookmark],
+        ayahReadingBookmarks: () -> [AyahNumber: [ReadingBookmarkIndicator]],
+        pageReadingBookmarks: () -> [ReadingBookmarkIndicator],
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
@@ -86,11 +86,12 @@ final class ContentOverlayTests: XCTestCase {
         service.overlays.collectionVerses = [page.firstVerse]
         XCTAssertTrue(ayahReadingBookmarks().isEmpty, file: file, line: line)
 
-        let ayahBookmark = bookmark(.red, at: .ayah(page.firstVerse))
-        let pageBookmark = bookmark(.teal, at: .page(page))
-        service.overlays.readingBookmarks += [ayahBookmark, pageBookmark]
-        XCTAssertEqual(ayahReadingBookmarks(), [page.firstVerse: [ayahBookmark]], file: file, line: line)
-        XCTAssertEqual(pageReadingBookmarks(), [pageBookmark], file: file, line: line)
+        service.overlays.readingBookmarks += [
+            bookmark(.red, at: .ayah(page.firstVerse)),
+            bookmark(.teal, at: .page(page)),
+        ]
+        XCTAssertEqual(ayahReadingBookmarks(), [page.firstVerse: [.init(.red)]], file: file, line: line)
+        XCTAssertEqual(pageReadingBookmarks(), [.init(.teal)], file: file, line: line)
     }
 
     private func bookmark(_ slot: ReadingBookmarkSlot, at placement: PlacedReadingBookmark.Placement) -> PlacedReadingBookmark {

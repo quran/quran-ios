@@ -11,7 +11,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ayah = Quran.hafsMadani1405.suras[1].verses[254]
         let button = AyahReadingBookmarkButton(
             ayah: ayah,
-            bookmarks: [.preview(.teal, at: .ayah(ayah)), .preview(.orange, at: .ayah(ayah))],
+            bookmarks: [.init(.teal), .init(.orange)],
             size: CGSize(width: 12, height: 12),
             action: { _ in }
         )
@@ -26,7 +26,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ayah = Quran.hafsMadani1405.suras[1].verses[77]
         let button = AyahReadingBookmarkButton(
             ayah: ayah,
-            bookmarks: [.preview(.teal, at: .ayah(ayah)), .preview(.orange, at: .ayah(ayah), name: "Khatmah")],
+            bookmarks: [.init(.teal), .init(.orange, name: "Khatmah")],
             size: CGSize(width: 12, height: 12),
             action: { _ in }
         )
@@ -40,7 +40,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
     func test_smallMarker_hasAtLeast44PointLayout() {
         let button = AyahReadingBookmarkButton(
             ayah: Quran.hafsMadani1405.suras[1].verses[4],
-            bookmarks: [.preview(.teal, at: .ayah(Quran.hafsMadani1405.suras[1].verses[4]))],
+            bookmarks: [.init(.teal)],
             size: CGSize(width: 8, height: 8),
             action: { _ in }
         )
@@ -132,7 +132,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ayahs = Array(Quran.hafsMadani1405.suras[1].verses.prefix(3))
         let markers = ayahs.map { AyahMarkerPlacement(ayah: $0, frame: .zero) }
 
-        let bookmarked = markers.bookmarked(by: [ayahs[0]: [.preview(.teal, at: .ayah(ayahs[0]))], ayahs[1]: []])
+        let bookmarked = markers.bookmarked(by: [ayahs[0]: [.init(.teal)], ayahs[1]: []])
 
         XCTAssertEqual(bookmarked, [markers[0]])
     }
@@ -141,7 +141,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let page = Quran.hafsMadani1405.pages[2]
         let ribbons = PageReadingBookmarkRibbons(
             page: page,
-            bookmarks: [.preview(.teal, at: .page(page)), .preview(.red, at: .page(page))],
+            bookmarks: [.init(.teal), .init(.red)],
             onTap: { _ in }
         )
 
@@ -152,7 +152,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let page = Quran.hafsMadani1405.pages[2]
         let ribbons = PageReadingBookmarkRibbons(
             page: page,
-            bookmarks: [.preview(.teal, at: .page(page), name: "Hifz"), .preview(.red, at: .page(page))],
+            bookmarks: [.init(.teal, name: "Hifz"), .init(.red)],
             onTap: { _ in }
         )
 
@@ -205,7 +205,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
     }
 
     private func indicator(_ slot: ReadingBookmarkSlot, name: String? = nil) -> AyahIndicator {
-        .readingBookmark(.preview(slot, at: .ayah(Quran.hafsMadani1405.suras[1].verses[4]), name: name))
+        .readingBookmark(.init(slot, name: name))
     }
 }
 #endif

@@ -92,11 +92,11 @@ final class ContentLineViewModel: ObservableObject {
     }
 
     #if QURAN_SYNC
-    var ayahReadingBookmarks: [AyahNumber: [PlacedReadingBookmark]] {
+    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
         overlays.readingBookmarksByVerse
     }
 
-    var pageReadingBookmarks: [PlacedReadingBookmark] {
+    var pageReadingBookmarks: [ReadingBookmarkIndicator] {
         overlays.pageReadingBookmarks(on: page)
     }
     #endif

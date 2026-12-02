@@ -67,7 +67,7 @@ public struct AyahNumberView: View {
                 GeometryReader { geometry in
                     AyahReadingBookmarkUnderlines(
                         markers: [.init(ayah: ayah, frame: CGRect(origin: .zero, size: geometry.size))],
-                        bookmarks: [ayah: [.preview(.teal, at: .ayah(ayah)), .preview(.orange, at: .ayah(ayah))]]
+                        bookmarks: [ayah: [.init(.teal), .init(.orange)]]
                     )
                 }
             }

@@ -68,8 +68,8 @@ struct ContentImageView: View {
 private struct ContentImageViewBody: View {
     let decorations: ImageDecorations
     #if QURAN_SYNC
-    var ayahReadingBookmarks: [AyahNumber: [PlacedReadingBookmark]] = [:]
-    var pageReadingBookmarks: [PlacedReadingBookmark] = []
+    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:]
+    var pageReadingBookmarks: [ReadingBookmarkIndicator] = []
     var onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void = { _, _ in }
     var onPageReadingBookmarkTap: (CGRect) -> Void = { _ in }
     #endif

@@ -23,11 +23,11 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
 
         XCTAssertEqual(restricted.collectionVerses, [page.firstVerse])
         XCTAssertEqual(restricted.readingBookmarks, [ayahBookmark, pageBookmark])
-        XCTAssertEqual(restricted.indicators(for: page.firstVerse), [.collection, .readingBookmark(ayahBookmark)])
+        XCTAssertEqual(restricted.indicators(for: page.firstVerse), [.collection, .readingBookmark(.init(.teal))])
         XCTAssertTrue(restricted.indicators(for: otherPage.firstVerse).isEmpty)
-        XCTAssertEqual(restricted.readingBookmarkSlotsByVerse, [page.firstVerse: [.teal]])
-        XCTAssertEqual(restricted.pageReadingBookmarkSlots(on: page), [.orange])
-        XCTAssertTrue(restricted.pageReadingBookmarkSlots(on: otherPage).isEmpty)
+        XCTAssertEqual(restricted.readingBookmarksByVerse, [page.firstVerse: [.init(.teal)]])
+        XCTAssertEqual(restricted.pageReadingBookmarks(on: page), [.init(.orange)])
+        XCTAssertTrue(restricted.pageReadingBookmarks(on: otherPage).isEmpty)
     }
 
     func test_annotationTypes_combinesBadgesWithoutTreatingHighlightsOrPageBookmarksAsBadges() {
@@ -42,11 +42,9 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
             PlacedReadingBookmark(id: "page", slot: .red, placement: .page(page), modifiedOn: .distantPast),
         ]
 
-        XCTAssertEqual(overlays.indicators(for: verse), [
-            .note, .collection, .readingBookmark(bookmark(.teal, at: verse)), .readingBookmark(bookmark(.orange, at: verse)),
-        ])
+        XCTAssertEqual(overlays.indicators(for: verse), [.note, .collection, .readingBookmark(.init(.teal)), .readingBookmark(.init(.orange))])
         XCTAssertTrue(overlays.indicators(for: page.verses[1]).isEmpty)
-        XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [verse: [.teal, .orange]])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [verse: [.init(.teal), .init(.orange)]])
     }
 
     func test_renamingBookmark_preservesAnnotationWithoutScrolling() {
@@ -56,13 +54,32 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         var renamed = original
         renamed.readingBookmarks = [bookmark(.teal, at: ayah, name: "Hifz")]
 
-        XCTAssertEqual(renamed.readingBookmarkSlotsByVerse, [ayah: [.teal]])
-        XCTAssertEqual(renamed.readingBookmarksByVerse[ayah]?.map(\.name), ["Hifz"])
-        XCTAssertEqual(renamed.indicators(for: ayah), [.readingBookmark(bookmark(.teal, at: ayah, name: "Hifz"))])
+        XCTAssertEqual(renamed.readingBookmarksByVerse, [ayah: [.init(.teal, name: "Hifz")]])
+        XCTAssertEqual(renamed.indicators(for: ayah), [.readingBookmark(.init(.teal, name: "Hifz"))])
+        XCTAssertEqual(renamed.indicators(for: ayah).map(\.id), original.indicators(for: ayah).map(\.id))
         XCTAssertNotEqual(renamed, original)
         XCTAssertFalse(renamed.needsScrolling(comparingTo: original))
         renamed.readingBookmarks = [bookmark(.teal, at: ayah)]
-        XCTAssertEqual(renamed.readingBookmarkSlotsByVerse, original.readingBookmarkSlotsByVerse)
+        XCTAssertEqual(renamed.readingBookmarksByVerse, original.readingBookmarksByVerse)
+    }
+
+    func test_bookmarkDateChanges_leaveWhatTheReaderShowsUnchanged() {
+        let ayah = Quran.hafsMadani1405.suras[1].verses[4]
+        let page = ayah.page
+        var original = VerseOverlays()
+        original.readingBookmarks = [
+            bookmark(.teal, at: ayah),
+            PlacedReadingBookmark(id: "page", slot: .red, placement: .page(page), modifiedOn: .distantPast),
+        ]
+        var touched = VerseOverlays()
+        touched.readingBookmarks = [
+            PlacedReadingBookmark(id: "teal", slot: .teal, placement: .ayah(ayah), modifiedOn: .distantFuture),
+            PlacedReadingBookmark(id: "page", slot: .red, placement: .page(page), modifiedOn: .distantFuture),
+        ]
+
+        XCTAssertEqual(touched.indicators(for: ayah), original.indicators(for: ayah))
+        XCTAssertEqual(touched.readingBookmarksByVerse, original.readingBookmarksByVerse)
+        XCTAssertEqual(touched.pageReadingBookmarks(on: page), original.pageReadingBookmarks(on: page))
     }
 
     func test_annotations_preserveAllPinsAndOtherTypesOnTheSameAyah() {
@@ -72,11 +89,11 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         overlays.collectionVerses = [ayah]
         overlays.readingBookmarks = ReadingBookmarkSlot.allCases.map { bookmark($0, at: ayah) }
 
-        XCTAssertEqual(
-            overlays.indicators(for: ayah),
-            Set(ReadingBookmarkSlot.allCases.map { .readingBookmark(bookmark($0, at: ayah)) } + [.collection, .note])
-        )
-        XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [ayah: ReadingBookmarkSlot.allCases])
+        XCTAssertEqual(overlays.indicators(for: ayah), [
+            .readingBookmark(.init(.teal)), .readingBookmark(.init(.orange)),
+            .readingBookmark(.init(.red)), .collection, .note,
+        ])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [ayah: ReadingBookmarkSlot.allCases.map { .init($0) }])
     }
 
     func test_readingBookmarkSlots_followSlotOrderWhateverTheBookmarkOrder() {
@@ -89,8 +106,20 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
             PlacedReadingBookmark(id: "page-teal", slot: .teal, placement: .page(page), modifiedOn: .distantPast),
         ]
 
-        XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [page.firstVerse: [.teal, .red]])
-        XCTAssertEqual(overlays.pageReadingBookmarkSlots(on: page), [.teal, .red])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [page.firstVerse: [.init(.teal), .init(.red)]])
+        XCTAssertEqual(overlays.pageReadingBookmarks(on: page), [.init(.teal), .init(.red)])
+    }
+
+    func test_indicators_showOneReadingBookmarkPerSlot() {
+        let ayah = Quran.hafsMadani1405.suras[1].verses[4]
+        var overlays = VerseOverlays()
+        overlays.readingBookmarks = [
+            bookmark(.teal, at: ayah, name: "Hifz"),
+            PlacedReadingBookmark(id: "teal-copy", slot: .teal, placement: .ayah(ayah), modifiedOn: .distantPast),
+        ]
+
+        XCTAssertEqual(overlays.indicators(for: ayah), [.readingBookmark(.init(.teal, name: "Hifz"))])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [ayah: [.init(.teal, name: "Hifz")]])
     }
 
     func test_movingAndClearingPins_preservesOtherAnnotations() {
@@ -103,8 +132,8 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         overlays.readingBookmarks = [bookmark(.teal, at: second)]
 
         XCTAssertEqual(overlays.indicators(for: first), [.note])
-        XCTAssertEqual(overlays.indicators(for: second), [.readingBookmark(bookmark(.teal, at: second))])
-        XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [second: [.teal]])
+        XCTAssertEqual(overlays.indicators(for: second), [.readingBookmark(.init(.teal))])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [second: [.init(.teal)]])
     }
 
     func test_annotationChanges_doNotScrollTheReader() {
@@ -124,10 +153,10 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
             modifiedOn: .distantPast, name: "Hifz"
         )]
 
-        XCTAssertTrue(overlays.readingBookmarkSlotsByVerse.isEmpty)
+        XCTAssertTrue(overlays.readingBookmarksByVerse.isEmpty)
         XCTAssertTrue(overlays.indicators(for: page.firstVerse).isEmpty)
-        XCTAssertEqual(overlays.pageReadingBookmarkSlots(on: page), [.teal])
-        XCTAssertTrue(overlays.pageReadingBookmarkSlots(on: Quran.hafsMadani1405.pages[1]).isEmpty)
+        XCTAssertEqual(overlays.pageReadingBookmarks(on: page), [.init(.teal, name: "Hifz")])
+        XCTAssertTrue(overlays.pageReadingBookmarks(on: Quran.hafsMadani1405.pages[1]).isEmpty)
     }
 
     func test_readingBookmarkSlots_neverIncludeNotesOrCollections() {
@@ -137,21 +166,11 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         overlays.collectionVerses = [ayah]
 
         XCTAssertEqual(overlays.indicators(for: ayah), [.note, .collection])
-        XCTAssertTrue(overlays.readingBookmarkSlotsByVerse.isEmpty)
+        XCTAssertTrue(overlays.readingBookmarksByVerse.isEmpty)
     }
 
     private func bookmark(_ slot: ReadingBookmarkSlot, at ayah: AyahNumber, name: String? = nil) -> PlacedReadingBookmark {
         PlacedReadingBookmark(id: "\(slot)", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast, name: name)
-    }
-}
-
-private extension VerseOverlays {
-    var readingBookmarkSlotsByVerse: [AyahNumber: [ReadingBookmarkSlot]] {
-        readingBookmarksByVerse.mapValues { $0.map(\.slot) }
-    }
-
-    func pageReadingBookmarkSlots(on page: Page) -> [ReadingBookmarkSlot] {
-        pageReadingBookmarks(on: page).map(\.slot)
     }
 }
 #endif

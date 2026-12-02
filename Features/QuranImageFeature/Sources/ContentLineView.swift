@@ -86,8 +86,8 @@ private struct ContentLineViewBody: View {
     let highlightColorsByVerse: [AyahNumber: Color]
     let undimmedVerses: Set<AyahNumber>?
     #if QURAN_SYNC
-    let ayahReadingBookmarks: [AyahNumber: [PlacedReadingBookmark]]
-    let pageReadingBookmarks: [PlacedReadingBookmark]
+    let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
+    let pageReadingBookmarks: [ReadingBookmarkIndicator]
     #endif
     let drawsAyahNumbersAndSuraHeaders: Bool
     let chromeStyle: QuranPageChromeStyle

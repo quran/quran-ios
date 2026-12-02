@@ -31,7 +31,7 @@ extension AyahIndicator {
     }
 }
 
-extension [PlacedReadingBookmark] {
+extension [ReadingBookmarkIndicator] {
     /// `name` followed by each bookmark's reading bookmark label, as one accessibility label.
     func accessibilityLabel(prefixedBy name: String) -> String {
         ([name] + map { AyahIndicator.readingBookmark($0).accessibilityLabel })

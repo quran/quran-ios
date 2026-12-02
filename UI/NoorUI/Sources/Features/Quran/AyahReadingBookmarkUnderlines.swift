@@ -18,7 +18,7 @@ public struct AyahReadingBookmarkUnderlines: View {
 
     public init(
         markers: [AyahMarkerPlacement],
-        bookmarks: [AyahNumber: [PlacedReadingBookmark]],
+        bookmarks: [AyahNumber: [ReadingBookmarkIndicator]],
         pressedAyah: AyahNumber? = nil
     ) {
         self.markers = markers
@@ -55,12 +55,12 @@ public struct AyahReadingBookmarkUnderlines: View {
     // MARK: Private
 
     private let markers: [AyahMarkerPlacement]
-    private let bookmarks: [AyahNumber: [PlacedReadingBookmark]]
+    private let bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let pressedAyah: AyahNumber?
 }
 
 extension [AyahMarkerPlacement] {
-    func bookmarked(by bookmarks: [AyahNumber: [PlacedReadingBookmark]]) -> [AyahMarkerPlacement] {
+    func bookmarked(by bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]) -> [AyahMarkerPlacement] {
         filter { bookmarks[$0.ayah]?.isEmpty == false }
     }
 }
@@ -117,11 +117,11 @@ private struct AyahReadingBookmarkUnderlinesPreview: View {
         ]
     }
 
-    private var bookmarks: [AyahNumber: [PlacedReadingBookmark]] {
+    private var bookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
         [
-            ayahs[0]: [.preview(.teal, at: .ayah(ayahs[0]))],
-            ayahs[1]: [.preview(.orange, at: .ayah(ayahs[1])), .preview(.red, at: .ayah(ayahs[1]), name: "Khatmah")],
-            ayahs[2]: ReadingBookmarkSlot.allCases.map { .preview($0, at: .ayah(ayahs[2])) },
+            ayahs[0]: [.init(.teal)],
+            ayahs[1]: [.init(.orange), .init(.red, name: "Khatmah")],
+            ayahs[2]: ReadingBookmarkSlot.allCases.map { .init($0) },
         ]
     }
 }

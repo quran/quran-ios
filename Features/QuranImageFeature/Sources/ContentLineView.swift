@@ -86,8 +86,8 @@ private struct ContentLineViewBody: View {
     let highlightColorsByVerse: [AyahNumber: Color]
     let undimmedVerses: Set<AyahNumber>?
     #if QURAN_SYNC
-    let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkSlot]]
-    let pageReadingBookmarks: [ReadingBookmarkSlot]
+    let ayahReadingBookmarks: [AyahNumber: [PlacedReadingBookmark]]
+    let pageReadingBookmarks: [PlacedReadingBookmark]
     #endif
     let drawsAyahNumbersAndSuraHeaders: Bool
     let chromeStyle: QuranPageChromeStyle
@@ -106,7 +106,7 @@ private struct ContentLineViewBody: View {
                 suras: page.suras
             )
             #if QURAN_SYNC
-            .pageReadingBookmarkRibbons(page: page, slots: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
+            .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
             #endif
         } footer: {
             QuranPageFooter(page: page.localizedNumber)

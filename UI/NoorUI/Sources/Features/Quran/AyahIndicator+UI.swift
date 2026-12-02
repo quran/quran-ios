@@ -8,7 +8,7 @@ extension Set<AyahIndicator> {
         for slot in ReadingBookmarkSlot.allCases {
             result += filter {
                 if case .readingBookmark(let bookmark) = $0 {
-                    return bookmark == slot
+                    return bookmark.slot == slot
                 }
                 return false
             }
@@ -31,8 +31,8 @@ extension AyahIndicator {
     }
 }
 
-extension [ReadingBookmarkSlot] {
-    /// `name` followed by each slot's reading bookmark label, as one accessibility label.
+extension [PlacedReadingBookmark] {
+    /// `name` followed by each bookmark's reading bookmark label, as one accessibility label.
     func accessibilityLabel(prefixedBy name: String) -> String {
         ([name] + map { AyahIndicator.readingBookmark($0).accessibilityLabel })
             .joined(separator: l("list.separator"))

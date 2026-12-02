@@ -87,31 +87,30 @@ extension VerseOverlays {
             indicators.insert(.collection)
         }
         for bookmark in readingBookmarks where bookmark.isAt(verse) {
-            indicators.insert(.readingBookmark(bookmark.slot))
+            indicators.insert(.readingBookmark(bookmark))
         }
         return indicators
     }
 
-    /// The reading bookmark slots on each bookmarked ayah, in `ReadingBookmarkSlot.allCases` order.
-    public var readingBookmarkSlotsByVerse: [AyahNumber: [ReadingBookmarkSlot]] {
-        var slotsByVerse: [AyahNumber: [ReadingBookmarkSlot]] = [:]
+    /// The reading bookmarks on each bookmarked ayah, in `ReadingBookmarkSlot.allCases` order.
+    public var readingBookmarksByVerse: [AyahNumber: [PlacedReadingBookmark]] {
+        var bookmarksByVerse: [AyahNumber: [PlacedReadingBookmark]] = [:]
         for bookmark in readingBookmarks {
             if case .ayah(let ayah) = bookmark.placement {
-                slotsByVerse[ayah, default: []].append(bookmark.slot)
+                bookmarksByVerse[ayah, default: []].append(bookmark)
             }
         }
-        return slotsByVerse.mapValues(Self.ordered)
+        return bookmarksByVerse.mapValues(Self.ordered)
     }
 
-    /// The reading bookmark slots placed on `page` itself, in `ReadingBookmarkSlot.allCases` order.
-    public func pageReadingBookmarkSlots(on page: Page) -> [ReadingBookmarkSlot] {
-        Self.ordered(readingBookmarks.compactMap { bookmark in
-            bookmark.placement == .page(page) ? bookmark.slot : nil
-        })
+    /// The reading bookmarks placed on `page` itself, in `ReadingBookmarkSlot.allCases` order.
+    public func pageReadingBookmarks(on page: Page) -> [PlacedReadingBookmark] {
+        Self.ordered(readingBookmarks.filter { $0.placement == .page(page) })
     }
 
-    private static func ordered(_ slots: [ReadingBookmarkSlot]) -> [ReadingBookmarkSlot] {
-        ReadingBookmarkSlot.allCases.filter(slots.contains)
+    /// One bookmark per slot, in `ReadingBookmarkSlot.allCases` order.
+    private static func ordered(_ bookmarks: [PlacedReadingBookmark]) -> [PlacedReadingBookmark] {
+        ReadingBookmarkSlot.allCases.compactMap { slot in bookmarks.first { $0.slot == slot } }
     }
     #endif
 

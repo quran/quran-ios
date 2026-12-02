@@ -23,7 +23,7 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
 
         XCTAssertEqual(restricted.collectionVerses, [page.firstVerse])
         XCTAssertEqual(restricted.readingBookmarks, [ayahBookmark, pageBookmark])
-        XCTAssertEqual(restricted.indicators(for: page.firstVerse), [.collection, .readingBookmark(.teal)])
+        XCTAssertEqual(restricted.indicators(for: page.firstVerse), [.collection, .readingBookmark(ayahBookmark)])
         XCTAssertTrue(restricted.indicators(for: otherPage.firstVerse).isEmpty)
         XCTAssertEqual(restricted.readingBookmarkSlotsByVerse, [page.firstVerse: [.teal]])
         XCTAssertEqual(restricted.pageReadingBookmarkSlots(on: page), [.orange])
@@ -42,7 +42,9 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
             PlacedReadingBookmark(id: "page", slot: .red, placement: .page(page), modifiedOn: .distantPast),
         ]
 
-        XCTAssertEqual(overlays.indicators(for: verse), [.note, .collection, .readingBookmark(.teal), .readingBookmark(.orange)])
+        XCTAssertEqual(overlays.indicators(for: verse), [
+            .note, .collection, .readingBookmark(bookmark(.teal, at: verse)), .readingBookmark(bookmark(.orange, at: verse)),
+        ])
         XCTAssertTrue(overlays.indicators(for: page.verses[1]).isEmpty)
         XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [verse: [.teal, .orange]])
     }
@@ -55,6 +57,8 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         renamed.readingBookmarks = [bookmark(.teal, at: ayah, name: "Hifz")]
 
         XCTAssertEqual(renamed.readingBookmarkSlotsByVerse, [ayah: [.teal]])
+        XCTAssertEqual(renamed.readingBookmarksByVerse[ayah]?.map(\.name), ["Hifz"])
+        XCTAssertEqual(renamed.indicators(for: ayah), [.readingBookmark(bookmark(.teal, at: ayah, name: "Hifz"))])
         XCTAssertNotEqual(renamed, original)
         XCTAssertFalse(renamed.needsScrolling(comparingTo: original))
         renamed.readingBookmarks = [bookmark(.teal, at: ayah)]
@@ -68,10 +72,10 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         overlays.collectionVerses = [ayah]
         overlays.readingBookmarks = ReadingBookmarkSlot.allCases.map { bookmark($0, at: ayah) }
 
-        XCTAssertEqual(overlays.indicators(for: ayah), [
-            .readingBookmark(.teal), .readingBookmark(.orange),
-            .readingBookmark(.red), .collection, .note,
-        ])
+        XCTAssertEqual(
+            overlays.indicators(for: ayah),
+            Set(ReadingBookmarkSlot.allCases.map { .readingBookmark(bookmark($0, at: ayah)) } + [.collection, .note])
+        )
         XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [ayah: ReadingBookmarkSlot.allCases])
     }
 
@@ -99,7 +103,7 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         overlays.readingBookmarks = [bookmark(.teal, at: second)]
 
         XCTAssertEqual(overlays.indicators(for: first), [.note])
-        XCTAssertEqual(overlays.indicators(for: second), [.readingBookmark(.teal)])
+        XCTAssertEqual(overlays.indicators(for: second), [.readingBookmark(bookmark(.teal, at: second))])
         XCTAssertEqual(overlays.readingBookmarkSlotsByVerse, [second: [.teal]])
     }
 
@@ -138,6 +142,16 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
 
     private func bookmark(_ slot: ReadingBookmarkSlot, at ayah: AyahNumber, name: String? = nil) -> PlacedReadingBookmark {
         PlacedReadingBookmark(id: "\(slot)", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast, name: name)
+    }
+}
+
+private extension VerseOverlays {
+    var readingBookmarkSlotsByVerse: [AyahNumber: [ReadingBookmarkSlot]] {
+        readingBookmarksByVerse.mapValues { $0.map(\.slot) }
+    }
+
+    func pageReadingBookmarkSlots(on page: Page) -> [ReadingBookmarkSlot] {
+        pageReadingBookmarks(on: page).map(\.slot)
     }
 }
 #endif

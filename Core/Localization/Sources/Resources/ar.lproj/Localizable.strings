@@ -485,7 +485,7 @@
 "ayah.menu.reading-bookmark.saved.explanation" = "انقلها كلما تقدّمت في القراءة. لديك ثلاث علامات، واحدة لكل ختمة أو حفظ.";
 "ayah.menu.reading-bookmark.single-ayah-only" = "حدد آية واحدة";
 "ayah.menu.reading-bookmark.title" = "علامة موضع القراءة";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 
 // Bookmarks

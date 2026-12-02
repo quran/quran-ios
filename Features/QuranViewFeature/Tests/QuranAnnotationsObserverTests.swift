@@ -307,4 +307,14 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: number)!
     }
 }
+
+private extension VerseOverlays {
+    var readingBookmarkSlotsByVerse: [AyahNumber: [ReadingBookmarkSlot]] {
+        readingBookmarksByVerse.mapValues { $0.map(\.slot) }
+    }
+
+    func pageReadingBookmarkSlots(on page: Page) -> [ReadingBookmarkSlot] {
+        pageReadingBookmarks(on: page).map(\.slot)
+    }
+}
 #endif

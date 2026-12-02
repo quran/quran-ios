@@ -30,14 +30,16 @@ final class ContentTranslationViewModelTests: XCTestCase {
 
         service.overlays.notedVerses = [verse]
         service.overlays.collectionVerses = [verse]
+        let teal = PlacedReadingBookmark(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast)
+        let orange = PlacedReadingBookmark(id: "orange", slot: .orange, placement: .ayah(verse), modifiedOn: .distantPast)
         service.overlays.readingBookmarks = [
-            .init(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast),
-            .init(id: "orange", slot: .orange, placement: .ayah(verse), modifiedOn: .distantPast),
+            teal,
+            orange,
             .init(id: "page", slot: .red, placement: .page(verse.page), modifiedOn: .distantPast),
         ]
 
         let indicatedItem = try verseNumberItem(in: sut)
-        XCTAssertEqual(indicatedItem.indicators, [.note, .collection, .readingBookmark(.teal), .readingBookmark(.orange)])
+        XCTAssertEqual(indicatedItem.indicators, [.note, .collection, .readingBookmark(teal), .readingBookmark(orange)])
         XCTAssertEqual(indicatedItem.id, originalItem.id)
         XCTAssertNotEqual(indicatedItem, originalItem)
 
@@ -56,16 +58,15 @@ final class ContentTranslationViewModelTests: XCTestCase {
         let service = VerseOverlayService()
         service.overlays.notedVerses = [verse]
         service.overlays.collectionVerses = [verse]
-        service.overlays.readingBookmarks = [
-            .init(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast),
-        ]
+        let teal = PlacedReadingBookmark(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast)
+        service.overlays.readingBookmarks = [teal]
 
         for visibility in [AyahIndicatorVisibility.none, .readingBookmark] {
             preferences.ayahIndicatorVisibility = visibility
             let sut = makeSUT(overlayService: service)
             sut.verses = [verse]
 
-            XCTAssertEqual(sut.indicatorsByVerse, [verse: [.note, .collection, .readingBookmark(.teal)]], "\(visibility)")
+            XCTAssertEqual(sut.indicatorsByVerse, [verse: [.note, .collection, .readingBookmark(teal)]], "\(visibility)")
         }
     }
 

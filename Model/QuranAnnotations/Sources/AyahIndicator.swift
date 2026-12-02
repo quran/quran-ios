@@ -4,7 +4,7 @@
 //
 
 public enum AyahIndicator: Hashable, Sendable, Identifiable {
-    case readingBookmark(ReadingBookmarkSlot)
+    case readingBookmark(PlacedReadingBookmark)
     case collection
     case note
 

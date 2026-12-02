@@ -149,7 +149,7 @@
 "theme.light" = "فاتح";
 "theme.dark" = "داكن";
 "theme.match_device" = "مطابقة الجهاز";
-"theme.auto.message" = "سوف يلتزم تطبيق قرآن بإعداد مظهر آيفون الخاص بك";
+"theme.auto.message" = "سوف يلتزم تطبيق قرآن بإعداد مظهر جهاز آيفون الخاص بك";
 "theme.appearance" = "المظهر";
 // Heading for the reading theme choices.
 "theme.styles" = "السمات";
@@ -710,7 +710,7 @@
 // Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
 "sync.nudge.subtitle" = "سجّل الدخول لتجدها على Quran.com وجميع أجهزتك.";
 // Sign-in reminder toast button that starts signing in to Quran.com.
-"sync.nudge.sign-in" = "تسجيل الدخول";
+"sync.nudge.sign-in" = "سجّل الدخول";
 // What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Write "iCloud" and "Quran ID" in Arabic script: آي كلاود، حساب قرآن.
 "new.sync_reveal.chip" = "الانتقال من آي كلاود إلى حساب قرآن";
 // What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
@@ -738,4 +738,4 @@
 // Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
 "quran_id.entry.subtitle" = "زامن رحلتك عبر تطبيق قرآن وموقع Quran.com والتطبيقات المرتبطة الأخرى.";
 // Footnote under the "Sign in with Quran ID" button. Write "Quran Foundation" in Arabic script: مؤسسة قرآن. Keep "Quran.com" in English.
-"quran_id.footnote" = "حساب مجاني من مؤسسة قرآن، المؤسسة غير الربحية التي تقف وراء Quran.com";
+"quran_id.footnote" = "حساب مجاني من مؤسسة قرآن، الجهة غير الربحية التي تقف وراء Quran.com";

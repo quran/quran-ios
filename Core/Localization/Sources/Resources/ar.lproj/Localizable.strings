@@ -20,8 +20,8 @@
 
 "error.dialog.title" = "خطأ";
 "error.message.connection_lost" = "فقد الإتصال بشبكة الإنترنت. من فضلك تحرك إلى مكان به إشارة أفضل.";
-"error.message.international_roaming_off" = "لا يسمح باستخدام التجوال الدولي. من فضلك قم بتغيير إعدادات خدمة التجوال الدولي، أو إتصل بالإنترنت عن طريق Wi-Fi.";
-"error.message.not_connected_to_internet" = "لا يوجد إتصال بشبكة الإنترنت. من فضلك قم بتشغيل Wi-Fi، أو السماح باتصال البيانات الخلوية.";
+"error.message.international_roaming_off" = "لا يسمح باستخدام التجوال الدولي. من فضلك قم بتغيير إعدادات خدمة التجوال الدولي، أو إتصل بالإنترنت عن طريق واي فاي.";
+"error.message.not_connected_to_internet" = "لا يوجد إتصال بشبكة الإنترنت. من فضلك قم بتشغيل واي فاي، أو السماح باتصال البيانات الخلوية.";
 "error.message.general" = "عفوا. حدث خطأ، حاول مرة اخرى.";
 "error.message.no_disk_space" = "لا توجد مساحة كافيه في ذاكرة الهاتف لحفظ التنزيلات.";
 "error.storage-full.title" = "لا توجد مساحة تخزين كافية";
@@ -113,8 +113,8 @@
 "setting.quran_account.signed_in" = "تم تسجيل الدخول";
 "setting.quran_account.profile" = "إدارة الحساب";
 "setting.quran_account.sign_out" = "تسجيل الخروج";
-"setting.quran_account.sign_out.confirmation.title" = "تسجيل الخروج من Quran.com؟";
-"setting.quran_account.sign_out.confirmation.message" = "تمت مزامنة كل شيء مع Quran.com. ستُزال علاماتك المرجعية ومجموعاتك وملاحظاتك من هذا الجهاز، وتعود عند تسجيل الدخول مرة أخرى.";
+"setting.quran_account.sign_out.confirmation.title" = "تسجيل الخروج من قرآن.كوم؟";
+"setting.quran_account.sign_out.confirmation.message" = "تمت مزامنة كل شيء مع قرآن.كوم. ستُزال علاماتك المرجعية ومجموعاتك وملاحظاتك من هذا الجهاز، وتعود عند تسجيل الدخول مرة أخرى.";
 "setting.quran_account.sync_devices" = "مزامنة العلامات عبر جميع الأجهزة";
 "setting.quran_account.custom_collections" = "إبقاء مجموعاتك المخصصة متزامنة";
 "setting.quran_account.attach_notes" = "إبقاء ملاحظات الآيات متزامنة";
@@ -149,7 +149,7 @@
 "theme.light" = "فاتح";
 "theme.dark" = "داكن";
 "theme.match_device" = "مطابقة الجهاز";
-"theme.auto.message" = "سوف يلتزم تطبيق القرآن بإعداد مظهر iPhone الخاص بك";
+"theme.auto.message" = "سوف يلتزم تطبيق القرآن بإعداد مظهر آيفون الخاص بك";
 "theme.appearance" = "المظهر";
 // Heading for the reading theme choices.
 "theme.styles" = "السمات";
@@ -320,8 +320,8 @@
 "notes.editor.discard.confirm" = "تجاهل";
 "notes.editor.discard.keep-editing" = "متابعة التعديل";
 "notes.editor.note-divider" = "ملاحظتك";
-"notes.icloud.alert.title" = "مزامنة iCloud";
-"notes.icloud.alert.body" = "يستخدم التطبيق iCloud لمزامنة الإشارات المرجعية والملاحظات عبر أجهزتك. يمكنك تعطيله من جهازك من خلال إعدادات iCloud.";
+"notes.icloud.alert.title" = "مزامنة آي كلاود";
+"notes.icloud.alert.body" = "يستخدم التطبيق آي كلاود لمزامنة الإشارات المرجعية والملاحظات عبر أجهزتك. يمكنك تعطيله من جهازك من خلال إعدادات آي كلاود.";
 "notes.search.placeholder.text" = "ابحث في ملاحظاتك";
 "notes.search.no-results.title" = "لا توجد ملاحظات تطابق \"%@\"";
 "notes.search.no-results.text" = "جرب كلمة مختلفة من ملاحظة قمت بحفظها أو اسم سورة.";
@@ -579,11 +579,11 @@
 // Why a sync failed: the device couldn't reach Quran.com.
 "sync.error.network" = "لا يوجد اتصال";
 // Why a sync failed: Quran.com didn't accept the signed-in session.
-"sync.error.authentication" = "لم يقبل Quran.com تسجيل دخولك";
+"sync.error.authentication" = "لم يقبل قرآن.كوم تسجيل دخولك";
 // Why a sync failed: Quran.com's server failed or was unavailable.
-"sync.error.server" = "Quran.com غير متاح";
+"sync.error.server" = "قرآن.كوم غير متاح";
 // Why a sync failed: Quran.com rejected the request.
-"sync.error.rejected" = "لم يقبل Quran.com التغييرات";
+"sync.error.rejected" = "لم يقبل قرآن.كوم التغييرات";
 // Why a sync failed, when the reason is unknown.
 "sync.error.unknown" = "حدث خطأ ما";
 // Button that syncs with Quran.com right away.
@@ -613,37 +613,37 @@
 // An item that doesn't sync: a bookmark deleted on this device.
 "sync.held.deleted-bookmark" = "علامة مرجعية محذوفة";
 // Why an item doesn't sync: its text is shorter than Quran.com accepts.
-"sync.held.reason.too-short" = "أقصر مما يقبله Quran.com.";
+"sync.held.reason.too-short" = "أقصر مما يقبله قرآن.كوم.";
 // Why an item doesn't sync: its text is longer than Quran.com accepts.
-"sync.held.reason.too-long" = "أطول مما يقبله Quran.com.";
+"sync.held.reason.too-long" = "أطول مما يقبله قرآن.كوم.";
 // Why an item doesn't sync: its verses don't exist.
-"sync.held.reason.invalid-verses" = "لا يتعرّف Quran.com على هذه الآيات.";
+"sync.held.reason.invalid-verses" = "لا يتعرّف قرآن.كوم على هذه الآيات.";
 // Why an item doesn't sync: a reading bookmark's location doesn't exist.
-"sync.held.reason.invalid-location" = "لا يتعرّف Quran.com على هذا الموضع.";
+"sync.held.reason.invalid-location" = "لا يتعرّف قرآن.كوم على هذا الموضع.";
 // Why an item doesn't sync: Quran.com reserves the collection's name.
-"sync.held.reason.reserved-name" = "يحتفظ Quran.com بهذا الاسم لقائمته الخاصة.";
+"sync.held.reason.reserved-name" = "يحتفظ قرآن.كوم بهذا الاسم لقائمته الخاصة.";
 // Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
-"sync.held.reason.read-only" = "لا يسمح Quran.com بتغيير هذه المجموعة.";
+"sync.held.reason.read-only" = "لا يسمح قرآن.كوم بتغيير هذه المجموعة.";
 // Why an item doesn't sync: Quran.com refused the change.
-"sync.held.reason.not-accepted" = "لم يقبل Quran.com هذا التغيير.";
+"sync.held.reason.not-accepted" = "لم يقبل قرآن.كوم هذا التغيير.";
 // Why a note doesn't sync: Quran.com refused it.
-"sync.held.reason.not-accepted.note" = "لم يقبل Quran.com هذه الملاحظة.";
+"sync.held.reason.not-accepted.note" = "لم يقبل قرآن.كوم هذه الملاحظة.";
 // Why a collection doesn't sync: Quran.com refused it.
-"sync.held.reason.not-accepted.collection" = "لم يقبل Quran.com هذه المجموعة.";
+"sync.held.reason.not-accepted.collection" = "لم يقبل قرآن.كوم هذه المجموعة.";
 // Why a bookmark doesn't sync: Quran.com refused it.
-"sync.held.reason.not-accepted.bookmark" = "لم يقبل Quran.com هذه العلامة المرجعية.";
+"sync.held.reason.not-accepted.bookmark" = "لم يقبل قرآن.كوم هذه العلامة المرجعية.";
 // Why an item doesn't sync: its collection doesn't sync yet.
 "sync.held.reason.waiting-on-collection" = "بانتظار مزامنة مجموعتها.";
 // Why an item doesn't sync: another item that doesn't sync uses its name or slot.
 "sync.held.reason.waiting-on-other" = "بانتظار مزامنة عنصر آخر.";
 // Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
-"sync.held.reason.not-linked" = "بانتظار أول مزامنة مع Quran.com.";
+"sync.held.reason.not-linked" = "بانتظار أول مزامنة مع قرآن.كوم.";
 // Header of the list of the latest syncs.
 "sync.runs.header" = "آخر عمليات المزامنة";
 // Shown in the list of the latest syncs before the first sync.
 "sync.runs.empty.title" = "لا توجد عمليات مزامنة بعد";
 // Shown in the list of the latest syncs before the first sync.
-"sync.runs.empty.body" = "تظهر هنا كل مزامنة مع Quran.com.";
+"sync.runs.empty.body" = "تظهر هنا كل مزامنة مع قرآن.كوم.";
 // A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
 "sync.run.title" = "%1$@ · %2$@";
 // Separates the parts of a sync's details, such as "Sent 3 · Received 1".
@@ -689,7 +689,7 @@
 // Link under the latest syncs that opens every sync.
 "sync.runs.see-all" = "عرض كل النشاط";
 // Sign-out confirmation when the app couldn't count the changes that haven't synced.
-"sync.sign-out.unsynced-unknown" = "ستُفقد التغييرات التي لم تتم مزامنتها مع Quran.com بعد إذا سجّلت الخروج.";
+"sync.sign-out.unsynced-unknown" = "ستُفقد التغييرات التي لم تتم مزامنتها مع قرآن.كوم بعد إذا سجّلت الخروج.";
 // Sign-out warning, after how many changes haven't synced: what signing out does to them.
 "sync.sign-out.unsynced-lost" = "إذا سجّلت الخروج، فسيُفقد كل ما لم تتم مزامنته.";
 // Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
@@ -708,34 +708,34 @@
 // Sign-in reminder toast title after a signed-out user creates a collection.
 "sync.nudge.collection-created" = "تم إنشاء المجموعة";
 // Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
-"sync.nudge.subtitle" = "سجّل الدخول لتجدها على Quran.com وجميع أجهزتك.";
+"sync.nudge.subtitle" = "سجّل الدخول لتجدها على قرآن.كوم وجميع أجهزتك.";
 // Sign-in reminder toast button that starts signing in to Quran.com.
 "sync.nudge.sign-in" = "تسجيل الدخول";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
-"new.sync_reveal.chip" = "الانتقال من iCloud إلى Quran ID";
+// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Write "iCloud" and "Quran ID" in Arabic script: آي كلاود، معرّف القرآن.
+"new.sync_reveal.chip" = "الانتقال من آي كلاود إلى معرّف القرآن";
 // What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
 "new.sync_reveal.title" = "مصحفك متّصل بكل أجهزتك";
 // What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
 "new.sync_reveal.every_device.title" = "موضع قراءتك على كل أجهزتك";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "اطّلع على علاماتك المرجعية وملاحظاتك وتقدّم قراءتك على iPhone وiPad وQuran.com";
+// What's New sync reveal benefit detail under "Your place on every device". Write "Quran.com" in Arabic script: قرآن.كوم.
+"new.sync_reveal.every_device.subtitle" = "اطّلع على علاماتك المرجعية وملاحظاتك وتقدّم قراءتك على آيفون وآيباد وقرآن.كوم";
 // What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
 "new.sync_reveal.go_deeper.title" = "من القراءة إلى الفهم";
-// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "افتح الآية نفسها على Quran.com لتقرأ تفسيرها وتأملاتها ودروسها والمزيد";
+// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Write "Quran.com" in Arabic script: قرآن.كوم.
+"new.sync_reveal.go_deeper.subtitle" = "افتح الآية نفسها على قرآن.كوم لتقرأ تفسيرها وتأملاتها ودروسها والمزيد";
 // What's New sync reveal button that closes it without signing in.
 "new.sync_reveal.not_now" = "ليس الآن";
 // What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.iphone" = "دون تسجيل الدخول، تبقى بياناتك على جهاز iPhone هذا فقط";
+"new.sync_reveal.footnote.iphone" = "دون تسجيل الدخول، تبقى بياناتك على جهاز آيفون هذا فقط";
 // What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.ipad" = "دون تسجيل الدخول، تبقى بياناتك على جهاز iPad هذا فقط";
+"new.sync_reveal.footnote.ipad" = "دون تسجيل الدخول، تبقى بياناتك على جهاز آيباد هذا فقط";
 // What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
-"new.sync_reveal.footnote.mac" = "دون تسجيل الدخول، تبقى بياناتك على جهاز Mac هذا فقط";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
-"quran_id.sign_in" = "تسجيل الدخول باستخدام Quran ID";
+"new.sync_reveal.footnote.mac" = "دون تسجيل الدخول، تبقى بياناتك على جهاز ماك هذا فقط";
+// Button that signs in to Quran.com with a Quran ID account. Write "Quran ID" in Arabic script: معرّف القرآن.
+"quran_id.sign_in" = "تسجيل الدخول باستخدام معرّف القرآن";
 // Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
 "quran_id.entry.title" = "خذ مصحفك معك أينما ذهبت";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
-"quran_id.entry.subtitle" = "زامن رحلتك عبر تطبيق القرآن وموقع Quran.com والتطبيقات المتصلة الأخرى.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "حساب مجاني من Quran Foundation، المؤسسة غير الربحية التي تقف وراء Quran.com";
+// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Write "Quran.com" in Arabic script: قرآن.كوم.
+"quran_id.entry.subtitle" = "زامن رحلتك عبر تطبيق القرآن وموقع قرآن.كوم والتطبيقات المتصلة الأخرى.";
+// Footnote under the "Sign in with Quran ID" button. Write "Quran Foundation" and "Quran.com" in Arabic script: مؤسسة القرآن، قرآن.كوم.
+"quran_id.footnote" = "حساب مجاني من مؤسسة القرآن، المؤسسة غير الربحية التي تقف وراء قرآن.كوم";

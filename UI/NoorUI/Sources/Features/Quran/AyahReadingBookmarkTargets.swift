@@ -18,7 +18,7 @@ public struct AyahReadingBookmarkTargets: View {
 
     public init(
         markers: [AyahMarkerPlacement],
-        bookmarks: [AyahNumber: [ReadingBookmarkSlot]],
+        bookmarks: [AyahNumber: [ReadingBookmarkIndicator]],
         pressedAyah: Binding<AyahNumber?>,
         onTap: @escaping (AyahNumber, CGPoint) -> Void
     ) {
@@ -33,14 +33,14 @@ public struct AyahReadingBookmarkTargets: View {
     public var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(markers.bookmarked(by: bookmarks), id: \.ayah) { placement in
-                let slots = bookmarks[placement.ayah, default: []]
-                let layout = AyahReadingBookmarkUnderlineLayout(markerFrame: placement.frame, count: slots.count)
+                let ayahBookmarks = bookmarks[placement.ayah, default: []]
+                let layout = AyahReadingBookmarkUnderlineLayout(markerFrame: placement.frame, count: ayahBookmarks.count)
                 // Like the underline, waits for the marker's first measure.
                 if layout.lineFrame != nil {
                     let frame = layout.hitFrame
                     AyahReadingBookmarkButton(
                         ayah: placement.ayah,
-                        slots: slots,
+                        bookmarks: ayahBookmarks,
                         size: frame.size,
                         onPressedChange: { isPressed in
                             pressedAyah = Self.pressedAyah(pressedAyah, after: placement.ayah, isPressed: isPressed)
@@ -70,14 +70,14 @@ public struct AyahReadingBookmarkTargets: View {
     @Binding private var pressedAyah: AyahNumber?
 
     private let markers: [AyahMarkerPlacement]
-    private let bookmarks: [AyahNumber: [ReadingBookmarkSlot]]
+    private let bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let onTap: (AyahNumber, CGPoint) -> Void
 }
 
 /// An invisible button that opens the ayah menu for a bookmarked marker.
 struct AyahReadingBookmarkButton: View {
     let ayah: AyahNumber
-    let slots: [ReadingBookmarkSlot]
+    let bookmarks: [ReadingBookmarkIndicator]
     let size: CGSize
     var onPressedChange: (Bool) -> Void = { _ in }
     let action: (CGPoint) -> Void
@@ -99,7 +99,7 @@ struct AyahReadingBookmarkButton: View {
     }
 
     var accessibilityLabel: String {
-        slots.accessibilityLabel(prefixedBy: ayah.localizedName)
+        bookmarks.accessibilityLabel(prefixedBy: ayah.localizedName)
     }
 
     @State private var globalFrame: CGRect = .zero

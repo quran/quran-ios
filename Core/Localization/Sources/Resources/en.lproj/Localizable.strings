@@ -385,7 +385,7 @@
 "ayah.menu.reading-bookmark.removed" = "Reading bookmark removed from %@";
 // Badge on the ayah menu's Reading Bookmark row.
 "ayah.menu.reading-bookmark.new" = "New";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 
 // MARK: - Highlights

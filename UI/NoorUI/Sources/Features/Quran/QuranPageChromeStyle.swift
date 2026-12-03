@@ -44,7 +44,7 @@ public enum QuranPageChromeStyle {
         case (.green, .dark):
             QuranPageChromePalette(header: 0x10B981, markerRing: 0x10B981, markerText: 0x34D399)
         case (.green, _):
-            QuranPageChromePalette(header: 0x047857, markerRing: 0x047857, markerText: 0x047857)
+            QuranPageChromePalette(header: 0x047857, markerRing: 0x047857, markerText: 0x046C4E)
         case (.bronze, .dark):
             QuranPageChromePalette(header: 0xD6A85C, markerRing: 0xD6A85C, markerText: 0xEBC98A)
         case (.bronze, _):

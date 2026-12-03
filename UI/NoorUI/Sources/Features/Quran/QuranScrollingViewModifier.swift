@@ -9,8 +9,33 @@ import SwiftUI
 import UIKit
 import UIx
 
+/// Runs one scroll at a time after a yield, so the scroll view lays out new content first.
+/// A later scroll or `cancel()` drops a pending one.
 @MainActor
-final class QuranScrollScheduler<ID: Hashable>: ObservableObject {
+public final class QuranScrollScheduler<ID: Hashable>: ObservableObject {
+    // MARK: Lifecycle
+
+    public init() {}
+
+    // MARK: Public
+
+    /// Records `target` and scrolls to it after a yield, or cancels pending work when there is no target.
+    public func scroll(to target: ID?, action: @escaping @MainActor (ID) -> Void) {
+        self.target = target
+        guard let target else {
+            cancel()
+            return
+        }
+        schedule {
+            action(target)
+        }
+    }
+
+    public func cancel() {
+        task?.cancel()
+        task = nil
+    }
+
     // MARK: Internal
 
     /// The latest target resolved against the rendered content.
@@ -23,23 +48,6 @@ final class QuranScrollScheduler<ID: Hashable>: ObservableObject {
             guard !Task.isCancelled else { return }
             action()
         }
-    }
-
-    /// Records `target` and scrolls to it after a yield, or cancels pending work when there is no target.
-    func scroll(to target: ID?, action: @escaping @MainActor (ID) -> Void) {
-        self.target = target
-        guard let target else {
-            cancel()
-            return
-        }
-        schedule {
-            action(target)
-        }
-    }
-
-    func cancel() {
-        task?.cancel()
-        task = nil
     }
 
     // MARK: Private

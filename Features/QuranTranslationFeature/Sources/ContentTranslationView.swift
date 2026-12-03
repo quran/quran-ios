@@ -40,6 +40,9 @@ public struct ContentTranslationView: View {
             highlights: viewModel.highlights,
             scrollToItem: viewModel.scrollToItem,
             onReaderScroll: { viewModel.onReaderScroll() },
+            readerItemToRestore: viewModel.readerItemToRestore,
+            onScrollSettled: { viewModel.onScrollSettled() },
+            onReaderItemRestored: { viewModel.onReaderItemRestored() },
             tracker: viewModel.tracker,
             footnote: $viewModel.footnote,
             openURL: { viewModel.openURL($0) },
@@ -53,6 +56,9 @@ public struct ContentTranslationView: View {
             highlights: viewModel.highlights,
             scrollToItem: viewModel.scrollToItem,
             onReaderScroll: { viewModel.onReaderScroll() },
+            readerItemToRestore: viewModel.readerItemToRestore,
+            onScrollSettled: { viewModel.onScrollSettled() },
+            onReaderItemRestored: { viewModel.onReaderItemRestored() },
             tracker: viewModel.tracker,
             footnote: $viewModel.footnote,
             openURL: { viewModel.openURL($0) }
@@ -85,6 +91,9 @@ private struct ContentTranslationViewBody: View {
     let highlights: [AyahNumber: Color]
     let scrollToItem: TranslationItemId?
     let onReaderScroll: () -> Void
+    let readerItemToRestore: TranslationItemId?
+    let onScrollSettled: () -> Void
+    let onReaderItemRestored: () -> Void
     let tracker: CollectionTracker<TranslationItemId>
 
     @Binding var footnote: TranslationFootnote?
@@ -113,5 +122,10 @@ private struct ContentTranslationViewBody: View {
         .quranScrolling(scrollToValue: scrollToItem, onReaderScroll: onReaderScroll) { item in
             items.contains { $0.id == item } ? item : nil
         }
+        .keepingReaderRow(
+            itemToRestore: readerItemToRestore,
+            onScrollSettled: onScrollSettled,
+            onRestored: onReaderItemRestored
+        )
     }
 }

@@ -115,11 +115,9 @@ class Container: AppDependencies {
         return URL(validURL: url)
     }
 
+    /// Sync uses production unless `QURAN_OAUTH_ENVIRONMENT` is explicitly `prelive`.
     private static func usePreProductionSyncEnvironment() -> Bool {
-        guard let environment = nonEmptyEnvironmentValue("QURAN_OAUTH_ENVIRONMENT") else {
-            return true
-        }
-        return environment.lowercased() != "production"
+        nonEmptyEnvironmentValue("QURAN_OAUTH_ENVIRONMENT")?.lowercased() == "prelive"
     }
 }
 

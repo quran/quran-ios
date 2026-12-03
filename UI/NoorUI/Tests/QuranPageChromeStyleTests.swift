@@ -41,6 +41,27 @@ final class QuranPageChromeStyleTests: XCTestCase {
         }
     }
 
+    func test_lightPaletteDigits_reachAAContrastOnLightPages() {
+        let lightPages = ThemeStyle.styles.map { theme in
+            var environment = EnvironmentValues()
+            environment.colorScheme = .light
+            environment.themeStyle = theme
+            return (theme, environment)
+        }
+        .filter { $0.1.quranPageColorScheme == .light }
+        XCTAssertEqual(lightPages.map(\.0), [.paper, .original, .calm, .focus])
+
+        for (theme, environment) in lightPages {
+            // The color the reader paints behind the page and the markers.
+            let page = UIColor(environment.themeColors.background)
+            for style in [QuranPageChromeStyle.green, .blue, .bronze] {
+                let digits = UIColor(style.palette(for: .light, text: environment.themeColors.text).markerText)
+
+                XCTAssertGreaterThanOrEqual(contrast(digits, page), 4.5, "\(style) on \(theme)")
+            }
+        }
+    }
+
     private func contrast(_ a: UIColor, _ b: UIColor) -> CGFloat {
         let (high, low) = (max(a.relativeLuminance, b.relativeLuminance), min(a.relativeLuminance, b.relativeLuminance))
         return (high + 0.05) / (low + 0.05)

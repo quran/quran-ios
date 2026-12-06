@@ -200,12 +200,11 @@ private struct GRDBVerseTextPersistence {
     ) async throws -> [(verse: AyahNumber, text: Text)] {
         try await perform(operation: "search") {
             try await db.read { db in
-                // TODO: Use match for FTS.
-                // Use like to match "_" in the Arabic regex as `match` treats "_" as a regular character.
+                // `like`, not FTS `match`, to find text inside words and use "_" for similar Arabic letters.
                 let request = SQLRequest<Row>("""
                 SELECT text, sura, ayah
                 FROM \(sql: searchTable)
-                WHERE text like '%' || \(term) || '%'
+                WHERE search_normalize(text) like '%' || search_normalize_pattern(\(term)) || '%'
                 """)
                 let rows = try request.fetchAll(db)
                 return try rowsToResults(rows, quran: quran, transform: transform)

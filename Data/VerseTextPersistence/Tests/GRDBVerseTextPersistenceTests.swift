@@ -107,6 +107,23 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         XCTAssertEqual(results.map(\.text), ["dicendo \"perdono\""])
     }
 
+    func testTranslationSearchIgnoresCaseAccentsTashkeelAndPunctuation() async throws {
+        let cases = [
+            ("on the day of \u{1E24}unayn, when your great number", "the day of hunayn when"),
+            ("Аллах велик", "аллах"),
+            ("قَالَ اللَّهُ، عَلِيمٌ", "الله عليم"),
+        ]
+        for (storedText, term) in cases {
+            let databaseURL = try makeTranslationDatabase(text: storedText)
+            defer { try? FileManager.default.removeItem(at: databaseURL) }
+
+            let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+            let results = try await sut.search(for: term, quran: .hafsMadani1405)
+
+            XCTAssertEqual(results.map(\.verse), [verse], storedText)
+        }
+    }
+
     func testTranslationAutocompleteReturnsDecodedText() async throws {
         let databaseURL = try makeTranslationDatabase(text: "dicendo &quot;perdono&quot;")
         defer { try? FileManager.default.removeItem(at: databaseURL) }

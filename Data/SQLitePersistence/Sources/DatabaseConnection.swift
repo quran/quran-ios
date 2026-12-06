@@ -69,6 +69,10 @@ private struct DatabaseConnectionPool: Sendable {
                 configuration.readonly = readonly
                 // TODO: Remove and use singletons instead.
                 configuration.busyMode = .timeout(5)
+                configuration.prepareDatabase { db in
+                    db.add(function: .searchNormalize)
+                    db.add(function: .searchNormalizePattern)
+                }
                 return try DatabasePool(path: url.path, configuration: configuration)
             }
         } catch {

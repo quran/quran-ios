@@ -34,16 +34,23 @@ struct TranslationSearcher: Searcher {
 
     func search(for term: SearchTerm, quran: Quran) async throws -> [SearchResults] {
         let translations = try await getDownloadedTranslations()
-        let results = try await translations.asyncMap { translation -> [SearchResults] in
-            let persistence = versePersistenceBuilder(translation)
-            let persistenceSearcher = PersistenceSearcher<String>(
-                versePersistence: persistence,
-                source: .translation(translation)
-            )
-            let results = try await persistenceSearcher.search(for: term, quran: quran)
-            return results
+        return try await withThrowingTaskGroup(of: (Int, [SearchResults]).self) { group in
+            for (index, translation) in translations.enumerated() {
+                let persistence = versePersistenceBuilder(translation)
+                group.addTask {
+                    let persistenceSearcher = PersistenceSearcher<String>(
+                        versePersistence: persistence,
+                        source: .translation(translation)
+                    )
+                    return (index, try await persistenceSearcher.search(for: term, quran: quran))
+                }
+            }
+            var results = [[SearchResults]](repeating: [], count: translations.count)
+            for try await (index, translationResults) in group {
+                results[index] = translationResults
+            }
+            return results.flatMap { $0 }
         }
-        return results.flatMap { $0 }
     }
 
     // MARK: Private

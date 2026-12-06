@@ -127,6 +127,18 @@ class CompositeSearcherTests: XCTestCase {
         try await testSearch(term: "All")
     }
 
+    func testTranslationAutocompletionWithPunctuationFindsItsVerse() async throws {
+        let term = "the day of h"
+        let autocompletion = "the day of hunain (battle) when you rejoiced"
+        let verse = try XCTUnwrap(AyahNumber(quran: quran, sura: 9, ayah: 25))
+
+        let autocompletions = await searcher.autocomplete(term: term, quran: quran).map(\.text)
+        let results = try await searcher.search(for: autocompletion, quran: quran)
+
+        XCTAssertTrue(autocompletions.contains(autocompletion), "\(autocompletions)")
+        XCTAssertEqual(results.flatMap(\.items).map(\.ayah), [verse])
+    }
+
     func testTranslationMatchesRetainPlainTextType() async throws {
         let term = "All"
 

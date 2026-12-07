@@ -21,7 +21,7 @@ final class WebAuthenticationPage {
     /// it wasn't when the session failed to start. Does nothing while a page is open.
     func open(_ url: URL, over window: UIWindow, onClose: @escaping @MainActor (_ wasShown: Bool) -> Void) {
         // A second session would cancel the first, whose ending would then end the second's page too.
-        guard !isOpen else {
+        guard !Self.isOpen else {
             logger.info("Account & Sync: a web session is already open")
             return
         }
@@ -29,10 +29,10 @@ final class WebAuthenticationPage {
         // The page never redirects to a callback, so the session ends only when the user taps Cancel. The scheme is
         // one nothing registers or redirects to, so no page can end the session early. The iOS 15 deployment target
         // needs this initializer; the `callback:` one is iOS 17.4+.
-        let session = ASWebAuthenticationSession(url: url, callbackURLScheme: Self.callbackURLScheme) { [weak self] _, error in
+        let session = ASWebAuthenticationSession(url: url, callbackURLScheme: Self.callbackURLScheme) { _, error in
             Task { @MainActor in
                 Self.logEnding(error)
-                self?.isOpen = false
+                Self.isOpen = false
                 onClose(true)
             }
         }
@@ -40,13 +40,13 @@ final class WebAuthenticationPage {
         session.prefersEphemeralWebBrowserSession = false
         session.presentationContextProvider = presentationContext
         // Replacing the previous session releases it now, long after its page finished closing.
-        self.session = session
-        self.presentationContext = presentationContext
-        isOpen = true
+        Self.session = session
+        Self.presentationContext = presentationContext
+        Self.isOpen = true
 
         guard session.start() else {
             logger.error("Account & Sync: failed to start the web session for \(url)")
-            isOpen = false
+            Self.isOpen = false
             onClose(false)
             return
         }
@@ -58,10 +58,10 @@ final class WebAuthenticationPage {
 
     /// The last session, kept after its page closes. Its completion runs while the page is still animating away, and
     /// releasing the session then crashes UIKit when that dismissal ends (FB12132525), so the next page replaces it
-    /// instead.
-    private var session: ASWebAuthenticationSession?
-    private var presentationContext: WindowPresentationContext?
-    private var isOpen = false
+    /// instead. Static, so it outlives this object, which the Account & Sync screen owns and can drop at any time.
+    private static var session: ASWebAuthenticationSession?
+    private static var presentationContext: WindowPresentationContext?
+    private static var isOpen = false
 
     /// Every ending means the user closed the page; tapping Cancel reports a cancelled login.
     private static func logEnding(_ error: Error?) {

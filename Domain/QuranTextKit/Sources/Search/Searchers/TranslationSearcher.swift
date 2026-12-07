@@ -32,6 +32,13 @@ struct TranslationSearcher: Searcher {
         return []
     }
 
+    func prepareSearch() async {
+        // One at a time, to keep memory low.
+        for translation in (try? await getDownloadedTranslations()) ?? [] {
+            try? await versePersistenceBuilder(translation).prepareSearch()
+        }
+    }
+
     func search(for term: SearchTerm, quran: Quran) async throws -> [SearchResults] {
         let translations = try await getDownloadedTranslations()
         return try await withThrowingTaskGroup(of: (Int, [SearchResults]).self) { group in

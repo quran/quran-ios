@@ -6,19 +6,6 @@
 //
 
 import Foundation
-import GRDB
-
-extension DatabaseFunction {
-    /// Lets `LIKE` ignore case, accents, tashkeel, punctuation and spacing.
-    static let searchNormalize = DatabaseFunction("search_normalize", argumentCount: 1, pure: true) { values in
-        String.fromDatabaseValue(values[0])?.searchNormalized()
-    }
-
-    /// Keeps `_`, the wildcard search terms use for similar Arabic letters.
-    static let searchNormalizePattern = DatabaseFunction("search_normalize_pattern", argumentCount: 1, pure: true) { values in
-        String.fromDatabaseValue(values[0])?.searchNormalized(keepingWildcards: true)
-    }
-}
 
 extension String {
     /// Keeps letters, numbers and single spaces, folding case and compatibility forms (ﷲ, ﬁ).

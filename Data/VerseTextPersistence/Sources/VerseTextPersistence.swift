@@ -26,6 +26,8 @@ public protocol SearchableTextPersistence<Text> {
 
     func autocomplete(term: String) async throws -> [Text]
     func search(for term: String, quran: Quran) async throws -> [(verse: AyahNumber, text: Text)]
+    /// Builds what `search` needs ahead of time, so the first search doesn't wait for it.
+    func prepareSearch() async throws
 }
 
 public protocol VerseTextPersistence: SearchableTextPersistence<QuranText> {

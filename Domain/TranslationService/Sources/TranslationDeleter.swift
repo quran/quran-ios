@@ -22,6 +22,7 @@ import Foundation
 import QuranText
 import SystemDependencies
 import TranslationPersistence
+import VerseTextPersistence
 
 public struct TranslationDeleter {
     // MARK: Lifecycle
@@ -41,6 +42,7 @@ public struct TranslationDeleter {
         for url in translation.localFiles {
             try? fileSystem.removeItem(at: url)
         }
+        try? fileSystem.removeItem(at: SearchIndex.directory(for: translation.localPath.url))
 
         var translation = translation
         translation.installedVersion = nil

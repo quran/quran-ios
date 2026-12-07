@@ -4,11 +4,16 @@ import XCTest
 @testable import VerseTextPersistence
 
 final class GRDBVerseTextPersistenceTests: XCTestCase {
+    override func tearDown() {
+        try? FileManager.default.removeItem(at: searchIndexDirectory)
+        super.tearDown()
+    }
+
     func testTranslationSearchSkipsIntegerVerseReferences() async throws {
         let databaseURL = try makeTranslationDatabase(text: Int64(3666))
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let results = try await sut.search(for: "3666", quran: .hafsMadani1405)
 
         XCTAssertTrue(results.isEmpty)
@@ -18,7 +23,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         let databaseURL = try makeTranslationDatabase(text: "3666")
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let results = try await sut.search(for: "3666", quran: .hafsMadani1405)
 
         XCTAssertTrue(results.isEmpty)
@@ -40,7 +45,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
             """)
         }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let results = try await sut.search(for: "needle", quran: .hafsMadani1405)
 
         XCTAssertEqual(results.count, 1)
@@ -54,7 +59,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         )
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let texts = try await sut.textForVerses([verse])
 
         XCTAssertEqual(texts, [verse: .string("He said: \"{ABC}\" it's \u{2014} [[Sam, Ham, & Yafis]] <FG>")])
@@ -100,7 +105,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         let databaseURL = try makeTranslationDatabase(text: "dicendo &quot;perdono&quot;")
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let results = try await sut.search(for: "perdono", quran: .hafsMadani1405)
 
         XCTAssertEqual(results.map(\.verse), [verse])
@@ -117,7 +122,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
             let databaseURL = try makeTranslationDatabase(text: storedText)
             defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-            let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+            let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
             let results = try await sut.search(for: term, quran: .hafsMadani1405)
 
             XCTAssertEqual(results.map(\.verse), [verse], storedText)
@@ -128,19 +133,20 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         let databaseURL = try makeTranslationDatabase(text: "dicendo &quot;perdono&quot;")
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         let results = try await sut.autocomplete(term: "perd")
 
         XCTAssertEqual(results, ["dicendo \"perdono\""])
     }
 
     private let verse = AyahNumber(quran: .hafsMadani1405, sura: 35, ayah: 5)!
+    private let searchIndexDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
 
     private func translationText(storedText: String) async throws -> TranslationTextPersistenceModel {
         let databaseURL = try makeTranslationDatabase(text: storedText)
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
-        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL)
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
         return try await sut.textForVerse(verse)
     }
 

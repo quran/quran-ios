@@ -185,16 +185,26 @@ private struct GRDBVerseTextPersistence {
     // MARK: - Search
 
     func autocomplete(term: String) async throws -> [String] {
-        try await perform(operation: "autocomplete") {
-            try await db.read { db in
-                let request = SQLRequest<String>("""
+        let pattern = term.searchNormalized(splittingWordsAtPunctuation: true)
+        if pattern.isEmpty {
+            return []
+        }
+        return try await perform(operation: "autocomplete") {
+            try await readSearchIndex { db in
+                // Matches from the start of a word, like an FTS prefix query.
+                try SQLRequest<String>("""
+                SELECT text
+                FROM verses
+                WHERE ' ' || words like '% ' || \(pattern) || '%'
+                LIMIT 100
+                """).fetchAll(db)
+            } source: { [searchTable] db in
+                try SQLRequest<String>("""
                 SELECT text
                 FROM \(sql: searchTable)
                 WHERE text match \(term) || '*'
                 LIMIT 100
-                """)
-                let rows = try request.fetchAll(db)
-                return rows
+                """).fetchAll(db)
             }
         }
     }
@@ -204,19 +214,21 @@ private struct GRDBVerseTextPersistence {
         quran: Quran,
         transform: @escaping (Row, Quran) throws -> Text?
     ) async throws -> [(verse: AyahNumber, text: Text)] {
-        try await perform(operation: "search") {
-            let rows: [Row]
-            do {
-                rows = try await searchIndexedRows(for: term)
-            } catch {
-                crasher.recordError(error, reason: "Search index unavailable")
-                rows = try await db.read { [searchTable] db in
-                    try SQLRequest<Row>("""
-                    SELECT text, sura, ayah
-                    FROM \(sql: searchTable)
-                    WHERE text like '%' || \(term) || '%'
-                    """).fetchAll(db)
-                }
+        let pattern = term.searchNormalized(keepingWildcards: true)
+        return try await perform(operation: "search") {
+            let rows = try await readSearchIndex { db in
+                // `like`, not FTS `match`, to find text inside words and use "_" for similar Arabic letters.
+                try SQLRequest<Row>("""
+                SELECT text, sura, ayah
+                FROM verses
+                WHERE normalized like '%' || \(pattern) || '%'
+                """).fetchAll(db)
+            } source: { [searchTable] db in
+                try SQLRequest<Row>("""
+                SELECT text, sura, ayah
+                FROM \(sql: searchTable)
+                WHERE text like '%' || \(term) || '%'
+                """).fetchAll(db)
             }
             return try rowsToResults(rows, quran: quran, transform: transform)
         }
@@ -239,22 +251,23 @@ private struct GRDBVerseTextPersistence {
         try await SearchIndexBuilder.shared.index(for: fileURL, table: searchTable, in: searchIndexDirectory)
     }
 
-    private func searchIndexedRows(for term: String) async throws -> [Row] {
-        let index = try await searchIndex()
-        let pattern = term.searchNormalized(keepingWildcards: true)
+    /// Reads the search index, or the source table if the index can't be built or read.
+    private func readSearchIndex<T>(
+        _ read: @Sendable @escaping (Database) throws -> T,
+        source readSource: @Sendable @escaping (Database) throws -> T
+    ) async throws -> T {
         do {
-            return try await DatabaseConnection(url: index).read { db in
-                // `like`, not FTS `match`, to find text inside words and use "_" for similar Arabic letters.
-                try SQLRequest<Row>("""
-                SELECT text, sura, ayah
-                FROM verses
-                WHERE normalized like '%' || \(pattern) || '%'
-                """).fetchAll(db)
+            let index = try await searchIndex()
+            do {
+                return try await DatabaseConnection(url: index).read(read)
+            } catch {
+                // The next search rebuilds it.
+                try? FileManager.default.removeItem(at: index)
+                throw error
             }
         } catch {
-            // The next search rebuilds it.
-            try? FileManager.default.removeItem(at: index)
-            throw error
+            crasher.recordError(error, reason: "Search index unavailable")
+            return try await db.read(readSource)
         }
     }
 

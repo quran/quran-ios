@@ -10,8 +10,9 @@ import Foundation
 extension String {
     /// Keeps letters, numbers and single spaces, folding case and compatibility forms (ﷲ, ﬁ).
     /// Accents drop (Ḥ → h), but Arabic letters keep their hamza.
-    func searchNormalized(keepingWildcards: Bool = false) -> String {
-        var normalizer = SearchNormalizer(keepsWildcards: keepingWildcards)
+    /// Punctuation and symbols drop, joining their neighbors (Al-Lauh → allauh), unless they split words.
+    func searchNormalized(keepingWildcards: Bool = false, splittingWordsAtPunctuation: Bool = false) -> String {
+        var normalizer = SearchNormalizer(keepsWildcards: keepingWildcards, splitsWordsAtPunctuation: splittingWordsAtPunctuation)
         var run = String.UnicodeScalarView()
         var runIsArabic = false
         // Footnote markers separate words in search results.
@@ -33,6 +34,7 @@ extension String {
 
 private struct SearchNormalizer {
     let keepsWildcards: Bool
+    let splitsWordsAtPunctuation: Bool
     var result = String.UnicodeScalarView()
     private var needsSpace = false
 
@@ -55,6 +57,11 @@ private struct SearchNormalizer {
             }
         case .connectorPunctuation where keepsWildcards && scalar == "_":
             appendKeepingSpace(scalar)
+        case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation, .initialPunctuation,
+             .finalPunctuation, .otherPunctuation, .mathSymbol, .currencySymbol, .modifierSymbol, .otherSymbol:
+            if splitsWordsAtPunctuation {
+                needsSpace = !result.isEmpty
+            }
         default:
             break
         }

@@ -76,8 +76,11 @@ final class SearchIndexTests: XCTestCase {
         FileManager.default.createFile(atPath: directory.path, contents: Data()) // Blocks the index folder.
 
         let results = try await search("verse")
+        let persistence = GRDBTranslationVerseTextPersistence(fileURL: source, searchIndexDirectory: directory)
+        let autocompletions = try await persistence.autocomplete(term: "ver")
 
         XCTAssertEqual(results.map(\.text), ["Verse"])
+        XCTAssertEqual(autocompletions, ["Verse"])
     }
 
     // MARK: Private

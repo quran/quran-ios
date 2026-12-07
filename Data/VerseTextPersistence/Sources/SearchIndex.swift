@@ -76,8 +76,10 @@ actor SearchIndexBuilder {
         let rows = try await DatabaseQueue(path: source.path, configuration: configuration).read { db in
             try Row.fetchAll(db, SQLRequest<Row>("SELECT sura, ayah, text FROM \(sql: table)")).map { row in
                 let text: DatabaseValue = row["text"]
-                let normalized = String.fromDatabaseValue(text)?.searchNormalized() ?? ""
-                return [row["sura"], row["ayah"], text, normalized.databaseValue]
+                let decoded = String.fromDatabaseValue(text)?.decodingHTMLEntities() ?? ""
+                let normalized = decoded.searchNormalized()
+                let words = decoded.searchNormalized(splittingWordsAtPunctuation: true)
+                return [row["sura"], row["ayah"], text, normalized.databaseValue, words.databaseValue]
             }
         }
 
@@ -90,8 +92,8 @@ actor SearchIndexBuilder {
 
         let database = try DatabaseQueue(path: temporaryURL.path)
         try await database.write { db in
-            try db.execute(sql: "CREATE TABLE verses(sura, ayah, text, normalized TEXT NOT NULL)")
-            let insert = try db.makeStatement(sql: "INSERT INTO verses VALUES (?, ?, ?, ?)")
+            try db.execute(sql: "CREATE TABLE verses(sura, ayah, text, normalized TEXT NOT NULL, words TEXT NOT NULL)")
+            let insert = try db.makeStatement(sql: "INSERT INTO verses VALUES (?, ?, ?, ?, ?)")
             for row in rows {
                 try insert.execute(arguments: StatementArguments(row))
             }

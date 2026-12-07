@@ -129,6 +129,35 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         }
     }
 
+    func testTranslationAutocompleteIgnoresCaseAccentsTashkeelAndPunctuation() async throws {
+        let cases = [
+            ("on the day of \u{1E24}unayn, when your great number", "day of hunayn wh"),
+            ("Аллах велик", "аллах в"),
+            ("قَالَ اللَّهُ، عَلِيمٌ", "الله ع"),
+        ]
+        for (storedText, term) in cases {
+            let databaseURL = try makeTranslationDatabase(text: storedText)
+            defer { try? FileManager.default.removeItem(at: databaseURL) }
+
+            let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
+            let results = try await sut.autocomplete(term: term)
+
+            XCTAssertEqual(results, [storedText], storedText)
+        }
+    }
+
+    func testTranslationAutocompleteMatchesFromTheStartOfAWord() async throws {
+        let databaseURL = try makeTranslationDatabase(text: "on the day of Hunayn")
+        defer { try? FileManager.default.removeItem(at: databaseURL) }
+
+        let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
+        let wordStart = try await sut.autocomplete(term: "huna")
+        let wordMiddle = try await sut.autocomplete(term: "nayn")
+
+        XCTAssertEqual(wordStart, ["on the day of Hunayn"])
+        XCTAssertEqual(wordMiddle, [])
+    }
+
     func testTranslationAutocompleteReturnsDecodedText() async throws {
         let databaseURL = try makeTranslationDatabase(text: "dicendo &quot;perdono&quot;")
         defer { try? FileManager.default.removeItem(at: databaseURL) }

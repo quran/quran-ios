@@ -64,7 +64,31 @@ final class ThemedColorInvertTests: XCTestCase {
         assertEqual(color, pixel(of: rotated.multiplied(by: text)))
     }
 
+    func test_frozenPage_drawsBothColorSchemesLikeTheLivePage() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("The ink shader needs iOS 17") }
+        // Frozen bitmaps stand in for the page while the app has no GPU, so they must keep the theme ink.
+        for scheme in [ColorScheme.light, .dark] {
+            let frozen = try XCTUnwrap(QuranThemedImage.render(
+                solidImage(.black),
+                size: CGSize(width: 4, height: 4),
+                scale: 1,
+                themeStyle: .calm,
+                colorScheme: scheme
+            ))
+            let cgImage = try XCTUnwrap(frozen.cgImage)
+            let ink = pixel { $0.draw(cgImage, in: CGRect(x: 0, y: 0, width: 1, height: 1)) }
+            assertEqual(ink, pixel(of: textColor(.calm, scheme)), "\(scheme)")
+        }
+    }
+
     // MARK: Private
+
+    private func solidImage(_ color: UIColor) -> UIImage {
+        UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { context in
+            color.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+        }
+    }
 
     @available(iOS 16.0, *)
     private func rendered(
@@ -73,11 +97,7 @@ final class ThemedColorInvertTests: XCTestCase {
         colorScheme: ColorScheme,
         themeColorScheme: ColorScheme? = nil
     ) throws -> [Int] {
-        let image = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { context in
-            color.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
-        }
-        let renderer = ImageRenderer(content: QuranThemedImage(image: image)
+        let renderer = ImageRenderer(content: QuranThemedImage(image: solidImage(color))
             .frame(width: 4, height: 4)
             .environment(\.themeStyle, style)
             .environment(\.colorScheme, colorScheme)

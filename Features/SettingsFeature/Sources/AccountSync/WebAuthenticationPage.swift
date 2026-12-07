@@ -17,11 +17,11 @@ import VLogging
 final class WebAuthenticationPage {
     // MARK: Internal
 
-    /// Opens `url` over `window`, keeping the session until the user closes the page, then calls `onClose` with
-    /// whether the page was shown; it wasn't when the session failed to start. Does nothing while a page is open.
+    /// Opens `url` over `window`, then calls `onClose` once the user closes the page, with whether the page was shown;
+    /// it wasn't when the session failed to start. Does nothing while a page is open.
     func open(_ url: URL, over window: UIWindow, onClose: @escaping @MainActor (_ wasShown: Bool) -> Void) {
-        // A second session would cancel the first, whose ending would then release the second.
-        guard session == nil else {
+        // A second session would cancel the first, whose ending would then end the second's page too.
+        guard !isOpen else {
             logger.info("Account & Sync: a web session is already open")
             return
         }
@@ -32,19 +32,21 @@ final class WebAuthenticationPage {
         let session = ASWebAuthenticationSession(url: url, callbackURLScheme: Self.callbackURLScheme) { [weak self] _, error in
             Task { @MainActor in
                 Self.logEnding(error)
-                self?.close()
+                self?.isOpen = false
                 onClose(true)
             }
         }
         // Non-ephemeral on purpose, to share the sign-in cookies.
         session.prefersEphemeralWebBrowserSession = false
         session.presentationContextProvider = presentationContext
+        // Replacing the previous session releases it now, long after its page finished closing.
         self.session = session
         self.presentationContext = presentationContext
+        isOpen = true
 
         guard session.start() else {
             logger.error("Account & Sync: failed to start the web session for \(url)")
-            close()
+            isOpen = false
             onClose(false)
             return
         }
@@ -54,8 +56,12 @@ final class WebAuthenticationPage {
 
     private static let callbackURLScheme = "com.quran.ios.manage-account"
 
+    /// The last session, kept after its page closes. Its completion runs while the page is still animating away, and
+    /// releasing the session then crashes UIKit when that dismissal ends (FB12132525), so the next page replaces it
+    /// instead.
     private var session: ASWebAuthenticationSession?
     private var presentationContext: WindowPresentationContext?
+    private var isOpen = false
 
     /// Every ending means the user closed the page; tapping Cancel reports a cancelled login.
     private static func logEnding(_ error: Error?) {
@@ -64,11 +70,6 @@ final class WebAuthenticationPage {
         } else {
             logger.info("Account & Sync: the user closed the web session")
         }
-    }
-
-    private func close() {
-        session = nil
-        presentationContext = nil
     }
 }
 

@@ -17,10 +17,10 @@ import VLogging
 final class WebAuthenticationPage {
     // MARK: Internal
 
-    /// Opens `url` over `window`, then calls `onClose` once the user closes the page, with whether the page was shown;
-    /// it wasn't when the session failed to start. Does nothing while a page is open.
+    /// Opens `url` over `window`, then calls `onClose` with whether the page was shown; it wasn't when the session
+    /// failed to start. Does nothing while a page is open.
     func open(_ url: URL, over window: UIWindow, onClose: @escaping @MainActor (_ wasShown: Bool) -> Void) {
-        // A second session would cancel the first, whose ending would then end the second's page too.
+        // A second session would cancel the first, whose ending would then report the second closed.
         guard !Self.isOpen else {
             logger.info("Account & Sync: a web session is already open")
             return
@@ -39,7 +39,6 @@ final class WebAuthenticationPage {
         // Non-ephemeral on purpose, to share the sign-in cookies.
         session.prefersEphemeralWebBrowserSession = false
         session.presentationContextProvider = presentationContext
-        // Replacing the previous session releases it now, long after its page finished closing.
         Self.session = session
         Self.presentationContext = presentationContext
         Self.isOpen = true
@@ -56,9 +55,8 @@ final class WebAuthenticationPage {
 
     private static let callbackURLScheme = "com.quran.ios.manage-account"
 
-    /// The last session, kept after its page closes. Its completion runs while the page is still animating away, and
-    /// releasing the session then crashes UIKit when that dismissal ends (FB12132525), so the next page replaces it
-    /// instead. Static, so it outlives this object, which the Account & Sync screen owns and can drop at any time.
+    /// Static and kept until the next page: releasing the session while its page is dismissing crashes UIKit
+    /// (FB12132525), and the screen owning this object can drop it at any time.
     private static var session: ASWebAuthenticationSession?
     private static var presentationContext: WindowPresentationContext?
     private static var isOpen = false

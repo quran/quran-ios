@@ -33,6 +33,7 @@ public struct CompositeSearcher {
 
         let simpleSearchers: [Searcher] = [numberSearcher, suraSearcher, quranSearcher]
         self.simpleSearchers = simpleSearchers
+        self.quranVerseTextPersistence = quranVerseTextPersistence
         translationsSearcher = translationSearcher
     }
 
@@ -49,6 +50,13 @@ public struct CompositeSearcher {
     }
 
     // MARK: Public
+
+    /// Builds the search indexes ahead of the first search.
+    public func prepareSearch() async {
+        async let translations: Void = translationsSearcher.prepareSearch()
+        try? await quranVerseTextPersistence.prepareSearch()
+        await translations
+    }
 
     public func autocomplete(term: String, quran: Quran) async -> [SearchText] {
         guard let term = SearchTerm(term, normalizeUnicode: false) else {
@@ -95,7 +103,8 @@ public struct CompositeSearcher {
     // MARK: Private
 
     private let simpleSearchers: [Searcher]
-    private let translationsSearcher: Searcher
+    private let quranVerseTextPersistence: any VerseTextPersistence
+    private let translationsSearcher: TranslationSearcher
 
     private func groupedResults(_ results: [SearchResults]) -> [SearchResults] {
         var resultsPerSource: [SearchResults.Source: [SearchResult]] = [:]

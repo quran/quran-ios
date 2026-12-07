@@ -507,6 +507,7 @@ private func domainTargets() -> [[Target]] {
         ], testDependencies: [
             "TranslationServiceFake",
             "BatchDownloaderFake",
+            "VerseTextPersistence",
         ]),
 
         target(type, name: "TranslationServiceFake", hasTests: false, dependencies: [

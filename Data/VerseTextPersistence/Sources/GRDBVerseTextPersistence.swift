@@ -35,8 +35,8 @@ public struct GRDBQuranVerseTextPersistence: VerseTextPersistence {
         self.init(mode: .arabic, fileURL: fileURL)
     }
 
-    public init(mode: Mode, fileURL: URL) {
-        persistence = GRDBVerseTextPersistence(fileURL: fileURL, textTable: mode.tabelName)
+    public init(mode: Mode, fileURL: URL, searchIndexDirectory: URL = SearchIndex.defaultDirectory) {
+        persistence = GRDBVerseTextPersistence(fileURL: fileURL, textTable: mode.tabelName, searchIndexDirectory: searchIndexDirectory)
     }
 
     // MARK: Public
@@ -57,6 +57,10 @@ public struct GRDBQuranVerseTextPersistence: VerseTextPersistence {
         try await persistence.search(for: term, quran: quran, transform: textFromRow)
     }
 
+    public func prepareSearch() async throws {
+        try await persistence.prepareSearch()
+    }
+
     // MARK: Private
 
     private let persistence: GRDBVerseTextPersistence
@@ -72,9 +76,9 @@ public struct GRDBQuranVerseTextPersistence: VerseTextPersistence {
 public struct GRDBTranslationVerseTextPersistence: TranslationVerseTextPersistence {
     // MARK: Lifecycle
 
-    public init(fileURL: URL) {
+    public init(fileURL: URL, searchIndexDirectory: URL = SearchIndex.defaultDirectory) {
         self.fileURL = fileURL
-        persistence = GRDBVerseTextPersistence(fileURL: fileURL, textTable: "verses")
+        persistence = GRDBVerseTextPersistence(fileURL: fileURL, textTable: "verses", searchIndexDirectory: searchIndexDirectory)
     }
 
     // MARK: Public
@@ -100,6 +104,10 @@ public struct GRDBTranslationVerseTextPersistence: TranslationVerseTextPersisten
                 return nil
             }
         }
+    }
+
+    public func prepareSearch() async throws {
+        try await persistence.prepareSearch()
     }
 
     // MARK: Private
@@ -137,13 +145,11 @@ public struct GRDBTranslationVerseTextPersistence: TranslationVerseTextPersisten
 private struct GRDBVerseTextPersistence {
     // MARK: Lifecycle
 
-    init(db: DatabaseConnection, textTable: String) {
-        self.db = db
+    init(fileURL: URL, textTable: String, searchIndexDirectory: URL) {
+        self.fileURL = fileURL
+        db = DatabaseConnection(url: fileURL)
         self.textTable = textTable
-    }
-
-    init(fileURL: URL, textTable: String) {
-        self.init(db: DatabaseConnection(url: fileURL), textTable: textTable)
+        self.searchIndexDirectory = searchIndexDirectory
     }
 
     // MARK: Internal
@@ -179,16 +185,27 @@ private struct GRDBVerseTextPersistence {
     // MARK: - Search
 
     func autocomplete(term: String) async throws -> [String] {
-        try await perform(operation: "autocomplete") {
-            try await db.read { db in
-                let request = SQLRequest<String>("""
+        let pattern = term.searchNormalized(splittingWordsAtPunctuation: true)
+        if pattern.isEmpty {
+            return []
+        }
+        return try await perform(operation: "autocomplete") {
+            // Doesn't wait for a build, which `prepareSearch` and `search` start.
+            try await readSearchIndex(waitingForBuild: false) { db in
+                // Matches from the start of a word, like an FTS prefix query.
+                try SQLRequest<String>("""
+                SELECT text
+                FROM verses
+                WHERE ' ' || words like '% ' || \(pattern) || '%'
+                LIMIT 100
+                """).fetchAll(db)
+            } source: { [searchTable] db in
+                try SQLRequest<String>("""
                 SELECT text
                 FROM \(sql: searchTable)
                 WHERE text match \(term) || '*'
                 LIMIT 100
-                """)
-                let rows = try request.fetchAll(db)
-                return rows
+                """).fetchAll(db)
             }
         }
     }
@@ -198,25 +215,69 @@ private struct GRDBVerseTextPersistence {
         quran: Quran,
         transform: @escaping (Row, Quran) throws -> Text?
     ) async throws -> [(verse: AyahNumber, text: Text)] {
-        try await perform(operation: "search") {
-            try await db.read { db in
-                // TODO: Use match for FTS.
-                // Use like to match "_" in the Arabic regex as `match` treats "_" as a regular character.
-                let request = SQLRequest<Row>("""
+        let pattern = term.searchNormalized(keepingWildcards: true)
+        return try await perform(operation: "search") {
+            let rows = try await readSearchIndex { db in
+                // `like`, not FTS `match`, to find text inside words and use "_" for similar Arabic letters.
+                try SQLRequest<Row>("""
+                SELECT text, sura, ayah
+                FROM verses
+                WHERE normalized like '%' || \(pattern) || '%'
+                """).fetchAll(db)
+            } source: { [searchTable] db in
+                try SQLRequest<Row>("""
                 SELECT text, sura, ayah
                 FROM \(sql: searchTable)
                 WHERE text like '%' || \(term) || '%'
-                """)
-                let rows = try request.fetchAll(db)
-                return try rowsToResults(rows, quran: quran, transform: transform)
+                """).fetchAll(db)
             }
+            return try rowsToResults(rows, quran: quran, transform: transform)
+        }
+    }
+
+    func prepareSearch() async throws {
+        try await perform(operation: "prepare_search") {
+            _ = try await searchIndex()
         }
     }
 
     // MARK: Private
 
+    private let fileURL: URL
     private let textTable: String
     private let searchTable = "verses"
+    private let searchIndexDirectory: URL
+
+    private func searchIndex() async throws -> URL {
+        try await SearchIndexBuilder.shared.index(for: fileURL, table: searchTable, in: searchIndexDirectory)
+    }
+
+    /// Reads the search index, or the source table if the index isn't available.
+    private func readSearchIndex<T>(
+        waitingForBuild: Bool = true,
+        _ read: @Sendable @escaping (Database) throws -> T,
+        source readSource: @Sendable @escaping (Database) throws -> T
+    ) async throws -> T {
+        let index: URL?
+        do {
+            index = waitingForBuild ? try await searchIndex() : SearchIndex.builtURL(for: fileURL, in: searchIndexDirectory)
+        } catch {
+            if !(error is SearchIndexUnavailable) {
+                crasher.recordError(error, reason: "Search index unavailable")
+            }
+            index = nil
+        }
+        if let index {
+            do {
+                return try await DatabaseConnection(url: index).read(read)
+            } catch {
+                // The next search rebuilds it.
+                try? FileManager.default.removeItem(at: index)
+                crasher.recordError(error, reason: "Search index unreadable")
+            }
+        }
+        return try await db.read(readSource)
+    }
 
     private func perform<T>(operation: String, body: () async throws -> T) async throws -> T {
         let store = "verse_text_\(textTable)"

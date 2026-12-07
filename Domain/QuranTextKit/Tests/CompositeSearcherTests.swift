@@ -32,6 +32,7 @@ class CompositeSearcherTests: XCTestCase {
             localTranslationRetriever: translationsRetriever,
             versePersistenceBuilder: TestData.translationsPersistenceBuilder
         )
+        await searcher.prepareSearch()
     }
 
     override func tearDown() {

@@ -28,7 +28,7 @@ public enum SearchIndex {
     // MARK: Internal
 
     /// Bump whenever `searchNormalized()` or the index's layout changes, so every index is rebuilt.
-    static let version = 1
+    static let version = 2
 
     static func url(for source: URL, in directory: URL) throws -> URL {
         // Not `URL.resourceValues`, which caches them on the URL.
@@ -37,6 +37,25 @@ public enum SearchIndex {
         let modified = Int(((attributes[.modificationDate] as? Date)?.timeIntervalSince1970 ?? 0) * 1000)
         return self.directory(for: source, in: directory)
             .appendingPathComponent("v\(version)-\(size)-\(modified).sqlite")
+    }
+
+    /// The index of `source`, if it's built.
+    static func builtURL(for source: URL, in directory: URL) -> URL? {
+        guard let url = try? url(for: source, in: directory), FileManager.default.fileExists(atPath: url.path) else {
+            return nil
+        }
+        return url
+    }
+}
+
+/// A build that already failed this session, so it isn't retried on every search.
+struct SearchIndexUnavailable: Error {}
+
+extension String {
+    /// The index's columns for a verse's stored text: `normalized` for search, `words` for autocomplete.
+    func searchIndexColumns() -> (normalized: String, words: String) {
+        let text = decodingHTMLEntities()
+        return (text.searchNormalized(), text.searchNormalized(splittingWordsAtPunctuation: true))
     }
 }
 
@@ -48,6 +67,9 @@ actor SearchIndexBuilder {
 
     func index(for source: URL, table: String, in directory: URL) async throws -> URL {
         let url = try SearchIndex.url(for: source, in: directory)
+        if failedBuilds.contains(url) {
+            throw SearchIndexUnavailable()
+        }
         if let build = builds[url] {
             try await build.value
             return url
@@ -61,31 +83,36 @@ actor SearchIndexBuilder {
         }
         builds[url] = build
         defer { builds[url] = nil }
-        try await build.value
+        do {
+            try await build.value
+        } catch {
+            failedBuilds.insert(url)
+            throw error
+        }
         return url
     }
 
     // MARK: Private
 
     private var builds: [URL: Task<Void, Error>] = [:]
+    private var failedBuilds: Set<URL> = []
 
     private static func build(_ url: URL, from source: URL, table: String, in directory: URL) async throws {
+        let fileManager = FileManager.default
+        let folder = url.deletingLastPathComponent()
+        try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+
         // Not a pooled `DatabaseConnection`, which may still read the file `source` replaced.
         var configuration = Configuration()
         configuration.readonly = true
         let rows = try await DatabaseQueue(path: source.path, configuration: configuration).read { db in
             try Row.fetchAll(db, SQLRequest<Row>("SELECT sura, ayah, text FROM \(sql: table)")).map { row in
                 let text: DatabaseValue = row["text"]
-                let decoded = String.fromDatabaseValue(text)?.decodingHTMLEntities() ?? ""
-                let normalized = decoded.searchNormalized()
-                let words = decoded.searchNormalized(splittingWordsAtPunctuation: true)
-                return [row["sura"], row["ayah"], text, normalized.databaseValue, words.databaseValue]
+                let columns = String.fromDatabaseValue(text)?.searchIndexColumns() ?? (normalized: "", words: "")
+                return [row["sura"], row["ayah"], text, columns.normalized.databaseValue, columns.words.databaseValue]
             }
         }
 
-        let fileManager = FileManager.default
-        let folder = url.deletingLastPathComponent()
-        try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
         // Built aside and moved in, so a search never opens a partial index.
         let temporaryURL = folder.appendingPathComponent("\(UUID().uuidString).tmp")
         defer { try? fileManager.removeItem(at: temporaryURL) }

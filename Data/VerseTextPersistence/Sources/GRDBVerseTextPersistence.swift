@@ -190,7 +190,8 @@ private struct GRDBVerseTextPersistence {
             return []
         }
         return try await perform(operation: "autocomplete") {
-            try await readSearchIndex { db in
+            // Doesn't wait for a build, which `prepareSearch` and `search` start.
+            try await readSearchIndex(waitingForBuild: false) { db in
                 // Matches from the start of a word, like an FTS prefix query.
                 try SQLRequest<String>("""
                 SELECT text
@@ -251,24 +252,31 @@ private struct GRDBVerseTextPersistence {
         try await SearchIndexBuilder.shared.index(for: fileURL, table: searchTable, in: searchIndexDirectory)
     }
 
-    /// Reads the search index, or the source table if the index can't be built or read.
+    /// Reads the search index, or the source table if the index isn't available.
     private func readSearchIndex<T>(
+        waitingForBuild: Bool = true,
         _ read: @Sendable @escaping (Database) throws -> T,
         source readSource: @Sendable @escaping (Database) throws -> T
     ) async throws -> T {
+        let index: URL?
         do {
-            let index = try await searchIndex()
+            index = waitingForBuild ? try await searchIndex() : SearchIndex.builtURL(for: fileURL, in: searchIndexDirectory)
+        } catch {
+            if !(error is SearchIndexUnavailable) {
+                crasher.recordError(error, reason: "Search index unavailable")
+            }
+            index = nil
+        }
+        if let index {
             do {
                 return try await DatabaseConnection(url: index).read(read)
             } catch {
                 // The next search rebuilds it.
                 try? FileManager.default.removeItem(at: index)
-                throw error
+                crasher.recordError(error, reason: "Search index unreadable")
             }
-        } catch {
-            crasher.recordError(error, reason: "Search index unavailable")
-            return try await db.read(readSource)
         }
+        return try await db.read(readSource)
     }
 
     private func perform<T>(operation: String, body: () async throws -> T) async throws -> T {

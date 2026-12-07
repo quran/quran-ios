@@ -140,6 +140,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
             defer { try? FileManager.default.removeItem(at: databaseURL) }
 
             let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
+            try await sut.prepareSearch()
             let results = try await sut.autocomplete(term: term)
 
             XCTAssertEqual(results, [storedText], storedText)
@@ -151,6 +152,7 @@ final class GRDBVerseTextPersistenceTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: databaseURL) }
 
         let sut = GRDBTranslationVerseTextPersistence(fileURL: databaseURL, searchIndexDirectory: searchIndexDirectory)
+        try await sut.prepareSearch()
         let wordStart = try await sut.autocomplete(term: "huna")
         let wordMiddle = try await sut.autocomplete(term: "nayn")
 

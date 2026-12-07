@@ -83,6 +83,31 @@ final class SearchIndexTests: XCTestCase {
         XCTAssertEqual(autocompletions, ["Verse"])
     }
 
+    func testAutocompleteDoesNotWaitForTheIndex() async throws {
+        try writeSource("verse", modified: Date(timeIntervalSince1970: 1))
+        let persistence = GRDBTranslationVerseTextPersistence(fileURL: source, searchIndexDirectory: directory)
+
+        let autocompletions = try await persistence.autocomplete(term: "ver")
+
+        XCTAssertEqual(autocompletions, ["verse"])
+        XCTAssertNil(SearchIndex.builtURL(for: source, in: directory))
+    }
+
+    func testDropsAnIndexItCannotQuery() async throws {
+        try writeSource("verse", modified: Date(timeIntervalSince1970: 1))
+        let index = try SearchIndex.url(for: source, in: directory)
+        try FileManager.default.createDirectory(at: index.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try await DatabaseQueue(path: index.path).write { db in
+            try db.execute(sql: "CREATE TABLE verses(sura, ayah, text, normalized)")
+        }
+        let persistence = GRDBTranslationVerseTextPersistence(fileURL: source, searchIndexDirectory: directory)
+
+        let autocompletions = try await persistence.autocomplete(term: "ver")
+
+        XCTAssertEqual(autocompletions, ["verse"])
+        XCTAssertNil(SearchIndex.builtURL(for: source, in: directory))
+    }
+
     // MARK: Private
 
     private let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

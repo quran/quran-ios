@@ -169,16 +169,14 @@ private extension PersistenceError {
 
         if let error = error as? PersistenceError {
             self = error
+        } else if let error = error as? DatabaseError, dbFileIssueCodes.contains(error.extendedResultCode) {
+            // remove the db file as sometimes, the download is completed with error.
+            try? FileManager.default.removeItem(at: databaseURL)
+            logger.error("Bad file error while executing query. Error: \(error).")
+            self = PersistenceError.badFile(error)
+        } else {
+            self = PersistenceError.query(error)
         }
-        if let error = error as? DatabaseError {
-            if dbFileIssueCodes.contains(error.extendedResultCode) {
-                // remove the db file as sometimes, the download is completed with error.
-                try? FileManager.default.removeItem(at: databaseURL)
-                logger.error("Bad file error while executing query. Error: \(error).")
-                self = PersistenceError.badFile(error)
-            }
-        }
-        self = PersistenceError.query(error)
     }
 }
 

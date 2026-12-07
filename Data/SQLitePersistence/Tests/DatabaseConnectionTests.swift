@@ -5,7 +5,6 @@
 //  Created by Mohamed Afifi on 2023-05-27.
 //
 
-import AsyncUtilitiesForTesting
 import Combine
 import GRDB
 import XCTest
@@ -114,12 +113,28 @@ class DatabaseConnectionTests: XCTestCase {
         try "corrupted data".write(to: testURL, atomically: true, encoding: .utf8)
 
         let connection = DatabaseConnection(url: testURL)
-        await AsyncAssertThrows(try await {
+        do {
             _ = try await connection.readNames()
-        }(), nil)
+            XCTFail("Expected an error")
+        } catch {
+            guard case .badFile? = error as? SQLitePersistence.PersistenceError else { return XCTFail("\(error)") }
+        }
 
         // Database should be deleted because the error is SQLITE_NOTADB.
         XCTAssertFalse(testURL.isReachable)
+    }
+
+    func test_persistenceErrorThrownWhileReadingIsKept() async throws {
+        let connection = DatabaseConnection(url: testURL, readonly: false)
+        try await connection.createNamesTable()
+
+        do {
+            _ = try await connection.read { _ -> String in throw SQLitePersistence.PersistenceError.general("missing") }
+            XCTFail("Expected an error")
+        } catch {
+            guard case .general(let message)? = error as? SQLitePersistence.PersistenceError else { return XCTFail("\(error)") }
+            XCTAssertEqual(message, "missing")
+        }
     }
 
     // MARK: Private

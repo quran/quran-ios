@@ -7,6 +7,7 @@
 
 import Preferences
 import QuranText
+import UIKit
 
 public struct QuranContentStatePreferences {
     // MARK: Lifecycle
@@ -20,7 +21,7 @@ public struct QuranContentStatePreferences {
     @TransformedPreference(showQuranTranslationView, transformer: quranModeTransfomer)
     public var quranMode: QuranMode
 
-    /// Whether the reader may show two pages side by side. On by default.
+    /// Whether the reader may show two pages side by side. Off by default on iPhone.
     /// Resolve it with `TwoPagesUtils.isEnabled(preference:windowSize:)`.
     @Preference(twoPagesEnabled)
     public var twoPagesEnabled: Bool
@@ -51,7 +52,8 @@ public struct QuranContentStatePreferences {
     // MARK: Private
 
     private static let showQuranTranslationView = PreferenceKey<Bool>(key: "showQuranTranslationView", defaultValue: false)
-    private static let twoPagesEnabled = PreferenceKey<Bool>(key: "twoPagesEnabled", defaultValue: true)
+    // iPhone users rotate to zoom into one page. First read is on the main thread.
+    private static let twoPagesEnabled = PreferenceKey<Bool>(key: "twoPagesEnabled", defaultValue: UIDevice.current.userInterfaceIdiom != .phone)
     private static let verticalScrollingEnabled = PreferenceKey<Bool>(key: "verticalScrollingEnabled", defaultValue: false)
     private static let dimsOtherAyahs = PreferenceKey<Bool>(key: "dimsOtherAyahs", defaultValue: false)
     private static let showLinePageDividers = PreferenceKey<Bool>(key: "showLinePageDividers", defaultValue: true)

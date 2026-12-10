@@ -157,7 +157,7 @@ public final class ContentViewModel: ObservableObject {
 
     @PublishedBinding var quranMode: QuranMode
 
-    @PublishedBinding var twoPagesEnabled: Bool
+    @PublishedBinding var twoPagesEnabled: Bool?
     @Published var geometryActions: [PageGeometryActions] = []
     #if QURAN_SYNC
     weak var menuSourceView: UIView?
@@ -165,8 +165,9 @@ public final class ContentViewModel: ObservableObject {
 
     @PublishedBinding var overlays: VerseOverlays
 
-    func pagingStrategy(windowSize: CGSize) -> PagingStrategy {
-        TwoPagesUtils.isEnabled(preference: twoPagesEnabled, windowSize: windowSize) ? .doublePage : .singlePage
+    func pagingStrategy(windowSize: CGSize, isRegularHeight: Bool) -> PagingStrategy {
+        let isEnabled = TwoPagesUtils.isEnabled(preference: twoPagesEnabled, windowSize: windowSize, isRegularHeight: isRegularHeight)
+        return isEnabled ? .doublePage : .singlePage
     }
 
     func onViewLongPressStarted(at point: CGPoint, sourceView: UIView, verse: AyahNumber) {

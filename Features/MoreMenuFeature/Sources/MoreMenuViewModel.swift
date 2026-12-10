@@ -32,7 +32,7 @@ final class MoreMenuViewModel: ObservableObject {
         wordPointerType = wordTextPreferences.wordTextType
         translationFontSize = fontSizePreferences.translationFontSize
         arabicFontSize = fontSizePreferences.arabicFontSize
-        twoPagesEnabled = preferences.twoPagesEnabled
+        twoPagesEnabled = TwoPagesUtils.resolvedPreference(preferences.twoPagesEnabled, isRegularHeight: model.isRegularHeight)
         verticalScrollingEnabled = preferences.verticalScrollingEnabled
         showLinePageDividers = preferences.showLinePageDividers
         showLinePageSidelines = preferences.showLinePageSidelines

@@ -20,10 +20,10 @@ public struct QuranContentStatePreferences {
     @TransformedPreference(showQuranTranslationView, transformer: quranModeTransfomer)
     public var quranMode: QuranMode
 
-    /// Whether the reader may show two pages side by side. On by default.
-    /// Resolve it with `TwoPagesUtils.isEnabled(preference:windowSize:)`.
+    /// Whether the reader may show two pages side by side; `nil` until the person chooses.
+    /// Resolve it with `TwoPagesUtils.isEnabled(preference:windowSize:isRegularHeight:)`.
     @Preference(twoPagesEnabled)
-    public var twoPagesEnabled: Bool
+    public var twoPagesEnabled: Bool?
 
     @Preference(verticalScrollingEnabled)
     public var verticalScrollingEnabled: Bool
@@ -51,7 +51,7 @@ public struct QuranContentStatePreferences {
     // MARK: Private
 
     private static let showQuranTranslationView = PreferenceKey<Bool>(key: "showQuranTranslationView", defaultValue: false)
-    private static let twoPagesEnabled = PreferenceKey<Bool>(key: "twoPagesEnabled", defaultValue: true)
+    private static let twoPagesEnabled = PreferenceKey<Bool?>(key: "twoPagesEnabled", defaultValue: nil)
     private static let verticalScrollingEnabled = PreferenceKey<Bool>(key: "verticalScrollingEnabled", defaultValue: false)
     private static let dimsOtherAyahs = PreferenceKey<Bool>(key: "dimsOtherAyahs", defaultValue: false)
     private static let showLinePageDividers = PreferenceKey<Bool>(key: "showLinePageDividers", defaultValue: true)

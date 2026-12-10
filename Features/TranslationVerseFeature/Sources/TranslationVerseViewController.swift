@@ -138,7 +138,7 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
         state.fontSize = .alwaysOn
         state.twoPages = .alwaysOff
         state.verticalScrolling = .alwaysOff
-        let viewController = moreMenuBuilder.build(withListener: self, model: MoreMenuModel(isWordPointerActive: false, state: state))
+        let viewController = moreMenuBuilder.build(withListener: self, model: MoreMenuModel(isWordPointerActive: false, state: state, isRegularHeight: false))
         presentPopover(viewController, pointingTo: item, permittedArrowDirections: [.up, .down])
     }
 

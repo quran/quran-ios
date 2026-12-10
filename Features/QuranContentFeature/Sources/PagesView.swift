@@ -11,6 +11,7 @@ import UIx
 
 struct PagesView: View {
     @StateObject var viewModel: ContentViewModel
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         GeometryReader { geometry in
@@ -63,6 +64,6 @@ struct PagesView: View {
             width: geometry.size.width + insets.leading + insets.trailing,
             height: geometry.size.height + insets.top + insets.bottom
         )
-        return viewModel.pagingStrategy(windowSize: windowSize)
+        return viewModel.pagingStrategy(windowSize: windowSize, isRegularHeight: verticalSizeClass == .regular)
     }
 }

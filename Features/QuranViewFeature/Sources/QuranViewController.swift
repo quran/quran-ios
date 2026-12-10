@@ -67,7 +67,8 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         let traits = window.traitCollection
         return ReaderWindow(
             size: window.bounds.size,
-            isRegularWidthAndHeight: traits.horizontalSizeClass == .regular && traits.verticalSizeClass == .regular,
+            isRegularWidth: traits.horizontalSizeClass == .regular,
+            isRegularHeight: traits.verticalSizeClass == .regular,
             isPhone: traits.userInterfaceIdiom == .phone
         )
     }

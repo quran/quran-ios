@@ -109,7 +109,11 @@ public final class ContentViewModel: ObservableObject {
             .store(in: &cancellables)
         $quranMode
             .dropFirst()
-            .sink { [weak self] _ in self?.updateQuranModeCrashContext() }
+            .sink { [weak self] _ in
+                self?.updateQuranModeCrashContext()
+                // The other mode's pages start at their top.
+                self?.deps.translationDataSourceBuilder.forgetReaderPositions()
+            }
             .store(in: &cancellables)
 
         updateQuranModeCrashContext()
@@ -292,8 +296,9 @@ public final class ContentViewModel: ObservableObject {
     }
 
     private func visiblePagesUpdated() {
-        // Forget the navigation when the reader leaves its page.
+        // Forget the navigation and the translation reader's place when the reader leaves their page.
         navigationHighlighter.visiblePagesChanged(to: visiblePages)
+        deps.translationDataSourceBuilder.visiblePagesChanged(to: visiblePages)
 
         let pages = visiblePages
         let isTranslationView = deps.quranContentStatePreferences.quranMode == .translation

@@ -14,12 +14,9 @@ pushing a local checkout needs --force. Reads the API token from LOKALISE_API_TO
 
 import argparse
 import base64
-import html
 import io
 import json
 import os
-import plistlib
-import re
 import subprocess
 import sys
 import time
@@ -27,6 +24,8 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+from lokalise_files import incomplete_plural, merged, normalized, parse, serialize
 
 PROJECT_ID = os.environ.get("LOKALISE_PROJECT_ID", "669579836b19d4076eb6f4.29348498")
 API = f"https://api.lokalise.com/api2/projects/{PROJECT_ID}"
@@ -39,7 +38,6 @@ LANGUAGES = {
     "nl": "nl", "pt": "pt", "ru": "ru", "tr": "tr", "ug": "ug", "uz": "uz", "vi": "vi", "zh": "zh_CN",
 }
 TRANSLATIONS = [language for language in LANGUAGES if language != "en"]
-INTEGER = re.compile(r"%(\d+\$)?l?[di]")
 
 
 def lokalise_filename(table):
@@ -145,17 +143,6 @@ def plural_forms():
 
 # MARK: - String tables
 
-
-def parse(table, data):
-    if not data:
-        return {}
-    if table.endswith(".stringsdict"):
-        return plistlib.loads(data)
-    # .strings files are old-style property lists; only plutil reads them.
-    result = subprocess.run(["plutil", "-convert", "json", "-o", "-", "-"], input=data, capture_output=True, check=True)
-    return json.loads(result.stdout)
-
-
 def read(language, table, revision=None):
     """The table's entries, or None when it doesn't exist at revision."""
     path = RESOURCES / f"{language}.lproj" / table
@@ -167,144 +154,6 @@ def read(language, table, revision=None):
     if subprocess.run(["git", "cat-file", "-e", spec], cwd=ROOT, capture_output=True).returncode != 0:
         return None
     return parse(table, subprocess.run(["git", "show", spec], cwd=ROOT, capture_output=True, check=True).stdout)
-
-
-def serialize(table, entries):
-    if table.endswith(".stringsdict"):
-        return plistlib.dumps(entries)
-
-    def quoted(text):
-        escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t")
-        return f'"{escaped}"'
-
-    return "".join(f"{quoted(key)} = {quoted(value)};\n" for key, value in entries.items()).encode()
-
-
-# MARK: - Editing files in place
-
-STRINGS_ENTRY = re.compile(r'/\*.*?\*/|//[^\n]*|"(?P<key>(?:[^"\\]|\\.)*)"\s*=\s*"(?:[^"\\]|\\.)*"\s*;', re.S)
-STRINGSDICT_ENTRY = re.compile(r"^    <key>(?P<key>[^<]*)</key>\n    <dict>\n.*?\n    </dict>\n", re.M | re.S)
-
-
-def spans(table, text):
-    """Each entry's (start, end, start of the comment lines right above it) by key."""
-    found = {}
-    if table.endswith(".stringsdict"):
-        for match in STRINGSDICT_ENTRY.finditer(text):
-            found[html.unescape(match["key"])] = (match.start(), match.end(), match.start())
-        return found
-    comment = None
-    for match in STRINGS_ENTRY.finditer(text):
-        if match["key"] is None:
-            # A comment block belongs to the entry right below it.
-            joined = comment is not None and text[comment[1] : match.start()].count("\n") == 1
-            comment = (comment[0] if joined else match.start(), match.end())
-            continue
-        line_start = text.rfind("\n", 0, match.start()) + 1
-        start = line_start
-        if comment and text[comment[1] : line_start].strip() == "" and text[comment[1] : line_start].count("\n") == 1:
-            start = text.rfind("\n", 0, comment[0]) + 1
-        end = text.find("\n", match.end())
-        key = match["key"]
-        try:
-            key = json.loads(f'"{key}"')
-        except ValueError:
-            pass
-        found[key] = (line_start, len(text) if end == -1 else end + 1, start)
-        comment = None
-    return found
-
-
-def entry_text(table, key, value):
-    if table.endswith(".strings"):
-        return serialize(table, {key: value}).decode()
-
-    def escaped(text):
-        return html.escape(text, quote=False)
-
-    lines = [f"    <key>{escaped(key)}</key>", "    <dict>"]
-    for name, item in value.items():
-        lines.append(f"      <key>{escaped(name)}</key>")
-        if isinstance(item, dict):
-            lines.append("      <dict>")
-            for rule, text in item.items():
-                lines += [f"        <key>{escaped(rule)}</key>", f"        <string>{escaped(text)}</string>"]
-            lines.append("      </dict>")
-        else:
-            lines.append(f"      <string>{escaped(item)}</string>")
-    return "\n".join(lines + ["    </dict>"]) + "\n"
-
-
-def incomplete_plural(entry):
-    """Whether a stringsdict entry has a plural without "other", the form iOS falls back to."""
-    return isinstance(entry, dict) and any(
-        isinstance(rule, dict) and rule.get("NSStringFormatSpecTypeKey") == "NSStringPluralRuleType" and not rule.get("other")
-        for rule in entry.values()
-    )
-
-
-def merged(table, current, lokalise, english_text, forms):
-    """current's text with the entries English has added, changed or removed to match lokalise.
-
-    Edits keep the file's order, comments and formatting; entries English lacks stay, and so does an
-    entry when Lokalise's has a plural without "other". A removed entry's comment goes with it, and an
-    added one comes after the entry English has before it, with English's comment.
-    """
-    entries, where = parse(table, current.encode()), spans(table, current)
-    english, english_where = parse(table, english_text.encode()), spans(table, english_text)
-    for text, positions, parsed in ((current, where, entries), (english_text, english_where, english)):
-        if set(positions) != set(parsed):
-            sys.exit(f"Couldn't find every {table} entry in its text: {sorted(set(parsed) ^ set(positions))[:5]}")
-    # plutil returns keys in no particular order, so English's order comes from its text.
-    english_order = sorted(english, key=lambda key: english_where[key][0])
-    edits, additions, order = [], {}, {key: index for index, key in enumerate(english_order)}
-    for key in english_order:
-        if key in lokalise and incomplete_plural(lokalise[key]):
-            continue
-        if key in where:
-            start, end, comment_start = where[key]
-            if key not in lokalise:
-                edits.append((comment_start, end, ""))
-            elif normalized(table, {key: entries[key]}, forms) != normalized(table, {key: lokalise[key]}, forms):
-                edits.append((start, end, entry_text(table, key, lokalise[key])))
-        elif key in lokalise:
-            before = max((other for other in where if other in order and order[other] < order[key]), key=order.get, default=None)
-            if before is not None:
-                at = where[before][1]
-            else:
-                at = current.rfind("\n  </dict>") + 1 if table.endswith(".stringsdict") else len(current)
-            comment = english_text[english_where[key][2] : english_where[key][0]] if table.endswith(".strings") else ""
-            additions.setdefault(at, []).append(comment + entry_text(table, key, lokalise[key]))
-    for at, texts in additions.items():
-        lead = "\n" if at == len(current) and current and not current.endswith("\n") else ""
-        edits.append((at, at, lead + "".join(texts)))
-    text = current
-    # Apply from the end, so earlier offsets stay valid.
-    for start, end, replacement in sorted(edits, key=lambda edit: (edit[0], edit[1]), reverse=True):
-        text = text[:start] + replacement + text[end:]
-    return text
-
-
-def normalized(table, entries, forms):
-    """Entries as Lokalise exports them: integer counts as %li, only the language's plural categories."""
-    if entries is None or table.endswith(".strings"):
-        return entries
-
-    def rule(categories):
-        result = {}
-        for category, text in categories.items():
-            if category == "NSStringFormatValueTypeKey":
-                result[category] = "li" if text in ("d", "i", "ld", "li") else text
-            elif category.startswith("NSString"):
-                result[category] = text
-            elif category in forms:
-                result[category] = INTEGER.sub(lambda match: f"%{match.group(1) or ''}li", text)
-        return result
-
-    return {
-        key: {name: rule(value) if isinstance(value, dict) else value for name, value in entry.items()}
-        for key, entry in entries.items()
-    }
 
 
 def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_changed=frozenset()):
@@ -350,13 +199,19 @@ def upload_entries(table, keys, repo, lokalise):
     for key in keys:
         entry = key.split("::", 1)[0]
         chosen.setdefault(entry, set()).add(key)
-    return {
-        entry: {
-            name: value if (f"{entry}::{name}" if isinstance(value, dict) else entry) in parts else lokalise.get(entry, {}).get(name, value)
-            for name, value in repo[entry].items()
-        }
-        for entry, parts in chosen.items()
-    }
+    entries = {}
+    for entry, parts in chosen.items():
+        entries[entry] = {}
+        for name, value in repo[entry].items():
+            part = f"{entry}::{name}" if isinstance(value, dict) else entry
+            if part in parts:
+                entries[entry][name] = value
+            elif name in lokalise.get(entry, {}):
+                entries[entry][name] = lokalise[entry][name]
+            elif not isinstance(value, dict):
+                # The format string, which a variable can't upload without; a variable Lokalise lacks stays empty.
+                entries[entry][name] = value
+    return entries
 
 
 def lokalise_key_names(table, entries):

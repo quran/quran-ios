@@ -2,6 +2,7 @@
 import unittest
 
 import lokalise
+import lokalise_files
 
 
 class LokaliseTests(unittest.TestCase):
@@ -13,7 +14,7 @@ class LokaliseTests(unittest.TestCase):
             "placeholders": "[%d] %1$@ 100%%",
             "unicode": "القرآن 第%1$d节",
         }
-        self.assertEqual(lokalise.parse("Localizable.strings", lokalise.serialize("Localizable.strings", entries)), entries)
+        self.assertEqual(lokalise_files.parse("Localizable.strings", lokalise_files.serialize("Localizable.strings", entries)), entries)
 
     def test_upload_takes_repo_changes_lokalise_did_not_make(self):
         base = {"same": "A", "changed": "B", "cleared": "C", "both": "D"}
@@ -48,8 +49,8 @@ class LokaliseTests(unittest.TestCase):
         }
         forms = {"one", "other"}
         self.assertEqual(
-            lokalise.normalized("Localizable.stringsdict", repo, forms),
-            lokalise.normalized("Localizable.stringsdict", exported, forms),
+            lokalise_files.normalized("Localizable.stringsdict", repo, forms),
+            lokalise_files.normalized("Localizable.stringsdict", exported, forms),
         )
 
     def test_merged_edits_strings_in_place(self):
@@ -57,18 +58,18 @@ class LokaliseTests(unittest.TestCase):
         current = '"close" = "Fermer";\n// Removed with its string.\n"gone" = "Parti";\n"intro" = "Intro FR";\n"tail" = "Fin";\n"orphan" = "Kept";\n'
         lokalise_values = {"close": "Fermer", "intro": "Intro \"revue\"", "new": "Nouveau", "tail": "Fin", "orphan": "Ignored"}
         self.assertEqual(
-            lokalise.merged("Localizable.strings", current, lokalise_values, english, set()),
+            lokalise_files.merged("Localizable.strings", current, lokalise_values, english, set()),
             '"close" = "Fermer";\n"intro" = "Intro \\"revue\\"";\n"new" = "Nouveau";\n"tail" = "Fin";\n"orphan" = "Kept";\n',
         )
 
     def test_merged_adds_with_englishs_comment_in_englishs_place(self):
         english = '"a" = "A";\n/* Explains b. */\n"b" = "B";\n"c" = "C";\n'
-        result = lokalise.merged("Localizable.strings", '"a" = "a";\n"c" = "c";\n', {"a": "a", "b": "b", "c": "c"}, english, set())
+        result = lokalise_files.merged("Localizable.strings", '"a" = "a";\n"c" = "c";\n', {"a": "a", "b": "b", "c": "c"}, english, set())
         self.assertEqual(result, '"a" = "a";\n/* Explains b. */\n"b" = "b";\n"c" = "c";\n')
 
     def test_merged_edits_stringsdict_entries_and_leaves_plurals_without_other(self):
         def plist(entries):
-            body = "".join(lokalise.entry_text("Localizable.stringsdict", key, entry) for key, entry in entries.items())
+            body = "".join(lokalise_files.entry_text("Localizable.stringsdict", key, entry) for key, entry in entries.items())
             return '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n  <dict>\n' + body + "  </dict>\n</plist>\n"
 
         def entry(other, one="%li a"):
@@ -77,8 +78,31 @@ class LokaliseTests(unittest.TestCase):
 
         english = plist({"x": entry("%li xs"), "y": entry("%li ys")})
         current = plist({"x": entry("%li x-fr"), "y": entry("%li y-fr")})
-        result = lokalise.merged("Localizable.stringsdict", current, {"x": entry("%li x-new"), "y": entry(None, "%li y-new")}, english, {"one", "other"})
-        self.assertEqual(lokalise.parse("Localizable.stringsdict", result.encode()), {"x": entry("%li x-new"), "y": entry("%li y-fr")})
+        result = lokalise_files.merged("Localizable.stringsdict", current, {"x": entry("%li x-new"), "y": entry(None, "%li y-new")}, english, {"one", "other"})
+        self.assertEqual(lokalise_files.parse("Localizable.stringsdict", result.encode()), {"x": entry("%li x-new"), "y": entry("%li y-fr")})
+
+    def test_merged_puts_a_new_first_key_first(self):
+        english = '"a" = "A";\n"b" = "B";\n'
+        result = lokalise_files.merged("Localizable.strings", '/* Header */\n\n"b" = "b";\n', {"a": "a", "b": "b"}, english, set())
+        self.assertEqual(result, '/* Header */\n\n"a" = "a";\n"b" = "b";\n')
+
+    def test_merged_fills_an_empty_stringsdict(self):
+        entry = {"NSStringLocalizedFormatKey": "%#@n@", "n": {"NSStringFormatSpecTypeKey": "NSStringPluralRuleType", "other": "%li x"}}
+        english = lokalise_files.PLIST_HEADER + "  <dict>\n" + lokalise_files.entry_text("Localizable.stringsdict", "k", entry) + "  </dict>\n</plist>\n"
+        result = lokalise_files.merged("Localizable.stringsdict", "", {"k": entry}, english, {"other"})
+        self.assertEqual(lokalise_files.parse("Localizable.stringsdict", result.encode()), {"k": entry})
+
+    def test_merged_stops_rather_than_lose_an_entry(self):
+        with self.assertRaises(SystemExit):
+            lokalise_files.merged("Localizable.strings", '"a" = "a"; "b" = "b";\n', {"a": "a2", "b": "b"}, '"a" = "A";\n"b" = "B";\n', set())
+
+    def test_plural_missing_a_named_variable_is_incomplete(self):
+        self.assertTrue(lokalise_files.incomplete_plural({"NSStringLocalizedFormatKey": "%#@n@"}))
+
+    def test_push_leaves_out_variables_lokalise_lacks(self):
+        entry = {"NSStringLocalizedFormatKey": "%1$#@a@ %2$#@b@", "a": {"other": "A"}, "b": {"other": "B"}}
+        uploads = lokalise.upload_entries("Localizable.stringsdict", ["k::a"], {"k": entry}, {})
+        self.assertEqual(uploads, {"k": {"NSStringLocalizedFormatKey": "%1$#@a@ %2$#@b@", "a": {"other": "A"}}})
 
     def test_push_uploads_one_plural_variable_with_lokalises_others(self):
         def entry(held, waiting):

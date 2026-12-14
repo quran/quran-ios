@@ -158,7 +158,7 @@ lokalise-push:
 	Tools/lokalise.py push $(if $(SINCE),--since "$(SINCE)") $(if $(MAX_DELETIONS),--max-deletions "$(MAX_DELETIONS)")
 
 test-lokalise-tools:
-	python3 -m unittest discover -s Tools -p 'lokalise_test.py'
+	python3 -B -m unittest discover -s Tools -p 'lokalise_test.py'
 
 clone-swiftformat:
 	@mkdir -p $(BUILD_TOOLS_DIR)

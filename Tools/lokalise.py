@@ -5,9 +5,10 @@
     Tools/lokalise.py pull                download every supported language into the repo
 
 The repo owns English: a push replaces Lokalise's English. Translations merge per entry: a push
-uploads a translation the repo changed since REV only while Lokalise still has REV's value, so a
-reviewer's edit on Lokalise wins. Without REV, a push only adds translations Lokalise lacks.
-Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
+uploads a translation the repo changed since REV while Lokalise still has REV's value, or whose
+English changed too; otherwise a reviewer's edit on Lokalise wins. Without REV, a push only adds
+translations Lokalise lacks. The Lokalise workflow pushes from main; pushing a local checkout needs
+--force. Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
 """
 
 import argparse
@@ -16,6 +17,7 @@ import io
 import json
 import os
 import plistlib
+import re
 import subprocess
 import sys
 import time
@@ -35,6 +37,7 @@ LANGUAGES = {
     "nl": "nl", "pt": "pt", "ru": "ru", "tr": "tr", "ug": "ug", "uz": "uz", "vi": "vi", "zh": "zh_CN",
 }
 TRANSLATIONS = [language for language in LANGUAGES if language != "en"]
+INTEGER = re.compile(r"%(\d+\$)?l?[di]")
 
 
 def lokalise_filename(table):
@@ -98,7 +101,7 @@ def upload(language, table, content, *, replace_modified, tag_new_keys=False):
 
 
 def download():
-    """Lokalise's tables, parsed, by (language, table)."""
+    """Lokalise's tables by (language, table): the exported bytes and their entries."""
     body = {
         "format": "strings",
         "original_filenames": True,
@@ -129,6 +132,13 @@ def download():
             data = bundle.read(name)
             files[language, table] = (data, parse(table, data))
     return files
+
+
+def plural_forms():
+    """The plural categories Lokalise keeps, by repo localization."""
+    codes = {code: language for language, code in LANGUAGES.items()}
+    languages = request("GET", "/languages?limit=500")["languages"]
+    return {codes[entry["lang_iso"]]: set(entry["plural_forms"]) for entry in languages if entry["lang_iso"] in codes}
 
 
 # MARK: - String tables
@@ -166,20 +176,48 @@ def serialize(table, entries):
     return "".join(f"{quoted(key)} = {quoted(value)};\n" for key, value in entries.items()).encode()
 
 
-def entries_to_upload(base, lokalise, repo):
-    """The repo's entries Lokalise should take, and the keys both changed since base.
+def normalized(table, entries, forms):
+    """Entries as Lokalise exports them, for comparison.
 
-    With no base, only entries Lokalise lacks. With one, entries the repo changed since base while
-    Lokalise still has base's value; so a translation a reviewer cleared stays cleared.
+    Lokalise writes integer counts as %li and keeps only the plural categories of the language.
     """
-    if base is None:
-        return {key: value for key, value in repo.items() if key not in lokalise}, []
-    upload, conflicts = {}, []
+    if entries is None or table.endswith(".strings"):
+        return entries
+
+    def rule(categories):
+        result = {}
+        for category, text in categories.items():
+            if category == "NSStringFormatValueTypeKey":
+                result[category] = "li" if text in ("d", "i", "ld", "li") else text
+            elif category.startswith("NSString"):
+                result[category] = text
+            elif category in forms:
+                result[category] = INTEGER.sub(lambda match: f"%{match.group(1) or ''}li", text)
+        return result
+
+    return {
+        key: {name: rule(value) if isinstance(value, dict) else value for name, value in entry.items()}
+        for key, entry in entries.items()
+    }
+
+
+def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_changed=frozenset()):
+    """The keys whose repo translation Lokalise should take, and the keys both changed since base.
+
+    A key new to Lokalise, or one Lokalise lacks with no base, takes the repo's translation. Otherwise
+    a key the repo changed since base does too, if Lokalise still has base's value or its English
+    changed; a translation a reviewer cleared stays cleared.
+    """
+    upload, conflicts = [], []
     for key, value in repo.items():
-        if value == base.get(key) or value == lokalise.get(key):
+        if value == lokalise.get(key):
             continue
-        if lokalise.get(key) == base.get(key):
-            upload[key] = value
+        if key not in lokalise and (base is None or key in new_keys):
+            upload.append(key)
+        elif base is None or value == base.get(key):
+            continue
+        elif lokalise.get(key) == base.get(key) or key in english_changed:
+            upload.append(key)
         else:
             conflicts.append(key)
     return upload, conflicts
@@ -194,36 +232,60 @@ def lokalise_key_names(table, entries):
     }
 
 
-# MARK: - Commands
-
-
-def push(since, max_deletions):
-    if since and subprocess.run(["git", "cat-file", "-e", f"{since}^{{commit}}"], cwd=ROOT).returncode != 0:
-        sys.exit(f"Unknown revision {since}.")
-    lokalise = download()
-    for table in TABLES:
-        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
-    for language in TRANSLATIONS:
-        for table in TABLES:
-            base = read(language, table, since) if since else None
-            entries, conflicts = entries_to_upload(base, lokalise[language, table][1], read(language, table))
-            if conflicts:
-                print(f"{language}/{table}: kept Lokalise's translation, also changed there, of {', '.join(sorted(conflicts))}")
-            if entries:
-                upload(language, table, serialize(table, entries), replace_modified=True)
-    delete_removed_keys(max_deletions)
-
-
-def delete_removed_keys(max_deletions):
-    expected = {table: lokalise_key_names(table, read("en", table)) for table in TABLES}
-    keys = request("GET", "/keys?filter_platforms=ios&limit=5000")["keys"]
-    if len(keys) >= 5000:
-        sys.exit("The project has 5000 keys or more; page through them before deleting any.")
+def keys_to_delete(keys, expected):
+    """Lokalise keys of a Localizable table that English no longer has; other files' keys never."""
     removed = []
     for key in keys:
         table = next((t for t in TABLES if key["filenames"].get("ios") == lokalise_filename(t)), None)
         if table and key["key_name"]["ios"] not in expected[table]:
             removed.append(key)
+    return removed
+
+
+# MARK: - Commands
+
+
+def git(*arguments):
+    return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True).returncode == 0
+
+
+def push(since, max_deletions, force):
+    if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
+        sys.exit("The Lokalise workflow pushes main. Pass --force to push this checkout's files.")
+    if since and not git("merge-base", "--is-ancestor", since, "HEAD"):
+        print(f"{since} isn't in this branch's history; only adding translations Lokalise lacks.")
+        since = None
+    forms = plural_forms()
+    lokalise = download()
+    new_keys, english_changed = {}, {}
+    for table in TABLES:
+        english = normalized(table, read("en", table), forms["en"])
+        new_keys[table] = set(english) - set(lokalise["en", table][1])
+        base = normalized(table, read("en", table, since), forms["en"]) if since else None
+        english_changed[table] = {key for key, value in english.items() if base is not None and base.get(key) != value}
+        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
+    for language in TRANSLATIONS:
+        for table in TABLES:
+            repo = read(language, table)
+            keys, conflicts = entries_to_upload(
+                normalized(table, read(language, table, since), forms[language]) if since else None,
+                normalized(table, lokalise[language, table][1], forms[language]),
+                normalized(table, repo, forms[language]),
+                new_keys=new_keys[table],
+                english_changed=english_changed[table],
+            )
+            for key in sorted(conflicts):
+                print(f"::warning::{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
+            if keys:
+                upload(language, table, serialize(table, {key: repo[key] for key in keys}), replace_modified=True)
+    delete_removed_keys(max_deletions)
+
+
+def delete_removed_keys(max_deletions):
+    keys = request("GET", "/keys?filter_platforms=ios&limit=5000")["keys"]
+    if len(keys) >= 5000:
+        sys.exit("The project has 5000 keys or more; page through them before deleting any.")
+    removed = keys_to_delete(keys, {table: lokalise_key_names(table, read("en", table)) for table in TABLES})
     if not removed:
         return
     names = ", ".join(sorted(key["key_name"]["ios"] for key in removed))
@@ -234,11 +296,12 @@ def delete_removed_keys(max_deletions):
 
 
 def pull():
+    forms = plural_forms()["en"]
     lokalise = download()
     # Lokalise behind the repo would drop the repo's newest strings.
     for table in TABLES:
-        if lokalise["en", table][1] != read("en", table):
-            sys.exit(f"Lokalise's English {table} differs from the repo's; run `make lokalise-push` first.")
+        if normalized(table, lokalise["en", table][1], forms) != normalized(table, read("en", table), forms):
+            sys.exit(f"Lokalise's English {table} differs from the repo's. Run the Lokalise workflow, which pushes main first.")
     for (language, table), (data, _) in lokalise.items():
         (ROOT / RESOURCES / f"{language}.lproj" / table).write_bytes(data)
     print(f"Pulled {len(TABLES)} tables for {len(LANGUAGES)} languages into {RESOURCES}.")
@@ -250,10 +313,11 @@ def main():
     push_parser = commands.add_parser("push")
     push_parser.add_argument("--since", help="the last revision pushed; translations the repo changed after it merge in")
     push_parser.add_argument("--max-deletions", type=int, default=20)
+    push_parser.add_argument("--force", action="store_true", help="push outside the Lokalise workflow")
     commands.add_parser("pull")
     arguments = parser.parse_args()
     if arguments.command == "push":
-        push(arguments.since, arguments.max_deletions)
+        push(arguments.since, arguments.max_deletions, arguments.force)
     else:
         pull()
 

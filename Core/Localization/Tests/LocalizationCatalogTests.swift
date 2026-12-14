@@ -56,6 +56,7 @@ final class LocalizationCatalogTests: XCTestCase {
                     )
                     let englishTokens = formatTokens(in: englishRules["other", default: ""])
                     for (category, form) in localizedRules where !category.hasPrefix("NSString") {
+                        XCTAssertFalse(form.isEmpty, "\(localization) \(key) \(variable) \(category) is empty")
                         let tokens = formatTokens(in: form)
                         // Other forms may spell out the number, such as "One verse", but never add a placeholder.
                         if category == "other" {

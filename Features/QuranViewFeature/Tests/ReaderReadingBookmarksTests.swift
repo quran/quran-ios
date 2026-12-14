@@ -70,7 +70,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let button = try XCTUnwrap(sut.button(for: [page(20)]))
 
         XCTAssertFalse(button.isEnabled)
-        XCTAssertEqual(button.menu, [])
     }
 
     func test_button_unnamedLikelyReadingElsewhere_offersMovingItAndNamesItsColorToVoiceOver() async throws {
@@ -115,7 +114,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         await observe { $0.count == 2 }
         likely.quranOpened(from: .red)
 
-        let toast = try await sut.toggle(nil, at: [page(20)])
+        let toast = try await sut.toggle(at: [page(20)])
         let red = try await storedBookmark(in: .red)
 
         XCTAssertEqual(red?.placement, .page(page(20)))
@@ -126,7 +125,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         try await place(.orange, at: page(20))
         await observe { $0.count == 1 }
 
-        let toast = try await sut.toggle(nil, at: [page(20)])
+        let toast = try await sut.toggle(at: [page(20)])
         let orange = try await storedBookmark(in: .orange)
 
         XCTAssertEqual(orange?.placement, .unplaced)
@@ -138,9 +137,9 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     func test_twoQuickTaps_placeThenRemove() async throws {
         await observe { $0.isEmpty }
 
-        _ = try await sut.toggle(nil, at: [page(20)])
+        _ = try await sut.toggle(at: [page(20)])
         let afterFirstTap = try XCTUnwrap(sut.button(for: [page(20)]))
-        _ = try await sut.toggle(nil, at: [page(20)])
+        _ = try await sut.toggle(at: [page(20)])
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertTrue(afterFirstTap.isHere)
@@ -150,7 +149,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     func test_tap_beforeTheBookmarksLoad_isIgnored() async throws {
         try await place(.teal, at: page(10))
 
-        let toast = try await sut.toggle(nil, at: [page(20)])
+        let toast = try await sut.toggle(at: [page(20)])
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertNil(toast)
@@ -163,25 +162,21 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         try await place(.red, at: page(10))
         try await place(.teal, at: page(30))
         await observe { $0.count == 2 }
-        likely.quranOpened(from: .teal)
 
-        let toast = try await sut.toggle(.red, at: [page(20)])
+        let toast = try await sut.toggle(at: [page(20)])
         try XCTUnwrap(toast?.action).handler()
-        try await waitForStoredBookmark(in: .red) { $0?.placement == .page(page(10)) }
+        try await waitForStoredBookmark(in: .teal) { $0?.placement == .page(page(30)) }
 
-        XCTAssertEqual(likely.slot(among: []), .teal)
+        XCTAssertNil(likely.chosenSlot, "The most recently placed reading is likely again, not a chosen one")
     }
 
-    func test_settingANeverPlacedSlot_offersAnUndoThatClearsIt() async throws {
-        try await place(.teal, at: page(10))
-        await observe { $0.count == 1 }
-        likely.quranOpened(from: .teal)
+    func test_undoingASave_clearsTheBookmark() async throws {
+        await observe { $0.isEmpty }
 
-        let toast = try await sut.toggle(.orange, at: [page(20)])
-        try XCTUnwrap(toast?.action, "Setting offers an undo").handler()
-        try await waitForStoredBookmark(in: .orange) { $0?.placement == .unplaced }
+        let toast = try await sut.toggle(at: [page(20)])
+        try XCTUnwrap(toast?.action, "Saving offers an undo").handler()
 
-        XCTAssertEqual(likely.slot(among: []), .teal)
+        try await waitForStoredBookmark(in: .teal) { $0?.placement == .unplaced }
     }
 
     // MARK: Toasts
@@ -189,7 +184,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     func test_tapToast_callsAnUnnamedLikelyReadingAReadingBookmark() async throws {
         await observe { $0.isEmpty }
 
-        let toast = try await sut.toggle(nil, at: [page(20)])
+        let toast = try await sut.toggle(at: [page(20)])
 
         XCTAssertEqual(
             toast?.message.accessibilityText,
@@ -197,68 +192,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         )
     }
 
-    func test_menuToast_namesAnUnnamedReadingByItsColor() async throws {
-        await observe { $0.isEmpty }
-
-        let toast = try await sut.toggle(.orange, at: [page(20)])
-
-        XCTAssertEqual(
-            toast?.message.accessibilityText,
-            MultipartText.localizedFormat(
-                "bookmarks.reading.named.saved",
-                .text(l("highlight.color.orange")),
-                "\(page: page(20))"
-            ).accessibilityText
-        )
-    }
-
-    // MARK: Menu
-
-    func test_menu_whenTheLikelyReadingIsElsewhere_offersTheOtherTwoAndTheList() async throws {
-        try await place(.red, at: page(30))
-        try await place(.teal, at: page(10))
-        await observe { $0.count == 2 }
-
-        let button = try XCTUnwrap(sut.button(for: [page(20)]))
-
-        XCTAssertEqual(button.menu, [
-            [
-                .toggle(.orange, title: lFormat("bookmarks.reading.set-named-here", l("highlight.color.orange")), isDestructive: false),
-                .toggle(.red, title: lFormat("bookmarks.reading.move-named-here", l("highlight.color.red")), isDestructive: false),
-            ],
-            [.showAll],
-        ])
-    }
-
-    func test_menu_whenTheLikelyReadingIsHere_offersRemovingItByNameLast() async throws {
-        try await place(.teal, at: page(20))
-        await observe { $0.count == 1 }
-
-        let button = try XCTUnwrap(sut.button(for: [page(20)]))
-
-        XCTAssertEqual(button.menu, [
-            [
-                .toggle(.orange, title: lFormat("bookmarks.reading.set-named-here", l("highlight.color.orange")), isDestructive: false),
-                .toggle(.red, title: lFormat("bookmarks.reading.set-named-here", l("highlight.color.red")), isDestructive: false),
-            ],
-            [.showAll],
-            [.toggle(.teal, title: lFormat("bookmarks.reading.remove-named", l("highlight.color.teal")), isDestructive: true)],
-        ])
-    }
-
-    func test_menu_whenAnotherReadingIsHere_offersRemovingThatOne() async throws {
-        try await place(.red, at: page(20))
-        try await place(.teal, at: page(10))
-        await observe { $0.count == 2 }
-
-        let button = try XCTUnwrap(sut.button(for: [page(20)]))
-
-        XCTAssertEqual(button.slot, .teal)
-        XCTAssertEqual(
-            button.menu.first?.last,
-            .toggle(.red, title: lFormat("bookmarks.reading.remove-named", l("highlight.color.red")), isDestructive: true)
-        )
-    }
+    // MARK: Ribbon
 
     func test_ribbonTap_makesItsReadingTheLikelyOne() async throws {
         try await place(.teal, at: page(10))

@@ -9,22 +9,19 @@ import QuranKit
 import UIKit
 import VLogging
 
-/// The reader's reading bookmark button, its menu, the More menu's row, and the page's ribbons and underlines.
+/// The reader's reading bookmark button, the More menu's row, and the page's ribbons and underlines.
 extension QuranInteractor {
     /// Sets, moves, or removes the likely reading at the pages on screen.
     func onReadingBookmarkButtonTapped() {
         logger.info("Quran: reading bookmark button tapped")
-        toggleReadingBookmark(nil)
+        toggleReadingBookmark()
     }
 
-    func onReadingBookmarkMenuItemSelected(_ item: ReaderReadingBookmarkButton.MenuItem) {
-        switch item {
-        case .toggle(let slot, _, _):
-            logger.info("Quran: reading bookmark menu toggles \(slot)")
-            toggleReadingBookmark(slot)
-        case .showAll:
-            showReadingBookmarks()
-        }
+    /// Opens the list of every reading bookmark from the reading bookmark button: its long press, its VoiceOver
+    /// action, or its entry in the bar's overflow menu.
+    func onAllReadingBookmarksSelected() {
+        logger.info("Quran: all reading bookmarks selected from the reading bookmark button")
+        showReadingBookmarks()
     }
 
     /// Opens the list of every reading bookmark once the More menu closes.
@@ -59,11 +56,11 @@ extension QuranInteractor {
 
     // MARK: Private
 
-    private func toggleReadingBookmark(_ slot: ReadingBookmarkSlot?) {
+    private func toggleReadingBookmark() {
         let pages = visiblePages
         Task {
             do {
-                if let toast = try await readingBookmarks.toggle(slot, at: pages) {
+                if let toast = try await readingBookmarks.toggle(at: pages) {
                     presenter?.showToast(toast)
                 }
             } catch is CancellationError {

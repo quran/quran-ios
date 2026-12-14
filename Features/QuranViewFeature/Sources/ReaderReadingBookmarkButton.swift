@@ -10,16 +10,8 @@ import QuranAnnotations
 
 /// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail.
 ///
-/// A tap sets, moves, or removes the likely reading. A long press offers the same for the other two readings,
-/// the list of every reading bookmark, and removing the likely reading when it's here.
+/// A tap sets, moves, or removes the likely reading. A long press opens the list of every reading bookmark.
 struct ReaderReadingBookmarkButton: Equatable {
-    enum MenuItem: Equatable {
-        /// Sets, moves, or removes a reading at the pages on screen.
-        case toggle(ReadingBookmarkSlot, title: String, isDestructive: Bool)
-        /// Opens the list of every reading bookmark.
-        case showAll
-    }
-
     // MARK: Lifecycle
 
     /// - Parameters:
@@ -35,17 +27,6 @@ struct ReaderReadingBookmarkButton: Equatable {
         title = likelyAction.title(for: likely, naming: .likely)
         accessibilityValue = likely.displayName
         self.target = target
-
-        // Beside each other, every reading goes by its name or its color.
-        let others = ReadingBookmarkSlot.allCases.filter { $0 != likelySlot }.map { slot in
-            let other = bookmarks.readingBookmark(in: slot)
-            let action = ReadingBookmarkTargetAction(other.placement, target: target)
-            return MenuItem.toggle(slot, title: action.title(for: other, naming: .distinct), isDestructive: action == .remove)
-        }
-        let removal = isHere
-            ? [MenuItem.toggle(likelySlot, title: likelyAction.title(for: likely, naming: .distinct), isDestructive: true)]
-            : []
-        menu = [others, [.showAll], removal].filter { !$0.isEmpty }
     }
 
     /// A disabled button while the bookmarks load, since a tap can't tell yet whether it moves a bookmark.
@@ -56,7 +37,6 @@ struct ReaderReadingBookmarkButton: Equatable {
         title = l("ayah.menu.reading-bookmark.title")
         accessibilityValue = nil
         self.target = target
-        menu = []
     }
 
     // MARK: Internal
@@ -72,7 +52,5 @@ struct ReaderReadingBookmarkButton: Equatable {
     /// The likely reading's name, or its color when it has none, for VoiceOver.
     let accessibilityValue: String?
     let target: ReadingBookmarkTarget
-    /// The long-press menu's sections: the other readings, the list, then removing the likely reading when it's here.
-    let menu: [[MenuItem]]
 }
 #endif

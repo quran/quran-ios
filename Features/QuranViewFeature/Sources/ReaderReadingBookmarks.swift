@@ -76,11 +76,11 @@ final class ReaderReadingBookmarks {
         )
     }
 
-    /// Sets, moves, or removes `slot`, or the likely reading when it's nil, at `pages`.
+    /// Sets, moves, or removes the likely reading at `pages`.
     ///
     /// Returns the toast to show, or nil when it's ignored: before the bookmarks load, so a bookmark placed
     /// elsewhere isn't replaced without an undo, or while another change is saving.
-    func toggle(_ slot: ReadingBookmarkSlot?, at pages: [Page]) async throws -> Toast? {
+    func toggle(at pages: [Page]) async throws -> Toast? {
         guard let bookmarks = loadedBookmarks, let page = pages.min() else {
             logger.info("Quran: ignore reading bookmark change before the bookmarks and pages load")
             return nil
@@ -93,11 +93,10 @@ final class ReaderReadingBookmarks {
         defer { isMutating = false }
 
         let change = try await actions.toggle(
-            slot ?? actions.likelySlot(among: bookmarks),
+            actions.likelySlot(among: bookmarks),
             at: .pages(page, pages),
             bookmarks: bookmarks,
-            // The button names the likely reading on its own; its menu names each reading beside the others.
-            naming: slot == nil ? .likely : .distinct
+            naming: .likely
         )
         // Until the observer catches up, so a quick second tap removes what the first one placed.
         pendingWrites[change.bookmark.slot] = change.bookmark

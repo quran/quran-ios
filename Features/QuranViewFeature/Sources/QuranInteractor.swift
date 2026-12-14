@@ -57,8 +57,7 @@ protocol QuranPresentable: UIViewController {
     func updateBookmark(_ isBookmarked: Bool)
     #endif
 
-    /// Presents the share sheet, then calls `completion` once, when the sheet is done, with the activity the user
-    /// picked and whether it completed.
+    /// Presents the share sheet; `completion` runs once, when it is done, with the picked activity.
     func shareText(
         _ lines: [String],
         in sourceView: UIView,

@@ -9,7 +9,6 @@ import QuranKit
 enum AyahSetSortOrder: Int, CaseIterable {
     /// The most recently highlighted or added first.
     case newestFirst = 0
-    /// As they appear in the Quran.
     case quranOrder = 1
 
     /// - Parameter entries: The ayahs, most recently highlighted or added first, as `AyahSetContent` keeps them.

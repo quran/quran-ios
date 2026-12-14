@@ -10,17 +10,13 @@ import UIx
 /// The highlight colors as buttons, in `HighlightColor.sortedColors` order, with an optional Remove after them.
 struct NoteCircles: View {
     enum Style {
-        /// The colors fill the ayah menu on their own. Below accessibility sizes they keep one row, and the popover
-        /// widens to fit them if the menu was narrower. At accessibility sizes one row is wider than the screen, so they
-        /// wrap to the menu's width.
+        /// The colors fill the ayah menu on their own: one row, widening the popover, until accessibility sizes,
+        /// where one row is wider than the screen and they wrap.
         case palette
-        /// The colors are one of the ayah menu's rows. They wrap to the menu's width whenever one row doesn't fit,
-        /// each gets a full tap area, and a checkmark marks the selected color. iOS 15, which can't wrap to the
-        /// menu's width, wraps them so a row is never wider than at the default text size.
+        /// One of the ayah menu's rows, wrapping to its width, with full tap areas and a checkmark on the selection.
         case menuRow
     }
 
-    /// One of the row's buttons.
     enum Item: Hashable {
         case color(HighlightColor)
         case remove
@@ -94,8 +90,8 @@ struct NoteCircles: View {
         HighlightColor.sortedColors.map(Item.color) + (remove == nil ? [] : [.remove])
     }
 
-    /// Without `WrappingHStack`, as many tap areas as fit in the row's width at the default text size, so the row
-    /// never widens the menu at larger sizes.
+    /// iOS 15 has no `WrappingHStack`, so a row holds as many tap areas as fit at the default text size and never
+    /// widens the menu at larger sizes.
     private var itemsPerRowWithoutWrapping: Int {
         Int((Double(items.count) * minimumTapLength / tapAreaLength).rounded(.down))
     }
@@ -165,7 +161,6 @@ struct NoteCircles: View {
     }
 }
 
-/// Centers the content in a square tap area of `length`, or leaves it as is when `length` is nil.
 private struct TapArea: ViewModifier {
     let length: CGFloat?
 

@@ -45,7 +45,6 @@ final class AyahSetViewModel: ObservableObject {
     @Published var nameAlert: CollectionNameAlert = .hidden
     @Published var pendingName = ""
 
-    /// The ayahs in the chosen order.
     var entries: [AyahSetEntry] {
         sortOrder.sorted(content.entries)
     }
@@ -178,7 +177,6 @@ final class AyahSetViewModel: ObservableObject {
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
 
-    /// Where the sort choice is remembered: one for every highlight color's page, one for every collection's.
     private static func sortOrderPreference(
         for content: AyahSetContent
     ) -> ReferenceWritableKeyPath<BookmarksPreferences, AyahSetSortOrder> {

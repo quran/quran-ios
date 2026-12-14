@@ -304,16 +304,14 @@ final class AyahMenuViewModel {
     private let deps: Deps
     #if QURAN_SYNC
     private let ayahMenuPreferences = AyahMenuPreferences.shared
-    /// Whether a highlight write is running. Later color or remove taps are ignored until it ends, so writes
-    /// to the same ayahs never interleave.
+    /// True while a highlight write runs; color and remove taps are ignored meanwhile, so writes never interleave.
     private var isUpdatingHighlight = false
     #endif
 
     // MARK: - Helper
 
     #if QURAN_SYNC
-    /// Dismisses the menu first, as the menu has nothing left to show, then runs `write`. A failure is recorded
-    /// and shown once the menu is gone.
+    /// Dismisses the menu, then runs `write`; a failure is shown once the menu is gone.
     private func updateHighlight(failureReason: String, write: () async throws -> Void) async {
         isUpdatingHighlight = true
         defer { isUpdatingHighlight = false }

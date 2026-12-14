@@ -105,7 +105,6 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         return hadLegacyPageBookmarks && !isOldPageBookmarksTipDismissed && !editMode.isEditing
     }
 
-    /// Each highlighted ayah's color.
     var highlights: [AyahNumber: HighlightColor] {
         Dictionary(highlightedAyahs.map { ($0.ayah, $0.color) }, uniquingKeysWith: { $1 })
     }

@@ -260,9 +260,7 @@
 "bookmarks.editor.collection.unselected" = "غير محددة";
 "bookmarks.editor.collection.mixed" = "محددة جزئيًا";
 "bookmarks.editor.collection.selected" = "محددة";
-"bookmarks.editor.error.highlight-unavailable" = "لا تزال ألوان التمييز قيد التحميل. حاول مرة أخرى.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "أضف الآيات إلى المفضلة أو إلى مجموعاتك الخاصة، مثل الأدعية أو مراجعة الحفظ. وألوان التحديد هنا أيضًا.";
+"bookmarks.editor.intro" = "أضف الآيات إلى المفضلة أو إلى مجموعاتك الخاصة، مثل الأدعية أو مراجعة الحفظ.";
 "notes.sync.no-data.title" = "لا توجد ملاحظات بعد";
 "notes.sync.no-data.text" = "اضغط مطولًا على آية أثناء القراءة، ثم اضغط على «اضف ملاحظة» لكتابة ملاحظتك الأولى.";
 "notes.no-data.title" = "إضافة آيات مرجعية...";
@@ -293,6 +291,7 @@
 "notes.no-data.highlights.text" = "تحديداتك موجودة في تبويب المرجعيات.";
 "ayah.menu.copy" = "نسخ";
 "ayah.menu.share" = "مشاركة...";
+"ayah.menu.save-to-collection" = "حفظ في مجموعة...";
 "ayah.menu.play-end-juz" = "إلى نهاية الجزء";
 "ayah.menu.play-end-surah" = "إلى نهاية السورة";
 "ayah.menu.play-end-page" = "إلى نهاية الصفحة";

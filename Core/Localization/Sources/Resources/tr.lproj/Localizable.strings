@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Seçili değil";
 "bookmarks.editor.collection.mixed" = "Kısmen seçili";
 "bookmarks.editor.collection.selected" = "Seçili";
-"bookmarks.editor.error.highlight-unavailable" = "Vurgu renkleri hâlâ yükleniyor. Lütfen tekrar deneyin.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin. Vurgu renkleri de burada.";
+"bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin.";
 "notes.sync.no-data.title" = "Henüz not yok";
 "notes.sync.no-data.text" = "Okurken bir ayete basılı tutun, ardından ilk notunuzu yazmak için “Not Ekle”ye dokunun.";
 "notes.no-data.title" = "Vurgulanan ayetler kaydediliyor...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Vurgularınız Sayfa işaretleri sekmesinde.";
 "ayah.menu.copy" = "Kopyala";
 "ayah.menu.share" = "Paylaş...";
+"ayah.menu.save-to-collection" = "Koleksiyona Kaydet...";
 "ayah.menu.play-end-juz" = "Cüzün sonuna kadar";
 "ayah.menu.play-end-surah" = "Sure'nin sonuna kadar";
 "ayah.menu.play-end-page" = "Sayfanın sonuna kadar";

@@ -61,32 +61,27 @@ final class AyahMenuViewController: UIViewController {
             share: { [weak self] in await self?.viewModel.share() }
         )
         #endif
-        let highlightingColor = viewModel.highlightingColor
         #if QURAN_SYNC
         let dataObject = AyahMenuUI.DataObject(
-            highlightingColor: highlightingColor,
             state: viewModel.noteState,
-            bookmarkTitle: viewModel.bookmarkTitle,
             notesTitle: viewModel.notesTitle,
-            bookmarkState: viewModel.bookmarkState,
+            isInCollection: viewModel.isInCollection,
             selectedHighlightColor: viewModel.selectedHighlightColor,
             isHighlighted: viewModel.isHighlighted,
             playSubtitle: viewModel.playSubtitle,
             repeatSubtitle: viewModel.repeatSubtitle,
             actions: actions,
             isTranslationView: viewModel.isTranslationView,
-            usesSyncedNotesIcon: viewModel.usesSyncedNotesIcon,
             readingBookmarkState: viewModel.readingBookmarkState
         )
         #else
         let dataObject = AyahMenuUI.DataObject(
-            highlightingColor: highlightingColor,
+            highlightingColor: viewModel.highlightingColor,
             state: viewModel.noteState,
             playSubtitle: viewModel.playSubtitle,
             repeatSubtitle: viewModel.repeatSubtitle,
             actions: actions,
-            isTranslationView: viewModel.isTranslationView,
-            usesSyncedNotesIcon: viewModel.usesSyncedNotesIcon
+            isTranslationView: viewModel.isTranslationView
         )
         #endif
         showAyahMenu(dataObject)

@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Не выбрано";
 "bookmarks.editor.collection.mixed" = "Выбрано частично";
 "bookmarks.editor.collection.selected" = "Выбрано";
-"bookmarks.editor.error.highlight-unavailable" = "Цвета выделения ещё загружаются. Повторите попытку.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Сохраняйте аяты в Избранное или в свои коллекции, например «Дуа» или «Повторение хифза». Цвета выделения тоже здесь.";
+"bookmarks.editor.intro" = "Сохраняйте аяты в Избранное или в свои коллекции, например «Дуа» или «Повторение хифза».";
 "notes.sync.no-data.title" = "Заметок пока нет";
 "notes.sync.no-data.text" = "Во время чтения нажмите и удерживайте аят, затем нажмите «Добавить заметку», чтобы написать первую заметку.";
 "notes.no-data.title" = "Добавление выделений Аята...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Ваши выделения находятся на вкладке «Закладки».";
 "ayah.menu.copy" = "Скопировать";
 "ayah.menu.share" = "Поделиться…";
+"ayah.menu.save-to-collection" = "Сохранить в коллекцию...";
 "ayah.menu.play-end-juz" = "до конца Джуз'";
 "ayah.menu.play-end-surah" = "до конца Суры";
 "ayah.menu.play-end-page" = "до конца страницы";

@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "No seleccionado";
 "bookmarks.editor.collection.mixed" = "Selección parcial";
 "bookmarks.editor.collection.selected" = "Seleccionado";
-"bookmarks.editor.error.highlight-unavailable" = "Los colores de resaltado todavía se están cargando. Inténtalo de nuevo.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Guarda aleyas en Favoritos o en tus propias colecciones, como Duas o Repaso de hifz. Los colores de resaltado también están aquí.";
+"bookmarks.editor.intro" = "Guarda aleyas en Favoritos o en tus propias colecciones, como Duas o Repaso de hifz.";
 "notes.sync.no-data.title" = "Aún no hay notas";
 "notes.sync.no-data.text" = "Mantén pulsada una aleya mientras lees y toca «Añadir nota» para escribir tu primera nota.";
 "notes.no-data.title" = "Añadiendo destacados de Ayah...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Tus resaltados están en la pestaña Favoritos.";
 "ayah.menu.copy" = "Copiar";
 "ayah.menu.share" = "Compartir…";
+"ayah.menu.save-to-collection" = "Guardar en colección...";
 "ayah.menu.play-end-juz" = "hasta el final del Juz'";
 "ayah.menu.play-end-surah" = "hasta el final de la Surah";
 "ayah.menu.play-end-page" = "hasta el final de la página";

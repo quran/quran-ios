@@ -140,10 +140,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             showReadingBookmarkMenu: {}
         )
         return AyahMenuUI.DataObject(
-            highlightingColor: .green,
             state: .noHighlight,
-            bookmarkTitle: "Save Ayah...",
             notesTitle: "Notes",
+            isInCollection: false,
             selectedHighlightColor: .green,
             isHighlighted: true,
             playSubtitle: "to the end of Juz'",

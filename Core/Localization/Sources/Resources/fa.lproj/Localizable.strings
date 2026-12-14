@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "انتخاب نشده";
 "bookmarks.editor.collection.mixed" = "تا حدی انتخاب شده";
 "bookmarks.editor.collection.selected" = "انتخاب شده";
-"bookmarks.editor.error.highlight-unavailable" = "رنگ‌های برجسته‌سازی هنوز در حال بارگیری هستند. دوباره تلاش کنید.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "آیات را در برگزیده‌ها یا مجموعه‌های خودتان، مانند دعاها یا مرور حفظ، ذخیره کنید. رنگ‌های برجسته‌سازی هم همین‌جا هستند.";
+"bookmarks.editor.intro" = "آیات را در برگزیده‌ها یا مجموعه‌های خودتان، مانند دعاها یا مرور حفظ، ذخیره کنید.";
 "notes.sync.no-data.title" = "هنوز یادداشتی ندارید";
 "notes.sync.no-data.text" = "هنگام خواندن، یک آیه را لمس کنید و نگه دارید، سپس برای نوشتن اولین یادداشت خود روی «افزودن یادداشت» بزنید.";
 "notes.no-data.title" = "در حال افزودن برجسته‌های آیه...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "برجسته‌سازی‌های شما در زبانهٔ نشانک‌ها هستند.";
 "ayah.menu.copy" = "کپی";
 "ayah.menu.share" = "اشتراک گذاری...";
+"ayah.menu.save-to-collection" = "ذخیره در مجموعه...";
 "ayah.menu.play-end-juz" = "تا پایان جز'";
 "ayah.menu.play-end-surah" = "تا پایان سوره";
 "ayah.menu.play-end-page" = "تا پایان صفحه";

@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Таңдалмады";
 "bookmarks.editor.collection.mixed" = "Ішінара таңдалды";
 "bookmarks.editor.collection.selected" = "Таңдалды";
-"bookmarks.editor.error.highlight-unavailable" = "Белгілеу түстері әлі жүктелуде. Қайталап көріңіз.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Аяттарды Таңдаулыларға немесе Дұғалар, Хифз қайталау сияқты өз жинақтарыңызға сақтаңыз. Бөлектеу түстері де осында.";
+"bookmarks.editor.intro" = "Аяттарды Таңдаулыларға немесе Дұғалар, Хифз қайталау сияқты өз жинақтарыңызға сақтаңыз.";
 "notes.sync.no-data.title" = "Әзірге ескертпелер жоқ";
 "notes.sync.no-data.text" = "Оқу кезінде аятты басып тұрыңыз, содан кейін алғашқы ескертпеңізді жазу үшін «Ескертпе қосу» түймесін түртіңіз.";
 "notes.no-data.title" = "Аяттың ерекше түсірілімдерін қосу...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Бөлектеулеріңіз Бетбелгілер қойындысында.";
 "ayah.menu.copy" = "Көшіру";
 "ayah.menu.share" = "Бөлісу...";
+"ayah.menu.save-to-collection" = "Жинаққа сақтау...";
 "ayah.menu.play-end-juz" = "Пара соңына дейін";
 "ayah.menu.play-end-surah" = "Сүре соңына дейін";
 "ayah.menu.play-end-page" = "Бет соңына дейін";

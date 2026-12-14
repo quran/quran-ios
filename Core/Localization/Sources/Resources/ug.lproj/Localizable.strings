@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "تاللانمىغان";
 "bookmarks.editor.collection.mixed" = "قىسمەن تاللانغان";
 "bookmarks.editor.collection.selected" = "تاللانغان";
-"bookmarks.editor.error.highlight-unavailable" = "يورۇتۇش رەڭلىرى تېخى يۈكلىنىۋاتىدۇ. قايتا سىناڭ.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ. يورۇتۇش رەڭلىرىمۇ مۇشۇ يەردە.";
+"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ.";
 "notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
 "notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
 "notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
 "ayah.menu.copy" = "كۆچۈرۈش";
 "ayah.menu.share" = "ھەمبەھرلەش...";
+"ayah.menu.save-to-collection" = "توپلامغا ساقلاش...";
 "ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
 "ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
 "ayah.menu.play-end-page" = "بەت ئاخىرىغىچە";

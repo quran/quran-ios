@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Niet geselecteerd";
 "bookmarks.editor.collection.mixed" = "Gedeeltelijk geselecteerd";
 "bookmarks.editor.collection.selected" = "Geselecteerd";
-"bookmarks.editor.error.highlight-unavailable" = "De markeringskleuren worden nog geladen. Probeer het opnieuw.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling. De markeringskleuren staan hier ook.";
+"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling.";
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
 "notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Je markeringen staan op het tabblad Bladwijzers.";
 "ayah.menu.copy" = "Kopieer";
 "ayah.menu.share" = "Deel...";
+"ayah.menu.save-to-collection" = "Opslaan in verzameling...";
 "ayah.menu.play-end-juz" = "tot het einde van Juz'";
 "ayah.menu.play-end-surah" = "tot het einde van Soera";
 "ayah.menu.play-end-page" = "tot het einde van Pagina";

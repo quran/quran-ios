@@ -44,18 +44,6 @@ private struct BookmarkAyahsContent: View {
                 }
             }
 
-            NoorBasicSection(title: l("ayah.menu.highlight")) {
-                HighlightColorPicker(
-                    selectedColor: viewModel.selectedHighlightColor,
-                    partiallySelectedColors: viewModel.partiallySelectedHighlightColors,
-                    onSelect: { await viewModel.selectHighlight($0) },
-                    onRemove: viewModel.highlightSelection == .none
-                        ? nil
-                        : { await viewModel.selectHighlight(nil) }
-                )
-                .disabled(viewModel.isUpdatingHighlight)
-            }
-
             NoorBasicSection(title: l("bookmarks.collections.mine")) {
                 ForEach(viewModel.displayedCollections, id: \.id) { collection in
                     collectionRow(collection)

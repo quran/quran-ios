@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Tanlanmagan";
 "bookmarks.editor.collection.mixed" = "Qisman tanlangan";
 "bookmarks.editor.collection.selected" = "Tanlangan";
-"bookmarks.editor.error.highlight-unavailable" = "Ajratish ranglari hali yuklanmoqda. Qayta urinib ko‘ring.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Oyatlarni Sevimlilarga yoki Duolar, Hifz takrori kabi o‘z to‘plamlaringizga saqlang. Ajratish ranglari ham shu yerda.";
+"bookmarks.editor.intro" = "Oyatlarni Sevimlilarga yoki Duolar, Hifz takrori kabi o‘z to‘plamlaringizga saqlang.";
 "notes.sync.no-data.title" = "Hali eslatmalar yo‘q";
 "notes.sync.no-data.text" = "O‘qish paytida oyat ustiga bosib turing, so‘ng birinchi eslatmangizni yozish uchun “Eslatma qo‘shish”ni bosing.";
 "notes.no-data.title" = "Oyat ta'kidlarini qo'shish...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Ajratilganlaringiz Xatchoʻplar boʻlimida.";
 "ayah.menu.copy" = "Nusxalash";
 "ayah.menu.share" = "Ulashish...";
+"ayah.menu.save-to-collection" = "To‘plamga saqlash...";
 "ayah.menu.play-end-juz" = "Juz' oxirigacha";
 "ayah.menu.play-end-surah" = "Surah oxirigacha";
 "ayah.menu.play-end-page" = "Sahifa oxirigacha";

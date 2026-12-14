@@ -336,8 +336,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             }
             let viewController = deps.bookmarkAyahsBuilder.build(
                 verses: verses,
-                collections: deps.annotationsObserver.collections,
-                highlights: deps.overlayService.overlays.colorHighlights
+                collections: deps.annotationsObserver.collections
             )
             presenter?.presentBookmarkAyahs(viewController)
         }

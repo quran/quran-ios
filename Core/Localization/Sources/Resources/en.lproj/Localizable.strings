@@ -265,9 +265,7 @@
 "bookmarks.editor.collection.unselected" = "Not selected";
 "bookmarks.editor.collection.mixed" = "Partially selected";
 "bookmarks.editor.collection.selected" = "Selected";
-"bookmarks.editor.error.highlight-unavailable" = "Highlight colors are still loading. Please try again.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Save ayahs to Favorites or your own collections, like Duas or Hifz review. Highlight colors are here too.";
+"bookmarks.editor.intro" = "Save ayahs to Favorites or your own collections, like Duas or Hifz review.";
 "notes.sync.no-data.title" = "No notes yet";
 "notes.sync.no-data.text" = "Tap and hold an ayah while reading, then tap Add Note to write your first note.";
 "notes.no-data.title" = "Adding Ayah Highlights...";
@@ -298,6 +296,7 @@
 "notes.no-data.highlights.text" = "Your highlights are in the Bookmarks tab.";
 "ayah.menu.copy" = "Copy";
 "ayah.menu.share" = "Share...";
+"ayah.menu.save-to-collection" = "Save to Collection...";
 "ayah.menu.play-end-juz" = "to the end of Juz'";
 "ayah.menu.play-end-surah" = "to the end of Surah";
 "ayah.menu.play-end-page" = "to the end of Page";

@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "Nicht ausgewählt";
 "bookmarks.editor.collection.mixed" = "Teilweise ausgewählt";
 "bookmarks.editor.collection.selected" = "Ausgewählt";
-"bookmarks.editor.error.highlight-unavailable" = "Die Hervorhebungsfarben werden noch geladen. Bitte versuche es erneut.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Speichere Ayahs in den Favoriten oder in eigenen Sammlungen, etwa Duas oder Hifz-Wiederholung. Auch die Hervorhebungsfarben findest du hier.";
+"bookmarks.editor.intro" = "Speichere Ayahs in den Favoriten oder in eigenen Sammlungen, etwa Duas oder Hifz-Wiederholung.";
 "notes.sync.no-data.title" = "Noch keine Notizen";
 "notes.sync.no-data.text" = "Halte beim Lesen eine Ayah gedrückt und tippe dann auf „Notiz hinzufügen“, um deine erste Notiz zu schreiben.";
 "notes.no-data.title" = "Ayah-Highlights hinzufügen...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "Deine Hervorhebungen findest du im Tab „Lesezeichen“.";
 "ayah.menu.copy" = "Kopieren";
 "ayah.menu.share" = "Teilen …";
+"ayah.menu.save-to-collection" = "In Sammlung speichern...";
 "ayah.menu.play-end-juz" = "bis zum Ende von Juz'";
 "ayah.menu.play-end-surah" = "bis zum Ende der Sure";
 "ayah.menu.play-end-page" = "bis zum Ende der Seite";

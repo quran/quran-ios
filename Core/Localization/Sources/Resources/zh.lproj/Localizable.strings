@@ -254,9 +254,7 @@
 "bookmarks.editor.collection.unselected" = "未选中";
 "bookmarks.editor.collection.mixed" = "部分选中";
 "bookmarks.editor.collection.selected" = "已选中";
-"bookmarks.editor.error.highlight-unavailable" = "高亮颜色仍在加载，请重试。";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "将经文保存到收藏或你自己的收藏集，例如杜阿或背诵复习。高亮颜色也在这里。";
+"bookmarks.editor.intro" = "将经文保存到收藏或你自己的收藏集，例如杜阿或背诵复习。";
 "notes.sync.no-data.title" = "还没有笔记";
 "notes.sync.no-data.text" = "阅读时长按一节经文，然后轻点“添加笔记”来写下您的第一条笔记。";
 "notes.no-data.title" = "添加经文高亮...";
@@ -287,6 +285,7 @@
 "notes.no-data.highlights.text" = "您的高亮在“收藏”标签页中。";
 "ayah.menu.copy" = "拷贝";
 "ayah.menu.share" = "共享…";
+"ayah.menu.save-to-collection" = "保存到收藏集...";
 "ayah.menu.play-end-juz" = "直到Juz'结束";
 "ayah.menu.play-end-surah" = "直到苏拉结束";
 "ayah.menu.play-end-page" = "直到页面结束";

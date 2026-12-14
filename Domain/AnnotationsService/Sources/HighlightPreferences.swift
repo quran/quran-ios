@@ -1,3 +1,4 @@
+#if !QURAN_SYNC
 //
 //  HighlightPreferences.swift
 //
@@ -28,3 +29,4 @@ public struct HighlightPreferences {
         defaultValue: defaultLastUsedNoteHighlightColor.rawValue
     )
 }
+#endif

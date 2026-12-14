@@ -200,8 +200,12 @@ private struct AyahMenuViewList: View {
         .padding(.horizontal)
         .padding(.vertical, colorsVerticalPadding)
         readingBookmarkRow(dataObject.readingBookmarkState)
-        Row(title: dataObject.bookmarkTitle, action: dataObject.actions.bookmark) {
-            bookmarkIcon
+        Row(title: l("ayah.menu.save-to-collection"), action: dataObject.actions.bookmark) {
+            if dataObject.isInCollection {
+                NoorSystemImage.starFilled.image
+            } else {
+                NoorSystemImage.star.image
+            }
         }
         #else
         if dataObject.state == .noHighlight {
@@ -244,21 +248,6 @@ private struct AyahMenuViewList: View {
     }
 
     #if QURAN_SYNC
-    @ViewBuilder private var bookmarkIcon: some View {
-        switch dataObject.bookmarkState {
-        case .unhighlighted:
-            NoorSystemImage.star.image
-        case .bookmarked:
-            NoorSystemImage.starFilled.image
-        case .partiallyHighlighted:
-            HighlightPaletteIcon()
-        case .highlighted(let color):
-            IconCircle(color: color)
-        }
-    }
-    #endif
-
-    #if QURAN_SYNC
     @ViewBuilder
     private func readingBookmarkRow(_ state: AyahMenuUI.ReadingBookmarkState) -> some View {
         switch state {
@@ -294,14 +283,12 @@ private struct AyahMenuViewList: View {
     #endif
 
     private var noteIcon: some View {
-        Group {
-            if dataObject.usesSyncedNotesIcon {
-                NoorSystemImage.notes.image
-            } else {
-                NoorSystemImage.notes.image
-                    .foregroundColor(dataObject.highlightingColor.color)
-            }
-        }
+        #if QURAN_SYNC
+        NoorSystemImage.notes.image
+        #else
+        NoorSystemImage.notes.image
+            .foregroundColor(dataObject.highlightingColor.color)
+        #endif
     }
 }
 
@@ -520,6 +507,7 @@ private struct IdealWidthUpToOfferedLayout: Layout {
     }
 }
 
+#if !QURAN_SYNC
 private struct IconCircle: View {
     @ScaledMetric private var minLength = 20.0
 
@@ -529,6 +517,7 @@ private struct IconCircle: View {
         ColoredCircle(color: color.color, selected: false, minLength: minLength)
     }
 }
+#endif
 
 #if QURAN_SYNC
 private let previewActions = AyahMenuUI.Actions(
@@ -607,26 +596,10 @@ private func previewDataObject(
     isTranslationView: Bool
 ) -> AyahMenuUI.DataObject {
     #if QURAN_SYNC
-    let bookmarkState: AyahMenuUI.BookmarkState = switch state {
-    case .noHighlight:
-        .unhighlighted
-    case .highlighted:
-        .partiallyHighlighted
-    case .noted:
-        .highlighted(highlightingColor)
-    }
-    let bookmarkTitle = switch state {
-    case .highlighted:
-        "Save Ayahs..."
-    case .noHighlight, .noted:
-        "Save Ayah..."
-    }
     return AyahMenuUI.DataObject(
-        highlightingColor: highlightingColor,
         state: state,
-        bookmarkTitle: bookmarkTitle,
         notesTitle: "Notes (3)",
-        bookmarkState: bookmarkState,
+        isInCollection: state == .noted,
         selectedHighlightColor: state == .noted ? highlightingColor : nil,
         isHighlighted: state != .noHighlight,
         playSubtitle: "To the end of Juz'",

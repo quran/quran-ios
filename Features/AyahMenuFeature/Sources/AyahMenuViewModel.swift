@@ -86,13 +86,11 @@ final class AyahMenuViewModel {
         deps.quranContentStatePreferences.quranMode == .translation
     }
 
+    #if !QURAN_SYNC
     var highlightingColor: HighlightColor {
-        #if QURAN_SYNC
-        return HighlightPreferences.shared.lastUsedHighlightColor
-        #else
-        return deps.noteService.color(from: deps.notes)
-        #endif
+        deps.noteService.color(from: deps.notes)
     }
+    #endif
 
     var playSubtitle: String {
         if deps.verses.count > 1 { // multiple verses selected
@@ -109,24 +107,13 @@ final class AyahMenuViewModel {
     }
 
     #if QURAN_SYNC
-    var bookmarkTitle: String {
-        lFormat("bookmarks.editor.title", deps.verses.count)
-    }
-
     var notesTitle: String {
         lFormat("ayah.menu.notes-count", deps.notes.count)
     }
 
-    var bookmarkState: AyahMenuUI.BookmarkState {
-        let colors = deps.verses.compactMap { deps.highlightVerses[$0] }
-        guard !colors.isEmpty else {
-            let selectedVerses = Set(deps.verses)
-            return selectedVerses.isDisjoint(with: deps.bookmarkedVerses) ? .unhighlighted : .bookmarked
-        }
-        guard colors.count == deps.verses.count, Set(colors).count == 1, let color = colors.first else {
-            return .partiallyHighlighted
-        }
-        return .highlighted(color)
+    /// Whether any selected ayah is in Favorites or another collection.
+    var isInCollection: Bool {
+        !Set(deps.verses).isDisjoint(with: deps.bookmarkedVerses)
     }
 
     /// The color every selected ayah is highlighted in, or nil when their colors differ or some aren't highlighted.
@@ -151,14 +138,6 @@ final class AyahMenuViewModel {
             return l("ayah.menu.selected-verse")
         }
         return l("ayah.menu.selected-verses")
-    }
-
-    var usesSyncedNotesIcon: Bool {
-        #if QURAN_SYNC
-        return true
-        #else
-        return false
-        #endif
     }
 
     var noteState: AyahMenuUI.NoteState {

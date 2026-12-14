@@ -3,6 +3,7 @@
 //  MobileSyncAyahHighlightService.swift
 //
 
+import Foundation
 import MobileSync
 import QuranAnnotations
 import QuranKit
@@ -18,17 +19,23 @@ public struct MobileSyncAyahHighlightService {
     // MARK: Public
 
     public func highlightsSequence(quran: Quran) -> AnyAsyncSequence<[AyahNumber: HighlightColor]> {
-        let sequence = quranDataService.highlightsSequence()
+        let sequence = highlightedAyahsSequence(quran: quran)
             .map { highlights in
                 highlights.reduce(into: [AyahNumber: HighlightColor]()) { result, highlight in
-                    guard let ayah = AyahNumber(
-                        quran: quran,
-                        sura: highlight.sura,
-                        ayah: highlight.ayah
-                    ) else {
-                        return
+                    result[highlight.ayah] = highlight.color
+                }
+            }
+        return .init(sequence)
+    }
+
+    /// Emits every highlight, with when it last changed, after each change.
+    public func highlightedAyahsSequence(quran: Quran) -> AnyAsyncSequence<[HighlightedAyah]> {
+        let sequence = quranDataService.highlightsSequence()
+            .map { highlights in
+                highlights.compactMap { highlight in
+                    AyahNumber(quran: quran, sura: highlight.sura, ayah: highlight.ayah).map { ayah in
+                        HighlightedAyah(ayah: ayah, color: HighlightColor(highlight.color), lastUpdated: highlight.lastUpdated)
                     }
-                    result[ayah] = HighlightColor(highlight.color)
                 }
             }
         return .init(sequence)

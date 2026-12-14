@@ -161,6 +161,19 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
         XCTAssertEqual(personal.bookmarks.map(\.ayah.quran), [.hafsIndoPak])
     }
 
+    func test_collectionsSequence_carriesWhenEachAyahWasAdded() async throws {
+        _ = try await service.createCollection(named: "Personal")
+        let stored = try await storedCollection(named: "Personal")
+        try await service.addAyahBookmarkToCollection(collectionId: stored.collection.id, ayah: ayah(1))
+        let filled = try await storedCollection(named: "Personal") { $0.bookmarks.count == 1 }
+        var iterator = service.collectionsSequence(quran: .hafsMadani1405).makeAsyncIterator()
+
+        let collections = try await iterator.next() ?? []
+
+        let personal = try XCTUnwrap(collections.first { $0.name == "Personal" })
+        XCTAssertEqual(personal.bookmarks.map(\.addedDate), filled.bookmarks.map(\.bookmarkAddedDate))
+    }
+
     func test_removeAyahs_matchesAyahsFromTheirOwnQuran() async throws {
         _ = try await service.createCollection(named: "Personal")
         let stored = try await storedCollection(named: "Personal")

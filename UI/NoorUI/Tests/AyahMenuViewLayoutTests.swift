@@ -37,8 +37,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         }
     }
 
-    /// At accessibility sizes the five colors and Remove are wider than the menu in one row, so they wrap to its
-    /// width instead of running past it.
     func test_menuRowColors_fitThePopoverWidthAtAccessibilityTextSizes() {
         guard #available(iOS 17.0, *) else { return }
         for size in [DynamicTypeSize.accessibility1, .accessibility3, .accessibility5] {
@@ -46,7 +44,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         }
     }
 
-    /// Below the default text size each color and Remove still keep a 44 point tap area.
     func test_menuRowColors_keepFullTapAreasAtSmallTextSizes() {
         guard #available(iOS 17.0, *) else { return }
         let size = menuRowSize(at: .xSmall, width: .greatestFiniteMagnitude, padded: false)
@@ -151,7 +148,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     }
     #endif
 
-    /// Hosts the colors and Remove as the ayah menu's row, with the menu's horizontal padding unless `padded` is false.
     @available(iOS 17.0, *)
     private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true) -> CGSize {
         UIHostingController(

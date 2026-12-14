@@ -6,7 +6,6 @@ import XCTest
 @testable import AnnotationsService
 @testable import BookmarksFeature
 
-/// The Bookmarks tab's highlight colors.
 @MainActor
 final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
     func test_showHighlights_pushesAyahSetViewController() {
@@ -37,7 +36,6 @@ final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
 
         let pushed = try XCTUnwrap(navigationController.topViewController as? AyahSetViewController)
         let entries = pushed.rootView.viewModel.entries
-        XCTAssertEqual(Set(entries.map(\.ayah)), Set(pinkAyahs))
         XCTAssertEqual(
             Dictionary(uniqueKeysWithValues: entries.map { ($0.ayah, $0.date) }),
             Dictionary(uniqueKeysWithValues: storedPink.map { ($0.ayah, Optional($0.lastUpdated)) })

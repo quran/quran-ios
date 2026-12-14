@@ -135,7 +135,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
         let buttons = viewController.navigationItem.rightBarButtonItems
         let systemEditTitle = UIBarButtonItem(barButtonSystemItem: .edit, target: nil, action: nil).title
-        // The sort choices are an inline submenu; the collection's own actions follow them.
+        // Skips the inline sort submenu.
         let titles = buttons?.last?.menu?.children.compactMap { $0 as? UIAction }.map(\.title)
 
         XCTAssertEqual(buttons?.first?.title, systemEditTitle)

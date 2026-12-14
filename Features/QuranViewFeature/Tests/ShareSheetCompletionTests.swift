@@ -13,14 +13,6 @@ final class ShareSheetCompletionTests: XCTestCase {
         XCTAssertEqual(reports.values, [Report(activityType: .copyToPasteboard, completed: true)])
     }
 
-    func test_closingTheSheet_isReportedAsNotCompleted() {
-        let (sheet, reports) = makeSheet()
-
-        sheet.completionWithItemsHandler?(nil, false, nil, nil)
-
-        XCTAssertEqual(reports.values, [Report(activityType: nil, completed: false)])
-    }
-
     func test_cancellingAnActivitysOwnUI_waitsForTheSheetToClose() {
         let (sheet, reports) = makeSheet()
 

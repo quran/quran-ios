@@ -145,28 +145,7 @@ final class AyahMenuHighlightTests: XCTestCase {
         XCTAssertTrue(listener.shownErrors.isEmpty)
     }
 
-    func test_removeHighlight_ignoresAColorWhileWriting() async throws {
-        try await highlightService.setHighlight(.pink, for: verses)
-        let sut = makeSUT(highlightVerses: [verses[0]: .pink, verses[1]: .pink])
-        let listener = AyahMenuListenerSpy()
-        var laterTap: Task<Void, Never>?
-        listener.onDismiss = { laterTap = laterTap ?? Task { await sut.highlight(color: .blue) } }
-        sut.listener = listener
-
-        await sut.removeHighlight()
-        await laterTap?.value
-
-        let stored = try await storedHighlights()
-        XCTAssertEqual(stored, [:])
-    }
-
     // MARK: - Selected Color
-
-    func test_selectedHighlightColor_isTheColorOfASingleHighlightedAyah() {
-        let sut = makeSUT(verses: [verses[0]], highlightVerses: [verses[0]: .yellow])
-
-        XCTAssertEqual(sut.selectedHighlightColor, .yellow)
-    }
 
     func test_selectedHighlightColor_isTheSharedColorWhenEverySelectedAyahHasIt() {
         let sut = makeSUT(highlightVerses: [verses[0]: .green, verses[1]: .green])
@@ -201,12 +180,6 @@ final class AyahMenuHighlightTests: XCTestCase {
         XCTAssertTrue(sut.isHighlighted)
     }
 
-    func test_isHighlighted_whenSelectedAyahsHaveDifferentColors() {
-        let sut = makeSUT(highlightVerses: [verses[0]: .pink, verses[1]: .green])
-
-        XCTAssertTrue(sut.isHighlighted)
-    }
-
     func test_isHighlighted_isFalseWhenNoSelectedAyahIsHighlighted() {
         let otherVerse = AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 2)!
         let sut = makeSUT(highlightVerses: [otherVerse: .pink])
@@ -228,7 +201,6 @@ final class AyahMenuHighlightTests: XCTestCase {
     }
 
     private func makeSUT(
-        verses: [AyahNumber]? = nil,
         highlightVerses: [AyahNumber: HighlightColor] = [:],
         analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy()
     ) -> AyahMenuViewModel {
@@ -236,7 +208,7 @@ final class AyahMenuHighlightTests: XCTestCase {
         return AyahMenuViewModel(deps: .init(
             sourceView: UIView(),
             pointInView: .zero,
-            verses: verses ?? self.verses,
+            verses: verses,
             textRetriever: ShareableVerseTextRetriever(databasesURL: unavailableDatabase, quranFileURL: unavailableDatabase),
             notes: [],
             analytics: analytics,

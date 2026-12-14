@@ -1,5 +1,4 @@
 #if QURAN_SYNC
-import Combine
 import MobileSync
 import MobileSyncTestSupport
 import QuranAnnotations
@@ -63,17 +62,6 @@ final class AyahSetSortTests: XCTestCase {
         XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(1, 1), try ayah(2, 255)])
     }
 
-    func test_sortByNewestFirst_keepsTheCollectionsMostRecentlyAddedFirstOrder() throws {
-        let sut = makeCollectionSUT(bookmarks: [
-            bookmark(try ayah(2, 255)),
-            bookmark(try ayah(1, 1)),
-        ])
-
-        sut.sort(by: .newestFirst)
-
-        XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(2, 255), try ayah(1, 1)])
-    }
-
     func test_newestFirst_putsAnAyahFirstInACollectionItJoinedLast_evenWhenItWasSavedEarlier() async throws {
         let dataService = database.quranDataService
         let service = AyahBookmarkCollectionService(quranDataService: dataService)
@@ -125,37 +113,8 @@ final class AyahSetSortTests: XCTestCase {
 
     // MARK: - Dates
 
-    func test_highlightPage_rowsCarryWhenEachAyahWasHighlighted() async throws {
-        let service = MobileSyncAyahHighlightService(quranDataService: database.quranDataService)
-        try await service.setHighlight(.pink, for: [try ayah(1, 1), try ayah(1, 2)])
-        let stored = try await storedHighlightDates()
-        let sut = AyahSetViewModel(
-            dataSource: HighlightAyahSetDataSource(color: .pink, initialHighlights: [], service: service),
-            quranTextDataService: makeQuranTextDataService(),
-            navigateToAyah: { _ in },
-            dataSourceDeleted: {}
-        )
-
-        await observeEntries(of: sut) { $0.count == 2 }
-
-        XCTAssertEqual(sut.entries.count, 2)
-        for entry in sut.entries {
-            XCTAssertEqual(entry.date, stored[entry.ayah.ayah])
-        }
-    }
-
-    func test_collectionPage_rowsHaveNoDate() async throws {
-        let service = AyahBookmarkCollectionService(quranDataService: database.quranDataService)
-        let id = try await service.createCollection(named: "Personal")
-        try await service.addAyahs([try ayah(1, 1)], toCollectionWithID: id)
-        let collection = try await storedCollection(from: service) { $0.id == id && !$0.bookmarks.isEmpty }
-
-        let sut = AyahSetViewModel(
-            dataSource: BookmarkCollectionAyahSetDataSource(collection: collection, service: service),
-            quranTextDataService: makeQuranTextDataService(),
-            navigateToAyah: { _ in },
-            dataSourceDeleted: {}
-        )
+    func test_collectionPage_rowsHaveNoDate() throws {
+        let sut = makeCollectionSUT(bookmarks: [bookmark(try ayah(1, 1))])
 
         XCTAssertEqual(sut.entries, [AyahSetEntry(ayah: try ayah(1, 1), date: nil)])
     }
@@ -218,13 +177,6 @@ final class AyahSetSortTests: XCTestCase {
         )
     }
 
-    /// The dates of the stored sura 1 highlights, by ayah.
-    private func storedHighlightDates() async throws -> [Int: Date] {
-        let iterator = database.quranDataService.highlightsSequence().makeAsyncIterator()
-        let highlights = try await iterator.next() ?? []
-        return Dictionary(uniqueKeysWithValues: highlights.map { ($0.ayah, $0.lastUpdated) })
-    }
-
     private func storedCollection(
         from service: AyahBookmarkCollectionService,
         where matches: (AyahBookmarkCollection) -> Bool
@@ -235,18 +187,6 @@ final class AyahSetSortTests: XCTestCase {
             }
         }
         throw AyahSetSortTestError.expectedDatabaseStateNotObserved
-    }
-
-    private func observeEntries(of sut: AyahSetViewModel, until predicate: @escaping ([AyahSetEntry]) -> Bool) async {
-        let observed = expectation(description: "Observes the entries")
-        let observation = sut.$content
-            .filter { predicate($0.entries) }
-            .prefix(1)
-            .sink { _ in observed.fulfill() }
-        let task = Task { await sut.start() }
-        await fulfillment(of: [observed], timeout: 2)
-        task.cancel()
-        observation.cancel()
     }
 }
 

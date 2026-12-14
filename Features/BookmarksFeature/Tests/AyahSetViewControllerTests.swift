@@ -74,6 +74,21 @@ final class AyahSetViewControllerTests: XCTestCase {
         XCTAssertNil(viewModel.error)
     }
 
+    func test_menu_startsWithTheSortChoicesAndMarksTheCurrentOne() throws {
+        BookmarksPreferences.reset()
+        defer { BookmarksPreferences.reset() }
+        let viewController = AyahSetViewController(viewModel: makeViewModel(collection: try collection(ayahs: [])))
+
+        let sortMenu = try XCTUnwrap(viewController.navigationItem.rightBarButtonItems?.last?.menu?.children.first as? UIMenu)
+        let choices = sortMenu.children.compactMap { $0 as? UIAction }
+
+        XCTAssertEqual(choices.map(\.title), [
+            l("bookmarks.collections.ayahs.sort.newest-first"),
+            l("bookmarks.collections.ayahs.sort.quran-order"),
+        ])
+        XCTAssertEqual(choices.map(\.state), [.off, .on])
+    }
+
     private func makeViewModel(
         collection: AyahBookmarkCollection,
         service: AyahBookmarkCollectionService? = nil

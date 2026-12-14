@@ -967,7 +967,9 @@ private func featuresTargets() -> [[Target]] {
             "ReadingService",
             "QuranLocalization",
             "ReadingBookmarkMenuFeature",
-        ], testDependencies: mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+        ], testDependencies: [
+            "AnalyticsFake",
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "AppIconFeature", dependencies: [
             "Analytics",

@@ -4,7 +4,6 @@
 
 import Analytics
 import QuranKit
-import UIKit
 import VLogging
 
 extension AnalyticsLibrary {
@@ -14,13 +13,6 @@ extension AnalyticsLibrary {
 
     func shareVerses(_ verses: [AyahNumber]) {
         logVersesEvent("AyahMenuShareVersesNum", verses: verses)
-    }
-
-    /// Logs where the user sent the shared ayahs: the share sheet's activity type, or "cancelled".
-    public func ayahShareActivity(_ activityType: UIActivity.ActivityType?, completed: Bool) {
-        let value = completed ? activityType?.rawValue ?? "unknown" : "cancelled"
-        logger.info("Analytics=AyahMenuShareActivity. Activity: \(value)")
-        logEvent("AyahMenuShareActivity", value: value)
     }
 
     private func logVersesEvent(_ name: String, verses: [AyahNumber]) {

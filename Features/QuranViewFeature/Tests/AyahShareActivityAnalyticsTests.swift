@@ -1,7 +1,7 @@
 import AnalyticsFake
 import UIKit
 import XCTest
-@testable import AyahMenuFeature
+@testable import QuranViewFeature
 
 final class AyahShareActivityAnalyticsTests: XCTestCase {
     func test_ayahShareActivity_logsTheCompletedActivityType() {

@@ -440,22 +440,26 @@
 "bookmarks.reading.name.accessibility-label" = "Naam van bladwijzer %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Openen";
-/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.set-named-here" = "%@ hier plaatsen";
-/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "%@ hierheen verplaatsen";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "%@ verwijderen";
-/* Toast after saving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page. */
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "Leesbladwijzer hier plaatsen";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "Leesbladwijzer hierheen verplaatsen";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "Leesbladwijzer verwijderen";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ opgeslagen bij %2$@";
-/* Toast after moving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it moved to. */
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ verplaatst naar %2$@";
-/* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ verwijderd van %2$@";
 /* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
 "bookmarks.reading.all" = "Alle leesbladwijzers…";
-/* VoiceOver label for the Ayah menu button that opens the list of every reading bookmark, beside the action on the likely one. */
-"bookmarks.reading.others.accessibility-label" = "Andere leesbladwijzers";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Uitgeklapt";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

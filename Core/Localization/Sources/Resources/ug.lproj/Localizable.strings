@@ -440,22 +440,26 @@
 "bookmarks.reading.name.accessibility-label" = "%@ خەتكۈچنىڭ نامى";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "ئېچىش";
-/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.set-named-here" = "بۇ يەرگە قويۇش: %@";
-/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "بۇ يەرگە يۆتكەش: %@";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "چىقىرىۋەت: %@";
-/* Toast after saving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page. */
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە قويۇش";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە يۆتكەش";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "ئوقۇش خەتكۈچىنى چىقىرىۋەت";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "«%1$@» خەتكۈچى %2$@ دا ساقلاندى";
-/* Toast after moving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it moved to. */
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "«%1$@» خەتكۈچى %2$@ غا يۆتكەلدى";
-/* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%2$@ دىكى «%1$@» خەتكۈچى ئۆچۈرۈلدى";
 /* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
 "bookmarks.reading.all" = "بارلىق ئوقۇش خەتكۈچلىرى…";
-/* VoiceOver label for the Ayah menu button that opens the list of every reading bookmark, beside the action on the likely one. */
-"bookmarks.reading.others.accessibility-label" = "باشقا ئوقۇش خەتكۈچلىرى";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "كېڭەيتىلگەن";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

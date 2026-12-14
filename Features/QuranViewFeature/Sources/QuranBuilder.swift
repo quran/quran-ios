@@ -45,6 +45,8 @@ public struct QuranBuilder {
         let reading = ReadingPreferences.shared.reading
         let quran = reading.quran
         #if QURAN_SYNC
+        // Opening from anywhere but a reading bookmark ends the reading it opened from.
+        LikelyReadingBookmark.shared.quranOpened(from: input.openedReadingBookmark)
         let noteService = container.mobileSyncNoteService()
         let annotationsObserver = QuranAnnotationsObserver(
             noteService: noteService,

@@ -32,8 +32,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         ayahSetBuilder: AyahSetBuilder,
         signInNudge: SyncSignInNudge,
         navigationController: UINavigationController,
-        navigateToPage: @escaping (Page) -> Void,
-        navigateToAyah: @escaping (AyahNumber) -> Void
+        navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void
     ) {
         self.authenticationClient = authenticationClient
         self.quranDataService = quranDataService
@@ -43,8 +42,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         self.ayahSetBuilder = ayahSetBuilder
         self.signInNudge = signInNudge
         self.navigationController = navigationController
-        self.navigateToPage = navigateToPage
-        self.navigateToAyah = navigateToAyah
+        self.navigateToReadingBookmark = navigateToReadingBookmark
         hadLegacyPageBookmarks = legacyImportPreferences.hadPageBookmarks
         isOldPageBookmarksTipDismissed = bookmarksPreferences.isOldPageBookmarksTipDismissed
         // Follow sign-in and sign-out elsewhere, such as in Settings.
@@ -391,12 +389,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     }
 
     func navigateTo(_ readingBookmark: PlacedReadingBookmark) {
-        switch readingBookmark.placement {
-        case .ayah(let ayahNumber):
-            navigateToAyah(ayahNumber)
-        case .page(let page):
-            navigateToPage(page)
-        }
+        navigateToReadingBookmark(readingBookmark)
     }
 
     // MARK: Private
@@ -408,8 +401,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     private let readingBookmarkService: MobileSyncReadingBookmarkService
     private let ayahSetBuilder: AyahSetBuilder
     private let signInNudge: SyncSignInNudge
-    private let navigateToPage: (Page) -> Void
-    private let navigateToAyah: (AyahNumber) -> Void
+    private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
     private let readingPreferences = ReadingPreferences.shared
     private let bookmarksPreferences = BookmarksPreferences.shared
     private let legacyImportPreferences = LegacyImportPreferences.shared

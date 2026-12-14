@@ -38,7 +38,8 @@ final class HomeViewModel: ObservableObject {
         textRetriever: QuranTextDataService,
         readingBookmarkService: MobileSyncReadingBookmarkService,
         navigateToPage: @escaping (Page, LastPage?) -> Void,
-        navigateToAyah: @escaping (AyahNumber) -> Void
+        navigateToAyah: @escaping (AyahNumber) -> Void,
+        navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void
     ) {
         self.lastPageService = lastPageService
         self.textRetriever = textRetriever
@@ -46,6 +47,7 @@ final class HomeViewModel: ObservableObject {
         reading = ReadingPreferences.shared.reading
         self.navigateToPage = navigateToPage
         self.navigateToAyah = navigateToAyah
+        self.navigateToReadingBookmark = navigateToReadingBookmark
 
         HomePreferences.shared.$surahSortOrder
             .assign(to: &$surahSortOrder)
@@ -149,12 +151,7 @@ final class HomeViewModel: ObservableObject {
 
     #if QURAN_SYNC
     func navigateTo(_ readingBookmark: PlacedReadingBookmark) {
-        switch readingBookmark.placement {
-        case .ayah(let ayahNumber):
-            navigateToAyah(ayahNumber)
-        case .page(let page):
-            navigateToPage(page, nil)
-        }
+        navigateToReadingBookmark(readingBookmark)
     }
     #endif
 
@@ -176,6 +173,7 @@ final class HomeViewModel: ObservableObject {
     private let textRetriever: QuranTextDataService
     #if QURAN_SYNC
     private let readingBookmarkService: MobileSyncReadingBookmarkService
+    private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
     #endif
     private let navigateToPage: (Page, LastPage?) -> Void
     private let navigateToAyah: (AyahNumber) -> Void

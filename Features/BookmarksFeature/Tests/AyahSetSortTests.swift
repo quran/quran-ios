@@ -38,15 +38,15 @@ final class AyahSetSortTests: XCTestCase {
         XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(2, 255), try ayah(1, 5), try ayah(1, 1)])
     }
 
-    func test_collectionPage_defaultsToQuranOrder() throws {
+    func test_collectionPage_defaultsToNewestFirst() throws {
         let sut = makeCollectionSUT(bookmarks: [
-            bookmark(try ayah(2, 255)),
-            bookmark(try ayah(1, 1)),
-            bookmark(try ayah(1, 5)),
+            bookmark(try ayah(2, 255), daysAgo: 1),
+            bookmark(try ayah(1, 1), daysAgo: 2),
+            bookmark(try ayah(1, 5), daysAgo: 3),
         ])
 
-        XCTAssertEqual(sut.sortOrder, .quranOrder)
-        XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(1, 1), try ayah(1, 5), try ayah(2, 255)])
+        XCTAssertEqual(sut.sortOrder, .newestFirst)
+        XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(2, 255), try ayah(1, 1), try ayah(1, 5)])
     }
 
     // MARK: - Sorting
@@ -104,12 +104,11 @@ final class AyahSetSortTests: XCTestCase {
 
     // MARK: - Remembering
 
-    func test_sortChoice_isRememberedForLaterPagesOfTheSameKind() {
-        makeHighlightSUT(highlights: []).sort(by: .quranOrder)
-        makeCollectionSUT(bookmarks: []).sort(by: .newestFirst)
+    func test_sortChoice_isRememberedForHighlightAndCollectionPages() {
+        makeCollectionSUT(bookmarks: []).sort(by: .quranOrder)
 
         XCTAssertEqual(makeHighlightSUT(highlights: []).sortOrder, .quranOrder)
-        XCTAssertEqual(makeCollectionSUT(bookmarks: []).sortOrder, .newestFirst)
+        XCTAssertEqual(makeCollectionSUT(bookmarks: []).sortOrder, .quranOrder)
     }
 
     // MARK: - Dates

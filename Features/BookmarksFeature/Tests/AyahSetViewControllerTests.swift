@@ -18,10 +18,12 @@ final class AyahSetViewControllerTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         try await database.reset()
+        BookmarksPreferences.reset()
     }
 
     override func tearDown() async throws {
         try await database.reset()
+        BookmarksPreferences.reset()
         try await super.tearDown()
     }
 
@@ -86,7 +88,7 @@ final class AyahSetViewControllerTests: XCTestCase {
             l("bookmarks.collections.ayahs.sort.newest-first"),
             l("bookmarks.collections.ayahs.sort.quran-order"),
         ])
-        XCTAssertEqual(choices.map(\.state), [.off, .on])
+        XCTAssertEqual(choices.map(\.state), [.on, .off])
     }
 
     private func makeViewModel(

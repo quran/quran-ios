@@ -23,7 +23,7 @@ final class AyahSetViewModel: ObservableObject {
         content = dataSource.initialContent
         let preferences = BookmarksPreferences.shared
         self.preferences = preferences
-        sortOrder = preferences[keyPath: Self.sortOrderPreference(for: dataSource.initialContent)]
+        sortOrder = preferences.ayahSetSortOrder
         self.quranTextDataService = quranTextDataService
         reading = ReadingPreferences.shared.reading
         self.navigateToAyah = navigateToAyah
@@ -49,11 +49,11 @@ final class AyahSetViewModel: ObservableObject {
         sortOrder.sorted(content.entries)
     }
 
-    /// Orders the ayahs by `sortOrder`, and remembers it for every highlight color's page, or every collection's.
+    /// Orders the ayahs by `sortOrder`, and remembers it for every highlight color and collection page.
     func sort(by sortOrder: AyahSetSortOrder) {
         logger.info("Bookmarks: sort ayah set by \(sortOrder)")
         self.sortOrder = sortOrder
-        preferences[keyPath: Self.sortOrderPreference(for: content)] = sortOrder
+        preferences.ayahSetSortOrder = sortOrder
     }
 
     func start() async {
@@ -176,12 +176,6 @@ final class AyahSetViewModel: ObservableObject {
     private let navigateToAyah: (AyahNumber) -> Void
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
-
-    private static func sortOrderPreference(
-        for content: AyahSetContent
-    ) -> ReferenceWritableKeyPath<BookmarksPreferences, AyahSetSortOrder> {
-        content.highlightColor == nil ? \.collectionSortOrder : \.highlightsSortOrder
-    }
 
     /// Deleting here also makes the content sequence report the set gone.
     private func endDeletedDataSource() {

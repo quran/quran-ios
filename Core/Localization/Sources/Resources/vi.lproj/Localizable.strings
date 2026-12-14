@@ -452,8 +452,8 @@
 "bookmarks.reading.named.moved-to" = "%1$@ đã được chuyển đến %2$@";
 /* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ tại %2$@ đã được xóa";
-/* VoiceOver label for the reader's reading bookmarks button. */
-"bookmarks.reading.choose.accessibility-label" = "Chọn dấu trang đọc";
+/* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
+"bookmarks.reading.all" = "Tất cả dấu trang đọc…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Đã mở rộng";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

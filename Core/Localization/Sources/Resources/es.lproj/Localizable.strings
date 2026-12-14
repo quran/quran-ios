@@ -452,8 +452,8 @@
 "bookmarks.reading.named.moved-to" = "%1$@ movido a %2$@";
 /* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ eliminado de %2$@";
-/* VoiceOver label for the reader's reading bookmarks button. */
-"bookmarks.reading.choose.accessibility-label" = "Elegir marcador de lectura";
+/* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
+"bookmarks.reading.all" = "Todos los marcadores de lectura…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Expandido";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

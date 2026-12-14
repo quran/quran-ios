@@ -23,9 +23,6 @@ import Combine
 import Crashing
 import Localization
 import NoorUI
-#if QURAN_SYNC
-import QuranAnnotations
-#endif
 import QuranContentFeature
 import QuranKit
 import QuranLocalization
@@ -288,7 +285,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     #if QURAN_SYNC
     func presentReadingBookmarkMenu(_ viewController: UIViewController) {
-        rail.presentPopover(viewController, from: .bookmark, ownBarItem: readingBookmarkMenuNavigationButton)
+        rail.presentPopover(viewController, from: .bookmark, ownBarItem: readingBookmarkNavigationButton)
+    }
+
+    func showToast(_ toast: Toast) {
+        ToastPresenter.shared.showToast(toast, from: view)
     }
 
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect) {
@@ -388,11 +389,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }
 
     #if QURAN_SYNC
-    func updateReadingBookmark(_ bookmark: PlacedReadingBookmark?) {
-        readingBookmarkMenuNavigationButton.configureReadingBookmark(bookmark, defaultTintColor: nil)
-        rail.updateReadingBookmark(bookmark)
+    func updateReadingBookmark(_ button: ReaderReadingBookmarkButton) {
+        let select: @MainActor (ReaderReadingBookmarkButton.MenuItem) -> Void = { [weak self] item in
+            self?.interactor.onReadingBookmarkMenuItemSelected(item)
+        }
+        readingBookmarkNavigationButton.configureReadingBookmark(button, select: select)
+        rail.updateReadingBookmark(button, select: select)
         quranView?.navigationItem.setRightBarButtonItems(
-            [moreNavigationButton, readingBookmarkMenuNavigationButton],
+            [moreNavigationButton, readingBookmarkNavigationButton],
             animated: false
         )
     }
@@ -432,14 +436,13 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    private lazy var readingBookmarkMenuNavigationButton: UIBarButtonItem = {
-        let button = UIBarButtonItem(
-            image: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis),
-            style: .plain,
-            target: self,
-            action: #selector(onReadingBookmarkMenuButtonTapped)
-        )
-        button.accessibilityLabel = l("bookmarks.reading.choose.accessibility-label")
+    /// A tap acts on the likely reading and a long press shows its menu, once the pages show.
+    private lazy var readingBookmarkNavigationButton: UIBarButtonItem = {
+        let button = UIBarButtonItem(primaryAction: UIAction { [weak self] _ in
+            self?.interactor.onReadingBookmarkButtonTapped()
+        })
+        button.image = NoorSystemImage.bookmarkOutline.uiImage
+        button.accessibilityLabel = l("ayah.menu.reading-bookmark.title")
         return button
     }()
     #endif
@@ -449,7 +452,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         onMore: { [weak self] in self?.interactor.onMoreBarButtonTapped() },
         onBookmark: { [weak self] in
             #if QURAN_SYNC
-            self?.onReadingBookmarkMenuButtonTapped()
+            self?.interactor.onReadingBookmarkButtonTapped()
             #else
             self?.onBookmarkButtonTapped()
             #endif
@@ -602,13 +605,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         Task {
             await interactor.toogleBookmark()
         }
-    }
-    #endif
-
-    #if QURAN_SYNC
-    @objc
-    private func onReadingBookmarkMenuButtonTapped() {
-        interactor.onReadingBookmarkMenuTapped()
     }
     #endif
 

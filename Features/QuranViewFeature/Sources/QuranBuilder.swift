@@ -72,7 +72,11 @@ public struct QuranBuilder {
             ayahNotesBuilder: AyahNotesBuilder(container: container),
             bookmarkAyahsBuilder: BookmarkAyahsBuilder(container: container),
             noteService: noteService,
-            readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder(container: container)
+            readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder(container: container),
+            readingBookmarks: ReaderReadingBookmarks(
+                actions: ReadingBookmarkActions(service: container.readingBookmarkService(), likely: .shared),
+                annotationsObserver: annotationsObserver
+            )
         )
         #else
         let pageBookmarkService = PageBookmarkService(persistence: container.pageBookmarkPersistence)

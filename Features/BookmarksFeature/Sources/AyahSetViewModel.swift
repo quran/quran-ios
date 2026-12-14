@@ -21,7 +21,9 @@ final class AyahSetViewModel: ObservableObject {
     ) {
         self.dataSource = dataSource
         content = dataSource.initialContent
-        sortOrder = Self.savedSortOrder(for: dataSource.initialContent)
+        let preferences = BookmarksPreferences.shared
+        self.preferences = preferences
+        sortOrder = preferences[keyPath: Self.sortOrderPreference(for: dataSource.initialContent)]
         self.quranTextDataService = quranTextDataService
         reading = ReadingPreferences.shared.reading
         self.navigateToAyah = navigateToAyah
@@ -52,11 +54,7 @@ final class AyahSetViewModel: ObservableObject {
     func sort(by sortOrder: AyahSetSortOrder) {
         logger.info("Bookmarks: sort ayah set by \(sortOrder)")
         self.sortOrder = sortOrder
-        if content.highlightColor == nil {
-            preferences.collectionSortOrder = sortOrder
-        } else {
-            preferences.highlightsSortOrder = sortOrder
-        }
+        preferences[keyPath: Self.sortOrderPreference(for: content)] = sortOrder
     }
 
     func start() async {
@@ -175,14 +173,16 @@ final class AyahSetViewModel: ObservableObject {
     private let dataSource: any AyahSetDataSource
     private let quranTextDataService: QuranTextDataService
     private let readingPreferences = ReadingPreferences.shared
-    private let preferences = BookmarksPreferences.shared
+    private let preferences: BookmarksPreferences
     private let navigateToAyah: (AyahNumber) -> Void
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
 
-    private static func savedSortOrder(for content: AyahSetContent) -> AyahSetSortOrder {
-        let preferences = BookmarksPreferences.shared
-        return content.highlightColor == nil ? preferences.collectionSortOrder : preferences.highlightsSortOrder
+    /// Where the sort choice is remembered: one for every highlight color's page, one for every collection's.
+    private static func sortOrderPreference(
+        for content: AyahSetContent
+    ) -> ReferenceWritableKeyPath<BookmarksPreferences, AyahSetSortOrder> {
+        content.highlightColor == nil ? \.collectionSortOrder : \.highlightsSortOrder
     }
 
     /// Deleting here also makes the content sequence report the set gone.

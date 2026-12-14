@@ -210,7 +210,8 @@ final class LocalizationCatalogTests: XCTestCase {
     }
 
     private func formatTokens(in value: String) -> [String] {
-        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?([@d])"#)
+        // Lokalise exports stringsdict counts as %li.
+        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?(@|l?[di])"#)
         let readerExpression = try! NSRegularExpression(pattern: #"%%Readers:[^%]+%%"#)
         let range = NSRange(value.startIndex..., in: value)
 

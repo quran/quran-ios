@@ -10,7 +10,6 @@ on:
       - Core/Localization/Sources/Resources/*.lproj/Localizable.strings
       - Core/Localization/Sources/Resources/*.lproj/Localizable.stringsdict
   schedule:
-    # Weekdays at 05:00 UTC.
     - cron: "0 5 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -46,8 +45,8 @@ jobs:
       - name: Test the Lokalise tool
         run: make test-lokalise-tools
 
-      # lokalise-pushed marks the last commit pushed in full. A run that's cancelled or fails leaves it
-      # behind, so the next run covers that run's commits too.
+      # lokalise-pushed marks the last commit pushed in full; a failed or cancelled run leaves it behind
+      # so the next run covers those commits too.
       - name: Push to Lokalise
         env:
           LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}

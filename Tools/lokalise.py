@@ -179,10 +179,7 @@ def serialize(table, entries):
 
 
 def normalized(table, entries, forms):
-    """Entries as Lokalise exports them, for comparison.
-
-    Lokalise writes integer counts as %li and keeps only the plural categories of the language.
-    """
+    """Entries as Lokalise exports them: integer counts as %li, only the language's plural categories."""
     if entries is None or table.endswith(".strings"):
         return entries
 
@@ -206,9 +203,9 @@ def normalized(table, entries, forms):
 def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_changed=frozenset()):
     """The keys whose repo translation Lokalise should take, and the keys both changed since base.
 
-    A key new to Lokalise, or one Lokalise lacks with no base, takes the repo's translation. Otherwise
-    a key the repo changed since base does too, if Lokalise still has base's value or its English
-    changed; a translation a reviewer cleared stays cleared.
+    A key new to Lokalise, or one Lokalise lacks with no base, takes the repo's translation. A key the
+    repo changed since base does too if Lokalise still has base's value or its English changed. A
+    translation a reviewer cleared stays cleared.
     """
     upload, conflicts = [], []
     for key, value in repo.items():
@@ -237,7 +234,6 @@ def lokalise_key_names(table, entries):
 
 
 def differing_keys(old, new):
-    """Keys added, removed or changed from old to new."""
     return sorted(key for key in old.keys() | new.keys() if old.get(key) != new.get(key))
 
 

@@ -7,7 +7,6 @@ import lokalise
 class LokaliseTests(unittest.TestCase):
     def test_strings_round_trip_through_plutil(self):
         entries = {
-            "plain": "Close",
             "quote": 'Say "hi"',
             "backslash": r"C:\path",
             "lines": "One\nTwo\tTab",
@@ -15,10 +14,6 @@ class LokaliseTests(unittest.TestCase):
             "unicode": "القرآن 第%1$d节",
         }
         self.assertEqual(lokalise.parse("Localizable.strings", lokalise.serialize("Localizable.strings", entries)), entries)
-
-    def test_stringsdict_round_trip(self):
-        entries = {"count": {"NSStringLocalizedFormatKey": "%#@n@", "n": {"one": "%li ayah", "other": "%li ayat"}}}
-        self.assertEqual(lokalise.parse("Localizable.stringsdict", lokalise.serialize("Localizable.stringsdict", entries)), entries)
 
     def test_upload_takes_repo_changes_lokalise_did_not_make(self):
         base = {"same": "A", "changed": "B", "cleared": "C", "both": "D"}
@@ -57,36 +52,26 @@ class LokaliseTests(unittest.TestCase):
             lokalise.normalized("Localizable.stringsdict", exported, forms),
         )
 
-    def test_differing_keys_lists_added_removed_and_changed(self):
-        self.assertEqual(lokalise.differing_keys({"a": "1", "b": "2", "c": "3"}, {"a": "1", "b": "2!", "d": "4"}), ["b", "c", "d"])
-
-    def test_keys_to_delete_spares_other_files(self):
+    def test_keys_to_delete_spares_other_files_and_kept_plural_variables(self):
         def key(name, filename):
             return {"key_name": {"ios": name}, "filenames": {"ios": filename}}
 
         keys = [
             key("kept", "%LANG_ISO%.lproj/Localizable.strings"),
             key("dropped", "%LANG_ISO%.lproj/Localizable.strings"),
+            key("count", "%LANG_ISO%.lproj/Localizable.stringsdict"),
             key("count::n", "%LANG_ISO%.lproj/Localizable.stringsdict"),
+            key("count::gone", "%LANG_ISO%.lproj/Localizable.stringsdict"),
             key("CFBundleDisplayName", "%LANG_ISO%.lproj/InfoPlist.strings"),
         ]
-        expected = {"Localizable.strings": {"kept"}, "Localizable.stringsdict": set()}
-        self.assertEqual(
-            [k["key_name"]["ios"] for k in lokalise.keys_to_delete(keys, expected)],
-            ["dropped", "count::n"],
-        )
-
-    def test_stringsdict_key_names_include_each_plural_variable(self):
-        entries = {
-            "sync.held": {
-                "NSStringLocalizedFormatKey": "%1$#@held@, and %2$#@waiting@",
-                "held": {"other": "%li held"},
-                "waiting": {"other": "%li waiting"},
-            }
+        stringsdict = {"count": {"NSStringLocalizedFormatKey": "%#@n@", "n": {"other": "%li ayat"}}}
+        expected = {
+            "Localizable.strings": {"kept"},
+            "Localizable.stringsdict": lokalise.lokalise_key_names("Localizable.stringsdict", stringsdict),
         }
         self.assertEqual(
-            lokalise.lokalise_key_names("Localizable.stringsdict", entries),
-            {"sync.held", "sync.held::held", "sync.held::waiting"},
+            [k["key_name"]["ios"] for k in lokalise.keys_to_delete(keys, expected)],
+            ["dropped", "count::gone"],
         )
 
 

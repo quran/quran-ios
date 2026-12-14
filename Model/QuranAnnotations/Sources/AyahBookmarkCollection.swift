@@ -50,11 +50,10 @@ public struct AyahBookmarkCollection: Identifiable {
 public struct AyahCollectionBookmark: Identifiable {
     // MARK: Lifecycle
 
-    public init(id: String, collectionID: String, ayah: AyahNumber, addedDate: Date) {
+    public init(id: String, collectionID: String, ayah: AyahNumber) {
         self.id = id
         self.collectionID = collectionID
         self.ayah = ayah
-        self.addedDate = addedDate
     }
 
     // MARK: Public
@@ -62,8 +61,6 @@ public struct AyahCollectionBookmark: Identifiable {
     public let id: String
     public let collectionID: String
     public let ayah: AyahNumber
-    /// When the ayah was added to the collection.
-    public let addedDate: Date
 }
 
 public enum AyahBookmarkCollectionKind: Equatable {

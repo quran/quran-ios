@@ -41,9 +41,9 @@ final class AyahSetSortTests: XCTestCase {
 
     func test_collectionPage_defaultsToQuranOrder() throws {
         let sut = makeCollectionSUT(bookmarks: [
-            bookmark(try ayah(2, 255), daysAgo: 1),
-            bookmark(try ayah(1, 1), daysAgo: 3),
-            bookmark(try ayah(1, 5), daysAgo: 2),
+            bookmark(try ayah(2, 255)),
+            bookmark(try ayah(1, 1)),
+            bookmark(try ayah(1, 5)),
         ])
 
         XCTAssertEqual(sut.sortOrder, .quranOrder)
@@ -63,15 +63,45 @@ final class AyahSetSortTests: XCTestCase {
         XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(1, 1), try ayah(2, 255)])
     }
 
-    func test_sortByNewestFirst_ordersCollectionByWhenAyahsWereAdded() throws {
+    func test_sortByNewestFirst_keepsTheCollectionsMostRecentlyAddedFirstOrder() throws {
         let sut = makeCollectionSUT(bookmarks: [
-            bookmark(try ayah(1, 1), daysAgo: 2),
-            bookmark(try ayah(2, 255), daysAgo: 1),
+            bookmark(try ayah(2, 255)),
+            bookmark(try ayah(1, 1)),
         ])
 
         sut.sort(by: .newestFirst)
 
         XCTAssertEqual(sut.entries.map(\.ayah), [try ayah(2, 255), try ayah(1, 1)])
+    }
+
+    func test_newestFirst_putsAnAyahFirstInACollectionItJoinedLast_evenWhenItWasSavedEarlier() async throws {
+        let dataService = database.quranDataService
+        let service = AyahBookmarkCollectionService(quranDataService: dataService)
+        let duasID = try await service.createCollection(named: "Duas")
+        let favoritesID = try await storedCollection(from: service) { $0.isDefault }.id
+        let kursi = try ayah(2, 255)
+        let fatiha = try ayah(1, 1)
+        _ = try await dataService.addAyahBookmarkToCollection(
+            collectionID: favoritesID, sura: 2, ayah: 255, timestamp: date(daysAgo: 300)
+        )
+        _ = try await dataService.setAyahHighlight(sura: 2, ayah: 255, color: .green, timestamp: date(daysAgo: 300))
+        _ = try await dataService.addAyahBookmarkToCollection(
+            collectionID: duasID, sura: 1, ayah: 1, timestamp: date(daysAgo: 2)
+        )
+        _ = try await dataService.addAyahBookmarkToCollection(
+            collectionID: duasID, sura: 2, ayah: 255, timestamp: date(daysAgo: 1)
+        )
+        let duas = try await storedCollection(from: service) { $0.id == duasID && $0.bookmarks.count == 2 }
+        let sut = AyahSetViewModel(
+            dataSource: BookmarkCollectionAyahSetDataSource(collection: duas, service: service),
+            quranTextDataService: makeQuranTextDataService(),
+            navigateToAyah: { _ in },
+            dataSourceDeleted: {}
+        )
+
+        sut.sort(by: .newestFirst)
+
+        XCTAssertEqual(sut.entries.map(\.ayah), [kursi, fatiha])
     }
 
     func test_newestFirst_ordersAyahsWithTheSameDateAsInTheQuran() throws {
@@ -114,15 +144,11 @@ final class AyahSetSortTests: XCTestCase {
         }
     }
 
-    func test_collectionPage_rowsCarryWhenEachAyahWasAdded() async throws {
+    func test_collectionPage_rowsHaveNoDate() async throws {
         let service = AyahBookmarkCollectionService(quranDataService: database.quranDataService)
         let id = try await service.createCollection(named: "Personal")
         try await service.addAyahs([try ayah(1, 1)], toCollectionWithID: id)
-        let stored = try await storedCollections()
-        let storedBookmark = try XCTUnwrap(stored.first { $0.collection.id == id }?.bookmarks.first)
-        let collection = try XCTUnwrap(
-            AyahBookmarkCollectionService.collections(from: stored, quran: .hafsMadani1405).first { $0.id == id }
-        )
+        let collection = try await storedCollection(from: service) { $0.id == id && !$0.bookmarks.isEmpty }
 
         let sut = AyahSetViewModel(
             dataSource: BookmarkCollectionAyahSetDataSource(collection: collection, service: service),
@@ -131,7 +157,7 @@ final class AyahSetSortTests: XCTestCase {
             dataSourceDeleted: {}
         )
 
-        XCTAssertEqual(sut.entries, [AyahSetEntry(ayah: try ayah(1, 1), date: storedBookmark.bookmarkAddedDate)])
+        XCTAssertEqual(sut.entries, [AyahSetEntry(ayah: try ayah(1, 1), date: nil)])
     }
 
     // MARK: Private
@@ -173,13 +199,8 @@ final class AyahSetSortTests: XCTestCase {
         HighlightedAyah(ayah: ayah, color: .green, lastUpdated: date(daysAgo: daysAgo))
     }
 
-    private func bookmark(_ ayah: AyahNumber, daysAgo: Int) -> AyahCollectionBookmark {
-        AyahCollectionBookmark(
-            id: ayah.nonLocalizedDescription,
-            collectionID: "personal",
-            ayah: ayah,
-            addedDate: date(daysAgo: daysAgo)
-        )
+    private func bookmark(_ ayah: AyahNumber) -> AyahCollectionBookmark {
+        AyahCollectionBookmark(id: ayah.nonLocalizedDescription, collectionID: "personal", ayah: ayah)
     }
 
     private func date(daysAgo: Int) -> Date {
@@ -204,9 +225,16 @@ final class AyahSetSortTests: XCTestCase {
         return Dictionary(uniqueKeysWithValues: highlights.map { ($0.ayah, $0.lastUpdated) })
     }
 
-    private func storedCollections() async throws -> [MobileSyncCollectionWithBookmarks] {
-        let iterator = database.quranDataService.collectionsWithBookmarksSequence().makeAsyncIterator()
-        return try await iterator.next() ?? []
+    private func storedCollection(
+        from service: AyahBookmarkCollectionService,
+        where matches: (AyahBookmarkCollection) -> Bool
+    ) async throws -> AyahBookmarkCollection {
+        for try await collections in service.collectionsSequence(quran: .hafsMadani1405) {
+            if let collection = collections.first(where: matches) {
+                return collection
+            }
+        }
+        throw AyahSetSortTestError.expectedDatabaseStateNotObserved
     }
 
     private func observeEntries(of sut: AyahSetViewModel, until predicate: @escaping ([AyahSetEntry]) -> Bool) async {
@@ -220,5 +248,9 @@ final class AyahSetSortTests: XCTestCase {
         task.cancel()
         observation.cancel()
     }
+}
+
+private enum AyahSetSortTestError: Error {
+    case expectedDatabaseStateNotObserved
 }
 #endif

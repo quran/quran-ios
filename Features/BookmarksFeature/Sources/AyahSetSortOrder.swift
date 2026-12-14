@@ -12,12 +12,11 @@ enum AyahSetSortOrder: Int, CaseIterable {
     /// As they appear in the Quran.
     case quranOrder = 1
 
+    /// - Parameter entries: The ayahs, most recently highlighted or added first, as `AyahSetContent` keeps them.
     func sorted(_ entries: [AyahSetEntry]) -> [AyahSetEntry] {
         switch self {
         case .newestFirst:
-            entries.sorted { lhs, rhs in
-                lhs.date == rhs.date ? lhs.ayah < rhs.ayah : lhs.date > rhs.date
-            }
+            entries
         case .quranOrder:
             entries.sorted { $0.ayah < $1.ayah }
         }

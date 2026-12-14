@@ -103,8 +103,7 @@ final class AyahSetViewControllerTests: XCTestCase {
                 AyahCollectionBookmark(
                     id: "\(verse.sura):\(verse.ayah)",
                     collectionID: "personal",
-                    ayah: try ayah(verse.sura, verse.ayah),
-                    addedDate: .distantPast
+                    ayah: try ayah(verse.sura, verse.ayah)
                 )
             }
         )

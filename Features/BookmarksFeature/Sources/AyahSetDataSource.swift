@@ -12,10 +12,12 @@ struct AyahSetHeader: Equatable {
     let image: NoorSystemImage
 }
 
-/// An ayah on an ayah set's page, and when it was highlighted or added to the collection.
+/// An ayah on an ayah set's page.
 struct AyahSetEntry: Hashable, Identifiable {
     let ayah: AyahNumber
-    let date: Date
+    /// When the ayah was last highlighted, shown under its row. `nil` on collection pages: MobileSync gives the
+    /// bookmark's own creation date, not when the ayah joined the collection.
+    let date: Date?
 
     var id: AyahNumber { ayah }
 }
@@ -23,6 +25,7 @@ struct AyahSetEntry: Hashable, Identifiable {
 struct AyahSetContent {
     let title: String
     let header: AyahSetHeader?
+    /// The ayahs, most recently highlighted or added first.
     let entries: [AyahSetEntry]
     let highlightColor: HighlightColor?
     let canRename: Bool
@@ -94,7 +97,8 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
         AyahSetContent(
             title: collection.displayName,
             header: collection.ayahsHeader.map { AyahSetHeader(text: $0, image: collection.displayImage) },
-            entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: $0.addedDate) },
+            // MobileSync lists a collection's ayahs most recently added first.
+            entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: nil) },
             highlightColor: nil,
             canRename: collection.canRename,
             canDelete: collection.canDelete
@@ -146,6 +150,9 @@ struct HighlightAyahSetDataSource: AyahSetDataSource {
             header: nil,
             entries: highlights
                 .filter { $0.color == color }
+                .sorted { lhs, rhs in
+                    lhs.lastUpdated == rhs.lastUpdated ? lhs.ayah < rhs.ayah : lhs.lastUpdated > rhs.lastUpdated
+                }
                 .map { AyahSetEntry(ayah: $0.ayah, date: $0.lastUpdated) },
             highlightColor: color,
             canRename: false,

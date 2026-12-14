@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import Foundation
 import MobileSync
 import MobileSyncTestSupport
 import QuranAnnotations
@@ -161,17 +162,24 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
         XCTAssertEqual(personal.bookmarks.map(\.ayah.quran), [.hafsIndoPak])
     }
 
-    func test_collectionsSequence_carriesWhenEachAyahWasAdded() async throws {
-        _ = try await service.createCollection(named: "Personal")
-        let stored = try await storedCollection(named: "Personal")
-        try await service.addAyahBookmarkToCollection(collectionId: stored.collection.id, ayah: ayah(1))
-        let filled = try await storedCollection(named: "Personal") { $0.bookmarks.count == 1 }
+    func test_collectionsSequence_keepsTheMostRecentlyAddedAyahFirst() async throws {
+        let id = try await service.createCollection(named: "Personal")
+        let added = Date(timeIntervalSince1970: 1_800_000_000)
+        for (offset, number) in [3, 1, 2].enumerated() {
+            _ = try await database.quranDataService.addAyahBookmarkToCollection(
+                collectionID: id,
+                sura: 1,
+                ayah: number,
+                timestamp: added.addingTimeInterval(Double(offset))
+            )
+        }
+        _ = try await storedCollection(named: "Personal") { $0.bookmarks.count == 3 }
         var iterator = service.collectionsSequence(quran: .hafsMadani1405).makeAsyncIterator()
 
         let collections = try await iterator.next() ?? []
 
         let personal = try XCTUnwrap(collections.first { $0.name == "Personal" })
-        XCTAssertEqual(personal.bookmarks.map(\.addedDate), filled.bookmarks.map(\.bookmarkAddedDate))
+        XCTAssertEqual(personal.bookmarks.map(\.ayah), [ayah(2), ayah(1), ayah(3)])
     }
 
     func test_removeAyahs_matchesAyahsFromTheirOwnQuran() async throws {

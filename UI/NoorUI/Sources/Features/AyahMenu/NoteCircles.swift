@@ -66,6 +66,7 @@ struct NoteCircles: View {
 
     /// Each menu row button's tap area. The areas touch, so the gap between circles is inside them.
     @ScaledMetric private var tapLength = 44.0
+    private let minimumTapLength = 44.0
     @ScaledMetric private var removeLength = 26.0
     @ScaledMetric private var checkmarkSize = 15.0
 
@@ -82,19 +83,25 @@ struct NoteCircles: View {
             if style == .menuRow, color == selectedColor {
                 NoorSystemImage.checkmark.image
                     .font(.system(size: checkmarkSize, weight: .bold))
-                    .foregroundColor(Color.label.opacity(0.72))
+                    // The swatches are the same pastels in light and dark mode, so the checkmark stays dark on them.
+                    .foregroundColor(.black.opacity(0.72))
             }
         }
-        .modifier(TapArea(length: style == .menuRow ? tapLength : nil))
+        .modifier(TapArea(length: style == .menuRow ? tapAreaLength : nil))
     }
 
     private var removeLabel: some View {
         NoorSystemImage.removeHighlight.image
             .resizable()
             .scaledToFit()
-            .foregroundColor(.secondaryLabel)
+            .foregroundColor(.red)
             .frame(width: removeLength, height: removeLength)
-            .modifier(TapArea(length: tapLength))
+            .modifier(TapArea(length: tapAreaLength))
+    }
+
+    /// The scaled tap length, but never below the minimum tap target at small text sizes.
+    private var tapAreaLength: CGFloat {
+        max(minimumTapLength, tapLength)
     }
 
     /// Between the palette's circles, the stacks' default spacing; the menu row's tap areas already include it.

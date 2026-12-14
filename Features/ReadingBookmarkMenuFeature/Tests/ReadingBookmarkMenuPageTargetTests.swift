@@ -1,5 +1,6 @@
 #if QURAN_SYNC
 import AnnotationsService
+import FeaturesSupport
 import Localization
 import MobileSyncTestSupport
 import QuranAnnotations
@@ -12,7 +13,6 @@ import XCTest
 final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
-    private let likely = LikelyReadingBookmark()
 
     override func setUp() async throws {
         try await super.setUp()
@@ -55,7 +55,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         XCTAssertEqual(storedBookmark?.placement, .unplaced)
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            lFormat("ayah.menu.reading-bookmark.removed", "Al-Kahf, Page 300")
+            lFormat("bookmarks.reading.named.removed", l("highlight.color.orange"), "Al-Kahf, Page 300")
         )
     }
 
@@ -73,7 +73,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
     }
 
-    func test_selectUnsetSlotAtPageTarget_toastNamesPageWithItsFirstSura() async {
+    func test_selectUnsetSlotAtPageTarget_toastNamesTheSlotAndPageWithItsFirstSura() async {
         let page = Quran.hafsMadani1405.pages[199]
         let sut = makeSUT(target: .pages(page, [page]))
         let startTask = await start(sut)
@@ -83,7 +83,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
 
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            lFormat("ayah.menu.reading-bookmark.saved", "At-Tawbah, Page 200")
+            lFormat("bookmarks.reading.named.saved", l("highlight.color.orange"), "At-Tawbah, Page 200")
         )
     }
 
@@ -126,7 +126,11 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
     }
 
     private func makeSUT(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
-        ReadingBookmarkMenuViewModel(service: service, likely: likely, target: target)
+        ReadingBookmarkMenuViewModel(
+            service: service,
+            actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
+            target: target
+        )
     }
 
     private func start(_ sut: ReadingBookmarkMenuViewModel) async -> Task<Void, Never> {

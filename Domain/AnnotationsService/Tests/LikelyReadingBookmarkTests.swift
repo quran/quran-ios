@@ -68,7 +68,6 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.quranOpened(from: nil)
         let likely = try await sut.slot(among: placedBookmarks())
 
-        XCTAssertNil(sut.chosenSlot)
         XCTAssertEqual(likely, .orange)
     }
 

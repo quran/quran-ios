@@ -22,8 +22,6 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    public let likely: LikelyReadingBookmark
-
     /// The likely reading among `bookmarks`, every slot.
     public func likelySlot(among bookmarks: [ReadingBookmark]) -> ReadingBookmarkSlot {
         likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init))
@@ -31,37 +29,39 @@ public struct ReadingBookmarkActions {
 
     /// Removes `slot`'s reading bookmark when it's at `target`, and otherwise sets it or moves it there.
     ///
-    /// - Parameter bookmarks: Every slot as the caller last saw them, which decides between the three.
+    /// Undo puts the bookmark back where it was, or clears a slot that was set, and restores the likely reading.
+    ///
+    /// - Parameters:
+    ///   - bookmarks: Every slot as the caller last saw them, which decides between the three.
+    ///   - naming: How the action named the reading, which the toast repeats.
     public func toggle(
         _ slot: ReadingBookmarkSlot,
         at target: ReadingBookmarkTarget,
-        bookmarks: [ReadingBookmark]
+        bookmarks: [ReadingBookmark],
+        naming: ReadingBookmarkNaming
     ) async throws -> ReadingBookmarkChange {
         let previous = bookmarks.first { $0.slot == slot }.flatMap(PlacedReadingBookmark.init)
-        let service = service
+        let undo = undo(slot, restoring: previous, likelySlot: likely.chosenSlot)
 
         if let previous, target.currentPlacements.contains(previous.placement) {
             let cleared = try await service.clearReadingBookmark(in: slot)
             likely.choose(slot)
-            let toast = ReadingBookmarkUndoToast.removed(previous) {
-                Self.restore(previous, service: service)
-            }
+            let toast = ReadingBookmarkUndoToast.removed(previous, name: naming.toastName(of: previous), undo: undo)
             return ReadingBookmarkChange(bookmark: cleared, toast: toast)
         }
 
         let placed = try await service.addReadingBookmark(at: target.placement, slot: slot)
         likely.choose(slot)
+        let name = naming.toastName(of: placed)
         let toast: Toast
-        if let previous {
+        if previous != nil {
             let showsExplanation = !explanationPreferences.hasExplainedMove
             explanationPreferences.hasExplainedMove = true
-            toast = ReadingBookmarkUndoToast.moved(to: placed, showsExplanation: showsExplanation) {
-                Self.restore(previous, service: service)
-            }
+            toast = ReadingBookmarkUndoToast.moved(to: placed, name: name, showsExplanation: showsExplanation, undo: undo)
         } else {
             let showsExplanation = !explanationPreferences.hasExplainedSave
             explanationPreferences.hasExplainedSave = true
-            toast = ReadingBookmarkUndoToast.saved(placed, showsExplanation: showsExplanation)
+            toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
         }
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast)
     }
@@ -69,14 +69,27 @@ public struct ReadingBookmarkActions {
     // MARK: Private
 
     private let service: MobileSyncReadingBookmarkService
+    private let likely: LikelyReadingBookmark
     private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
 
-    private static func restore(_ bookmark: PlacedReadingBookmark, service: MobileSyncReadingBookmarkService) {
-        Task {
-            do {
-                try await service.addReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
-            } catch {
-                crasher.recordError(error, reason: "Failed to restore reading bookmark")
+    /// Puts `slot` back at `previous`, or clears it when it had none, and makes `likelySlot` the likely reading again.
+    private func undo(
+        _ slot: ReadingBookmarkSlot,
+        restoring previous: PlacedReadingBookmark?,
+        likelySlot: ReadingBookmarkSlot?
+    ) -> () -> Void {
+        { [service, likely] in
+            likely.restoreChoice(likelySlot)
+            Task {
+                do {
+                    if let previous {
+                        try await service.addReadingBookmark(at: previous.placement, slot: slot)
+                    } else {
+                        try await service.clearReadingBookmark(in: slot)
+                    }
+                } catch {
+                    crasher.recordError(error, reason: "Failed to undo reading bookmark change")
+                }
             }
         }
     }

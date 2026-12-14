@@ -2,20 +2,20 @@
 import Preferences
 
 /// Whether the reading bookmark toasts have already explained saving and moving on this device.
-struct ReadingBookmarkExplanationPreferences {
+public struct ReadingBookmarkExplanationPreferences {
     // MARK: Lifecycle
 
     private init() {}
 
-    // MARK: Internal
+    // MARK: Public
 
-    static let shared = ReadingBookmarkExplanationPreferences()
+    public static let shared = ReadingBookmarkExplanationPreferences()
 
     @Preference(hasExplainedSaveKey)
-    var hasExplainedSave: Bool
+    public var hasExplainedSave: Bool
 
     @Preference(hasExplainedMoveKey)
-    var hasExplainedMove: Bool
+    public var hasExplainedMove: Bool
 
     // MARK: Private
 

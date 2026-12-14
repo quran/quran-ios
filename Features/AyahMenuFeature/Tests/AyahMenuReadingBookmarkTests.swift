@@ -1,13 +1,13 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
+import FeaturesSupport
 import Localization
 import MobileSyncTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
-import ReadingBookmarkMenuFeature
 import UIKit
 import XCTest
 @testable import AyahMenuFeature
@@ -39,13 +39,20 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertNil(sut.selectedAyah)
     }
 
+    func test_state_beforeBookmarksLoad_isLoading() {
+        let sut = makeSUT(verses: [ayah(2)], readingBookmarks: nil)
+
+        XCTAssertEqual(sut.readingBookmarkState, .loading)
+    }
+
     func test_state_unnamedLikelyReadingElsewhere_offersMovingItHere() async throws {
         try await place(.teal, at: ayah(5))
         let sut = try await makeSUT(verses: [ayah(2)])
 
         XCTAssertEqual(sut.readingBookmarkState, .available(.init(
             slot: .teal,
-            title: lFormat("bookmarks.reading.move-named-here", l("ayah.menu.reading-bookmark.title")),
+            title: l("bookmarks.reading.likely.move-here"),
+            displayName: l("highlight.color.teal"),
             location: .elsewhere(.ayah(ayah(5))),
             showsNewBadge: false
         )))
@@ -57,13 +64,14 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         let sut = try await makeSUT(verses: [ayah(2)])
 
         XCTAssertEqual(readingBookmarkRow(sut)?.title, lFormat("bookmarks.reading.move-named-here", "Khatmah"))
+        XCTAssertEqual(readingBookmarkRow(sut)?.displayName, "Khatmah")
     }
 
     func test_state_likelyReadingOnThisAyah_offersRemovingIt() async throws {
         try await place(.red, at: ayah(2))
         let sut = try await makeSUT(verses: [ayah(2)])
 
-        XCTAssertEqual(readingBookmarkRow(sut)?.title, lFormat("bookmarks.reading.remove-named", l("ayah.menu.reading-bookmark.title")))
+        XCTAssertEqual(readingBookmarkRow(sut)?.title, l("bookmarks.reading.likely.remove"))
         XCTAssertEqual(readingBookmarkRow(sut)?.location, .here)
     }
 
@@ -72,7 +80,8 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
 
         XCTAssertEqual(sut.readingBookmarkState, .available(.init(
             slot: .teal,
-            title: lFormat("bookmarks.reading.set-named-here", l("ayah.menu.reading-bookmark.title")),
+            title: l("bookmarks.reading.likely.set-here"),
+            displayName: l("highlight.color.teal"),
             location: .unplaced,
             showsNewBadge: true
         )))
@@ -108,7 +117,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertNotNil(toasts.first?.action, "Removing offers an undo")
     }
 
-    func test_toggle_beforeBookmarksLoad_opensTheList() async throws {
+    func test_toggle_beforeBookmarksLoad_changesNothing() async throws {
         try await place(.teal, at: ayah(5))
         let sut = makeSUT(verses: [ayah(2)], readingBookmarks: nil)
         let listener = AyahMenuListenerSpy()
@@ -118,7 +127,20 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertEqual(teal?.placement, .ayah(ayah(5)))
-        XCTAssertEqual(listener.readingBookmarkMenuAyah, ayah(2))
+        XCTAssertFalse(listener.didDismiss)
+    }
+
+    func test_toggleToast_callsAnUnnamedLikelyReadingAReadingBookmark() async throws {
+        var toasts: [Toast] = []
+        let sut = try await makeSUT(verses: [ayah(2)]) { toasts.append($0) }
+        sut.listener = AyahMenuListenerSpy()
+
+        await sut.toggleReadingBookmark()
+
+        XCTAssertEqual(
+            toasts.first?.message.accessibilityText,
+            MultipartText.localizedFormat("ayah.menu.reading-bookmark.saved", "\(ayah: ayah(2))").accessibilityText
+        )
     }
 
     func test_showReadingBookmarkMenu_opensTheListForTheSelectedAyah() async throws {
@@ -144,7 +166,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     func test_newBadge_hiddenAndUncountedWhileBookmarksLoad() {
         let sut = makeSUT(verses: [ayah(2)], readingBookmarks: nil)
 
-        XCTAssertEqual(readingBookmarkRow(sut)?.showsNewBadge, false)
+        XCTAssertEqual(sut.readingBookmarkState, .loading)
         XCTAssertEqual(AyahMenuPreferences.shared.readingBookmarkNewBadgeViews, 0)
         XCTAssertFalse(AyahMenuPreferences.shared.isReadingBookmarkNewBadgeRetired)
     }

@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import FeaturesSupport
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -32,6 +33,8 @@ struct ReadingBookmarkMenuRow: View {
     @ScaledMetric private var verticalPadding = 12.0
     @ScaledMetric private var actionHorizontalPadding = 12.0
     @ScaledMetric private var actionVerticalPadding = 6.0
+    /// The Remove button's tap target, taller than its capsule.
+    @ScaledMetric private var minimumTapHeight = 44.0
 
     var action: Action {
         Action(item.placement, currentPlacements: currentPlacements)
@@ -39,7 +42,7 @@ struct ReadingBookmarkMenuRow: View {
 
     /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
     var actionAccessibilityLabel: String {
-        action.title(name: item.displayName)
+        action.title(for: item, naming: .distinct)
     }
 
     var actionStyle: ActionStyle {
@@ -117,6 +120,8 @@ struct ReadingBookmarkMenuRow: View {
                     await select()
                 } label: {
                     actionLabel
+                        .frame(minHeight: minimumTapHeight)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(actionAccessibilityLabel)
@@ -171,6 +176,8 @@ struct ReadingBookmarkMenuRow: View {
                 .foregroundColor(isEnabled ? .secondaryLabel : .tertiaryLabel)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        // VoiceOver reads the name and where it is in one stop, before the row's Remove button.
+        .accessibilityElement(children: .combine)
     }
 
     private var icon: some View {

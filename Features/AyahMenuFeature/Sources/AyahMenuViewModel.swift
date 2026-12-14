@@ -9,6 +9,9 @@
 import Analytics
 import AnnotationsService
 import Crashing
+#if QURAN_SYNC
+import FeaturesSupport
+#endif
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -16,9 +19,6 @@ import QuranAudioKit
 import QuranKit
 import QuranLocalization
 import QuranTextKit
-#if QURAN_SYNC
-import ReadingBookmarkMenuFeature
-#endif
 import ReadingService
 import UIKit
 import Utilities
@@ -238,9 +238,8 @@ final class AyahMenuViewModel {
         guard let ayah = selectedAyah else {
             return
         }
-        // Without the bookmarks, a bookmark placed elsewhere would be replaced without an undo.
+        // Disabled until the bookmarks load, since a bookmark placed elsewhere would be replaced without an undo.
         guard let bookmarks = deps.readingBookmarks else {
-            showReadingBookmarkMenu()
             return
         }
         logger.info("AyahMenu: toggle reading bookmark \(likelyReadingBookmarkSlot). Verses: \(ayah.nonLocalizedDescription)")
@@ -249,7 +248,8 @@ final class AyahMenuViewModel {
             let change = try await deps.readingBookmarkActions.toggle(
                 likelyReadingBookmarkSlot,
                 at: .ayah(ayah),
-                bookmarks: bookmarks
+                bookmarks: bookmarks,
+                naming: .likely
             )
             deps.showToast(change.toast)
         } catch {
@@ -368,9 +368,11 @@ final class AyahMenuViewModel {
         guard let ayah = selectedAyah else {
             return .disabled(message: l("ayah.menu.reading-bookmark.single-ayah-only"))
         }
-        let bookmark = deps.readingBookmarks?.first { $0.slot == likelyReadingBookmarkSlot }
-        let placement = bookmark?.placement ?? .unplaced
-        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch placement {
+        guard let bookmarks = deps.readingBookmarks else {
+            return .loading
+        }
+        let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
+        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch bookmark.placement {
         case .unplaced:
             .unplaced
         case .ayah(let bookmarkedAyah):
@@ -378,10 +380,11 @@ final class AyahMenuViewModel {
         case .page(let page):
             .elsewhere(.page(page))
         }
-        let action = ReadingBookmarkTargetAction(placement, target: .ayah(ayah))
+        let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
         return .available(.init(
             slot: likelyReadingBookmarkSlot,
-            title: action.title(name: ReadingBookmarkTargetAction.likelyName(bookmark?.name)),
+            title: action.title(for: bookmark, naming: .likely),
+            displayName: bookmark.displayName,
             location: location,
             showsNewBadge: showsNewBadge
         ))

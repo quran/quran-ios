@@ -1,8 +1,10 @@
 #if QURAN_SYNC
 import AnnotationsService
 import Combine
+import FeaturesSupport
 import Localization
 import MobileSyncTestSupport
+import NoorUI
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -12,7 +14,6 @@ import XCTest
 final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
-    private let likely = LikelyReadingBookmark()
 
     override func setUp() async throws {
         try await super.setUp()
@@ -108,7 +109,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let storedBookmark = try await storedBookmark(in: .orange)
 
         XCTAssertEqual(storedBookmark?.placement, .ayah(selectedAyah))
-        XCTAssertNil(toast?.action)
+        XCTAssertNotNil(toast?.action, "Setting offers an undo that clears the slot")
     }
 
     func test_selectSlotPlacedElsewhere_movesOnlyThatSlot() async throws {
@@ -141,18 +142,6 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertNotNil(storedBookmark)
         XCTAssertEqual(storedBookmark?.placement, .unplaced)
         XCTAssertNotNil(toast?.action)
-    }
-
-    func test_selectSlot_makesItTheLikelyReading() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
-        likely.quranOpened(from: .teal)
-        let sut = makeSUT(target: .ayah(ayah(2)))
-        let startTask = await start(sut)
-        defer { startTask.cancel() }
-
-        _ = await sut.select(.red)
-
-        XCTAssertEqual(likely.chosenSlot, .red)
     }
 
     func test_firstSave_explainsSavingOnce() async throws {
@@ -283,7 +272,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         observation.cancel()
     }
 
-    func test_clearedPin_isUnplacedAndDoesNotOfferMoveUndo() async throws {
+    func test_clearedPin_isUnplacedAndSettingItIsNotAMove() async throws {
         try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
         try await service.clearReadingBookmark(in: .teal)
         let sut = makeSUT(target: .ayah(ayah(2)))
@@ -295,8 +284,11 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.teal)
         let stored = try await storedBookmark(in: .teal)
         XCTAssertEqual(stored?.placement, .ayah(ayah(2)))
-        XCTAssertNotNil(toast)
-        XCTAssertNil(toast?.action)
+        XCTAssertEqual(
+            toast?.message.accessibilityText,
+            MultipartText.localizedFormat("bookmarks.reading.named.saved", .text(l("highlight.color.teal")), "\(ayah: ayah(2))")
+                .accessibilityText
+        )
     }
 
     func test_beginEditing_clearsDraftsWithoutCopyingSavedNames() async throws {
@@ -490,7 +482,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     }
 
     private func makeSUT(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
-        ReadingBookmarkMenuViewModel(service: service, likely: likely, target: target)
+        ReadingBookmarkMenuViewModel(service: service, actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()), target: target)
     }
 
     private func start(_ sut: ReadingBookmarkMenuViewModel) async -> Task<Void, Never> {

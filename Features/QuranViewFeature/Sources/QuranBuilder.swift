@@ -12,6 +12,7 @@ import AudioBannerFeature
 import AyahMenuFeature
 #if QURAN_SYNC
 import BookmarksFeature
+import FeaturesSupport
 #endif
 import MoreMenuFeature
 import NoteEditorFeature
@@ -45,14 +46,13 @@ public struct QuranBuilder {
         let reading = ReadingPreferences.shared.reading
         let quran = reading.quran
         #if QURAN_SYNC
-        // Opening from anywhere but a reading bookmark ends the reading it opened from.
-        LikelyReadingBookmark.shared.quranOpened(from: input.openedReadingBookmark)
         let noteService = container.mobileSyncNoteService()
+        let readingBookmarkService = container.readingBookmarkService()
         let annotationsObserver = QuranAnnotationsObserver(
             noteService: noteService,
             highlightService: container.ayahHighlightService(),
             collectionService: container.ayahBookmarkCollectionService(),
-            readingBookmarkService: container.readingBookmarkService(),
+            readingBookmarkService: readingBookmarkService,
             quran: quran,
             overlayService: overlayService
         )
@@ -72,10 +72,12 @@ public struct QuranBuilder {
             ayahNotesBuilder: AyahNotesBuilder(container: container),
             bookmarkAyahsBuilder: BookmarkAyahsBuilder(container: container),
             noteService: noteService,
-            readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder(container: container),
             readingBookmarks: ReaderReadingBookmarks(
-                actions: ReadingBookmarkActions(service: container.readingBookmarkService(), likely: .shared),
-                annotationsObserver: annotationsObserver
+                actions: ReadingBookmarkActions(service: readingBookmarkService, likely: container.likelyReadingBookmark),
+                likely: container.likelyReadingBookmark,
+                openedFrom: input.openedReadingBookmark,
+                annotationsObserver: annotationsObserver,
+                menuBuilder: ReadingBookmarkMenuBuilder(container: container)
             )
         )
         #else

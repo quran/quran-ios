@@ -390,11 +390,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     #if QURAN_SYNC
     func updateReadingBookmark(_ button: ReaderReadingBookmarkButton) {
+        let tap: @MainActor () -> Void = { [weak self] in
+            self?.interactor.onReadingBookmarkButtonTapped()
+        }
         let select: @MainActor (ReaderReadingBookmarkButton.MenuItem) -> Void = { [weak self] item in
             self?.interactor.onReadingBookmarkMenuItemSelected(item)
         }
-        readingBookmarkNavigationButton.configureReadingBookmark(button, select: select)
-        rail.updateReadingBookmark(button, select: select)
+        readingBookmarkNavigationButton.configureReadingBookmark(button, tap: tap, select: select)
+        rail.updateReadingBookmark(button, tap: tap, select: select)
         quranView?.navigationItem.setRightBarButtonItems(
             [moreNavigationButton, readingBookmarkNavigationButton],
             animated: false
@@ -436,13 +439,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    /// A tap acts on the likely reading and a long press shows its menu, once the pages show.
+    /// A tap acts on the likely reading and a long press shows its menu, once the pages show and the bookmarks load.
     private lazy var readingBookmarkNavigationButton: UIBarButtonItem = {
         let button = UIBarButtonItem(primaryAction: UIAction { [weak self] _ in
             self?.interactor.onReadingBookmarkButtonTapped()
         })
         button.image = NoorSystemImage.bookmarkOutline.uiImage
         button.accessibilityLabel = l("ayah.menu.reading-bookmark.title")
+        button.isEnabled = false
         return button
     }()
     #endif

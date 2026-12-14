@@ -16,15 +16,20 @@ import UIKit
 extension UIBarButtonItem {
     #if QURAN_SYNC
     /// Shows the likely reading's ribbon, filled when it's on the pages on screen, with the long-press menu.
-    /// VoiceOver gets the menu's choices as custom actions too.
+    /// VoiceOver gets the menu's choices as custom actions, and the bar's overflow menu offers the tap and them.
     func configureReadingBookmark(
         _ button: ReaderReadingBookmarkButton,
+        tap: @escaping @MainActor () -> Void,
         select: @escaping @MainActor (ReaderReadingBookmarkButton.MenuItem) -> Void
     ) {
-        image = (button.isHere ? NoorSystemImage.bookmark : .bookmarkOutline).uiImage
-        tintColor = button.slot.color
+        let image = (button.isHere ? NoorSystemImage.bookmark : .bookmarkOutline).uiImage
+        self.image = image
+        // The outline is a thin line on the bar, so it takes the higher-contrast color in light mode.
+        tintColor = button.isHere ? button.slot.color : button.slot.outlineColor
+        isEnabled = button.isEnabled
         accessibilityLabel = button.title
-        menu = UIMenu(children: button.menu.map { section in
+        accessibilityValue = button.accessibilityValue
+        let sections = button.menu.map { section in
             UIMenu(options: .displayInline, children: section.map { item in
                 UIAction(
                     title: item.title,
@@ -32,7 +37,16 @@ extension UIBarButtonItem {
                     attributes: item.isDestructive ? .destructive : []
                 ) { _ in select(item) }
             })
-        })
+        }
+        menu = sections.isEmpty ? nil : UIMenu(children: sections)
+        if #available(iOS 16.0, *) {
+            let tapAction = UIAction(
+                title: button.title,
+                image: image?.withTintColor(button.slot.color, renderingMode: .alwaysOriginal),
+                attributes: button.isEnabled ? [] : .disabled
+            ) { _ in tap() }
+            menuRepresentation = UIMenu(title: button.title, image: image, children: [tapAction] + sections)
+        }
         accessibilityCustomActions = button.menu.flatMap { $0 }.map { item in
             UIAccessibilityCustomAction(name: item.title) { _ in
                 select(item)

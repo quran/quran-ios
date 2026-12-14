@@ -1,6 +1,7 @@
 #if QURAN_SYNC
 import AnnotationsService
 import AppDependencies
+import FeaturesSupport
 import NoorUI
 import QuranKit
 import SwiftUI
@@ -30,9 +31,10 @@ public struct ReadingBookmarkMenuBuilder {
     private let container: AppDependencies
 
     private func build(target: ReadingBookmarkMenuViewModel.Target) -> UIViewController {
+        let service = container.readingBookmarkService()
         let viewModel = ReadingBookmarkMenuViewModel(
-            service: container.readingBookmarkService(),
-            likely: .shared,
+            service: service,
+            actions: ReadingBookmarkActions(service: service, likely: container.likelyReadingBookmark),
             target: target
         )
         let view = ReadingBookmarkMenuView(viewModel: viewModel)

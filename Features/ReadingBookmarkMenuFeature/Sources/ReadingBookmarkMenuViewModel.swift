@@ -1,6 +1,7 @@
 #if QURAN_SYNC
 import AnnotationsService
 import Combine
+import FeaturesSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -20,9 +21,9 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
-    init(service: MobileSyncReadingBookmarkService, likely: LikelyReadingBookmark, target: Target) {
+    init(service: MobileSyncReadingBookmarkService, actions: ReadingBookmarkActions, target: Target) {
         self.service = service
-        actions = ReadingBookmarkActions(service: service, likely: likely)
+        self.actions = actions
         self.target = target
     }
 
@@ -136,7 +137,8 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
 
         do {
-            let change = try await actions.toggle(slot, at: target, bookmarks: storedBookmarks)
+            // Each row names its reading, so the toast does too.
+            let change = try await actions.toggle(slot, at: target, bookmarks: storedBookmarks, naming: .distinct)
             storedBookmarks.removeAll { $0.slot == slot }
             storedBookmarks.append(change.bookmark)
             return change.toast

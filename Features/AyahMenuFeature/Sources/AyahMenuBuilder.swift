@@ -13,7 +13,7 @@ import QuranAnnotations
 import QuranKit
 import QuranTextKit
 #if QURAN_SYNC
-import ReadingBookmarkMenuFeature
+import FeaturesSupport
 #endif
 import UIKit
 
@@ -93,7 +93,10 @@ public struct AyahMenuBuilder {
             highlightVerses: input.highlightVerses,
             bookmarkedVerses: input.bookmarkedVerses,
             readingBookmarks: input.readingBookmarks,
-            readingBookmarkActions: ReadingBookmarkActions(service: container.readingBookmarkService(), likely: .shared),
+            readingBookmarkActions: ReadingBookmarkActions(
+                service: container.readingBookmarkService(),
+                likely: container.likelyReadingBookmark
+            ),
             showToast: { [weak sourceView = input.sourceView] toast in
                 if let sourceView {
                     ToastPresenter.shared.showToast(toast, from: sourceView)

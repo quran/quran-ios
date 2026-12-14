@@ -12,16 +12,16 @@ import QuranAnnotations
 /// bookmark row, ribbon, or underline) or last set, moved, or removed in the reader; else the reading placed most
 /// recently; else the first slot. Opening the Quran from anywhere else ends the first.
 ///
-/// Like Android's, it's kept in memory only, so a new launch starts from the reading placed most recently.
+/// Like Android's, it's kept in memory only, so a new launch starts from the reading placed most recently. The app
+/// shares one through `AppDependencies`.
 @MainActor
 public final class LikelyReadingBookmark: ObservableObject {
     // MARK: Lifecycle
 
-    public init() {}
+    /// Nonisolated so the app's dependency container can create the one the reader shares.
+    public nonisolated init() {}
 
     // MARK: Public
-
-    public static let shared = LikelyReadingBookmark()
 
     /// The reading the person is on in this launch, until they open the Quran from elsewhere.
     @Published public private(set) var chosenSlot: ReadingBookmarkSlot?
@@ -35,6 +35,11 @@ public final class LikelyReadingBookmark: ObservableObject {
     ///
     /// A removed reading stays the likely one, so tapping again puts it back rather than moving another reading.
     public func choose(_ slot: ReadingBookmarkSlot) {
+        chosenSlot = slot
+    }
+
+    /// Puts back the reading chosen before a change that's undone, or none when nothing was.
+    public func restoreChoice(_ slot: ReadingBookmarkSlot?) {
         chosenSlot = slot
     }
 

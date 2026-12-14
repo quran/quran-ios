@@ -1,13 +1,13 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
+import FeaturesSupport
 import Foundation
 import MobileSync
 import MobileSyncTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
-import ReadingBookmarkMenuFeature
 import UIKit
 import XCTest
 @testable import AyahMenuFeature

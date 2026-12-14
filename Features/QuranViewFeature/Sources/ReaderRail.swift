@@ -42,12 +42,13 @@ final class ReaderRail {
         self.onPopoverDismiss = onPopoverDismiss
         moreItem = NavigationBarButton.secondary(image: .more, accessibilityLabel: l("button.more"), action: onMore)
         #if QURAN_SYNC
-        // Configured with the likely reading once the pages show.
+        // Configured with the likely reading once the pages show, and enabled once the bookmarks load.
         bookmarkItem = NavigationBarButton.secondary(
             image: .bookmarkOutline,
             accessibilityLabel: l("ayah.menu.reading-bookmark.title"),
             action: onBookmark
         )
+        bookmarkItem.isEnabled = false
         #else
         bookmarkItem = NavigationBarButton.secondary(image: .bookmarkOutline, accessibilityLabel: l("bookmarks.page.add"), action: onBookmark)
         #endif
@@ -161,9 +162,10 @@ final class ReaderRail {
     #if QURAN_SYNC
     func updateReadingBookmark(
         _ button: ReaderReadingBookmarkButton,
+        tap: @escaping @MainActor () -> Void,
         select: @escaping @MainActor (ReaderReadingBookmarkButton.MenuItem) -> Void
     ) {
-        bookmarkItem.configureReadingBookmark(button, select: select)
+        bookmarkItem.configureReadingBookmark(button, tap: tap, select: select)
     }
     #else
     func updatePageBookmark(isBookmarked: Bool) {

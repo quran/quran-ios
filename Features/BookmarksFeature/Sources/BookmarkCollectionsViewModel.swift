@@ -357,7 +357,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             return nil
         }
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
-        return ReadingBookmarkUndoToast.removed(bookmark) {
+        return ReadingBookmarkUndoToast.removed(bookmark, name: bookmark.name) {
             Task { @MainActor in
                 await self.restoreReadingBookmark(bookmark)
             }

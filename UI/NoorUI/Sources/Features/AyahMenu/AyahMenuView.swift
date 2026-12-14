@@ -408,7 +408,8 @@ private func previewDataObject(
         isTranslationView: isTranslationView,
         readingBookmarkState: .available(.init(
             slot: .teal,
-            title: "Set Reading Bookmark here",
+            title: "Set Reading Bookmark Here",
+            displayName: "Teal",
             location: .unplaced,
             showsNewBadge: true
         ))

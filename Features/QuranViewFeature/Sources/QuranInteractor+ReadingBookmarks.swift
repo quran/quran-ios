@@ -37,31 +37,25 @@ extension QuranInteractor {
 
     /// Opens the list of every reading bookmark from the reading bookmark button.
     func showReadingBookmarks() {
-        guard let firstPage = visiblePages.min() else {
+        guard let viewController = readingBookmarks.list(at: visiblePages) else {
             logger.info("Quran: ignore reading bookmarks tap when no visible pages")
             return
         }
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: firstPage,
-            pages: visiblePages
-        )
         presenter?.presentReadingBookmarkMenu(viewController)
     }
 
     func focusReadingBookmark(at ayah: AyahNumber) {
-        deps.readingBookmarks.focus(on: .ayah(ayah))
+        readingBookmarks.focus(on: .ayah(ayah))
     }
 
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect) {
         logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
         // The ribbon's reading becomes the one the reader offers first, as if the Quran opened from it.
-        deps.readingBookmarks.focus(on: .page(page))
+        readingBookmarks.focus(on: .page(page))
         // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: page,
-            pages: [page]
-        )
-        presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
+        if let viewController = readingBookmarks.list(at: [page]) {
+            presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
+        }
     }
 
     // MARK: Private
@@ -70,7 +64,7 @@ extension QuranInteractor {
         let pages = visiblePages
         Task {
             do {
-                if let toast = try await deps.readingBookmarks.toggle(slot, at: pages) {
+                if let toast = try await readingBookmarks.toggle(slot, at: pages) {
                     presenter?.showToast(toast)
                 }
             } catch is CancellationError {

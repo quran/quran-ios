@@ -3,14 +3,15 @@
 //  ReaderReadingBookmarkButton.swift
 //
 
+import FeaturesSupport
+import Localization
 import NoorUI
 import QuranAnnotations
-import ReadingBookmarkMenuFeature
 
 /// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail.
 ///
 /// A tap sets, moves, or removes the likely reading. A long press offers the same for the other two readings,
-/// and the list of every reading bookmark.
+/// the list of every reading bookmark, and removing the likely reading when it's here.
 struct ReaderReadingBookmarkButton: Equatable {
     enum MenuItem: Equatable {
         /// Sets, moves, or removes a reading at the pages on screen.
@@ -26,45 +27,52 @@ struct ReaderReadingBookmarkButton: Equatable {
     ///   - bookmarks: Every slot.
     ///   - target: The pages on screen.
     init(likelySlot: ReadingBookmarkSlot, bookmarks: [ReadingBookmark], target: ReadingBookmarkTarget) {
-        let likely = Self.slot(likelySlot, in: bookmarks)
+        let likely = bookmarks.readingBookmark(in: likelySlot)
         let likelyAction = ReadingBookmarkTargetAction(likely.placement, target: target)
         slot = likelySlot
+        isEnabled = true
         isHere = likelyAction == .remove
-        title = likelyAction.title(name: ReadingBookmarkTargetAction.likelyName(likely.name))
+        title = likelyAction.title(for: likely, naming: .likely)
+        accessibilityValue = likely.displayName
         self.target = target
 
+        // Beside each other, every reading goes by its name or its color.
         let others = ReadingBookmarkSlot.allCases.filter { $0 != likelySlot }.map { slot in
-            let other = Self.slot(slot, in: bookmarks)
+            let other = bookmarks.readingBookmark(in: slot)
             let action = ReadingBookmarkTargetAction(other.placement, target: target)
-            return MenuItem.toggle(slot, title: action.title(name: other.displayName), isDestructive: action == .remove)
+            return MenuItem.toggle(slot, title: action.title(for: other, naming: .distinct), isDestructive: action == .remove)
         }
-        let removal = isHere ? [MenuItem.toggle(likelySlot, title: title, isDestructive: true)] : []
-        menu = [others, removal, [.showAll]].filter { !$0.isEmpty }
+        let removal = isHere
+            ? [MenuItem.toggle(likelySlot, title: likelyAction.title(for: likely, naming: .distinct), isDestructive: true)]
+            : []
+        menu = [others, [.showAll], removal].filter { !$0.isEmpty }
+    }
+
+    /// A disabled button while the bookmarks load, since a tap can't tell yet whether it moves a bookmark.
+    init(loadingAt target: ReadingBookmarkTarget, likelySlot: ReadingBookmarkSlot) {
+        slot = likelySlot
+        isEnabled = false
+        isHere = false
+        title = l("ayah.menu.reading-bookmark.title")
+        accessibilityValue = nil
+        self.target = target
+        menu = []
     }
 
     // MARK: Internal
 
     /// The likely reading, which a tap acts on.
     let slot: ReadingBookmarkSlot
+    /// Whether the bookmarks have loaded, so a tap can act.
+    let isEnabled: Bool
     /// Whether the likely reading is on the pages on screen, so the ribbon fills and a tap removes it.
     let isHere: Bool
-    /// What a tap does, like "Move Teal here", which is also the button's VoiceOver label.
+    /// What a tap does, like "Move Teal Here", which is also the button's VoiceOver label.
     let title: String
+    /// The likely reading's name, or its color when it has none, for VoiceOver.
+    let accessibilityValue: String?
     let target: ReadingBookmarkTarget
-    /// The long-press menu's sections.
+    /// The long-press menu's sections: the other readings, the list, then removing the likely reading when it's here.
     let menu: [[MenuItem]]
-
-    // MARK: Private
-
-    private struct Slot: ReadingBookmarkDisplayable {
-        let slot: ReadingBookmarkSlot
-        let name: String?
-        let placement: ReadingBookmark.Placement
-    }
-
-    private static func slot(_ slot: ReadingBookmarkSlot, in bookmarks: [ReadingBookmark]) -> Slot {
-        let bookmark = bookmarks.first { $0.slot == slot }
-        return Slot(slot: slot, name: bookmark?.name, placement: bookmark?.placement ?? .unplaced)
-    }
 }
 #endif

@@ -1,6 +1,7 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
+import FeaturesSupport
 import Localization
 import MobileSyncTestSupport
 import NoorUI
@@ -9,7 +10,6 @@ import QuranAudioKit
 import QuranKit
 import QuranResources
 import QuranTextKit
-import ReadingBookmarkMenuFeature
 import UIKit
 import XCTest
 @testable import AyahMenuFeature

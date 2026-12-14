@@ -1,5 +1,6 @@
 #if QURAN_SYNC
 import Localization
+import NoorUI
 import QuranAnnotations
 import QuranKit
 
@@ -67,13 +68,34 @@ public enum ReadingBookmarkTargetAction: Equatable {
 
     // MARK: Public
 
-    /// The name the likely reading goes by in an action: its own, or "Reading Bookmark" when it has none.
-    public static func likelyName(_ name: String?) -> String {
-        name ?? l("ayah.menu.reading-bookmark.title")
+    /// The action naming the reading as `naming` says, like "Move Teal Here" or "Remove Reading Bookmark".
+    public func title(for bookmark: some ReadingBookmarkDisplayable, naming: ReadingBookmarkNaming) -> String {
+        switch naming {
+        case .likely:
+            guard let name = bookmark.name else {
+                return unnamedLikelyTitle
+            }
+            return title(name: name)
+        case .distinct:
+            return title(name: bookmark.displayName)
+        }
     }
 
-    /// The action naming the reading, like "Move Teal here" or "Remove Reading Bookmark".
-    public func title(name: String) -> String {
+    // MARK: Private
+
+    /// The likely reading's action when it has no name, which reads naturally where a name can't.
+    private var unnamedLikelyTitle: String {
+        switch self {
+        case .setHere:
+            l("bookmarks.reading.likely.set-here")
+        case .moveHere:
+            l("bookmarks.reading.likely.move-here")
+        case .remove:
+            l("bookmarks.reading.likely.remove")
+        }
+    }
+
+    private func title(name: String) -> String {
         switch self {
         case .setHere:
             lFormat("bookmarks.reading.set-named-here", name)
@@ -81,6 +103,33 @@ public enum ReadingBookmarkTargetAction: Equatable {
             lFormat("bookmarks.reading.move-named-here", name)
         case .remove:
             lFormat("bookmarks.reading.remove-named", name)
+        }
+    }
+}
+
+public extension [ReadingBookmark] {
+    /// `slot`'s bookmark, or an unplaced one without a name when `slot` is missing.
+    func readingBookmark(in slot: ReadingBookmarkSlot) -> ReadingBookmark {
+        first { $0.slot == slot } ?? ReadingBookmark(id: "", slot: slot, placement: .unplaced, modifiedOn: .distantPast)
+    }
+}
+
+/// How an action names the reading it acts on. Its toast names the reading the same way.
+public enum ReadingBookmarkNaming {
+    /// The likely reading, offered on its own: its name, or "Reading Bookmark" when it has none.
+    case likely
+    /// A reading offered beside the others: its name, or its color when it has none.
+    case distinct
+
+    // MARK: Public
+
+    /// The name a toast about `bookmark` gives it, or nil to call it a reading bookmark.
+    public func toastName(of bookmark: some ReadingBookmarkDisplayable) -> String? {
+        switch self {
+        case .likely:
+            bookmark.name
+        case .distinct:
+            bookmark.displayName
         }
     }
 }

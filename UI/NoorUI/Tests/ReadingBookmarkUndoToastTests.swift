@@ -8,27 +8,31 @@ import XCTest
 
 final class ReadingBookmarkUndoToastTests: XCTestCase {
     func test_removed_showsOutlineRibbonInSlotColor() {
-        let toast = ReadingBookmarkUndoToast.removed(bookmark(slot: .red)) {}
+        let toast = ReadingBookmarkUndoToast.removed(bookmark(slot: .red), name: nil) {}
 
         XCTAssertEqual(toast.icon?.systemImage, .bookmarkOutline)
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.red.swiftUIColor)
     }
 
-    func test_saved_showsFilledRibbonInSlotColor() {
-        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), showsExplanation: false)
+    func test_saved_showsFilledRibbonInSlotColorAndOffersUndo() {
+        var didUndo = false
+        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), name: nil, showsExplanation: false) { didUndo = true }
+
+        toast.action?.handler()
 
         XCTAssertEqual(toast.icon?.systemImage, .bookmark)
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.teal.swiftUIColor)
+        XCTAssertTrue(didUndo)
     }
 
-    func test_moved_namesOnlyTheDestination() {
-        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), showsExplanation: false) {}
+    func test_moved_withoutAName_namesOnlyTheDestination() {
+        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: nil, showsExplanation: false) {}
 
         XCTAssertEqual(toast.message.accessibilityText, lFormat("ayah.menu.reading-bookmark.moved-to", ayah.localizedName))
     }
 
-    func test_moved_namesANamedBookmark() {
-        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange, name: "Khatmah"), showsExplanation: false) {}
+    func test_moved_namesTheBookmarkAsTheActionDid() {
+        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: "Khatmah", showsExplanation: false) {}
 
         XCTAssertEqual(
             toast.message.accessibilityText,
@@ -40,8 +44,8 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
 
     private let ayah = Quran.hafsMadani1405.suras[1].verses[254]
 
-    private func bookmark(slot: ReadingBookmarkSlot, name: String? = nil) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(id: "bookmark", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast, name: name)
+    private func bookmark(slot: ReadingBookmarkSlot) -> PlacedReadingBookmark {
+        PlacedReadingBookmark(id: "bookmark", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast)
     }
 }
 #endif

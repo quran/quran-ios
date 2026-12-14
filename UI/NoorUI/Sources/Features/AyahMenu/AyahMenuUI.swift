@@ -161,16 +161,20 @@ public enum AyahMenuUI {
     #if QURAN_SYNC
     public enum ReadingBookmarkState: Equatable {
         case disabled(message: String)
+        /// The bookmarks are still loading, so the row can't tell what its action would do yet.
+        case loading
         case available(ReadingBookmarkRow)
     }
 
-    /// The reading bookmark row's action on the likely reading, like "Move Teal here".
+    /// The reading bookmark row's action on the likely reading, like "Move Teal Here".
     public struct ReadingBookmarkRow: Equatable {
         // MARK: Lifecycle
 
-        public init(slot: ReadingBookmarkSlot, title: String, location: Location, showsNewBadge: Bool) {
+        /// - Parameter displayName: The likely reading's name, or its color when it has none, for VoiceOver.
+        public init(slot: ReadingBookmarkSlot, title: String, displayName: String, location: Location, showsNewBadge: Bool) {
             self.slot = slot
             self.title = title
+            self.displayName = displayName
             self.location = location
             self.showsNewBadge = showsNewBadge
         }
@@ -187,6 +191,7 @@ public enum AyahMenuUI {
 
         public let slot: ReadingBookmarkSlot
         public let title: String
+        public let displayName: String
         public let location: Location
         public let showsNewBadge: Bool
     }

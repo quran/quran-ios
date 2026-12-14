@@ -173,7 +173,8 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     #if QURAN_SYNC
     private let readingBookmarkRow = AyahMenuUI.ReadingBookmarkRow(
         slot: .teal,
-        title: "Set Reading Bookmark here",
+        title: "Set Reading Bookmark Here",
+        displayName: "Teal",
         location: .unplaced,
         showsNewBadge: true
     )

@@ -1,126 +1,101 @@
-/*
-  Author: https://github.com/abdelouali
- */
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "Sluiten";
 "button.delete" = "Verwijderen";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "Meer";
 "button.cancel" = "Annuleer";
 "button.ok" = "OK";
 "button.remove" = "Verwijder";
 "button.retry" = "Opnieuw Proberen";
 "button.undo" = "Ongedaan maken";
-// VoiceOver label or value while something loads.
+/* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Laden…";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "Fout";
 "error.message.connection_lost" = "Internet verbinding is verbroken. Ga naar een locatie waar een meer stabiele verbinding beschikbaar is, of wacht tot de verbinding terug tot stand is gekomen.";
 "error.message.international_roaming_off" = "Internationale roaming is niet toegestaan. Verander de internationale roaming-instelling, of schakel Wi-Fi aan.";
 "error.message.not_connected_to_internet" = "Niet verbonden met het internet. Schakel Wifi aan, of mobiele dataverbinding.";
 "error.message.general" = "Oeps! Er is iets verkeerd gegaan. Probeer het opnieuw.";
 "error.message.no_disk_space" = "Er is geen opslagruimte meer beschikbaar. Downloaden mislukt.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "Onvoldoende opslagruimte";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "De Quran-app kan je bladwijzers en notities niet openen omdat je apparaat geen opslagruimte meer heeft. Maak wat ruimte vrij en probeer het daarna opnieuw.";
-
-// MARK: - Quran
-
 "ayah" = "Ayah";
 "surah" = "Soera";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "De Koran";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Pagina %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Hizb %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Ayah %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "Pagina's %1$@–%2$@, Juz' %3$@";
-// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
 "quran.page.description" = "Pagina %1$@, Juz' %2$@";
-// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
 "quran.juz.name" = "Juz' %1$@";
-// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
 "quran.sura.title" = "Soera %1$@";
-// A surah revealed in Makkah, in the Home surah list.
+/* A surah revealed in Makkah, in the Home surah list. */
 "quran.sura.makki" = "Makki";
-// A surah revealed in Madinah, in the Home surah list.
+/* A surah revealed in Madinah, in the Home surah list. */
 "quran.sura.madani" = "Madani";
-// The fraction in a quarter reference, such as "¼ Hizb 3".
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
 "quran.quarter.one-quarter" = "¼";
-// The fraction in a quarter reference, such as "½ Hizb 3".
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
 "quran.quarter.half" = "½";
-// The fraction in a quarter reference, such as "¾ Hizb 3".
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
 "quran.quarter.three-quarters" = "¾";
-
-// MARK: - Translation
-
 "translation.text-type.translation" = "Vertaling";
 "translation.text-type.transliteration" = "Transliteratie";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Geselecteerd";
 "translation.downloadedTranslations" = "Gedownload";
-// Title of the translations screen and its Settings row.
+/* Title of the translations screen and its Settings row. */
 "translation.list.title" = "Vertalingen";
 "translation.translator" = "Vertaler: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
 "translation.text.see-referenced-verse" = "Zie ayah %d.";
 "translation.text.read-more" = "Lees Meer";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Volgende ayah";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Vorige ayah";
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "Voetnoot nr. %d";
 "error.translation.text-retrieval" = "Oeps! Er is iets fout gegaan. We konden de vertaling niet ophalen.";
 "error.translation.text-not-available" = "Er is geen vertaling beschikbaar voor deze ayah.";
-
-// MARK: - Search
-
 "search.recents.title" = "Recente zoekopdrachten";
 "search.popular.title" = "Probeer te zoeken met";
 "search.placeholder.text" = "Soera, vers, vertaling, tafseer en nummers";
 "search.result.count" = "%@ (%d)";
-// Search with no results: %@ is the search term.
+/* Search with no results: %@ is the search term. */
 "search.no-results" = "Geen resultaten gevonden voor \"%@\"";
-
-// MARK: - Settings
-
 "setting.write_review" = "Schrijf een app store-recensie...";
 "setting.contact_us" = "Contacteer ons";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "Doneren";
 "setting.share_app" = "Deel de app...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Privacybeleid";
 "setting.app_version" = "App Versie";
-
-// MARK: - Quran Menu
-
+"setting.quran_account.signed_in" = "Ingelogd";
+"setting.quran_account.profile" = "Account beheren";
+"setting.quran_account.sign_out" = "Uitloggen";
+"setting.quran_account.sign_out.confirmation.title" = "Uitloggen bij Quran.com?";
+"setting.quran_account.sign_out.confirmation.message" = "Alles is gesynchroniseerd met Quran.com. Je bladwijzers, verzamelingen en notities worden van dit apparaat verwijderd en teruggezet wanneer je opnieuw inlogt.";
+"setting.quran_account.sync_devices" = "Je bladwijzers op alle apparaten synchroniseren";
+"setting.quran_account.custom_collections" = "Je aangepaste verzamelingen synchroniseren";
+"setting.quran_account.attach_notes" = "Je ayah-notities synchroniseren";
 "menu.arabic" = "Arabisch";
 "menu.translation" = "Vertaling/Tafseer";
 "menu.select_translation" = "Selecteer vertalingen/tafseer";
@@ -142,104 +117,97 @@
 "menu.footnotes" = "Voetnoottekst";
 "menu.rotate_to_portrait" = "Draaien naar staand";
 "menu.rotate_to_landscape" = "Draaien naar liggend";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "Thema's en instellingen";
-
-// MARK: - Theme
-
 "theme.light" = "Licht";
 "theme.dark" = "Donker";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "Zoals apparaat";
 "theme.auto.message" = "De Koran-app houdt zich aan de weergave-instelling van uw iPhone";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "Weergave";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Thema's";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Papier";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Origineel";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Rustig";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Kalm";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Focus";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "Standaard";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "Zwart en goud";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "Blauw";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "Groen";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "Grafiet";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "Marineblauw en goud";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "Oranje";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "Paars";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "Rood";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "Blauwgroen en wit";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "Kleuren";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "Iconen";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "Signatuur";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "App-icoon";
-
-// MARK: - Tabs
-
+"app_icon.default" = "Standaard";
+"app_icon.section.signature" = "Signatuur";
+"app_icon.section.colors" = "Kleuren";
+"app_icon.section.icons" = "Iconen";
+"app_icon.name.navy_gold" = "Marineblauw en goud";
+"app_icon.name.teal_white" = "Blauwgroen en wit";
+"app_icon.name.black_gold" = "Zwart en goud";
+"app_icon.name.blue" = "Blauw";
+"app_icon.name.purple" = "Paars";
+"app_icon.name.red" = "Rood";
+"app_icon.name.orange" = "Oranje";
+"app_icon.name.green" = "Groen";
+"app_icon.name.graphite" = "Grafiet";
 "tab.notes" = "Notities";
 "tab.bookmarks" = "Bladwijzers";
 "tab.search" = "Zoeken";
 "tab.settings" = "Instellingen";
-
-// MARK: - Update
-
 "update.filesystem.title" = "Databases bijwerken...";
 "downloading_title" = "Downloaden…";
-
-// MARK: - Reciters
-
 "reciters.title" = "Selecteer de reciteerder om naar te luisteren";
 "reciters.recent" = "Recent";
 "reciters.downloaded" = "Gedownload";
 "reciters.all" = "Alle";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Alle (%@)";
-
-// MARK: - Audio
-
 "audio.playing.action.modify" = "Wijzigen";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "%@ wordt afgespeeld";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Audio voor %@ wordt gedownload";
-
 "audio.playing-verses.label" = "Verzen Afgespeeld";
 "audio.adjust-end-verse-to-the-end.label" = "Pas het eindvers aan het einde van de";
-
 "audio.select-start-verse" = "Selecteer Beginvers";
 "audio.select-end-verse" = "Selecteer Eindvers";
+"audio.reciter" = "Reciteerder";
+"audio.playback-ayah-range" = "Bereik van ayahs afspelen";
+"audio.playback-speed" = "Afspeelsnelheid";
+"audio.play-up-to" = "Afspelen tot";
+"audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Pagina";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
+"audio.end-at.custom" = "Aangepast";
+"audio.end-at.description" = "Een andere optie dan ‘Aangepast’ kiezen past ook je instelling ‘Afspelen tot’ aan.";
+"audio.streaming.title" = "Audio streamen";
+"audio.dim-other-ayahs.title" = "Andere ayahs dimmen";
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
+"audio.dim-other-ayahs.footer" = "Dimt tijdens het afspelen alle ayahs behalve de ayah die wordt gereciteerd. Wordt meteen toegepast.";
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
+"audio.dim-other-ayahs.description" = "Dimt tijdens het afspelen alle ayahs behalve de ayah die wordt gereciteerd.";
+"audio.playback.title" = "Audioweergave";
+"audio.playback.footer.page" = "Het afspelen gaat door tot het einde van de huidige pagina. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio.playback.footer.quarter" = "Het afspelen gaat door tot het einde van de huidige ¼ hizb. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio.playback.footer.hizb" = "Het afspelen gaat door tot het einde van de huidige hizb. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio.playback.footer.surah" = "Het afspelen gaat door tot het einde van de huidige soera. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio.playback.footer.juz" = "Het afspelen gaat door tot het einde van de huidige juz'. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio.playback.footer.quran" = "Het afspelen gaat door tot het einde van de Koran. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
+"audio-manager.stream-hint" = "Zet ‘Audio streamen’ aan in ‘Audioweergave’ om af te spelen zonder te downloaden.";
+"audio-manager.title" = "Geluid Manager";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
+"audio.downloads.size-and-files" = "%1$@ · %2$@";
+"audio.delay.off" = "Uit";
+"audio.repeat-count" = "Aantal herhalingen";
+"audio.verse-delay" = "Pauze na elke ayah";
+"audio.verse-delay.description" = "Kies hoe lang na elke ayah wordt gepauzeerd. Bij 1× duurt de pauze ongeveer even lang als het afspelen van de ayah, zodat je tijd hebt om te herhalen of te memoriseren voordat je verdergaat.";
+"audio.repetition-delay" = "Pauze tussen herhalingen";
+"audio.repetition-delay.description" = "Stelt in hoe lang wordt gepauzeerd voordat de volgende herhaling begint.";
+"audio.repetition-delay.1s" = "1 s";
+"audio.repetition-delay.2s" = "2 s";
+"audio.repetition-delay.3s" = "3 s";
+"audio.repetition-delay.5s" = "5 s";
+"audio.repetition-delay.10s" = "10 s";
 "audio.play" = "Afspelen";
 "audio.pause" = "Pauzeren";
 "audio.stop" = "Onderbreken";
@@ -247,56 +215,83 @@
 "audio.range.to" = "Naar";
 "audio.repeat.each-verse" = "Speel elke vers af:";
 "audio.repeat.verses-range" = "Speel een set van verzen af:";
-// The repeat count that repeats until playback stops.
+/* The repeat count that repeats until playback stops. */
 "audio.repeat.loop" = "lus";
-
-// MARK: - Bookmarks
-
 "bookmarks.no-data.title" = "Bladwijzers toevoegen...";
 "bookmarks.no-data.text" = "Tik tijdens het lezen van de Koran op de knop Bladwijzer om de huidige pagina te markeren.";
-
-// MARK: - Notes
-
+"bookmarks.delete-all" = "Alles verwijderen";
+"bookmarks.delete-all.confirmation" = "Weet je zeker dat je alle bladwijzers wilt verwijderen?";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "Bladwijzer voor deze pagina toevoegen";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "Paginabladwijzer verwijderen";
+"bookmarks.collections" = "Verzamelingen";
+"bookmarks.collections.add" = "Verzameling toevoegen";
+"bookmarks.highlights" = "Markeringen";
+"bookmarks.collections.favorites" = "Favorieten";
+"bookmarks.collections.mine" = "Mijn verzamelingen";
+"bookmarks.collections.new" = "Nieuwe verzameling...";
+"bookmarks.collections.new.placeholder" = "Naam van verzameling";
+"bookmarks.collections.name.empty" = "De naam van een verzameling mag niet leeg zijn.";
+"bookmarks.collections.name.too-long" = "Namen van verzamelingen mogen niet langer zijn dan %d tekens.";
+"bookmarks.collections.name.duplicate" = "Er bestaat al een verzameling met de naam ‘%@’.";
+"bookmarks.collections.name.reserved" = "‘%@’ is een gereserveerde naam.";
+"bookmarks.collections.read-only" = "Deze verzameling kan niet worden hernoemd of verwijderd.";
+"bookmarks.collections.rename" = "Naam wijzigen";
+"bookmarks.collections.delete.confirmation.title" = "Verzameling verwijderen?";
+"bookmarks.collections.delete.confirmation.message" = "Deze verzameling bevat bladwijzers. Weet je zeker dat je deze wilt verwijderen?";
+"bookmarks.collections.no-data.title" = "Nog geen verzamelingen";
+"bookmarks.collections.no-data.text" = "Maak een verzameling om ayahs te ordenen op thema, dua of memorisatieplan.";
+"bookmarks.collections.ayahs.delete-hint" = "Veeg over een bladwijzer om deze te verwijderen.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "Weet je zeker dat je alle ayahs uit ‘%@’ wilt verwijderen?";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Weet je zeker dat je alle markeringen met de kleur ‘%@’ wilt verwijderen?";
+"bookmarks.collections.ayahs.open-hint" = "Opent deze ayah in de Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Geen bladwijzers";
+"bookmarks.collections.ayahs.no-data.text" = "Ayahs die je tijdens het lezen als bladwijzer opslaat, verschijnen hier.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "Ayahs die je tijdens het lezen met de kleur %@ markeert, verschijnen hier.";
+"bookmarks.editor.collection.unselected" = "Niet geselecteerd";
+"bookmarks.editor.collection.mixed" = "Gedeeltelijk geselecteerd";
+"bookmarks.editor.collection.selected" = "Geselecteerd";
+"bookmarks.editor.error.highlight-unavailable" = "De markeringskleuren worden nog geladen. Probeer het opnieuw.";
+/* One-time intro at the top of the Save Ayah sheet that explains collections. */
+"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling. De markeringskleuren staan hier ook.";
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
-
 "notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
 "notes.no-data.text" = "Tik op een Ayah en houd deze vast. U kunt de selectie uitbreiden om meerdere Ayat op te nemen en tik vervolgens op de bladwijzerknop.";
+"notes.new" = "Nieuwe notitie";
 "notes.delete.alert.title" = "Hoogtepunt verwijderen";
 "notes.delete.alert.body" = "De bijbehorende notitie zal ook worden verwijderd.";
+"notes.delete-note.alert.title" = "Notitie verwijderen";
+"notes.delete-note.alert.body" = "Deze notitie wordt verwijderd.";
+"notes.editor.edited" = "Bewerkt %@";
+"notes.editor.delete" = "Notitie verwijderen";
+"notes.editor.discard.title" = "Wijzigingen weggooien?";
+"notes.editor.discard.confirm" = "Weggooien";
+"notes.editor.discard.keep-editing" = "Doorgaan met wijzigen";
+"notes.editor.note-divider" = "JOUW NOTITIE";
 "notes.icloud.alert.title" = "iCloud-synchronisatie";
 "notes.icloud.alert.body" = "De app gebruikt iCloud om bladwijzers en notities op al je apparaten te synchroniseren. U kunt het uitschakelen via de iCloud-instellingen van uw apparaat.";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.placeholder.text" = "Doorzoek je notities";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.no-results.title" = "Geen notities komen overeen met \"%@\"";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.no-results.text" = "Probeer een ander woord uit een opgeslagen notitie of een soeranaam.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
 "notes.highlights-tip.title" = "Markeringen staan nu bij Bladwijzers";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
 "notes.highlights-tip.text" = "Notities bewaart alleen wat je schrijft. Je gemarkeerde ayahs staan per kleur op het tabblad Bladwijzers.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
+/* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Markeringen tonen";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
+/* Notes empty state line when the user has highlights. */
 "notes.no-data.highlights.text" = "Je markeringen staan op het tabblad Bladwijzers.";
-
-// MARK: - Ayah Menu
-
 "ayah.menu.copy" = "Kopieer";
 "ayah.menu.share" = "Deel...";
 "ayah.menu.play-end-juz" = "tot het einde van Juz'";
 "ayah.menu.play-end-surah" = "tot het einde van Soera";
 "ayah.menu.play-end-page" = "tot het einde van Pagina";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-quarter" = "tot het einde van ¼ Hizb";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-hizb" = "tot het einde van Hizb";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-quran" = "tot het einde van de Koran";
 "ayah.menu.repeat" = "Herhaal";
 "ayah.menu.selected-verse" = "geselecteerd vers";
@@ -305,12 +300,31 @@
 "ayah.menu.highlight-select-color" = "selecteer kleur";
 "ayah.menu.add-note" = "Voeg Notitie Toe";
 "ayah.menu.edit-note" = "Bewerk Notitie";
+"ayah.menu.notes-count" = "Notities (%d)";
 "ayah.menu.delete-note" = "Verwijder Notitie";
 "ayah.menu.delete-highlight" = "Verwijder Hoogtepunt";
-
-// MARK: - Reading Selector
-
-// Selector UI
+"ayah.menu.reading-bookmark.title" = "Leesbladwijzer";
+"ayah.menu.reading-bookmark.single-ayah-only" = "Selecteer één ayah";
+"ayah.menu.reading-bookmark.saved" = "Leesbladwijzer opgeslagen bij %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "Verplaats hem terwijl je leest. Je hebt er drie, een voor elke leesronde.";
+"ayah.menu.reading-bookmark.moved-to" = "Leesbladwijzer verplaatst naar %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "Je verplaatst leesbladwijzers in plaats van nieuwe toe te voegen. Bewaar ayahs in een verzameling om ze te houden.";
+"ayah.menu.reading-bookmark.removed" = "Leesbladwijzer verwijderd van %@";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "Nieuw";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "Rood";
+"highlight.color.green" = "Groen";
+"highlight.color.blue" = "Blauw";
+"highlight.color.yellow" = "Geel";
+"highlight.color.purple" = "Paars";
+"highlight.color.pink" = "Roze";
+"highlight.color.teal" = "Blauwgroen";
+"highlight.color.orange" = "Oranje";
+/* Selector UI */
 "reading.selector.selectMushaf.short" = "Selecteer";
 "reading.selector.selectMushaf.long" = "Stel in als huidige Mushaf";
 "reading.selector.title" = "Kies Musaf";
@@ -322,607 +336,302 @@
 "reading.selector.selection-description" = "Tik op een Mushaf voor meer informatie.";
 "reading.selector.property.hafs" = "Hafs Mushaf";
 "reading.selector.property.pages.604" = "604 pagina's";
+"reading.selector.property.pages.610" = "610 pagina’s";
 "reading.selector.property.lines.15" = "Pagina van 15 regels";
 "reading.selector.property.word-translation.supported" = "Woord-voor-woord vertaling";
 "reading.selector.property.word-translation.not-supported" = "Geen woord-voor-woord vertaling";
-
-// Hafs 1405
+/* Hafs 1405 */
 "reading.hafs-1405.title" = "Hafs, klassieke Madina, 1405 AH";
 "reading.hafs-1405.description" = "De klassieke hafs Mushaf, uitgegeven in Medina in 1405 Hijri. De app bood deze versie lange tijd aan.\nUit het King Fahd Quran Printing Complex.";
 "reading.hafs-1405.issue" = "Uitgegeven in 1405 Hijri";
-
-// Hafs 1421
+/* Hafs 1421 */
 "reading.hafs-1421.title" = "Hafs, klassieke Medina, 1421 AH";
-// Metadata: Translated by ChatGPT; human review required.
 "reading.hafs-1421.description" = "De Hafs Mushaf uitgegeven in Medina in 1421 Hijri. Van het Koning Fahd Koran Drukkomplex.";
 "reading.hafs-1421.issue" = "Uitgegeven in 1421 Hijri";
-
-// Hafs 1440
+/* Hafs 1440 */
 "reading.hafs-1440.title" = "Hafs, Medina, 1440 AH";
 "reading.hafs-1440.description" = "De hafs Mushaf uitgegeven in Medina in 1440 Hijri. Van het King Fahd Quran Printing Complex.";
 "reading.hafs-1440.issue" = "Uitgegeven in 1440 Hijri";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "Madani Mushaf (1439)";
+"reading.hafs-1439.description" = "Het Madani-schrift uit 1439 van het Koning Fahd-complex voor het drukken van de Quran. Geoptimaliseerd voor grotere schermen.";
+"reading.hafs-1439.issue" = "Uitgegeven in 1439 Hidjri";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "Madani Mushaf (1441)";
+"reading.hafs-1441.description" = "De Madani Mushaf uit 1441 van het Koning Fahd-complex voor het drukken van de Quran. Geoptimaliseerd voor grotere schermen.";
+"reading.hafs-1441.issue" = "Uitgegeven in 1441 Hidjri";
+/* Hafs Tajweed */
 "reading.tajweed.title" = "Hafs, Tajweed";
-// Metadata: Translated by ChatGPT; human review required.
 "reading.tajweed.description" = "De Tajweed Hafs Mushaf. Al-Quran Al-Kareem - Dar al-Marefa Editie.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
+/* Hafs IndoPak */
+"reading.indopak.title" = "Indo-Pakistaans – 15 regels";
+"reading.indopak.description" = "Een Hafs-Mushaf in de Indo-Pakistaanse Naskh-stijl, die veel wordt gebruikt in Zuid-Azië. De pagina-afbeeldingen zijn afkomstig van het Koning Fahd-complex voor het drukken van de Quran.";
 "diagnostics.title" = "Diagnostiek";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.details" = "Deze instellingen worden door de app-ontwikkelaar specifiek gebruikt voor debugging en diagnostische doeleinden.";
-
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.share_app_logs" = "App-logs delen";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.enable_debug_logs" = "Debug-logging inschakelen";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.enable_debug_logs.details" = "De instelling wordt van kracht bij de volgende herstart van de app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug-logging staat in deze build altijd aan.";
-
-
-// MARK: - What's new
-
 "new.title" = "Wat is er nieuw";
 "new.action" = "Ga verder";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "De Quran-app draagt nu het gezamenlijke herkenningsteken van een familie hulpmiddelen die rond het woord van Allah zijn gebouwd. Je bladwijzers, notities en voortgang staan precies waar je ze hebt gelaten.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "Kies een ander icoon";
-// Metadata: Translated by AI; human review required.
+/* New app icon */
 "new.app_icon.title" = "Ons nieuwe icoon is er";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
+"new.app_icon.body" = "De Quran-app draagt nu het gezamenlijke herkenningsteken van een familie hulpmiddelen die rond het woord van Allah zijn gebouwd. Je bladwijzers, notities en voortgang staan precies waar je ze hebt gelaten.";
+"new.app_icon.choose_another" = "Kies een ander icoon";
+/* Reading layouts */
 "new.reading_layouts" = "Nieuwe Madani-mushafs";
-// Metadata: Translated by ChatGPT; human review required.
 "new.reading_layouts.details" = "* Madani Mushaf 1439 en 1441 toegevoegd, geoptimaliseerd om het volledige scherm te vullen.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
+/* Experimental IndoPak */
 "new.experimental_indopak" = "Indo-Pakistaans – 15 regels";
-// Metadata: Translated by ChatGPT; human review required.
 "new.experimental_indopak.details" = "* Probeer de nieuwe 15-regelige Indo-Pakistaanse leesindeling in Naskh-stijl.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
+/* Audio controls */
 "new.audio_controls" = "Geavanceerde audio-opties";
-// Metadata: Translated by ChatGPT; human review required.
 "new.audio_controls.details" = "De Geavanceerde audio-opties zijn opnieuw ontworpen en uitgebreid met meer bedieningselementen — met dank aan @OKKHALIL3.\n* Afspeelsnelheden van 0,25× tot 2× — met dank aan @OKKHALIL3.\n* Herhalingen van 1× tot 100×, plus een lusoptie — met dank aan @OKKHALIL3.\n* Instelbare pauzes tussen ayat en herhaalde bereiken — met dank aan @abdorizak en @OKKHALIL3.\n* Audio streamen zonder het eerst te downloaden — met dank aan @OKKHALIL3.\n* Ingebouwde ayah-kiezer — met dank aan @OKKHALIL3.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
+/* Notes */
 "new.notes_updates" = "Notities zoeken en bewerken";
-// Metadata: Translated by ChatGPT; human review required.
 "new.notes_updates.details" = "* Zoek notities op tekst of soera — met dank aan @abdorizak.\n* De notitiekaarten en notitie-editor zijn opnieuw ontworpen.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
+/* Navigation */
 "new.navigation_updates" = "Startscherm en navigatie";
-// Metadata: Translated by ChatGPT; human review required.
 "new.navigation_updates.details" = "* Inklapbare juz-secties zijn toegevoegd aan de soera- en juz-lijsten op het Startscherm — met dank aan @OKKHALIL3.\n* De navigatie tussen pagina’s en ayat is consistenter gemaakt.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
+/* Translation */
 "new.translation_update" = "Vertaalupdate";
-// Metadata: Translated by ChatGPT; human review required.
 "new.translation_update.details" = "* De Russische vertaling van ‘mushaf’ is gecorrigeerd — met dank aan @pulatovpro.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "Uit";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "Afspelen tot";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ Hizb";
-"audio.play-up-to.page" = "Pagina";
-"audio.play-up-to.hizb" = "Hizb";
-"audio.play-up-to.juz" = "Juz'";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "Aangepast";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "Een andere optie dan ‘Aangepast’ kiezen past ook je instelling ‘Afspelen tot’ aan.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.reciter" = "Reciteerder";
-"audio.playback-ayah-range" = "Bereik van ayahs afspelen";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.playback-speed" = "Afspeelsnelheid";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "Aantal herhalingen";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "Pauze tussen herhalingen";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "Stelt in hoe lang wordt gepauzeerd voordat de volgende herhaling begint.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.streaming.title" = "Audio streamen";
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.title" = "Andere ayahs dimmen";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.footer" = "Dimt tijdens het afspelen alle ayahs behalve de ayah die wordt gereciteerd. Wordt meteen toegepast.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.description" = "Dimt tijdens het afspelen alle ayahs behalve de ayah die wordt gereciteerd.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.title" = "Audioweergave";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.page" = "Het afspelen gaat door tot het einde van de huidige pagina. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quarter" = "Het afspelen gaat door tot het einde van de huidige ¼ hizb. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.hizb" = "Het afspelen gaat door tot het einde van de huidige hizb. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.surah" = "Het afspelen gaat door tot het einde van de huidige soera. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.juz" = "Het afspelen gaat door tot het einde van de huidige juz'. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quran" = "Het afspelen gaat door tot het einde van de Koran. Zonder streamen worden die verzen eerst gedownload; streamen bespaart ruimte, maar vereist een internetverbinding.";
-// Metadata: Translated by AI; human review required.
-"audio-manager.stream-hint" = "Zet ‘Audio streamen’ aan in ‘Audioweergave’ om af te spelen zonder te downloaden.";
-"audio-manager.title" = "Geluid Manager";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
-"audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay" = "Pauze na elke ayah";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay.description" = "Kies hoe lang na elke ayah wordt gepauzeerd. Bij 1× duurt de pauze ongeveer even lang als het afspelen van de ayah, zodat je tijd hebt om te herhalen of te memoriseren voordat je verdergaat.";
-
-// Ayah menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "Notities (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "Leesbladwijzer verplaatst naar %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "Nieuw";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "Je verplaatst leesbladwijzers in plaats van nieuwe toe te voegen. Bewaar ayahs in een verzameling om ze te houden.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "Leesbladwijzer verwijderd van %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "Leesbladwijzer opgeslagen bij %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "Verplaats hem terwijl je leest. Je hebt er drie, een voor elke leesronde.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "Selecteer één ayah";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "Leesbladwijzer";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections" = "Verzamelingen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.add" = "Verzameling toevoegen";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Weet je zeker dat je alle markeringen met de kleur ‘%@’ wilt verwijderen?";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "Weet je zeker dat je alle ayahs uit ‘%@’ wilt verwijderen?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "Veeg over een bladwijzer om deze te verwijderen.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "Ayahs die je tijdens het lezen met de kleur %@ markeert, verschijnen hier.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "Ayahs die je tijdens het lezen als bladwijzer opslaat, verschijnen hier.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "Opent deze ayah in de Quran.";
-"bookmarks.collections.ayahs.no-data.title" = "Geen bladwijzers";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.highlights" = "Markeringen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "Deze verzameling bevat bladwijzers. Weet je zeker dat je deze wilt verwijderen?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "Verzameling verwijderen?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.favorites" = "Favorieten";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.mine" = "Mijn verzamelingen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.new" = "Nieuwe verzameling...";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.new.placeholder" = "Naam van verzameling";
-"bookmarks.collections.name.empty" = "De naam van een verzameling mag niet leeg zijn.";
-"bookmarks.collections.name.too-long" = "Namen van verzamelingen mogen niet langer zijn dan %d tekens.";
-"bookmarks.collections.name.duplicate" = "Er bestaat al een verzameling met de naam ‘%@’.";
-"bookmarks.collections.name.reserved" = "‘%@’ is een gereserveerde naam.";
-"bookmarks.collections.read-only" = "Deze verzameling kan niet worden hernoemd of verwijderd.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "Maak een verzameling om ayahs te ordenen op thema, dua of memorisatieplan.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "Nog geen verzamelingen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.rename" = "Naam wijzigen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "Alles verwijderen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "Weet je zeker dat je alle bladwijzers wilt verwijderen?";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "Bladwijzer voor deze pagina toevoegen";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "Paginabladwijzer verwijderen";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "Gedeeltelijk geselecteerd";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "Geselecteerd";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.unselected" = "Niet geselecteerd";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.error.highlight-unavailable" = "De markeringskleuren worden nog geladen. Probeer het opnieuw.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
-"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling. De markeringskleuren staan hier ook.";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.old-page-bookmarks" = "Oude paginabladwijzers";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
+/* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Overgenomen uit je paginabladwijzers. Elke pagina is nu de eerste ayah ervan.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
 "bookmarks.old-page-bookmarks-tip.title" = "Je paginabladwijzers staan hier";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
 "bookmarks.old-page-bookmarks-tip.text" = "Elke pagina waarvoor je in versie %@ een bladwijzer had, is nu de eerste ayah van die pagina, in Oude paginabladwijzers. Gebruik leesbladwijzers om tijdens het lezen je plek te bewaren.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Oude paginabladwijzers openen";
-
-// Highlight colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "Blauw";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "Groen";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "Oranje";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "Roze";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "Paars";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "Rood";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "Blauwgroen";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "Geel";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "Deze notitie wordt verwijderd.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.title" = "Notitie verwijderen";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.edited" = "Bewerkt %@";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.delete" = "Notitie verwijderen";
-"notes.editor.discard.title" = "Wijzigingen weggooien?";
-"notes.editor.discard.confirm" = "Weggooien";
-"notes.editor.discard.keep-editing" = "Doorgaan met wijzigen";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.note-divider" = "JOUW NOTITIE";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "Notities moeten minstens %d tekens bevatten.";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.minimum-length.alert.title" = "Notitie is te kort";
+"notes.minimum-length.alert.body" = "Notities moeten minstens %d tekens bevatten.";
 "notes.maximum-length.alert.title" = "Notitie is te lang";
 "notes.maximum-length.alert.body" = "Notities mogen niet langer zijn dan %d tekens.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "Nieuwe notitie";
-
-// Reading selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "Het Madani-schrift uit 1439 van het Koning Fahd-complex voor het drukken van de Quran. Geoptimaliseerd voor grotere schermen.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "Uitgegeven in 1439 Hidjri";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "Madani Mushaf (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "De Madani Mushaf uit 1441 van het Koning Fahd-complex voor het drukken van de Quran. Geoptimaliseerd voor grotere schermen.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "Uitgegeven in 1441 Hidjri";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "Madani Mushaf (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "Een Hafs-Mushaf in de Indo-Pakistaanse Naskh-stijl, die veel wordt gebruikt in Zuid-Azië. De pagina-afbeeldingen zijn afkomstig van het Koning Fahd-complex voor het drukken van de Quran.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "Indo-Pakistaans – 15 regels";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 pagina’s";
-
-// Quran.com account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "Je ayah-notities synchroniseren";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "Je aangepaste verzamelingen synchroniseren";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "Account beheren";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "Ingelogd";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "Uitloggen";
-"setting.quran_account.sign_out.confirmation.title" = "Uitloggen bij Quran.com?";
-"setting.quran_account.sign_out.confirmation.message" = "Alles is gesynchroniseerd met Quran.com. Je bladwijzers, verzamelingen en notities worden van dit apparaat verwijderd en teruggezet wanneer je opnieuw inlogt.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "Je bladwijzers op alle apparaten synchroniseren";
-
-// Translation text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "Voetnoot nr. %d";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "vers %@";
 "audio.summary.range" = "bereik %@";
 "audio.options" = "Audio-opties";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Verder lezen";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Collections heading for saved reading positions. */
 "bookmarks.reading.title" = "Leesbladwijzers";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Minder tonen";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Gebruik er een voor elke lezing, zoals je khatmah of memorisatie.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Bewaar je plek in maximaal drie lezingen";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Aanbevolen voor je eerste lezing";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Hier opgeslagen";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Nog niet geplaatst";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "bij %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
 "bookmarks.reading.move-here" = "Hierheen verplaatsen";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Hier plaatsen";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Naam van bladwijzer %@";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Openen";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Leesbladwijzer kiezen";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Uitgeklapt";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Ingeklapt";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Sectie inklappen";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Sectie uitklappen";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Recente pagina's (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Volgorde omkeren";
-// Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title.
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
 "home.suras" = "Soera's";
-// Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title.
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
 "home.juzs" = "Juz'";
-
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Account en synchronisatie";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Gesynchroniseerd %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "zojuist";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Nog niet gesynchroniseerd";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Synchroniseren…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Synchroniseren mislukt";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Wordt zo opnieuw geprobeerd";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Bladwijzers, verzamelingen, notities en leesvoortgang";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "Geen verbinding";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com heeft je login niet geaccepteerd";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com is niet beschikbaar";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com heeft de wijzigingen niet geaccepteerd";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Er is iets misgegaan";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Nu synchroniseren";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Synchroniseren";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Opnieuw proberen";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Niet gesynchroniseerd · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Deze blijven op dit apparaat tot je ze oplost. Al het andere blijft synchroniseren.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Notitie bij %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Verzameling ‘%@’";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Bladwijzer bij %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Leesbladwijzer ‘%@’";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Leesvoortgang";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Verwijderde notitie";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Verwijderde verzameling";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Verwijderde bladwijzer";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Te kort voor Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Te lang voor Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com herkent deze ayahs niet.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com herkent deze locatie niet.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com reserveert deze naam voor een eigen lijst.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com staat geen wijzigingen aan deze verzameling toe.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com heeft deze wijziging niet geaccepteerd.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com heeft deze notitie niet geaccepteerd.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com heeft deze verzameling niet geaccepteerd.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com heeft deze bladwijzer niet geaccepteerd.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "Wacht tot de verzameling is gesynchroniseerd.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "Wacht tot een ander item is gesynchroniseerd.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Wacht op de eerste synchronisatie met Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Recente synchronisaties";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "Nog geen synchronisaties";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Elke synchronisatie met Quran.com verschijnt hier.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Nu synchroniseren";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Wijziging op dit apparaat";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Terug in de app";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Elke %@ minuten";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "App gestart";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Inloggen";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Verzenden gepauzeerd";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Gestopt";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "Alles bijgewerkt";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Gesynchroniseerd";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Al het andere gesynchroniseerd %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Bladwijzers, notities en meer · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Bladwijzers, notities en meer";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Bladwijzers en notities blijven op dit apparaat · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Bladwijzers en notities blijven op dit apparaat";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Bekijk wat niet synchroniseert";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "Synchronisatieactiviteit";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "De laatste %@ synchronisaties op dit apparaat.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Alle %@ tonen";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "Alle activiteit bekijken";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Wijzigingen die nog niet met Quran.com zijn gesynchroniseerd, gaan verloren als je uitlogt.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "Als je uitlogt, gaat alles verloren wat nog niet is gesynchroniseerd.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Bekijken";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Bewerken";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "van %1$@ tot %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Ayahs %1$@ tot %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Notitie opgeslagen";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Verzameling gemaakt";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Log in om deze op Quran.com en al je apparaten te zien.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Inloggen";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
 "new.sync_reveal.chip" = "Van iCloud naar Quran ID";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Je Koran, overal verbonden";
-// What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Je plek op elk apparaat";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
 "new.sync_reveal.every_device.subtitle" = "Bekijk je bladwijzers, notities en leesvoortgang op iPhone, iPad en Quran.com";
-// What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "Van lezen naar begrijpen";
-// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
 "new.sync_reveal.go_deeper.subtitle" = "Open dezelfde ayah op Quran.com om de tafsir, reflecties, lessen en meer te lezen";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Niet nu";
-// What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.iphone" = "Zonder in te loggen blijven je gegevens alleen op deze iPhone";
-// What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.ipad" = "Zonder in te loggen blijven je gegevens alleen op deze iPad";
-// What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.mac" = "Zonder in te loggen blijven je gegevens alleen op deze Mac";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Inloggen met Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Neem je Koran overal mee naartoe";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Synchroniseer je leesreis in de Koran-app, op Quran.com en in andere gekoppelde apps.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
 "quran_id.footnote" = "Een gratis account van de Quran Foundation, de non-profitorganisatie achter Quran.com";

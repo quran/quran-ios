@@ -1,148 +1,110 @@
-/*
-  Author: https://github.com/faizmokh
- */
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "Tutup";
-// Metadata: Translated by ChatGPT; human review required.
 "button.delete" = "Padam";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "Lagi";
 "button.cancel" = "Batal";
 "button.ok" = "OK";
 "button.remove" = "Hapus";
 "button.retry" = "Cuba semula";
 "button.undo" = "Batalkan";
-// VoiceOver label or value while something loads.
+/* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Memuat…";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "Ralat";
 "error.message.connection_lost" = "Tiada sambungan internet. Ubah ke lokasi yang mempunyai internet yang stabil atau tunggu sehingga sambungan internet menjadi lebih stabil.";
 "error.message.international_roaming_off" = "Perayauan antarabangsa tidak dibenarkan. Ubah tetapan perayauan atau hidupkan Wi-Fi anda.";
 "error.message.not_connected_to_internet" = "Tiada sambungan internet. Hidupkan Wi-Fi atau hidupkan sambungan data selular.";
 "error.message.general" = "Maaf! sesuatu yang tidak diingini terjadi. Sila cuba lagi.";
 "error.message.no_disk_space" = "Ruang storan tidak mencukupi untuk memuat turun.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "Storan Tidak Mencukupi";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "Aplikasi Quran tidak dapat membuka penanda buku dan nota anda kerana storan peranti anda sudah penuh. Kosongkan sedikit ruang, kemudian cuba lagi.";
-
-// MARK: - Quran
-
-// Metadata: Translated by ChatGPT; human review required.
 "ayah" = "Ayat";
-// Metadata: Translated by ChatGPT; human review required.
 "surah" = "Surah";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "Al-Quran";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Halaman %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Hizb %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Ayat %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "Halaman %1$@–%2$@, Juz' %3$@";
-// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
 "quran.page.description" = "Halaman %1$@, Juz' %2$@";
-// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
 "quran.juz.name" = "Juz' %1$@";
-// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
 "quran.sura.title" = "Surah %1$@";
-// A surah revealed in Makkah, in the Home surah list.
+/* A surah revealed in Makkah, in the Home surah list. */
 "quran.sura.makki" = "Makkiyah";
-// A surah revealed in Madinah, in the Home surah list.
+/* A surah revealed in Madinah, in the Home surah list. */
 "quran.sura.madani" = "Madaniyah";
-// The fraction in a quarter reference, such as "¼ Hizb 3".
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
 "quran.quarter.one-quarter" = "¼";
-// The fraction in a quarter reference, such as "½ Hizb 3".
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
 "quran.quarter.half" = "½";
-// The fraction in a quarter reference, such as "¾ Hizb 3".
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
 "quran.quarter.three-quarters" = "¾";
-
-// MARK: - Translation
-
 "translation.text-type.translation" = "Terjemahan";
 "translation.text-type.transliteration" = "Transliterasi";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Terpilih";
 "translation.downloadedTranslations" = "Telah dimuat turun";
-// Title of the translations screen and its Settings row.
+/* Title of the translations screen and its Settings row. */
 "translation.list.title" = "Terjemahan";
 "translation.translator" = "Penterjemah: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.see-referenced-verse" = "Lihat ayat %d.";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.read-more" = "Baca lagi";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Ayat seterusnya";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Ayat sebelumnya";
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "Nota kaki #%d";
 "error.translation.text-retrieval" = "Maaf! Sesuatu yang tidak diingini terjadi. Kami tidak dapat menjumpai terjemahannya.";
 "error.translation.text-not-available" = "Tiada terjemahan untuk Ayat ini.";
-
-// MARK: - Search
-
 "search.recents.title" = "Carian terbaharu";
 "search.popular.title" = "Cuba cari";
-// Metadata: Translated by ChatGPT; human review required.
 "search.placeholder.text" = "Surah, ayat, terjemahan, tafsir dan nombor";
-// Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
-// Search with no results: %@ is the search term.
+/* Search with no results: %@ is the search term. */
 "search.no-results" = "Tidak dijumpai \"%@\"";
-
-// MARK: - Settings
-
 "setting.write_review" = "Tinggalkan ulasan di App Store...";
 "setting.contact_us" = "Hubungi Kami";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "Sumbang";
 "setting.share_app" = "Kongi aplikasi ini...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Dasar privasi";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.app_version" = "Versi aplikasi";
-
-// MARK: - Quran Menu
-
+"setting.quran_account.signed_in" = "Telah log masuk";
+"setting.quran_account.profile" = "Urus akaun";
+"setting.quran_account.sign_out" = "Log keluar";
+"setting.quran_account.sign_out.confirmation.title" = "Log keluar daripada Quran.com?";
+"setting.quran_account.sign_out.confirmation.message" = "Semuanya telah disegerakkan dengan Quran.com. Penanda halaman, koleksi dan nota anda akan dialih keluar daripada peranti ini dan dipulihkan apabila anda log masuk semula.";
+"setting.quran_account.sync_devices" = "Segerakkan penanda halaman pada semua peranti";
+"setting.quran_account.custom_collections" = "Pastikan koleksi tersuai anda disegerakkan";
+"setting.quran_account.attach_notes" = "Pastikan nota ayat anda disegerakkan";
 "menu.arabic" = "Arab";
 "menu.translation" = "Terjemahan";
 "menu.select_translation" = "Pilih terjemahan/tafsir";
 "menu.pointer" = "Penuding terjemahan perkataan";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer.select_translation" = "Menunjukkan penuding";
 "menu.fontSizeLetter" = "A";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translationFontSize" = "Saiz terjemahan";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.arabicFontSize" = "Saiz Quran";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.twoPages" = "2 halaman bersebelahan (dalam landskap)";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.verticalScrolling" = "Skrol menegak";
 "menu.linePageDividers" = "Pemisah baris";
 "menu.linePageSidelines" = "Garis sisi";
@@ -155,118 +117,97 @@
 "menu.footnotes" = "Teks nota kaki";
 "menu.rotate_to_portrait" = "Putar ke potret";
 "menu.rotate_to_landscape" = "Putar ke landskap";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "Tema & Tetapan";
-
-// MARK: - Theme
-
-// Metadata: Translated by ChatGPT; human review required.
 "theme.light" = "Cerah";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.dark" = "Gelap";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "Ikut peranti";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.auto.message" = "Aplikasi Quran akan mematuhi tetapan penampilan iPhone anda";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "Penampilan";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Tema";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Kertas";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Asal";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Senyap";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Tenang";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Fokus";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "Lalai";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "Hitam & emas";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "Biru";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "Hijau";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "Grafit";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "Biru laut & emas";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "Oren";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "Ungu";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "Merah";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "Hijau kebiruan & putih";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "Warna";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "Ikon";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "Istimewa";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "Ikon aplikasi";
-
-// MARK: - Tabs
-
-// Metadata: Translated by ChatGPT; human review required.
+"app_icon.default" = "Lalai";
+"app_icon.section.signature" = "Istimewa";
+"app_icon.section.colors" = "Warna";
+"app_icon.section.icons" = "Ikon";
+"app_icon.name.navy_gold" = "Biru laut & emas";
+"app_icon.name.teal_white" = "Hijau kebiruan & putih";
+"app_icon.name.black_gold" = "Hitam & emas";
+"app_icon.name.blue" = "Biru";
+"app_icon.name.purple" = "Ungu";
+"app_icon.name.red" = "Merah";
+"app_icon.name.orange" = "Oren";
+"app_icon.name.green" = "Hijau";
+"app_icon.name.graphite" = "Grafit";
 "tab.notes" = "Nota";
 "tab.bookmarks" = "Penanda";
 "tab.search" = "Cari";
 "tab.settings" = "Tetapan";
-
-// MARK: - Update
-
-// Metadata: Translated by ChatGPT; human review required.
 "update.filesystem.title" = "Mengemas kini pangkalan data...";
 "downloading_title" = "Sedang memuat turun…";
-
-// MARK: - Reciters
-
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.title" = "Pilih qari untuk didengar";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.recent" = "Baru-baru ini";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.downloaded" = "Dimuat turun";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.all" = "Semua";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Semua (%@)";
-
-// MARK: - Audio
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing.action.modify" = "Ubah";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Memainkan %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Memuat turun audio untuk %@";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing-verses.label" = "Memainkan ayat-ayat";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.adjust-end-verse-to-the-end.label" = "Laraskan ayat akhir ke penghujung";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-start-verse" = "Pilih ayat permulaan";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Pilih ayat penutup";
+"audio.reciter" = "Qari";
+"audio.playback-ayah-range" = "Julat ayat untuk dimainkan";
+"audio.playback-speed" = "Kelajuan main balik";
+"audio.play-up-to" = "Main sehingga";
+"audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Halaman";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
+"audio.end-at.custom" = "Tersuai";
+"audio.end-at.description" = "Memilih pilihan selain “Tersuai” turut mengemas kini tetapan “Main sehingga” anda.";
+"audio.streaming.title" = "Strim audio";
+"audio.dim-other-ayahs.title" = "Malapkan ayat lain";
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
+"audio.dim-other-ayahs.footer" = "Semasa audio dimainkan, malapkan setiap ayat kecuali ayat yang sedang dibacakan. Digunakan serta-merta.";
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
+"audio.dim-other-ayahs.description" = "Semasa audio dimainkan, malapkan setiap ayat kecuali ayat yang sedang dibacakan.";
+"audio.playback.title" = "Main balik audio";
+"audio.playback.footer.page" = "Main balik diteruskan hingga akhir halaman semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio.playback.footer.quarter" = "Main balik diteruskan hingga akhir ¼ hizb semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio.playback.footer.hizb" = "Main balik diteruskan hingga akhir hizb semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio.playback.footer.surah" = "Main balik diteruskan hingga akhir surah semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio.playback.footer.juz" = "Main balik diteruskan hingga akhir juz' semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio.playback.footer.quran" = "Main balik diteruskan hingga akhir Al-Quran. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
+"audio-manager.stream-hint" = "Untuk main tanpa memuat turun, hidupkan “Strim audio” dalam “Main balik audio”.";
+"audio-manager.title" = "Pengurus Audio";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
+"audio.downloads.size-and-files" = "%1$@ · %2$@";
+"audio.delay.off" = "Mati";
+"audio.repeat-count" = "Bilangan ulangan";
+"audio.verse-delay" = "Jeda selepas setiap ayat";
+"audio.verse-delay.description" = "Pilih tempoh jeda selepas setiap ayat. Pada 1×, jeda berlangsung kira-kira selama ayat dimainkan, supaya anda sempat mengulang atau menghafalnya sebelum meneruskan.";
+"audio.repetition-delay" = "Jeda antara ulangan";
+"audio.repetition-delay.description" = "Menetapkan tempoh jeda sebelum ulangan seterusnya bermula.";
+"audio.repetition-delay.1s" = "1s";
+"audio.repetition-delay.2s" = "2s";
+"audio.repetition-delay.3s" = "3s";
+"audio.repetition-delay.5s" = "5s";
+"audio.repetition-delay.10s" = "10s";
 "audio.play" = "Mainkan";
 "audio.pause" = "Pause";
 "audio.stop" = "Hentikan";
@@ -274,720 +215,423 @@
 "audio.range.to" = "Sehingga";
 "audio.repeat.each-verse" = "Mainkan setiap ayat:";
 "audio.repeat.verses-range" = "Mainkan set ayat:";
-// The repeat count that repeats until playback stops.
+/* The repeat count that repeats until playback stops. */
 "audio.repeat.loop" = "Ulang";
-
-// MARK: - Bookmarks
-
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.no-data.title" = "Menambah penanda buku...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.no-data.text" = "Ketika anda membaca Al-Quran, tekan butang penanda buku untuk menandakan halaman semasa.";
-
-// MARK: - Notes
-
-"notes.sync.no-data.title" = "Belum ada nota";
-"notes.sync.no-data.text" = "Tekan dan tahan pada Ayah semasa membaca, kemudian tekan “Tambah nota” untuk menulis nota pertama anda.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.title" = "Menambah penekanan Ayah...";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.text" = "Tekan dan tahan pada Ayah. Anda boleh meluaskan pilihan untuk merangkumi beberapa Ayat, kemudian tekan butang penanda buku.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.title" = "Padamkan penonjolan";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.body" = "Nota yang berkaitan juga akan dipadamkan.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.title" = "Penyegerakan iCloud";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.body" = "Aplikasi ini menggunakan iCloud untuk menyelaraskan penanda buku & nota di seluruh peranti anda. Anda boleh mematikannya dari tetapan iCloud peranti anda.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.placeholder.text" = "Cari nota anda";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.title" = "Tiada nota yang sepadan dengan \"%@\"";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.text" = "Cuba perkataan lain daripada nota yang anda simpan atau nama surah.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.title" = "Sorotan kini berada dalam Penanda";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.text" = "Nota hanya menyimpan apa yang anda tulis. Ayat yang anda serlahkan berada dalam tab Penanda, mengikut warna.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
-"notes.highlights.show" = "Tunjukkan Sorotan";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
-"notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
-
-// MARK: - Ayah Menu
-
-"ayah.menu.copy" = "Salin";
-"ayah.menu.share" = "Kongsi...";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-juz" = "hingga akhir Juz'";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-surah" = "hingga akhir Surah";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-page" = "hingga akhir halaman";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quarter" = "hingga akhir ¼ Hizb";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-hizb" = "hingga akhir Hizb";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quran" = "hingga akhir Al-Quran";
-"ayah.menu.repeat" = "Ulang";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verse" = "ayat yang dipilih";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verses" = "ayat-ayat yang dipilih";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight" = "Sorot";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight-select-color" = "pilih warna";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.add-note" = "Tambah nota";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.edit-note" = "Edit nota";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-note" = "Padam nota";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-highlight" = "Padam sorotan";
-
-// MARK: - Reading Selector
-
-// Selector UI
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.short" = "Pilih";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.long" = "Tetapkan sebagai Mushaf semasa";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.title" = "Pilih Mushaf";
-"reading.selector.group.uthmani" = "Uthmani";
-"reading.selector.group.tajweed" = "Tajwid";
-"reading.selector.group.indopak" = "India-Pakistan";
-"reading.selector.badge.experimental" = "Eksperimen";
-"reading.selector.badge.large-screen-optimized" = "Dioptimumkan untuk skrin yang lebih besar";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selection-description" = "Ketik pada Mushaf untuk maklumat lanjut.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.hafs" = "Mushaf Hafs";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.604" = "604 halaman";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.lines.15" = "halaman 15 baris";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.supported" = "Terjemahan kata demi kata";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.not-supported" = "Tiada terjemahan kata demi kata";
-
-// Hafs 1405
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.title" = "Hafs, Madinah klasik, 1405 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.description" = "Mushaf Hafs klasik yang diterbitkan di Madinah pada tahun 1405 Hijri. Aplikasi ini menawarkan versi ini untuk waktu yang lama.\nDari Kompleks Percetakan Al-Quran Raja Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.issue" = "Diterbitkan pada tahun 1405 Hijri";
-
-// Hafs 1421
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.title" = "Hafs, Madinah, 1421 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.description" = "Mushaf Hafs yang diterbitkan di Madinah pada tahun 1421 Hijri. Dari Kompleks Percetakan Al-Quran Raja Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.issue" = "Diterbitkan pada tahun 1421 Hijri";
-
-// Hafs 1440
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.title" = "Hafs, Madinah, 1440 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.description" = "Mushaf Hafs yang diterbitkan di Madinah pada tahun 1440 Hijri. Dari Kompleks Percetakan Al-Quran Raja Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.issue" = "Diterbitkan pada tahun 1440 Hijri";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.title" = "Hafs, Tajweed";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.description" = "Mushaf Hafs Tajweed. Al-Quran Al-Kareem - Edisi Dar al-Marefa.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.title" = "Diagnostik";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.details" = "Tetapan ini digunakan oleh pembangun aplikasi khusus untuk tujuan penyahpepijatan dan diagnostik.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.share_app_logs" = "Kongsi log aplikasi";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs" = "Aktifkan pencatatan penyahpepijatan";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs.details" = "Tetapan akan berkuatkuasa pada mulanya semula aplikasi seterusnya.";
-"diagnostics.enable_debug_logs.always_on" = "Pencatatan penyahpepijatan sentiasa aktif dalam binaan ini.";
-
-
-// MARK: - What's new
-
-// Metadata: Translated by ChatGPT; human review required.
-"new.title" = "Apa yang baru";
-// Metadata: Translated by ChatGPT; human review required.
-"new.action" = "Teruskan";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "Aplikasi Quran kini membawa lambang bersama bagi sebuah keluarga alat yang dibina berteraskan kalam Allah. Penanda halaman, nota dan kemajuan anda kekal di tempat anda meninggalkannya.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "Pilih ikon lain";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.title" = "Ikon baharu kami sudah tiba";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts" = "Mushaf Madani Baharu";
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts.details" = "* Mushaf Madani 1439 dan 1441 ditambah, dioptimumkan untuk memenuhi seluruh skrin.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak" = "India-Pakistan 15 Baris";
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak.details" = "* Cuba susun atur bacaan India-Pakistan 15 baris yang baharu dalam gaya Naskh.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls" = "Pilihan Audio Lanjutan";
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls.details" = "Pilihan Audio Lanjutan telah direka semula dan lebih banyak kawalan telah ditambah — terima kasih kepada @OKKHALIL3.\n* Kelajuan main balik dari 0.25× hingga 2× — terima kasih kepada @OKKHALIL3.\n* Bilangan ulangan dari 1× hingga 100×, serta pilihan gelung — terima kasih kepada @OKKHALIL3.\n* Jeda boleh laras antara ayat dan julat berulang — terima kasih kepada @abdorizak dan @OKKHALIL3.\n* Strim audio tanpa memuat turunnya terlebih dahulu — terima kasih kepada @OKKHALIL3.\n* Pemilih ayat sebaris — terima kasih kepada @OKKHALIL3.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates" = "Cari dan Edit Nota";
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates.details" = "* Cari nota mengikut teks atau surah — terima kasih kepada @abdorizak.\n* Kad nota dan penyunting nota telah direka semula.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates" = "Halaman Utama dan Navigasi";
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates.details" = "* Bahagian juz boleh diruntuhkan telah ditambah pada senarai surah dan juz di Halaman Utama — terima kasih kepada @OKKHALIL3.\n* Navigasi antara halaman dan ayat kini lebih konsisten.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update" = "Kemas Kini Terjemahan";
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update.details" = "* Terjemahan bahasa Rusia bagi “mushaf” telah dibetulkan — terima kasih kepada @pulatovpro.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "Mati";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "Main sehingga";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ Hizb";
-"audio.play-up-to.page" = "Halaman";
-"audio.play-up-to.hizb" = "Hizb";
-"audio.play-up-to.juz" = "Juz'";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "Tersuai";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "Memilih pilihan selain “Tersuai” turut mengemas kini tetapan “Main sehingga” anda.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.reciter" = "Qari";
-"audio.playback-ayah-range" = "Julat ayat untuk dimainkan";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.playback-speed" = "Kelajuan main balik";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "Bilangan ulangan";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "Jeda antara ulangan";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "Menetapkan tempoh jeda sebelum ulangan seterusnya bermula.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.streaming.title" = "Strim audio";
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.title" = "Malapkan ayat lain";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.footer" = "Semasa audio dimainkan, malapkan setiap ayat kecuali ayat yang sedang dibacakan. Digunakan serta-merta.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.description" = "Semasa audio dimainkan, malapkan setiap ayat kecuali ayat yang sedang dibacakan.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.title" = "Main balik audio";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.page" = "Main balik diteruskan hingga akhir halaman semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quarter" = "Main balik diteruskan hingga akhir ¼ hizb semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.hizb" = "Main balik diteruskan hingga akhir hizb semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.surah" = "Main balik diteruskan hingga akhir surah semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.juz" = "Main balik diteruskan hingga akhir juz' semasa. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quran" = "Main balik diteruskan hingga akhir Al-Quran. Jika penstriman dimatikan, ayat-ayat itu dimuat turun dahulu; penstriman menjimatkan ruang tetapi memerlukan sambungan internet.";
-// Metadata: Translated by AI; human review required.
-"audio-manager.stream-hint" = "Untuk main tanpa memuat turun, hidupkan “Strim audio” dalam “Main balik audio”.";
-"audio-manager.title" = "Pengurus Audio";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
-"audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay" = "Jeda selepas setiap ayat";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay.description" = "Pilih tempoh jeda selepas setiap ayat. Pada 1×, jeda berlangsung kira-kira selama ayat dimainkan, supaya anda sempat mengulang atau menghafalnya sebelum meneruskan.";
-
-// Ayah menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "Nota (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "Penanda bacaan dialihkan ke %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "Baharu";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "Anda mengalihkan penanda bacaan dan bukannya menambah yang baharu. Untuk menyimpan ayat, simpan ayat itu dalam koleksi.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "Penanda bacaan pada %@ telah dialih keluar";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "Penanda bacaan disimpan pada %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "Alihkannya semasa anda membaca. Anda ada tiga, satu untuk setiap bacaan.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "Pilih satu ayat sahaja";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "Penanda bacaan";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.delete-all" = "Padam semua";
+"bookmarks.delete-all.confirmation" = "Adakah anda pasti mahu memadam semua penanda halaman?";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "Tanda halaman ini";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "Alih keluar penanda halaman";
 "bookmarks.collections" = "Koleksi";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.add" = "Tambah koleksi";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Adakah anda pasti mahu mengalih keluar semua serlahan warna “%@”?";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "Adakah anda pasti mahu mengalih keluar semua ayat daripada “%@”?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "Leret penanda halaman untuk memadamkannya.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "Ayat yang anda serlahkan dengan warna %@ semasa membaca akan muncul di sini.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
-"bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Sorotan";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "Koleksi ini mengandungi penanda halaman. Adakah anda pasti mahu memadamkannya?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "Padam koleksi?";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.favorites" = "Kegemaran";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.mine" = "Koleksi saya";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new" = "Koleksi baharu...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new.placeholder" = "Nama koleksi";
 "bookmarks.collections.name.empty" = "Nama koleksi tidak boleh kosong.";
 "bookmarks.collections.name.too-long" = "Nama koleksi tidak boleh melebihi %d aksara.";
 "bookmarks.collections.name.duplicate" = "Koleksi bernama “%@” sudah wujud.";
 "bookmarks.collections.name.reserved" = "“%@” ialah nama terpelihara.";
 "bookmarks.collections.read-only" = "Koleksi ini tidak boleh dinamakan semula atau dipadam.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "Cipta koleksi untuk menyusun ayat mengikut tema, doa atau rancangan hafazan.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "Belum ada koleksi";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.rename" = "Namakan semula";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "Padam semua";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "Adakah anda pasti mahu memadam semua penanda halaman?";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "Tanda halaman ini";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "Alih keluar penanda halaman";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "Dipilih sebahagian";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "Dipilih";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.collections.delete.confirmation.title" = "Padam koleksi?";
+"bookmarks.collections.delete.confirmation.message" = "Koleksi ini mengandungi penanda halaman. Adakah anda pasti mahu memadamkannya?";
+"bookmarks.collections.no-data.title" = "Belum ada koleksi";
+"bookmarks.collections.no-data.text" = "Cipta koleksi untuk menyusun ayat mengikut tema, doa atau rancangan hafazan.";
+"bookmarks.collections.ayahs.delete-hint" = "Leret penanda halaman untuk memadamkannya.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "Adakah anda pasti mahu mengalih keluar semua ayat daripada “%@”?";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Adakah anda pasti mahu mengalih keluar semua serlahan warna “%@”?";
+"bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
+"bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
+"bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "Ayat yang anda serlahkan dengan warna %@ semasa membaca akan muncul di sini.";
 "bookmarks.editor.collection.unselected" = "Tidak dipilih";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.editor.collection.mixed" = "Dipilih sebahagian";
+"bookmarks.editor.collection.selected" = "Dipilih";
 "bookmarks.editor.error.highlight-unavailable" = "Warna serlahan masih dimuatkan. Sila cuba lagi.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
+/* One-time intro at the top of the Save Ayah sheet that explains collections. */
 "bookmarks.editor.intro" = "Simpan ayat dalam Kegemaran atau koleksi anda sendiri, seperti Doa atau Ulangan Hafazan. Warna serlahan juga ada di sini.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.old-page-bookmarks" = "Penanda halaman lama";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.explanation" = "Disimpan daripada penanda halaman anda. Setiap halaman kini menjadi ayat pertamanya.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.title" = "Penanda halaman anda ada di sini";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.text" = "Setiap halaman yang anda tandai dalam versi %@ kini menjadi ayat pertamanya, dalam Penanda halaman lama. Untuk menyimpan tempat anda semasa membaca, gunakan penanda bacaan.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.open" = "Buka Penanda halaman lama";
-
-// Highlight colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "Biru";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "Hijau";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "Oren";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "Merah jambu";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "Ungu";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "Merah";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "Hijau kebiruan";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "Kuning";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "Nota ini akan dipadamkan.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.sync.no-data.title" = "Belum ada nota";
+"notes.sync.no-data.text" = "Tekan dan tahan pada Ayah semasa membaca, kemudian tekan “Tambah nota” untuk menulis nota pertama anda.";
+"notes.no-data.title" = "Menambah penekanan Ayah...";
+"notes.no-data.text" = "Tekan dan tahan pada Ayah. Anda boleh meluaskan pilihan untuk merangkumi beberapa Ayat, kemudian tekan butang penanda buku.";
+"notes.new" = "Nota baharu";
+"notes.delete.alert.title" = "Padamkan penonjolan";
+"notes.delete.alert.body" = "Nota yang berkaitan juga akan dipadamkan.";
 "notes.delete-note.alert.title" = "Padam nota";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.delete-note.alert.body" = "Nota ini akan dipadamkan.";
 "notes.editor.edited" = "Disunting %@";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Padam nota";
 "notes.editor.discard.title" = "Buang perubahan?";
 "notes.editor.discard.confirm" = "Buang";
 "notes.editor.discard.keep-editing" = "Teruskan mengedit";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "NOTA ANDA";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "Nota mestilah sekurang-kurangnya %d aksara.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.icloud.alert.title" = "Penyegerakan iCloud";
+"notes.icloud.alert.body" = "Aplikasi ini menggunakan iCloud untuk menyelaraskan penanda buku & nota di seluruh peranti anda. Anda boleh mematikannya dari tetapan iCloud peranti anda.";
+"notes.search.placeholder.text" = "Cari nota anda";
+"notes.search.no-results.title" = "Tiada nota yang sepadan dengan \"%@\"";
+"notes.search.no-results.text" = "Cuba perkataan lain daripada nota yang anda simpan atau nama surah.";
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
+"notes.highlights-tip.title" = "Sorotan kini berada dalam Penanda";
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
+"notes.highlights-tip.text" = "Nota hanya menyimpan apa yang anda tulis. Ayat yang anda serlahkan berada dalam tab Penanda, mengikut warna.";
+/* Opens the Bookmarks tab from the Notes card and empty state. */
+"notes.highlights.show" = "Tunjukkan Sorotan";
+/* Notes empty state line when the user has highlights. */
+"notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
+"ayah.menu.copy" = "Salin";
+"ayah.menu.share" = "Kongsi...";
+"ayah.menu.play-end-juz" = "hingga akhir Juz'";
+"ayah.menu.play-end-surah" = "hingga akhir Surah";
+"ayah.menu.play-end-page" = "hingga akhir halaman";
+"ayah.menu.play-end-quarter" = "hingga akhir ¼ Hizb";
+"ayah.menu.play-end-hizb" = "hingga akhir Hizb";
+"ayah.menu.play-end-quran" = "hingga akhir Al-Quran";
+"ayah.menu.repeat" = "Ulang";
+"ayah.menu.selected-verse" = "ayat yang dipilih";
+"ayah.menu.selected-verses" = "ayat-ayat yang dipilih";
+"ayah.menu.highlight" = "Sorot";
+"ayah.menu.highlight-select-color" = "pilih warna";
+"ayah.menu.add-note" = "Tambah nota";
+"ayah.menu.edit-note" = "Edit nota";
+"ayah.menu.notes-count" = "Nota (%d)";
+"ayah.menu.delete-note" = "Padam nota";
+"ayah.menu.delete-highlight" = "Padam sorotan";
+"ayah.menu.reading-bookmark.title" = "Penanda bacaan";
+"ayah.menu.reading-bookmark.single-ayah-only" = "Pilih satu ayat sahaja";
+"ayah.menu.reading-bookmark.saved" = "Penanda bacaan disimpan pada %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "Alihkannya semasa anda membaca. Anda ada tiga, satu untuk setiap bacaan.";
+"ayah.menu.reading-bookmark.moved-to" = "Penanda bacaan dialihkan ke %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "Anda mengalihkan penanda bacaan dan bukannya menambah yang baharu. Untuk menyimpan ayat, simpan ayat itu dalam koleksi.";
+"ayah.menu.reading-bookmark.removed" = "Penanda bacaan pada %@ telah dialih keluar";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "Baharu";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "Merah";
+"highlight.color.green" = "Hijau";
+"highlight.color.blue" = "Biru";
+"highlight.color.yellow" = "Kuning";
+"highlight.color.purple" = "Ungu";
+"highlight.color.pink" = "Merah jambu";
+"highlight.color.teal" = "Hijau kebiruan";
+"highlight.color.orange" = "Oren";
+/* Selector UI */
+"reading.selector.selectMushaf.short" = "Pilih";
+"reading.selector.selectMushaf.long" = "Tetapkan sebagai Mushaf semasa";
+"reading.selector.title" = "Pilih Mushaf";
+"reading.selector.group.uthmani" = "Uthmani";
+"reading.selector.group.tajweed" = "Tajwid";
+"reading.selector.group.indopak" = "India-Pakistan";
+"reading.selector.badge.experimental" = "Eksperimen";
+"reading.selector.badge.large-screen-optimized" = "Dioptimumkan untuk skrin yang lebih besar";
+"reading.selector.selection-description" = "Ketik pada Mushaf untuk maklumat lanjut.";
+"reading.selector.property.hafs" = "Mushaf Hafs";
+"reading.selector.property.pages.604" = "604 halaman";
+"reading.selector.property.pages.610" = "610 halaman";
+"reading.selector.property.lines.15" = "halaman 15 baris";
+"reading.selector.property.word-translation.supported" = "Terjemahan kata demi kata";
+"reading.selector.property.word-translation.not-supported" = "Tiada terjemahan kata demi kata";
+/* Hafs 1405 */
+"reading.hafs-1405.title" = "Hafs, Madinah klasik, 1405 AH";
+"reading.hafs-1405.description" = "Mushaf Hafs klasik yang diterbitkan di Madinah pada tahun 1405 Hijri. Aplikasi ini menawarkan versi ini untuk waktu yang lama.\nDari Kompleks Percetakan Al-Quran Raja Fahd.";
+"reading.hafs-1405.issue" = "Diterbitkan pada tahun 1405 Hijri";
+/* Hafs 1421 */
+"reading.hafs-1421.title" = "Hafs, Madinah, 1421 AH";
+"reading.hafs-1421.description" = "Mushaf Hafs yang diterbitkan di Madinah pada tahun 1421 Hijri. Dari Kompleks Percetakan Al-Quran Raja Fahd.";
+"reading.hafs-1421.issue" = "Diterbitkan pada tahun 1421 Hijri";
+/* Hafs 1440 */
+"reading.hafs-1440.title" = "Hafs, Madinah, 1440 AH";
+"reading.hafs-1440.description" = "Mushaf Hafs yang diterbitkan di Madinah pada tahun 1440 Hijri. Dari Kompleks Percetakan Al-Quran Raja Fahd.";
+"reading.hafs-1440.issue" = "Diterbitkan pada tahun 1440 Hijri";
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "Mushaf Madani (1439)";
+"reading.hafs-1439.description" = "Tulisan Madani 1439 daripada Kompleks Percetakan Quran Raja Fahd. Dioptimumkan untuk skrin yang lebih besar.";
+"reading.hafs-1439.issue" = "Diterbitkan pada 1439 Hijrah";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "Mushaf Madani (1441)";
+"reading.hafs-1441.description" = "Mushaf Madani 1441 daripada Kompleks Percetakan Quran Raja Fahd. Dioptimumkan untuk skrin yang lebih besar.";
+"reading.hafs-1441.issue" = "Diterbitkan pada 1441 Hijrah";
+/* Hafs Tajweed */
+"reading.tajweed.title" = "Hafs, Tajweed";
+"reading.tajweed.description" = "Mushaf Hafs Tajweed. Al-Quran Al-Kareem - Edisi Dar al-Marefa.";
+/* Hafs IndoPak */
+"reading.indopak.title" = "India-Pakistan 15 Baris";
+"reading.indopak.description" = "Mushaf Hafs dalam gaya Naskh India-Pakistan, yang digunakan secara meluas di Asia Selatan. Imej halaman diambil daripada Kompleks Percetakan Quran Raja Fahd.";
+"diagnostics.title" = "Diagnostik";
+"diagnostics.details" = "Tetapan ini digunakan oleh pembangun aplikasi khusus untuk tujuan penyahpepijatan dan diagnostik.";
+"diagnostics.share_app_logs" = "Kongsi log aplikasi";
+"diagnostics.enable_debug_logs" = "Aktifkan pencatatan penyahpepijatan";
+"diagnostics.enable_debug_logs.details" = "Tetapan akan berkuatkuasa pada mulanya semula aplikasi seterusnya.";
+"diagnostics.enable_debug_logs.always_on" = "Pencatatan penyahpepijatan sentiasa aktif dalam binaan ini.";
+"new.title" = "Apa yang baru";
+"new.action" = "Teruskan";
+/* New app icon */
+"new.app_icon.title" = "Ikon baharu kami sudah tiba";
+"new.app_icon.body" = "Aplikasi Quran kini membawa lambang bersama bagi sebuah keluarga alat yang dibina berteraskan kalam Allah. Penanda halaman, nota dan kemajuan anda kekal di tempat anda meninggalkannya.";
+"new.app_icon.choose_another" = "Pilih ikon lain";
+/* Reading layouts */
+"new.reading_layouts" = "Mushaf Madani Baharu";
+"new.reading_layouts.details" = "* Mushaf Madani 1439 dan 1441 ditambah, dioptimumkan untuk memenuhi seluruh skrin.";
+/* Experimental IndoPak */
+"new.experimental_indopak" = "India-Pakistan 15 Baris";
+"new.experimental_indopak.details" = "* Cuba susun atur bacaan India-Pakistan 15 baris yang baharu dalam gaya Naskh.";
+/* Audio controls */
+"new.audio_controls" = "Pilihan Audio Lanjutan";
+"new.audio_controls.details" = "Pilihan Audio Lanjutan telah direka semula dan lebih banyak kawalan telah ditambah — terima kasih kepada @OKKHALIL3.\n* Kelajuan main balik dari 0.25× hingga 2× — terima kasih kepada @OKKHALIL3.\n* Bilangan ulangan dari 1× hingga 100×, serta pilihan gelung — terima kasih kepada @OKKHALIL3.\n* Jeda boleh laras antara ayat dan julat berulang — terima kasih kepada @abdorizak dan @OKKHALIL3.\n* Strim audio tanpa memuat turunnya terlebih dahulu — terima kasih kepada @OKKHALIL3.\n* Pemilih ayat sebaris — terima kasih kepada @OKKHALIL3.";
+/* Notes */
+"new.notes_updates" = "Cari dan Edit Nota";
+"new.notes_updates.details" = "* Cari nota mengikut teks atau surah — terima kasih kepada @abdorizak.\n* Kad nota dan penyunting nota telah direka semula.";
+/* Navigation */
+"new.navigation_updates" = "Halaman Utama dan Navigasi";
+"new.navigation_updates.details" = "* Bahagian juz boleh diruntuhkan telah ditambah pada senarai surah dan juz di Halaman Utama — terima kasih kepada @OKKHALIL3.\n* Navigasi antara halaman dan ayat kini lebih konsisten.";
+/* Translation */
+"new.translation_update" = "Kemas Kini Terjemahan";
+"new.translation_update.details" = "* Terjemahan bahasa Rusia bagi “mushaf” telah dibetulkan — terima kasih kepada @pulatovpro.";
+"bookmarks.old-page-bookmarks" = "Penanda halaman lama";
+/* Header of the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.explanation" = "Disimpan daripada penanda halaman anda. Setiap halaman kini menjadi ayat pertamanya.";
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
+"bookmarks.old-page-bookmarks-tip.title" = "Penanda halaman anda ada di sini";
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
+"bookmarks.old-page-bookmarks-tip.text" = "Setiap halaman yang anda tandai dalam versi %@ kini menjadi ayat pertamanya, dalam Penanda halaman lama. Untuk menyimpan tempat anda semasa membaca, gunakan penanda bacaan.";
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.open" = "Buka Penanda halaman lama";
 "notes.minimum-length.alert.title" = "Nota terlalu pendek";
+"notes.minimum-length.alert.body" = "Nota mestilah sekurang-kurangnya %d aksara.";
 "notes.maximum-length.alert.title" = "Nota terlalu panjang";
 "notes.maximum-length.alert.body" = "Nota tidak boleh melebihi %d aksara.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "Nota baharu";
-
-// Reading selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "Tulisan Madani 1439 daripada Kompleks Percetakan Quran Raja Fahd. Dioptimumkan untuk skrin yang lebih besar.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "Diterbitkan pada 1439 Hijrah";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "Mushaf Madani (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "Mushaf Madani 1441 daripada Kompleks Percetakan Quran Raja Fahd. Dioptimumkan untuk skrin yang lebih besar.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "Diterbitkan pada 1441 Hijrah";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "Mushaf Madani (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "Mushaf Hafs dalam gaya Naskh India-Pakistan, yang digunakan secara meluas di Asia Selatan. Imej halaman diambil daripada Kompleks Percetakan Quran Raja Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "India-Pakistan 15 Baris";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 halaman";
-
-// Quran.com account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "Pastikan nota ayat anda disegerakkan";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "Pastikan koleksi tersuai anda disegerakkan";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "Urus akaun";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "Telah log masuk";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "Log keluar";
-"setting.quran_account.sign_out.confirmation.title" = "Log keluar daripada Quran.com?";
-"setting.quran_account.sign_out.confirmation.message" = "Semuanya telah disegerakkan dengan Quran.com. Penanda halaman, koleksi dan nota anda akan dialih keluar daripada peranti ini dan dipulihkan apabila anda log masuk semula.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "Segerakkan penanda halaman pada semua peranti";
-
-// Translation text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "Nota kaki #%d";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "ayat %@";
 "audio.summary.range" = "julat %@";
 "audio.options" = "Pilihan audio";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Teruskan membaca";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Collections heading for saved reading positions. */
 "bookmarks.reading.title" = "Penanda bacaan";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Tunjukkan kurang";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Gunakan satu untuk setiap bacaan, seperti khatam atau hafazan anda.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Simpan tempat anda dalam sehingga tiga bacaan";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Dicadangkan untuk bacaan pertama anda";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Disimpan di sini";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Belum diletakkan";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "pada %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
 "bookmarks.reading.move-here" = "Alih ke sini";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Letak di sini";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Nama penanda %@";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Buka";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Pilih penanda bacaan";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Dikembangkan";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Dikecilkan";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Kecilkan bahagian";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Kembangkan bahagian";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Muka surat terkini (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Terbalikkan susunan";
-// Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title.
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
 "home.suras" = "Surah";
-// Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title.
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
 "home.juzs" = "Juz'";
-
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Akaun & Penyegerakan";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Disegerakkan %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "sebentar tadi";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Belum disegerakkan";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Menyegerak…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Tidak dapat menyegerak";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Mencuba semula sebentar lagi";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Penanda halaman, koleksi, nota dan kemajuan bacaan";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "Tiada sambungan";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com tidak menerima log masuk anda";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com tidak tersedia";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com tidak menerima perubahan itu";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Ada yang tidak kena";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Segerakkan sekarang";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Menyegerak";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Cuba lagi";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Tidak disegerakkan · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Item ini kekal pada peranti ini sehingga anda membetulkannya. Yang lain terus disegerakkan.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Nota pada %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Koleksi “%@”";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Penanda halaman pada %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Penanda bacaan “%@”";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Kemajuan bacaan";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Nota dipadam";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Koleksi dipadam";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Penanda halaman dipadam";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Terlalu pendek untuk Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Terlalu panjang untuk Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com tidak mengenali ayat-ayat ini.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com tidak mengenali lokasi ini.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com menyimpan nama ini untuk senarainya sendiri.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com tidak membenarkan perubahan pada koleksi ini.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com tidak menerima perubahan ini.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com tidak menerima nota ini.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com tidak menerima koleksi ini.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com tidak menerima penanda halaman ini.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "Menunggu koleksinya disegerakkan.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "Menunggu item lain disegerakkan.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Menunggu penyegerakan pertama dengan Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Penyegerakan terkini";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "Belum ada penyegerakan";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Setiap penyegerakan dengan Quran.com dipaparkan di sini.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Segerakkan sekarang";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Perubahan pada peranti ini";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Kembali ke apl";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Setiap %@ minit";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "Permulaan apl";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Log masuk";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Penghantaran dijeda";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Dihentikan";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "Sudah terkini";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Disegerakkan";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Yang lain disegerakkan %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Penanda halaman, nota dan lain-lain · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Penanda halaman, nota dan lain-lain";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Penanda halaman dan nota kekal pada peranti ini · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Penanda halaman dan nota kekal pada peranti ini";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Semak yang tidak disegerakkan";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "Aktiviti penyegerakan";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "%@ penyegerakan terakhir pada peranti ini.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Tunjukkan semua %@";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "Lihat semua aktiviti";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Perubahan yang belum disegerakkan dengan Quran.com akan hilang jika anda log keluar.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "Jika anda log keluar, semua yang belum disegerakkan akan hilang.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Semak";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Edit";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "%1$@ hingga %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Ayat %1$@ hingga %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Nota disimpan";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Koleksi dicipta";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Log masuk untuk melihatnya di Quran.com dan semua peranti anda.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Log masuk";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
 "new.sync_reveal.chip" = "Berpindah daripada iCloud ke Quran ID";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Al-Quran anda, sentiasa berhubung";
-// What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Tempat bacaan anda pada setiap peranti";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
 "new.sync_reveal.every_device.subtitle" = "Lihat penanda halaman, nota dan kemajuan bacaan anda pada iPhone, iPad dan Quran.com";
-// What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "Daripada membaca kepada memahami";
-// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
 "new.sync_reveal.go_deeper.subtitle" = "Buka ayat yang sama di Quran.com untuk membaca tafsir, renungan, pengajaran dan banyak lagi";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Bukan sekarang";
-// What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.iphone" = "Tanpa log masuk, maklumat anda kekal pada iPhone ini sahaja";
-// What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.ipad" = "Tanpa log masuk, maklumat anda kekal pada iPad ini sahaja";
-// What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.mac" = "Tanpa log masuk, maklumat anda kekal pada Mac ini sahaja";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Log masuk dengan Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Bawa Al-Quran anda ke mana sahaja anda pergi";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Segerakkan perjalanan anda merentasi aplikasi Quran, Quran.com dan aplikasi lain yang disambungkan.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
 "quran_id.footnote" = "Akaun percuma daripada Quran Foundation, organisasi bukan untung di sebalik Quran.com";

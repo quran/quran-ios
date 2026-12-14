@@ -83,6 +83,7 @@ endef
 .PHONY: clone-swiftformat build-swiftformat force-build-swiftformat clean-swiftformat format-lint format-autocorrect lint-no-kotlin-interop lint-system-symbols
 .PHONY: install-swiftlint build-for-analyzer swiftlint-analyzer
 .PHONY: preview test-preview-tools
+.PHONY: lokalise-pull lokalise-push test-lokalise-tools
 .PHONY: export-example-app-icon-images
 
 test-no-sync:
@@ -148,6 +149,16 @@ preview:
 
 test-preview-tools:
 	node --test Tools/preview.test.mjs
+
+# Both need LOKALISE_API_TOKEN; see AGENTS.md's Localization section.
+lokalise-pull:
+	Tools/lokalise.py pull
+
+lokalise-push:
+	Tools/lokalise.py push $(if $(SINCE),--since "$(SINCE)") $(if $(MAX_DELETIONS),--max-deletions "$(MAX_DELETIONS)")
+
+test-lokalise-tools:
+	python3 -m unittest discover -s Tools -p 'lokalise_test.py'
 
 clone-swiftformat:
 	@mkdir -p $(BUILD_TOOLS_DIR)

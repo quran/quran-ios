@@ -1,165 +1,110 @@
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "Закрыть";
-// Metadata: Translated by ChatGPT; human review required.
 "button.delete" = "Удалить";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "Ещё";
 "button.cancel" = "Отмена";
 "button.ok" = "OK";
 "button.remove" = "Удалить";
 "button.retry" = "Повторить";
 "button.undo" = "Отмена";
-// VoiceOver label or value while something loads.
+/* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Загрузка…";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "Ошибка";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.connection_lost" = "Соединение с интернетом потеряно. Переместитесь в место, где доступно более стабильное соединение, или подождите, пока соединение стабилизируется.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.international_roaming_off" = "Международный роуминг запрещен. Измените настройки международного роуминга или включите Wi-Fi.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.not_connected_to_internet" = "Не подключен к интернету. Включите Wi-Fi или разрешите подключение мобильных данных.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.general" = "Ой! Что-то пошло не так. Пожалуйста, попробуйте снова.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.no_disk_space" = "Недостаточно места на диске для сохранения загрузок.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "Недостаточно места";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "Приложение «Коран» не может открыть ваши закладки и заметки, потому что на устройстве закончилось место. Освободите немного места и повторите попытку.";
-
-// MARK: - Quran
-
-// Metadata: Translated by ChatGPT; human review required.
 "ayah" = "Ая";
-// Metadata: Translated by ChatGPT; human review required.
 "surah" = "Сура";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "Коран";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Страница %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Хизб %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Аят %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "стр. %1$@–%2$@, джуз %3$@";
-// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
 "quran.page.description" = "стр. %1$@, джуз %2$@";
-// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
 "quran.juz.name" = "джуз %1$@";
-// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
 "quran.sura.title" = "Сура %1$@";
-// A surah revealed in Makkah, in the Home surah list.
+/* A surah revealed in Makkah, in the Home surah list. */
 "quran.sura.makki" = "Мекка";
-// A surah revealed in Madinah, in the Home surah list.
+/* A surah revealed in Madinah, in the Home surah list. */
 "quran.sura.madani" = "Медина";
-// The fraction in a quarter reference, such as "¼ Hizb 3".
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
 "quran.quarter.one-quarter" = "¼";
-// The fraction in a quarter reference, such as "½ Hizb 3".
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
 "quran.quarter.half" = "½";
-// The fraction in a quarter reference, such as "¾ Hizb 3".
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
 "quran.quarter.three-quarters" = "¾";
-
-// MARK: - Translation
-
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text-type.translation" = "Перевод";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text-type.transliteration" = "Транслитерация";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Выбрано";
 "translation.downloadedTranslations" = "Загруженные переводы";
-// Title of the translations screen and its Settings row.
+/* Title of the translations screen and its Settings row. */
 "translation.list.title" = "Переводы";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.translator" = "Переводчик: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.see-referenced-verse" = "Смотрите ая %d.";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.read-more" = "Читать далее";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Следующий аят";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Предыдущий аят";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "Сноска №%d";
 "error.translation.text-retrieval" = "Ой! Что-то пошло не так. Нам не удалось получить перевод.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.translation.text-not-available" = "Перевод этого ая отсутствует.";
-
-// MARK: - Search
-
-// Metadata: Translated by ChatGPT; human review required.
 "search.recents.title" = "Последние поиски";
-// Metadata: Translated by ChatGPT; human review required.
 "search.popular.title" = "Попробуйте поискать с";
-// Metadata: Translated by ChatGPT; human review required.
 "search.placeholder.text" = "Сура, аят, перевод, тафсир и номера";
-// Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
-// Search with no results: %@ is the search term.
+/* Search with no results: %@ is the search term. */
 "search.no-results" = "Результатов для \"%@\" не найдено";
-
-// MARK: - Settings
-
-// Metadata: Translated by ChatGPT; human review required.
 "setting.write_review" = "Написать отзыв в магазине приложений...";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.contact_us" = "Свяжитесь с нами";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "Пожертвовать";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.share_app" = "Поделиться приложением...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Политика конфиденциальности";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.app_version" = "Версия приложения";
-
-// MARK: - Quran Menu
-
-// Metadata: Translated by ChatGPT; human review required.
+"setting.quran_account.signed_in" = "Выполнен вход";
+"setting.quran_account.profile" = "Управление аккаунтом";
+"setting.quran_account.sign_out" = "Выйти";
+"setting.quran_account.sign_out.confirmation.title" = "Выйти из Quran.com?";
+"setting.quran_account.sign_out.confirmation.message" = "Всё синхронизировано с Quran.com. Ваши закладки, коллекции и заметки будут удалены с этого устройства и восстановятся при следующем входе.";
+"setting.quran_account.sync_devices" = "Синхронизировать закладки на всех устройствах";
+"setting.quran_account.custom_collections" = "Синхронизировать пользовательские коллекции";
+"setting.quran_account.attach_notes" = "Синхронизировать заметки к аятам";
 "menu.arabic" = "Арабский";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translation" = "Перевод/Тафсир";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.select_translation" = "Выбрать переводы/тафсир";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer" = "Указатель перевода слов";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer.select_translation" = "Показ указателя";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.fontSizeLetter" = "A";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translationFontSize" = "Размер перевода";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.arabicFontSize" = "Размер Корана";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.twoPages" = "2 страницы рядом (в альбомном формате)";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.verticalScrolling" = "Вертикальная прокрутка";
 "menu.linePageDividers" = "Разделители строк";
 "menu.linePageSidelines" = "Боковые линии";
@@ -172,118 +117,97 @@
 "menu.footnotes" = "Текст сносок";
 "menu.rotate_to_portrait" = "Повернуть в портретный режим";
 "menu.rotate_to_landscape" = "Повернуть в альбомный режим";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "Темы и настройки";
-
-// MARK: - Theme
-
-// Metadata: Translated by ChatGPT; human review required.
 "theme.light" = "Светлая";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.dark" = "Темная";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "Как на устройстве";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.auto.message" = "Приложение Коран будет соответствовать настройкам внешнего вида вашего iPhone";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "Оформление";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Темы";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Бумага";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Оригинал";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Тихая";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Спокойная";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Фокус";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "По умолчанию";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "Чёрный и золотой";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "Синий";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "Зелёный";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "Графит";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "Тёмно-синий и золотой";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "Оранжевый";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "Фиолетовый";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "Красный";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "Бирюзовый и белый";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "Цвета";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "Иконки";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "Фирменные";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "Иконка приложения";
-
-// MARK: - Tabs
-
-// Metadata: Translated by ChatGPT; human review required.
+"app_icon.default" = "По умолчанию";
+"app_icon.section.signature" = "Фирменные";
+"app_icon.section.colors" = "Цвета";
+"app_icon.section.icons" = "Иконки";
+"app_icon.name.navy_gold" = "Тёмно-синий и золотой";
+"app_icon.name.teal_white" = "Бирюзовый и белый";
+"app_icon.name.black_gold" = "Чёрный и золотой";
+"app_icon.name.blue" = "Синий";
+"app_icon.name.purple" = "Фиолетовый";
+"app_icon.name.red" = "Красный";
+"app_icon.name.orange" = "Оранжевый";
+"app_icon.name.green" = "Зелёный";
+"app_icon.name.graphite" = "Графит";
 "tab.notes" = "Заметки";
 "tab.bookmarks" = "Закладки";
 "tab.search" = "Поиск";
 "tab.settings" = "Настройки";
-
-// MARK: - Update
-
-// Metadata: Translated by ChatGPT; human review required.
 "update.filesystem.title" = "Обновление баз данных...";
 "downloading_title" = "Загрузка …";
-
-// MARK: - Reciters
-
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.title" = "Выберите чтеца для прослушивания";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.recent" = "Недавние";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.downloaded" = "Загруженные";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.all" = "Все";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Все (%@)";
-
-// MARK: - Audio
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing.action.modify" = "Изменить";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Воспроизведение: %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Загрузка аудио: %@";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing-verses.label" = "Воспроизведение стихов";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.adjust-end-verse-to-the-end.label" = "Настроить последний стих до конца";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-start-verse" = "Выбрать начальный стих";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Выбрать конечный стих";
+"audio.reciter" = "Чтец";
+"audio.playback-ayah-range" = "Диапазон аятов для воспроизведения";
+"audio.playback-speed" = "Скорость воспроизведения";
+"audio.play-up-to" = "Воспроизвести до";
+"audio.play-up-to.quarter" = "¼ хизба";
+"audio.play-up-to.page" = "Страница";
+"audio.play-up-to.hizb" = "Хизб";
+"audio.play-up-to.juz" = "Джуз";
+"audio.end-at.custom" = "Настроить";
+"audio.end-at.description" = "Любой вариант, кроме «Настроить», также меняет настройку «Воспроизвести до».";
+"audio.streaming.title" = "Потоковое аудио";
+"audio.dim-other-ayahs.title" = "Приглушать другие аяты";
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
+"audio.dim-other-ayahs.footer" = "Во время воспроизведения приглушает все аяты, кроме читаемого. Применяется сразу.";
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
+"audio.dim-other-ayahs.description" = "Во время воспроизведения приглушает все аяты, кроме читаемого.";
+"audio.playback.title" = "Воспроизведение аудио";
+"audio.playback.footer.page" = "Воспроизведение продолжается до конца текущей страницы. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio.playback.footer.quarter" = "Воспроизведение продолжается до конца текущей четверти хизба. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio.playback.footer.hizb" = "Воспроизведение продолжается до конца текущего хизба. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio.playback.footer.surah" = "Воспроизведение продолжается до конца текущей суры. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio.playback.footer.juz" = "Воспроизведение продолжается до конца текущего джуза. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio.playback.footer.quran" = "Воспроизведение продолжается до конца Корана. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
+"audio-manager.stream-hint" = "Чтобы слушать без скачивания, включите «Потоковое аудио» в разделе «Воспроизведение аудио».";
+"audio-manager.title" = "Аудио менеджер";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
+"audio.downloads.size-and-files" = "%1$@ · %2$@";
+"audio.delay.off" = "Выкл.";
+"audio.repeat-count" = "Количество повторов";
+"audio.verse-delay" = "Пауза после каждого аята";
+"audio.verse-delay.description" = "Выберите длительность паузы после каждого аята. При 1× пауза длится примерно столько же, сколько воспроизведение аята, чтобы вы успели повторить или выучить его перед продолжением.";
+"audio.repetition-delay" = "Пауза между повторами";
+"audio.repetition-delay.description" = "Определяет длительность паузы перед началом следующего повтора.";
+"audio.repetition-delay.1s" = "1 с";
+"audio.repetition-delay.2s" = "2 с";
+"audio.repetition-delay.3s" = "3 с";
+"audio.repetition-delay.5s" = "5 с";
+"audio.repetition-delay.10s" = "10 с";
 "audio.play" = "Воспроизвести";
 "audio.pause" = "Пауза";
 "audio.stop" = "Приостановить";
@@ -291,720 +215,423 @@
 "audio.range.to" = "До";
 "audio.repeat.each-verse" = "Вос-ти каждый аят:";
 "audio.repeat.verses-range" = "Вос-ти набор аятов:";
-// The repeat count that repeats until playback stops.
+/* The repeat count that repeats until playback stops. */
 "audio.repeat.loop" = "непрерывно";
-
-// MARK: - Bookmarks
-
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.no-data.title" = "Добавление закладок...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.no-data.text" = "Когда вы читаете Коран, нажмите на кнопку закладки, чтобы отметить текущую страницу.";
-
-// MARK: - Notes
-
-"notes.sync.no-data.title" = "Заметок пока нет";
-"notes.sync.no-data.text" = "Во время чтения нажмите и удерживайте аят, затем нажмите «Добавить заметку», чтобы написать первую заметку.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.title" = "Добавление выделений Аята...";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.text" = "Нажмите и удерживайте Аят. Вы можете расширить выбор, чтобы включить несколько Аятов, затем нажмите на кнопку закладки.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.title" = "Удалить выделение";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.body" = "Связанная заметка также будет удалена.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.title" = "Синхронизация iCloud";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.body" = "Приложение использует iCloud для синхронизации закладок и заметок на ваших устройствах. Вы можете отключить это в настройках iCloud вашего устройства.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.placeholder.text" = "Поиск по заметкам";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.title" = "Нет заметок, соответствующих \"%@\"";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.text" = "Попробуйте другое слово из сохранённой заметки или название суры.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.title" = "Выделения теперь в Закладках";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.text" = "В Заметках остаётся только то, что вы пишете. Выделенные аяты находятся на вкладке «Закладки», по цветам.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
-"notes.highlights.show" = "Показать выделения";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
-"notes.no-data.highlights.text" = "Ваши выделения находятся на вкладке «Закладки».";
-
-// MARK: - Ayah Menu
-
-"ayah.menu.copy" = "Скопировать";
-"ayah.menu.share" = "Поделиться…";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-juz" = "до конца Джуз'";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-surah" = "до конца Суры";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-page" = "до конца страницы";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quarter" = "до конца ¼ хизба";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-hizb" = "до конца хизба";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quran" = "до конца Корана";
-"ayah.menu.repeat" = "Повторение";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verse" = "выбранный стих";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verses" = "выбранные стихи";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight" = "Выделить";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight-select-color" = "выбрать цвет";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.add-note" = "Добавить заметку";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.edit-note" = "Редактировать заметку";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-note" = "Удалить заметку";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-highlight" = "Удалить выделение";
-
-// MARK: - Reading Selector
-
-// Selector UI
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.short" = "Выбрать";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.long" = "Установить как текущий Мусхаф";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.title" = "Выбрать Мусхаф";
-"reading.selector.group.uthmani" = "Усмани";
-"reading.selector.group.tajweed" = "Таджвид";
-"reading.selector.group.indopak" = "Индо-пакистанский";
-"reading.selector.badge.experimental" = "Экспериментальный";
-"reading.selector.badge.large-screen-optimized" = "Оптимизирован для больших экранов";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selection-description" = "Нажмите на Мусхаф для получения дополнительной информации.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.hafs" = "Мусхаф Хафс";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.604" = "604 страницы";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.lines.15" = "страница в 15 линий";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.supported" = "Перевод слово за словом";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.not-supported" = "Без перевода слово за словом";
-
-// Hafs 1405
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.title" = "Хафс, классическая Медина, 1405 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.description" = "Классический Мусхаф Хафс, выпущенный в Медине в 1405 Хиджри. Приложение долгое время предлагало эту версию.\nИз Королевского комплекса печати Корана Фахда.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.issue" = "Выпущен в 1405 Хиджри";
-
-// Hafs 1421
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.title" = "Хафс, Медина, 1421 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.description" = "Мусхаф Хафс, выпущенный в Медине в 1421 Хиджри. Из Королевского комплекса печати Корана Фахда.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.issue" = "Выпущен в 1421 Хиджри";
-
-// Hafs 1440
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.title" = "Хафс, Медина, 1440 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.description" = "Мусхаф Хафс, выпущенный в Медине в 1440 Хиджри. Из Королевского комплекса печати Корана Фахда.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.issue" = "Выпущен в 1440 Хиджри";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.title" = "Хафс, Таджвид";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.description" = "Мусхаф Хафс Таджвид. Аль-Куран Аль-Карим - Издание Дар аль-Марефа.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.title" = "Диагностика";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.details" = "Эти настройки используются разработчиком приложения специально для отладки и диагностических целей.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.share_app_logs" = "Поделиться журналами приложения";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs" = "Включить журналирование отладки";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs.details" = "Настройка вступит в силу при следующем перезапуске приложения.";
-"diagnostics.enable_debug_logs.always_on" = "В этой сборке журналирование отладки всегда включено.";
-
-
-// MARK: - What's new
-
-// Metadata: Translated by ChatGPT; human review required.
-"new.title" = "Что нового";
-// Metadata: Translated by ChatGPT; human review required.
-"new.action" = "Продолжить";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "Приложение «Коран» теперь носит общий символ семейства инструментов, созданных вокруг слова Аллаха. Ваши закладки, заметки и прогресс — там же, где вы их оставили.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "Выбрать другую иконку";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.title" = "Наша новая иконка уже здесь";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts" = "Новые мединские мусхафы";
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts.details" = "* Добавлены «Мединский мусхаф 1439» и «Мединский мусхаф 1441», оптимизированные для отображения во весь экран.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak" = "Индо-пакистанский — 15 строк";
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak.details" = "* Попробуйте новый 15-строчный индо-пакистанский вариант чтения в стиле насх.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls" = "Расширенные настройки аудио";
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls.details" = "Расширенные настройки аудио были переработаны и получили больше элементов управления — благодаря @OKKHALIL3.\n* Скорость воспроизведения от 0,25× до 2× — благодаря @OKKHALIL3.\n* Количество повторов от 1× до 100× и режим цикла — благодаря @OKKHALIL3.\n* Настраиваемые паузы между аятами и повторяемыми диапазонами — благодаря @abdorizak и @OKKHALIL3.\n* Потоковое воспроизведение без предварительной загрузки — благодаря @OKKHALIL3.\n* Встроенный выбор аята — благодаря @OKKHALIL3.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates" = "Поиск и редактирование заметок";
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates.details" = "* Ищите заметки по тексту или суре — благодаря @abdorizak.\n* Карточки заметок и редактор заметок были переработаны.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates" = "Главная и навигация";
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates.details" = "* В списки сур и джузов на главной добавлены сворачиваемые разделы джузов — благодаря @OKKHALIL3.\n* Навигация между страницами и аятами стала более последовательной.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update" = "Обновление перевода";
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update.details" = "* Исправлен русский перевод слова «мусхаф» — благодаря @pulatovpro.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "Выкл.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "Воспроизвести до";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ хизба";
-"audio.play-up-to.page" = "Страница";
-"audio.play-up-to.hizb" = "Хизб";
-"audio.play-up-to.juz" = "Джуз";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "Настроить";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "Любой вариант, кроме «Настроить», также меняет настройку «Воспроизвести до».";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.reciter" = "Чтец";
-"audio.playback-ayah-range" = "Диапазон аятов для воспроизведения";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.playback-speed" = "Скорость воспроизведения";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "Количество повторов";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "Пауза между повторами";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10 с";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1 с";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2 с";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3 с";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5 с";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "Определяет длительность паузы перед началом следующего повтора.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.streaming.title" = "Потоковое аудио";
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.title" = "Приглушать другие аяты";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.footer" = "Во время воспроизведения приглушает все аяты, кроме читаемого. Применяется сразу.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.description" = "Во время воспроизведения приглушает все аяты, кроме читаемого.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.title" = "Воспроизведение аудио";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.page" = "Воспроизведение продолжается до конца текущей страницы. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quarter" = "Воспроизведение продолжается до конца текущей четверти хизба. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.hizb" = "Воспроизведение продолжается до конца текущего хизба. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.surah" = "Воспроизведение продолжается до конца текущей суры. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.juz" = "Воспроизведение продолжается до конца текущего джуза. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quran" = "Воспроизведение продолжается до конца Корана. Без потокового воспроизведения эти аяты сначала скачиваются; потоковое воспроизведение экономит место, но требует подключения к интернету.";
-// Metadata: Translated by AI; human review required.
-"audio-manager.stream-hint" = "Чтобы слушать без скачивания, включите «Потоковое аудио» в разделе «Воспроизведение аудио».";
-"audio-manager.title" = "Аудио менеджер";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
-"audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay" = "Пауза после каждого аята";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay.description" = "Выберите длительность паузы после каждого аята. При 1× пауза длится примерно столько же, сколько воспроизведение аята, чтобы вы успели повторить или выучить его перед продолжением.";
-
-// Ayah menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "Заметки (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "Закладка чтения перемещена на %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "Новая";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "Закладки чтения вы перемещаете, а не добавляете новые. Чтобы сохранить аяты, добавьте их в коллекцию.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "Закладка чтения на %@ удалена";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "Закладка чтения сохранена на %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "Перемещайте её по мере чтения. У вас их три, по одной для каждого чтения.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "Выберите один аят";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "Закладка чтения";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.delete-all" = "Удалить все";
+"bookmarks.delete-all.confirmation" = "Вы уверены, что хотите удалить все закладки?";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "Добавить страницу в закладки";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "Удалить закладку страницы";
 "bookmarks.collections" = "Коллекции";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.add" = "Добавить коллекцию";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Вы уверены, что хотите убрать все выделения цвета «%@»?";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "Вы уверены, что хотите убрать все аяты из «%@»?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "Смахните закладку, чтобы удалить её.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "Аяты, выделенные во время чтения цветом %@, появятся здесь.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "Аяты, добавленные в закладки во время чтения, появятся здесь.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "Открывает этот аят в Коране.";
-"bookmarks.collections.ayahs.no-data.title" = "Закладки отсутствуют";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Выделения";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "В этой коллекции есть закладки. Вы уверены, что хотите удалить её?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "Удалить коллекцию?";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.favorites" = "Избранное";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.mine" = "Мои коллекции";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new" = "Новая коллекция...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new.placeholder" = "Название коллекции";
 "bookmarks.collections.name.empty" = "Название коллекции не может быть пустым.";
 "bookmarks.collections.name.too-long" = "Название коллекции не может быть длиннее %d символов.";
 "bookmarks.collections.name.duplicate" = "Коллекция «%@» уже существует.";
 "bookmarks.collections.name.reserved" = "«%@» — зарезервированное название.";
 "bookmarks.collections.read-only" = "Эту коллекцию нельзя переименовать или удалить.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "Создайте коллекцию, чтобы организовать аяты по теме, дуа или плану заучивания.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "Коллекций пока нет";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.rename" = "Переименовать";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "Удалить все";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "Вы уверены, что хотите удалить все закладки?";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "Добавить страницу в закладки";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "Удалить закладку страницы";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "Выбрано частично";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "Выбрано";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.collections.delete.confirmation.title" = "Удалить коллекцию?";
+"bookmarks.collections.delete.confirmation.message" = "В этой коллекции есть закладки. Вы уверены, что хотите удалить её?";
+"bookmarks.collections.no-data.title" = "Коллекций пока нет";
+"bookmarks.collections.no-data.text" = "Создайте коллекцию, чтобы организовать аяты по теме, дуа или плану заучивания.";
+"bookmarks.collections.ayahs.delete-hint" = "Смахните закладку, чтобы удалить её.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "Вы уверены, что хотите убрать все аяты из «%@»?";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Вы уверены, что хотите убрать все выделения цвета «%@»?";
+"bookmarks.collections.ayahs.open-hint" = "Открывает этот аят в Коране.";
+"bookmarks.collections.ayahs.no-data.title" = "Закладки отсутствуют";
+"bookmarks.collections.ayahs.no-data.text" = "Аяты, добавленные в закладки во время чтения, появятся здесь.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "Аяты, выделенные во время чтения цветом %@, появятся здесь.";
 "bookmarks.editor.collection.unselected" = "Не выбрано";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.editor.collection.mixed" = "Выбрано частично";
+"bookmarks.editor.collection.selected" = "Выбрано";
 "bookmarks.editor.error.highlight-unavailable" = "Цвета выделения ещё загружаются. Повторите попытку.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
+/* One-time intro at the top of the Save Ayah sheet that explains collections. */
 "bookmarks.editor.intro" = "Сохраняйте аяты в Избранное или в свои коллекции, например «Дуа» или «Повторение хифза». Цвета выделения тоже здесь.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.old-page-bookmarks" = "Старые закладки страниц";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.explanation" = "Сохранены из ваших закладок страниц. Теперь каждая страница — это её первый аят.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.title" = "Ваши закладки страниц здесь";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.text" = "Каждая страница, которую вы добавили в закладки в версии %@, теперь стала её первым аятом в разделе «Старые закладки страниц». Чтобы не терять место при чтении, используйте закладки для чтения.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.open" = "Открыть «Старые закладки страниц»";
-
-// Highlight colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "Синий";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "Зелёный";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "Оранжевый";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "Розовый";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "Фиолетовый";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "Красный";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "Бирюзовый";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "Жёлтый";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "Эта заметка будет удалена.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.sync.no-data.title" = "Заметок пока нет";
+"notes.sync.no-data.text" = "Во время чтения нажмите и удерживайте аят, затем нажмите «Добавить заметку», чтобы написать первую заметку.";
+"notes.no-data.title" = "Добавление выделений Аята...";
+"notes.no-data.text" = "Нажмите и удерживайте Аят. Вы можете расширить выбор, чтобы включить несколько Аятов, затем нажмите на кнопку закладки.";
+"notes.new" = "Новая заметка";
+"notes.delete.alert.title" = "Удалить выделение";
+"notes.delete.alert.body" = "Связанная заметка также будет удалена.";
 "notes.delete-note.alert.title" = "Удалить заметку";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.delete-note.alert.body" = "Эта заметка будет удалена.";
 "notes.editor.edited" = "Изменено %@";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Удалить заметку";
 "notes.editor.discard.title" = "Отказаться от изменений?";
 "notes.editor.discard.confirm" = "Отказаться";
 "notes.editor.discard.keep-editing" = "Продолжить редактирование";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.note-divider" = "ВАША ЗАМЕТКА";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "Заметка должна содержать не менее %d символов.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.icloud.alert.title" = "Синхронизация iCloud";
+"notes.icloud.alert.body" = "Приложение использует iCloud для синхронизации закладок и заметок на ваших устройствах. Вы можете отключить это в настройках iCloud вашего устройства.";
+"notes.search.placeholder.text" = "Поиск по заметкам";
+"notes.search.no-results.title" = "Нет заметок, соответствующих \"%@\"";
+"notes.search.no-results.text" = "Попробуйте другое слово из сохранённой заметки или название суры.";
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
+"notes.highlights-tip.title" = "Выделения теперь в Закладках";
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
+"notes.highlights-tip.text" = "В Заметках остаётся только то, что вы пишете. Выделенные аяты находятся на вкладке «Закладки», по цветам.";
+/* Opens the Bookmarks tab from the Notes card and empty state. */
+"notes.highlights.show" = "Показать выделения";
+/* Notes empty state line when the user has highlights. */
+"notes.no-data.highlights.text" = "Ваши выделения находятся на вкладке «Закладки».";
+"ayah.menu.copy" = "Скопировать";
+"ayah.menu.share" = "Поделиться…";
+"ayah.menu.play-end-juz" = "до конца Джуз'";
+"ayah.menu.play-end-surah" = "до конца Суры";
+"ayah.menu.play-end-page" = "до конца страницы";
+"ayah.menu.play-end-quarter" = "до конца ¼ хизба";
+"ayah.menu.play-end-hizb" = "до конца хизба";
+"ayah.menu.play-end-quran" = "до конца Корана";
+"ayah.menu.repeat" = "Повторение";
+"ayah.menu.selected-verse" = "выбранный стих";
+"ayah.menu.selected-verses" = "выбранные стихи";
+"ayah.menu.highlight" = "Выделить";
+"ayah.menu.highlight-select-color" = "выбрать цвет";
+"ayah.menu.add-note" = "Добавить заметку";
+"ayah.menu.edit-note" = "Редактировать заметку";
+"ayah.menu.notes-count" = "Заметки (%d)";
+"ayah.menu.delete-note" = "Удалить заметку";
+"ayah.menu.delete-highlight" = "Удалить выделение";
+"ayah.menu.reading-bookmark.title" = "Закладка чтения";
+"ayah.menu.reading-bookmark.single-ayah-only" = "Выберите один аят";
+"ayah.menu.reading-bookmark.saved" = "Закладка чтения сохранена на %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "Перемещайте её по мере чтения. У вас их три, по одной для каждого чтения.";
+"ayah.menu.reading-bookmark.moved-to" = "Закладка чтения перемещена на %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "Закладки чтения вы перемещаете, а не добавляете новые. Чтобы сохранить аяты, добавьте их в коллекцию.";
+"ayah.menu.reading-bookmark.removed" = "Закладка чтения на %@ удалена";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "Новая";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "Красный";
+"highlight.color.green" = "Зелёный";
+"highlight.color.blue" = "Синий";
+"highlight.color.yellow" = "Жёлтый";
+"highlight.color.purple" = "Фиолетовый";
+"highlight.color.pink" = "Розовый";
+"highlight.color.teal" = "Бирюзовый";
+"highlight.color.orange" = "Оранжевый";
+/* Selector UI */
+"reading.selector.selectMushaf.short" = "Выбрать";
+"reading.selector.selectMushaf.long" = "Установить как текущий Мусхаф";
+"reading.selector.title" = "Выбрать Мусхаф";
+"reading.selector.group.uthmani" = "Усмани";
+"reading.selector.group.tajweed" = "Таджвид";
+"reading.selector.group.indopak" = "Индо-пакистанский";
+"reading.selector.badge.experimental" = "Экспериментальный";
+"reading.selector.badge.large-screen-optimized" = "Оптимизирован для больших экранов";
+"reading.selector.selection-description" = "Нажмите на Мусхаф для получения дополнительной информации.";
+"reading.selector.property.hafs" = "Мусхаф Хафс";
+"reading.selector.property.pages.604" = "604 страницы";
+"reading.selector.property.pages.610" = "610 страниц";
+"reading.selector.property.lines.15" = "страница в 15 линий";
+"reading.selector.property.word-translation.supported" = "Перевод слово за словом";
+"reading.selector.property.word-translation.not-supported" = "Без перевода слово за словом";
+/* Hafs 1405 */
+"reading.hafs-1405.title" = "Хафс, классическая Медина, 1405 AH";
+"reading.hafs-1405.description" = "Классический Мусхаф Хафс, выпущенный в Медине в 1405 Хиджри. Приложение долгое время предлагало эту версию.\nИз Королевского комплекса печати Корана Фахда.";
+"reading.hafs-1405.issue" = "Выпущен в 1405 Хиджри";
+/* Hafs 1421 */
+"reading.hafs-1421.title" = "Хафс, Медина, 1421 AH";
+"reading.hafs-1421.description" = "Мусхаф Хафс, выпущенный в Медине в 1421 Хиджри. Из Королевского комплекса печати Корана Фахда.";
+"reading.hafs-1421.issue" = "Выпущен в 1421 Хиджри";
+/* Hafs 1440 */
+"reading.hafs-1440.title" = "Хафс, Медина, 1440 AH";
+"reading.hafs-1440.description" = "Мусхаф Хафс, выпущенный в Медине в 1440 Хиджри. Из Королевского комплекса печати Корана Фахда.";
+"reading.hafs-1440.issue" = "Выпущен в 1440 Хиджри";
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "Мединский мусхаф (1439)";
+"reading.hafs-1439.description" = "Мединский шрифт 1439 года из Комплекса имени короля Фахда по печати Корана. Оптимизирован для больших экранов.";
+"reading.hafs-1439.issue" = "Издано в 1439 году хиджры";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "Мединский мусхаф (1441)";
+"reading.hafs-1441.description" = "Мединский мусхаф 1441 года из Комплекса имени короля Фахда по печати Корана. Оптимизирован для больших экранов.";
+"reading.hafs-1441.issue" = "Издано в 1441 году хиджры";
+/* Hafs Tajweed */
+"reading.tajweed.title" = "Хафс, Таджвид";
+"reading.tajweed.description" = "Мусхаф Хафс Таджвид. Аль-Куран Аль-Карим - Издание Дар аль-Марефа.";
+/* Hafs IndoPak */
+"reading.indopak.title" = "Индо-пакистанский — 15 строк";
+"reading.indopak.description" = "Мусхаф Хафс в индо-пакистанском стиле насх, широко используемый в Южной Азии. Изображения страниц взяты из Комплекса имени короля Фахда по печати Корана.";
+"diagnostics.title" = "Диагностика";
+"diagnostics.details" = "Эти настройки используются разработчиком приложения специально для отладки и диагностических целей.";
+"diagnostics.share_app_logs" = "Поделиться журналами приложения";
+"diagnostics.enable_debug_logs" = "Включить журналирование отладки";
+"diagnostics.enable_debug_logs.details" = "Настройка вступит в силу при следующем перезапуске приложения.";
+"diagnostics.enable_debug_logs.always_on" = "В этой сборке журналирование отладки всегда включено.";
+"new.title" = "Что нового";
+"new.action" = "Продолжить";
+/* New app icon */
+"new.app_icon.title" = "Наша новая иконка уже здесь";
+"new.app_icon.body" = "Приложение «Коран» теперь носит общий символ семейства инструментов, созданных вокруг слова Аллаха. Ваши закладки, заметки и прогресс — там же, где вы их оставили.";
+"new.app_icon.choose_another" = "Выбрать другую иконку";
+/* Reading layouts */
+"new.reading_layouts" = "Новые мединские мусхафы";
+"new.reading_layouts.details" = "* Добавлены «Мединский мусхаф 1439» и «Мединский мусхаф 1441», оптимизированные для отображения во весь экран.";
+/* Experimental IndoPak */
+"new.experimental_indopak" = "Индо-пакистанский — 15 строк";
+"new.experimental_indopak.details" = "* Попробуйте новый 15-строчный индо-пакистанский вариант чтения в стиле насх.";
+/* Audio controls */
+"new.audio_controls" = "Расширенные настройки аудио";
+"new.audio_controls.details" = "Расширенные настройки аудио были переработаны и получили больше элементов управления — благодаря @OKKHALIL3.\n* Скорость воспроизведения от 0,25× до 2× — благодаря @OKKHALIL3.\n* Количество повторов от 1× до 100× и режим цикла — благодаря @OKKHALIL3.\n* Настраиваемые паузы между аятами и повторяемыми диапазонами — благодаря @abdorizak и @OKKHALIL3.\n* Потоковое воспроизведение без предварительной загрузки — благодаря @OKKHALIL3.\n* Встроенный выбор аята — благодаря @OKKHALIL3.";
+/* Notes */
+"new.notes_updates" = "Поиск и редактирование заметок";
+"new.notes_updates.details" = "* Ищите заметки по тексту или суре — благодаря @abdorizak.\n* Карточки заметок и редактор заметок были переработаны.";
+/* Navigation */
+"new.navigation_updates" = "Главная и навигация";
+"new.navigation_updates.details" = "* В списки сур и джузов на главной добавлены сворачиваемые разделы джузов — благодаря @OKKHALIL3.\n* Навигация между страницами и аятами стала более последовательной.";
+/* Translation */
+"new.translation_update" = "Обновление перевода";
+"new.translation_update.details" = "* Исправлен русский перевод слова «мусхаф» — благодаря @pulatovpro.";
+"bookmarks.old-page-bookmarks" = "Старые закладки страниц";
+/* Header of the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.explanation" = "Сохранены из ваших закладок страниц. Теперь каждая страница — это её первый аят.";
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
+"bookmarks.old-page-bookmarks-tip.title" = "Ваши закладки страниц здесь";
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
+"bookmarks.old-page-bookmarks-tip.text" = "Каждая страница, которую вы добавили в закладки в версии %@, теперь стала её первым аятом в разделе «Старые закладки страниц». Чтобы не терять место при чтении, используйте закладки для чтения.";
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.open" = "Открыть «Старые закладки страниц»";
 "notes.minimum-length.alert.title" = "Заметка слишком короткая";
+"notes.minimum-length.alert.body" = "Заметка должна содержать не менее %d символов.";
 "notes.maximum-length.alert.title" = "Заметка слишком длинная";
 "notes.maximum-length.alert.body" = "Заметка не может быть длиннее %d символов.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "Новая заметка";
-
-// Reading selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "Мединский шрифт 1439 года из Комплекса имени короля Фахда по печати Корана. Оптимизирован для больших экранов.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "Издано в 1439 году хиджры";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "Мединский мусхаф (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "Мединский мусхаф 1441 года из Комплекса имени короля Фахда по печати Корана. Оптимизирован для больших экранов.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "Издано в 1441 году хиджры";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "Мединский мусхаф (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "Мусхаф Хафс в индо-пакистанском стиле насх, широко используемый в Южной Азии. Изображения страниц взяты из Комплекса имени короля Фахда по печати Корана.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "Индо-пакистанский — 15 строк";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 страниц";
-
-// Quran.com account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "Синхронизировать заметки к аятам";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "Синхронизировать пользовательские коллекции";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "Управление аккаунтом";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "Выполнен вход";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "Выйти";
-"setting.quran_account.sign_out.confirmation.title" = "Выйти из Quran.com?";
-"setting.quran_account.sign_out.confirmation.message" = "Всё синхронизировано с Quran.com. Ваши закладки, коллекции и заметки будут удалены с этого устройства и восстановятся при следующем входе.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "Синхронизировать закладки на всех устройствах";
-
-// Translation text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "Сноска №%d";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "аят %@";
 "audio.summary.range" = "диапазон %@";
 "audio.options" = "Настройки аудио";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Продолжить чтение";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Collections heading for saved reading positions. */
 "bookmarks.reading.title" = "Закладки для чтения";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Показать меньше";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Используйте по одной для каждого чтения, например для хатма или заучивания.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Сохраняйте место в чтении — до трёх одновременно";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Рекомендуется для первого чтения";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Сохранено здесь";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Ещё не установлена";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "на %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
 "bookmarks.reading.move-here" = "Переместить сюда";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Поставить здесь";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Название закладки %@";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Открыть";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Выбрать закладку чтения";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Развёрнуто";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Свёрнуто";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Свернуть раздел";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Развернуть раздел";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Недавние страницы (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Обратный порядок";
-// Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title.
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
 "home.suras" = "Суры";
-// Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title.
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
 "home.juzs" = "Джузы";
-
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Аккаунт и синхронизация";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Синхронизировано %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "только что";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Ещё не синхронизировано";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Синхронизация…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Не удалось синхронизировать";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Скоро повторная попытка";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Закладки, коллекции, заметки и прогресс чтения";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "Нет подключения";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com не принял ваш вход";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com недоступен";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com не принял изменения";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Что-то пошло не так";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Синхронизировать";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Синхронизация";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Повторить";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Не синхронизируется · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Они останутся на этом устройстве, пока вы их не исправите. Всё остальное продолжает синхронизироваться.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Заметка к %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Коллекция «%@»";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Закладка на %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Закладка для чтения «%@»";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Прогресс чтения";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Удалённая заметка";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Удалённая коллекция";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Удалённая закладка";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Слишком коротко для Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Слишком длинно для Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com не распознаёт эти аяты.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com не распознаёт это место.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com резервирует это название для своего списка.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com не разрешает изменять эту коллекцию.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com не принял это изменение.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com не принял эту заметку.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com не принял эту коллекцию.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com не принял эту закладку.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "Ожидает синхронизации своей коллекции.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "Ожидает синхронизации другого элемента.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Ожидает первой синхронизации с Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Недавние синхронизации";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "Синхронизаций пока нет";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Здесь появляется каждая синхронизация с Quran.com.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Синхронизировать";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Изменение на этом устройстве";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Возврат в приложение";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Каждые %@ минут";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "Запуск приложения";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Вход";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Отправка приостановлена";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Остановлена";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "Всё актуально";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Синхронизировано";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Всё остальное синхронизировано %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Закладки, заметки и не только · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Закладки, заметки и не только";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Закладки и заметки остаются на этом устройстве · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Закладки и заметки остаются на этом устройстве";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Посмотреть, что не синхронизируется";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "История синхронизации";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "Последние %@ синхронизаций на этом устройстве.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Показать все (%@)";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "Вся история";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Изменения, которые ещё не синхронизированы с Quran.com, будут потеряны, если вы выйдете.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "Если вы выйдете, всё несинхронизированное будет потеряно.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Просмотреть";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Изменить";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "с %1$@ по %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Аяты с %1$@ по %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Заметка сохранена";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Коллекция создана";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Войдите, чтобы видеть её на Quran.com и на всех ваших устройствах.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Войти";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
 "new.sync_reveal.chip" = "Переход с iCloud на Quran ID";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Ваш Коран — всегда на связи";
-// What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Ваше место чтения на каждом устройстве";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
 "new.sync_reveal.every_device.subtitle" = "Смотрите закладки, заметки и прогресс чтения на iPhone, iPad и Quran.com";
-// What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "От чтения к пониманию";
-// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
 "new.sync_reveal.go_deeper.subtitle" = "Откройте тот же аят на Quran.com, чтобы прочитать тафсир, размышления, уроки и многое другое";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Не сейчас";
-// What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.iphone" = "Без входа ваши данные останутся только на этом iPhone";
-// What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.ipad" = "Без входа ваши данные останутся только на этом iPad";
-// What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.mac" = "Без входа ваши данные останутся только на этом Mac";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Войти через Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Берите свой Коран с собой, куда бы вы ни отправились";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Синхронизируйте свой путь в приложении Коран, на Quran.com и в других подключённых приложениях.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
 "quran_id.footnote" = "Бесплатный аккаунт от Quran Foundation — некоммерческой организации, стоящей за Quran.com";

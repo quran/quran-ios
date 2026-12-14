@@ -1,26 +1,16 @@
-/*
-  Quran iOS app localization. Suras.strings and Readers.strings are imported from the Android repo.
- */
-
-
-// MARK: - General
-
 "button.close" = "Close";
 "button.delete" = "Delete";
-// VoiceOver label for an overflow (…) button that opens more options.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "More";
 "button.cancel" = "Cancel";
 "button.ok" = "OK";
 "button.remove" = "Remove";
 "button.retry" = "Retry";
 "button.undo" = "Undo";
-// VoiceOver label or value while something loads.
+/* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Loading…";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
 "error.dialog.title" = "Error";
 "error.message.connection_lost" = "Internet connection is lost. Move to a location where more stable connection is available, or wait until the connection returns to be stable.";
 "error.message.international_roaming_off" = "International roaming is not allowed. Change the international roaming setting, or turn on Wi-Fi.";
@@ -29,47 +19,43 @@
 "error.message.no_disk_space" = "No available disk space to save the downloads.";
 "error.storage-full.title" = "Not Enough Storage";
 "error.storage-full.message" = "Quran can’t open your bookmarks and notes because your device is out of storage. Free up some space, then try again.";
-
-// MARK: - Quran
-
 "ayah" = "Ayah";
 "surah" = "Surah";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "Quran";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Page %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Hizb %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Ayah %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "Pages %1$@–%2$@, Juz' %3$@";
-// The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
 "quran.page.description" = "Page %1$@, Juz' %2$@";
-// A juz reference: %1$@ is the localized juz number, such as "Juz' 3".
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
 "quran.juz.name" = "Juz' %1$@";
-// A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah".
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
 "quran.sura.title" = "Surah %1$@";
-// A surah revealed in Makkah, in the Home surah list.
+/* A surah revealed in Makkah, in the Home surah list. */
 "quran.sura.makki" = "Makki";
-// A surah revealed in Madinah, in the Home surah list.
+/* A surah revealed in Madinah, in the Home surah list. */
 "quran.sura.madani" = "Madani";
-// The fraction in a quarter reference, such as "¼ Hizb 3".
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
 "quran.quarter.one-quarter" = "¼";
-// The fraction in a quarter reference, such as "½ Hizb 3".
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
 "quran.quarter.half" = "½";
-// The fraction in a quarter reference, such as "¾ Hizb 3".
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
 "quran.quarter.three-quarters" = "¾";
-
-// IndoPak sura names
+/* IndoPak sura names */
 "quran.sura-name.indopak.17" = "Banī Isrā’īl";
 "quran.sura-name.indopak.40" = "Al-Mu’min";
 "quran.sura-name.indopak.41" = "Ḥā-Mīm al-Sajdah";
@@ -80,46 +66,37 @@
 "quran.sura-name-translation.indopak.41" = "Ḥā-Mīm The Prostration";
 "quran.sura-name-translation.indopak.76" = "The Time";
 "quran.sura-name-translation.indopak.111" = "The Flame";
-
-// MARK: - Translation
-
 "translation.text-type.translation" = "Translation";
 "translation.text-type.transliteration" = "Transliteration";
 "translation.selectedTranslations" = "Selected";
 "translation.downloadedTranslations" = "Downloaded";
-// Title of the translations screen and its Settings row.
+/* Title of the translations screen and its Settings row. */
 "translation.list.title" = "Translations";
 "translation.translator" = "Translator: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
 "translation.text.see-referenced-verse" = "See ayah %d.";
 "translation.text.read-more" = "Read more";
-// VoiceOver label for the button that shows the next ayah's translation.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Next ayah";
-// VoiceOver label for the button that shows the previous ayah's translation.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Previous ayah";
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "Footnote #%d";
 "error.translation.text-retrieval" = "Oops! Something went wrong. We couldn't retrieve the translation.";
 "error.translation.text-not-available" = "No translation available for this Ayah.";
-
-// MARK: - Search
-
 "search.recents.title" = "Recent searches";
 "search.popular.title" = "Try searching with";
 "search.placeholder.text" = "Surah, verse, translation, tafseer, and numbers";
 "search.result.count" = "%@ (%d)";
-// Search with no results: %@ is the search term.
+/* Search with no results: %@ is the search term. */
 "search.no-results" = "No results found for \"%@\"";
-
-// MARK: - Settings
-
 "setting.write_review" = "Write an app store review...";
 "setting.contact_us" = "Contact Us";
 "setting.donate" = "Donate";
 "setting.share_app" = "Share the app...";
-// Settings row that opens the Quran.com privacy policy.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Privacy Policy";
 "setting.app_version" = "App Version";
 "setting.quran_account.signed_in" = "Signed in";
@@ -130,9 +107,6 @@
 "setting.quran_account.sync_devices" = "Sync your bookmarks across all devices";
 "setting.quran_account.custom_collections" = "Keep your custom collections in sync";
 "setting.quran_account.attach_notes" = "Keep your verse notes in sync";
-
-// MARK: - Quran Menu
-
 "menu.arabic" = "Arabic";
 "menu.translation" = "Translation/Tafseer";
 "menu.select_translation" = "Select translations/tafseer";
@@ -155,29 +129,23 @@
 "menu.rotate_to_portrait" = "Rotate to portrait";
 "menu.rotate_to_landscape" = "Rotate to landscape";
 "menu.theme_settings" = "Themes & Settings";
-
-// MARK: - Theme
-
 "theme.light" = "Light";
 "theme.dark" = "Dark";
 "theme.match_device" = "Match Device";
 "theme.auto.message" = "Quran app will adhere to your iPhone's appearance setting";
 "theme.appearance" = "Appearance";
-// Heading for the reading theme choices.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Themes";
-// Reading theme with a light gray, paper-like background.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Paper";
-// Reading theme with the original white (or black) background.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Original";
-// Reading theme with a muted dark gray background.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Quiet";
-// Reading theme with a warm sepia background.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Calm";
-// Reading theme with a soft cream background.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Focus";
-
-// MARK: - App Icon
-
 "app_icon.title" = "App Icon";
 "app_icon.default" = "Default";
 "app_icon.section.signature" = "Signature";
@@ -192,42 +160,27 @@
 "app_icon.name.orange" = "Orange";
 "app_icon.name.green" = "Green";
 "app_icon.name.graphite" = "Graphite";
-
-// MARK: - Tabs
-
 "tab.notes" = "Notes";
 "tab.bookmarks" = "Bookmarks";
 "tab.search" = "Search";
 "tab.settings" = "Settings";
-
-// MARK: - Update
-
 "update.filesystem.title" = "Upgrading databases...";
 "downloading_title" = "Downloading…";
-
-// MARK: - Reciters
-
 "reciters.title" = "Select the reciter to listen to";
 "reciters.recent" = "Recent";
 "reciters.downloaded" = "Downloaded";
 "reciters.all" = "All";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "All (%@)";
-
-// MARK: - Audio
-
 "audio.playing.action.modify" = "Modify";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Playing %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Downloading audio for %@";
-
 "audio.playing-verses.label" = "Playing Verses";
 "audio.adjust-end-verse-to-the-end.label" = "Adjust end verse to the end of the";
-
 "audio.select-start-verse" = "Select Starting Verse";
 "audio.select-end-verse" = "Select Ending Verse";
-
 "audio.reciter" = "Reciter";
 "audio.playback-ayah-range" = "Playback ayah range";
 "audio.playback-speed" = "Playback Speed";
@@ -238,12 +191,11 @@
 "audio.play-up-to.juz" = "Juz'";
 "audio.end-at.custom" = "Custom";
 "audio.end-at.description" = "Choosing an option other than Custom also updates your Play up to setting.";
-
 "audio.streaming.title" = "Stream Audio";
 "audio.dim-other-ayahs.title" = "Dim Other Ayahs";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
 "audio.dim-other-ayahs.footer" = "While audio plays, dims every ayah except the one being recited. Applies right away.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
 "audio.dim-other-ayahs.description" = "While audio plays, dims every ayah except the one being recited.";
 "audio.playback.title" = "Audio Playback";
 "audio.playback.footer.page" = "Playback continues to the end of the current Page. With streaming off, those verses download first; streaming saves space but needs an internet connection.";
@@ -254,9 +206,8 @@
 "audio.playback.footer.quran" = "Playback continues to the end of the Quran. With streaming off, those verses download first; streaming saves space but needs an internet connection.";
 "audio-manager.stream-hint" = "To play without downloading, turn on Stream Audio in Audio Playback.";
 "audio-manager.title" = "Audio Manager";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
-
 "audio.delay.off" = "Off";
 "audio.repeat-count" = "Repeat Count";
 "audio.verse-delay" = "Pause After Each Verse";
@@ -275,20 +226,16 @@
 "audio.range.to" = "To";
 "audio.repeat.each-verse" = "Play each verse:";
 "audio.repeat.verses-range" = "Play set of verses:";
-// The repeat count that repeats until playback stops.
+/* The repeat count that repeats until playback stops. */
 "audio.repeat.loop" = "loop";
-
-// MARK: - Bookmarks
-
 "bookmarks.no-data.title" = "Adding Bookmarks...";
 "bookmarks.no-data.text" = "When you're reading the Quran, tap the Bookmark button to mark the current page.";
 "bookmarks.delete-all" = "Delete All";
 "bookmarks.delete-all.confirmation" = "Are you sure you want to delete all bookmarks?";
-// VoiceOver label for the reader's button that bookmarks the current page.
+/* VoiceOver label for the reader's button that bookmarks the current page. */
 "bookmarks.page.add" = "Bookmark page";
-// VoiceOver label for the reader's button that removes the current page bookmark.
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
 "bookmarks.page.remove" = "Remove page bookmark";
-
 "bookmarks.collections" = "Collections";
 "bookmarks.collections.add" = "Add Collection";
 "bookmarks.highlights" = "Highlights";
@@ -307,9 +254,9 @@
 "bookmarks.collections.no-data.title" = "No collections yet";
 "bookmarks.collections.no-data.text" = "Create a collection to organize ayahs by theme, dua, or memorization plan.";
 "bookmarks.collections.ayahs.delete-hint" = "Swipe a bookmark to delete it.";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Are you sure you want to remove all ayahs from “%@”?";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Are you sure you want to remove all “%@” highlights?";
 "bookmarks.collections.ayahs.open-hint" = "Opens this ayah in the Quran.";
 "bookmarks.collections.ayahs.no-data.title" = "No Bookmarks";
@@ -319,14 +266,10 @@
 "bookmarks.editor.collection.mixed" = "Partially selected";
 "bookmarks.editor.collection.selected" = "Selected";
 "bookmarks.editor.error.highlight-unavailable" = "Highlight colors are still loading. Please try again.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
+/* One-time intro at the top of the Save Ayah sheet that explains collections. */
 "bookmarks.editor.intro" = "Save ayahs to Favorites or your own collections, like Duas or Hifz review. Highlight colors are here too.";
-
-// MARK: - Notes
-
 "notes.sync.no-data.title" = "No notes yet";
 "notes.sync.no-data.text" = "Tap and hold an ayah while reading, then tap Add Note to write your first note.";
-
 "notes.no-data.title" = "Adding Ayah Highlights...";
 "notes.no-data.text" = "Tap and hold on an Ayah. You can extend the selection to include multiple Ayat, then tap the Bookmark button.";
 "notes.new" = "New Note";
@@ -345,17 +288,14 @@
 "notes.search.placeholder.text" = "Search your notes";
 "notes.search.no-results.title" = "No notes match \"%@\"";
 "notes.search.no-results.text" = "Try a different word from a note you saved or a sura name.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
 "notes.highlights-tip.title" = "Highlights now live in Bookmarks";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
 "notes.highlights-tip.text" = "Notes keeps only what you write. Your highlighted ayahs are in the Bookmarks tab, by color.";
-// Opens the Bookmarks tab from the Notes card and empty state.
+/* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Show Highlights";
-// Notes empty state line when the user has highlights.
+/* Notes empty state line when the user has highlights. */
 "notes.no-data.highlights.text" = "Your highlights are in the Bookmarks tab.";
-
-// MARK: - Ayah Menu
-
 "ayah.menu.copy" = "Copy";
 "ayah.menu.share" = "Share...";
 "ayah.menu.play-end-juz" = "to the end of Juz'";
@@ -383,13 +323,10 @@
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Reading bookmarks move rather than add up. To keep ayahs, save them to a collection.";
 "ayah.menu.reading-bookmark.removed" = "Reading bookmark removed from %@";
-// Badge on the ayah menu's Reading Bookmark row.
+/* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "New";
 /* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// MARK: - Highlights
-
 "highlight.color.red" = "Red";
 "highlight.color.green" = "Green";
 "highlight.color.blue" = "Blue";
@@ -398,10 +335,7 @@
 "highlight.color.pink" = "Pink";
 "highlight.color.teal" = "Teal";
 "highlight.color.orange" = "Orange";
-
-// MARK: - Reading Selector
-
-// Selector UI
+/* Selector UI */
 "reading.selector.selectMushaf.short" = "Select";
 "reading.selector.selectMushaf.long" = "Set as current Mushaf";
 "reading.selector.title" = "Choose Mushaf";
@@ -417,330 +351,298 @@
 "reading.selector.property.lines.15" = "15-line page";
 "reading.selector.property.word-translation.supported" = "Word-by-word translation";
 "reading.selector.property.word-translation.not-supported" = "No Word-by-word translation";
-
-// Hafs 1405
+/* Hafs 1405 */
 "reading.hafs-1405.title" = "Hafs, classic Medina, 1405 AH";
 "reading.hafs-1405.description" = "The classic hafs Mushaf issued in Madina in 1405 Hijri. The app used to offer this version for a long time.\nFrom the King Fahd Quran Printing Complex.";
 "reading.hafs-1405.issue" = "Issued in 1405 Hijri";
-
-// Hafs 1421
+/* Hafs 1421 */
 "reading.hafs-1421.title" = "Hafs, Medina, 1421 AH";
 "reading.hafs-1421.description" = "The hafs Mushaf issued in Medina in 1421 Hijri. From the King Fahd Quran Printing Complex.";
 "reading.hafs-1421.issue" = "Issued in 1421 Hijri";
-
-// Hafs 1440
+/* Hafs 1440 */
 "reading.hafs-1440.title" = "Hafs, Medina, 1440 AH";
 "reading.hafs-1440.description" = "The hafs Mushaf issued in Medina in 1440 Hijri. From the King Fahd Quran Printing Complex.";
 "reading.hafs-1440.issue" = "Issued in 1440 Hijri";
-
-// Hafs 1439
+/* Hafs 1439 */
 "reading.hafs-1439.title" = "Madani Mushaf (1439)";
 "reading.hafs-1439.description" = "The 1439 Madani script from the King Fahd Quran Printing Complex. Optimized for larger screens.";
 "reading.hafs-1439.issue" = "Issued in 1439 Hijri";
-
-// Hafs 1441
+/* Hafs 1441 */
 "reading.hafs-1441.title" = "Madani Mushaf (1441)";
 "reading.hafs-1441.description" = "The 1441 Madani Mushaf from the King Fahd Quran Printing Complex. Optimized for larger screens.";
 "reading.hafs-1441.issue" = "Issued in 1441 Hijri";
-
-// Hafs Tajweed
+/* Hafs Tajweed */
 "reading.tajweed.title" = "Hafs, Tajweed";
 "reading.tajweed.description" = "The tajweed hafs Mushaf. Al-Quran Al-Kareem - Dar al-Marefa Edition.";
-
-// Hafs IndoPak
+/* Hafs IndoPak */
 "reading.indopak.title" = "IndoPak 15-Line";
 "reading.indopak.description" = "A Hafs Mushaf in the IndoPak Naskh style, commonly used across South Asia. Page images are from the King Fahd Quran Printing Complex.";
-
-// MARK: - Diagnostics
-
 "diagnostics.title" = "Diagnostics";
 "diagnostics.details" = "These settings are utilized by the app developer specifically for debugging and diagnostic purposes.";
-
 "diagnostics.share_app_logs" = "Share app logs";
 "diagnostics.enable_debug_logs" = "Enable debug logging";
 "diagnostics.enable_debug_logs.details" = "The setting will take effect upon the next restart of the app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug logging is always on in this build.";
-
-
-// MARK: - What's new
-
 "new.title" = "What's new";
 "new.action" = "Continue";
-
-// New app icon
+/* New app icon */
 "new.app_icon.title" = "Our new icon is here";
 "new.app_icon.body" = "Quran now carries the shared mark of a family of tools built around Allah’s word. Your bookmarks, notes, and progress are right where you left them.";
 "new.app_icon.choose_another" = "Choose Another Icon";
-
-// Reading layouts
+/* Reading layouts */
 "new.reading_layouts" = "New Madani Mushafs";
 "new.reading_layouts.details" = "* Added Madani Mushaf 1439 and 1441, optimized to fill the entire screen.";
-
-// Experimental IndoPak
+/* Experimental IndoPak */
 "new.experimental_indopak" = "IndoPak 15-Line";
 "new.experimental_indopak.details" = "* Try the new IndoPak 15-line reading layout in the Naskh style.";
-
-// Audio controls
+/* Audio controls */
 "new.audio_controls" = "Advanced Audio Options";
 "new.audio_controls.details" = "Redesigned Advanced Audio Options and added more controls - thanks to @OKKHALIL3.\n* Playback speeds from 0.25× to 2× - thanks to @OKKHALIL3.\n* Repeat counts from 1× to 100×, plus a loop option - thanks to @OKKHALIL3.\n* Configurable pauses between ayahs and repeated ranges - thanks to @abdorizak and @OKKHALIL3.\n* Stream audio instead of downloading it first - thanks to @OKKHALIL3.\n* Inline ayah picker - thanks to @OKKHALIL3.";
-
-// Notes
+/* Notes */
 "new.notes_updates" = "Notes Search & Editing";
 "new.notes_updates.details" = "* Search notes by their text or surah - thanks to @abdorizak.\n* Redesigned note cards and the note editor.";
-
-// Navigation
+/* Navigation */
 "new.navigation_updates" = "Home & Navigation";
 "new.navigation_updates.details" = "* Added collapsible Juz sections to the Home surah and Juz lists - thanks to @OKKHALIL3.\n* Made page and ayah navigation more consistent.";
-
-// Translation
+/* Translation */
 "new.translation_update" = "Translation Update";
 "new.translation_update.details" = "* Corrected the Russian translation of “mushaf” - thanks to @pulatovpro.";
-
 "bookmarks.old-page-bookmarks" = "Old Page Bookmarks";
-// Header of the Old Page Bookmarks collection.
+/* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Saved from your page bookmarks. Each page is now its first ayah.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
 "bookmarks.old-page-bookmarks-tip.title" = "Your page bookmarks are here";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
 "bookmarks.old-page-bookmarks-tip.text" = "Each page you bookmarked in %@ is now its first ayah, in Old Page Bookmarks. To keep your place while reading, use reading bookmarks.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Open Old Page Bookmarks";
-
 "notes.minimum-length.alert.title" = "Note is too short";
 "notes.minimum-length.alert.body" = "Notes must be at least %d characters.";
 "notes.maximum-length.alert.title" = "Note is too long";
 "notes.maximum-length.alert.body" = "Notes can't be longer than %d characters.";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "verse %@";
 "audio.summary.range" = "range %@";
 "audio.options" = "Audio Options";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Continue reading";
-// Collections heading for saved reading positions.
+/* Collections heading for saved reading positions. */
 "bookmarks.reading.title" = "Reading bookmarks";
-// Button that collapses the additional reading bookmarks.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Show less";
-// Reading bookmarks menu explanation below its title.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Use one for each reading, like your khatmah or memorization.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Keep your place in up to three readings";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Suggested for your first reading";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Saved here";
-// Reading bookmark row subtitle when the bookmark has no position.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Not placed yet";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "at %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
+/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
 "bookmarks.reading.move-here" = "Move here";
-// Button that places an unplaced reading bookmark at the current ayah or page.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Set here";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@ bookmark name";
-// Long-press menu action that opens the Quran at a reading bookmark.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Open";
-// VoiceOver label for the reader's reading bookmarks button.
+/* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Choose reading bookmark";
-// VoiceOver state when the additional reading bookmarks are visible.
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Expanded";
-// VoiceOver state when the additional reading bookmarks are hidden.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Collapsed";
-// VoiceOver hint for an expanded collapsible section header.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Collapse section";
-// VoiceOver hint for a collapsed collapsible section header.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Expand section";
-// Recent pages heading with a localized page count.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Recent pages (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Reverse order";
-// Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title.
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
 "home.suras" = "Surahs";
-// Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title.
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
 "home.juzs" = "Juz'";
-
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Account & Sync";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Synced %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "just now";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Not synced yet";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Syncing…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Couldn't sync";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Retrying soon";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Bookmarks, collections, notes and reading progress";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "No connection";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com didn't accept your sign-in";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com isn't available";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com didn't accept the changes";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Something went wrong";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Sync now";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Syncing";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Try again";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Not syncing · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "These stay on this device until you fix them. Everything else keeps syncing.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Note on %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Collection “%@”";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Bookmark on %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Reading bookmark “%@”";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Reading progress";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Deleted note";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Deleted collection";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Deleted bookmark";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Too short for Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Too long for Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com doesn't recognize these verses.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com doesn't recognize this location.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com keeps this name for its own list.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com doesn't allow changes to this collection.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com didn't accept this change.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com didn't accept this note.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com didn't accept this collection.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com didn't accept this bookmark.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "Waiting for its collection to sync.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "Waiting for another item to sync.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Waiting for the first sync with Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Recent syncs";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "No syncs yet";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Each sync with Quran.com shows here.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Sync now";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Change on this device";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Return to the app";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Every %@ minutes";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "App start";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Sign-in";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Sending paused";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Stopped";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "Up to date";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Synced";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Everything else synced %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Bookmarks, notes and more · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Bookmarks, notes and more";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Bookmarks and notes stay on this device · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Bookmarks and notes stay on this device";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Review what isn't syncing";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "Sync activity";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "The last %@ syncs on this device.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Show all %@";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "See all activity";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Changes that haven't synced to Quran.com yet will be lost if you sign out.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "If you sign out, anything that hasn't synced will be lost.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Review";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Edit";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "%1$@ to %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Ayahs %1$@ to %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Note saved";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Collection created";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Sign in to see it on Quran.com and all your devices.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Sign In";
-// What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
 "new.sync_reveal.chip" = "Moving from iCloud to Quran ID";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Your Quran, Connected";
-// What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Your place on every device";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
 "new.sync_reveal.every_device.subtitle" = "See your bookmarks, notes and reading progress on iPhone, iPad and Quran.com";
-// What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it.
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "From reading to understanding";
-// What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English.
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
 "new.sync_reveal.go_deeper.subtitle" = "Open the same ayah on Quran.com to read its tafsir, reflections, lessons and more";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Not Now";
-// What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.iphone" = "Without signing in, your info stays only on this iPhone";
-// What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.ipad" = "Without signing in, your info stays only on this iPad";
-// What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device.
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
 "new.sync_reveal.footnote.mac" = "Without signing in, your info stays only on this Mac";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Sign in with Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Take your Quran everywhere you go";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Sync your journey across the Quran app, Quran.com, and other connected apps.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
 "quran_id.footnote" = "A free account from Quran Foundation, the non-profit behind Quran.com";

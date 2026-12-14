@@ -56,6 +56,7 @@ final class LocalizationCatalogTests: XCTestCase {
                     )
                     let englishTokens = formatTokens(in: englishRules["other", default: ""])
                     for (category, form) in localizedRules where !category.hasPrefix("NSString") {
+                        XCTAssertFalse(form.isEmpty, "\(localization) \(key) \(variable) \(category) is empty")
                         let tokens = formatTokens(in: form)
                         // Other forms may spell out the number, such as "One verse", but never add a placeholder.
                         if category == "other" {
@@ -210,29 +211,35 @@ final class LocalizationCatalogTests: XCTestCase {
     }
 
     private func formatTokens(in value: String) -> [String] {
-        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?([@d])"#)
+        // Any conversion, so a translation can't add one English lacks.
+        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?((?:hh|h|ll|l|q|z|t|j)?[A-Za-z@])"#)
         let readerExpression = try! NSRegularExpression(pattern: #"%%Readers:[^%]+%%"#)
         let range = NSRange(value.startIndex..., in: value)
+        let readerTokens = readerExpression.matches(in: value, range: range).compactMap { match in
+            Range(match.range, in: value).map { String(value[$0]) }
+        }
+        let text = readerExpression.stringByReplacingMatches(in: value, range: range, withTemplate: "")
+            .replacingOccurrences(of: "%%", with: "")
 
         // Number bare placeholders in order, so "%@ - %@" matches "%2$@ - %1$@",
         // but a dropped or repeated positional placeholder doesn't.
         var bareIndex = 0
-        let formatTokens = formatExpression.matches(in: value, range: range).compactMap { match -> String? in
-            guard let typeRange = Range(match.range(at: 2), in: value) else {
-                return nil
+        let formatTokens = formatExpression.matches(in: text, range: NSRange(text.startIndex..., in: text))
+            .compactMap { match -> String? in
+                guard let typeRange = Range(match.range(at: 2), in: text) else {
+                    return nil
+                }
+                let index: String
+                if let indexRange = Range(match.range(at: 1), in: text) {
+                    index = String(text[indexRange])
+                } else {
+                    bareIndex += 1
+                    index = String(bareIndex)
+                }
+                // %d, %i, %ld and %li all take an Int. Lokalise writes stringsdict counts as %li.
+                let type = ["d", "i", "ld", "li"].contains(text[typeRange]) ? "d" : String(text[typeRange])
+                return "%\(index)$\(type)"
             }
-            let index: String
-            if let indexRange = Range(match.range(at: 1), in: value) {
-                index = String(value[indexRange])
-            } else {
-                bareIndex += 1
-                index = String(bareIndex)
-            }
-            return "%\(index)$\(value[typeRange])"
-        }
-        let readerTokens = readerExpression.matches(in: value, range: range).compactMap { match in
-            Range(match.range, in: value).map { String(value[$0]) }
-        }
         return (formatTokens + readerTokens).sorted()
     }
 }

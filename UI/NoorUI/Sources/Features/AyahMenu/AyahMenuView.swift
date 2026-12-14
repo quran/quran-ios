@@ -199,6 +199,8 @@ private struct AyahMenuViewList: View {
         )
         .padding(.horizontal)
         .padding(.vertical, colorsVerticalPadding)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(l("ayah.menu.highlight"))
         readingBookmarkRow(dataObject.readingBookmarkState)
         Row(title: l("ayah.menu.save-to-collection"), action: dataObject.actions.bookmark) {
             if dataObject.isInCollection {

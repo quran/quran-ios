@@ -5,34 +5,45 @@ import XCTest
 
 @MainActor
 final class MoreMenuReadingBookmarksTests: XCTestCase {
-    func test_readerMenu_showsTheReadingBookmarksRowWithThePlacedRibbons() {
-        let sut = makeViewModel(readingBookmarks: MoreMenuReadingBookmarksItem(placedSlots: [.teal, .red], open: {}))
+    // MARK: Internal
 
-        XCTAssertEqual(sut.readingBookmarks?.placedSlots, [.teal, .red])
+    func test_readerMenu_showsTheRowWithThePlacedRibbons() {
+        let sut = makeViewModel(readingBookmarkPlacedSlots: [.teal, .red])
+
+        XCTAssertEqual(sut.readingBookmarkPlacedSlots, [.teal, .red])
     }
 
-    func test_menuWithoutReadingBookmarks_hidesTheRow() {
-        let sut = MoreMenuViewModel(model: MoreMenuModel(isWordPointerActive: false, state: MoreMenuControlsState(), isRegularHeight: false))
-
-        XCTAssertNil(sut.readingBookmarks)
-    }
-
-    func test_tappingTheRow_opensTheReadingBookmarksList() {
-        var openCount = 0
-        let sut = makeViewModel(readingBookmarks: MoreMenuReadingBookmarksItem(placedSlots: [], open: { openCount += 1 }))
+    func test_tappingTheRow_tellsTheListener() {
+        let sut = makeViewModel(readingBookmarkPlacedSlots: [])
+        let listener = MoreMenuListenerSpy()
+        sut.listener = listener
 
         sut.showReadingBookmarks()
 
-        XCTAssertEqual(openCount, 1)
+        XCTAssertEqual(listener.readingBookmarksTapCount, 1)
     }
 
-    private func makeViewModel(readingBookmarks: MoreMenuReadingBookmarksItem) -> MoreMenuViewModel {
+    // MARK: Private
+
+    private func makeViewModel(readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?) -> MoreMenuViewModel {
         MoreMenuViewModel(model: MoreMenuModel(
             isWordPointerActive: false,
             state: MoreMenuControlsState(),
             isRegularHeight: false,
-            readingBookmarks: readingBookmarks
+            readingBookmarkPlacedSlots: readingBookmarkPlacedSlots
         ))
+    }
+}
+
+private final class MoreMenuListenerSpy: MoreMenuListener {
+    private(set) var readingBookmarksTapCount = 0
+
+    func onTranslationsSelectionsTapped() {}
+
+    func onIsWordPointerActiveUpdated(to isWordPointerActive: Bool) {}
+
+    func onReadingBookmarksTapped() {
+        readingBookmarksTapCount += 1
     }
 }
 #endif

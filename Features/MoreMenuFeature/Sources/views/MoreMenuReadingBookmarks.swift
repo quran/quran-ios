@@ -20,6 +20,8 @@ struct MoreMenuReadingBookmarks: View {
                         .foregroundColor(slot.swiftUIColor)
                 }
             }
+            // Three ribbons stop growing at large text sizes, so the title keeps its room.
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .accessibilityHidden(true)
             NoorListItem(
                 title: .text(l("bookmarks.reading.title")),

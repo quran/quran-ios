@@ -211,10 +211,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             isWordPointerActive: isWordPointerActive,
             state: state,
             isRegularHeight: windowOptions.isRegularHeight,
-            readingBookmarks: MoreMenuReadingBookmarksItem(
-                placedSlots: Set(deps.annotationsObserver.readingBookmarks.map(\.slot)),
-                open: { [weak self] in self?.onReadingBookmarksTapped() }
-            )
+            readingBookmarkPlacedSlots: Set(deps.annotationsObserver.readingBookmarks.map(\.slot))
         )
         #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)

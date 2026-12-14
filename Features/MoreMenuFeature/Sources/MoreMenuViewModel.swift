@@ -8,6 +8,9 @@
 
 import Combine
 import NoorUI
+#if QURAN_SYNC
+import QuranAnnotations
+#endif
 import QuranText
 import QuranTextKit
 import VLogging
@@ -17,6 +20,10 @@ import WordTextService
 public protocol MoreMenuListener: AnyObject {
     func onTranslationsSelectionsTapped()
     func onIsWordPointerActiveUpdated(to isWordPointerActive: Bool)
+    #if QURAN_SYNC
+    /// The reading bookmarks row was tapped; the menu is still showing.
+    func onReadingBookmarksTapped()
+    #endif
 }
 
 @MainActor
@@ -184,14 +191,14 @@ final class MoreMenuViewModel: ObservableObject {
     @Published var appearanceMode: AppearanceMode
 
     #if QURAN_SYNC
-    /// The first row, or nil when the menu has none.
-    var readingBookmarks: MoreMenuReadingBookmarksItem? {
-        model.readingBookmarks
+    /// The reading bookmarks placed anywhere, whose ribbons fill in the first row, or nil when the menu has no row.
+    var readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>? {
+        model.readingBookmarkPlacedSlots
     }
 
     func showReadingBookmarks() {
         logger.info("More Menu: reading bookmarks tapped")
-        model.readingBookmarks?.open()
+        listener?.onReadingBookmarksTapped()
     }
     #endif
 

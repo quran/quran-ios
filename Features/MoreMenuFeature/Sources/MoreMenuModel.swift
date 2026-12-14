@@ -19,15 +19,16 @@ public struct MoreMenuModel {
     }
 
     #if QURAN_SYNC
-    /// - Parameter readingBookmarks: The first row, which opens the list of every reading bookmark, or nil for none.
+    /// - Parameter readingBookmarkPlacedSlots: The reading bookmarks placed anywhere, whose ribbons fill in the
+    ///   first row, which opens the list of every reading bookmark; nil for no such row.
     public init(
         isWordPointerActive: Bool,
         state: MoreMenuControlsState,
         isRegularHeight: Bool,
-        readingBookmarks: MoreMenuReadingBookmarksItem?
+        readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?
     ) {
         self.init(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: isRegularHeight)
-        self.readingBookmarks = readingBookmarks
+        self.readingBookmarkPlacedSlots = readingBookmarkPlacedSlots
     }
     #endif
 
@@ -41,29 +42,10 @@ public struct MoreMenuModel {
     /// Decides two pages until the person chooses.
     let isRegularHeight: Bool
     #if QURAN_SYNC
-    private(set) var readingBookmarks: MoreMenuReadingBookmarksItem?
+    /// The reading bookmarks placed anywhere, or nil when the menu has no reading bookmarks row.
+    private(set) var readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?
     #endif
 }
-
-#if QURAN_SYNC
-/// The More menu's first row, which opens the list of every reading bookmark in place of the menu.
-public struct MoreMenuReadingBookmarksItem {
-    // MARK: Lifecycle
-
-    /// - Parameters:
-    ///   - placedSlots: The reading bookmarks placed anywhere, whose ribbons fill.
-    ///   - open: Opens the list; the menu is still showing.
-    public init(placedSlots: Set<ReadingBookmarkSlot>, open: @escaping @MainActor () -> Void) {
-        self.placedSlots = placedSlots
-        self.open = open
-    }
-
-    // MARK: Internal
-
-    let placedSlots: Set<ReadingBookmarkSlot>
-    let open: @MainActor () -> Void
-}
-#endif
 
 public enum ConfigState {
     case alwaysOn

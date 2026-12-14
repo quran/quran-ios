@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Вы уверены, что хотите убрать все выделения цвета «%@»?";
 "bookmarks.collections.ayahs.open-hint" = "Открывает этот аят в Коране.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Сначала новые";
+"bookmarks.collections.ayahs.sort.quran-order" = "По порядку Корана";
 "bookmarks.collections.ayahs.no-data.title" = "Закладки отсутствуют";
 "bookmarks.collections.ayahs.no-data.text" = "Аяты, добавленные в закладки во время чтения, появятся здесь.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Аяты, выделенные во время чтения цветом %@, появятся здесь.";

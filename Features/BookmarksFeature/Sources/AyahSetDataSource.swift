@@ -14,10 +14,12 @@ struct AyahSetHeader: Equatable {
 struct AyahSetContent {
     let title: String
     let header: AyahSetHeader?
-    let ayahs: [AyahNumber]
+    let entries: [AyahSetEntry]
     let highlightColor: HighlightColor?
     let canRename: Bool
     let canDelete: Bool
+
+    var ayahs: [AyahNumber] { entries.map(\.ayah) }
 }
 
 @MainActor
@@ -83,7 +85,7 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
         AyahSetContent(
             title: collection.displayName,
             header: collection.ayahsHeader.map { AyahSetHeader(text: $0, image: collection.displayImage) },
-            ayahs: collection.bookmarks.map(\.ayah),
+            entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: $0.addedDate) },
             highlightColor: nil,
             canRename: collection.canRename,
             canDelete: collection.canDelete
@@ -94,11 +96,11 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
 struct HighlightAyahSetDataSource: AyahSetDataSource {
     init(
         color: HighlightColor,
-        initialAyahs: [AyahNumber],
+        initialHighlights: [HighlightedAyah],
         service: MobileSyncAyahHighlightService
     ) {
         self.color = color
-        initialContent = Self.content(color: color, ayahs: initialAyahs)
+        initialContent = Self.content(color: color, highlights: initialHighlights)
         self.service = service
     }
 
@@ -109,13 +111,10 @@ struct HighlightAyahSetDataSource: AyahSetDataSource {
         return .init(
             readingPreferences.readings()
                 .flatMapLatest { [service] reading in
-                    service.highlightsSequence(quran: reading.quran)
+                    service.highlightedAyahsSequence(quran: reading.quran)
                 }
                 .map { highlights -> AyahSetContent? in
-                    let ayahs = highlights
-                        .filter { $0.value == color }
-                        .map(\.key)
-                    return Self.content(color: color, ayahs: ayahs)
+                    Self.content(color: color, highlights: highlights)
                 }
         )
     }
@@ -132,11 +131,13 @@ struct HighlightAyahSetDataSource: AyahSetDataSource {
     private let service: MobileSyncAyahHighlightService
     private let readingPreferences = ReadingPreferences.shared
 
-    private nonisolated static func content(color: HighlightColor, ayahs: [AyahNumber]) -> AyahSetContent {
+    private nonisolated static func content(color: HighlightColor, highlights: [HighlightedAyah]) -> AyahSetContent {
         AyahSetContent(
             title: color.localizedName,
             header: nil,
-            ayahs: ayahs.sorted(),
+            entries: highlights
+                .filter { $0.color == color }
+                .map { AyahSetEntry(ayah: $0.ayah, date: $0.lastUpdated) },
             highlightColor: color,
             canRename: false,
             canDelete: false

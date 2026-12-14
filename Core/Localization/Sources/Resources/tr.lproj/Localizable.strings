@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "“%@” renkli tüm vurguları kaldırmak istediğinizden emin misiniz?";
 "bookmarks.collections.ayahs.open-hint" = "Bu ayeti Kur’an’da açar.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Önce En Yeni";
+"bookmarks.collections.ayahs.sort.quran-order" = "Kur’an Sırası";
 "bookmarks.collections.ayahs.no-data.title" = "Sayfa işareti yok";
 "bookmarks.collections.ayahs.no-data.text" = "Okurken yer imi eklediğiniz ayetler burada görünür.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Okurken %@ renkle vurguladığınız ayetler burada görünür.";

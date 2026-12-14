@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "«%@» түспен бөлектелген барлық аяттарды алып тастағыңыз келетініне сенімдісіз бе?";
 "bookmarks.collections.ayahs.open-hint" = "Осы аятты Құранда ашады.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Алдымен ең жаңалары";
+"bookmarks.collections.ayahs.sort.quran-order" = "Құран реті";
 "bookmarks.collections.ayahs.no-data.title" = "Бетбелгі жоқ";
 "bookmarks.collections.ayahs.no-data.text" = "Оқу кезінде бетбелгі қойған аяттарыңыз осында көрсетіледі.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Оқу кезінде %@ түспен бөлектеген аяттарыңыз осында көрсетіледі.";

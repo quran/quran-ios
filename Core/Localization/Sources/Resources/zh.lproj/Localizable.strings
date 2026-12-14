@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "确定要移除所有“%@”高亮吗？";
 "bookmarks.collections.ayahs.open-hint" = "在《古兰经》中打开这节经文。";
+"bookmarks.collections.ayahs.sort.newest-first" = "最新优先";
+"bookmarks.collections.ayahs.sort.quran-order" = "古兰经顺序";
 "bookmarks.collections.ayahs.no-data.title" = "没有收藏";
 "bookmarks.collections.ayahs.no-data.text" = "阅读时加入书签的经文会显示在这里。";
 "bookmarks.collections.ayahs.no-data.colored.text" = "阅读时使用 %@ 高亮的经文会显示在这里。";

@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Adakah anda pasti mahu mengalih keluar semua serlahan warna “%@”?";
 "bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Terbaharu Dahulu";
+"bookmarks.collections.ayahs.sort.quran-order" = "Susunan Al-Quran";
 "bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
 "bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Ayat yang anda serlahkan dengan warna %@ semasa membaca akan muncul di sini.";

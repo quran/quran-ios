@@ -21,6 +21,7 @@ final class AyahSetViewModel: ObservableObject {
     ) {
         self.dataSource = dataSource
         content = dataSource.initialContent
+        sortOrder = Self.savedSortOrder(for: dataSource.initialContent)
         self.quranTextDataService = quranTextDataService
         reading = ReadingPreferences.shared.reading
         self.navigateToAyah = navigateToAyah
@@ -32,6 +33,7 @@ final class AyahSetViewModel: ObservableObject {
     // MARK: Internal
 
     @Published private(set) var content: AyahSetContent
+    @Published private(set) var sortOrder: AyahSetSortOrder
     @Published private(set) var ayahTexts: [AyahNumber: QuranText] = [:]
     @Published private(set) var reading: Reading
     @Published var editMode: EditMode = .inactive
@@ -40,6 +42,22 @@ final class AyahSetViewModel: ObservableObject {
     @Published var isPresentingDeleteConfirmation = false
     @Published var nameAlert: CollectionNameAlert = .hidden
     @Published var pendingName = ""
+
+    /// The ayahs in the chosen order.
+    var entries: [AyahSetEntry] {
+        sortOrder.sorted(content.entries)
+    }
+
+    /// Orders the ayahs by `sortOrder`, and remembers it for every highlight color's page, or every collection's.
+    func sort(by sortOrder: AyahSetSortOrder) {
+        logger.info("Bookmarks: sort ayah set by \(sortOrder)")
+        self.sortOrder = sortOrder
+        if content.highlightColor == nil {
+            preferences.collectionSortOrder = sortOrder
+        } else {
+            preferences.highlightsSortOrder = sortOrder
+        }
+    }
 
     func start() async {
         do {
@@ -157,9 +175,15 @@ final class AyahSetViewModel: ObservableObject {
     private let dataSource: any AyahSetDataSource
     private let quranTextDataService: QuranTextDataService
     private let readingPreferences = ReadingPreferences.shared
+    private let preferences = BookmarksPreferences.shared
     private let navigateToAyah: (AyahNumber) -> Void
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
+
+    private static func savedSortOrder(for content: AyahSetContent) -> AyahSetSortOrder {
+        let preferences = BookmarksPreferences.shared
+        return content.highlightColor == nil ? preferences.collectionSortOrder : preferences.highlightsSortOrder
+    }
 
     /// Deleting here also makes the content sequence report the set gone.
     private func endDeletedDataSource() {

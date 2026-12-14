@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Bạn có chắc muốn xóa tất cả các tô sáng màu “%@” không?";
 "bookmarks.collections.ayahs.open-hint" = "Mở ayah này trong Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Mới nhất trước";
+"bookmarks.collections.ayahs.sort.quran-order" = "Thứ tự Quran";
 "bookmarks.collections.ayahs.no-data.title" = "Không có Đánh dấu";
 "bookmarks.collections.ayahs.no-data.text" = "Các ayah bạn đánh dấu khi đọc sẽ xuất hiện ở đây.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Các ayah bạn tô sáng bằng màu %@ khi đọc sẽ xuất hiện ở đây.";

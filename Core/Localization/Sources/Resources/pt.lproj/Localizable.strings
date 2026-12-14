@@ -248,6 +248,8 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Tem certeza de que deseja remover todos os destaques com a cor “%@”?";
 "bookmarks.collections.ayahs.open-hint" = "Abre esta ayah no Alcorão.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Mais recentes primeiro";
+"bookmarks.collections.ayahs.sort.quran-order" = "Ordem do Alcorão";
 "bookmarks.collections.ayahs.no-data.title" = "Sem Marcadores";
 "bookmarks.collections.ayahs.no-data.text" = "As ayahs marcadas durante a leitura aparecerão aqui.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "As ayahs destacadas com a cor %@ durante a leitura aparecerão aqui.";

@@ -604,7 +604,7 @@ final class AyahSetViewModelTests: XCTestCase {
         return AyahSetViewModel(
             dataSource: HighlightAyahSetDataSource(
                 color: color,
-                initialAyahs: initialAyahs,
+                initialHighlights: initialAyahs.map { HighlightedAyah(ayah: $0, color: color, lastUpdated: .distantPast) },
                 service: service
             ),
             quranTextDataService: makeQuranTextDataService(),

@@ -62,6 +62,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     @Published var collections: [AyahBookmarkCollection] = []
     @Published var highlights: [AyahNumber: HighlightColor] = [:]
+    /// The highlights with their dates, which a color's page shows and sorts by.
+    private(set) var highlightedAyahs: [HighlightedAyah] = []
     @Published var collectionPendingDeletion: AyahBookmarkCollection?
     /// The collection whose ayahs the Delete All confirmation is for.
     @Published var collectionPendingRemoveAll: AyahBookmarkCollection?
@@ -340,7 +342,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     func showHighlights(_ color: HighlightColor) {
         navigationController?.pushViewController(
-            ayahSetBuilder.buildHighlights(color: color, ayahs: ayahs(highlightedIn: color)),
+            ayahSetBuilder.buildHighlights(color: color, highlights: highlightedAyahs.filter { $0.color == color }),
             animated: true
         )
     }
@@ -423,12 +425,6 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
     }
 
-    private func ayahs(highlightedIn color: HighlightColor) -> [AyahNumber] {
-        highlights.compactMap { ayah, highlightColor in
-            highlightColor == color ? ayah : nil
-        }
-    }
-
     private func exitEditModeIfNothingIsDeletable() {
         if !hasDeletableItems {
             editMode = .inactive
@@ -446,11 +442,12 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     private func observeHighlights() async {
         let highlightsSequence = readingPreferences.readings().flatMapLatest { [ayahHighlightService] reading in
-            ayahHighlightService.highlightsSequence(quran: reading.quran)
+            ayahHighlightService.highlightedAyahsSequence(quran: reading.quran)
         }
         do {
-            for try await highlights in highlightsSequence {
-                self.highlights = highlights
+            for try await highlightedAyahs in highlightsSequence {
+                self.highlightedAyahs = highlightedAyahs
+                highlights = Dictionary(highlightedAyahs.map { ($0.ayah, $0.color) }, uniquingKeysWith: { $1 })
             }
         } catch {
             guard !Task.isCancelled else { return }

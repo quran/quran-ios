@@ -254,6 +254,10 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "هل أنت متأكد من رغبتك في إزالة جميع التظليلات باللون “%@”؟";
 "bookmarks.collections.ayahs.open-hint" = "يفتح هذه الآية في القرآن.";
+// Sort choice on a highlight color's or collection's page: the most recently highlighted or added ayahs first.
+"bookmarks.collections.ayahs.sort.newest-first" = "الأحدث أولًا";
+// Sort choice on a highlight color's or collection's page: ayahs in the order they appear in the Quran.
+"bookmarks.collections.ayahs.sort.quran-order" = "ترتيب المصحف";
 "bookmarks.collections.ayahs.no-data.title" = "لا توجد أي مرجعيات";
 "bookmarks.collections.ayahs.no-data.text" = "ستظهر هنا الآيات التي تضيف لها إشارة مرجعية أثناء القراءة.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "ستظهر هنا الآيات التي تميّزها باللون %@ أثناء القراءة.";

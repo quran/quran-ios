@@ -135,13 +135,28 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
         let buttons = viewController.navigationItem.rightBarButtonItems
         let systemEditTitle = UIBarButtonItem(barButtonSystemItem: .edit, target: nil, action: nil).title
-        let titles = buttons?.last?.menu?.children.map(\.title)
+        let titles = buttons?.last?.menu?.children.dropFirst().map(\.title)
 
         XCTAssertEqual(buttons?.first?.title, systemEditTitle)
         XCTAssertEqual(titles, [
             l("bookmarks.collections.rename"),
             l("button.delete"),
         ])
+    }
+
+    func test_collectionDetailsMenu_startsWithTheSortChoicesAndMarksTheCurrentOne() throws {
+        BookmarksPreferences.reset()
+        defer { BookmarksPreferences.reset() }
+        let viewController = AyahSetViewController(viewModel: makeCollectionDetailsViewModel(collection: collection(name: "Personal")))
+
+        let sortMenu = try XCTUnwrap(viewController.navigationItem.rightBarButtonItems?.last?.menu?.children.first as? UIMenu)
+        let choices = sortMenu.children.compactMap { $0 as? UIAction }
+
+        XCTAssertEqual(choices.map(\.title), [
+            l("bookmarks.collections.ayahs.sort.newest-first"),
+            l("bookmarks.collections.ayahs.sort.quran-order"),
+        ])
+        XCTAssertEqual(choices.map(\.state), [.off, .on])
     }
 
     func test_collectionDetailsController_showsDoneButtonInEditMode() {

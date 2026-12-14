@@ -38,7 +38,7 @@ final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
         let entries = pushed.rootView.viewModel.entries
         XCTAssertEqual(
             Dictionary(uniqueKeysWithValues: entries.map { ($0.ayah, $0.date) }),
-            Dictionary(uniqueKeysWithValues: storedPink.map { ($0.ayah, Optional($0.lastUpdated)) })
+            Dictionary(uniqueKeysWithValues: storedPink.map { ($0.ayah, $0.lastUpdated) })
         )
     }
 

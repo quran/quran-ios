@@ -15,9 +15,8 @@ struct AyahSetHeader: Equatable {
 /// An ayah on an ayah set's page.
 struct AyahSetEntry: Hashable, Identifiable {
     let ayah: AyahNumber
-    /// When the ayah was last highlighted, shown under its row. `nil` on collection pages: MobileSync gives the
-    /// bookmark's own creation date, not when the ayah joined the collection.
-    let date: Date?
+    /// When the ayah was highlighted, or added to the collection, shown at the row's trailing edge.
+    let date: Date
 
     var id: AyahNumber { ayah }
 }
@@ -98,7 +97,7 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
             title: collection.displayName,
             header: collection.ayahsHeader.map { AyahSetHeader(text: $0, image: collection.displayImage) },
             // MobileSync lists a collection's ayahs most recently added first.
-            entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: nil) },
+            entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: $0.addedDate) },
             highlightColor: nil,
             canRename: collection.canRename,
             canDelete: collection.canDelete

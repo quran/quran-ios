@@ -90,6 +90,7 @@ final class AyahSetSortTests: XCTestCase {
         sut.sort(by: .newestFirst)
 
         XCTAssertEqual(sut.entries.map(\.ayah), [kursi, fatiha])
+        XCTAssertEqual(sut.entries.map(\.date), [date(daysAgo: 1), date(daysAgo: 2)])
     }
 
     func test_newestFirst_ordersAyahsWithTheSameDateAsInTheQuran() throws {
@@ -113,10 +114,10 @@ final class AyahSetSortTests: XCTestCase {
 
     // MARK: - Dates
 
-    func test_collectionPage_rowsHaveNoDate() throws {
-        let sut = makeCollectionSUT(bookmarks: [bookmark(try ayah(1, 1))])
+    func test_collectionPage_rowsShowWhenEachAyahWasAdded() throws {
+        let sut = makeCollectionSUT(bookmarks: [bookmark(try ayah(1, 1), daysAgo: 3)])
 
-        XCTAssertEqual(sut.entries, [AyahSetEntry(ayah: try ayah(1, 1), date: nil)])
+        XCTAssertEqual(sut.entries, [AyahSetEntry(ayah: try ayah(1, 1), date: date(daysAgo: 3))])
     }
 
     // MARK: Private
@@ -158,8 +159,13 @@ final class AyahSetSortTests: XCTestCase {
         HighlightedAyah(ayah: ayah, color: .green, lastUpdated: date(daysAgo: daysAgo))
     }
 
-    private func bookmark(_ ayah: AyahNumber) -> AyahCollectionBookmark {
-        AyahCollectionBookmark(id: ayah.nonLocalizedDescription, collectionID: "personal", ayah: ayah)
+    private func bookmark(_ ayah: AyahNumber, daysAgo: Int = 0) -> AyahCollectionBookmark {
+        AyahCollectionBookmark(
+            id: ayah.nonLocalizedDescription,
+            collectionID: "personal",
+            ayah: ayah,
+            addedDate: date(daysAgo: daysAgo)
+        )
     }
 
     private func date(daysAgo: Int) -> Date {

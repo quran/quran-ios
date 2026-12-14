@@ -169,7 +169,12 @@ public struct AyahBookmarkCollectionService {
             return nil
         }
 
-        return AyahCollectionBookmark(id: bookmark.bookmarkID, collectionID: bookmark.collectionID, ayah: ayah)
+        return AyahCollectionBookmark(
+            id: bookmark.bookmarkID,
+            collectionID: bookmark.collectionID,
+            ayah: ayah,
+            addedDate: bookmark.addedDate
+        )
     }
 }
 #endif

@@ -3,16 +3,7 @@
 //  AyahSetSortOrder.swift
 //
 
-import Foundation
 import QuranKit
-
-/// An ayah on an ayah set's page, and when it was highlighted or added to the collection.
-struct AyahSetEntry: Hashable, Identifiable {
-    let ayah: AyahNumber
-    let date: Date
-
-    var id: AyahNumber { ayah }
-}
 
 /// How an ayah set's page orders its ayahs.
 enum AyahSetSortOrder: Int, CaseIterable {

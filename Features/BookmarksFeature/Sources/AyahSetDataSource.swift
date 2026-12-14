@@ -1,5 +1,6 @@
 #if QURAN_SYNC
 import AnnotationsService
+import Foundation
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -9,6 +10,14 @@ import Utilities
 struct AyahSetHeader: Equatable {
     let text: String
     let image: NoorSystemImage
+}
+
+/// An ayah on an ayah set's page, and when it was highlighted or added to the collection.
+struct AyahSetEntry: Hashable, Identifiable {
+    let ayah: AyahNumber
+    let date: Date
+
+    var id: AyahNumber { ayah }
 }
 
 struct AyahSetContent {

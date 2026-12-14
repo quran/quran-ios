@@ -103,3 +103,14 @@ jobs:
       
       - name: SwiftFormat
         run: make format-lint
+
+  LokaliseTool:
+    # plutil, which the tool's tests use, is macOS only.
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test the Lokalise tool
+        run: make test-lokalise-tools

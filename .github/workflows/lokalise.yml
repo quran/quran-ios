@@ -23,6 +23,7 @@ permissions:
   contents: write
   pull-requests: write
 
+# A group holds one waiting run: a newer one replaces it, so a weekday pull or a manual run can be skipped.
 concurrency:
   group: lokalise
   cancel-in-progress: false

@@ -36,7 +36,7 @@ class LokaliseTests(unittest.TestCase):
 
     def test_upload_without_base_only_adds_what_lokalise_lacks(self):
         uploads = lokalise.entries_to_upload(None, {"kept": "Lokalise"}, {"kept": "Repo", "added": "New"})
-        self.assertEqual(uploads, (["added"], []))
+        self.assertEqual(uploads, (["added"], ["kept"]))
 
     def test_normalized_stringsdict_matches_lokalise_export(self):
         repo = {
@@ -56,6 +56,9 @@ class LokaliseTests(unittest.TestCase):
             lokalise.normalized("Localizable.stringsdict", repo, forms),
             lokalise.normalized("Localizable.stringsdict", exported, forms),
         )
+
+    def test_differing_keys_lists_added_removed_and_changed(self):
+        self.assertEqual(lokalise.differing_keys({"a": "1", "b": "2", "c": "3"}, {"a": "1", "b": "2!", "d": "4"}), ["b", "c", "d"])
 
     def test_keys_to_delete_spares_other_files(self):
         def key(name, filename):

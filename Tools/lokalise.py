@@ -158,6 +158,8 @@ def read(language, table, revision=None):
     """The table's entries, or None when it doesn't exist at revision."""
     path = RESOURCES / f"{language}.lproj" / table
     if revision is None:
+        if not (ROOT / path).exists():
+            sys.exit(f"{path} is missing; add it, even empty, for every language in LANGUAGES.")
         return parse(table, (ROOT / path).read_bytes())
     spec = f"{revision}:{path}"
     if subprocess.run(["git", "cat-file", "-e", spec], cwd=ROOT, capture_output=True).returncode != 0:
@@ -214,7 +216,9 @@ def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_cha
             continue
         if key not in lokalise and (base is None or key in new_keys):
             upload.append(key)
-        elif base is None or value == base.get(key):
+        elif base is None:
+            conflicts.append(key)
+        elif value == base.get(key):
             continue
         elif lokalise.get(key) == base.get(key) or key in english_changed:
             upload.append(key)
@@ -230,6 +234,11 @@ def lokalise_key_names(table, entries):
     return set(entries) | {
         f"{key}::{variable}" for key, entry in entries.items() for variable, rule in entry.items() if isinstance(rule, dict)
     }
+
+
+def differing_keys(old, new):
+    """Keys added, removed or changed from old to new."""
+    return sorted(key for key in old.keys() | new.keys() if old.get(key) != new.get(key))
 
 
 def keys_to_delete(keys, expected):
@@ -300,9 +309,18 @@ def pull():
     lokalise = download()
     # Lokalise behind the repo would drop the repo's newest strings.
     for table in TABLES:
-        if normalized(table, lokalise["en", table][1], forms) != normalized(table, read("en", table), forms):
-            sys.exit(f"Lokalise's English {table} differs from the repo's. Run the Lokalise workflow, which pushes main first.")
-    for (language, table), (data, _) in lokalise.items():
+        differing = differing_keys(normalized(table, read("en", table), forms), normalized(table, lokalise["en", table][1], forms))
+        if differing:
+            sys.exit(
+                f"Lokalise's English {table} differs from the repo's in {', '.join(differing[:10])}. "
+                "Run the Lokalise workflow, which pushes main first."
+            )
+    for (language, table), (data, entries) in lokalise.items():
+        # LocalizationCatalogTests expects each language to have English's keys, except its fallbacks.
+        current = set(read(language, table))
+        for change, keys in (("drops", current - set(entries)), ("adds", set(entries) - current)):
+            if keys and language != "en":
+                print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
         (ROOT / RESOURCES / f"{language}.lproj" / table).write_bytes(data)
     print(f"Pulled {len(TABLES)} tables for {len(LANGUAGES)} languages into {RESOURCES}.")
 

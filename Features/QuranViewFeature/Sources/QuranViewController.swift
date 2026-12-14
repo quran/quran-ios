@@ -237,9 +237,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         completion: @escaping (UIActivity.ActivityType?, Bool) -> Void
     ) {
         let activityViewController = UIActivityViewController(activityItems: lines, applicationActivities: nil)
-        activityViewController.completionWithItemsHandler = { activityType, completed, _, _ in
-            completion(activityType, completed)
-        }
+        activityViewController.setCompletionWhenDone(completion)
         if let sharePresentationController = activityViewController.popoverPresentationController {
             sharePresentationController.sourceView = sourceView
             sharePresentationController.sourceRect = CGRect(x: point.x, y: point.y, width: 1, height: 1)

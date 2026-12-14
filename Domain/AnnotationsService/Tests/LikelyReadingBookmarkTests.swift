@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import Foundation
 import MobileSyncTestSupport
 import QuranAnnotations
 import QuranKit
@@ -48,50 +49,28 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(likely, .red)
     }
 
-    func test_openedReading_winsOverTheMostRecentlyPlaced() async throws {
-        try await place(.red, at: page(10))
-        try await place(.orange, at: page(20))
+    func test_openedReading_winsOverTheMostRecentlyPlaced() {
         let sut = LikelyReadingBookmark()
 
         sut.quranOpened(from: .red)
-        let likely = try await sut.slot(among: placedBookmarks())
 
-        XCTAssertEqual(likely, .red)
+        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1), bookmark(.orange, modifiedAt: 2)]), .red)
     }
 
-    func test_openingFromElsewhere_endsTheOpenedReading() async throws {
-        try await place(.red, at: page(10))
-        try await place(.orange, at: page(20))
+    func test_openingFromElsewhere_endsTheOpenedReading() {
         let sut = LikelyReadingBookmark()
         sut.quranOpened(from: .red)
 
         sut.quranOpened(from: nil)
-        let likely = try await sut.slot(among: placedBookmarks())
 
-        XCTAssertEqual(likely, .orange)
+        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1), bookmark(.orange, modifiedAt: 2)]), .orange)
     }
 
-    func test_choosingAnotherReading_makesItLikely() async throws {
-        try await place(.red, at: page(10))
-        let sut = LikelyReadingBookmark()
-        sut.quranOpened(from: .red)
-
-        sut.choose(.teal)
-        let likely = try await sut.slot(among: placedBookmarks())
-
-        XCTAssertEqual(likely, .teal)
-    }
-
-    func test_openedReading_staysLikelyOnceRemoved() async throws {
-        try await place(.red, at: page(10))
-        try await place(.orange, at: page(20))
+    func test_openedReading_staysLikelyOnceRemoved() {
         let sut = LikelyReadingBookmark()
         sut.quranOpened(from: .orange)
 
-        try await service.clearReadingBookmark(in: .orange)
-        let likely = try await sut.slot(among: placedBookmarks())
-
-        XCTAssertEqual(likely, .orange)
+        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1)]), .orange)
     }
 
     // MARK: Private
@@ -108,6 +87,15 @@ final class LikelyReadingBookmarkTests: XCTestCase {
     private func placedBookmarks() async throws -> [PlacedReadingBookmark] {
         var iterator = service.placedReadingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
         return try await iterator.next() ?? []
+    }
+
+    private func bookmark(_ slot: ReadingBookmarkSlot, modifiedAt timestamp: TimeInterval) -> PlacedReadingBookmark {
+        PlacedReadingBookmark(
+            id: "\(slot)",
+            slot: slot,
+            placement: .page(page(10)),
+            modifiedOn: Date(timeIntervalSince1970: timestamp)
+        )
     }
 
     private func page(_ number: Int) -> Page {

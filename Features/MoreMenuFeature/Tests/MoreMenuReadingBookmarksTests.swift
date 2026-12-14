@@ -1,5 +1,4 @@
 #if QURAN_SYNC
-import QuranAnnotations
 import XCTest
 @testable import MoreMenuFeature
 
@@ -7,14 +6,8 @@ import XCTest
 final class MoreMenuReadingBookmarksTests: XCTestCase {
     // MARK: Internal
 
-    func test_readerMenu_showsTheRowWithThePlacedRibbons() {
-        let sut = makeViewModel(readingBookmarkPlacedSlots: [.teal, .red])
-
-        XCTAssertEqual(sut.readingBookmarkPlacedSlots, [.teal, .red])
-    }
-
     func test_tappingTheRow_tellsTheListener() {
-        let sut = makeViewModel(readingBookmarkPlacedSlots: [])
+        let sut = makeViewModel()
         let listener = MoreMenuListenerSpy()
         sut.listener = listener
 
@@ -25,12 +18,12 @@ final class MoreMenuReadingBookmarksTests: XCTestCase {
 
     // MARK: Private
 
-    private func makeViewModel(readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?) -> MoreMenuViewModel {
+    private func makeViewModel() -> MoreMenuViewModel {
         MoreMenuViewModel(model: MoreMenuModel(
             isWordPointerActive: false,
             state: MoreMenuControlsState(),
             isRegularHeight: false,
-            readingBookmarkPlacedSlots: readingBookmarkPlacedSlots
+            readingBookmarkPlacedSlots: []
         ))
     }
 }

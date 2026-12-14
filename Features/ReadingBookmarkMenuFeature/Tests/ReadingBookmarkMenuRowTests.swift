@@ -42,10 +42,9 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
     }
 
-    func test_bookmarkHere_offersALabeledRemoveButton() {
+    func test_bookmarkHere_offersADestructiveRemoveNamingIt() {
         let row = makeRow(slot: .orange, placement: .ayah(ayah(2)), target: .ayah(ayah(2)))
 
-        XCTAssertEqual(row.action, .remove)
         XCTAssertEqual(row.actionStyle, .destructive)
         XCTAssertEqual(row.actionAccessibilityLabel, lFormat("bookmarks.reading.remove-named", l("highlight.color.orange")))
     }

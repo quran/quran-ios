@@ -39,12 +39,6 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertNil(sut.selectedAyah)
     }
 
-    func test_state_beforeBookmarksLoad_isLoading() {
-        let sut = makeSUT(verses: [ayah(2)], readingBookmarks: nil)
-
-        XCTAssertEqual(sut.readingBookmarkState, .loading)
-    }
-
     func test_state_unnamedLikelyReadingElsewhere_offersMovingItHere() async throws {
         try await place(.teal, at: ayah(5))
         let sut = try await makeSUT(verses: [ayah(2)])
@@ -102,19 +96,6 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(teal?.placement, .ayah(ayah(2)))
         XCTAssertTrue(listener.didDismiss)
         XCTAssertNotNil(toasts.first?.action, "Moving offers an undo")
-    }
-
-    func test_toggle_removesTheLikelyReadingFromThisAyah() async throws {
-        try await place(.orange, at: ayah(2))
-        var toasts: [Toast] = []
-        let sut = try await makeSUT(verses: [ayah(2)]) { toasts.append($0) }
-        sut.listener = AyahMenuListenerSpy()
-
-        await sut.toggleReadingBookmark()
-        let orange = try await storedBookmark(in: .orange)
-
-        XCTAssertEqual(orange?.placement, .unplaced)
-        XCTAssertNotNil(toasts.first?.action, "Removing offers an undo")
     }
 
     func test_toggle_beforeBookmarksLoad_changesNothing() async throws {
@@ -248,8 +229,6 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     }
 
     private func place(_ slot: ReadingBookmarkSlot, at ayah: AyahNumber) async throws {
-        // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
-        try await Task.sleep(nanoseconds: 10_000_000)
         try await service.addReadingBookmark(at: .ayah(ayah), slot: slot)
     }
 

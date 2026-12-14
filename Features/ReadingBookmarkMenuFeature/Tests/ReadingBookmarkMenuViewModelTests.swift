@@ -144,6 +144,17 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertNotNil(toast?.action)
     }
 
+    func test_selectSlot_makesItTheLikelyReading() async {
+        let likely = LikelyReadingBookmark()
+        let sut = makeSUT(target: .ayah(ayah(2)), likely: likely)
+        let startTask = await start(sut)
+        defer { startTask.cancel() }
+
+        _ = await sut.select(.red)
+
+        XCTAssertEqual(likely.slot(among: []), .red)
+    }
+
     func test_firstSave_explainsSavingOnce() async throws {
         let sut = makeSUT(target: .ayah(ayah(2)))
         let startTask = await start(sut)
@@ -481,8 +492,11 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         ReadingBookmarkExplanationPreferences.shared.hasExplainedMove = false
     }
 
-    private func makeSUT(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
-        ReadingBookmarkMenuViewModel(service: service, actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()), target: target)
+    private func makeSUT(
+        target: ReadingBookmarkMenuViewModel.Target,
+        likely: LikelyReadingBookmark = LikelyReadingBookmark()
+    ) -> ReadingBookmarkMenuViewModel {
+        ReadingBookmarkMenuViewModel(service: service, actions: ReadingBookmarkActions(service: service, likely: likely), target: target)
     }
 
     private func start(_ sut: ReadingBookmarkMenuViewModel) async -> Task<Void, Never> {

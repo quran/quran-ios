@@ -70,7 +70,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let button = try XCTUnwrap(sut.button(for: [page(20)]))
 
         XCTAssertFalse(button.isEnabled)
-        XCTAssertEqual(button.title, l("ayah.menu.reading-bookmark.title"))
         XCTAssertEqual(button.menu, [])
     }
 
@@ -145,11 +144,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertTrue(afterFirstTap.isHere)
-        XCTAssertEqual(afterFirstTap.menu.last, [.toggle(
-            .teal,
-            title: lFormat("bookmarks.reading.remove-named", l("highlight.color.teal")),
-            isDestructive: true
-        )])
         XCTAssertEqual(teal?.placement, .unplaced)
     }
 

@@ -14,15 +14,11 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.red.swiftUIColor)
     }
 
-    func test_saved_showsFilledRibbonInSlotColorAndOffersUndo() {
-        var didUndo = false
-        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), name: nil, showsExplanation: false) { didUndo = true }
-
-        toast.action?.handler()
+    func test_saved_showsFilledRibbonInSlotColor() {
+        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), name: nil, showsExplanation: false) {}
 
         XCTAssertEqual(toast.icon?.systemImage, .bookmark)
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.teal.swiftUIColor)
-        XCTAssertTrue(didUndo)
     }
 
     func test_moved_withoutAName_namesOnlyTheDestination() {

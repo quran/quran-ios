@@ -16,20 +16,6 @@
         <string>%li dấu trang</string>
       </dict>
     </dict>
-    <key>bookmarks.editor.title</key>
-    <dict>
-      <key>NSStringLocalizedFormatKey</key>
-      <string>%#@ayahs@</string>
-      <key>ayahs</key>
-      <dict>
-        <key>NSStringFormatSpecTypeKey</key>
-        <string>NSStringPluralRuleType</string>
-        <key>NSStringFormatValueTypeKey</key>
-        <string>li</string>
-        <key>other</key>
-        <string>Lưu ayah...</string>
-      </dict>
-    </dict>
     <key>notes.editor.words-count</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

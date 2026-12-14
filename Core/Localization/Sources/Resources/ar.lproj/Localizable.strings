@@ -254,15 +254,17 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "هل أنت متأكد من رغبتك في إزالة جميع التظليلات باللون “%@”؟";
 "bookmarks.collections.ayahs.open-hint" = "يفتح هذه الآية في القرآن.";
+// Sort choice on a highlight color's or collection's page: the most recently highlighted or added ayahs first.
+"bookmarks.collections.ayahs.sort.newest-first" = "الأحدث أولًا";
+// Sort choice on a highlight color's or collection's page: ayahs in the order they appear in the Quran.
+"bookmarks.collections.ayahs.sort.quran-order" = "ترتيب المصحف";
 "bookmarks.collections.ayahs.no-data.title" = "لا توجد أي مرجعيات";
 "bookmarks.collections.ayahs.no-data.text" = "ستظهر هنا الآيات التي تضيف لها إشارة مرجعية أثناء القراءة.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "ستظهر هنا الآيات التي تميّزها باللون %@ أثناء القراءة.";
 "bookmarks.editor.collection.unselected" = "غير محددة";
 "bookmarks.editor.collection.mixed" = "محددة جزئيًا";
 "bookmarks.editor.collection.selected" = "محددة";
-"bookmarks.editor.error.highlight-unavailable" = "لا تزال ألوان التمييز قيد التحميل. حاول مرة أخرى.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "أضف الآيات إلى المفضلة أو إلى مجموعاتك الخاصة، مثل الأدعية أو مراجعة الحفظ. وألوان التحديد هنا أيضًا.";
+"bookmarks.editor.intro" = "أضف الآيات إلى المفضلة أو إلى مجموعاتك الخاصة، مثل الأدعية أو مراجعة الحفظ.";
 "notes.sync.no-data.title" = "لا توجد ملاحظات بعد";
 "notes.sync.no-data.text" = "اضغط مطولًا على آية أثناء القراءة، ثم اضغط على «اضف ملاحظة» لكتابة ملاحظتك الأولى.";
 "notes.no-data.title" = "إضافة آيات مرجعية...";
@@ -293,6 +295,7 @@
 "notes.no-data.highlights.text" = "تحديداتك موجودة في تبويب المرجعيات.";
 "ayah.menu.copy" = "نسخ";
 "ayah.menu.share" = "مشاركة...";
+"ayah.menu.save-to-collection" = "حفظ في مجموعة...";
 "ayah.menu.play-end-juz" = "إلى نهاية الجزء";
 "ayah.menu.play-end-surah" = "إلى نهاية السورة";
 "ayah.menu.play-end-page" = "إلى نهاية الصفحة";

@@ -48,6 +48,7 @@ public struct AyahMenuView: View {
         case .highlights:
             ScrollView {
                 NoteCircles(selectedColor: existingHighlightedColor, tapped: dataObject.actions.highlight)
+                    .padding()
             }
             .preferredContentSizeMatchesScrollView()
             .transition(.scale(scale: 2).combined(with: .opacity))
@@ -127,6 +128,10 @@ private struct AyahMenuViewList: View {
 
     // MARK: Private
 
+    #if QURAN_SYNC
+    @ScaledMetric private var colorsVerticalPadding = 4.0
+    #endif
+
     /// Each group is one section of the menu, like the sections of a native menu. The rows sit on the popover
     /// background, with one separator between consecutive visible groups and none inside a group.
     private enum MenuGroup: CaseIterable {
@@ -186,9 +191,23 @@ private struct AyahMenuViewList: View {
 
     @ViewBuilder private var annotations: some View {
         #if QURAN_SYNC
+        NoteCircles(
+            selectedColor: dataObject.selectedHighlightColor,
+            style: .menuRow,
+            tapped: dataObject.actions.highlight,
+            remove: dataObject.isHighlighted ? dataObject.actions.removeHighlight : nil
+        )
+        .padding(.horizontal)
+        .padding(.vertical, colorsVerticalPadding)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(l("ayah.menu.highlight"))
         readingBookmarkRow(dataObject.readingBookmarkState)
-        Row(title: dataObject.bookmarkTitle, action: dataObject.actions.bookmark) {
-            bookmarkIcon
+        Row(title: l("ayah.menu.save-to-collection"), action: dataObject.actions.bookmark) {
+            if dataObject.isInCollection {
+                NoorSystemImage.starFilled.image
+            } else {
+                NoorSystemImage.star.image
+            }
         }
         #else
         if dataObject.state == .noHighlight {
@@ -231,21 +250,6 @@ private struct AyahMenuViewList: View {
     }
 
     #if QURAN_SYNC
-    @ViewBuilder private var bookmarkIcon: some View {
-        switch dataObject.bookmarkState {
-        case .unhighlighted:
-            NoorSystemImage.star.image
-        case .bookmarked:
-            NoorSystemImage.starFilled.image
-        case .partiallyHighlighted:
-            HighlightPaletteIcon()
-        case .highlighted(let color):
-            IconCircle(color: color)
-        }
-    }
-    #endif
-
-    #if QURAN_SYNC
     @ViewBuilder
     private func readingBookmarkRow(_ state: AyahMenuUI.ReadingBookmarkState) -> some View {
         switch state {
@@ -281,14 +285,12 @@ private struct AyahMenuViewList: View {
     #endif
 
     private var noteIcon: some View {
-        Group {
-            if dataObject.usesSyncedNotesIcon {
-                NoorSystemImage.notes.image
-            } else {
-                NoorSystemImage.notes.image
-                    .foregroundColor(dataObject.highlightingColor.color)
-            }
-        }
+        #if QURAN_SYNC
+        NoorSystemImage.notes.image
+        #else
+        NoorSystemImage.notes.image
+            .foregroundColor(dataObject.highlightingColor.color)
+        #endif
     }
 }
 
@@ -507,6 +509,7 @@ private struct IdealWidthUpToOfferedLayout: Layout {
     }
 }
 
+#if !QURAN_SYNC
 private struct IconCircle: View {
     @ScaledMetric private var minLength = 20.0
 
@@ -516,51 +519,14 @@ private struct IconCircle: View {
         ColoredCircle(color: color.color, selected: false, minLength: minLength)
     }
 }
-
-#if !QURAN_SYNC
-struct NoteCircles: View {
-    // MARK: Internal
-
-    let selectedColor: HighlightColor?
-    let tapped: @Sendable (HighlightColor) async -> Void
-
-    var body: some View {
-        row {
-            ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                AsyncButton(
-                    action: { await tapped(color) },
-                    label: { NoteCircle(color: color.color, selected: color == selectedColor) }
-                )
-                .accessibilityLabel(color.localizedName)
-                .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
-            }
-        }
-        .padding()
-    }
-
-    // MARK: Private
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Below accessibility sizes the circles stay on one row, and the popover widens to fit them if the menu was
-    /// narrower. At accessibility sizes one row is wider than the screen, so the circles wrap to the menu's width.
-    @ViewBuilder
-    private func row(@ViewBuilder content: () -> some View) -> some View {
-        if dynamicTypeSize.isAccessibilitySize, #available(iOS 16.0, *) {
-            WrappingHStack(fitContentWidth: true) {
-                content()
-            }
-        } else {
-            HStack(content: content)
-        }
-    }
-}
 #endif
 
 #if QURAN_SYNC
 private let previewActions = AyahMenuUI.Actions(
     play: {},
     repeatVerses: {},
+    highlight: { _ in },
+    removeHighlight: {},
     bookmark: {},
     addNote: {},
     deleteNote: {},
@@ -626,39 +592,18 @@ private let previewActions = AyahMenuUI.Actions(
     .environment(\.sizeCategory, .extraExtraExtraLarge)
 }
 
-#if !QURAN_SYNC
-#Preview("Highlight Colors") {
-    NoteCircles(selectedColor: .blue, tapped: { _ in })
-        .background(.regularMaterial)
-}
-#endif
-
 private func previewDataObject(
     highlightingColor: HighlightColor,
     state: AyahMenuUI.NoteState,
     isTranslationView: Bool
 ) -> AyahMenuUI.DataObject {
     #if QURAN_SYNC
-    let bookmarkState: AyahMenuUI.BookmarkState = switch state {
-    case .noHighlight:
-        .unhighlighted
-    case .highlighted:
-        .partiallyHighlighted
-    case .noted:
-        .highlighted(highlightingColor)
-    }
-    let bookmarkTitle = switch state {
-    case .highlighted:
-        "Save Ayahs..."
-    case .noHighlight, .noted:
-        "Save Ayah..."
-    }
     return AyahMenuUI.DataObject(
-        highlightingColor: highlightingColor,
         state: state,
-        bookmarkTitle: bookmarkTitle,
         notesTitle: "Notes (3)",
-        bookmarkState: bookmarkState,
+        isInCollection: state == .noted,
+        selectedHighlightColor: state == .noted ? highlightingColor : nil,
+        isHighlighted: state != .noHighlight,
         playSubtitle: "To the end of Juz'",
         repeatSubtitle: "selected verses",
         actions: previewActions,

@@ -21,8 +21,13 @@ struct BookmarksPreferences {
     @Preference(oldPageBookmarksTipDismissedKey)
     var isOldPageBookmarksTipDismissed: Bool
 
+    /// How highlight color and collection pages order their ayahs.
+    @TransformedPreference(ayahSetSortOrderKey, transformer: .rawRepresentable(defaultValue: .newestFirst))
+    var ayahSetSortOrder: AyahSetSortOrder
+
     static func reset() {
         Preferences.shared.removeValueForKey(oldPageBookmarksTipDismissedKey)
+        Preferences.shared.removeValueForKey(ayahSetSortOrderKey)
     }
 
     // MARK: Private
@@ -35,6 +40,11 @@ struct BookmarksPreferences {
     private static let oldPageBookmarksTipDismissedKey = PreferenceKey<Bool>(
         key: "com.quran.bookmarks.old-page-bookmarks-tip-dismissed",
         defaultValue: false
+    )
+
+    private static let ayahSetSortOrderKey = PreferenceKey<Int>(
+        key: "com.quran.bookmarks.ayah-set-sort-order",
+        defaultValue: AyahSetSortOrder.newestFirst.rawValue
     )
 }
 #endif

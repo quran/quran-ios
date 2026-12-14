@@ -87,6 +87,8 @@ public struct AyahMenuBuilder {
             verses: input.verses,
             textRetriever: textRetriever,
             notes: input.notes,
+            analytics: container.analytics,
+            highlightService: container.ayahHighlightService(),
             highlightVerses: input.highlightVerses,
             bookmarkedVerses: input.bookmarkedVerses,
             readingBookmark: input.readingBookmark,
@@ -99,6 +101,7 @@ public struct AyahMenuBuilder {
             verses: input.verses,
             textRetriever: textRetriever,
             notes: input.notes,
+            analytics: container.analytics,
             noteService: container.noteService()
         )
         #endif

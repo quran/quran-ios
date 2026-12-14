@@ -230,11 +230,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     // MARK: - View Controllable
 
-    func shareText(_ lines: [String], in sourceView: UIView, at point: CGPoint, completion: @escaping () -> Void) {
+    func shareText(
+        _ lines: [String],
+        in sourceView: UIView,
+        at point: CGPoint,
+        completion: @escaping (UIActivity.ActivityType?, Bool) -> Void
+    ) {
         let activityViewController = UIActivityViewController(activityItems: lines, applicationActivities: nil)
-        activityViewController.completionWithItemsHandler = { _, _, _, _ in
-            completion()
-        }
+        activityViewController.setCompletionWhenDone(completion)
         if let sharePresentationController = activityViewController.popoverPresentationController {
             sharePresentationController.sourceView = sourceView
             sharePresentationController.sourceRect = CGRect(x: point.x, y: point.y, width: 1, height: 1)

@@ -57,7 +57,13 @@ protocol QuranPresentable: UIViewController {
     func updateBookmark(_ isBookmarked: Bool)
     #endif
 
-    func shareText(_ lines: [String], in sourceView: UIView, at point: CGPoint, completion: @escaping () -> Void)
+    /// Presents the share sheet; `completion` runs once, when it is done, with the picked activity.
+    func shareText(
+        _ lines: [String],
+        in sourceView: UIView,
+        at point: CGPoint,
+        completion: @escaping (UIActivity.ActivityType?, Bool) -> Void
+    )
 
     func presentMoreMenu(_ viewController: UIViewController)
     func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint)
@@ -93,6 +99,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let translationVerseBuilder: TranslationVerseBuilder
         let resources: ReadingResourcesService
         let annotationsObserver: QuranAnnotationsObserver
+        let analytics: AnalyticsLibrary
         #if QURAN_SYNC
         let ayahNotesBuilder: AyahNotesBuilder
         let bookmarkAyahsBuilder: BookmarkAyahsBuilder
@@ -100,7 +107,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder
         #else
         let noteEditorBuilder: NoteEditorBuilder
-        let analytics: AnalyticsLibrary
         let pageBookmarkService: PageBookmarkService
         let noteService: NoteService
         #endif
@@ -273,7 +279,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         logger.info("Quran: share text")
         dismissAyahMenu()
         presenter?.dismissPresentedViewController { [weak self] in
-            self?.presenter?.shareText(lines, in: sourceView, at: point, completion: {})
+            self?.presenter?.shareText(lines, in: sourceView, at: point) { activityType, completed in
+                self?.deps.analytics.ayahShareActivity(activityType, completed: completed)
+            }
         }
     }
 
@@ -328,8 +336,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             }
             let viewController = deps.bookmarkAyahsBuilder.build(
                 verses: verses,
-                collections: deps.annotationsObserver.collections,
-                highlights: deps.overlayService.overlays.colorHighlights
+                collections: deps.annotationsObserver.collections
             )
             presenter?.presentBookmarkAyahs(viewController)
         }

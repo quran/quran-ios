@@ -29,6 +29,7 @@ public enum NoorSystemImage: String {
     case book
     case bookFilled = "book.fill"
     case colorSwatch = "circle.fill"
+    case removeHighlight = "circle.slash"
     case plus
     case plusCircle = "plus.circle"
     case notes = "text.bubble"

@@ -21,6 +21,9 @@ final class AyahSetViewModel: ObservableObject {
     ) {
         self.dataSource = dataSource
         content = dataSource.initialContent
+        let preferences = BookmarksPreferences.shared
+        self.preferences = preferences
+        sortOrder = preferences.ayahSetSortOrder
         self.quranTextDataService = quranTextDataService
         reading = ReadingPreferences.shared.reading
         self.navigateToAyah = navigateToAyah
@@ -32,6 +35,7 @@ final class AyahSetViewModel: ObservableObject {
     // MARK: Internal
 
     @Published private(set) var content: AyahSetContent
+    @Published private(set) var sortOrder: AyahSetSortOrder
     @Published private(set) var ayahTexts: [AyahNumber: QuranText] = [:]
     @Published private(set) var reading: Reading
     @Published var editMode: EditMode = .inactive
@@ -40,6 +44,17 @@ final class AyahSetViewModel: ObservableObject {
     @Published var isPresentingDeleteConfirmation = false
     @Published var nameAlert: CollectionNameAlert = .hidden
     @Published var pendingName = ""
+
+    var entries: [AyahSetEntry] {
+        sortOrder.sorted(content.entries)
+    }
+
+    /// Orders the ayahs by `sortOrder`, and remembers it for every highlight color and collection page.
+    func sort(by sortOrder: AyahSetSortOrder) {
+        logger.info("Bookmarks: sort ayah set by \(sortOrder)")
+        self.sortOrder = sortOrder
+        preferences.ayahSetSortOrder = sortOrder
+    }
 
     func start() async {
         do {
@@ -157,6 +172,7 @@ final class AyahSetViewModel: ObservableObject {
     private let dataSource: any AyahSetDataSource
     private let quranTextDataService: QuranTextDataService
     private let readingPreferences = ReadingPreferences.shared
+    private let preferences: BookmarksPreferences
     private let navigateToAyah: (AyahNumber) -> Void
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false

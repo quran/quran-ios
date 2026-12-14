@@ -39,6 +39,8 @@ final class AyahMenuViewController: UIViewController {
         let actions = AyahMenuUI.Actions(
             play: { [weak self] in self?.viewModel.play() },
             repeatVerses: { [weak self] in self?.viewModel.repeatVerses() },
+            highlight: { [weak self] color in await self?.viewModel.highlight(color: color) },
+            removeHighlight: { [weak self] in await self?.viewModel.removeHighlight() },
             bookmark: { [weak self] in self?.viewModel.bookmark() },
             addNote: { [weak self] in await self?.viewModel.editNote() },
             deleteNote: { [weak self] in await self?.viewModel.deleteNotes() },
@@ -59,30 +61,27 @@ final class AyahMenuViewController: UIViewController {
             share: { [weak self] in await self?.viewModel.share() }
         )
         #endif
-        let highlightingColor = viewModel.highlightingColor
         #if QURAN_SYNC
         let dataObject = AyahMenuUI.DataObject(
-            highlightingColor: highlightingColor,
             state: viewModel.noteState,
-            bookmarkTitle: viewModel.bookmarkTitle,
             notesTitle: viewModel.notesTitle,
-            bookmarkState: viewModel.bookmarkState,
+            isInCollection: viewModel.isInCollection,
+            selectedHighlightColor: viewModel.selectedHighlightColor,
+            isHighlighted: viewModel.isHighlighted,
             playSubtitle: viewModel.playSubtitle,
             repeatSubtitle: viewModel.repeatSubtitle,
             actions: actions,
             isTranslationView: viewModel.isTranslationView,
-            usesSyncedNotesIcon: viewModel.usesSyncedNotesIcon,
             readingBookmarkState: viewModel.readingBookmarkState
         )
         #else
         let dataObject = AyahMenuUI.DataObject(
-            highlightingColor: highlightingColor,
+            highlightingColor: viewModel.highlightingColor,
             state: viewModel.noteState,
             playSubtitle: viewModel.playSubtitle,
             repeatSubtitle: viewModel.repeatSubtitle,
             actions: actions,
-            isTranslationView: viewModel.isTranslationView,
-            usesSyncedNotesIcon: viewModel.usesSyncedNotesIcon
+            isTranslationView: viewModel.isTranslationView
         )
         #endif
         showAyahMenu(dataObject)

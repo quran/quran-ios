@@ -37,6 +37,30 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         }
     }
 
+    func test_menuRowColors_fitThePopoverWidthAtAccessibilityTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        for size in [DynamicTypeSize.accessibility1, .accessibility3, .accessibility5] {
+            XCTAssertLessThanOrEqual(menuRowSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
+        }
+    }
+
+    func test_menuRowColors_keepFullTapAreasAtSmallTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        let size = menuRowSize(at: .xSmall, width: .greatestFiniteMagnitude, padded: false)
+
+        XCTAssertEqual(size.width, 6 * 44, accuracy: 0.5)
+        XCTAssertEqual(size.height, 44, accuracy: 0.5)
+    }
+
+    func test_menuRowItemsWithoutWrapping_splitIntoRowsInOrder() {
+        let items = HighlightColor.sortedColors.map(NoteCircles.Item.color) + [.remove]
+
+        let rows = NoteCircles.rows(of: items, perRow: 4)
+
+        XCTAssertEqual(rows, [Array(items[0 ..< 4]), Array(items[4...])])
+        XCTAssertEqual(NoteCircles.rows(of: items, perRow: 0).count, items.count)
+    }
+
     #if !QURAN_SYNC
     /// At Accessibility XL the five highlight colors needed about 446 points in one row, wider than the screen.
     func test_highlightColors_fitThePopoverWidthAtLargerTextSizes() {
@@ -115,6 +139,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     private func highlightColorsSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
         UIHostingController(
             rootView: NoteCircles(selectedColor: .green, tapped: { _ in })
+                .padding()
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
                 .dynamicTypeSize(size)
@@ -123,11 +148,25 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     }
     #endif
 
+    @available(iOS 17.0, *)
+    private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true) -> CGSize {
+        UIHostingController(
+            rootView: NoteCircles(selectedColor: .green, style: .menuRow, tapped: { _ in }, remove: {})
+                .padding(.horizontal, padded ? nil : 0)
+                .environment(\.locale, Locale(identifier: "en-CA"))
+                .typesettingLanguage(Locale.Language(identifier: "en"))
+                .dynamicTypeSize(size)
+        )
+        .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+    }
+
     private var dataObject: AyahMenuUI.DataObject {
         #if QURAN_SYNC
         let actions = AyahMenuUI.Actions(
             play: {},
             repeatVerses: {},
+            highlight: { _ in },
+            removeHighlight: {},
             bookmark: {},
             addNote: {},
             deleteNote: {},
@@ -137,10 +176,11 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             showReadingBookmarkMenu: {}
         )
         return AyahMenuUI.DataObject(
-            highlightingColor: .green,
             state: .noHighlight,
-            bookmarkTitle: "Save Ayah...",
             notesTitle: "Notes",
+            isInCollection: false,
+            selectedHighlightColor: .green,
+            isHighlighted: true,
             playSubtitle: "to the end of Juz'",
             repeatSubtitle: "selected verse",
             actions: actions,

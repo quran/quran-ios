@@ -26,30 +26,6 @@
         <string>%li إشارة مرجعية</string>
       </dict>
     </dict>
-    <key>bookmarks.editor.title</key>
-    <dict>
-      <key>NSStringLocalizedFormatKey</key>
-      <string>%#@ayahs@</string>
-      <key>ayahs</key>
-      <dict>
-        <key>NSStringFormatSpecTypeKey</key>
-        <string>NSStringPluralRuleType</string>
-        <key>NSStringFormatValueTypeKey</key>
-        <string>li</string>
-        <key>zero</key>
-        <string>حفظ الآيات...</string>
-        <key>one</key>
-        <string>حفظ آية...</string>
-        <key>two</key>
-        <string>حفظ آيتين...</string>
-        <key>few</key>
-        <string>حفظ الآيات...</string>
-        <key>many</key>
-        <string>حفظ الآيات...</string>
-        <key>other</key>
-        <string>حفظ الآيات...</string>
-      </dict>
-    </dict>
     <key>notes.editor.words-count</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

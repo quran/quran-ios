@@ -16,6 +16,8 @@ public enum AyahMenuUI {
         public init(
             play: @escaping AsyncAction,
             repeatVerses: @escaping AsyncAction,
+            highlight: @Sendable @escaping (HighlightColor) async -> Void,
+            removeHighlight: @escaping AsyncAction,
             bookmark: @escaping AsyncAction,
             addNote: @escaping AsyncAction,
             deleteNote: @escaping AsyncAction,
@@ -26,6 +28,8 @@ public enum AyahMenuUI {
         ) {
             self.play = play
             self.repeatVerses = repeatVerses
+            self.highlight = highlight
+            self.removeHighlight = removeHighlight
             self.bookmark = bookmark
             self.addNote = addNote
             self.deleteNote = deleteNote
@@ -60,10 +64,10 @@ public enum AyahMenuUI {
 
         let play: AsyncAction
         let repeatVerses: AsyncAction
-        #if QURAN_SYNC
-        let bookmark: AsyncAction
-        #else
         let highlight: @Sendable (HighlightColor) async -> Void
+        #if QURAN_SYNC
+        let removeHighlight: AsyncAction
+        let bookmark: AsyncAction
         #endif
         let addNote: AsyncAction
         let deleteNote: AsyncAction
@@ -80,28 +84,26 @@ public enum AyahMenuUI {
 
         #if QURAN_SYNC
         public init(
-            highlightingColor: HighlightColor,
             state: NoteState,
-            bookmarkTitle: String,
             notesTitle: String,
-            bookmarkState: BookmarkState = .unhighlighted,
+            isInCollection: Bool,
+            selectedHighlightColor: HighlightColor?,
+            isHighlighted: Bool,
             playSubtitle: String,
             repeatSubtitle: String,
             actions: Actions,
             isTranslationView: Bool,
-            usesSyncedNotesIcon: Bool = false,
             readingBookmarkState: ReadingBookmarkState
         ) {
-            self.highlightingColor = highlightingColor
             self.state = state
-            self.bookmarkTitle = bookmarkTitle
             self.notesTitle = notesTitle
-            self.bookmarkState = bookmarkState
+            self.isInCollection = isInCollection
+            self.selectedHighlightColor = selectedHighlightColor
+            self.isHighlighted = isHighlighted
             self.playSubtitle = playSubtitle
             self.repeatSubtitle = repeatSubtitle
             self.actions = actions
             self.isTranslationView = isTranslationView
-            self.usesSyncedNotesIcon = usesSyncedNotesIcon
             self.readingBookmarkState = readingBookmarkState
         }
         #else
@@ -111,8 +113,7 @@ public enum AyahMenuUI {
             playSubtitle: String,
             repeatSubtitle: String,
             actions: Actions,
-            isTranslationView: Bool,
-            usesSyncedNotesIcon: Bool = false
+            isTranslationView: Bool
         ) {
             self.highlightingColor = highlightingColor
             self.state = state
@@ -120,25 +121,28 @@ public enum AyahMenuUI {
             self.repeatSubtitle = repeatSubtitle
             self.actions = actions
             self.isTranslationView = isTranslationView
-            self.usesSyncedNotesIcon = usesSyncedNotesIcon
         }
         #endif
 
         // MARK: Internal
 
-        let highlightingColor: HighlightColor
         let state: NoteState
         let actions: Actions
         #if QURAN_SYNC
-        let bookmarkTitle: String
         let notesTitle: String
-        let bookmarkState: BookmarkState
+        /// Whether any selected ayah is in Favorites or another collection.
+        let isInCollection: Bool
+        /// The color every selected ayah is highlighted in, or `nil` when their colors differ or some aren't highlighted.
+        let selectedHighlightColor: HighlightColor?
+        /// Whether any selected ayah is highlighted.
+        let isHighlighted: Bool
         let readingBookmarkState: ReadingBookmarkState
+        #else
+        let highlightingColor: HighlightColor
         #endif
         let playSubtitle: String
         let repeatSubtitle: String
         let isTranslationView: Bool
-        let usesSyncedNotesIcon: Bool
     }
 
     // MARK: Public
@@ -150,13 +154,6 @@ public enum AyahMenuUI {
     }
 
     #if QURAN_SYNC
-    public enum BookmarkState: Equatable {
-        case unhighlighted
-        case bookmarked
-        case partiallyHighlighted
-        case highlighted(HighlightColor)
-    }
-
     public enum ReadingBookmarkState: Equatable {
         case disabled(message: String)
         case available(bookmark: PlacedReadingBookmark?, subtitle: String, showsNewBadge: Bool)

@@ -32,11 +32,11 @@ struct AyahSetBuilder {
         )
     }
 
-    func buildHighlights(color: HighlightColor, ayahs: [AyahNumber]) -> UIViewController {
+    func buildHighlights(color: HighlightColor, highlights: [HighlightedAyah]) -> UIViewController {
         build(
             dataSource: HighlightAyahSetDataSource(
                 color: color,
-                initialAyahs: ayahs,
+                initialHighlights: highlights,
                 service: ayahHighlightService
             ),
             dataSourceDeleted: {}

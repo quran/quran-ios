@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "¿Seguro que quieres quitar todos los resaltados de color «%@»?";
 "bookmarks.collections.ayahs.open-hint" = "Abre esta aleya en el Corán.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Más recientes primero";
+"bookmarks.collections.ayahs.sort.quran-order" = "Orden del Corán";
 "bookmarks.collections.ayahs.no-data.title" = "Sin Favoritos";
 "bookmarks.collections.ayahs.no-data.text" = "Las aleyas que marques mientras lees aparecerán aquí.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Las aleyas que resaltes de color %@ mientras lees aparecerán aquí.";
 "bookmarks.editor.collection.unselected" = "No seleccionado";
 "bookmarks.editor.collection.mixed" = "Selección parcial";
 "bookmarks.editor.collection.selected" = "Seleccionado";
-"bookmarks.editor.error.highlight-unavailable" = "Los colores de resaltado todavía se están cargando. Inténtalo de nuevo.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Guarda aleyas en Favoritos o en tus propias colecciones, como Duas o Repaso de hifz. Los colores de resaltado también están aquí.";
+"bookmarks.editor.intro" = "Guarda aleyas en Favoritos o en tus propias colecciones, como Duas o Repaso de hifz.";
 "notes.sync.no-data.title" = "Aún no hay notas";
 "notes.sync.no-data.text" = "Mantén pulsada una aleya mientras lees y toca «Añadir nota» para escribir tu primera nota.";
 "notes.no-data.title" = "Añadiendo destacados de Ayah...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Tus resaltados están en la pestaña Favoritos.";
 "ayah.menu.copy" = "Copiar";
 "ayah.menu.share" = "Compartir…";
+"ayah.menu.save-to-collection" = "Guardar en colección…";
 "ayah.menu.play-end-juz" = "hasta el final del Juz'";
 "ayah.menu.play-end-surah" = "hasta el final de la Surah";
 "ayah.menu.play-end-page" = "hasta el final de la página";

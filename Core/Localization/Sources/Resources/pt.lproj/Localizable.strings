@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Tem certeza de que deseja remover todos os destaques com a cor “%@”?";
 "bookmarks.collections.ayahs.open-hint" = "Abre esta ayah no Alcorão.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Mais recentes primeiro";
+"bookmarks.collections.ayahs.sort.quran-order" = "Ordem do Alcorão";
 "bookmarks.collections.ayahs.no-data.title" = "Sem Marcadores";
 "bookmarks.collections.ayahs.no-data.text" = "As ayahs marcadas durante a leitura aparecerão aqui.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "As ayahs destacadas com a cor %@ durante a leitura aparecerão aqui.";
 "bookmarks.editor.collection.unselected" = "Não selecionado";
 "bookmarks.editor.collection.mixed" = "Parcialmente selecionado";
 "bookmarks.editor.collection.selected" = "Selecionado";
-"bookmarks.editor.error.highlight-unavailable" = "As cores de destaque ainda estão sendo carregadas. Tente novamente.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Salve ayahs nos Favoritos ou nas suas próprias coleções, como Duas ou Revisão de hifz. As cores de destaque também estão aqui.";
+"bookmarks.editor.intro" = "Salve ayahs nos Favoritos ou nas suas próprias coleções, como Duas ou Revisão de hifz.";
 "notes.sync.no-data.title" = "Ainda não há notas";
 "notes.sync.no-data.text" = "Toque e segure em uma ayah durante a leitura, depois toque em “Adicionar nota” para escrever sua primeira nota.";
 "notes.no-data.title" = "Adicionando destaques de Ayah...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Seus destaques estão na aba Favoritos.";
 "ayah.menu.copy" = "Copiar";
 "ayah.menu.share" = "Compartilhar...";
+"ayah.menu.save-to-collection" = "Salvar em coleção...";
 "ayah.menu.play-end-juz" = "até o final do Juz'";
 "ayah.menu.play-end-surah" = "até o final da Surah";
 "ayah.menu.play-end-page" = "até o final da página";

@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "“%@” renkli tüm vurguları kaldırmak istediğinizden emin misiniz?";
 "bookmarks.collections.ayahs.open-hint" = "Bu ayeti Kur’an’da açar.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Önce en yeni";
+"bookmarks.collections.ayahs.sort.quran-order" = "Kur’an sırası";
 "bookmarks.collections.ayahs.no-data.title" = "Sayfa işareti yok";
 "bookmarks.collections.ayahs.no-data.text" = "Okurken yer imi eklediğiniz ayetler burada görünür.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Okurken %@ renkle vurguladığınız ayetler burada görünür.";
 "bookmarks.editor.collection.unselected" = "Seçili değil";
 "bookmarks.editor.collection.mixed" = "Kısmen seçili";
 "bookmarks.editor.collection.selected" = "Seçili";
-"bookmarks.editor.error.highlight-unavailable" = "Vurgu renkleri hâlâ yükleniyor. Lütfen tekrar deneyin.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin. Vurgu renkleri de burada.";
+"bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin.";
 "notes.sync.no-data.title" = "Henüz not yok";
 "notes.sync.no-data.text" = "Okurken bir ayete basılı tutun, ardından ilk notunuzu yazmak için “Not Ekle”ye dokunun.";
 "notes.no-data.title" = "Vurgulanan ayetler kaydediliyor...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Vurgularınız Sayfa işaretleri sekmesinde.";
 "ayah.menu.copy" = "Kopyala";
 "ayah.menu.share" = "Paylaş...";
+"ayah.menu.save-to-collection" = "Koleksiyona kaydet...";
 "ayah.menu.play-end-juz" = "Cüzün sonuna kadar";
 "ayah.menu.play-end-surah" = "Sure'nin sonuna kadar";
 "ayah.menu.play-end-page" = "Sayfanın sonuna kadar";

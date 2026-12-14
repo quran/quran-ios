@@ -43,13 +43,24 @@ private final class AyahSetMenuController {
         updateNavigationItem(
             editMode: viewModel.editMode,
             content: viewModel.content,
-            isRemovingAllAyahs: viewModel.isRemovingAllAyahs
+            isRemovingAllAyahs: viewModel.isRemovingAllAyahs,
+            sortOrder: viewModel.sortOrder
         )
-        Publishers.CombineLatest3(viewModel.$editMode, viewModel.$content, viewModel.$isRemovingAllAyahs)
-            .sink { [weak self] editMode, content, isRemovingAllAyahs in
-                self?.updateNavigationItem(editMode: editMode, content: content, isRemovingAllAyahs: isRemovingAllAyahs)
-            }
-            .store(in: &cancellables)
+        Publishers.CombineLatest4(
+            viewModel.$editMode,
+            viewModel.$content,
+            viewModel.$isRemovingAllAyahs,
+            viewModel.$sortOrder
+        )
+        .sink { [weak self] editMode, content, isRemovingAllAyahs, sortOrder in
+            self?.updateNavigationItem(
+                editMode: editMode,
+                content: content,
+                isRemovingAllAyahs: isRemovingAllAyahs,
+                sortOrder: sortOrder
+            )
+        }
+        .store(in: &cancellables)
     }
 
     private weak var viewController: UIViewController?
@@ -61,7 +72,12 @@ private final class AyahSetMenuController {
         self?.confirmRemoveAll(sourceBarButtonItem: $0)
     }
 
-    private func updateNavigationItem(editMode: EditMode, content: AyahSetContent, isRemovingAllAyahs: Bool) {
+    private func updateNavigationItem(
+        editMode: EditMode,
+        content: AyahSetContent,
+        isRemovingAllAyahs: Bool,
+        sortOrder: AyahSetSortOrder
+    ) {
         guard let viewController else {
             return
         }
@@ -86,13 +102,9 @@ private final class AyahSetMenuController {
             let editButton = NavigationBarButton.edit { [weak self] in
                 self?.viewModel.editMode = .active
             }
-            let actions = secondaryActions(for: content)
-            if actions.isEmpty {
-                viewController.navigationItem.rightBarButtonItems = [editButton]
-            } else {
-                let menuButton = NavigationBarButton.overflow(menu: UIMenu(children: actions))
-                viewController.navigationItem.rightBarButtonItems = [editButton, menuButton]
-            }
+            let menu = UIMenu(children: [sortMenu(selected: sortOrder)] + secondaryActions(for: content))
+            let menuButton = NavigationBarButton.overflow(menu: menu)
+            viewController.navigationItem.rightBarButtonItems = [editButton, menuButton]
         }
     }
 
@@ -140,6 +152,20 @@ private final class AyahSetMenuController {
         }
     }
 
+    private func sortMenu(selected: AyahSetSortOrder) -> UIMenu {
+        UIMenu(
+            options: .displayInline,
+            children: AyahSetSortOrder.allCases.map { sortOrder in
+                UIAction(
+                    title: sortOrder.title,
+                    state: sortOrder == selected ? .on : .off
+                ) { [weak self] _ in
+                    self?.viewModel.sort(by: sortOrder)
+                }
+            }
+        )
+    }
+
     private func secondaryActions(for content: AyahSetContent) -> [UIAction] {
         var actions: [UIAction] = []
         if content.canRename {
@@ -169,6 +195,15 @@ private final class AyahSetMenuController {
         }
 
         return actions
+    }
+}
+
+private extension AyahSetSortOrder {
+    var title: String {
+        switch self {
+        case .newestFirst: l("bookmarks.collections.ayahs.sort.newest-first")
+        case .quranOrder: l("bookmarks.collections.ayahs.sort.quran-order")
+        }
     }
 }
 #endif

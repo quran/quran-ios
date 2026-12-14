@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Adakah anda pasti mahu mengalih keluar semua serlahan warna “%@”?";
 "bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Terbaharu dahulu";
+"bookmarks.collections.ayahs.sort.quran-order" = "Susunan Al-Quran";
 "bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
 "bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Ayat yang anda serlahkan dengan warna %@ semasa membaca akan muncul di sini.";
 "bookmarks.editor.collection.unselected" = "Tidak dipilih";
 "bookmarks.editor.collection.mixed" = "Dipilih sebahagian";
 "bookmarks.editor.collection.selected" = "Dipilih";
-"bookmarks.editor.error.highlight-unavailable" = "Warna serlahan masih dimuatkan. Sila cuba lagi.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Simpan ayat dalam Kegemaran atau koleksi anda sendiri, seperti Doa atau Ulangan Hafazan. Warna serlahan juga ada di sini.";
+"bookmarks.editor.intro" = "Simpan ayat dalam Kegemaran atau koleksi anda sendiri, seperti Doa atau Ulangan Hafazan.";
 "notes.sync.no-data.title" = "Belum ada nota";
 "notes.sync.no-data.text" = "Tekan dan tahan pada Ayah semasa membaca, kemudian tekan “Tambah nota” untuk menulis nota pertama anda.";
 "notes.no-data.title" = "Menambah penekanan Ayah...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
 "ayah.menu.copy" = "Salin";
 "ayah.menu.share" = "Kongsi...";
+"ayah.menu.save-to-collection" = "Simpan ke koleksi...";
 "ayah.menu.play-end-juz" = "hingga akhir Juz'";
 "ayah.menu.play-end-surah" = "hingga akhir Surah";
 "ayah.menu.play-end-page" = "hingga akhir halaman";

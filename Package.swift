@@ -24,7 +24,7 @@ let mobileSyncPackageDependency: Package.Dependency = {
     if let localMobileSyncPackagePath, !localMobileSyncPackagePath.isEmpty {
         return .package(path: localMobileSyncPackagePath)
     }
-    return .package(url: "https://github.com/quran/mobile-sync-spm.git", .upToNextMinor(from: "0.4.19"))
+    return .package(url: "https://github.com/quran/mobile-sync-spm.git", .upToNextMinor(from: "0.5.0"))
 }()
 
 let mobileSyncPackageDependencies: [Package.Dependency] =
@@ -661,6 +661,7 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "AyahMenuFeature", dependencies: [
+            "Analytics",
             "AppDependencies",
             "QuranAudioKit",
             "AnnotationsService",
@@ -672,7 +673,7 @@ private func featuresTargets() -> [[Target]] {
             "AnalyticsFake",
             "NotePersistence",
             "QuranResources",
-        ]),
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
             "AnnotationsService",
@@ -966,7 +967,9 @@ private func featuresTargets() -> [[Target]] {
             "ReadingService",
             "QuranLocalization",
             "ReadingBookmarkMenuFeature",
-        ], testDependencies: mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+        ], testDependencies: [
+            "AnalyticsFake",
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "AppIconFeature", dependencies: [
             "Analytics",

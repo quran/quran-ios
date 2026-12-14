@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "«%@» رەڭدە يورۇتۇلغان بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
 "bookmarks.collections.ayahs.open-hint" = "بۇ ئايەتنى قۇرئاندا ئاچىدۇ.";
+"bookmarks.collections.ayahs.sort.newest-first" = "ئەڭ يېڭىلىرى ئالدىدا";
+"bookmarks.collections.ayahs.sort.quran-order" = "قۇرئان تەرتىپى";
 "bookmarks.collections.ayahs.no-data.title" = "خەتكۈچ يوق";
 "bookmarks.collections.ayahs.no-data.text" = "ئوقۇش جەريانىدا خەتكۈچلىگەن ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "ئوقۇش جەريانىدا %@ رەڭ بىلەن يورۇتقان ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
 "bookmarks.editor.collection.unselected" = "تاللانمىغان";
 "bookmarks.editor.collection.mixed" = "قىسمەن تاللانغان";
 "bookmarks.editor.collection.selected" = "تاللانغان";
-"bookmarks.editor.error.highlight-unavailable" = "يورۇتۇش رەڭلىرى تېخى يۈكلىنىۋاتىدۇ. قايتا سىناڭ.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ. يورۇتۇش رەڭلىرىمۇ مۇشۇ يەردە.";
+"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ.";
 "notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
 "notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
 "notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
 "ayah.menu.copy" = "كۆچۈرۈش";
 "ayah.menu.share" = "ھەمبەھرلەش...";
+"ayah.menu.save-to-collection" = "توپلامغا ساقلاش...";
 "ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
 "ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
 "ayah.menu.play-end-page" = "بەت ئاخىرىغىچە";

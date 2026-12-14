@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "«%@» түспен бөлектелген барлық аяттарды алып тастағыңыз келетініне сенімдісіз бе?";
 "bookmarks.collections.ayahs.open-hint" = "Осы аятты Құранда ашады.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Алдымен ең жаңалары";
+"bookmarks.collections.ayahs.sort.quran-order" = "Құран реті";
 "bookmarks.collections.ayahs.no-data.title" = "Бетбелгі жоқ";
 "bookmarks.collections.ayahs.no-data.text" = "Оқу кезінде бетбелгі қойған аяттарыңыз осында көрсетіледі.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Оқу кезінде %@ түспен бөлектеген аяттарыңыз осында көрсетіледі.";
 "bookmarks.editor.collection.unselected" = "Таңдалмады";
 "bookmarks.editor.collection.mixed" = "Ішінара таңдалды";
 "bookmarks.editor.collection.selected" = "Таңдалды";
-"bookmarks.editor.error.highlight-unavailable" = "Белгілеу түстері әлі жүктелуде. Қайталап көріңіз.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Аяттарды Таңдаулыларға немесе Дұғалар, Хифз қайталау сияқты өз жинақтарыңызға сақтаңыз. Бөлектеу түстері де осында.";
+"bookmarks.editor.intro" = "Аяттарды Таңдаулыларға немесе Дұғалар, Хифз қайталау сияқты өз жинақтарыңызға сақтаңыз.";
 "notes.sync.no-data.title" = "Әзірге ескертпелер жоқ";
 "notes.sync.no-data.text" = "Оқу кезінде аятты басып тұрыңыз, содан кейін алғашқы ескертпеңізді жазу үшін «Ескертпе қосу» түймесін түртіңіз.";
 "notes.no-data.title" = "Аяттың ерекше түсірілімдерін қосу...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Бөлектеулеріңіз Бетбелгілер қойындысында.";
 "ayah.menu.copy" = "Көшіру";
 "ayah.menu.share" = "Бөлісу...";
+"ayah.menu.save-to-collection" = "Жинаққа сақтау...";
 "ayah.menu.play-end-juz" = "Пара соңына дейін";
 "ayah.menu.play-end-surah" = "Сүре соңына дейін";
 "ayah.menu.play-end-page" = "Бет соңына дейін";

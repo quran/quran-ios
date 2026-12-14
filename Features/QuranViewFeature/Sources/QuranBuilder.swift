@@ -66,6 +66,7 @@ public struct QuranBuilder {
             translationVerseBuilder: TranslationVerseBuilder(container: container),
             resources: container.readingResources,
             annotationsObserver: annotationsObserver,
+            analytics: container.analytics,
             ayahNotesBuilder: AyahNotesBuilder(container: container),
             bookmarkAyahsBuilder: BookmarkAyahsBuilder(container: container),
             noteService: noteService,
@@ -91,8 +92,8 @@ public struct QuranBuilder {
             translationVerseBuilder: TranslationVerseBuilder(container: container),
             resources: container.readingResources,
             annotationsObserver: annotationsObserver,
-            noteEditorBuilder: NoteEditorBuilder(container: container),
             analytics: container.analytics,
+            noteEditorBuilder: NoteEditorBuilder(container: container),
             pageBookmarkService: pageBookmarkService,
             noteService: noteService
         )

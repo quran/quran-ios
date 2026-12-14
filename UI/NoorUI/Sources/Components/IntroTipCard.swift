@@ -90,7 +90,7 @@ public struct IntroTipCard: View {
 #Preview {
     IntroTipCard(
         image: .starFilled,
-        text: "Save ayahs to Favorites or your own collections, like Duas or Hifz review. Highlight colors are here too.",
+        text: "Save ayahs to Favorites or your own collections, like Duas or Hifz review.",
         dismiss: {}
     )
     .padding()

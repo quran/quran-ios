@@ -3,7 +3,6 @@
 //  BookmarkAyahsViewModel.swift
 //
 
-import Analytics
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -15,12 +14,6 @@ import VLogging
 
 @MainActor
 final class BookmarkAyahsViewModel: ObservableObject {
-    enum HighlightSelection: Equatable {
-        case none
-        case mixed(Set<HighlightColor>)
-        case color(HighlightColor)
-    }
-
     enum CollectionSelection: Equatable {
         case unselected
         case mixed
@@ -32,28 +25,20 @@ final class BookmarkAyahsViewModel: ObservableObject {
     init(
         verses: [AyahNumber],
         collections: [AyahBookmarkCollection],
-        highlights: [AyahNumber: HighlightColor] = [:],
-        analytics: AnalyticsLibrary,
         ayahBookmarkCollectionService: AyahBookmarkCollectionService,
-        ayahHighlightService: MobileSyncAyahHighlightService,
         signInNudge: SyncSignInNudge
     ) {
         self.verses = Self.unique(verses)
-        self.analytics = analytics
         self.ayahBookmarkCollectionService = ayahBookmarkCollectionService
-        self.ayahHighlightService = ayahHighlightService
         isCollectionsIntroVisible = !preferences.isCollectionsIntroRetired
         self.signInNudge = signInNudge
         updateCollections(collections)
-        highlightSelection = Self.highlightSelection(for: self.verses, in: highlights)
     }
 
     // MARK: Internal
 
     @Published private(set) var collections: [AyahBookmarkCollection] = []
     @Published private(set) var collectionSelections: [String: CollectionSelection] = [:]
-    @Published private(set) var highlightSelection: HighlightSelection = .none
-    @Published private(set) var isUpdatingHighlight = false
     @Published private(set) var updatingCollectionIDs: Set<String> = []
     @Published private(set) var isCollectionsIntroVisible: Bool
     @Published var error: Error?
@@ -66,59 +51,13 @@ final class BookmarkAyahsViewModel: ObservableObject {
         BookmarkCollectionsViewModel.displayedCollections(from: collections)
     }
 
-    var selectedHighlightColor: HighlightColor? {
-        guard case .color(let color) = highlightSelection else {
-            return nil
-        }
-        return color
-    }
-
-    var partiallySelectedHighlightColors: Set<HighlightColor> {
-        guard case .mixed(let colors) = highlightSelection else {
-            return []
-        }
-        return colors
-    }
-
     func start() async {
-        async let observeCollections: Void = observeCollections()
-        async let observeHighlights: Void = observeHighlights()
-        _ = await (observeCollections, observeHighlights)
+        await observeCollections()
     }
 
     func dismissCollectionsIntro() {
         isCollectionsIntroVisible = false
         retireCollectionsIntro()
-    }
-
-    func selectHighlight(_ color: HighlightColor?) async {
-        let selection = color.map(HighlightSelection.color) ?? .none
-        guard selection != highlightSelection, !isUpdatingHighlight else {
-            return
-        }
-
-        let previousSelection = highlightSelection
-        highlightSelection = selection
-        isUpdatingHighlight = true
-        defer { isUpdatingHighlight = false }
-
-        do {
-            if let color {
-                try await ayahHighlightService.setHighlight(color, for: verses)
-                analytics.highlight(verses: verses)
-                HighlightPreferences.shared.lastUsedHighlightColor = color
-            } else {
-                try await ayahHighlightService.removeHighlight(for: verses)
-                analytics.unhighlight(verses: verses)
-            }
-            retireCollectionsIntro()
-        } catch is CancellationError {
-            highlightSelection = previousSelection
-        } catch {
-            logger.error("Bookmarks: failed to update highlight: \(error)")
-            highlightSelection = previousSelection
-            self.error = error
-        }
     }
 
     func collectionSelection(for collection: AyahBookmarkCollection) -> CollectionSelection {
@@ -184,8 +123,6 @@ final class BookmarkAyahsViewModel: ObservableObject {
     // MARK: Private
 
     private let ayahBookmarkCollectionService: AyahBookmarkCollectionService
-    private let ayahHighlightService: MobileSyncAyahHighlightService
-    private let analytics: AnalyticsLibrary
     private let signInNudge: SyncSignInNudge
     private let preferences = BookmarksPreferences.shared
 
@@ -252,24 +189,6 @@ final class BookmarkAyahsViewModel: ObservableObject {
         }
     }
 
-    private static func highlightSelection(
-        for verses: [AyahNumber],
-        in highlights: [AyahNumber: HighlightColor]
-    ) -> HighlightSelection {
-        let colors = verses.map { highlights[$0] }
-
-        guard let firstColor = colors.first else {
-            return .none
-        }
-        guard colors.dropFirst().allSatisfy({ $0 == firstColor }) else {
-            return .mixed(Set(colors.compactMap { $0 }))
-        }
-        if let firstColor {
-            return .color(firstColor)
-        }
-        return .none
-    }
-
     private func observeCollections() async {
         guard let quran = verses.first?.quran else {
             return
@@ -281,22 +200,6 @@ final class BookmarkAyahsViewModel: ObservableObject {
         } catch {
             guard !Task.isCancelled else { return }
             logger.error("Quran Sync: failed to observe collections in bookmark editor: \(error)")
-            self.error = error
-        }
-    }
-
-    private func observeHighlights() async {
-        guard let quran = verses.first?.quran else {
-            return
-        }
-        do {
-            for try await highlights in ayahHighlightService.highlightsSequence(quran: quran) {
-                guard !isUpdatingHighlight else { continue }
-                highlightSelection = Self.highlightSelection(for: verses, in: highlights)
-            }
-        } catch {
-            guard !Task.isCancelled else { return }
-            logger.error("Quran Sync: failed to observe highlights in bookmark editor: \(error)")
             self.error = error
         }
     }

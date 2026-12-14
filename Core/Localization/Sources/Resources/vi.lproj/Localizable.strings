@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Bạn có chắc muốn xóa tất cả các tô sáng màu “%@” không?";
 "bookmarks.collections.ayahs.open-hint" = "Mở ayah này trong Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Mới nhất trước";
+"bookmarks.collections.ayahs.sort.quran-order" = "Thứ tự Quran";
 "bookmarks.collections.ayahs.no-data.title" = "Không có Đánh dấu";
 "bookmarks.collections.ayahs.no-data.text" = "Các ayah bạn đánh dấu khi đọc sẽ xuất hiện ở đây.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Các ayah bạn tô sáng bằng màu %@ khi đọc sẽ xuất hiện ở đây.";
 "bookmarks.editor.collection.unselected" = "Chưa chọn";
 "bookmarks.editor.collection.mixed" = "Đã chọn một phần";
 "bookmarks.editor.collection.selected" = "Đã chọn";
-"bookmarks.editor.error.highlight-unavailable" = "Màu tô sáng vẫn đang tải. Vui lòng thử lại.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz. Màu tô sáng cũng ở đây.";
+"bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz.";
 "notes.sync.no-data.title" = "Chưa có ghi chú";
 "notes.sync.no-data.text" = "Khi đọc, hãy chạm và giữ một ayah, sau đó chạm vào “Thêm Ghi chú” để viết ghi chú đầu tiên.";
 "notes.no-data.title" = "Thêm Tô sáng Ayah...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Các tô sáng của bạn nằm trong tab Đánh dấu.";
 "ayah.menu.copy" = "Sao chép";
 "ayah.menu.share" = "Chia sẻ...";
+"ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập...";
 "ayah.menu.play-end-juz" = "đến cuối Juz'";
 "ayah.menu.play-end-surah" = "đến cuối Surah";
 "ayah.menu.play-end-page" = "đến cuối Trang";

@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Voulez-vous vraiment retirer tous les surlignages de couleur « %@ » ?";
 "bookmarks.collections.ayahs.open-hint" = "Ouvre cette ayah dans le Coran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Plus récents d’abord";
+"bookmarks.collections.ayahs.sort.quran-order" = "Ordre du Coran";
 "bookmarks.collections.ayahs.no-data.title" = "Aucun favori";
 "bookmarks.collections.ayahs.no-data.text" = "Les ayahs que vous ajoutez aux signets pendant la lecture apparaîtront ici.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Les ayahs que vous surlignez en %@ pendant la lecture apparaîtront ici.";
 "bookmarks.editor.collection.unselected" = "Non sélectionné";
 "bookmarks.editor.collection.mixed" = "Partiellement sélectionné";
 "bookmarks.editor.collection.selected" = "Sélectionné";
-"bookmarks.editor.error.highlight-unavailable" = "Les couleurs de surlignage sont encore en cours de chargement. Veuillez réessayer.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Enregistrez des ayahs dans les Favoris ou dans vos propres collections, comme Douas ou Révision du hifz. Les couleurs de surlignage sont aussi ici.";
+"bookmarks.editor.intro" = "Enregistrez des ayahs dans les Favoris ou dans vos propres collections, comme Douas ou Révision du hifz.";
 "notes.sync.no-data.title" = "Pas encore de notes";
 "notes.sync.no-data.text" = "Pendant la lecture, appuyez longuement sur une ayah, puis touchez « Ajouter une note » pour rédiger votre première note.";
 "notes.no-data.title" = "Ajout de surbrillances Ayah...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Vos surlignages sont dans l'onglet Favoris.";
 "ayah.menu.copy" = "Copier";
 "ayah.menu.share" = "Partager…";
+"ayah.menu.save-to-collection" = "Enregistrer dans une collection…";
 "ayah.menu.play-end-juz" = "jusqu'à la fin du Juz'";
 "ayah.menu.play-end-surah" = "jusqu'à la fin de la Sourate";
 "ayah.menu.play-end-page" = "jusqu'à la fin de la page";

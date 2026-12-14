@@ -22,26 +22,6 @@
         <string>%li закладок</string>
       </dict>
     </dict>
-    <key>bookmarks.editor.title</key>
-    <dict>
-      <key>NSStringLocalizedFormatKey</key>
-      <string>%#@ayahs@</string>
-      <key>ayahs</key>
-      <dict>
-        <key>NSStringFormatSpecTypeKey</key>
-        <string>NSStringPluralRuleType</string>
-        <key>NSStringFormatValueTypeKey</key>
-        <string>li</string>
-        <key>one</key>
-        <string>Сохранить аят...</string>
-        <key>few</key>
-        <string>Сохранить аяты...</string>
-        <key>many</key>
-        <string>Сохранить аяты...</string>
-        <key>other</key>
-        <string>Сохранить аяты...</string>
-      </dict>
-    </dict>
     <key>notes.editor.words-count</key>
     <dict>
       <key>NSStringLocalizedFormatKey</key>

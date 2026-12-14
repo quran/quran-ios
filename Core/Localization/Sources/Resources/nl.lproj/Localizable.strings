@@ -248,15 +248,15 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Weet je zeker dat je alle markeringen met de kleur ‘%@’ wilt verwijderen?";
 "bookmarks.collections.ayahs.open-hint" = "Opent deze ayah in de Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Nieuwste eerst";
+"bookmarks.collections.ayahs.sort.quran-order" = "Koranvolgorde";
 "bookmarks.collections.ayahs.no-data.title" = "Geen bladwijzers";
 "bookmarks.collections.ayahs.no-data.text" = "Ayahs die je tijdens het lezen als bladwijzer opslaat, verschijnen hier.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "Ayahs die je tijdens het lezen met de kleur %@ markeert, verschijnen hier.";
 "bookmarks.editor.collection.unselected" = "Niet geselecteerd";
 "bookmarks.editor.collection.mixed" = "Gedeeltelijk geselecteerd";
 "bookmarks.editor.collection.selected" = "Geselecteerd";
-"bookmarks.editor.error.highlight-unavailable" = "De markeringskleuren worden nog geladen. Probeer het opnieuw.";
-/* One-time intro at the top of the Save Ayah sheet that explains collections. */
-"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling. De markeringskleuren staan hier ook.";
+"bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling.";
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
 "notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
@@ -287,6 +287,7 @@
 "notes.no-data.highlights.text" = "Je markeringen staan op het tabblad Bladwijzers.";
 "ayah.menu.copy" = "Kopieer";
 "ayah.menu.share" = "Deel...";
+"ayah.menu.save-to-collection" = "Opslaan in verzameling...";
 "ayah.menu.play-end-juz" = "tot het einde van Juz'";
 "ayah.menu.play-end-surah" = "tot het einde van Soera";
 "ayah.menu.play-end-page" = "tot het einde van Pagina";

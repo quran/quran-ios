@@ -1,0 +1,71 @@
+name: Lokalise
+
+# Pushes the Localizable tables to Lokalise after each merge that changes them. On weekdays, and when run
+# by hand, it pushes and then pulls Lokalise's translations into one pull request.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - Core/Localization/Sources/Resources/*.lproj/Localizable.strings
+      - Core/Localization/Sources/Resources/*.lproj/Localizable.stringsdict
+  schedule:
+    # Weekdays at 05:00 UTC.
+    - cron: "0 5 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  # For the lokalise-pushed tag and the pull request's branch.
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: lokalise
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'quran/quran-ios' && github.ref == 'refs/heads/main'
+    # plutil, which reads .strings files, is macOS only.
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The push compares translations with the lokalise-pushed commit, however far back it is.
+          fetch-depth: 0
+
+      - name: Test the Lokalise tool
+        run: make test-lokalise-tools
+
+      # lokalise-pushed marks the last commit pushed in full. A run that's cancelled or fails leaves it
+      # behind, so the next run covers that run's commits too.
+      - name: Push to Lokalise
+        env:
+          LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
+        run: |
+          since="$(git rev-parse --quiet --verify 'refs/tags/lokalise-pushed^{commit}' || true)"
+          make lokalise-push SINCE="$since"
+          git tag --force lokalise-pushed HEAD
+          git push --force origin refs/tags/lokalise-pushed
+
+      - name: Pull from Lokalise
+        if: github.event_name != 'push'
+        env:
+          LOKALISE_API_TOKEN: ${{ secrets.LOKALISE_API_TOKEN }}
+        run: make lokalise-pull
+
+      - name: Open or update the pull request
+        if: github.event_name != 'push'
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: lokalise/translations
+          delete-branch: true
+          add-paths: Core/Localization/Sources/Resources
+          commit-message: "chore(l10n): pull translations from Lokalise"
+          title: "chore(l10n): pull translations from Lokalise"
+          body: |
+            Translations from the [Quran iOS Lokalise project](https://app.lokalise.com/project/669579836b19d4076eb6f4.29348498/), pulled by the Lokalise workflow.
+
+            Close and reopen this pull request to run CI: one a workflow opens or updates doesn't start it.

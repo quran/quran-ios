@@ -150,7 +150,7 @@ preview:
 test-preview-tools:
 	node --test Tools/preview.test.mjs
 
-# Both need LOKALISE_API_TOKEN. CI pushes after every merge to main; see AGENTS.md's Localization section.
+# Both need LOKALISE_API_TOKEN. The Lokalise workflow runs them on main; see AGENTS.md's Localization section.
 lokalise-pull:
 	Tools/lokalise.py pull
 

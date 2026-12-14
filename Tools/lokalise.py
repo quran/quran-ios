@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Syncs Core/Localization's Localizable tables with the Quran iOS project on Lokalise.
 
-    Tools/lokalise.py push [--since REV]  upload English and new translations, and delete keys English dropped
+    Tools/lokalise.py push [--since REV]  upload English and translation changes, and delete keys English dropped
     Tools/lokalise.py pull                download every supported language into the repo
 
-The repo owns English: a push replaces Lokalise's English. Lokalise owns a translation once it has
-one: a push only fills empty translations, unless the translation changed in the repo since REV.
+The repo owns English: a push replaces Lokalise's English. Translations merge per entry: a push
+uploads a translation the repo changed since REV only while Lokalise still has REV's value, so a
+reviewer's edit on Lokalise wins. Without REV, a push only adds translations Lokalise lacks.
 Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
 """
 
@@ -33,6 +34,7 @@ LANGUAGES = {
     "ar": "ar", "de": "de", "en": "en", "es": "es_US", "fa": "fa", "fr": "fr", "kk": "kk", "ms": "ms",
     "nl": "nl", "pt": "pt", "ru": "ru", "tr": "tr", "ug": "ug", "uz": "uz", "vi": "vi", "zh": "zh_CN",
 }
+TRANSLATIONS = [language for language in LANGUAGES if language != "en"]
 
 
 def lokalise_filename(table):
@@ -52,10 +54,13 @@ def request(method, path, body=None):
                 return json.load(r)
         except urllib.error.HTTPError as error:
             # Lokalise allows 6 requests a second and one concurrent request per token.
-            if error.code == 429 and attempt < 5:
-                time.sleep(2**attempt)
-                continue
-            sys.exit(f"{method} {path.split('?')[0]}: HTTP {error.code}: {error.read().decode(errors='replace')}")
+            retry = error.code == 429 or error.code >= 500
+            problem = f"HTTP {error.code}: {error.read().decode(errors='replace')}"
+        except (urllib.error.URLError, TimeoutError) as error:
+            retry, problem = True, str(error)
+        if not retry or attempt == 5:
+            sys.exit(f"{method} {path.split('?')[0]}: {problem}")
+        time.sleep(2**attempt)
 
 
 def upload(language, table, content, *, replace_modified, tag_new_keys=False):
@@ -92,6 +97,40 @@ def upload(language, table, content, *, replace_modified, tag_new_keys=False):
     sys.exit(f"{language}/{table}: upload {process_id} did not finish in 10 minutes.")
 
 
+def download():
+    """Lokalise's tables, parsed, by (language, table)."""
+    body = {
+        "format": "strings",
+        "original_filenames": True,
+        "directory_prefix": "",
+        "filter_filenames": [lokalise_filename(table) for table in TABLES],
+        "filter_langs": list(LANGUAGES.values()),
+        "language_mapping": [
+            {"original_language_iso": code, "custom_language_iso": language}
+            for language, code in LANGUAGES.items()
+            if code != language
+        ],
+        # Leave untranslated strings out; Localizations.swift falls back to English for them.
+        "export_empty_as": "skip",
+        "export_sort": "first_added",
+        "placeholder_format": "raw",
+        "include_description": True,
+        "add_newline_eof": True,
+    }
+    bundle_url = request("POST", "/files/download", body)["bundle_url"]
+    with urllib.request.urlopen(bundle_url, timeout=120) as response:
+        bundle = zipfile.ZipFile(io.BytesIO(response.read()))
+    files = {}
+    for language in LANGUAGES:
+        for table in TABLES:
+            name = f"{language}.lproj/{table}"
+            if name not in bundle.namelist():
+                sys.exit(f"Lokalise's export has no {name}.")
+            data = bundle.read(name)
+            files[language, table] = (data, parse(table, data))
+    return files
+
+
 # MARK: - String tables
 
 
@@ -106,11 +145,14 @@ def parse(table, data):
 
 
 def read(language, table, revision=None):
+    """The table's entries, or None when it doesn't exist at revision."""
     path = RESOURCES / f"{language}.lproj" / table
     if revision is None:
         return parse(table, (ROOT / path).read_bytes())
-    shown = subprocess.run(["git", "show", f"{revision}:{path}"], cwd=ROOT, capture_output=True)
-    return parse(table, shown.stdout if shown.returncode == 0 else b"")
+    spec = f"{revision}:{path}"
+    if subprocess.run(["git", "cat-file", "-e", spec], cwd=ROOT, capture_output=True).returncode != 0:
+        return None
+    return parse(table, subprocess.run(["git", "show", spec], cwd=ROOT, capture_output=True, check=True).stdout)
 
 
 def serialize(table, entries):
@@ -124,8 +166,23 @@ def serialize(table, entries):
     return "".join(f"{quoted(key)} = {quoted(value)};\n" for key, value in entries.items()).encode()
 
 
-def changed_entries(old, new):
-    return {key: value for key, value in new.items() if old.get(key) != value}
+def entries_to_upload(base, lokalise, repo):
+    """The repo's entries Lokalise should take, and the keys both changed since base.
+
+    With no base, only entries Lokalise lacks. With one, entries the repo changed since base while
+    Lokalise still has base's value; so a translation a reviewer cleared stays cleared.
+    """
+    if base is None:
+        return {key: value for key, value in repo.items() if key not in lokalise}, []
+    upload, conflicts = {}, []
+    for key, value in repo.items():
+        if value == base.get(key) or value == lokalise.get(key):
+            continue
+        if lokalise.get(key) == base.get(key):
+            upload[key] = value
+        else:
+            conflicts.append(key)
+    return upload, conflicts
 
 
 def lokalise_key_names(table, entries):
@@ -141,21 +198,19 @@ def lokalise_key_names(table, entries):
 
 
 def push(since, max_deletions):
-    # An unknown revision would make every translation look changed and overwrite Lokalise's.
     if since and subprocess.run(["git", "cat-file", "-e", f"{since}^{{commit}}"], cwd=ROOT).returncode != 0:
         sys.exit(f"Unknown revision {since}.")
+    lokalise = download()
     for table in TABLES:
         upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
-    for language in LANGUAGES:
-        if language == "en":
-            continue
+    for language in TRANSLATIONS:
         for table in TABLES:
-            current = read(language, table)
-            upload(language, table, serialize(table, current), replace_modified=False)
-            if since:
-                changed = changed_entries(read(language, table, since), current)
-                if changed:
-                    upload(language, table, serialize(table, changed), replace_modified=True)
+            base = read(language, table, since) if since else None
+            entries, conflicts = entries_to_upload(base, lokalise[language, table][1], read(language, table))
+            if conflicts:
+                print(f"{language}/{table}: kept Lokalise's translation, also changed there, of {', '.join(sorted(conflicts))}")
+            if entries:
+                upload(language, table, serialize(table, entries), replace_modified=True)
     delete_removed_keys(max_deletions)
 
 
@@ -179,32 +234,13 @@ def delete_removed_keys(max_deletions):
 
 
 def pull():
-    body = {
-        "format": "strings",
-        "original_filenames": True,
-        "directory_prefix": "",
-        "filter_filenames": [lokalise_filename(table) for table in TABLES],
-        "filter_langs": list(LANGUAGES.values()),
-        "language_mapping": [
-            {"original_language_iso": code, "custom_language_iso": language}
-            for language, code in LANGUAGES.items()
-            if code != language
-        ],
-        # Leave untranslated strings out; Localizations.swift falls back to English for them.
-        "export_empty_as": "skip",
-        "export_sort": "first_added",
-        "placeholder_format": "raw",
-        "include_description": True,
-        "add_newline_eof": True,
-    }
-    bundle_url = request("POST", "/files/download", body)["bundle_url"]
-    with urllib.request.urlopen(bundle_url, timeout=120) as response:
-        bundle = zipfile.ZipFile(io.BytesIO(response.read()))
-    for language in LANGUAGES:
-        for table in TABLES:
-            data = bundle.read(f"{language}.lproj/{table}")
-            parse(table, data)  # Fails on a file Lokalise exported broken, before anything is written.
-            (ROOT / RESOURCES / f"{language}.lproj" / table).write_bytes(data)
+    lokalise = download()
+    # Lokalise behind the repo would drop the repo's newest strings.
+    for table in TABLES:
+        if lokalise["en", table][1] != read("en", table):
+            sys.exit(f"Lokalise's English {table} differs from the repo's; run `make lokalise-push` first.")
+    for (language, table), (data, _) in lokalise.items():
+        (ROOT / RESOURCES / f"{language}.lproj" / table).write_bytes(data)
     print(f"Pulled {len(TABLES)} tables for {len(LANGUAGES)} languages into {RESOURCES}.")
 
 
@@ -212,7 +248,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     push_parser = commands.add_parser("push")
-    push_parser.add_argument("--since", help="also replace translations that changed in the repo since this revision")
+    push_parser.add_argument("--since", help="the last revision pushed; translations the repo changed after it merge in")
     push_parser.add_argument("--max-deletions", type=int, default=20)
     commands.add_parser("pull")
     arguments = parser.parse_args()

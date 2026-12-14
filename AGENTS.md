@@ -58,9 +58,9 @@ Keeping these commands green locally should keep the CI workflow green as well.
 
 - When adding or removing a supported language, update `supportedLocalizations` in `Core/Localization/Tests/LocalizationCatalogTests.swift`.
 - Add UI strings to every `Localizable.strings` or `Localizable.stringsdict`. Only `Suras.strings` and `Readers.strings` are imported from Android.
-- `Localizable` tables sync with the Quran iOS project on Lokalise through `Tools/lokalise.py`. Add a new string in English and in every language, AI translated if no translator is at hand; reviewers correct the translations on Lokalise.
-- After a merge to main changes a `Localizable` table, the Lokalise push workflow uploads English, fills translations Lokalise lacks, replaces the ones the merge changed, and deletes keys English dropped. On weekdays the Lokalise pull workflow opens or updates a pull request with Lokalise's translations. Lokalise writes these files: a key's description is the comment directly above it, and `MARK` comments don't survive a pull.
-- Run `make lokalise-pull` with `LOKALISE_API_TOKEN` set to pull by hand, such as before a release.
+- `Localizable` tables sync with the Quran iOS project on Lokalise through `Tools/lokalise.py`. Add a new string in English and in every language, AI translated if no translator is at hand; reviewers correct the translations on Lokalise. Write stringsdict counts as `%li` with the `li` value type, as Lokalise exports them.
+- After a merge to main changes a `Localizable` table, the Lokalise workflow pushes: it replaces Lokalise's English, deletes keys English dropped, and uploads each translation the repo added or changed unless Lokalise's also changed, which then wins. On weekdays it also pulls Lokalise's translations into one pull request. Lokalise writes these files: a key's description is the comment directly above it in English, and `MARK` comments don't survive a pull.
+- Run the Lokalise workflow by hand to pull before a release.
 - Run `make test-no-sync TARGET=LocalizationTests` and `make test-sync TARGET=LocalizationTests` after localization catalog changes.
 - Format user-facing numbers with `NumberFormatter.shared`, `lFormat`, or `MultipartText`, or give the formatter `Locale.fixedCurrentLocaleNumbers`, so every screen uses the same digits. Do not use `.formatted()`, `Locale.current`, or `.autoupdatingCurrent` for displayed numbers. A number passed to `lFormat` as `%@` must already be formatted one of these ways.
 

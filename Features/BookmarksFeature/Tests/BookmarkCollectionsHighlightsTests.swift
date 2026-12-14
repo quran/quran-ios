@@ -9,7 +9,7 @@ import XCTest
 /// The Bookmarks tab's highlight colors.
 @MainActor
 final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
-    func test_showHighlights_pushesAyahSetViewController() throws {
+    func test_showHighlights_pushesAyahSetViewController() {
         let navigationController = UINavigationController()
         let sut = makeSUT(navigationController: navigationController)
 

@@ -206,7 +206,19 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let windowOptions = MoreMenuWindowOptions(window: presenter?.readerWindow)
         state.twoPages = windowOptions.twoPages
         state.orientation = windowOptions.orientation
+        #if QURAN_SYNC
+        let model = MoreMenuModel(
+            isWordPointerActive: isWordPointerActive,
+            state: state,
+            isRegularHeight: windowOptions.isRegularHeight,
+            readingBookmarks: MoreMenuReadingBookmarksItem(
+                placedSlots: Set(deps.annotationsObserver.readingBookmarks.map(\.slot)),
+                open: { [weak self] in self?.onReadingBookmarksTapped() }
+            )
+        )
+        #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)
+        #endif
         let viewController = deps.moreMenuBuilder.build(withListener: self, model: model)
         presenter?.presentMoreMenu(viewController)
     }
@@ -451,52 +463,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         presenter?.refreshBarScrollEdgeInteractions()
     }
 
-    #if QURAN_SYNC
-    /// Sets, moves, or removes the likely reading at the pages on screen.
-    func onReadingBookmarkButtonTapped() {
-        logger.info("Quran: reading bookmark button tapped")
-        toggleReadingBookmark(nil)
-    }
-
-    func onReadingBookmarkMenuItemSelected(_ item: ReaderReadingBookmarkButton.MenuItem) {
-        switch item {
-        case .toggle(let slot, _, _):
-            logger.info("Quran: reading bookmark menu toggles \(slot)")
-            toggleReadingBookmark(slot)
-        case .showAll:
-            showReadingBookmarks()
-        }
-    }
-
-    /// Opens the list of every reading bookmark from the reading bookmark button.
-    func showReadingBookmarks() {
-        guard let firstPage = visiblePages.min() else {
-            logger.info("Quran: ignore reading bookmarks tap when no visible pages")
-            return
-        }
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: firstPage,
-            pages: visiblePages
-        )
-        presenter?.presentReadingBookmarkMenu(viewController)
-    }
-
-    func focusReadingBookmark(at ayah: AyahNumber) {
-        deps.readingBookmarks.focus(on: .ayah(ayah))
-    }
-
-    func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect) {
-        logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
-        // The ribbon's reading becomes the one the reader offers first, as if the Quran opened from it.
-        deps.readingBookmarks.focus(on: .page(page))
-        // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: page,
-            pages: [page]
-        )
-        presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
-    }
-    #else
+    #if !QURAN_SYNC
     func toogleBookmark() async {
         guard !isBookmarkMutationInFlight else {
             logger.info("Quran: ignore bookmark tap while mutation is in progress")
@@ -543,7 +510,8 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     private let selectedTranslationsPreferences = SelectedTranslationsPreferences.shared
     private let wordTextPreferences = WordTextPreferences.shared
 
-    private var deps: Deps
+    /// Readable by the reader's extensions in other files.
+    private(set) var deps: Deps
     private let input: QuranInput
     private var audioBanner: AudioBannerViewModel?
     private var cancellables: Set<AnyCancellable> = []
@@ -560,23 +528,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
                 .sink { [weak self] in self?.setVisiblePages($0) }
         }
     }
-
-    #if QURAN_SYNC
-    private func toggleReadingBookmark(_ slot: ReadingBookmarkSlot?) {
-        let pages = visiblePages
-        Task {
-            do {
-                if let toast = try await deps.readingBookmarks.toggle(slot, at: pages) {
-                    presenter?.showToast(toast)
-                }
-            } catch is CancellationError {
-            } catch {
-                crasher.recordError(error, reason: "Failed to change reading bookmark from the reader")
-                presenter?.showErrorAlert(error: error)
-            }
-        }
-    }
-    #endif
 
     #if !QURAN_SYNC
     private var isBookmarkMutationInFlight = false

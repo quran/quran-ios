@@ -771,6 +771,7 @@ private func featuresTargets() -> [[Target]] {
 
         target(type, name: "MoreMenuFeature", dependencies: [
             "NoorUI",
+            "QuranAnnotations",
             "QuranTextKit",
             "WordTextService",
         ]),

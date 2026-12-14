@@ -183,6 +183,18 @@ final class MoreMenuViewModel: ObservableObject {
 
     @Published var appearanceMode: AppearanceMode
 
+    #if QURAN_SYNC
+    /// The first row, or nil when the menu has none.
+    var readingBookmarks: MoreMenuReadingBookmarksItem? {
+        model.readingBookmarks
+    }
+
+    func showReadingBookmarks() {
+        logger.info("More Menu: reading bookmarks tapped")
+        model.readingBookmarks?.open()
+    }
+    #endif
+
     func selectTranslations() {
         logger.info("More Menu: translations selections tapped")
         listener?.onTranslationsSelectionsTapped()

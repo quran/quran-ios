@@ -15,8 +15,15 @@ struct NoteCircles: View {
         /// wrap to the menu's width.
         case palette
         /// The colors are one of the ayah menu's rows. They wrap to the menu's width whenever one row doesn't fit,
-        /// each gets a full tap area, and a checkmark marks the selected color.
+        /// each gets a full tap area, and a checkmark marks the selected color. iOS 15, which can't wrap to the
+        /// menu's width, wraps them so a row is never wider than at the default text size.
         case menuRow
+    }
+
+    /// One of the row's buttons.
+    enum Item: Hashable {
+        case color(HighlightColor)
+        case remove
     }
 
     // MARK: Lifecycle
@@ -41,22 +48,35 @@ struct NoteCircles: View {
     let remove: AsyncAction?
 
     var body: some View {
-        row {
-            ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                AsyncButton(
-                    action: { await tapped(color) },
-                    label: { colorLabel(color) }
-                )
-                .accessibilityLabel(color.localizedName)
-                .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
+        if wraps, #available(iOS 16.0, *) {
+            WrappingHStack(
+                alignment: style == .menuRow ? .leading : .center,
+                horizontalSpacing: spacing,
+                verticalSpacing: spacing,
+                fitContentWidth: true
+            ) {
+                buttons(items)
             }
-            if let remove {
-                AsyncButton(
-                    action: remove,
-                    label: { removeLabel }
-                )
-                .accessibilityLabel(l("ayah.menu.delete-highlight"))
+        } else if style == .menuRow {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Self.rows(of: items, perRow: itemsPerRowWithoutWrapping), id: \.self) { row in
+                    HStack(spacing: 0) {
+                        buttons(row)
+                    }
+                }
             }
+        } else {
+            HStack(spacing: spacing) {
+                buttons(items)
+            }
+        }
+    }
+
+    /// Splits `items` into rows of `perRow`, in order; the last row may be shorter.
+    static func rows(of items: [Item], perRow: Int) -> [[Item]] {
+        let perRow = max(1, perRow)
+        return stride(from: 0, to: items.count, by: perRow).map { start in
+            Array(items[start ..< min(start + perRow, items.count)])
         }
     }
 
@@ -69,6 +89,38 @@ struct NoteCircles: View {
     private let minimumTapLength = 44.0
     @ScaledMetric private var removeLength = 26.0
     @ScaledMetric private var checkmarkSize = 15.0
+
+    private var items: [Item] {
+        HighlightColor.sortedColors.map(Item.color) + (remove == nil ? [] : [.remove])
+    }
+
+    /// Without `WrappingHStack`, as many tap areas as fit in the row's width at the default text size, so the row
+    /// never widens the menu at larger sizes.
+    private var itemsPerRowWithoutWrapping: Int {
+        Int((Double(items.count) * minimumTapLength / tapAreaLength).rounded(.down))
+    }
+
+    private func buttons(_ items: [Item]) -> some View {
+        ForEach(items, id: \.self) { item in
+            switch item {
+            case .color(let color):
+                AsyncButton(
+                    action: { await tapped(color) },
+                    label: { colorLabel(color) }
+                )
+                .accessibilityLabel(color.localizedName)
+                .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
+            case .remove:
+                if let remove {
+                    AsyncButton(
+                        action: remove,
+                        label: { removeLabel }
+                    )
+                    .accessibilityLabel(l("ayah.menu.delete-highlight"))
+                }
+            }
+        }
+    }
 
     private var wraps: Bool {
         switch style {
@@ -109,22 +161,6 @@ struct NoteCircles: View {
         switch style {
         case .palette: nil
         case .menuRow: 0
-        }
-    }
-
-    @ViewBuilder
-    private func row(@ViewBuilder content: () -> some View) -> some View {
-        if wraps, #available(iOS 16.0, *) {
-            WrappingHStack(
-                alignment: style == .menuRow ? .leading : .center,
-                horizontalSpacing: spacing,
-                verticalSpacing: spacing,
-                fitContentWidth: true
-            ) {
-                content()
-            }
-        } else {
-            HStack(spacing: spacing, content: content)
         }
     }
 }

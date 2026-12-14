@@ -2,13 +2,14 @@
 """Syncs Core/Localization's Localizable tables with the Quran iOS project on Lokalise.
 
     Tools/lokalise.py push [--since REV]  upload English and translation changes, and delete keys English dropped
-    Tools/lokalise.py pull                download every supported language into the repo
+    Tools/lokalise.py pull                write Lokalise's translations into the translation files
 
-The repo owns English: a push replaces Lokalise's English. Translations merge per entry: a push
-uploads a translation the repo changed since REV while Lokalise still has REV's value, or whose
-English changed too; otherwise a reviewer's edit on Lokalise wins. Without REV, a push only adds
-translations Lokalise lacks. The Lokalise workflow pushes from main; pushing a local checkout needs
---force. Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
+The repo owns English: a push replaces Lokalise's English, and a pull never writes it. Translations
+merge per string and per plural variable: a push uploads a translation the repo changed since REV
+while Lokalise still has REV's value, or whose English changed too; otherwise a reviewer's edit on
+Lokalise wins. Without REV, a push only adds translations Lokalise lacks. A pull edits translation
+files entry by entry, keeping their order and comments. The Lokalise workflow pushes from main;
+pushing a local checkout needs --force. Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
 """
 
 import argparse
@@ -16,8 +17,6 @@ import base64
 import io
 import json
 import os
-import plistlib
-import re
 import subprocess
 import sys
 import time
@@ -25,6 +24,8 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+from lokalise_files import incomplete_plural, merged, normalized, parse, serialize
 
 PROJECT_ID = os.environ.get("LOKALISE_PROJECT_ID", "669579836b19d4076eb6f4.29348498")
 API = f"https://api.lokalise.com/api2/projects/{PROJECT_ID}"
@@ -37,7 +38,6 @@ LANGUAGES = {
     "nl": "nl", "pt": "pt", "ru": "ru", "tr": "tr", "ug": "ug", "uz": "uz", "vi": "vi", "zh": "zh_CN",
 }
 TRANSLATIONS = [language for language in LANGUAGES if language != "en"]
-INTEGER = re.compile(r"%(\d+\$)?l?[di]")
 
 
 def lokalise_filename(table):
@@ -143,17 +143,6 @@ def plural_forms():
 
 # MARK: - String tables
 
-
-def parse(table, data):
-    if not data:
-        return {}
-    if table.endswith(".stringsdict"):
-        return plistlib.loads(data)
-    # .strings files are old-style property lists; only plutil reads them.
-    result = subprocess.run(["plutil", "-convert", "json", "-o", "-", "-"], input=data, capture_output=True, check=True)
-    return json.loads(result.stdout)
-
-
 def read(language, table, revision=None):
     """The table's entries, or None when it doesn't exist at revision."""
     path = RESOURCES / f"{language}.lproj" / table
@@ -165,39 +154,6 @@ def read(language, table, revision=None):
     if subprocess.run(["git", "cat-file", "-e", spec], cwd=ROOT, capture_output=True).returncode != 0:
         return None
     return parse(table, subprocess.run(["git", "show", spec], cwd=ROOT, capture_output=True, check=True).stdout)
-
-
-def serialize(table, entries):
-    if table.endswith(".stringsdict"):
-        return plistlib.dumps(entries)
-
-    def quoted(text):
-        escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\t", "\\t")
-        return f'"{escaped}"'
-
-    return "".join(f"{quoted(key)} = {quoted(value)};\n" for key, value in entries.items()).encode()
-
-
-def normalized(table, entries, forms):
-    """Entries as Lokalise exports them: integer counts as %li, only the language's plural categories."""
-    if entries is None or table.endswith(".strings"):
-        return entries
-
-    def rule(categories):
-        result = {}
-        for category, text in categories.items():
-            if category == "NSStringFormatValueTypeKey":
-                result[category] = "li" if text in ("d", "i", "ld", "li") else text
-            elif category.startswith("NSString"):
-                result[category] = text
-            elif category in forms:
-                result[category] = INTEGER.sub(lambda match: f"%{match.group(1) or ''}li", text)
-        return result
-
-    return {
-        key: {name: rule(value) if isinstance(value, dict) else value for name, value in entry.items()}
-        for key, entry in entries.items()
-    }
 
 
 def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_changed=frozenset()):
@@ -222,6 +178,40 @@ def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_cha
         else:
             conflicts.append(key)
     return upload, conflicts
+
+
+def by_variable(table, entries):
+    """entries with each stringsdict entry split as Lokalise keys it: "key" and "key::variable"."""
+    if entries is None or table.endswith(".strings"):
+        return entries
+    split = {}
+    for key, entry in entries.items():
+        for name, value in entry.items():
+            split[f"{key}::{name}" if isinstance(value, dict) else key] = value
+    return split
+
+
+def upload_entries(table, keys, repo, lokalise):
+    """The repo entries to upload for keys. A stringsdict entry sends Lokalise's other variables."""
+    if table.endswith(".strings"):
+        return {key: repo[key] for key in keys}
+    chosen = {}
+    for key in keys:
+        entry = key.split("::", 1)[0]
+        chosen.setdefault(entry, set()).add(key)
+    entries = {}
+    for entry, parts in chosen.items():
+        entries[entry] = {}
+        for name, value in repo[entry].items():
+            part = f"{entry}::{name}" if isinstance(value, dict) else entry
+            if part in parts:
+                entries[entry][name] = value
+            elif name in lokalise.get(entry, {}):
+                entries[entry][name] = lokalise[entry][name]
+            elif not isinstance(value, dict):
+                # The format string, which a variable can't upload without; a variable Lokalise lacks stays empty.
+                entries[entry][name] = value
+    return entries
 
 
 def lokalise_key_names(table, entries):
@@ -264,25 +254,29 @@ def push(since, max_deletions, force):
     lokalise = download()
     new_keys, english_changed = {}, {}
     for table in TABLES:
-        english = normalized(table, read("en", table), forms["en"])
-        new_keys[table] = set(english) - set(lokalise["en", table][1])
-        base = normalized(table, read("en", table, since), forms["en"]) if since else None
+        # Plurals merge variable by variable, as Lokalise keys them, so an edit to one leaves the others.
+        english = by_variable(table, normalized(table, read("en", table), forms["en"]))
+        new_keys[table] = set(english) - set(by_variable(table, lokalise["en", table][1]))
+        base = by_variable(table, normalized(table, read("en", table, since), forms["en"])) if since else None
         english_changed[table] = {key for key, value in english.items() if base is not None and base.get(key) != value}
         upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
     for language in TRANSLATIONS:
         for table in TABLES:
             repo = read(language, table)
             keys, conflicts = entries_to_upload(
-                normalized(table, read(language, table, since), forms[language]) if since else None,
-                normalized(table, lokalise[language, table][1], forms[language]),
-                normalized(table, repo, forms[language]),
+                by_variable(table, normalized(table, read(language, table, since), forms[language])) if since else None,
+                by_variable(table, normalized(table, lokalise[language, table][1], forms[language])),
+                by_variable(table, normalized(table, repo, forms[language])),
                 new_keys=new_keys[table],
                 english_changed=english_changed[table],
             )
             for key in sorted(conflicts):
                 print(f"::warning::{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
+            for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
+                print(f'::warning::{language}/{table}: {key} has a plural without "other", which iOS falls back to')
             if keys:
-                upload(language, table, serialize(table, {key: repo[key] for key in keys}), replace_modified=True)
+                entries = upload_entries(table, keys, repo, lokalise[language, table][1])
+                upload(language, table, serialize(table, entries), replace_modified=True)
     delete_removed_keys(max_deletions)
 
 
@@ -301,7 +295,8 @@ def delete_removed_keys(max_deletions):
 
 
 def pull():
-    forms = plural_forms()["en"]
+    forms_by_language = plural_forms()
+    forms = forms_by_language["en"]
     lokalise = download()
     # Lokalise behind the repo would drop the repo's newest strings.
     for table in TABLES:
@@ -311,14 +306,22 @@ def pull():
                 f"Lokalise's English {table} differs from the repo's in {', '.join(differing[:10])}. "
                 "Run the Lokalise workflow, which pushes main first."
             )
-    for (language, table), (data, entries) in lokalise.items():
-        # LocalizationCatalogTests expects each language to have English's keys, except its fallbacks.
-        current = set(read(language, table))
-        for change, keys in (("drops", current - set(entries)), ("adds", set(entries) - current)):
-            if keys and language != "en":
-                print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
-        (ROOT / RESOURCES / f"{language}.lproj" / table).write_bytes(data)
-    print(f"Pulled {len(TABLES)} tables for {len(LANGUAGES)} languages into {RESOURCES}.")
+    changed = 0
+    for language in TRANSLATIONS:
+        for table in TABLES:
+            path = ROOT / RESOURCES / f"{language}.lproj" / table
+            current = path.read_text(encoding="utf-8")
+            text = merged(table, current, lokalise[language, table][1], (ROOT / RESOURCES / "en.lproj" / table).read_text(encoding="utf-8"), forms_by_language[language])
+            if text == current:
+                continue
+            # LocalizationCatalogTests expects each language to have English's keys, except its fallbacks.
+            before, after = set(parse(table, current.encode())), set(parse(table, text.encode()))
+            for change, keys in (("drops", before - after), ("adds", after - before)):
+                if keys:
+                    print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
+            path.write_text(text, encoding="utf-8")
+            changed += 1
+    print(f"Updated {changed} translation files from Lokalise; English stays the repo's.")
 
 
 def main():

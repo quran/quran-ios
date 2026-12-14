@@ -109,7 +109,7 @@ private struct AyahSetContentView: View {
             rightPretitle: quranText(ayah),
             title: "\(ayah: ayah) · \(ayah.page.localizedName)",
             titleColor: .secondaryLabel,
-            subtitle: entry.date.map { .init(text: .text($0.timeAgo()), location: .bottom) },
+            subtitle: .init(text: .text(entry.date.timeAgo()), location: .trailing),
             action: .sync { viewModel.navigateTo(ayah) }
         )
         .accessibilityHint(l("bookmarks.collections.ayahs.open-hint"))

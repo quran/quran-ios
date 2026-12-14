@@ -52,6 +52,49 @@ class LokaliseTests(unittest.TestCase):
             lokalise.normalized("Localizable.stringsdict", exported, forms),
         )
 
+    def test_merged_edits_strings_in_place(self):
+        english = '/* Closes a sheet. */\n"close" = "Close";\n"gone" = "Gone";\n/* Shown once. */\n"intro" = "Intro";\n"new" = "New";\n"tail" = "Tail";\n'
+        current = '"close" = "Fermer";\n// Removed with its string.\n"gone" = "Parti";\n"intro" = "Intro FR";\n"tail" = "Fin";\n"orphan" = "Kept";\n'
+        lokalise_values = {"close": "Fermer", "intro": "Intro \"revue\"", "new": "Nouveau", "tail": "Fin", "orphan": "Ignored"}
+        self.assertEqual(
+            lokalise.merged("Localizable.strings", current, lokalise_values, english, set()),
+            '"close" = "Fermer";\n"intro" = "Intro \\"revue\\"";\n"new" = "Nouveau";\n"tail" = "Fin";\n"orphan" = "Kept";\n',
+        )
+
+    def test_merged_adds_with_englishs_comment_in_englishs_place(self):
+        english = '"a" = "A";\n/* Explains b. */\n"b" = "B";\n"c" = "C";\n'
+        result = lokalise.merged("Localizable.strings", '"a" = "a";\n"c" = "c";\n', {"a": "a", "b": "b", "c": "c"}, english, set())
+        self.assertEqual(result, '"a" = "a";\n/* Explains b. */\n"b" = "b";\n"c" = "c";\n')
+
+    def test_merged_edits_stringsdict_entries_and_leaves_plurals_without_other(self):
+        def plist(entries):
+            body = "".join(lokalise.entry_text("Localizable.stringsdict", key, entry) for key, entry in entries.items())
+            return '<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0">\n  <dict>\n' + body + "  </dict>\n</plist>\n"
+
+        def entry(other, one="%li a"):
+            rule = {"NSStringFormatSpecTypeKey": "NSStringPluralRuleType", "NSStringFormatValueTypeKey": "li", "one": one}
+            return {"NSStringLocalizedFormatKey": "%#@n@", "n": rule | ({"other": other} if other else {})}
+
+        english = plist({"x": entry("%li xs"), "y": entry("%li ys")})
+        current = plist({"x": entry("%li x-fr"), "y": entry("%li y-fr")})
+        result = lokalise.merged("Localizable.stringsdict", current, {"x": entry("%li x-new"), "y": entry(None, "%li y-new")}, english, {"one", "other"})
+        self.assertEqual(lokalise.parse("Localizable.stringsdict", result.encode()), {"x": entry("%li x-new"), "y": entry("%li y-fr")})
+
+    def test_push_uploads_one_plural_variable_with_lokalises_others(self):
+        def entry(held, waiting):
+            return {"NSStringLocalizedFormatKey": "%1$#@held@ %2$#@waiting@", "held": {"other": held}, "waiting": {"other": waiting}}
+
+        table = "Localizable.stringsdict"
+        base, lokalise_values, repo = {"k": entry("H", "W")}, {"k": entry("H", "W-reviewed")}, {"k": entry("H2", "W")}
+        keys, conflicts = lokalise.entries_to_upload(
+            lokalise.by_variable(table, base),
+            lokalise.by_variable(table, lokalise_values),
+            lokalise.by_variable(table, repo),
+            english_changed={"k::held"},
+        )
+        self.assertEqual((keys, conflicts), (["k::held"], []))
+        self.assertEqual(lokalise.upload_entries(table, keys, repo, lokalise_values), {"k": entry("H2", "W-reviewed")})
+
     def test_keys_to_delete_spares_other_files_and_kept_plural_variables(self):
         def key(name, filename):
             return {"key_name": {"ios": name}, "filenames": {"ios": filename}}

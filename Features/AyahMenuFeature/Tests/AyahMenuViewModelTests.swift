@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import AnalyticsFake
 import AnnotationsService
 import Localization
 import NoorUI
@@ -248,6 +249,38 @@ final class AyahMenuViewModelTests: XCTestCase {
         XCTAssertNil(listener.sharedLines)
     }
 
+    func test_copy_logsCopiedVerseCount() async {
+        useArabicQuranMode()
+        let analytics = AnalyticsLibrarySpy()
+        let sut = makeSUT(textRetriever: availableTextRetriever, analytics: analytics)
+        sut.listener = BookmarkListenerSpy()
+
+        await sut.copy()
+
+        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuCopyVersesNum", value: "2")])
+    }
+
+    func test_share_logsSharedVerseCount() async {
+        useArabicQuranMode()
+        let analytics = AnalyticsLibrarySpy()
+        let sut = makeSUT(textRetriever: availableTextRetriever, analytics: analytics)
+        sut.listener = BookmarkListenerSpy()
+
+        await sut.share()
+
+        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuShareVersesNum", value: "2")])
+    }
+
+    func test_share_logsNothingWhenVerseTextIsUnavailable() async {
+        let analytics = AnalyticsLibrarySpy()
+        let sut = makeSUT(analytics: analytics)
+        sut.listener = BookmarkListenerSpy()
+
+        await sut.share()
+
+        XCTAssertEqual(analytics.events, [])
+    }
+
     func test_copy_showsErrorWhenVerseTextIsUnavailable() async {
         let sut = makeSUT()
         let listener = BookmarkListenerSpy()
@@ -267,6 +300,15 @@ final class AyahMenuViewModelTests: XCTestCase {
         ]
     }
 
+    /// Shares only the Arabic text, so the test needs no translation databases.
+    private func useArabicQuranMode() {
+        let originalQuranMode = QuranContentStatePreferences.shared.quranMode
+        QuranContentStatePreferences.shared.quranMode = .arabic
+        addTeardownBlock { @MainActor in
+            QuranContentStatePreferences.shared.quranMode = originalQuranMode
+        }
+    }
+
     private func makeSUT(
         verses: [AyahNumber]? = nil,
         notes: [Note] = [],
@@ -274,7 +316,8 @@ final class AyahMenuViewModelTests: XCTestCase {
         bookmarkedVerses: Set<AyahNumber> = [],
         readingBookmark: PlacedReadingBookmark? = nil,
         placedReadingBookmarks: [PlacedReadingBookmark]? = [],
-        textRetriever: ShareableVerseTextRetriever? = nil
+        textRetriever: ShareableVerseTextRetriever? = nil,
+        analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy()
     ) -> AyahMenuViewModel {
         AyahMenuViewModel(deps: .init(
             sourceView: UIView(),
@@ -282,6 +325,7 @@ final class AyahMenuViewModelTests: XCTestCase {
             verses: verses ?? self.verses,
             textRetriever: textRetriever ?? unavailableTextRetriever,
             notes: notes,
+            analytics: analytics,
             highlightVerses: highlightVerses,
             bookmarkedVerses: bookmarkedVerses,
             readingBookmark: readingBookmark,

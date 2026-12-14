@@ -6,6 +6,7 @@
 //  Copyright © 2019 Quran.com. All rights reserved.
 //
 
+import Analytics
 import AnnotationsService
 import Crashing
 import Localization
@@ -52,6 +53,7 @@ final class AyahMenuViewModel {
         let verses: [AyahNumber]
         let textRetriever: ShareableVerseTextRetriever
         let notes: [QuranAnnotations.Note]
+        let analytics: AnalyticsLibrary
         #if QURAN_SYNC
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
@@ -244,6 +246,7 @@ final class AyahMenuViewModel {
             let lines = try await retrieveSelectedAyahText()
             listener?.dismissAyahMenu()
             UIPasteboard.general.string = lines.joined(separator: "\n")
+            deps.analytics.copyVerses(deps.verses)
         } catch {
             if error.isCancelled {
                 return
@@ -259,6 +262,7 @@ final class AyahMenuViewModel {
             let lines = try await retrieveSelectedAyahText()
             let withNewLines = lines.joined(separator: "\n")
             listener?.shareText([withNewLines], in: deps.sourceView, at: deps.pointInView)
+            deps.analytics.shareVerses(deps.verses)
         } catch {
             if error.isCancelled {
                 return

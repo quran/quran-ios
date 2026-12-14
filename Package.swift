@@ -661,6 +661,7 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "AyahMenuFeature", dependencies: [
+            "Analytics",
             "AppDependencies",
             "QuranAudioKit",
             "AnnotationsService",

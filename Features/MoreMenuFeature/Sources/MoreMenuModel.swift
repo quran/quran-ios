@@ -19,8 +19,8 @@ public struct MoreMenuModel {
     }
 
     #if QURAN_SYNC
-    /// - Parameter readingBookmarkPlacedSlots: The reading bookmarks placed anywhere, whose ribbons fill in the
-    ///   first row, which opens the list of every reading bookmark; nil for no such row.
+    /// - Parameter readingBookmarkPlacedSlots: The placed reading bookmarks, whose ribbons the reading bookmarks row
+    ///   fills; nil hides the row.
     public init(
         isWordPointerActive: Bool,
         state: MoreMenuControlsState,

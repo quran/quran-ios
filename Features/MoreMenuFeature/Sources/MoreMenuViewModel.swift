@@ -191,7 +191,6 @@ final class MoreMenuViewModel: ObservableObject {
     @Published var appearanceMode: AppearanceMode
 
     #if QURAN_SYNC
-    /// The reading bookmarks placed anywhere, whose ribbons fill in the first row, or nil when the menu has no row.
     var readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>? {
         model.readingBookmarkPlacedSlots
     }

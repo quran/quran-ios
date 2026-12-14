@@ -4,7 +4,7 @@ import Crashing
 import NoorUI
 import QuranAnnotations
 
-/// A reading bookmark after a change, with the toast that tells the person and offers to undo it.
+/// A reading bookmark after a change, with its undo toast.
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
     public let toast: Toast
@@ -27,13 +27,8 @@ public struct ReadingBookmarkActions {
         likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init))
     }
 
-    /// Removes `slot`'s reading bookmark when it's at `target`, and otherwise sets it or moves it there.
-    ///
-    /// Undo puts the bookmark back where it was, or clears a slot that was set, and restores the likely reading.
-    ///
-    /// - Parameters:
-    ///   - bookmarks: Every slot as the caller last saw them, which decides between the three.
-    ///   - naming: How the action named the reading, which the toast repeats.
+    /// Removes `slot`'s reading bookmark when it's at `target`, and otherwise sets it or moves it there, deciding from
+    /// `bookmarks` as the caller last saw them. Undo also restores the likely reading.
     public func toggle(
         _ slot: ReadingBookmarkSlot,
         at target: ReadingBookmarkTarget,
@@ -72,7 +67,6 @@ public struct ReadingBookmarkActions {
     private let likely: LikelyReadingBookmark
     private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
 
-    /// Puts `slot` back at `previous`, or clears it when it had none, and makes `likelySlot` the likely reading again.
     private func undo(
         _ slot: ReadingBookmarkSlot,
         restoring previous: PlacedReadingBookmark?,

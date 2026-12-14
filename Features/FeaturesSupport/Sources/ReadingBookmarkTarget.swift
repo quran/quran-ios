@@ -83,7 +83,7 @@ public enum ReadingBookmarkTargetAction: Equatable {
 
     // MARK: Private
 
-    /// The likely reading's action when it has no name, which reads naturally where a name can't.
+    /// Says "Reading Bookmark" rather than the color, which reads oddly when the reading is offered on its own.
     private var unnamedLikelyTitle: String {
         switch self {
         case .setHere:

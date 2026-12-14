@@ -439,7 +439,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    /// A tap acts on the likely reading and a long press shows its menu, once the pages show and the bookmarks load.
+    /// Disabled until `updateReadingBookmark` configures it, once the pages show and the bookmarks load.
     private lazy var readingBookmarkNavigationButton: UIBarButtonItem = {
         let button = UIBarButtonItem(primaryAction: UIAction { [weak self] _ in
             self?.interactor.onReadingBookmarkButtonTapped()

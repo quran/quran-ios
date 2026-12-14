@@ -61,7 +61,6 @@ final class AyahMenuViewModel {
         let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
-        /// Every reading bookmark slot, or nil while they're still loading.
         let readingBookmarks: [ReadingBookmark]?
         let readingBookmarkActions: ReadingBookmarkActions
         let showToast: (Toast) -> Void

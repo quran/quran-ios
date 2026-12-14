@@ -129,7 +129,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     weak var presenter: QuranPresentable?
 
     #if QURAN_SYNC
-    /// The reading bookmark button, its menu, and the list, which the reader's extension in another file uses.
+    /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
     let readingBookmarks: ReaderReadingBookmarks
     #endif
 

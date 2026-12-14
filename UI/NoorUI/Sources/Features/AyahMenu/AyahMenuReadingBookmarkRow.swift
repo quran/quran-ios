@@ -28,7 +28,7 @@ struct AyahMenuReadingBookmarkRow: View {
                 isEnabled: false,
                 action: showAll
             ) {
-                Image(uiImage: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis))
+                Image(uiImage: ReadingBookmarkIcon.stack)
             }
         case .loading:
             split {
@@ -73,7 +73,7 @@ struct AyahMenuReadingBookmarkRow: View {
 
     private var showAllButton: some View {
         AsyncButton(action: showAll) {
-            Image(uiImage: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis))
+            Image(uiImage: ReadingBookmarkIcon.stack)
                 .resizable()
                 .scaledToFit()
                 .frame(width: showAllGlyphSize, height: showAllGlyphSize)

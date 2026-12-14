@@ -92,11 +92,11 @@ private struct MoreMenuRootView: View {
         switch group {
         #if QURAN_SYNC
         case .readingBookmarks:
-            if let placedSlots = store.readingBookmarkPlacedSlots {
+            if store.showsReadingBookmarks {
                 Button {
                     store.showReadingBookmarks()
                 } label: {
-                    MoreMenuReadingBookmarks(placedSlots: placedSlots)
+                    MoreMenuReadingBookmarks()
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(BackgroundHighlightingStyle())
@@ -166,7 +166,7 @@ private struct MoreMenuRootView: View {
     private func isVisible(_ group: MenuGroup) -> Bool {
         switch group {
         #if QURAN_SYNC
-        case .readingBookmarks: store.readingBookmarkPlacedSlots != nil
+        case .readingBookmarks: store.showsReadingBookmarks
         #endif
         case .mode: isVisible(state.mode)
         case .translations: showsTranslationsSelection || showsArabicText || showsFootnotes

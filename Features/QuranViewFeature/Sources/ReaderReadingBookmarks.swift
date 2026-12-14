@@ -55,11 +55,6 @@ final class ReaderReadingBookmarks {
         }
     }
 
-    /// The slots placed anywhere, empty while the bookmarks load.
-    var placedSlots: Set<ReadingBookmarkSlot> {
-        Set((loadedBookmarks ?? []).filter { $0.placement != .unplaced }.map(\.slot))
-    }
-
     /// The button for `pages`, or nil while no page shows. It's disabled until the bookmarks load.
     func button(for pages: [Page]) -> ReaderReadingBookmarkButton? {
         guard let page = pages.min() else {

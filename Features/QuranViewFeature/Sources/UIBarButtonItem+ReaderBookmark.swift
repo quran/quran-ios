@@ -60,7 +60,7 @@ extension UIBarButtonItem {
             ) { _ in tap() }
             let showAllAction = UIAction(
                 title: showAllTitle,
-                image: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis),
+                image: ReadingBookmarkIcon.stack,
                 attributes: attributes
             ) { _ in showAll() }
             menuRepresentation = UIMenu(title: button.title, image: image, children: [tapAction, showAllAction])

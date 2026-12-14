@@ -8,9 +8,6 @@
 
 import Combine
 import NoorUI
-#if QURAN_SYNC
-import QuranAnnotations
-#endif
 import QuranText
 import QuranTextKit
 import VLogging
@@ -191,8 +188,8 @@ final class MoreMenuViewModel: ObservableObject {
     @Published var appearanceMode: AppearanceMode
 
     #if QURAN_SYNC
-    var readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>? {
-        model.readingBookmarkPlacedSlots
+    var showsReadingBookmarks: Bool {
+        model.showsReadingBookmarks
     }
 
     func showReadingBookmarks() {

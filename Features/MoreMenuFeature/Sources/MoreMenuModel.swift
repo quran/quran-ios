@@ -5,10 +5,6 @@
 //  Created by Afifi, Mohamed on 8/29/21.
 //
 
-#if QURAN_SYNC
-import QuranAnnotations
-#endif
-
 public struct MoreMenuModel {
     // MARK: Lifecycle
 
@@ -19,16 +15,15 @@ public struct MoreMenuModel {
     }
 
     #if QURAN_SYNC
-    /// - Parameter readingBookmarkPlacedSlots: The placed reading bookmarks, whose ribbons the reading bookmarks row
-    ///   fills; nil hides the row.
+    /// - Parameter showsReadingBookmarks: Whether the menu starts with the reading bookmarks row.
     public init(
         isWordPointerActive: Bool,
         state: MoreMenuControlsState,
         isRegularHeight: Bool,
-        readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?
+        showsReadingBookmarks: Bool
     ) {
         self.init(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: isRegularHeight)
-        self.readingBookmarkPlacedSlots = readingBookmarkPlacedSlots
+        self.showsReadingBookmarks = showsReadingBookmarks
     }
     #endif
 
@@ -42,8 +37,7 @@ public struct MoreMenuModel {
     /// Decides two pages until the person chooses.
     let isRegularHeight: Bool
     #if QURAN_SYNC
-    /// The reading bookmarks placed anywhere, or nil when the menu has no reading bookmarks row.
-    private(set) var readingBookmarkPlacedSlots: Set<ReadingBookmarkSlot>?
+    private(set) var showsReadingBookmarks = false
     #endif
 }
 

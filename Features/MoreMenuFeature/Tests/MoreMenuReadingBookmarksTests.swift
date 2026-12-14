@@ -23,7 +23,7 @@ final class MoreMenuReadingBookmarksTests: XCTestCase {
             isWordPointerActive: false,
             state: MoreMenuControlsState(),
             isRegularHeight: false,
-            readingBookmarkPlacedSlots: []
+            showsReadingBookmarks: true
         ))
     }
 }

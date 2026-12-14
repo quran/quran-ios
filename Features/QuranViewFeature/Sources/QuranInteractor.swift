@@ -215,7 +215,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             isWordPointerActive: isWordPointerActive,
             state: state,
             isRegularHeight: windowOptions.isRegularHeight,
-            readingBookmarkPlacedSlots: readingBookmarks.placedSlots
+            showsReadingBookmarks: true
         )
         #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)

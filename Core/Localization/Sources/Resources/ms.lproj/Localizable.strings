@@ -248,7 +248,7 @@
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
 "bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Adakah anda pasti mahu mengalih keluar semua serlahan warna “%@”?";
 "bookmarks.collections.ayahs.open-hint" = "Membuka ayat ini dalam Quran.";
-"bookmarks.collections.ayahs.sort.newest-first" = "Terbaharu Dahulu";
+"bookmarks.collections.ayahs.sort.newest-first" = "Terbaharu dahulu";
 "bookmarks.collections.ayahs.sort.quran-order" = "Susunan Al-Quran";
 "bookmarks.collections.ayahs.no-data.title" = "Tidak ada Penanda";
 "bookmarks.collections.ayahs.no-data.text" = "Ayat yang anda tandai semasa membaca akan muncul di sini.";
@@ -287,7 +287,7 @@
 "notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
 "ayah.menu.copy" = "Salin";
 "ayah.menu.share" = "Kongsi...";
-"ayah.menu.save-to-collection" = "Simpan ke Koleksi...";
+"ayah.menu.save-to-collection" = "Simpan ke koleksi...";
 "ayah.menu.play-end-juz" = "hingga akhir Juz'";
 "ayah.menu.play-end-surah" = "hingga akhir Surah";
 "ayah.menu.play-end-page" = "hingga akhir halaman";

@@ -61,9 +61,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     // MARK: Internal
 
     @Published var collections: [AyahBookmarkCollection] = []
-    @Published var highlights: [AyahNumber: HighlightColor] = [:]
     /// The highlights with their dates, which a color's page shows and sorts by.
-    private(set) var highlightedAyahs: [HighlightedAyah] = []
+    @Published private(set) var highlightedAyahs: [HighlightedAyah] = []
     @Published var collectionPendingDeletion: AyahBookmarkCollection?
     /// The collection whose ayahs the Delete All confirmation is for.
     @Published var collectionPendingRemoveAll: AyahBookmarkCollection?
@@ -104,6 +103,11 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
         // Android names a collection Old Page Bookmarks too, so only a 3.0 import shows the card.
         return hadLegacyPageBookmarks && !isOldPageBookmarksTipDismissed && !editMode.isEditing
+    }
+
+    /// Each highlighted ayah's color.
+    var highlights: [AyahNumber: HighlightColor] {
+        Dictionary(highlightedAyahs.map { ($0.ayah, $0.color) }, uniquingKeysWith: { $1 })
     }
 
     var displayedCollections: [AyahBookmarkCollection] {
@@ -447,7 +451,6 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         do {
             for try await highlightedAyahs in highlightsSequence {
                 self.highlightedAyahs = highlightedAyahs
-                highlights = Dictionary(highlightedAyahs.map { ($0.ayah, $0.color) }, uniquingKeysWith: { $1 })
             }
         } catch {
             guard !Task.isCancelled else { return }

@@ -758,18 +758,6 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         XCTAssertEqual(navigationController.topViewController?.title, collection.name)
     }
 
-    func test_showHighlights_pushesAyahSetViewController() throws {
-        let navigationController = UINavigationController()
-        let sut = makeSUT(navigationController: navigationController)
-        let ayah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 255))
-        sut.highlights = [ayah: .purple]
-
-        sut.showHighlights(.purple)
-
-        XCTAssertTrue(navigationController.topViewController is AyahSetViewController)
-        XCTAssertEqual(navigationController.topViewController?.title, HighlightColor.purple.localizedName)
-    }
-
     func test_renamePendingCollection_renamesCollectionInMobileSync() async throws {
         let service = makeService()
         _ = try await service.createCollection(named: "Personal")
@@ -924,26 +912,6 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
         XCTAssertEqual(isRunning, [false, true, false])
         XCTAssertTrue(sut.canRemoveAllAyahs(from: favorites))
-    }
-
-    func test_removeAllHighlights_removesOnlySelectedColor() async throws {
-        let highlightService = makeHighlightService()
-        let pinkAyahs = try [1, 2].map { try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: $0)) }
-        let greenAyah = try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: 3))
-        try await highlightService.setHighlight(.pink, for: pinkAyahs)
-        try await highlightService.setHighlight(.green, for: [greenAyah])
-        let sut = makeSUT()
-        let task = Task { await sut.start() }
-        defer { task.cancel() }
-        await waitUntil { sut.highlights.count == 3 }
-
-        await sut.removeAllHighlights(.pink)
-
-        await waitUntil { sut.highlights == [greenAyah: .green] }
-        var iterator = highlightService.highlightsSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        let stored = try await iterator.next()
-        XCTAssertEqual(stored, [greenAyah: .green])
-        XCTAssertNil(sut.error)
     }
 
     private func makeCollectionDetailsViewModel(

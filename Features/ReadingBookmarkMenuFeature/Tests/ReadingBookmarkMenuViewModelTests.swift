@@ -12,6 +12,7 @@ import XCTest
 final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
+    private let likely = LikelyReadingBookmark()
 
     override func setUp() async throws {
         try await super.setUp()
@@ -140,6 +141,18 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertNotNil(storedBookmark)
         XCTAssertEqual(storedBookmark?.placement, .unplaced)
         XCTAssertNotNil(toast?.action)
+    }
+
+    func test_selectSlot_makesItTheLikelyReading() async throws {
+        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        likely.quranOpened(from: .teal)
+        let sut = makeSUT(target: .ayah(ayah(2)))
+        let startTask = await start(sut)
+        defer { startTask.cancel() }
+
+        _ = await sut.select(.red)
+
+        XCTAssertEqual(likely.chosenSlot, .red)
     }
 
     func test_firstSave_explainsSavingOnce() async throws {
@@ -477,7 +490,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     }
 
     private func makeSUT(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
-        ReadingBookmarkMenuViewModel(service: service, target: target)
+        ReadingBookmarkMenuViewModel(service: service, likely: likely, target: target)
     }
 
     private func start(_ sut: ReadingBookmarkMenuViewModel) async -> Task<Void, Never> {

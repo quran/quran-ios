@@ -440,6 +440,18 @@
 "bookmarks.reading.name.accessibility-label" = "%@ бетбелгісінің атауы";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Ашу";
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.set-named-here" = "Осында қою: %@";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.move-named-here" = "Осында жылжыту: %@";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.remove-named" = "Жою: %@";
+/* Toast after saving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "«%1$@» бетбелгісі %2$@ жерінде сақталды";
+/* Toast after moving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "«%1$@» бетбелгісі %2$@ жеріне жылжытылды";
+/* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%2$@ жеріндегі «%1$@» бетбелгісі жойылды";
 /* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Оқу бетбелгісін таңдау";
 /* VoiceOver state when the additional reading bookmarks are visible. */

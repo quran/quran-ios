@@ -440,6 +440,18 @@
 "bookmarks.reading.name.accessibility-label" = "Name des Lesezeichens %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Öffnen";
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.set-named-here" = "%@ hier setzen";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.move-named-here" = "%@ hierher verschieben";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, its color such as "Teal", or "Reading Bookmark" (ayah.menu.reading-bookmark.title). */
+"bookmarks.reading.remove-named" = "%@ entfernen";
+/* Toast after saving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "%1$@ bei %2$@ gespeichert";
+/* Toast after moving a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "%1$@ nach %2$@ verschoben";
+/* Toast after removing a named reading bookmark. %1$@ is its name and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%1$@ bei %2$@ entfernt";
 /* VoiceOver label for the reader's reading bookmarks button. */
 "bookmarks.reading.choose.accessibility-label" = "Lesezeichen auswählen";
 /* VoiceOver state when the additional reading bookmarks are visible. */

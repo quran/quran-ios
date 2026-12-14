@@ -108,6 +108,34 @@ final class NoorListItemLayoutTests: XCTestCase {
     }
 
     @MainActor
+    func test_trailingSubtitleUnderPretitle_sharesTheTitleLineWhenItFits() {
+        guard #available(iOS 16.0, *) else { return }
+        let pretitle: MultipartText = "Pretitle"
+
+        let rowHeight = fittingHeight(
+            NoorListItem(rightPretitle: pretitle, title: "Al-Fatihah 1:5", subtitle: .init(text: "now", location: .trailing))
+        )
+        let withoutDate = fittingHeight(NoorListItem(rightPretitle: pretitle, title: "Al-Fatihah 1:5"))
+
+        XCTAssertEqual(rowHeight, withoutDate, accuracy: 1)
+    }
+
+    @MainActor
+    func test_trailingSubtitleUnderPretitle_movesUnderTheTitleWhenTheyDontFit() {
+        let pretitle: MultipartText = "Pretitle"
+        let title: MultipartText = "Al-Mumtahanah 60:1 · Page 549"
+
+        let rowHeight = fittingHeight(
+            NoorListItem(rightPretitle: pretitle, title: title, subtitle: .init(text: "3 weeks ago", location: .trailing))
+        )
+        let withoutDate = fittingHeight(NoorListItem(rightPretitle: pretitle, title: title))
+        let dateHeight = fittingHeight(NoorListItem(title: "3 weeks ago"))
+
+        // The title keeps its line, and the date adds a line under it.
+        XCTAssertEqual(rowHeight, withoutDate + dateHeight, accuracy: dateHeight / 2)
+    }
+
+    @MainActor
     private func fittingHeight(_ content: some View, dynamicTypeSize: DynamicTypeSize = .large) -> CGFloat {
         let width: CGFloat = 345
         let controller = UIHostingController(

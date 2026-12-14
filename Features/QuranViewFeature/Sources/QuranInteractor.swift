@@ -396,10 +396,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             notes: notesInteractingVerses(verses),
             highlightVerses: colorHighlights,
             bookmarkedVerses: bookmarkedVerses,
-            readingBookmark: verses.count == 1
-                ? deps.annotationsObserver.latestReadingBookmark(at: [.ayah(verses[0])])
-                : nil,
-            placedReadingBookmarks: deps.annotationsObserver.loadedReadingBookmarks
+            readingBookmarks: deps.annotationsObserver.loadedReadingBookmarkSlots
         )
         #else
         let input = AyahMenuInput(

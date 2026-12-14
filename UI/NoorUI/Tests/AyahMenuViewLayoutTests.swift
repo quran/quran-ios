@@ -61,6 +61,16 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         XCTAssertEqual(NoteCircles.rows(of: items, perRow: 0).count, items.count)
     }
 
+    #if QURAN_SYNC
+    /// The row's main part wraps its text, so with its trailing button it stays within the popover.
+    func test_readingBookmarkRow_fitsThePopoverWidthAtAccessibilityTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        for size in [DynamicTypeSize.accessibility1, .accessibility3, .accessibility5] {
+            XCTAssertLessThanOrEqual(readingBookmarkRowSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
+        }
+    }
+    #endif
+
     #if !QURAN_SYNC
     /// At Accessibility XL the five highlight colors needed about 446 points in one row, wider than the screen.
     func test_highlightColors_fitThePopoverWidthAtLargerTextSizes() {
@@ -160,6 +170,26 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
     }
 
+    #if QURAN_SYNC
+    private let readingBookmarkRow = AyahMenuUI.ReadingBookmarkRow(
+        slot: .teal,
+        title: "Set Reading Bookmark here",
+        location: .unplaced,
+        showsNewBadge: true
+    )
+
+    @available(iOS 17.0, *)
+    private func readingBookmarkRowSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
+        UIHostingController(
+            rootView: AyahMenuReadingBookmarkRow(state: .available(readingBookmarkRow), toggle: {}, showAll: {})
+                .environment(\.locale, Locale(identifier: "en-CA"))
+                .typesettingLanguage(Locale.Language(identifier: "en"))
+                .dynamicTypeSize(size)
+        )
+        .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+    }
+    #endif
+
     private var dataObject: AyahMenuUI.DataObject {
         #if QURAN_SYNC
         let actions = AyahMenuUI.Actions(
@@ -173,6 +203,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             showTranslation: {},
             copy: {},
             share: {},
+            toggleReadingBookmark: {},
             showReadingBookmarkMenu: {}
         )
         return AyahMenuUI.DataObject(
@@ -185,7 +216,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             repeatSubtitle: "selected verse",
             actions: actions,
             isTranslationView: false,
-            readingBookmarkState: .available(bookmark: nil, subtitle: "Set here", showsNewBadge: true)
+            readingBookmarkState: .available(readingBookmarkRow)
         )
         #else
         let actions = AyahMenuUI.Actions(

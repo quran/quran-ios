@@ -432,7 +432,7 @@
 "bookmarks.reading.not-placed" = "Nog niet geplaatst";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "bij %@";
-/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Hierheen verplaatsen";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Hier plaatsen";
@@ -454,6 +454,8 @@
 "bookmarks.reading.named.removed" = "%1$@ verwijderd van %2$@";
 /* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
 "bookmarks.reading.all" = "Alle leesbladwijzers…";
+/* VoiceOver label for the Ayah menu button that opens the list of every reading bookmark, beside the action on the likely one. */
+"bookmarks.reading.others.accessibility-label" = "Andere leesbladwijzers";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Uitgeklapt";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

@@ -54,11 +54,6 @@ final class QuranAnnotationsObserver {
     /// Every slot, placed or not, with its name.
     private(set) var readingBookmarkSlots: [ReadingBookmark] = []
 
-    /// `readingBookmarks` once the first value has arrived, or nil while it's still loading.
-    var loadedReadingBookmarks: [PlacedReadingBookmark]? {
-        hasLoadedReadingBookmarks ? readingBookmarks : nil
-    }
-
     /// `readingBookmarkSlots` once the first value has arrived, or nil while it's still loading.
     var loadedReadingBookmarkSlots: [ReadingBookmark]? {
         hasLoadedReadingBookmarks ? readingBookmarkSlots : nil

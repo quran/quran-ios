@@ -440,7 +440,7 @@
 "bookmarks.reading.not-placed" = "لم توضع بعد";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "عند %@";
-/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "انقل إلى هنا";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "ضع هنا";
@@ -462,6 +462,8 @@
 "bookmarks.reading.named.removed" = "تمت إزالة %1$@ من %2$@";
 /* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
 "bookmarks.reading.all" = "كل علامات موضع القراءة…";
+/* VoiceOver label for the Ayah menu button that opens the list of every reading bookmark, beside the action on the likely one. */
+"bookmarks.reading.others.accessibility-label" = "علامات موضع القراءة الأخرى";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "موسّع";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

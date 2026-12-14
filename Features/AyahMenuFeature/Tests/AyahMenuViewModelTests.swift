@@ -9,22 +9,13 @@ import QuranAudioKit
 import QuranKit
 import QuranResources
 import QuranTextKit
+import ReadingBookmarkMenuFeature
 import UIKit
 import XCTest
 @testable import AyahMenuFeature
 
 @MainActor
 final class AyahMenuViewModelTests: XCTestCase {
-    override func setUp() {
-        super.setUp()
-        resetReadingBookmarkNewBadge()
-    }
-
-    override func tearDown() {
-        resetReadingBookmarkNewBadge()
-        super.tearDown()
-    }
-
     func test_bookmark_requestsEditorForCrossSuraSelection() {
         let sut = makeSUT()
         let listener = AyahMenuListenerSpy()
@@ -63,106 +54,6 @@ final class AyahMenuViewModelTests: XCTestCase {
         XCTAssertEqual(sut.notesTitle, lFormat("ayah.menu.notes-count", 2))
         XCTAssertEqual(lFormat("ayah.menu.notes-count", language: .english, 2), "Notes (2)")
         XCTAssertEqual(lFormat("ayah.menu.notes-count", language: .arabic, 2), "الملاحظات (2)")
-    }
-
-    func test_readingBookmarkState_disablesSelectionForMultipleAyahs() {
-        let sut = makeSUT()
-
-        XCTAssertEqual(
-            sut.readingBookmarkState,
-            .disabled(message: l("ayah.menu.reading-bookmark.single-ayah-only"))
-        )
-        XCTAssertNil(sut.selectedAyah)
-    }
-
-    func test_readingBookmarkState_offersSetHereWithNewBadgeWhenNoBookmarkIsPlaced() {
-        let selectedAyah = verses[0]
-        let sut = makeSUT(verses: [selectedAyah])
-
-        XCTAssertEqual(
-            sut.readingBookmarkState,
-            .available(bookmark: nil, subtitle: l("bookmarks.reading.set-here"), showsNewBadge: true)
-        )
-    }
-
-    func test_readingBookmarkState_showsSelectedBookmarkForSingleAyah() {
-        let selectedAyah = verses[0]
-        let bookmark = readingBookmark(slot: .red, at: selectedAyah)
-        let sut = makeSUT(
-            verses: [selectedAyah],
-            readingBookmark: bookmark,
-            placedReadingBookmarks: [bookmark]
-        )
-
-        XCTAssertEqual(
-            sut.readingBookmarkState,
-            .available(bookmark: bookmark, subtitle: bookmark.displayName, showsNewBadge: false)
-        )
-    }
-
-    func test_readingBookmarkState_offersMoveHereWhenABookmarkIsPlacedElsewhere() {
-        let elsewhere = readingBookmark(slot: .teal, at: verses[1])
-        let sut = makeSUT(verses: [verses[0]], placedReadingBookmarks: [elsewhere])
-
-        XCTAssertEqual(
-            sut.readingBookmarkState,
-            .available(bookmark: nil, subtitle: l("bookmarks.reading.move-here"), showsNewBadge: false)
-        )
-    }
-
-    func test_readingBookmarkState_hidesNewBadgeAndOffersMoveHereWhileBookmarksAreLoading() {
-        let sut = makeSUT(verses: [verses[0]], placedReadingBookmarks: nil)
-
-        XCTAssertEqual(
-            sut.readingBookmarkState,
-            .available(bookmark: nil, subtitle: l("bookmarks.reading.move-here"), showsNewBadge: false)
-        )
-        XCTAssertEqual(AyahMenuPreferences.shared.readingBookmarkNewBadgeViews, 0)
-        XCTAssertFalse(AyahMenuPreferences.shared.isReadingBookmarkNewBadgeRetired)
-    }
-
-    func test_newBadge_multiAyahMenusDoNotUseUpViews() {
-        for _ in 0 ..< 5 {
-            _ = makeSUT().readingBookmarkState
-        }
-
-        XCTAssertTrue(showsNewBadge(makeSUT(verses: [verses[0]])))
-    }
-
-    func test_newBadge_staysRetiredOnceAnyMenuSeesAPlacedBookmark() {
-        let elsewhere = readingBookmark(slot: .teal, at: verses[1])
-        _ = makeSUT(placedReadingBookmarks: [elsewhere]).readingBookmarkState
-
-        XCTAssertFalse(showsNewBadge(makeSUT(verses: [verses[0]])))
-    }
-
-    func test_newBadge_retiresAfterFiveViews() {
-        for _ in 0 ..< 5 {
-            XCTAssertTrue(showsNewBadge(makeSUT(verses: [verses[0]])))
-        }
-
-        XCTAssertFalse(showsNewBadge(makeSUT(verses: [verses[0]])))
-    }
-
-    func test_showReadingBookmarkMenu_forwardsSingleSelectedAyah() {
-        let selectedAyah = verses[0]
-        let sut = makeSUT(verses: [selectedAyah])
-        let listener = AyahMenuListenerSpy()
-        sut.listener = listener
-
-        sut.showReadingBookmarkMenu()
-
-        XCTAssertEqual(listener.readingBookmarkMenuAyah, selectedAyah)
-    }
-
-    func test_showReadingBookmarkMenu_forwardsNothingForMultipleAyahs() {
-        let sut = makeSUT()
-        let listener = AyahMenuListenerSpy()
-        sut.listener = listener
-
-        sut.showReadingBookmarkMenu()
-
-        XCTAssertNil(listener.readingBookmarkMenuAyah)
     }
 
     func test_editNote_requestsNotesListAndNewNoteWhenSelectionHasNoNotes() async {
@@ -292,8 +183,6 @@ final class AyahMenuViewModelTests: XCTestCase {
         notes: [Note] = [],
         highlightVerses: [AyahNumber: HighlightColor] = [:],
         bookmarkedVerses: Set<AyahNumber> = [],
-        readingBookmark: PlacedReadingBookmark? = nil,
-        placedReadingBookmarks: [PlacedReadingBookmark]? = [],
         textRetriever: ShareableVerseTextRetriever? = nil,
         analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy()
     ) -> AyahMenuViewModel {
@@ -307,21 +196,13 @@ final class AyahMenuViewModelTests: XCTestCase {
             highlightService: MobileSyncAyahHighlightService(quranDataService: MobileSyncTestDatabase.shared.quranDataService),
             highlightVerses: highlightVerses,
             bookmarkedVerses: bookmarkedVerses,
-            readingBookmark: readingBookmark,
-            placedReadingBookmarks: placedReadingBookmarks
+            readingBookmarks: [],
+            readingBookmarkActions: ReadingBookmarkActions(
+                service: MobileSyncReadingBookmarkService(quranDataService: MobileSyncTestDatabase.shared.quranDataService),
+                likely: LikelyReadingBookmark()
+            ),
+            showToast: { _ in }
         ))
-    }
-
-    private func showsNewBadge(_ sut: AyahMenuViewModel) -> Bool {
-        guard case .available(_, _, let showsNewBadge) = sut.readingBookmarkState else {
-            return false
-        }
-        return showsNewBadge
-    }
-
-    private func resetReadingBookmarkNewBadge() {
-        AyahMenuPreferences.shared.readingBookmarkNewBadgeViews = 0
-        AyahMenuPreferences.shared.isReadingBookmarkNewBadgeRetired = false
     }
 
     private var unavailableTextRetriever: ShareableVerseTextRetriever {
@@ -337,18 +218,6 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     private var unavailableDatabase: URL {
         URL(fileURLWithPath: "/tmp/unavailable-quran-database")
-    }
-
-    private func readingBookmark(
-        slot: ReadingBookmarkSlot,
-        at ayah: AyahNumber
-    ) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(
-            id: "reading-bookmark",
-            slot: slot,
-            placement: .ayah(ayah),
-            modifiedOn: .distantPast
-        )
     }
 
     private func note(id: String) -> Note {

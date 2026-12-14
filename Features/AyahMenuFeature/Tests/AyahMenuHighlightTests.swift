@@ -7,6 +7,7 @@ import MobileSyncTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
+import ReadingBookmarkMenuFeature
 import UIKit
 import XCTest
 @testable import AyahMenuFeature
@@ -215,8 +216,12 @@ final class AyahMenuHighlightTests: XCTestCase {
             highlightService: highlightService,
             highlightVerses: highlightVerses,
             bookmarkedVerses: [],
-            readingBookmark: nil,
-            placedReadingBookmarks: []
+            readingBookmarks: [],
+            readingBookmarkActions: ReadingBookmarkActions(
+                service: MobileSyncReadingBookmarkService(quranDataService: database.quranDataService),
+                likely: LikelyReadingBookmark()
+            ),
+            showToast: { _ in }
         ))
     }
 

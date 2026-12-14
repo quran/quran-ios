@@ -668,6 +668,7 @@ private func featuresTargets() -> [[Target]] {
             "NoorUI",
             "Preferences",
             "QuranLocalization",
+            "ReadingBookmarkMenuFeature",
             "Utilities",
         ], testDependencies: [
             "AnalyticsFake",

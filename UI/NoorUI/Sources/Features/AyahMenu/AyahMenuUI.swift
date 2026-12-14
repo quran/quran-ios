@@ -24,6 +24,7 @@ public enum AyahMenuUI {
             showTranslation: @escaping AsyncAction,
             copy: @escaping AsyncAction,
             share: @escaping AsyncAction,
+            toggleReadingBookmark: @escaping AsyncAction,
             showReadingBookmarkMenu: @escaping AsyncAction
         ) {
             self.play = play
@@ -36,6 +37,7 @@ public enum AyahMenuUI {
             self.showTranslation = showTranslation
             self.copy = copy
             self.share = share
+            self.toggleReadingBookmark = toggleReadingBookmark
             self.showReadingBookmarkMenu = showReadingBookmarkMenu
         }
         #else
@@ -75,6 +77,9 @@ public enum AyahMenuUI {
         let copy: AsyncAction
         let share: AsyncAction
         #if QURAN_SYNC
+        /// Sets, moves, or removes the likely reading at the ayah.
+        let toggleReadingBookmark: AsyncAction
+        /// Opens the list of every reading bookmark.
         let showReadingBookmarkMenu: AsyncAction
         #endif
     }
@@ -156,7 +161,34 @@ public enum AyahMenuUI {
     #if QURAN_SYNC
     public enum ReadingBookmarkState: Equatable {
         case disabled(message: String)
-        case available(bookmark: PlacedReadingBookmark?, subtitle: String, showsNewBadge: Bool)
+        case available(ReadingBookmarkRow)
+    }
+
+    /// The reading bookmark row's action on the likely reading, like "Move Teal here".
+    public struct ReadingBookmarkRow: Equatable {
+        // MARK: Lifecycle
+
+        public init(slot: ReadingBookmarkSlot, title: String, location: Location, showsNewBadge: Bool) {
+            self.slot = slot
+            self.title = title
+            self.location = location
+            self.showsNewBadge = showsNewBadge
+        }
+
+        // MARK: Public
+
+        /// Where the likely reading is now.
+        public enum Location: Equatable {
+            /// At this ayah, so the row removes it.
+            case here
+            case elsewhere(PlacedReadingBookmark.Placement)
+            case unplaced
+        }
+
+        public let slot: ReadingBookmarkSlot
+        public let title: String
+        public let location: Location
+        public let showsNewBadge: Bool
     }
     #endif
 }

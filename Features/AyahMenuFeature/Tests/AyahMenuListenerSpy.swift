@@ -12,9 +12,12 @@ final class AyahMenuListenerSpy: AyahMenuListener {
     private(set) var sharedLines: [String]?
     private(set) var shownErrors: [Error] = []
     private(set) var readingBookmarkMenuAyah: AyahNumber?
+    /// Runs when the menu is dismissed, to observe what happened by then.
+    var onDismiss: (() -> Void)?
 
     func dismissAyahMenu() {
         didDismiss = true
+        onDismiss?()
     }
 
     func playAudio(_ from: AyahNumber, to: AyahNumber?, repeatVerses: Bool) {}

@@ -673,7 +673,7 @@ private func featuresTargets() -> [[Target]] {
             "AnalyticsFake",
             "NotePersistence",
             "QuranResources",
-        ] + mobileSyncTestSupportDependencies),
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
             "AnnotationsService",

@@ -173,34 +173,31 @@ final class AyahMenuViewModel {
     }
 
     #if QURAN_SYNC
+    /// Highlights the selected ayahs in `color`, or only dismisses the menu when they already all are.
     func highlight(color: HighlightColor) async {
+        guard !isUpdatingHighlight else {
+            return
+        }
+        guard color != selectedHighlightColor else {
+            logger.info("AyahMenu: highlight \(color) already set. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+            listener?.dismissAyahMenu()
+            return
+        }
         logger.info("AyahMenu: highlight \(color). Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        // Dismiss only after the write succeeds. On failure, `showError` dismisses the menu itself.
-        do {
+        await updateHighlight(failureReason: "Failed to update highlights") { [deps] in
             try await deps.highlightService.setHighlight(color, for: deps.verses)
             deps.analytics.highlight(verses: deps.verses)
-            listener?.dismissAyahMenu()
-        } catch {
-            if error.isCancelled {
-                return
-            }
-            crasher.recordError(error, reason: "Failed to update highlights")
-            listener?.showError(error)
         }
     }
 
     func removeHighlight() async {
+        guard !isUpdatingHighlight else {
+            return
+        }
         logger.info("AyahMenu: remove highlight. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        do {
+        await updateHighlight(failureReason: "Failed to remove highlights") { [deps] in
             try await deps.highlightService.removeHighlight(for: deps.verses)
             deps.analytics.unhighlight(verses: deps.verses)
-            listener?.dismissAyahMenu()
-        } catch {
-            if error.isCancelled {
-                return
-            }
-            crasher.recordError(error, reason: "Failed to remove highlights")
-            listener?.showError(error)
         }
     }
 
@@ -307,11 +304,31 @@ final class AyahMenuViewModel {
     private let deps: Deps
     #if QURAN_SYNC
     private let ayahMenuPreferences = AyahMenuPreferences.shared
+    /// Whether a highlight write is running. Later color or remove taps are ignored until it ends, so writes
+    /// to the same ayahs never interleave.
+    private var isUpdatingHighlight = false
     #endif
 
     // MARK: - Helper
 
     #if QURAN_SYNC
+    /// Dismisses the menu first, as the menu has nothing left to show, then runs `write`. A failure is recorded
+    /// and shown once the menu is gone.
+    private func updateHighlight(failureReason: String, write: () async throws -> Void) async {
+        isUpdatingHighlight = true
+        defer { isUpdatingHighlight = false }
+        listener?.dismissAyahMenu()
+        do {
+            try await write()
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: failureReason)
+            listener?.showError(error)
+        }
+    }
+
     private func makeReadingBookmarkState() -> AyahMenuUI.ReadingBookmarkState {
         let showsNewBadge = recordReadingBookmarkNewBadgeView()
         guard selectedAyah != nil else {

@@ -16,6 +16,8 @@ public enum AyahMenuUI {
         public init(
             play: @escaping AsyncAction,
             repeatVerses: @escaping AsyncAction,
+            highlight: @Sendable @escaping (HighlightColor) async -> Void,
+            removeHighlight: @escaping AsyncAction,
             bookmark: @escaping AsyncAction,
             addNote: @escaping AsyncAction,
             deleteNote: @escaping AsyncAction,
@@ -26,6 +28,8 @@ public enum AyahMenuUI {
         ) {
             self.play = play
             self.repeatVerses = repeatVerses
+            self.highlight = highlight
+            self.removeHighlight = removeHighlight
             self.bookmark = bookmark
             self.addNote = addNote
             self.deleteNote = deleteNote
@@ -60,10 +64,10 @@ public enum AyahMenuUI {
 
         let play: AsyncAction
         let repeatVerses: AsyncAction
-        #if QURAN_SYNC
-        let bookmark: AsyncAction
-        #else
         let highlight: @Sendable (HighlightColor) async -> Void
+        #if QURAN_SYNC
+        let removeHighlight: AsyncAction
+        let bookmark: AsyncAction
         #endif
         let addNote: AsyncAction
         let deleteNote: AsyncAction
@@ -85,6 +89,8 @@ public enum AyahMenuUI {
             bookmarkTitle: String,
             notesTitle: String,
             bookmarkState: BookmarkState = .unhighlighted,
+            selectedHighlightColor: HighlightColor?,
+            isHighlighted: Bool,
             playSubtitle: String,
             repeatSubtitle: String,
             actions: Actions,
@@ -97,6 +103,8 @@ public enum AyahMenuUI {
             self.bookmarkTitle = bookmarkTitle
             self.notesTitle = notesTitle
             self.bookmarkState = bookmarkState
+            self.selectedHighlightColor = selectedHighlightColor
+            self.isHighlighted = isHighlighted
             self.playSubtitle = playSubtitle
             self.repeatSubtitle = repeatSubtitle
             self.actions = actions
@@ -133,6 +141,10 @@ public enum AyahMenuUI {
         let bookmarkTitle: String
         let notesTitle: String
         let bookmarkState: BookmarkState
+        /// The color every selected ayah is highlighted in, or `nil` when their colors differ or some aren't highlighted.
+        let selectedHighlightColor: HighlightColor?
+        /// Whether any selected ayah is highlighted.
+        let isHighlighted: Bool
         let readingBookmarkState: ReadingBookmarkState
         #endif
         let playSubtitle: String

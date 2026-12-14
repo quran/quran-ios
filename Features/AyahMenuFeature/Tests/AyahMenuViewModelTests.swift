@@ -2,6 +2,7 @@
 import AnalyticsFake
 import AnnotationsService
 import Localization
+import MobileSyncTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranAudioKit
@@ -26,7 +27,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_bookmark_requestsEditorForCrossSuraSelection() {
         let sut = makeSUT()
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         sut.bookmark()
@@ -169,7 +170,7 @@ final class AyahMenuViewModelTests: XCTestCase {
     func test_showReadingBookmarkMenu_forwardsSingleSelectedAyah() {
         let selectedAyah = verses[0]
         let sut = makeSUT(verses: [selectedAyah])
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         sut.showReadingBookmarkMenu()
@@ -179,7 +180,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_showReadingBookmarkMenu_forwardsNothingForMultipleAyahs() {
         let sut = makeSUT()
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         sut.showReadingBookmarkMenu()
@@ -189,7 +190,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_editNote_requestsNotesListAndNewNoteWhenSelectionHasNoNotes() async {
         let sut = makeSUT()
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         await sut.editNote()
@@ -200,7 +201,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_editNote_requestsOnlyNotesListWhenSelectionHasNotes() async {
         let sut = makeSUT(notes: [note(id: "note")])
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         await sut.editNote()
@@ -226,7 +227,7 @@ final class AyahMenuViewModelTests: XCTestCase {
         defer { QuranContentStatePreferences.shared.quranMode = originalQuranMode }
         QuranContentStatePreferences.shared.quranMode = .arabic
         let sut = makeSUT(verses: [AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: 1)!], textRetriever: availableTextRetriever)
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         await sut.share()
@@ -240,7 +241,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_share_showsErrorWhenVerseTextIsUnavailable() async {
         let sut = makeSUT()
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         await sut.share()
@@ -253,7 +254,7 @@ final class AyahMenuViewModelTests: XCTestCase {
         useArabicQuranMode()
         let analytics = AnalyticsLibrarySpy()
         let sut = makeSUT(textRetriever: availableTextRetriever, analytics: analytics)
-        sut.listener = BookmarkListenerSpy()
+        sut.listener = AyahMenuListenerSpy()
 
         await sut.copy()
 
@@ -264,7 +265,7 @@ final class AyahMenuViewModelTests: XCTestCase {
         useArabicQuranMode()
         let analytics = AnalyticsLibrarySpy()
         let sut = makeSUT(textRetriever: availableTextRetriever, analytics: analytics)
-        sut.listener = BookmarkListenerSpy()
+        sut.listener = AyahMenuListenerSpy()
 
         await sut.share()
 
@@ -274,7 +275,7 @@ final class AyahMenuViewModelTests: XCTestCase {
     func test_share_logsNothingWhenVerseTextIsUnavailable() async {
         let analytics = AnalyticsLibrarySpy()
         let sut = makeSUT(analytics: analytics)
-        sut.listener = BookmarkListenerSpy()
+        sut.listener = AyahMenuListenerSpy()
 
         await sut.share()
 
@@ -283,7 +284,7 @@ final class AyahMenuViewModelTests: XCTestCase {
 
     func test_copy_showsErrorWhenVerseTextIsUnavailable() async {
         let sut = makeSUT()
-        let listener = BookmarkListenerSpy()
+        let listener = AyahMenuListenerSpy()
         sut.listener = listener
 
         await sut.copy()
@@ -326,6 +327,7 @@ final class AyahMenuViewModelTests: XCTestCase {
             textRetriever: textRetriever ?? unavailableTextRetriever,
             notes: notes,
             analytics: analytics,
+            highlightService: MobileSyncAyahHighlightService(quranDataService: MobileSyncTestDatabase.shared.quranDataService),
             highlightVerses: highlightVerses,
             bookmarkedVerses: bookmarkedVerses,
             readingBookmark: readingBookmark,
@@ -379,47 +381,6 @@ final class AyahMenuViewModelTests: XCTestCase {
             verses: [verses[0]],
             modifiedDate: .distantPast
         )
-    }
-}
-
-@MainActor
-private final class BookmarkListenerSpy: AyahMenuListener {
-    private(set) var bookmarkedVerses: [AyahNumber]?
-    private(set) var shownNoteVerses: [AyahNumber]?
-    private(set) var isAddingNewNote = false
-    private(set) var didDismiss = false
-    private(set) var sharedLines: [String]?
-    private(set) var shownErrors: [Error] = []
-    private(set) var readingBookmarkMenuAyah: AyahNumber?
-
-    func dismissAyahMenu() {
-        didDismiss = true
-    }
-
-    func playAudio(_ from: AyahNumber, to: AyahNumber?, repeatVerses: Bool) {}
-
-    func shareText(_ lines: [String], in sourceView: UIView, at point: CGPoint) {
-        sharedLines = lines
-    }
-
-    func showError(_ error: Error) {
-        shownErrors.append(error)
-    }
-
-    func showTranslation(_ verses: [AyahNumber]) {}
-    func deleteNotes(in verses: [AyahNumber]) async {}
-
-    func showNotes(for verses: [AyahNumber], addingNewNote: Bool) async {
-        shownNoteVerses = verses
-        isAddingNewNote = addingNewNote
-    }
-
-    func showCollectionEditor(for verses: [AyahNumber]) {
-        bookmarkedVerses = verses
-    }
-
-    func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at point: CGPoint) {
-        readingBookmarkMenuAyah = ayah
     }
 }
 #endif

@@ -48,6 +48,7 @@ public struct AyahMenuView: View {
         case .highlights:
             ScrollView {
                 NoteCircles(selectedColor: existingHighlightedColor, tapped: dataObject.actions.highlight)
+                    .padding()
             }
             .preferredContentSizeMatchesScrollView()
             .transition(.scale(scale: 2).combined(with: .opacity))
@@ -127,6 +128,10 @@ private struct AyahMenuViewList: View {
 
     // MARK: Private
 
+    #if QURAN_SYNC
+    @ScaledMetric private var colorsVerticalPadding = 4.0
+    #endif
+
     /// Each group is one section of the menu, like the sections of a native menu. The rows sit on the popover
     /// background, with one separator between consecutive visible groups and none inside a group.
     private enum MenuGroup: CaseIterable {
@@ -186,6 +191,14 @@ private struct AyahMenuViewList: View {
 
     @ViewBuilder private var annotations: some View {
         #if QURAN_SYNC
+        NoteCircles(
+            selectedColor: dataObject.selectedHighlightColor,
+            style: .menuRow,
+            tapped: dataObject.actions.highlight,
+            remove: dataObject.isHighlighted ? dataObject.actions.removeHighlight : nil
+        )
+        .padding(.horizontal)
+        .padding(.vertical, colorsVerticalPadding)
         readingBookmarkRow(dataObject.readingBookmarkState)
         Row(title: dataObject.bookmarkTitle, action: dataObject.actions.bookmark) {
             bookmarkIcon
@@ -517,50 +530,12 @@ private struct IconCircle: View {
     }
 }
 
-#if !QURAN_SYNC
-struct NoteCircles: View {
-    // MARK: Internal
-
-    let selectedColor: HighlightColor?
-    let tapped: @Sendable (HighlightColor) async -> Void
-
-    var body: some View {
-        row {
-            ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                AsyncButton(
-                    action: { await tapped(color) },
-                    label: { NoteCircle(color: color.color, selected: color == selectedColor) }
-                )
-                .accessibilityLabel(color.localizedName)
-                .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
-            }
-        }
-        .padding()
-    }
-
-    // MARK: Private
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Below accessibility sizes the circles stay on one row, and the popover widens to fit them if the menu was
-    /// narrower. At accessibility sizes one row is wider than the screen, so the circles wrap to the menu's width.
-    @ViewBuilder
-    private func row(@ViewBuilder content: () -> some View) -> some View {
-        if dynamicTypeSize.isAccessibilitySize, #available(iOS 16.0, *) {
-            WrappingHStack(fitContentWidth: true) {
-                content()
-            }
-        } else {
-            HStack(content: content)
-        }
-    }
-}
-#endif
-
 #if QURAN_SYNC
 private let previewActions = AyahMenuUI.Actions(
     play: {},
     repeatVerses: {},
+    highlight: { _ in },
+    removeHighlight: {},
     bookmark: {},
     addNote: {},
     deleteNote: {},
@@ -626,13 +601,6 @@ private let previewActions = AyahMenuUI.Actions(
     .environment(\.sizeCategory, .extraExtraExtraLarge)
 }
 
-#if !QURAN_SYNC
-#Preview("Highlight Colors") {
-    NoteCircles(selectedColor: .blue, tapped: { _ in })
-        .background(.regularMaterial)
-}
-#endif
-
 private func previewDataObject(
     highlightingColor: HighlightColor,
     state: AyahMenuUI.NoteState,
@@ -659,6 +627,8 @@ private func previewDataObject(
         bookmarkTitle: bookmarkTitle,
         notesTitle: "Notes (3)",
         bookmarkState: bookmarkState,
+        selectedHighlightColor: state == .noted ? highlightingColor : nil,
+        isHighlighted: state != .noHighlight,
         playSubtitle: "To the end of Juz'",
         repeatSubtitle: "selected verses",
         actions: previewActions,

@@ -55,6 +55,7 @@ final class AyahMenuViewModel {
         let notes: [QuranAnnotations.Note]
         let analytics: AnalyticsLibrary
         #if QURAN_SYNC
+        let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
         let readingBookmark: PlacedReadingBookmark?
@@ -128,6 +129,19 @@ final class AyahMenuViewModel {
         return .highlighted(color)
     }
 
+    /// The color every selected ayah is highlighted in, or nil when their colors differ or some aren't highlighted.
+    var selectedHighlightColor: HighlightColor? {
+        let colors = deps.verses.map { deps.highlightVerses[$0] }
+        guard let color = colors.first, colors.allSatisfy({ $0 == color }) else {
+            return nil
+        }
+        return color
+    }
+
+    var isHighlighted: Bool {
+        deps.verses.contains { deps.highlightVerses[$0] != nil }
+    }
+
     /// Built on first read, when the menu is presented, so each presentation counts one view of the New badge.
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
     #endif
@@ -180,6 +194,37 @@ final class AyahMenuViewModel {
     }
 
     #if QURAN_SYNC
+    func highlight(color: HighlightColor) async {
+        logger.info("AyahMenu: highlight \(color). Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+        // Dismiss only after the write succeeds. On failure, `showError` dismisses the menu itself.
+        do {
+            try await deps.highlightService.setHighlight(color, for: deps.verses)
+            deps.analytics.highlight(verses: deps.verses)
+            listener?.dismissAyahMenu()
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: "Failed to update highlights")
+            listener?.showError(error)
+        }
+    }
+
+    func removeHighlight() async {
+        logger.info("AyahMenu: remove highlight. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+        do {
+            try await deps.highlightService.removeHighlight(for: deps.verses)
+            deps.analytics.unhighlight(verses: deps.verses)
+            listener?.dismissAyahMenu()
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: "Failed to remove highlights")
+            listener?.showError(error)
+        }
+    }
+
     func bookmark() {
         logger.info("AyahMenu: bookmark tapped. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         listener?.showCollectionEditor(for: deps.verses)

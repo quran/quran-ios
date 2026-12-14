@@ -115,6 +115,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     private func highlightColorsSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
         UIHostingController(
             rootView: NoteCircles(selectedColor: .green, tapped: { _ in })
+                .padding()
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
                 .dynamicTypeSize(size)
@@ -128,6 +129,8 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         let actions = AyahMenuUI.Actions(
             play: {},
             repeatVerses: {},
+            highlight: { _ in },
+            removeHighlight: {},
             bookmark: {},
             addNote: {},
             deleteNote: {},
@@ -141,6 +144,8 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             state: .noHighlight,
             bookmarkTitle: "Save Ayah...",
             notesTitle: "Notes",
+            selectedHighlightColor: .green,
+            isHighlighted: true,
             playSubtitle: "to the end of Juz'",
             repeatSubtitle: "selected verse",
             actions: actions,

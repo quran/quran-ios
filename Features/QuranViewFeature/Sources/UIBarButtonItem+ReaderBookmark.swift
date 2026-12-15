@@ -44,7 +44,7 @@ extension UIBarButtonItem {
         view.longPress = showAll
         view.accessibilityLabel = button.title
         view.accessibilityValue = button.accessibilityValue
-        let showAllTitle = l("bookmarks.reading.all")
+        let showAllTitle = l("bookmarks.reading.title")
         view.accessibilityCustomActions = button.isEnabled
             ? [UIAccessibilityCustomAction(name: showAllTitle) { _ in
                 showAll()

@@ -416,7 +416,7 @@
 "audio.options" = "音频选项";
 /* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "继续阅读";
-/* Collections heading for saved reading positions. */
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "阅读书签";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "收起";
@@ -458,8 +458,6 @@
 "bookmarks.reading.named.moved-to" = "%1$@已移至 %2$@";
 /* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "已移除 %2$@ 的%1$@";
-/* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
-"bookmarks.reading.all" = "所有阅读书签…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "已展开";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

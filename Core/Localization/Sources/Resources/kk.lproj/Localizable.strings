@@ -416,7 +416,7 @@
 "audio.options" = "Аудио параметрлері";
 /* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Оқуды жалғастыру";
-/* Collections heading for saved reading positions. */
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Оқу бетбелгілері";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Азырақ көрсету";
@@ -458,8 +458,6 @@
 "bookmarks.reading.named.moved-to" = "«%1$@» бетбелгісі %2$@ жеріне жылжытылды";
 /* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%2$@ жеріндегі «%1$@» бетбелгісі жойылды";
-/* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
-"bookmarks.reading.all" = "Барлық оқу бетбелгілері…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Жайылған";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

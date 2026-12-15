@@ -416,7 +416,7 @@
 "audio.options" = "Options audio";
 /* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Continuer la lecture";
-/* Collections heading for saved reading positions. */
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Marque-pages de lecture";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Afficher moins";
@@ -458,8 +458,6 @@
 "bookmarks.reading.named.moved-to" = "%1$@ déplacé vers %2$@";
 /* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ supprimé de %2$@";
-/* Reading bookmark button's long-press menu action that opens the list of every reading bookmark. */
-"bookmarks.reading.all" = "Tous les marque-pages de lecture…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Développé";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

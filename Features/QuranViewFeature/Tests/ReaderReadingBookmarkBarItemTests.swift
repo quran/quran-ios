@@ -15,7 +15,7 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
         item.configureReadingBookmark(button, tap: {}, showAll: { showAllCount += 1 })
 
         let actions = try XCTUnwrap(item.customView?.accessibilityCustomActions)
-        XCTAssertEqual(actions.map(\.name), [l("bookmarks.reading.all")])
+        XCTAssertEqual(actions.map(\.name), [l("bookmarks.reading.title")])
         _ = try XCTUnwrap(actions.first?.actionHandler)(actions[0])
 
         XCTAssertEqual(showAllCount, 1)
@@ -29,7 +29,7 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
 
         let menu = try XCTUnwrap(item.menuRepresentation as? UIMenu)
 
-        XCTAssertEqual(menu.children.map(\.title), [l("bookmarks.reading.likely.set-here"), l("bookmarks.reading.all")])
+        XCTAssertEqual(menu.children.map(\.title), [l("bookmarks.reading.likely.set-here"), l("bookmarks.reading.title")])
     }
 
     // MARK: Private

@@ -33,7 +33,6 @@ public extension ReadingBookmarkSlot {
     }
 
     /// The slot's color for a thin outline ribbon on a light bar, where teal and orange fall below 3:1 contrast.
-    /// Light mode takes the color's increased-contrast variant; dark mode keeps the color.
     var outlineColor: UIColor {
         let color = color
         return UIColor { traits in

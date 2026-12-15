@@ -28,8 +28,6 @@ public final class LikelyReadingBookmark: ObservableObject {
         chosenSlot = slot
     }
 
-    /// Records that the person acted on `slot`'s reading bookmark in the reader.
-    ///
     /// A removed reading stays likely, so tapping again puts it back rather than moving another reading.
     public func choose(_ slot: ReadingBookmarkSlot) {
         chosenSlot = slot
@@ -40,7 +38,6 @@ public final class LikelyReadingBookmark: ObservableObject {
         chosenSlot = slot
     }
 
-    /// The likely reading among `bookmarks`, the placed ones.
     public func slot(among bookmarks: [PlacedReadingBookmark]) -> ReadingBookmarkSlot {
         chosenSlot ?? PlacedReadingBookmark.sortedByDate(bookmarks).first?.slot ?? .teal
     }

@@ -9,15 +9,9 @@ import NoorUI
 import QuranAnnotations
 
 /// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail.
-///
-/// A tap sets, moves, or removes the likely reading. A long press opens the list of every reading bookmark.
 struct ReaderReadingBookmarkButton: Equatable {
     // MARK: Lifecycle
 
-    /// - Parameters:
-    ///   - likelySlot: The reading a tap acts on.
-    ///   - bookmarks: Every slot.
-    ///   - target: The pages on screen.
     init(likelySlot: ReadingBookmarkSlot, bookmarks: [ReadingBookmark], target: ReadingBookmarkTarget) {
         let likely = bookmarks.readingBookmark(in: likelySlot)
         let likelyAction = ReadingBookmarkTargetAction(likely.placement, target: target)

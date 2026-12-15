@@ -439,7 +439,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    /// Disabled until `updateReadingBookmark` configures it, once the pages show and the bookmarks load.
     private lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
         self?.interactor.onReadingBookmarkButtonTapped()
     }

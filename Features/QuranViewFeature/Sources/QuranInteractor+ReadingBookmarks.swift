@@ -9,22 +9,18 @@ import QuranKit
 import UIKit
 import VLogging
 
-/// The reader's reading bookmark button, the More menu's row, and the page's ribbons and underlines.
 extension QuranInteractor {
-    /// Sets, moves, or removes the likely reading at the pages on screen.
     func onReadingBookmarkButtonTapped() {
         logger.info("Quran: reading bookmark button tapped")
         toggleReadingBookmark()
     }
 
-    /// Opens the list of every reading bookmark from the reading bookmark button: its long press, its VoiceOver
-    /// action, or its entry in the bar's overflow menu.
+    /// Opens the list from the reading bookmark button's long press, VoiceOver action, or overflow menu entry.
     func onAllReadingBookmarksSelected() {
         logger.info("Quran: all reading bookmarks selected from the reading bookmark button")
         showReadingBookmarks()
     }
 
-    /// Opens the list of every reading bookmark once the More menu closes.
     func onReadingBookmarksTapped() {
         logger.info("Quran: reading bookmarks tapped in the More menu")
         presenter?.dismissPresentedViewController { [weak self] in

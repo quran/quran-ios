@@ -5,7 +5,6 @@
 import SwiftUI
 import UIx
 
-/// An ayah menu row: a symbol, a title, and an optional subtitle and accessory.
 struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     enum SubtitlePlacement {
         case inline

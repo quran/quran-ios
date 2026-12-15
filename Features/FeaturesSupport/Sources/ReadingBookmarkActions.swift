@@ -4,7 +4,6 @@ import Crashing
 import NoorUI
 import QuranAnnotations
 
-/// A reading bookmark after a change, with its undo toast.
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
     public let toast: Toast
@@ -22,7 +21,6 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    /// The likely reading among `bookmarks`, every slot.
     public func likelySlot(among bookmarks: [ReadingBookmark]) -> ReadingBookmarkSlot {
         likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init))
     }

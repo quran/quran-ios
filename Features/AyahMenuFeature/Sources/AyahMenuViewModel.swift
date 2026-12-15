@@ -232,7 +232,6 @@ final class AyahMenuViewModel {
     #endif
 
     #if QURAN_SYNC
-    /// Sets, moves, or removes the likely reading at the selected ayah, then dismisses with the undo toast.
     func toggleReadingBookmark() async {
         guard let ayah = selectedAyah else {
             return

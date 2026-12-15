@@ -5,8 +5,8 @@
 
 import UIKit
 
-/// The reading bookmark bar button's view. A bar item offers a long press only as its menu, so the item shows this
-/// view instead: a tap acts on the likely reading, and a long press opens the list of every reading bookmark.
+/// A bar item offers a long press only as its menu, so the reading bookmark item shows this view for its tap and
+/// long press.
 ///
 /// It draws only the ribbon, so a bar's Liquid Glass group wraps it like the icon-only items beside it.
 @MainActor
@@ -40,7 +40,6 @@ final class ReaderReadingBookmarkButtonView: UIButton {
         CGSize(width: Self.side, height: Self.side)
     }
 
-    /// Shows `image` in `color`, dimmed while disabled or pressed.
     func setRibbon(_ image: UIImage?, color: UIColor) {
         ribbonImage = image
         ribbonColor = color

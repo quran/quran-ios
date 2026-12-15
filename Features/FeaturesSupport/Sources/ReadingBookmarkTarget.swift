@@ -42,7 +42,6 @@ public enum ReadingBookmarkTarget: Equatable {
     }
 }
 
-/// What acting on a reading bookmark does at a target: set it there, move it there, or remove it from there.
 public enum ReadingBookmarkTargetAction: Equatable {
     case setHere
     case moveHere
@@ -50,7 +49,6 @@ public enum ReadingBookmarkTargetAction: Equatable {
 
     // MARK: Lifecycle
 
-    /// The action for a bookmark at `placement`, where `currentPlacements` count as "here".
     public init(_ placement: ReadingBookmark.Placement, currentPlacements: [PlacedReadingBookmark.Placement]) {
         switch placement {
         case .unplaced:

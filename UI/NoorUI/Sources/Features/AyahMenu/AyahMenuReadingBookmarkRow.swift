@@ -10,7 +10,7 @@ import SwiftUI
 import UIx
 
 /// The ayah menu's reading bookmark row: its main part sets, moves, or removes the likely reading, and its trailing
-/// button opens every reading bookmark. The main part is disabled until the bookmarks load.
+/// button opens every reading bookmark.
 struct AyahMenuReadingBookmarkRow: View {
     // MARK: Internal
 
@@ -86,7 +86,6 @@ struct AyahMenuReadingBookmarkRow: View {
         .accessibilityLabel(l("bookmarks.reading.title"))
     }
 
-    /// The main part beside the trailing button that opens every reading bookmark.
     private func split(@ViewBuilder main: () -> some View) -> some View {
         HStack(spacing: 0) {
             main()

@@ -7,7 +7,6 @@ import Localization
 import NoorUI
 import SwiftUI
 
-/// The More menu's row for the list of every reading bookmark.
 struct MoreMenuReadingBookmarks: View {
     // MARK: Internal
 

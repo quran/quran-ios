@@ -55,7 +55,7 @@ final class ReaderReadingBookmarks {
         }
     }
 
-    /// The button for `pages`, or nil while no page shows. It's disabled until the bookmarks load.
+    /// The button for `pages`, or nil while no page shows.
     func button(for pages: [Page]) -> ReaderReadingBookmarkButton? {
         guard let page = pages.min() else {
             return nil
@@ -115,7 +115,6 @@ final class ReaderReadingBookmarks {
         return menuBuilder.build(page: page, pages: pages)
     }
 
-    /// The list of every reading bookmark, saving to `ayah`.
     func list(at ayah: AyahNumber) -> UIViewController {
         menuBuilder.build(ayah: ayah)
     }

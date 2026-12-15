@@ -67,7 +67,6 @@ public enum ReadingBookmarkUndoToast {
         )
     }
 
-    /// Names the reading, like "Khatmah moved to page 3", or calls it a reading bookmark when `name` is nil.
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {
         let location = locationTitle(bookmark.placement)
         guard let name else {

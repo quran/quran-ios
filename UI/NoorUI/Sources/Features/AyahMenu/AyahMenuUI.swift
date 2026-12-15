@@ -79,7 +79,6 @@ public enum AyahMenuUI {
         #if QURAN_SYNC
         /// Sets, moves, or removes the likely reading at the ayah.
         let toggleReadingBookmark: AsyncAction
-        /// Opens the list of every reading bookmark.
         let showReadingBookmarkMenu: AsyncAction
         #endif
     }
@@ -181,7 +180,6 @@ public enum AyahMenuUI {
 
         // MARK: Public
 
-        /// Where the likely reading is now.
         public enum Location: Equatable {
             /// At this ayah, so the row removes it.
             case here

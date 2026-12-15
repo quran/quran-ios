@@ -15,7 +15,6 @@ public struct MoreMenuModel {
     }
 
     #if QURAN_SYNC
-    /// - Parameter showsReadingBookmarks: Whether the menu starts with the reading bookmarks row.
     public init(
         isWordPointerActive: Bool,
         state: MoreMenuControlsState,

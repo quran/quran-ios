@@ -28,9 +28,6 @@ import QuranKit
 import QuranText
 import QuranTextKit
 import ReadingService
-#if QURAN_SYNC
-import ReadingBookmarkMenuFeature
-#endif
 import TranslationService
 import TranslationsFeature
 import TranslationVerseFeature
@@ -52,7 +49,8 @@ protocol QuranPresentable: UIViewController {
 
     func setVisiblePages(_ pages: [Page])
     #if QURAN_SYNC
-    func updateReadingBookmark(_ bookmark: PlacedReadingBookmark?)
+    func updateReadingBookmark(_ button: ReaderReadingBookmarkButton)
+    func showToast(_ toast: Toast)
     #else
     func updateBookmark(_ isBookmarked: Bool)
     #endif
@@ -104,7 +102,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let ayahNotesBuilder: AyahNotesBuilder
         let bookmarkAyahsBuilder: BookmarkAyahsBuilder
         let noteService: MobileSyncNoteService
-        let readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder
+        let readingBookmarks: ReaderReadingBookmarks
         #else
         let noteEditorBuilder: NoteEditorBuilder
         let pageBookmarkService: PageBookmarkService
@@ -117,6 +115,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     init(deps: Deps, input: QuranInput) {
         self.deps = deps
         self.input = input
+        #if QURAN_SYNC
+        readingBookmarks = deps.readingBookmarks
+        #endif
         isWordPointerActive = WordTextPreferences.shared.isWordPointerActive
         logger.info("Quran: opening quran \(input)")
     }
@@ -126,6 +127,11 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     @Published var contentStatus: ContentStatusView.State?
 
     weak var presenter: QuranPresentable?
+
+    #if QURAN_SYNC
+    /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
+    let readingBookmarks: ReaderReadingBookmarks
+    #endif
 
     // MARK: - Preferences
 
@@ -145,8 +151,8 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
 
     func start() {
         #if QURAN_SYNC
-        deps.annotationsObserver.$readingBookmarks
-            .receive(on: DispatchQueue.main) // sink after the bookmark property is updated
+        readingBookmarks.changes
+            .receive(on: DispatchQueue.main) // sink after the bookmark and likely reading properties are updated
             .sink { [weak self] _ in self?.reloadPageBookmark() }
             .store(in: &cancellables)
         #else
@@ -204,7 +210,16 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let windowOptions = MoreMenuWindowOptions(window: presenter?.readerWindow)
         state.twoPages = windowOptions.twoPages
         state.orientation = windowOptions.orientation
+        #if QURAN_SYNC
+        let model = MoreMenuModel(
+            isWordPointerActive: isWordPointerActive,
+            state: state,
+            isRegularHeight: windowOptions.isRegularHeight,
+            showsReadingBookmarks: true
+        )
+        #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)
+        #endif
         let viewController = deps.moreMenuBuilder.build(withListener: self, model: model)
         presenter?.presentMoreMenu(viewController)
     }
@@ -347,7 +362,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         in sourceView: UIView,
         at point: CGPoint
     ) {
-        let viewController = deps.readingBookmarkMenuBuilder.build(ayah: ayah)
+        let viewController = readingBookmarks.list(at: ayah)
         contentViewModel?.removeAyahMenuHighlight()
         presenter?.dismissPresentedViewController { [weak self] in
             self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: point)
@@ -394,10 +409,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             notes: notesInteractingVerses(verses),
             highlightVerses: colorHighlights,
             bookmarkedVerses: bookmarkedVerses,
-            readingBookmark: verses.count == 1
-                ? deps.annotationsObserver.latestReadingBookmark(at: [.ayah(verses[0])])
-                : nil,
-            placedReadingBookmarks: deps.annotationsObserver.loadedReadingBookmarks
+            readingBookmarks: readingBookmarks.loadedBookmarks
         )
         #else
         let input = AyahMenuInput(
@@ -452,29 +464,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         presenter?.refreshBarScrollEdgeInteractions()
     }
 
-    #if QURAN_SYNC
-    func onReadingBookmarkMenuTapped() {
-        guard let firstPage = visiblePages.min() else {
-            logger.info("Quran: ignore reading bookmarks tap when no visible pages")
-            return
-        }
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: firstPage,
-            pages: visiblePages
-        )
-        presenter?.presentReadingBookmarkMenu(viewController)
-    }
-
-    func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect) {
-        logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
-        // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
-        let viewController = deps.readingBookmarkMenuBuilder.build(
-            page: page,
-            pages: [page]
-        )
-        presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
-    }
-    #else
+    #if !QURAN_SYNC
     func toogleBookmark() async {
         guard !isBookmarkMutationInFlight else {
             logger.info("Quran: ignore bookmark tap while mutation is in progress")
@@ -659,9 +649,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
 
     private func showPageBookmarkIfNeeded(for pages: [Page]) {
         #if QURAN_SYNC
-        let placements = pages.map(PlacedReadingBookmark.Placement.page)
-        let bookmark = deps.annotationsObserver.latestReadingBookmark(at: placements)
-        presenter?.updateReadingBookmark(bookmark)
+        if let button = readingBookmarks.button(for: pages) {
+            presenter?.updateReadingBookmark(button)
+        }
         #else
         presenter?.updateBookmark(bookmarked(pages))
         #endif

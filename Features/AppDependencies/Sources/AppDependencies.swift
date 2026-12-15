@@ -57,6 +57,8 @@ public protocol AppDependencies {
     var quranDataService: MobileSyncDataService { get }
     /// Imports the legacy Core Data store. Share one instance so scans never overlap.
     var legacyDataImportCoordinator: LegacyDataImportCoordinator { get }
+    /// The reading bookmark the reader offers first. Share one instance so it outlives each reader.
+    var likelyReadingBookmark: LikelyReadingBookmark { get }
     #endif
 }
 

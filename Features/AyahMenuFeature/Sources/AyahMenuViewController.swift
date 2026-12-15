@@ -47,6 +47,7 @@ final class AyahMenuViewController: UIViewController {
             showTranslation: { [weak self] in self?.viewModel.showTranslation() },
             copy: { [weak self] in await self?.viewModel.copy() },
             share: { [weak self] in await self?.viewModel.share() },
+            toggleReadingBookmark: { [weak self] in await self?.viewModel.toggleReadingBookmark() },
             showReadingBookmarkMenu: { [weak self] in self?.viewModel.showReadingBookmarkMenu() }
         )
         #else

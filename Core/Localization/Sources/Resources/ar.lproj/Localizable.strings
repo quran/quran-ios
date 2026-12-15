@@ -424,7 +424,7 @@
 "audio.options" = "خيارات الصوت";
 /* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "متابعة القراءة";
-/* Collections heading for saved reading positions. */
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "علامات موضع القراءة";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "عرض أقل";
@@ -440,7 +440,7 @@
 "bookmarks.reading.not-placed" = "لم توضع بعد";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "عند %@";
-/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "انقل إلى هنا";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "ضع هنا";
@@ -448,8 +448,24 @@
 "bookmarks.reading.name.accessibility-label" = "اسم العلامة %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "فتح";
-/* VoiceOver label for the reader's reading bookmarks button. */
-"bookmarks.reading.choose.accessibility-label" = "اختر علامة موضع القراءة";
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "ضع %@ هنا";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "انقل %@ إلى هنا";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "احذف %@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "ضع علامة موضع القراءة هنا";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "انقل علامة موضع القراءة إلى هنا";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "احذف علامة موضع القراءة";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "تم حفظ %1$@ عند %2$@";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "تم نقل %1$@ إلى %2$@";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "تمت إزالة %1$@ من %2$@";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "موسّع";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

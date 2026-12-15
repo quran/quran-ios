@@ -17,6 +17,10 @@ import WordTextService
 public protocol MoreMenuListener: AnyObject {
     func onTranslationsSelectionsTapped()
     func onIsWordPointerActiveUpdated(to isWordPointerActive: Bool)
+    #if QURAN_SYNC
+    /// The reading bookmarks row was tapped; the menu is still showing.
+    func onReadingBookmarksTapped()
+    #endif
 }
 
 @MainActor
@@ -182,6 +186,17 @@ final class MoreMenuViewModel: ObservableObject {
     #endif
 
     @Published var appearanceMode: AppearanceMode
+
+    #if QURAN_SYNC
+    var showsReadingBookmarks: Bool {
+        model.showsReadingBookmarks
+    }
+
+    func showReadingBookmarks() {
+        logger.info("More Menu: reading bookmarks tapped")
+        listener?.onReadingBookmarksTapped()
+    }
+    #endif
 
     func selectTranslations() {
         logger.info("More Menu: translations selections tapped")

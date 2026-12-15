@@ -30,6 +30,8 @@ public protocol ContentListener: AnyObject {
     func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber])
     #if QURAN_SYNC
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect)
+    /// An ayah's number or reading bookmark underline was tapped; its reading becomes the one the reader offers first.
+    func focusReadingBookmark(at ayah: AyahNumber)
     #endif
 }
 
@@ -235,6 +237,7 @@ public final class ContentViewModel: ObservableObject {
             return
         }
         let point = sourceView.convert(globalPoint, from: nil)
+        listener?.focusReadingBookmark(at: ayah)
         onViewLongPressStarted(at: point, sourceView: sourceView, verse: ayah)
         onViewLongPressEnded()
     }

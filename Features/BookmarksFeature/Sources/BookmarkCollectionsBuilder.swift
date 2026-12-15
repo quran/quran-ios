@@ -40,11 +40,8 @@ struct BookmarkCollectionsBuilder {
                 signInViewControllers: { [weak navigationController] in navigationController.map { [$0] } ?? [] }
             ),
             navigationController: navigationController,
-            navigateToPage: { [weak listener] page in
-                listener?.navigateTo(page: page, lastPage: nil)
-            },
-            navigateToAyah: { [weak listener] ayah in
-                listener?.navigateTo(ayah: ayah, lastPage: nil)
+            navigateToReadingBookmark: { [weak listener] readingBookmark in
+                listener?.navigateTo(readingBookmark: readingBookmark)
             }
         )
         return BookmarkCollectionsViewController(viewModel: viewModel)

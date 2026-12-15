@@ -9,6 +9,9 @@
 import Analytics
 import AnnotationsService
 import Crashing
+#if QURAN_SYNC
+import FeaturesSupport
+#endif
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -58,8 +61,9 @@ final class AyahMenuViewModel {
         let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
-        let readingBookmark: PlacedReadingBookmark?
-        let placedReadingBookmarks: [PlacedReadingBookmark]?
+        let readingBookmarks: [ReadingBookmark]?
+        let readingBookmarkActions: ReadingBookmarkActions
+        let showToast: (Toast) -> Void
         #else
         let noteService: NoteService
         #endif
@@ -131,6 +135,9 @@ final class AyahMenuViewModel {
 
     /// Built on first read, when the menu is presented, so each presentation counts one view of the New badge.
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
+
+    /// The reading the row acts on, decided once so the row's title and its action agree.
+    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(among: deps.readingBookmarks ?? [])
     #endif
 
     var repeatSubtitle: String {
@@ -225,6 +232,33 @@ final class AyahMenuViewModel {
     #endif
 
     #if QURAN_SYNC
+    func toggleReadingBookmark() async {
+        guard let ayah = selectedAyah else {
+            return
+        }
+        // Disabled until the bookmarks load, since a bookmark placed elsewhere would be replaced without an undo.
+        guard let bookmarks = deps.readingBookmarks else {
+            return
+        }
+        logger.info("AyahMenu: toggle reading bookmark \(likelyReadingBookmarkSlot). Verses: \(ayah.nonLocalizedDescription)")
+        listener?.dismissAyahMenu()
+        do {
+            let change = try await deps.readingBookmarkActions.toggle(
+                likelyReadingBookmarkSlot,
+                at: .ayah(ayah),
+                bookmarks: bookmarks,
+                naming: .likely
+            )
+            deps.showToast(change.toast)
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: "Failed to change reading bookmark from the Ayah menu")
+            listener?.showError(error)
+        }
+    }
+
     func showReadingBookmarkMenu() {
         guard let ayah = selectedAyah else {
             return
@@ -329,26 +363,38 @@ final class AyahMenuViewModel {
 
     private func makeReadingBookmarkState() -> AyahMenuUI.ReadingBookmarkState {
         let showsNewBadge = recordReadingBookmarkNewBadgeView()
-        guard selectedAyah != nil else {
+        guard let ayah = selectedAyah else {
             return .disabled(message: l("ayah.menu.reading-bookmark.single-ayah-only"))
         }
-        let subtitle = if let bookmark = deps.readingBookmark {
-            bookmark.displayName
-        } else if deps.placedReadingBookmarks?.isEmpty == true {
-            l("bookmarks.reading.set-here")
-        } else {
-            l("bookmarks.reading.move-here")
+        guard let bookmarks = deps.readingBookmarks else {
+            return .loading
         }
-        return .available(bookmark: deps.readingBookmark, subtitle: subtitle, showsNewBadge: showsNewBadge)
+        let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
+        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch bookmark.placement {
+        case .unplaced:
+            .unplaced
+        case .ayah(let bookmarkedAyah):
+            bookmarkedAyah == ayah ? .here : .elsewhere(.ayah(bookmarkedAyah))
+        case .page(let page):
+            .elsewhere(.page(page))
+        }
+        let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
+        return .available(.init(
+            slot: likelyReadingBookmarkSlot,
+            title: action.title(for: bookmark, naming: .likely),
+            displayName: bookmark.displayName,
+            location: location,
+            showsNewBadge: showsNewBadge
+        ))
     }
 
     private func recordReadingBookmarkNewBadgeView() -> Bool {
         // Unknown until the bookmarks load: neither show, count, nor retire.
-        guard let placedReadingBookmarks = deps.placedReadingBookmarks else {
+        guard let readingBookmarks = deps.readingBookmarks else {
             return false
         }
         // Retire for good once a bookmark exists, so removing every bookmark later doesn't bring it back.
-        if !placedReadingBookmarks.isEmpty {
+        if readingBookmarks.contains(where: { $0.placement != .unplaced }) {
             ayahMenuPreferences.isReadingBookmarkNewBadgeRetired = true
         }
         guard selectedAyah != nil,

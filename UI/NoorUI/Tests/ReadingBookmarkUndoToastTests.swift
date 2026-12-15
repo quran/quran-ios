@@ -8,23 +8,25 @@ import XCTest
 
 final class ReadingBookmarkUndoToastTests: XCTestCase {
     func test_removed_showsOutlineRibbonInSlotColor() {
-        let toast = ReadingBookmarkUndoToast.removed(bookmark(slot: .red)) {}
+        let toast = ReadingBookmarkUndoToast.removed(bookmark(slot: .red), name: nil) {}
 
         XCTAssertEqual(toast.icon?.systemImage, .bookmarkOutline)
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.red.swiftUIColor)
     }
 
     func test_saved_showsFilledRibbonInSlotColor() {
-        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), showsExplanation: false)
+        let toast = ReadingBookmarkUndoToast.saved(bookmark(slot: .teal), name: nil, showsExplanation: false) {}
 
         XCTAssertEqual(toast.icon?.systemImage, .bookmark)
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.teal.swiftUIColor)
     }
 
-    func test_moved_namesOnlyTheDestination() {
-        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), showsExplanation: false) {}
+    func test_moved_namesTheBookmarkOnlyWhenGivenAName() {
+        let unnamed = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: nil, showsExplanation: false) {}
+        let named = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: "Khatmah", showsExplanation: false) {}
 
-        XCTAssertEqual(toast.message.accessibilityText, lFormat("ayah.menu.reading-bookmark.moved-to", ayah.localizedName))
+        XCTAssertEqual(unnamed.message.accessibilityText, lFormat("ayah.menu.reading-bookmark.moved-to", ayah.localizedName))
+        XCTAssertEqual(named.message.accessibilityText, lFormat("bookmarks.reading.named.moved-to", "Khatmah", ayah.localizedName))
     }
 
     // MARK: Private

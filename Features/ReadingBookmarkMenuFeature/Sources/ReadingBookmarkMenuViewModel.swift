@@ -1,7 +1,7 @@
 #if QURAN_SYNC
 import AnnotationsService
 import Combine
-import Crashing
+import FeaturesSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -17,45 +17,13 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         var id: ReadingBookmarkSlot { slot }
     }
 
-    enum Target {
-        /// A page the menu saves to, and every page on screen with it, like both pages of an iPad spread.
-        case pages(Page, [Page])
-        case ayah(AyahNumber)
-
-        /// Where the menu saves a new bookmark, or moves one that's elsewhere.
-        var placement: PlacedReadingBookmark.Placement {
-            switch self {
-            case .pages(let page, _):
-                .page(page)
-            case .ayah(let ayah):
-                .ayah(ayah)
-            }
-        }
-
-        /// The placements that count as "here": a bookmark on any of them is saved here, not moved.
-        var currentPlacements: [PlacedReadingBookmark.Placement] {
-            switch self {
-            case .pages(let page, let pages):
-                ([page] + pages.filter { $0 != page }).map(PlacedReadingBookmark.Placement.page)
-            case .ayah(let ayah):
-                [.ayah(ayah)]
-            }
-        }
-
-        var quran: Quran {
-            switch self {
-            case .pages(let page, _):
-                page.quran
-            case .ayah(let ayah):
-                ayah.quran
-            }
-        }
-    }
+    typealias Target = ReadingBookmarkTarget
 
     // MARK: Lifecycle
 
-    init(service: MobileSyncReadingBookmarkService, target: Target) {
+    init(service: MobileSyncReadingBookmarkService, actions: ReadingBookmarkActions, target: Target) {
         self.service = service
+        self.actions = actions
         self.target = target
     }
 
@@ -157,46 +125,23 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
     }
 
+    /// Removes `slot`'s bookmark when it's here, and otherwise sets it or moves it here.
     func select(_ slot: ReadingBookmarkSlot) async -> Toast? {
         guard !isMutating else {
             return nil
         }
 
         isMutating = true
-        let placement = target.placement
         defer {
             isMutating = false
         }
 
         do {
-            let previousBookmark = bookmark(in: slot).flatMap(PlacedReadingBookmark.init)
-            if let bookmark = previousBookmark, target.currentPlacements.contains(bookmark.placement) {
-                let clearedBookmark = try await service.clearReadingBookmark(in: slot)
-                storedBookmarks.removeAll { $0.slot == slot }
-                storedBookmarks.append(clearedBookmark)
-                return ReadingBookmarkUndoToast.removed(bookmark) {
-                    Task { @MainActor in
-                        await self.restore(bookmark)
-                    }
-                }
-            }
-
-            let bookmark = try await service.addReadingBookmark(at: placement, slot: slot)
+            // Each row names its reading, so the toast does too.
+            let change = try await actions.toggle(slot, at: target, bookmarks: storedBookmarks, naming: .distinct)
             storedBookmarks.removeAll { $0.slot == slot }
-            storedBookmarks.append(ReadingBookmark(bookmark))
-
-            if let previousBookmark {
-                let showsExplanation = !explanationPreferences.hasExplainedMove
-                explanationPreferences.hasExplainedMove = true
-                return ReadingBookmarkUndoToast.moved(to: bookmark, showsExplanation: showsExplanation) {
-                    Task { @MainActor in
-                        await self.restore(previousBookmark)
-                    }
-                }
-            }
-            let showsExplanation = !explanationPreferences.hasExplainedSave
-            explanationPreferences.hasExplainedSave = true
-            return ReadingBookmarkUndoToast.saved(bookmark, showsExplanation: showsExplanation)
+            storedBookmarks.append(change.bookmark)
+            return change.toast
         } catch is CancellationError {
             return nil
         } catch {
@@ -208,21 +153,13 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     // MARK: Private
 
     private let service: MobileSyncReadingBookmarkService
-    private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
+    private let actions: ReadingBookmarkActions
     @Published private var storedBookmarks: [ReadingBookmark] = []
     @Published private var isLoading = true
     @Published private(set) var isMutating = false
 
     private func bookmark(in slot: ReadingBookmarkSlot) -> ReadingBookmark? {
         storedBookmarks.first { $0.slot == slot }
-    }
-
-    private func restore(_ bookmark: PlacedReadingBookmark) async {
-        do {
-            try await service.addReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
-        } catch {
-            crasher.recordError(error, reason: "Failed to restore reading bookmark")
-        }
     }
 }
 #endif

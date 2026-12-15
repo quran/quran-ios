@@ -621,6 +621,7 @@ private func featuresTargets() -> [[Target]] {
         target(type, name: "AppDependenciesFake", hasTests: false, dependencies: [
             "Analytics",
             "AnalyticsFake",
+            "AnnotationsService",
             "AppDependencies",
             "AuthenticationClient",
             "AuthenticationClientFake",
@@ -639,11 +640,14 @@ private func featuresTargets() -> [[Target]] {
         target(type, name: "FeaturesSupport", dependencies: [
             "BatchDownloader",
             "Analytics",
+            "AnnotationsService",
             "AuthenticationClient",
+            "Crashing",
             "Localization",
             "NoorUI",
             "Preferences",
             "QuranAnnotations",
+            "QuranKit",
             "SystemDependencies",
             "VLogging",
         ], testDependencies: [
@@ -665,6 +669,7 @@ private func featuresTargets() -> [[Target]] {
             "AppDependencies",
             "QuranAudioKit",
             "AnnotationsService",
+            "FeaturesSupport",
             "NoorUI",
             "Preferences",
             "QuranLocalization",
@@ -678,7 +683,7 @@ private func featuresTargets() -> [[Target]] {
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
             "AnnotationsService",
             "AppDependencies",
-            "Crashing",
+            "FeaturesSupport",
             "Localization",
             "NoorUI",
             "Preferences",
@@ -969,6 +974,7 @@ private func featuresTargets() -> [[Target]] {
             "ReadingBookmarkMenuFeature",
         ], testDependencies: [
             "AnalyticsFake",
+            "AppDependenciesFake",
         ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "AppIconFeature", dependencies: [

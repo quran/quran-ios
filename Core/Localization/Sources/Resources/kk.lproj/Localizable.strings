@@ -416,7 +416,7 @@
 "audio.options" = "Аудио параметрлері";
 /* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Оқуды жалғастыру";
-/* Collections heading for saved reading positions. */
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Оқу бетбелгілері";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Азырақ көрсету";
@@ -432,7 +432,7 @@
 "bookmarks.reading.not-placed" = "Әлі қойылмаған";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "%@ жерінде";
-/* Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark. */
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Осында жылжыту";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Осында қою";
@@ -440,8 +440,24 @@
 "bookmarks.reading.name.accessibility-label" = "%@ бетбелгісінің атауы";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Ашу";
-/* VoiceOver label for the reader's reading bookmarks button. */
-"bookmarks.reading.choose.accessibility-label" = "Оқу бетбелгісін таңдау";
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "Осында қою: %@";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "Осында жылжыту: %@";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "Жою: %@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "Оқу бетбелгісін осында қою";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "Оқу бетбелгісін осында жылжыту";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "Оқу бетбелгісін жою";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "«%1$@» бетбелгісі %2$@ жерінде сақталды";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "«%1$@» бетбелгісі %2$@ жеріне жылжытылды";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%2$@ жеріндегі «%1$@» бетбелгісі жойылды";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Жайылған";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

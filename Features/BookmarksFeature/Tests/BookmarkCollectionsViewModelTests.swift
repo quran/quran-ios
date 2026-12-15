@@ -692,36 +692,20 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         XCTAssertEqual(sut.editMode, .inactive)
     }
 
-    func test_navigateToPageReadingBookmark_navigatesToPage() {
+    func test_navigateToReadingBookmark_opensTheQuranFromIt() {
         let page = Quran.hafsMadani1405.pages[269]
         let bookmark = QuranAnnotations.PlacedReadingBookmark(
             id: "reading-bookmark",
-            slot: .teal,
+            slot: .orange,
             placement: .page(page),
             modifiedOn: .distantPast
         )
-        var navigatedPage: Page?
-        let sut = makeSUT(navigateToPage: { navigatedPage = $0 })
+        var openedBookmark: QuranAnnotations.PlacedReadingBookmark?
+        let sut = makeSUT(navigateToReadingBookmark: { openedBookmark = $0 })
 
         sut.navigateTo(bookmark)
 
-        XCTAssertEqual(navigatedPage, page)
-    }
-
-    func test_navigateToAyahReadingBookmark_navigatesToBookmarkedAyah() {
-        let ayah = Quran.hafsMadani1405.pages[269].firstVerse
-        let bookmark = QuranAnnotations.PlacedReadingBookmark(
-            id: "reading-bookmark",
-            slot: .teal,
-            placement: .ayah(ayah),
-            modifiedOn: .distantPast
-        )
-        var navigatedAyah: AyahNumber?
-        let sut = makeSUT(navigateToAyah: { navigatedAyah = $0 })
-
-        sut.navigateTo(bookmark)
-
-        XCTAssertEqual(navigatedAyah, ayah)
+        XCTAssertEqual(openedBookmark, bookmark)
     }
 
     func test_showCollection_pushesCollectionViewController() async throws {

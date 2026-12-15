@@ -1,6 +1,7 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
+import FeaturesSupport
 import Foundation
 import MobileSync
 import MobileSyncTestSupport
@@ -215,8 +216,12 @@ final class AyahMenuHighlightTests: XCTestCase {
             highlightService: highlightService,
             highlightVerses: highlightVerses,
             bookmarkedVerses: [],
-            readingBookmark: nil,
-            placedReadingBookmarks: []
+            readingBookmarks: [],
+            readingBookmarkActions: ReadingBookmarkActions(
+                service: MobileSyncReadingBookmarkService(quranDataService: database.quranDataService),
+                likely: LikelyReadingBookmark()
+            ),
+            showToast: { _ in }
         ))
     }
 

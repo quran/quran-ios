@@ -19,32 +19,25 @@ public struct ReadingBookmarkIcon: View {
         case filled
     }
 
-    public enum Badge {
-        case ellipsis
-    }
-
-    /// Draws the bookmark with a badge, which SF Symbols can't compose.
-    /// Use `NoorSystemImage.bookmark` or `.bookmarkOutline` for a plain bookmark.
-    public static func image(style: Style, badge: Badge) -> UIImage {
-        let size = CGSize(width: defaultSize, height: defaultSize)
-        let iconBounds = CGRect(origin: .zero, size: size).offsetBy(dx: -2, dy: -1)
-        let configuration = UIImage.SymbolConfiguration(pointSize: defaultSymbolPointSize)
-        let symbol = UIImage(systemName: style.systemImage.rawValue, withConfiguration: configuration)?
-            .withTintColor(.black, renderingMode: .alwaysOriginal)
-        let renderer = UIGraphicsImageRenderer(size: size)
+    /// Three stacked reading bookmarks, for the list of every reading bookmark, which SF Symbols has no glyph for.
+    /// Use `NoorSystemImage.bookmark` or `.bookmarkOutline` for one reading bookmark.
+    public static var stack: UIImage {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: defaultSize, height: defaultSize))
         let image = renderer.image { context in
-            if let symbol {
-                symbol.draw(in: CGRect(
-                    x: iconBounds.midX - symbol.size.width / 2,
-                    y: iconBounds.midY - symbol.size.height / 2,
-                    width: symbol.size.width,
-                    height: symbol.size.height
-                ))
-            }
-
-            switch badge {
-            case .ellipsis:
-                drawEllipsisBadge(in: context.cgContext)
+            let cgContext = context.cgContext
+            cgContext.setLineWidth(stackLineWidth)
+            cgContext.setLineJoin(.round)
+            cgContext.setStrokeColor(UIColor.black.cgColor)
+            // Back to front: each ribbon hides the ones behind it, then draws its outline.
+            for origin in stackOrigins {
+                let path = ribbonPath(in: CGRect(origin: origin, size: stackRibbonSize))
+                cgContext.saveGState()
+                cgContext.setBlendMode(.clear)
+                cgContext.addPath(path)
+                cgContext.fillPath()
+                cgContext.restoreGState()
+                cgContext.addPath(path)
+                cgContext.strokePath()
             }
         }
         return image.withRenderingMode(.alwaysTemplate)
@@ -61,24 +54,21 @@ public struct ReadingBookmarkIcon: View {
     private let style: Style
     private static let defaultSymbolPointSize: CGFloat = 17
     private static let defaultSize: CGFloat = 24
-    private static let badgeBounds = CGRect(x: 13, y: 13, width: 11, height: 11)
+    private static let stackRibbonSize = CGSize(width: 10, height: 16)
+    private static let stackOrigins = [CGPoint(x: 10.5, y: 1.5), CGPoint(x: 7, y: 4), CGPoint(x: 3.5, y: 6.5)]
+    private static let stackLineWidth: CGFloat = 1.5
     @ScaledMetric private var symbolPointSize = defaultSymbolPointSize
     @ScaledMetric private var size = defaultSize
 
-    private static func drawEllipsisBadge(in context: CGContext) {
-        context.saveGState()
-        context.setBlendMode(.clear)
-        context.fillEllipse(in: badgeBounds.insetBy(dx: -1, dy: -1))
-        context.restoreGState()
-
-        context.saveGState()
-        context.setFillColor(UIColor.black.cgColor)
-        context.fillEllipse(in: badgeBounds)
-        context.setBlendMode(.clear)
-        for centerX in [16.25, 18.5, 20.75] {
-            context.fillEllipse(in: CGRect(x: centerX - 0.7, y: 17.8, width: 1.4, height: 1.4))
-        }
-        context.restoreGState()
+    private static func ribbonPath(in rect: CGRect) -> CGPath {
+        let path = CGMutablePath()
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY - rect.height * 0.24))
+        path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+        path.closeSubpath()
+        return path
     }
 }
 
@@ -96,6 +86,6 @@ extension ReadingBookmarkIcon.Style {
         ReadingBookmarkIcon(style: .outline)
         ReadingBookmarkIcon(style: .filled)
             .foregroundColor(.accentColor)
-        Image(uiImage: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis))
+        Image(uiImage: ReadingBookmarkIcon.stack)
     }
 }

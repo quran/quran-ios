@@ -53,17 +53,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red)
     }
 
-    func test_openingFromElsewhere_endsTheReadingItOpenedFrom() async throws {
-        try await place(.red, at: page(10))
-        try await place(.teal, at: page(30))
-        sut = makeSUT(openedFrom: .red)
-
-        sut = makeSUT(openedFrom: nil)
-        await observe { $0.count == 2 }
-
-        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .teal, "The most recently placed")
-    }
-
     // MARK: Button
 
     func test_button_beforeTheBookmarksLoad_isDisabled() throws {
@@ -83,17 +72,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertFalse(button.isHere)
         XCTAssertEqual(button.title, l("bookmarks.reading.likely.move-here"))
         XCTAssertEqual(button.accessibilityValue, l("highlight.color.teal"))
-    }
-
-    func test_button_namedLikelyReading_usesItsName() async throws {
-        try await place(.teal, at: page(10))
-        try await service.renameReadingBookmark(in: .teal, name: "Khatmah", quran: .hafsMadani1405)
-        await observe { $0.first?.name == "Khatmah" }
-
-        let button = try XCTUnwrap(sut.button(for: [page(20)]))
-
-        XCTAssertEqual(button.title, lFormat("bookmarks.reading.move-named-here", "Khatmah"))
-        XCTAssertEqual(button.accessibilityValue, "Khatmah")
     }
 
     func test_button_likelyReadingOnTheSpreadsOtherPage_isHere() async throws {

@@ -28,25 +28,17 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.slot(among: []), .teal)
     }
 
-    func test_withoutOpenedReading_isTheMostRecentlyPlaced() async throws {
+    func test_withoutOpenedReading_isTheMostRecentlyPlacedOrMoved() async throws {
         try await place(.red, at: page(10))
         try await place(.orange, at: page(20))
         let sut = LikelyReadingBookmark()
 
-        let likely = try await sut.slot(among: placedBookmarks())
-
-        XCTAssertEqual(likely, .orange)
-    }
-
-    func test_movingAnOlderReading_makesItTheMostRecentlyPlaced() async throws {
-        try await place(.red, at: page(10))
-        try await place(.orange, at: page(20))
+        let afterPlacing = try await sut.slot(among: placedBookmarks())
         try await place(.red, at: page(30))
-        let sut = LikelyReadingBookmark()
+        let afterMoving = try await sut.slot(among: placedBookmarks())
 
-        let likely = try await sut.slot(among: placedBookmarks())
-
-        XCTAssertEqual(likely, .red)
+        XCTAssertEqual(afterPlacing, .orange)
+        XCTAssertEqual(afterMoving, .red, "Moving an older reading makes it the most recent")
     }
 
     func test_openedReading_winsOverTheMostRecentlyPlaced() {

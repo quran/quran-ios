@@ -21,19 +21,12 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         XCTAssertEqual(toast.icon?.color, ReadingBookmarkSlot.teal.swiftUIColor)
     }
 
-    func test_moved_withoutAName_namesOnlyTheDestination() {
-        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: nil, showsExplanation: false) {}
+    func test_moved_namesTheBookmarkOnlyWhenGivenAName() {
+        let unnamed = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: nil, showsExplanation: false) {}
+        let named = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: "Khatmah", showsExplanation: false) {}
 
-        XCTAssertEqual(toast.message.accessibilityText, lFormat("ayah.menu.reading-bookmark.moved-to", ayah.localizedName))
-    }
-
-    func test_moved_namesTheBookmarkAsTheActionDid() {
-        let toast = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .orange), name: "Khatmah", showsExplanation: false) {}
-
-        XCTAssertEqual(
-            toast.message.accessibilityText,
-            lFormat("bookmarks.reading.named.moved-to", "Khatmah", ayah.localizedName)
-        )
+        XCTAssertEqual(unnamed.message.accessibilityText, lFormat("ayah.menu.reading-bookmark.moved-to", ayah.localizedName))
+        XCTAssertEqual(named.message.accessibilityText, lFormat("bookmarks.reading.named.moved-to", "Khatmah", ayah.localizedName))
     }
 
     // MARK: Private

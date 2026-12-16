@@ -19,12 +19,13 @@ extension QuranDeepLink {
     /// Parses links of the form `quran://sura` and `quran://sura/ayah`, matching the
     /// format handled by `QuranForwarderActivity` on Android. Non numeric segments are
     /// skipped, so `quran://sura/2/255` resolves the same way `quran://2/255` does.
+    ///
+    /// Also parses universal links of the form `https://mobile.quran.app/sura/ayah`,
+    /// which Quran.com's "Open in App" action creates.
     init?(url: URL, quran: Quran) {
-        guard let scheme = url.scheme?.lowercased(), Self.supportedSchemes.contains(scheme) else {
+        guard let numbers = Self.numbers(in: url) else {
             return nil
         }
-
-        let numbers = Self.segments(of: url).compactMap { Int($0) }
         guard let suraNumber = numbers.first, let sura = Sura(quran: quran, suraNumber: suraNumber) else {
             return nil
         }
@@ -42,6 +43,26 @@ extension QuranDeepLink {
     // MARK: Private
 
     private static let supportedSchemes: Set<String> = ["quran", "quran-ios"]
+
+    /// Hosts whose `/sura/ayah` paths open in the app. The app's associated domains
+    /// entitlement decides which of them iOS actually sends here.
+    private static let universalLinkHosts: Set<String> = ["mobile.quran.app", "mobile-staging.quran.app"]
+
+    private static func numbers(in url: URL) -> [Int]? {
+        guard let scheme = url.scheme?.lowercased() else {
+            return nil
+        }
+        if supportedSchemes.contains(scheme) {
+            return segments(of: url).compactMap { Int($0) }
+        }
+        guard scheme == "https", let host = url.host?.lowercased(), universalLinkHosts.contains(host) else {
+            return nil
+        }
+        // Quran.com creates exactly `/sura/ayah`; any other path just opens the app.
+        let path = url.pathComponents.filter { $0 != "/" }
+        let numbers = path.compactMap { Int($0) }
+        return path.count == 2 && numbers.count == 2 ? numbers : nil
+    }
 
     /// The authority of `quran://2/255` is the sura, so it is read from the host and
     /// not from the path.

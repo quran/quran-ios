@@ -31,6 +31,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // A link that launches the app arrives here, not in `scene(_:openURLContexts:)`.
         if let urlContext = connectionOptions.urlContexts.first {
             launchStartup?.handleIncomingUrl(urlContext: urlContext)
+        } else if let userActivity = connectionOptions.userActivities.first {
+            launchStartup?.handleUserActivity(userActivity)
         }
     }
 
@@ -67,6 +69,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             return
         }
         launchStartup?.handleIncomingUrl(urlContext: urlContext)
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        launchStartup?.handleUserActivity(userActivity)
     }
 
     // MARK: Private

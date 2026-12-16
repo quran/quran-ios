@@ -93,11 +93,37 @@ public struct Toast: Identifiable {
         }
         return 2
     }
+
+    // MARK: Internal
+
+    /// Toasts that replace each other rather than queue, so only the latest shows.
+    enum ReplacementGroup {
+        /// Saving, moving, or removing a reading bookmark, whose Undo belongs to the latest change.
+        case readingBookmark
+    }
+
+    var replacementGroup: ReplacementGroup?
+
+    func replaces(_ other: Toast) -> Bool {
+        replacementGroup != nil && replacementGroup == other.replacementGroup
+    }
 }
 
 final class ToastHostingController: UIHostingController<ToastView> {
-    init(toast: Toast, dismiss: @escaping () -> Void, userDismiss: @escaping () -> Void) {
-        super.init(rootView: ToastView(toast: toast, dismiss: dismiss, userDismiss: userDismiss))
+    // MARK: Lifecycle
+
+    init(
+        toast: Toast,
+        dismiss: @escaping () -> Void,
+        userDismiss: @escaping () -> Void,
+        voiceOverFocusChange: @escaping (Bool) -> Void
+    ) {
+        super.init(rootView: ToastView(
+            toast: toast,
+            dismiss: dismiss,
+            userDismiss: userDismiss,
+            voiceOverFocusChange: voiceOverFocusChange
+        ))
         view.backgroundColor = .clear
     }
 
@@ -105,6 +131,20 @@ final class ToastHostingController: UIHostingController<ToastView> {
     @objc
     dynamic required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: Internal
+
+    /// Shows `toast` in place of the showing one, without animating it out and in.
+    func replaceToast(with toast: Toast, dismiss: @escaping () -> Void) {
+        rootView = ToastView(
+            toast: toast,
+            dismiss: dismiss,
+            userDismiss: rootView.userDismiss,
+            voiceOverFocusChange: rootView.voiceOverFocusChange
+        )
+        // The new content can gain or lose lines, like a subtitle.
+        view.invalidateIntrinsicContentSize()
     }
 }
 
@@ -149,6 +189,8 @@ final class ToastContainerViewController: UIViewController {
     }
 
     var dismissCompletion: (() -> Void)?
+    /// Read when the toast shows and whenever the bars it clears change.
+    var placement: (UIWindow) -> CGFloat
 
     override var childForStatusBarHidden: UIViewController? { appScreen }
     override var childForStatusBarStyle: UIViewController? { appScreen }
@@ -248,7 +290,6 @@ final class ToastContainerViewController: UIViewController {
     // MARK: Private
 
     private let toastViewController: UIViewController
-    private let placement: (UIWindow) -> CGFloat
     private let userDismiss: () -> Void
     private var bottomOffset: CGFloat
     /// Whether the toast is on screen, from when it starts showing until it starts dismissing.

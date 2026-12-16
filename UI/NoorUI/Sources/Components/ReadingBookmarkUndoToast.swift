@@ -53,12 +53,14 @@ public enum ReadingBookmarkUndoToast {
         icon: Toast.Icon,
         undo: @escaping () -> Void
     ) -> Toast {
-        Toast(
+        var toast = Toast(
             message,
             subtitle: subtitle,
             icon: icon,
             action: ToastAction(title: l("button.undo"), handler: undo)
         )
+        toast.replacementGroup = .readingBookmark
+        return toast
     }
 
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {

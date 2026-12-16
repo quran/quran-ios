@@ -81,13 +81,13 @@ public class ToastPresenter {
     private var currentToastWindow: ToastWindow?
     private var currentContainerVC: ToastContainerViewController?
     private var currentToastVC: ToastHostingController?
-    private var dismissTimer: DispatchWorkItem?
-    private var isVoiceOverFocused = false
+    private var timer: ToastTimer?
     private var isPlacementUpdateScheduled = false
     private let screenFollower = ToastScreenFollower()
     /// Keyed by presentation and content rather than `Toast.id`, so a stale timeout or action can't dismiss
     /// a toast shown again or the toast that replaced it.
     private var presentationState = ToastPresentationState()
+    private var holdEndObservers: [NSObjectProtocol] = []
 
     private func showToast(_ toast: Toast, in target: ToastTarget) {
         DispatchQueue.main.async {
@@ -111,8 +111,10 @@ public class ToastPresenter {
         currentToastVC?.replaceToast(with: toast, dismiss: { [weak self] in self?.dismissToast(.content(contentID)) })
         currentContainerVC?.placement = placement(for: toast, from: target)
         currentContainerVC?.updatePlacement()
-        scheduleDismissal(of: contentID, after: toast.duration)
-        if isVoiceOverFocused, let toastView = currentToastVC?.view {
+        timer?.restart(duration: toast.duration(isVoiceOverRunning: UIAccessibility.isVoiceOverRunning)) { [weak self] in
+            self?.dismissToast(.content(contentID))
+        }
+        if timer?.isHeld(by: .voiceOverFocus) == true, let toastView = currentToastVC?.view {
             // VoiceOver doesn't read the focused toast's new text by itself; focusing the toast again reads it.
             toastView.layoutIfNeeded()
             UIAccessibility.post(notification: .layoutChanged, argument: toastView)
@@ -126,7 +128,10 @@ public class ToastPresenter {
 
     private func present(toast: Toast, in target: ToastTarget) {
         let (toastID, contentID) = presentationState.present()
-        isVoiceOverFocused = false
+        timer?.cancel()
+        timer = ToastTimer(duration: toast.duration(isVoiceOverRunning: UIAccessibility.isVoiceOverRunning)) { [weak self] in
+            self?.dismissToast(.content(contentID))
+        }
 
         let toastVC = ToastHostingController(
             toast: toast,
@@ -134,7 +139,7 @@ public class ToastPresenter {
             userDismiss: { [weak self] in self?.dismissToast(.presentation(toastID), byUser: true) },
             voiceOverFocusChange: { [weak self] isFocused in
                 guard self?.presentationState.presentationID == toastID else { return }
-                self?.isVoiceOverFocused = isFocused
+                self?.timer?.setHeld(isFocused, by: .voiceOverFocus)
             }
         )
 
@@ -150,23 +155,44 @@ public class ToastPresenter {
         }
 
         let toastWindow = ToastWindow(windowScene: target.windowScene)
+        toastWindow.touchChange = { [weak self] isTouching in
+            guard self?.presentationState.presentationID == toastID else { return }
+            self?.timer?.setHeld(isTouching, by: .touch)
+        }
         toastWindow.rootViewController = containerVC
         toastWindow.makeKeyAndVisible()
 
         currentToastWindow = toastWindow
         currentContainerVC = containerVC
         currentToastVC = toastVC
-
-        scheduleDismissal(of: contentID, after: toast.duration)
+        observeHoldEnds()
     }
 
-    private func scheduleDismissal(of contentID: UUID, after duration: TimeInterval) {
-        dismissTimer?.cancel()
-        let timer = DispatchWorkItem { [weak self] in
-            self?.dismissToast(.content(contentID))
+    /// Ends the holds whose end the toast won't hear of: VoiceOver's focus when VoiceOver turns off, like with
+    /// the accessibility shortcut, and a finger on it when the app resigns active, like when the device locks.
+    private func observeHoldEnds() {
+        stopObservingHoldEnds()
+        let center = NotificationCenter.default
+        holdEndObservers = [
+            center.addObserver(forName: UIAccessibility.voiceOverStatusDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard !UIAccessibility.isVoiceOverRunning else { return }
+                    self?.timer?.setHeld(false, by: .voiceOverFocus)
+                }
+            },
+            center.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.currentToastWindow?.endTouches()
+                }
+            },
+        ]
+    }
+
+    private func stopObservingHoldEnds() {
+        for observer in holdEndObservers {
+            NotificationCenter.default.removeObserver(observer)
         }
-        dismissTimer = timer
-        DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: timer)
+        holdEndObservers = []
     }
 
     private func placement(for toast: Toast, from target: ToastTarget) -> (UIWindow) -> CGFloat {
@@ -198,11 +224,11 @@ public class ToastPresenter {
         currentToastWindow?.isHidden = true
         currentToastWindow = nil
         screenFollower.stop()
+        stopObservingHoldEnds()
         currentContainerVC = nil
         currentToastVC = nil
-        dismissTimer?.cancel()
-        dismissTimer = nil
-        isVoiceOverFocused = false
+        timer?.cancel()
+        timer = nil
         queue.removeShowing()
         displayNextToast()
     }

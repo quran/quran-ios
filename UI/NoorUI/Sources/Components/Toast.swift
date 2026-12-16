@@ -96,6 +96,9 @@ public struct Toast: Identifiable {
 
     // MARK: Internal
 
+    /// How long a toast shows at least while VoiceOver runs, to hear it out and reach its action.
+    static let minimumVoiceOverDuration: TimeInterval = 10
+
     /// Toasts that replace each other rather than queue, so only the latest shows.
     enum ReplacementGroup {
         /// Saving, moving, or removing a reading bookmark, whose Undo belongs to the latest change.
@@ -103,6 +106,10 @@ public struct Toast: Identifiable {
     }
 
     var replacementGroup: ReplacementGroup?
+
+    func duration(isVoiceOverRunning: Bool) -> TimeInterval {
+        isVoiceOverRunning ? max(duration, Self.minimumVoiceOverDuration) : duration
+    }
 
     func replaces(_ other: Toast) -> Bool {
         replacementGroup != nil && replacementGroup == other.replacementGroup
@@ -375,6 +382,8 @@ final class ToastContainerViewController: UIViewController {
 }
 
 final class ToastWindow: UIWindow {
+    // MARK: Lifecycle
+
     override init(windowScene: UIWindowScene) {
         super.init(windowScene: windowScene)
         windowLevel = UIWindow.Level.statusBar + 1
@@ -390,6 +399,11 @@ final class ToastWindow: UIWindow {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // MARK: Internal
+
+    /// Called as the first finger lands on the toast and the last lifts, or `endTouches()` ends them.
+    var touchChange: ((Bool) -> Void)?
+
     // Allow touches to pass through except for the ToastView
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hitView = super.hitTest(point, with: event)
@@ -398,4 +412,33 @@ final class ToastWindow: UIWindow {
         }
         return hitView
     }
+
+    /// Watches touches without taking part in the toast's gestures or its action's. The clear margins beside
+    /// the toast count too, since its hosting view spans the window's width.
+    override func sendEvent(_ event: UIEvent) {
+        super.sendEvent(event)
+        guard event.type == .touches else {
+            return
+        }
+        let touches = event.touches(for: self) ?? []
+        let isTouching = touches.contains { $0.phase != .ended && $0.phase != .cancelled }
+        guard isTouching != self.isTouching else {
+            return
+        }
+        self.isTouching = isTouching
+        touchChange?(isTouching)
+    }
+
+    /// For touches whose lift the window won't deliver, like a finger on the toast as the app resigns active.
+    func endTouches() {
+        guard isTouching else {
+            return
+        }
+        isTouching = false
+        touchChange?(false)
+    }
+
+    // MARK: Private
+
+    private var isTouching = false
 }

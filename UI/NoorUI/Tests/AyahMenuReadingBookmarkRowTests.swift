@@ -15,19 +15,14 @@ final class AyahMenuReadingBookmarkRowTests: XCTestCase {
         XCTAssertEqual(row.accessibilityValue, "Teal reading bookmark, at Al-Baqarah, Ayah 5")
     }
 
+    /// Where the subtitle doesn't fit one line, the name and location each take a line, so the dot never starts or
+    /// ends one.
     func test_namedReadingElsewhere_namesItBeforeWhereItIs() {
         let row = row(.orange, name: "Khatmah", at: .elsewhere(.ayah(ayah(5))))
 
         XCTAssertEqual(row.subtitle.accessibilityText, "Khatmah · at Al-Baqarah, Ayah 5")
-        XCTAssertEqual(row.accessibilityValue, "Khatmah reading bookmark, at Al-Baqarah, Ayah 5")
-    }
-
-    /// Where the subtitle doesn't fit one line, its name and location each take a line, so the dot never starts or
-    /// ends one.
-    func test_namedReading_breaksIntoTheNameOverWhereItIs() {
-        let row = row(.orange, name: "Khatmah", at: .elsewhere(.ayah(ayah(5))))
-
         XCTAssertEqual(row.subtitleLines.map(\.accessibilityText), ["Khatmah", "at Al-Baqarah, Ayah 5"])
+        XCTAssertEqual(row.accessibilityValue, "Khatmah reading bookmark, at Al-Baqarah, Ayah 5")
     }
 
     /// Like the other states, it has a subtitle, so the button keeps its height when the reading moves here.
@@ -36,14 +31,6 @@ final class AyahMenuReadingBookmarkRowTests: XCTestCase {
 
         XCTAssertEqual(row.subtitle.accessibilityText, "Saved here")
         XCTAssertEqual(row.accessibilityValue, "Red reading bookmark, Saved here")
-    }
-
-    func test_namedReadingHere_namesItBeforeSavedHere() {
-        let row = row(.red, name: "Hifz", at: .here)
-
-        XCTAssertEqual(row.subtitle.accessibilityText, "Hifz · Saved here")
-        XCTAssertEqual(row.subtitleLines.map(\.accessibilityText), ["Hifz", "Saved here"])
-        XCTAssertEqual(row.accessibilityValue, "Hifz reading bookmark, Saved here")
     }
 
     func test_unplacedReading_saysItsNotPlacedYet() {

@@ -18,10 +18,7 @@ struct AyahMenuTile: Identifiable {
 }
 
 /// The ayah menu's top tiles: one row when the widest label fits one tile on one line; else two by two when it fits
-/// half the width on one line beside its icon; else one full-width tile per row.
-///
-/// The choice depends only on the language and the text size, never on the ayah. Before iOS 16, the tiles are always
-/// two by two. When the tiles go two by two, a lone last tile spans the full width.
+/// half the width on one line beside its icon; else one full-width tile per row. Before iOS 16, always two by two.
 struct AyahMenuTiles: View {
     // MARK: Internal
 
@@ -68,7 +65,6 @@ struct AyahMenuTiles: View {
     }
 }
 
-/// A tile in the ayah menu's neutral fill, with the standard pressed state.
 struct AyahMenuTileButtonStyle: ButtonStyle {
     static let cornerRadius = 12.0
 
@@ -138,8 +134,6 @@ private struct AyahMenuTileButton: View {
             .padding(.horizontal, oneRowHorizontalPadding)
             .padding(.vertical, oneRowVerticalPadding)
         case .twoByTwo, .oneColumn:
-            // Two by two only where the label fits beside its icon on one line; one column wraps it at word
-            // boundaries.
             HStack(spacing: min(besideSpacing, Self.maximumBesideSpacing)) {
                 icon
                 besideLabel

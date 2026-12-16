@@ -9,8 +9,8 @@ import QuranKit
 import SwiftUI
 import UIx
 
-/// The ayah menu's reading bookmark button, in the tiles' gray: its main part sets, moves, or removes the likely
-/// reading, and its trailing chevron opens every reading bookmark.
+/// The ayah menu's reading bookmark button: its main part sets, moves, or removes the likely reading, and its trailing
+/// chevron opens every reading bookmark.
 struct AyahMenuReadingBookmarkButton: View {
     // MARK: Internal
 
@@ -34,8 +34,7 @@ struct AyahMenuReadingBookmarkButton: View {
 
     // MARK: Private
 
-    /// Insets the icon like the tiles above inset theirs, and leaves the text room for long words at accessibility
-    /// sizes, like German's "verschieben".
+    /// Matches the tiles' icon inset and leaves room for long words like German's "verschieben" at accessibility sizes.
     private static let horizontalPadding = 12.0
 
     /// Keeps the trailing button a comfortable target that still leaves room for the text at accessibility sizes.
@@ -44,7 +43,6 @@ struct AyahMenuReadingBookmarkButton: View {
     @ScaledMetric private var trailingWidth = 46.0
     @ScaledMetric private var dividerVerticalPadding = 10.0
 
-    /// Only selecting several ayahs disables the list, which the whole row did before.
     private var isShowAllEnabled: Bool {
         if case .disabled = state {
             return false
@@ -92,7 +90,7 @@ struct AyahMenuReadingBookmarkButton: View {
                 ReadingBookmarkIcon(style: row.location == .here ? .filled : .outline)
                     .foregroundColor(row.slot.swiftUIColor)
             }
-            // The title alone, like "Move here"; the value says which reading and where, as the icon and subtitle do.
+            // The value says which reading and where, as the icon and subtitle do.
             .accessibilityLabel(row.title)
             .accessibilityValue(row.accessibilityValue)
         }
@@ -114,9 +112,8 @@ struct AyahMenuReadingBookmarkButton: View {
 }
 
 extension AyahMenuUI.ReadingBookmarkRow {
-    /// The reading's name, if it has one, and where it is, like "Khatmah · at Al-Fātihah, Ayah 5" or "Saved here".
-    ///
-    /// Every location has one, so the button keeps its height when the reading moves here or away.
+    /// Like "Khatmah · at Al-Fātihah, Ayah 5" or "Saved here". Every location has one, so the button keeps its height
+    /// when the reading moves here or away.
     var subtitle: MultipartText {
         guard let name else {
             return locationText
@@ -124,8 +121,7 @@ extension AyahMenuUI.ReadingBookmarkRow {
         return .localizedFormat("ayah.menu.reading-bookmark.subtitle", .text(name), locationText)
     }
 
-    /// The subtitle's lines where it doesn't fit one: the name over where it is, so no line starts or ends with the
-    /// dot between them. Empty when the subtitle has nothing to break.
+    /// The name over where it is, for where the subtitle doesn't fit one line, so no line starts or ends with the dot.
     var subtitleLines: [MultipartText] {
         guard let name else {
             return []
@@ -133,8 +129,7 @@ extension AyahMenuUI.ReadingBookmarkRow {
         return [.text(name), locationText]
     }
 
-    /// Which reading and where it is, which the icon's color and fill and the subtitle show, then the New badge if it
-    /// shows, like "Teal reading bookmark, at Al-Fātihah, Ayah 5".
+    /// What the icon and subtitle show, then the New badge, like "Teal reading bookmark, at Al-Fātihah, Ayah 5".
     var accessibilityValue: String {
         let value = lFormat("ayah.menu.reading-bookmark.accessibility-value", displayName, locationText.accessibilityText)
         guard showsNewBadge else {
@@ -143,7 +138,6 @@ extension AyahMenuUI.ReadingBookmarkRow {
         return [value, l("ayah.menu.reading-bookmark.new")].joined(separator: l("list.separator.comma"))
     }
 
-    /// Where the reading is: here, elsewhere, or not placed yet.
     private var locationText: MultipartText {
         switch location {
         case .here:

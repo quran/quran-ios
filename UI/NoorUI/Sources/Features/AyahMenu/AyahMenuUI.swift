@@ -164,9 +164,8 @@ public enum AyahMenuUI {
     public struct ReadingBookmarkRow: Equatable, ReadingBookmarkDisplayable {
         // MARK: Lifecycle
 
-        /// - Parameters:
-        ///   - title: The action alone, like "Move here", since the icon's color and the subtitle say which reading.
-        ///   - name: The likely reading's name, or `nil` when it has none.
+        /// - Parameter title: The action alone, like "Move here", since the icon's color and the subtitle say which
+        ///   reading.
         public init(slot: ReadingBookmarkSlot, title: String, name: String?, location: Location, showsNewBadge: Bool) {
             self.slot = slot
             self.title = title

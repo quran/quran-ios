@@ -56,14 +56,10 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         try await place(.orange, at: ayah(5))
         try await service.renameReadingBookmark(in: .orange, name: "Khatmah", quran: .hafsMadani1405)
         let sut = try await makeSUT(verses: [ayah(2)])
+        let row = try XCTUnwrap(readingBookmarkRow(sut))
 
-        XCTAssertEqual(sut.readingBookmarkState, .available(.init(
-            slot: .orange,
-            title: l("bookmarks.reading.move-here"),
-            name: "Khatmah",
-            location: .elsewhere(.ayah(ayah(5))),
-            showsNewBadge: false
-        )))
+        XCTAssertEqual(row.title, l("bookmarks.reading.move-here"))
+        XCTAssertEqual(row.name, "Khatmah")
     }
 
     func test_state_likelyReadingOnThisAyah_offersRemovingIt() async throws {

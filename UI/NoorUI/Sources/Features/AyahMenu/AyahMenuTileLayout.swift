@@ -15,11 +15,8 @@ enum AyahMenuTileArrangement: Equatable {
 
     // MARK: Internal
 
-    /// The width rows of `columns` equal tiles need: every tile as wide as the widest one, plus the spacing between
-    /// them.
-    ///
-    /// It's the widest tile, not the sum of the tiles, that decides, since every tile in a row gets the same width. A
-    /// tile's width is its one-line label's, so this depends only on the language and the text size.
+    /// The width rows of `columns` equal tiles need. The widest tile, not the sum, decides, since every tile in a row
+    /// gets the same width.
     static func idealWidth(tileWidths: [CGFloat], columns: Int, spacing: CGFloat) -> CGFloat {
         guard let widest = tileWidths.max(), columns > 0 else {
             return 0
@@ -28,7 +25,6 @@ enum AyahMenuTileArrangement: Equatable {
         return widest * count + spacing * (count - 1)
     }
 
-    /// The tiles' indices, row by row, in rows of `columns`. Only the last row may have fewer.
     static func rows(tileCount: Int, columns: Int) -> [Range<Int>] {
         guard columns > 0 else {
             return []
@@ -36,8 +32,6 @@ enum AyahMenuTileArrangement: Equatable {
         return stride(from: 0, to: tileCount, by: columns).map { $0 ..< min($0 + columns, tileCount) }
     }
 
-    /// The width of each of `count` equal tiles that fill `availableWidth`.
-    ///
     /// A row with fewer tiles than the others, like a lone last tile, fills the width too, so it leaves no gap.
     static func equalTileWidth(availableWidth: CGFloat, count: Int, spacing: CGFloat) -> CGFloat {
         guard count > 0 else {
@@ -47,7 +41,6 @@ enum AyahMenuTileArrangement: Equatable {
         return max(0, (availableWidth - totalSpacing) / CGFloat(count))
     }
 
-    /// How many tiles each row holds.
     func columns(tileCount: Int) -> Int {
         switch self {
         case .oneRow: tileCount
@@ -60,8 +53,7 @@ enum AyahMenuTileArrangement: Equatable {
 /// Lays out tiles in rows of equal widths, where the tiles in a row share its tallest one's height.
 ///
 /// Its ideal width is `AyahMenuTileArrangement.idealWidth`, so a `ViewThatFits` picks it exactly when the widest
-/// tile fits one equal share of the width. An `HStack` would ask for the sum of its tiles' widths, which can fit while
-/// the widest tile doesn't.
+/// tile fits one equal share. An `HStack` would ask for the sum of the widths, which can fit while the widest doesn't.
 @available(iOS 16.0, *)
 struct AyahMenuTileGridLayout: Layout {
     // MARK: Internal

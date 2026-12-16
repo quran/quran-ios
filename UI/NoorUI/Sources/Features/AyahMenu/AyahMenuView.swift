@@ -126,11 +126,11 @@ private struct AyahMenuViewList: View {
 
     // MARK: Private
 
-    /// The menu's width, or the popover's when it offers less, like on narrow screens at large text sizes.
+    /// The menu's width, or the popover's when it offers less.
     private static let width = 320.0
 
-    /// Insets the tiles, the highlight colors, and the reading bookmark button, so their edges line up. Fixed, like
-    /// the menu's width, so large text sizes keep the width for the tiles.
+    /// Shared so the tiles, highlight colors, and reading bookmark button line up. Fixed, so large text sizes keep the
+    /// width for the tiles.
     private static let contentHorizontalPadding = 12.0
 
     @ScaledMetric private var tilesVerticalPadding = 12.0
@@ -217,7 +217,7 @@ private struct AyahMenuViewList: View {
 }
 
 extension AyahMenuUI.DataObject {
-    /// Play, Repeat, Translation (except in the translation view, which already shows it), and Share.
+    /// Leaves out Translation in the translation view, which already shows it.
     var tiles: [AyahMenuTile] {
         var tiles = [
             AyahMenuTile(

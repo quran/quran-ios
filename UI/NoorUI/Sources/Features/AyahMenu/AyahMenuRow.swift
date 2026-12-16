@@ -66,11 +66,9 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     let accessory: Accessory?
     let title: String
     let subtitle: MultipartText?
-    /// The lines `subtitle` breaks into where it doesn't fit one line, like a name over a location, instead of
-    /// wrapping wherever its words fall. Empty to wrap `subtitle`.
+    /// The lines `subtitle` breaks into where it doesn't fit one line, instead of wrapping wherever its words fall.
     let subtitleLines: [MultipartText]
     let subtitlePlacement: SubtitlePlacement
-    /// The inset before the symbol and after the text, or `nil` for the default.
     let horizontalPadding: CGFloat?
     let isEnabled: Bool
     let isDestructive: Bool

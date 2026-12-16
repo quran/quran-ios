@@ -120,7 +120,6 @@ public enum NoorSystemImage: String {
     public static var autoTheme: NoorSystemImage { .appearance }
     public static var syncRunFailed: NoorSystemImage { .closeCircle }
     public static var website: NoorSystemImage { .translation }
-    /// Opens the list of every reading bookmark from the ayah menu's reading bookmark button.
     public static var allReadingBookmarks: NoorSystemImage { .expand }
 
     public var image: Image {

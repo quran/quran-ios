@@ -34,6 +34,12 @@ jobs:
     - name: Setting up Xcode
       run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
+    # TEMP: samples the load average and the busiest processes every 15 s for the rest of the job, to find
+    # what keeps the runner busy after the simulator boots.
+    - name: Start CPU sampler
+      run: |
+        nohup bash -c 'while true; do echo "=== $(date +%T) load $(sysctl -n vm.loadavg)"; ps -Aco pcpu,rss,comm -r | sed -n 2,9p; sleep 15; done' > "$RUNNER_TEMP/cpu.log" 2>&1 &
+
     # Pull requests only restore: caches share a 10 GB repo cap and a pull request's cache is visible
     # only to that pull request, so saving them evicted main's. Main saves after a successful run.
     # Only pull requests fall back to a cache built for other packages: main builds those clean, so
@@ -92,8 +98,32 @@ jobs:
       timeout-minutes: 10
       run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
 
+    # TEMP: the timestamped log shows where the test step's time goes outside the test bundles.
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25
+      env:
+        NSUnbufferedIO: "YES"
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/test.log"
+
+    # TEMP: gaps in the test log, one line per CPU sample, and both logs as an artifact.
+    - name: Print test timing and CPU samples
+      if: ${{ !cancelled() }}
+      continue-on-error: true
+      run: |
+        Tools/print-build-timing.sh "$RUNNER_TEMP/test.log"
+        echo
+        awk '/^===/ { if (line) print line; line = $2 " load " $5 ":"; n = 0; next } n++ < 3 { pcpu = $1; $1 = $2 = ""; sub(/^ +/, ""); line = line "  " pcpu "% " $0 } END { print line }' "$RUNNER_TEMP/cpu.log"
+
+    - name: Upload test and CPU logs
+      if: ${{ !cancelled() }}
+      continue-on-error: true
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: PackageSync-diagnostics
+        path: |
+          ${{ runner.temp }}/test.log
+          ${{ runner.temp }}/cpu.log
+        retention-days: 7
+        if-no-files-found: ignore
 
     - name: Print test failures
       if: failure()

@@ -265,7 +265,9 @@ final class ContentScrollingTests: XCTestCase {
             object: nil
         )
         expectation.expectationDescription = description
-        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 5)
+        // Generous on purpose: the first page drawn after the simulator boots can stall the main thread
+        // for seconds, and the predicate is checked only about once a second.
+        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 15)
         XCTAssertEqual(result, .completed, "\(description): \(diagnostics())")
     }
 

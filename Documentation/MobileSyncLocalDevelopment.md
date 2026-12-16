@@ -91,7 +91,7 @@ make build-sync-local-debug \
 
 Mobile Sync logs go to swift-log under the `mobile-sync` label, with the component, such as `NotesSyncAdapter` or `SyncHttp`, as the log source (the Example app's stderr output omits sources). The app passes the level its swift-log handlers use to `MobileSyncLogBridge.install(level:)`. Each HTTP request and response logs a summary line at info level; a call that fails without a response logs it at warning. At debug level, the full request and response follow, with headers and text bodies. Mobile Sync logs bodies whole; the Quran app's log files cap long entries in release builds, and debug builds keep them whole. Authentication and cookie headers are always masked.
 
-The Example app logs at debug level, so it always includes HTTP details. The Quran app logs at debug level in debug builds and in sync release builds whose environment is explicitly set to prelive, such as the Quran Sync TestFlight beta. Other release builds follow **Settings › Diagnostics › Enable debug logging** after the next launch.
+The Example app logs at debug level, so it always includes HTTP details. The Quran app logs at debug level in debug builds and in sync release builds whose environment is explicitly set to prelive, such as a prelive TestFlight beta. Other release builds follow **Settings › Diagnostics › Enable debug logging** after the next launch.
 
 ## Required runtime environment variables
 
@@ -106,8 +106,8 @@ Optional:
 
 `QURAN_OAUTH_ENVIRONMENT` selects the Mobile Sync OAuth and API environment:
 
-- unset, `prelive`, `staging`, or any non-`production` value: prelive
-- `production`: production
+- unset, `production`, or any value other than `prelive`: production
+- `prelive`: prelive
 
 `QURAN_OAUTH_CLIENT_SECRET` is only needed when the configured OAuth client is registered as a confidential client. If the environment supports a public PKCE client, leave the secret unset.
 

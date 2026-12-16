@@ -11,7 +11,7 @@ struct AyahIndicatorIcon: View {
             switch indicator {
             case .readingBookmark(let bookmark):
                 NoorSystemImage.bookmark.image
-                    .foregroundStyle(bookmark.swiftUIColor)
+                    .foregroundStyle(bookmark.slot.swiftUIColor)
             case .collection:
                 NoorSystemImage.starFilled.image
                     .themedSecondaryForeground()

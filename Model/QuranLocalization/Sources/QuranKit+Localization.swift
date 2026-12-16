@@ -31,7 +31,7 @@ extension AyahNumber {
 
 extension Juz {
     public var localizedName: String {
-        lFormat("juz2_description", table: .android, NumberFormatter.shared.format(juzNumber))
+        lFormat("quran.juz.name", NumberFormatter.shared.format(juzNumber))
     }
 }
 
@@ -74,9 +74,9 @@ extension Quarter {
         let reminder = rub % 4
 
         let fraction: String? = switch reminder {
-        case 1: lAndroid("quran_rob3", language: language)
-        case 2: lAndroid("quran_nos", language: language)
-        case 3: lAndroid("quran_talt_arb3", language: language)
+        case 1: l("quran.quarter.one-quarter", language: language)
+        case 2: l("quran.quarter.half", language: language)
+        case 3: l("quran.quarter.three-quarters", language: language)
         default: nil
         }
 
@@ -100,7 +100,7 @@ extension Sura {
             l("sura_names[\(suraNumber - 1)]", table: .suras, language: language)
         }
         if withPrefix {
-            suraName = lFormat("quran_sura_title", table: .android, language: language, suraName)
+            suraName = lFormat("quran.sura.title", language: language, suraName)
         }
         return suraName
     }

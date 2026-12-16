@@ -38,6 +38,9 @@ public struct HomeBuilder {
             },
             navigateToAyah: { [weak listener] ayah in
                 listener?.navigateTo(ayah: ayah, lastPage: nil)
+            },
+            navigateToReadingBookmark: { [weak listener] readingBookmark in
+                listener?.navigateTo(readingBookmark: readingBookmark)
             }
         )
         #else

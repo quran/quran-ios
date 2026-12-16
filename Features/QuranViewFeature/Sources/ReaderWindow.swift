@@ -12,7 +12,8 @@ import QuranTextKit
 /// What the reader's window offers the More menu. iPhone Duo resizes the window when it folds or unfolds.
 struct ReaderWindow: Equatable {
     let size: CGSize
-    let isRegularWidthAndHeight: Bool
+    let isRegularWidth: Bool
+    let isRegularHeight: Bool
     let isPhone: Bool
 }
 
@@ -23,8 +24,9 @@ struct MoreMenuWindowOptions: Equatable {
     /// - Parameter window: The reader's window, or `nil` while the reader isn't in one.
     init(window: ReaderWindow?) {
         let hasRoomForTwoPages = window.map { TwoPagesUtils.hasRoomForTwoPages(windowSize: $0.size) } ?? false
-        let isRegularWidthAndHeight = window?.isRegularWidthAndHeight ?? false
+        let isRegularWidthAndHeight = window.map { $0.isRegularWidth && $0.isRegularHeight } ?? false
         twoPages = hasRoomForTwoPages ? .conditional : .alwaysOff
+        isRegularHeight = window?.isRegularHeight ?? false
         // An unfolded iPhone Duo resizes instead of rotating, so the rotate buttons would do nothing.
         // iPad rotates, so it keeps them.
         orientation = isRegularWidthAndHeight && window?.isPhone == true ? .alwaysOff : .conditional
@@ -34,4 +36,5 @@ struct MoreMenuWindowOptions: Equatable {
 
     let twoPages: ConfigState
     let orientation: ConfigState
+    let isRegularHeight: Bool
 }

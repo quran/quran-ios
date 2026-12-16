@@ -28,17 +28,17 @@ final class AudioToolbarItemFactoryTests: XCTestCase {
     func test_readyToPlay_showsPlayAndOptions() throws {
         let items = try makeItems(.readyToPlay(reciter: "Mishari"), layout: .full)
 
-        XCTAssertEqual(labels(items), [lAndroid("play"), l("audio.options")])
+        XCTAssertEqual(labels(items), [l("audio.play"), l("audio.options")])
     }
 
     func test_playing_full_showsEveryControl() throws {
         let items = try makeItems(.playing(paused: false, rate: 1), layout: .full)
 
         XCTAssertEqual(labels(items), [
-            lAndroid("stop"),
+            l("audio.stop"),
             l("audio.playback-speed"),
             l("translation.verse.previous"),
-            lAndroid("pause"),
+            l("audio.pause"),
             l("translation.verse.next"),
             l("audio.options"),
         ])
@@ -47,12 +47,12 @@ final class AudioToolbarItemFactoryTests: XCTestCase {
     func test_playing_playPauseAndMenu_movesTheRestIntoTheMenu() throws {
         let items = try makeItems(.playing(paused: false, rate: 1.5), layout: .playPauseAndMenu)
 
-        XCTAssertEqual(labels(items), [lAndroid("pause"), l("audio.playback.title")])
+        XCTAssertEqual(labels(items), [l("audio.pause"), l("audio.playback.title")])
         let menu = try XCTUnwrap(items.last?.menu)
         XCTAssertEqual(titles(of: menu), [
             l("translation.verse.previous"),
             l("translation.verse.next"),
-            lAndroid("stop"),
+            l("audio.stop"),
             l("audio.playback-speed"),
             l("audio.reciter"),
             l("audio.options"),
@@ -65,9 +65,9 @@ final class AudioToolbarItemFactoryTests: XCTestCase {
 
         AudioToolbarItemFactory.update(playPauseItem: item, paused: true)
 
-        XCTAssertEqual(item.accessibilityLabel, lAndroid("play"))
+        XCTAssertEqual(item.accessibilityLabel, l("audio.play"))
         XCTAssertEqual(item.image, NoorSystemImage.play.uiImage)
-        XCTAssertEqual((item.menuRepresentation as? UIAction)?.title, lAndroid("play"))
+        XCTAssertEqual((item.menuRepresentation as? UIAction)?.title, l("audio.play"))
         XCTAssertTrue(try makeItems(.playing(paused: true, rate: 1), layout: .full).contains { $0 === item })
     }
 
@@ -84,7 +84,7 @@ final class AudioToolbarItemFactoryTests: XCTestCase {
     // MARK: Private
 
     private var performed: [AudioToolbarAction] = []
-    private lazy var playPauseItem = NavigationBarButton.secondary(image: .pause, accessibilityLabel: lAndroid("pause")) { }
+    private lazy var playPauseItem = NavigationBarButton.secondary(image: .pause, accessibilityLabel: l("audio.pause")) { }
 
     private func makeItems(_ state: AudioBannerState, layout: AudioToolbarLayout) throws -> [UIBarButtonItem] {
         guard #available(iOS 27.1, *) else {

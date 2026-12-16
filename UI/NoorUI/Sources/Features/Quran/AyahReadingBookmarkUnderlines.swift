@@ -18,7 +18,7 @@ public struct AyahReadingBookmarkUnderlines: View {
 
     public init(
         markers: [AyahMarkerPlacement],
-        bookmarks: [AyahNumber: [ReadingBookmarkSlot]],
+        bookmarks: [AyahNumber: [ReadingBookmarkIndicator]],
         pressedAyah: AyahNumber? = nil
     ) {
         self.markers = markers
@@ -31,7 +31,7 @@ public struct AyahReadingBookmarkUnderlines: View {
     public var body: some View {
         ZStack(alignment: .topLeading) {
             ForEach(markers.bookmarked(by: bookmarks), id: \.ayah) { placement in
-                let slots = bookmarks[placement.ayah, default: []]
+                let slots = bookmarks[placement.ayah, default: []].map(\.slot)
                 let layout = AyahReadingBookmarkUnderlineLayout(markerFrame: placement.frame, count: slots.count)
                 if let line = layout.lineFrame {
                     HStack(spacing: layout.gap) {
@@ -55,12 +55,12 @@ public struct AyahReadingBookmarkUnderlines: View {
     // MARK: Private
 
     private let markers: [AyahMarkerPlacement]
-    private let bookmarks: [AyahNumber: [ReadingBookmarkSlot]]
+    private let bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let pressedAyah: AyahNumber?
 }
 
 extension [AyahMarkerPlacement] {
-    func bookmarked(by bookmarks: [AyahNumber: [ReadingBookmarkSlot]]) -> [AyahMarkerPlacement] {
+    func bookmarked(by bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]) -> [AyahMarkerPlacement] {
         filter { bookmarks[$0.ayah]?.isEmpty == false }
     }
 }
@@ -117,11 +117,11 @@ private struct AyahReadingBookmarkUnderlinesPreview: View {
         ]
     }
 
-    private var bookmarks: [AyahNumber: [ReadingBookmarkSlot]] {
+    private var bookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
         [
-            ayahs[0]: [.teal],
-            ayahs[1]: [.orange, .red],
-            ayahs[2]: ReadingBookmarkSlot.allCases,
+            ayahs[0]: [.init(.teal)],
+            ayahs[1]: [.init(.orange), .init(.red, name: "Khatmah")],
+            ayahs[2]: ReadingBookmarkSlot.allCases.map { .init($0) },
         ]
     }
 }

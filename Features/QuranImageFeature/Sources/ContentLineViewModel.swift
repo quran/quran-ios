@@ -92,12 +92,12 @@ final class ContentLineViewModel: ObservableObject {
     }
 
     #if QURAN_SYNC
-    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkSlot]] {
-        overlays.readingBookmarkSlotsByVerse
+    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
+        overlays.readingBookmarksByVerse
     }
 
-    var pageReadingBookmarks: [ReadingBookmarkSlot] {
-        overlays.pageReadingBookmarkSlots(on: page)
+    var pageReadingBookmarks: [ReadingBookmarkIndicator] {
+        overlays.pageReadingBookmarks(on: page)
     }
     #endif
 
@@ -253,15 +253,14 @@ final class ContentLineViewModel: ObservableObject {
 
     private func scrollToVerseIfNeededSynchronously() {
         // Wait until the view is on screen and `loadLinePage()` has the page's verse geometry.
-        guard isVisible, !geometryData.highlightSpans.isEmpty else {
+        // With no verse to scroll to, keep the last one, like page images and translations: a later check,
+        // such as the page appearing again, would otherwise drop the navigation target it just consumed.
+        guard isVisible, !geometryData.highlightSpans.isEmpty, let ayah = overlayService.overlays.firstScrollingVerse() else {
             return
         }
-        let ayah = overlayService.overlays.firstScrollingVerse()
-        if let ayah {
-            logger.info("Quran Line Page: scrollToVerseIfNeeded \(ayah.nonLocalizedDescription)")
-        }
+        logger.info("Quran Line Page: scrollToVerseIfNeeded \(ayah.nonLocalizedDescription)")
         scrollToVerse = ayah
-        if let ayah, ayah.page == page {
+        if ayah.page == page {
             // Scroll to the navigation target once; later requests keep the reader's position.
             overlayService.consumeNavigationTarget(ayah)
         }

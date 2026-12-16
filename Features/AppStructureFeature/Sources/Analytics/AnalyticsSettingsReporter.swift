@@ -271,7 +271,7 @@ final class AnalyticsSettingsReporter {
             AnalyticsSettingValue.quranMode(content.quranMode)
         }
         observe(.twoPages, changes: content.$twoPagesEnabled) {
-            AnalyticsSettingValue.onOff(content.twoPagesEnabled)
+            AnalyticsSettingValue.twoPages(content.twoPagesEnabled)
         }
         observe(.arabicInTranslation, changes: content.$showArabicInTranslation) {
             AnalyticsSettingValue.onOff(content.showArabicInTranslation)

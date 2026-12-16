@@ -19,9 +19,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
     private typealias Fixture = (
         collectionService: AyahBookmarkCollectionService,
-        highlightService: MobileSyncAyahHighlightService,
-        collections: [AyahBookmarkCollection],
-        highlights: [AyahNumber: HighlightColor]
+        collections: [AyahBookmarkCollection]
     )
 
     override func setUp() async throws {
@@ -38,39 +36,9 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         try await super.tearDown()
     }
 
-    func test_selectingHighlightImmediatelyPersistsAcrossSuras() async throws {
-        let fixture = try await makeFixture()
-        let analytics = AnalyticsLibrarySpy()
-        let sut = BookmarkAyahsViewModel(
-            verses: verses,
-            collections: fixture.collections,
-            highlights: fixture.highlights,
-            analytics: analytics,
-            ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
-            signInNudge: makeSignInNudge()
-        )
-
-        await sut.selectHighlight(.green)
-
-        let stored = try await storedHighlights()
-        XCTAssertEqual(stored[verses[0]], .green)
-        XCTAssertEqual(stored[verses[1]], .green)
-        XCTAssertEqual(sut.highlightSelection, .color(.green))
-        XCTAssertEqual(analytics.events, [.init(name: "HighlightVersesNum", value: "2")])
-    }
-
     func test_togglingMixedCollectionImmediatelyAddsAllSelectedAyahs() async throws {
         let fixture = try await makeFixture()
-        let sut = BookmarkAyahsViewModel(
-            verses: verses,
-            collections: fixture.collections,
-            highlights: fixture.highlights,
-            analytics: AnalyticsLibrarySpy(),
-            ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
-            signInNudge: makeSignInNudge()
-        )
+        let sut = makeViewModel(fixture)
         let study = try XCTUnwrap(sut.displayedCollections.first { $0.name == "Study" })
         XCTAssertEqual(sut.collectionSelection(for: study), .mixed)
 
@@ -79,66 +47,6 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         let stored = try await storedCollections()
         XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7", "2:1"])
         XCTAssertEqual(sut.collectionSelection(for: study), .selected)
-    }
-
-    func test_removingHighlightImmediatelyRemovesSelectedAyahs() async throws {
-        let fixture = try await makeFixture()
-        let analytics = AnalyticsLibrarySpy()
-        let sut = BookmarkAyahsViewModel(
-            verses: verses,
-            collections: fixture.collections,
-            highlights: fixture.highlights,
-            analytics: analytics,
-            ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
-            signInNudge: makeSignInNudge()
-        )
-        await sut.selectHighlight(nil)
-
-        let stored = try await storedHighlights()
-        XCTAssertNil(stored[verses[0]])
-        XCTAssertNil(stored[verses[1]])
-        XCTAssertEqual(sut.highlightSelection, .none)
-        XCTAssertEqual(analytics.events, [.init(name: "UnhighlightVersesNum", value: "2")])
-    }
-
-    func test_mixedHighlightSelectionCanBeRemoved() async throws {
-        let fixture = try await makeFixture()
-        try await fixture.highlightService.removeHighlight(for: [verses[1]])
-        let sut = BookmarkAyahsViewModel(
-            verses: verses,
-            collections: fixture.collections,
-            highlights: try await storedHighlights(),
-            analytics: AnalyticsLibrarySpy(),
-            ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
-            signInNudge: makeSignInNudge()
-        )
-        XCTAssertEqual(sut.highlightSelection, .mixed([.pink]))
-        XCTAssertEqual(sut.partiallySelectedHighlightColors, [.pink])
-
-        await sut.selectHighlight(nil)
-
-        let stored = try await storedHighlights()
-        XCTAssertNil(stored[verses[0]])
-        XCTAssertEqual(sut.highlightSelection, .none)
-    }
-
-    func test_mixedHighlightSelectionExposesEveryPartiallySelectedColor() async throws {
-        let fixture = try await makeFixture()
-        try await fixture.highlightService.setHighlight(.green, for: [verses[1]])
-        let sut = BookmarkAyahsViewModel(
-            verses: verses,
-            collections: fixture.collections,
-            highlights: try await storedHighlights(),
-            analytics: AnalyticsLibrarySpy(),
-            ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
-            signInNudge: makeSignInNudge()
-        )
-
-        XCTAssertEqual(sut.highlightSelection, .mixed([.pink, .green]))
-        XCTAssertEqual(sut.partiallySelectedHighlightColors, [.pink, .green])
     }
 
     func test_dismissingCollectionsIntro_hidesItForThisAndLaterSheets() async throws {
@@ -163,16 +71,6 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertFalse(makeViewModel(fixture).isCollectionsIntroVisible)
     }
 
-    func test_changingHighlight_retiresCollectionsIntroForLaterSheets() async throws {
-        let fixture = try await makeFixture()
-        let sut = makeViewModel(fixture)
-
-        await sut.selectHighlight(.green)
-
-        XCTAssertTrue(sut.isCollectionsIntroVisible)
-        XCTAssertFalse(makeViewModel(fixture).isCollectionsIntroVisible)
-    }
-
     func test_creatingCollection_retiresCollectionsIntroForLaterSheets() async throws {
         let fixture = try await makeFixture()
         let sut = makeViewModel(fixture)
@@ -183,6 +81,38 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
         XCTAssertTrue(sut.isCollectionsIntroVisible)
         XCTAssertFalse(makeViewModel(fixture).isCollectionsIntroVisible)
+    }
+
+    func test_createPendingCollection_addsEverySelectedAyahToNewCollection() async throws {
+        let fixture = try await makeFixture()
+        let sut = makeViewModel(fixture)
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        _ = await sut.createPendingCollection()
+
+        let stored = try await storedCollections()
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["1:7", "2:1"])
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
+        XCTAssertEqual(defaultCollectionAyahs(in: stored), [])
+        let duas = try await mappedCollection(named: "Duas")
+        XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
+        XCTAssertFalse(sut.isUpdatingCollection(duas))
+        XCTAssertNil(sut.error)
+    }
+
+    func test_createPendingCollection_withoutAyahsCreatesEmptyCollection() async throws {
+        let fixture = try await makeFixture()
+        let sut = makeViewModel(fixture, verses: [])
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        _ = await sut.createPendingCollection()
+
+        let stored = try await storedCollections()
+        XCTAssertTrue(stored.contains { $0.collection.name == "Duas" })
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), [])
+        XCTAssertNil(sut.error)
     }
 
     func test_titleShowsSingleAyah() {
@@ -229,9 +159,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
-            analytics: AnalyticsLibrarySpy(),
             ayahBookmarkCollectionService: makeCollectionService(),
-            ayahHighlightService: makeHighlightService(),
             signInNudge: makeSignInNudge()
         )
         sut.presentAddCollection()
@@ -255,13 +183,11 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
     func test_createPendingCollection_keepsDuplicateNameAndShowsWhichCollectionHasIt() async throws {
         let collectionService = makeCollectionService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
-            analytics: AnalyticsLibrarySpy(),
             ayahBookmarkCollectionService: collectionService,
-            ayahHighlightService: makeHighlightService(),
             signInNudge: makeSignInNudge()
         )
         sut.presentAddCollection()
@@ -275,15 +201,14 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertNil(sut.error)
         let collections = try await storedCollections()
         XCTAssertEqual(collections.count, 2)
+        XCTAssertEqual(bookmarkedAyahs(in: collections, named: "Study"), [])
     }
 
     func test_createPendingCollection_showsSignInToastWhenSignedOut() async {
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
-            analytics: AnalyticsLibrarySpy(),
             ayahBookmarkCollectionService: makeCollectionService(),
-            ayahHighlightService: makeHighlightService(),
             signInNudge: makeSignInNudge()
         )
         sut.presentAddCollection()
@@ -298,9 +223,7 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         let sut = BookmarkAyahsViewModel(
             verses: verses,
             collections: [],
-            analytics: AnalyticsLibrarySpy(),
             ayahBookmarkCollectionService: makeCollectionService(),
-            ayahHighlightService: makeHighlightService(),
             signInNudge: makeSignInNudge()
         )
         sut.presentAddCollection()
@@ -324,27 +247,20 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
     private func makeFixture() async throws -> Fixture {
         let collectionService = makeCollectionService()
-        let highlightService = makeHighlightService()
-        try await collectionService.createCollection(named: "Study")
+        _ = try await collectionService.createCollection(named: "Study")
 
         var collections = try await mappedCollections()
         let study = try XCTUnwrap(collections.first { $0.name == "Study" })
-        for verse in verses {
-            try await highlightService.setHighlight(.pink, for: [verse])
-        }
         try await collectionService.addAyahBookmarkToCollection(collectionId: study.id, ayah: verses[0])
         collections = try await mappedCollections()
-        return (collectionService, highlightService, collections, try await storedHighlights(using: highlightService))
+        return (collectionService, collections)
     }
 
-    private func makeViewModel(_ fixture: Fixture) -> BookmarkAyahsViewModel {
+    private func makeViewModel(_ fixture: Fixture, verses: [AyahNumber]? = nil) -> BookmarkAyahsViewModel {
         BookmarkAyahsViewModel(
-            verses: verses,
+            verses: verses ?? self.verses,
             collections: fixture.collections,
-            highlights: fixture.highlights,
-            analytics: AnalyticsLibrarySpy(),
             ayahBookmarkCollectionService: fixture.collectionService,
-            ayahHighlightService: fixture.highlightService,
             signInNudge: makeSignInNudge()
         )
     }
@@ -356,25 +272,23 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         )
     }
 
+    private func mappedCollection(named name: String) async throws -> AyahBookmarkCollection {
+        let collections = try await mappedCollections()
+        return try XCTUnwrap(collections.first { $0.name == name })
+    }
+
+    private func defaultCollectionAyahs(in collections: [MobileSyncCollectionWithBookmarks]) -> Set<String> {
+        let collection = collections.first { $0.collection.isDefault }
+        return Set(collection?.bookmarks.map { "\($0.sura):\($0.ayah)" } ?? [])
+    }
+
     private func storedCollections() async throws -> [MobileSyncCollectionWithBookmarks] {
         let iterator = database.quranDataService.collectionsWithBookmarksSequence().makeAsyncIterator()
         return try await iterator.next() ?? []
     }
 
-    private func storedHighlights(
-        using service: MobileSyncAyahHighlightService? = nil
-    ) async throws -> [AyahNumber: HighlightColor] {
-        let service = service ?? makeHighlightService()
-        var iterator = service.highlightsSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next() ?? [:]
-    }
-
     private func makeCollectionService() -> AyahBookmarkCollectionService {
         AyahBookmarkCollectionService(quranDataService: database.quranDataService)
-    }
-
-    private func makeHighlightService() -> MobileSyncAyahHighlightService {
-        MobileSyncAyahHighlightService(quranDataService: database.quranDataService)
     }
 
     private func bookmarkedAyahs(

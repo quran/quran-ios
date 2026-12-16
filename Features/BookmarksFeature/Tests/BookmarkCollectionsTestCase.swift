@@ -5,6 +5,7 @@ import AuthenticationClientFake
 import FeaturesSupport
 import MobileSync
 import MobileSyncTestSupport
+import QuranAnnotations
 import QuranKit
 import QuranResources
 import QuranTextKit
@@ -36,8 +37,7 @@ class BookmarkCollectionsTestCase: XCTestCase {
         collectionService: AyahBookmarkCollectionService? = nil,
         readingBookmarkService: MobileSyncReadingBookmarkService? = nil,
         navigationController: UINavigationController? = nil,
-        navigateToPage: @escaping (Page) -> Void = { _ in },
-        navigateToAyah: @escaping (AyahNumber) -> Void = { _ in }
+        navigateToReadingBookmark: @escaping (QuranAnnotations.PlacedReadingBookmark) -> Void = { _ in }
     ) -> BookmarkCollectionsViewModel {
         let collectionService = collectionService ?? makeService()
         let readingBookmarkService = readingBookmarkService ?? makeReadingBookmarkService()
@@ -62,8 +62,7 @@ class BookmarkCollectionsTestCase: XCTestCase {
                 signInViewControllers: { [navigationController] }
             ),
             navigationController: navigationController,
-            navigateToPage: navigateToPage,
-            navigateToAyah: navigateToAyah
+            navigateToReadingBookmark: navigateToReadingBookmark
         )
     }
 

@@ -19,13 +19,19 @@ public enum TwoPagesUtils {
         windowSize.width > minimumWindowWidth && windowSize.width >= windowSize.height
     }
 
-    /// Whether the reader shows two pages: the preference is on and the window has room for them.
+    /// Whether the reader shows two pages: the window has room for them and the resolved preference is on.
     ///
-    /// Only the window's size decides, not its size classes: iPad, an unfolded iPhone Duo, and large iPhones
+    /// The window's size decides whether there's room: iPad, an unfolded iPhone Duo, and large iPhones
     /// in landscape have room, while portrait windows, narrow Split View, a folded iPhone Duo, and smaller
     /// iPhones don't.
-    public static func isEnabled(preference: Bool, windowSize: CGSize) -> Bool {
-        preference && hasRoomForTwoPages(windowSize: windowSize)
+    public static func isEnabled(preference: Bool?, windowSize: CGSize, isRegularHeight: Bool) -> Bool {
+        hasRoomForTwoPages(windowSize: windowSize) && resolvedPreference(preference, isRegularHeight: isRegularHeight)
+    }
+
+    /// Unchosen means two pages only in regular-height windows: compact-height windows are phones
+    /// people turn to zoom into one page.
+    public static func resolvedPreference(_ preference: Bool?, isRegularHeight: Bool) -> Bool {
+        preference ?? isRegularHeight
     }
 
     // MARK: Internal

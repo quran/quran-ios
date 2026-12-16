@@ -23,9 +23,6 @@ import Combine
 import Crashing
 import Localization
 import NoorUI
-#if QURAN_SYNC
-import QuranAnnotations
-#endif
 import QuranContentFeature
 import QuranKit
 import QuranLocalization
@@ -67,7 +64,8 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         let traits = window.traitCollection
         return ReaderWindow(
             size: window.bounds.size,
-            isRegularWidthAndHeight: traits.horizontalSizeClass == .regular && traits.verticalSizeClass == .regular,
+            isRegularWidth: traits.horizontalSizeClass == .regular,
+            isRegularHeight: traits.verticalSizeClass == .regular,
             isPhone: traits.userInterfaceIdiom == .phone
         )
     }
@@ -88,6 +86,12 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     override var preferredStatusBarUpdateAnimation: UIStatusBarAnimation {
         .fade
+    }
+
+    /// Follows the window's interface style, which the theme sets: dark for Quiet or the Dark appearance, light for
+    /// the Light appearance, and the system's otherwise. On iOS 17 `.default` kept the old style after it changed.
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        traitCollection.userInterfaceStyle == .dark ? .lightContent : .darkContent
     }
 
     override func loadView() {
@@ -127,6 +131,17 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             registerForTraitChanges(traits) { (self: Self, _: UITraitCollection) in
                 self.updateContentVerticalBarContent()
             }
+            registerForTraitChanges([UITraitUserInterfaceStyle.self]) { (self: Self, _: UITraitCollection) in
+                self.setNeedsStatusBarAppearanceUpdate()
+            }
+        }
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard #unavailable(iOS 17.0) else { return }
+        if traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle {
+            setNeedsStatusBarAppearanceUpdate()
         }
     }
 
@@ -212,11 +227,14 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     // MARK: - View Controllable
 
-    func shareText(_ lines: [String], in sourceView: UIView, at point: CGPoint, completion: @escaping () -> Void) {
+    func shareText(
+        _ lines: [String],
+        in sourceView: UIView,
+        at point: CGPoint,
+        completion: @escaping (UIActivity.ActivityType?, Bool) -> Void
+    ) {
         let activityViewController = UIActivityViewController(activityItems: lines, applicationActivities: nil)
-        activityViewController.completionWithItemsHandler = { _, _, _, _ in
-            completion()
-        }
+        activityViewController.setCompletionWhenDone(completion)
         if let sharePresentationController = activityViewController.popoverPresentationController {
             sharePresentationController.sourceView = sourceView
             sharePresentationController.sourceRect = CGRect(x: point.x, y: point.y, width: 1, height: 1)
@@ -267,7 +285,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     #if QURAN_SYNC
     func presentReadingBookmarkMenu(_ viewController: UIViewController) {
-        rail.presentPopover(viewController, from: .bookmark, ownBarItem: readingBookmarkMenuNavigationButton)
+        rail.presentPopover(viewController, from: .bookmark, ownBarItem: readingBookmarkNavigationButton)
+    }
+
+    func showToast(_ toast: Toast) {
+        ToastPresenter.shared.showToast(toast, from: view)
     }
 
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect) {
@@ -367,11 +389,17 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }
 
     #if QURAN_SYNC
-    func updateReadingBookmark(_ bookmark: PlacedReadingBookmark?) {
-        readingBookmarkMenuNavigationButton.configureReadingBookmark(bookmark, defaultTintColor: nil)
-        rail.updateReadingBookmark(bookmark)
+    func updateReadingBookmark(_ button: ReaderReadingBookmarkButton) {
+        let tap: @MainActor () -> Void = { [weak self] in
+            self?.interactor.onReadingBookmarkButtonTapped()
+        }
+        let showAll: @MainActor () -> Void = { [weak self] in
+            self?.interactor.onAllReadingBookmarksSelected()
+        }
+        readingBookmarkNavigationButton.configureReadingBookmark(button, tap: tap, showAll: showAll)
+        rail.updateReadingBookmark(button, tap: tap, showAll: showAll)
         quranView?.navigationItem.setRightBarButtonItems(
-            [moreNavigationButton, readingBookmarkMenuNavigationButton],
+            [moreNavigationButton, readingBookmarkNavigationButton],
             animated: false
         )
     }
@@ -411,16 +439,9 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    private lazy var readingBookmarkMenuNavigationButton: UIBarButtonItem = {
-        let button = UIBarButtonItem(
-            image: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis),
-            style: .plain,
-            target: self,
-            action: #selector(onReadingBookmarkMenuButtonTapped)
-        )
-        button.accessibilityLabel = l("bookmarks.reading.choose.accessibility-label")
-        return button
-    }()
+    private lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
+        self?.interactor.onReadingBookmarkButtonTapped()
+    }
     #endif
 
     private lazy var rail: ReaderRail = .init(
@@ -428,7 +449,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         onMore: { [weak self] in self?.interactor.onMoreBarButtonTapped() },
         onBookmark: { [weak self] in
             #if QURAN_SYNC
-            self?.onReadingBookmarkMenuButtonTapped()
+            self?.interactor.onReadingBookmarkButtonTapped()
             #else
             self?.onBookmarkButtonTapped()
             #endif
@@ -555,7 +576,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             )
             quranView?.navigationItem.subtitle = pageDescription
         } else {
-            titleView?.firstLineAttributedText = suraReference.attributedString(ofSize: .subheadline)
+            // The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
+            titleView?.firstLineAttributedText = suraReference.attributedString(
+                ofSize: .subheadline,
+                maximumContentSizeCategory: .extraExtraExtraLarge
+            )
             titleView?.secondLine = pageDescription
             titleView?.isAccessibilityElement = true
             titleView?.accessibilityLabel = [suraReference.accessibilityText, pageDescription].joined(separator: l("list.separator"))
@@ -577,13 +602,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         Task {
             await interactor.toogleBookmark()
         }
-    }
-    #endif
-
-    #if QURAN_SYNC
-    @objc
-    private func onReadingBookmarkMenuButtonTapped() {
-        interactor.onReadingBookmarkMenuTapped()
     }
     #endif
 

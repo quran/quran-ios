@@ -15,9 +15,7 @@ extension Toast {
     public static func verseReference(_ reference: AyahNumber, back: @escaping () -> Void) -> Toast {
         Toast(
             .text(lFormat("translation.text.verse-reference.toast", reference.localizedName)),
-            action: ToastAction(title: l("translation.text.verse-reference.back"), handler: back),
-            // Long enough to read the verse before going back.
-            duration: 8
+            action: ToastAction(title: l("translation.text.verse-reference.back"), handler: back)
         )
     }
 }

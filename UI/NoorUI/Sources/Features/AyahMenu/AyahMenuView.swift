@@ -48,6 +48,7 @@ public struct AyahMenuView: View {
         case .highlights:
             ScrollView {
                 NoteCircles(selectedColor: existingHighlightedColor, tapped: dataObject.actions.highlight)
+                    .padding()
             }
             .preferredContentSizeMatchesScrollView()
             .transition(.scale(scale: 2).combined(with: .opacity))
@@ -96,18 +97,18 @@ private struct AyahMenuViewList: View {
 
     var editNote: some View {
         #if QURAN_SYNC
-        Row(title: dataObject.notesTitle, action: dataObject.actions.addNote) {
+        AyahMenuRow(title: dataObject.notesTitle, action: dataObject.actions.addNote) {
             noteIcon
         }
         #else
-        Row(title: l("ayah.menu.edit-note"), action: dataObject.actions.addNote) {
+        AyahMenuRow(title: l("ayah.menu.edit-note"), action: dataObject.actions.addNote) {
             noteIcon
         }
         #endif
     }
 
     var addNote: some View {
-        Row(title: l("ayah.menu.add-note"), action: dataObject.actions.addNote) {
+        AyahMenuRow(title: l("ayah.menu.add-note"), action: dataObject.actions.addNote) {
             noteIcon
         }
     }
@@ -126,6 +127,10 @@ private struct AyahMenuViewList: View {
     }
 
     // MARK: Private
+
+    #if QURAN_SYNC
+    @ScaledMetric private var colorsVerticalPadding = 4.0
+    #endif
 
     /// Each group is one section of the menu, like the sections of a native menu. The rows sit on the popover
     /// background, with one separator between consecutive visible groups and none inside a group.
@@ -151,14 +156,14 @@ private struct AyahMenuViewList: View {
     private func content(of group: MenuGroup) -> some View {
         switch group {
         case .playback:
-            Row(
-                title: lAndroid("play"),
+            AyahMenuRow(
+                title: l("audio.play"),
                 subtitle: .text(dataObject.playSubtitle),
                 action: dataObject.actions.play
             ) {
                 NoorSystemImage.play.image
             }
-            Row(
+            AyahMenuRow(
                 title: l("ayah.menu.repeat"),
                 subtitle: .text(dataObject.repeatSubtitle),
                 action: dataObject.actions.repeatVerses
@@ -170,15 +175,15 @@ private struct AyahMenuViewList: View {
             annotations
 
         case .translation:
-            Row(title: l("menu.translation"), action: dataObject.actions.showTranslation) {
+            AyahMenuRow(title: l("menu.translation"), action: dataObject.actions.showTranslation) {
                 NoorSystemImage.translation.image
             }
 
         case .sharing:
-            Row(title: l("ayah.menu.copy"), action: dataObject.actions.copy) {
+            AyahMenuRow(title: l("ayah.menu.copy"), action: dataObject.actions.copy) {
                 NoorSystemImage.copy.image
             }
-            Row(title: l("ayah.menu.share"), action: dataObject.actions.share) {
+            AyahMenuRow(title: l("ayah.menu.share"), action: dataObject.actions.share) {
                 NoorSystemImage.share.image
             }
         }
@@ -186,13 +191,31 @@ private struct AyahMenuViewList: View {
 
     @ViewBuilder private var annotations: some View {
         #if QURAN_SYNC
-        readingBookmarkRow(dataObject.readingBookmarkState)
-        Row(title: dataObject.bookmarkTitle, action: dataObject.actions.bookmark) {
-            bookmarkIcon
+        NoteCircles(
+            selectedColor: dataObject.selectedHighlightColor,
+            style: .menuRow,
+            tapped: dataObject.actions.highlight,
+            remove: dataObject.isHighlighted ? dataObject.actions.removeHighlight : nil
+        )
+        .padding(.horizontal)
+        .padding(.vertical, colorsVerticalPadding)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(l("ayah.menu.highlight"))
+        AyahMenuReadingBookmarkRow(
+            state: dataObject.readingBookmarkState,
+            toggle: dataObject.actions.toggleReadingBookmark,
+            showAll: dataObject.actions.showReadingBookmarkMenu
+        )
+        AyahMenuRow(title: l("ayah.menu.save-to-collection"), action: dataObject.actions.bookmark) {
+            if dataObject.isInCollection {
+                NoorSystemImage.starFilled.image
+            } else {
+                NoorSystemImage.star.image
+            }
         }
         #else
         if dataObject.state == .noHighlight {
-            Row(
+            AyahMenuRow(
                 title: l("ayah.menu.highlight"),
                 action: {
                     await dataObject.actions.highlight(dataObject.highlightingColor)
@@ -201,7 +224,7 @@ private struct AyahMenuViewList: View {
                 IconCircle(color: dataObject.highlightingColor)
             }
         }
-        Row(
+        AyahMenuRow(
             title: l("ayah.menu.highlight"),
             subtitle: .text(l("ayah.menu.highlight-select-color")),
             action: showHighlights
@@ -219,7 +242,7 @@ private struct AyahMenuViewList: View {
 
         #if !QURAN_SYNC
         if dataObject.state != .noHighlight {
-            Row(
+            AyahMenuRow(
                 title: noteDeleteText,
                 isDestructive: true,
                 action: dataObject.actions.deleteNote
@@ -230,237 +253,13 @@ private struct AyahMenuViewList: View {
         #endif
     }
 
-    #if QURAN_SYNC
-    @ViewBuilder private var bookmarkIcon: some View {
-        switch dataObject.bookmarkState {
-        case .unhighlighted:
-            NoorSystemImage.star.image
-        case .bookmarked:
-            NoorSystemImage.starFilled.image
-        case .partiallyHighlighted:
-            HighlightPaletteIcon()
-        case .highlighted(let color):
-            IconCircle(color: color)
-        }
-    }
-    #endif
-
-    #if QURAN_SYNC
-    @ViewBuilder
-    private func readingBookmarkRow(_ state: AyahMenuUI.ReadingBookmarkState) -> some View {
-        switch state {
-        case .disabled(let message):
-            Row(
-                title: l("ayah.menu.reading-bookmark.title"),
-                subtitle: .text(message),
-                subtitlePlacement: .below,
-                isEnabled: false,
-                action: dataObject.actions.showReadingBookmarkMenu
-            ) {
-                Image(uiImage: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis))
-            }
-        case let .available(bookmark, subtitle, showsNewBadge):
-            Row(
-                title: l("ayah.menu.reading-bookmark.title"),
-                subtitle: .text(subtitle),
-                subtitlePlacement: .below,
-                action: dataObject.actions.showReadingBookmarkMenu,
-                accessory: showsNewBadge
-                    ? NoorTagView(NoorTag(title: l("ayah.menu.reading-bookmark.new"), tone: .accent), style: .filled)
-                    : nil
-            ) {
-                Image(uiImage: ReadingBookmarkIcon.image(
-                    style: bookmark == nil ? .outline : .filled,
-                    badge: .ellipsis
-                ))
-                .foregroundColor(bookmark?.slot.swiftUIColor ?? .label)
-            }
-        }
-    }
-
-    #endif
-
     private var noteIcon: some View {
-        Group {
-            if dataObject.usesSyncedNotesIcon {
-                NoorSystemImage.notes.image
-            } else {
-                NoorSystemImage.notes.image
-                    .foregroundColor(dataObject.highlightingColor.color)
-            }
-        }
-    }
-}
-
-private struct Row<Symbol: View, Accessory: View>: View {
-    enum SubtitlePlacement {
-        case inline
-        case below
-    }
-
-    // MARK: Lifecycle
-
-    init(
-        title: String,
-        subtitle: MultipartText? = nil,
-        subtitlePlacement: SubtitlePlacement = .inline,
-        isEnabled: Bool = true,
-        isDestructive: Bool = false,
-        action: @Sendable @escaping () async -> Void,
-        @ViewBuilder symbol: () -> Symbol
-    ) where Accessory == EmptyView {
-        self.symbol = symbol()
-        accessory = nil
-        self.title = title
-        self.subtitle = subtitle
-        self.subtitlePlacement = subtitlePlacement
-        self.isEnabled = isEnabled
-        self.isDestructive = isDestructive
-        self.action = action
-    }
-
-    init(
-        title: String,
-        subtitle: MultipartText? = nil,
-        subtitlePlacement: SubtitlePlacement = .inline,
-        isEnabled: Bool = true,
-        action: @Sendable @escaping () async -> Void,
-        accessory: Accessory?,
-        @ViewBuilder symbol: () -> Symbol
-    ) {
-        self.symbol = symbol()
-        self.accessory = accessory
-        self.title = title
-        self.subtitle = subtitle
-        self.subtitlePlacement = subtitlePlacement
-        self.isEnabled = isEnabled
-        isDestructive = false
-        self.action = action
-    }
-
-    // MARK: Internal
-
-    let symbol: Symbol
-    let accessory: Accessory?
-    let title: String
-    let subtitle: MultipartText?
-    let subtitlePlacement: SubtitlePlacement
-    let isEnabled: Bool
-    let isDestructive: Bool
-    let action: @Sendable () async -> Void
-    @ScaledMetric var verticalPadding = 12
-
-    var body: some View {
-        AsyncButton(action: action) {
-            Group {
-                if dynamicTypeSize.isAccessibilitySize, #available(iOS 16.0, *) {
-                    // The symbol goes above the text, so the text gets the row's full width and words don't break.
-                    VStack(alignment: .leading) {
-                        coloredSymbol
-                        stacked
-                    }
-                } else {
-                    HStack {
-                        ZStack {
-                            HighlightPaletteIcon()
-                                .hidden()
-                            coloredSymbol
-                        }
-                        content
-                    }
-                }
-            }
-            .padding(.horizontal)
-            .padding(.vertical, verticalPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(BackgroundHighlightingStyle())
-        .disabled(!isEnabled)
-    }
-
-    // MARK: Private
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var coloredSymbol: some View {
-        symbol
-            .foregroundColor(primaryColor)
-    }
-
-    private var primaryColor: Color {
-        if !isEnabled {
-            return .tertiaryLabel
-        }
-        return isDestructive ? .red : .label
-    }
-
-    private var secondaryColor: Color {
-        isEnabled ? .secondaryLabel : .tertiaryLabel
-    }
-
-    /// Where the row doesn't fit on one line, the subtitle and accessory move under the title and the text wraps.
-    @ViewBuilder private var content: some View {
-        if #available(iOS 16.0, *) {
-            ViewThatFits(in: .horizontal) {
-                oneLine
-                stacked
-            }
-        } else {
-            oneLine
-        }
-    }
-
-    private var oneLine: some View {
-        HStack {
-            label
-            if let accessory {
-                Spacer(minLength: 12)
-                accessory
-            }
-        }
-    }
-
-    private var stacked: some View {
-        VStack(alignment: .leading) {
-            titleOverSubtitle(wraps: true)
-            if let accessory {
-                accessory
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    @ViewBuilder private var label: some View {
-        switch subtitlePlacement {
-        case .inline:
-            HStack(spacing: 0) {
-                Text(title)
-                    .foregroundColor(primaryColor)
-                if let subtitle {
-                    Text(" ")
-                    subtitle.view(ofSize: .footnote, allowsWrapping: false)
-                        .foregroundColor(secondaryColor)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                }
-            }
-        case .below:
-            titleOverSubtitle(wraps: false)
-        }
-    }
-
-    private func titleOverSubtitle(wraps: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(title)
-                .foregroundColor(primaryColor)
-            if let subtitle {
-                subtitle.view(ofSize: .footnote, allowsWrapping: wraps)
-                    .foregroundColor(secondaryColor)
-                    .lineLimit(wraps ? nil : 1)
-                    .truncationMode(.tail)
-            }
-        }
+        #if QURAN_SYNC
+        NoorSystemImage.notes.image
+        #else
+        NoorSystemImage.notes.image
+            .foregroundColor(dataObject.highlightingColor.color)
+        #endif
     }
 }
 
@@ -507,6 +306,7 @@ private struct IdealWidthUpToOfferedLayout: Layout {
     }
 }
 
+#if !QURAN_SYNC
 private struct IconCircle: View {
     @ScaledMetric private var minLength = 20.0
 
@@ -516,57 +316,21 @@ private struct IconCircle: View {
         ColoredCircle(color: color.color, selected: false, minLength: minLength)
     }
 }
-
-#if !QURAN_SYNC
-struct NoteCircles: View {
-    // MARK: Internal
-
-    let selectedColor: HighlightColor?
-    let tapped: @Sendable (HighlightColor) async -> Void
-
-    var body: some View {
-        row {
-            ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                AsyncButton(
-                    action: { await tapped(color) },
-                    label: { NoteCircle(color: color.color, selected: color == selectedColor) }
-                )
-                .accessibilityLabel(color.localizedName)
-                .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
-            }
-        }
-        .padding()
-    }
-
-    // MARK: Private
-
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Below accessibility sizes the circles stay on one row, and the popover widens to fit them if the menu was
-    /// narrower. At accessibility sizes one row is wider than the screen, so the circles wrap to the menu's width.
-    @ViewBuilder
-    private func row(@ViewBuilder content: () -> some View) -> some View {
-        if dynamicTypeSize.isAccessibilitySize, #available(iOS 16.0, *) {
-            WrappingHStack(fitContentWidth: true) {
-                content()
-            }
-        } else {
-            HStack(content: content)
-        }
-    }
-}
 #endif
 
 #if QURAN_SYNC
 private let previewActions = AyahMenuUI.Actions(
     play: {},
     repeatVerses: {},
+    highlight: { _ in },
+    removeHighlight: {},
     bookmark: {},
     addNote: {},
     deleteNote: {},
     showTranslation: {},
     copy: {},
     share: {},
+    toggleReadingBookmark: {},
     showReadingBookmarkMenu: {}
 )
 #else
@@ -626,44 +390,29 @@ private let previewActions = AyahMenuUI.Actions(
     .environment(\.sizeCategory, .extraExtraExtraLarge)
 }
 
-#if !QURAN_SYNC
-#Preview("Highlight Colors") {
-    NoteCircles(selectedColor: .blue, tapped: { _ in })
-        .background(.regularMaterial)
-}
-#endif
-
 private func previewDataObject(
     highlightingColor: HighlightColor,
     state: AyahMenuUI.NoteState,
     isTranslationView: Bool
 ) -> AyahMenuUI.DataObject {
     #if QURAN_SYNC
-    let bookmarkState: AyahMenuUI.BookmarkState = switch state {
-    case .noHighlight:
-        .unhighlighted
-    case .highlighted:
-        .partiallyHighlighted
-    case .noted:
-        .highlighted(highlightingColor)
-    }
-    let bookmarkTitle = switch state {
-    case .highlighted:
-        "Save Ayahs..."
-    case .noHighlight, .noted:
-        "Save Ayah..."
-    }
     return AyahMenuUI.DataObject(
-        highlightingColor: highlightingColor,
         state: state,
-        bookmarkTitle: bookmarkTitle,
         notesTitle: "Notes (3)",
-        bookmarkState: bookmarkState,
+        isInCollection: state == .noted,
+        selectedHighlightColor: state == .noted ? highlightingColor : nil,
+        isHighlighted: state != .noHighlight,
         playSubtitle: "To the end of Juz'",
         repeatSubtitle: "selected verses",
         actions: previewActions,
         isTranslationView: isTranslationView,
-        readingBookmarkState: .available(bookmark: nil, subtitle: "Set here", showsNewBadge: true)
+        readingBookmarkState: .available(.init(
+            slot: .teal,
+            title: "Set Reading Bookmark Here",
+            displayName: "Teal",
+            location: .unplaced,
+            showsNewBadge: true
+        ))
     )
     #else
     return AyahMenuUI.DataObject(

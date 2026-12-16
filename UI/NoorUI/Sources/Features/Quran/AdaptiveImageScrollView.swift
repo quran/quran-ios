@@ -36,7 +36,7 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
     #else
     public init(
         decorations: ImageDecorations,
-        ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkSlot]] = [:],
+        ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:],
         image: () -> UIImage?,
         onAyahReadingBookmarkTap: @escaping (AyahNumber, CGPoint) -> Void = { _, _ in },
         onScaleChange: @escaping (WordFrameScale) -> Void,
@@ -87,7 +87,7 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
     @State private var contentWidth: CGFloat = 0
     @Environment(\.layoutDirection) private var layoutDirection
     #if QURAN_SYNC
-    private let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkSlot]]
+    private let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
     @State private var pressedReadingBookmarkAyah: AyahNumber?
     #endif
@@ -180,7 +180,7 @@ private struct IndicatedAyahImagePreview: View {
     var body: some View {
         AdaptiveImageScrollView(
             decorations: decorations,
-            ayahReadingBookmarks: ayah.map { [$0: [.teal, .red]] } ?? [:]
+            ayahReadingBookmarks: ayah.map { [$0: [.init(.teal), .init(.red)]] } ?? [:]
         ) {
             UIImage(contentsOfFile: testResourceURL("images/page604.png").path)
         } onAyahReadingBookmarkTap: { _, _ in tapCount += 1
@@ -188,7 +188,10 @@ private struct IndicatedAyahImagePreview: View {
         } onGlobalFrameChange: { _ in
         } header: {
             QuranPageHeader(quarterName: "Juz 30", suras: Quran.hafsMadani1405.pages[603].suras)
-                .pageReadingBookmarkRibbons(page: Quran.hafsMadani1405.pages[603], slots: [.orange]) { _ in
+                .pageReadingBookmarkRibbons(
+                    page: Quran.hafsMadani1405.pages[603],
+                    bookmarks: [.init(.orange)]
+                ) { _ in
                     ribbonTapCount += 1
                 }
         } footer: {

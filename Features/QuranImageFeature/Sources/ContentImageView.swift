@@ -68,8 +68,8 @@ struct ContentImageView: View {
 private struct ContentImageViewBody: View {
     let decorations: ImageDecorations
     #if QURAN_SYNC
-    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkSlot]] = [:]
-    var pageReadingBookmarks: [ReadingBookmarkSlot] = []
+    var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:]
+    var pageReadingBookmarks: [ReadingBookmarkIndicator] = []
     var onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void = { _, _ in }
     var onPageReadingBookmarkTap: (CGRect) -> Void = { _ in }
     #endif
@@ -121,7 +121,7 @@ private struct ContentImageViewBody: View {
     private var header: some View {
         QuranPageHeader(quarterName: page.localizedQuarterName, suras: page.suras)
         #if QURAN_SYNC
-            .pageReadingBookmarkRibbons(page: page, slots: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
+            .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
         #endif
     }
 }

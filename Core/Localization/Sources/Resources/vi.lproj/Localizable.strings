@@ -1,98 +1,105 @@
-/*
-  Author: https://github.com/techyescountry
- */
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "Đóng";
 "button.delete" = "Xóa";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "Thêm";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+"button.cancel" = "Hủy";
+"button.ok" = "OK";
+"button.remove" = "Xóa";
+"button.retry" = "Thử lại";
+"button.undo" = "Hoàn tác";
+/* VoiceOver label or value while something loads. */
+"accessibility.loading" = "Đang tải…";
+/* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
+"accessibility.toast.action" = "Nút %@";
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "Lỗi";
 "error.message.connection_lost" = "Mất kết nối mạng. Di chuyển đến nới có kết nối ổn định hơn hoặc đợi cho đến khi kết nối ổn định trở lại.";
 "error.message.international_roaming_off" = "Chuyển vùng quốc tế không được phép. Thay đổi cài đặt chuyển vùng quốc tế hoặc bật Wi-Fi.";
 "error.message.not_connected_to_internet" = "Không được kết nối với internet. Bật Wi-Fi hoặc cho phép kết nối dữ liệu di động.";
 "error.message.general" = "Ối! Đã xảy ra sự cố. Vui lòng thử lại.";
 "error.message.no_disk_space" = "Không đủ dung lượng trống để lưu các bản tải xuống.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "Không đủ dung lượng";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "Ứng dụng Quran không thể mở các đánh dấu và ghi chú của bạn vì thiết bị đã hết dung lượng lưu trữ. Hãy giải phóng bớt dung lượng rồi thử lại.";
-
-// MARK: - Quran
-
 "ayah" = "Ayah";
 "surah" = "Surah";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "Kinh Quran";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Trang %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Hizb %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Ayah %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "Trang %1$@–%2$@, Juz' %3$@";
-
-// MARK: - Translation
-
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
+"quran.page.description" = "Trang %1$@, Juz' %2$@";
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
+"quran.juz.name" = "Juz' %1$@";
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
+"quran.sura.title" = "Surah %1$@";
+/* A surah revealed in Makkah, in the Home surah list. */
+"quran.sura.makki" = "Makki";
+/* A surah revealed in Madinah, in the Home surah list. */
+"quran.sura.madani" = "Madani";
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
+"quran.quarter.one-quarter" = "¼";
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
+"quran.quarter.half" = "½";
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
+"quran.quarter.three-quarters" = "¾";
 "translation.text-type.translation" = "Bản dịch";
 "translation.text-type.transliteration" = "Phiên âm";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Đã chọn";
+"translation.downloadedTranslations" = "Đã tải";
+/* Title of the translations screen and its Settings row. */
+"translation.list.title" = "Bản dịch";
 "translation.translator" = "Dịch giả: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
 "translation.text.see-referenced-verse" = "Xem ayah %d.";
 "translation.text.read-more" = "Xem thêm";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Ayah tiếp theo";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Ayah trước";
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "Chú thích #%d";
+"translation.text.verse-reference.toast" = "Đang hiển thị %@";
+"translation.text.verse-reference.back" = "Quay lại";
 "error.translation.text-retrieval" = "Ối! Đã xảy ra sự cố. Chúng tôi không thể truy xuất bản dịch.";
 "error.translation.text-not-available" = "Không có bản dịch nào cho Ayah này.";
-
-// MARK: - Search
-
 "search.recents.title" = "Tìm kiếm gần đây";
 "search.popular.title" = "Thử tìm kiếm với";
 "search.placeholder.text" = "Surah, câu kinh, bản dịch, tafseer và số";
 "search.result.count" = "%@ (%d)";
-
-// MARK: - Settings
-
+/* Search with no results: %@ is the search term. */
+"search.no-results" = "Không kết quả cho \"%@\"";
 "setting.write_review" = "Đánh giá ứng dụng trên Appstore...";
 "setting.contact_us" = "Liên hệ";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "Quyên góp";
 "setting.share_app" = "Chia sẻ ứng dụng...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Chính sách quyền riêng tư";
 "setting.app_version" = "Phiên bản ứng dụng";
-
-// MARK: - Quran Menu
-
+"setting.quran_account.signed_in" = "Đã đăng nhập";
+"setting.quran_account.profile" = "Quản lý tài khoản";
+"setting.quran_account.sign_out" = "Đăng xuất";
+"setting.quran_account.sign_out.confirmation.title" = "Đăng xuất khỏi Quran.com?";
+"setting.quran_account.sign_out.confirmation.message" = "Mọi thứ đã được đồng bộ với Quran.com. Dấu trang, bộ sưu tập và ghi chú của bạn sẽ bị xóa khỏi thiết bị này và được khôi phục khi bạn đăng nhập lại.";
+"setting.quran_account.sync_devices" = "Đồng bộ dấu trang trên mọi thiết bị";
+"setting.quran_account.custom_collections" = "Giữ bộ sưu tập tùy chỉnh được đồng bộ";
+"setting.quran_account.attach_notes" = "Giữ ghi chú ayah được đồng bộ";
 "menu.arabic" = "Ả Rập";
 "menu.translation" = "Bản dịch/Tafseer";
 "menu.select_translation" = "Chọn bản dịch/tafseer";
@@ -114,150 +121,182 @@
 "menu.footnotes" = "Văn bản chú thích";
 "menu.rotate_to_portrait" = "Xoay dọc";
 "menu.rotate_to_landscape" = "Xoay ngang";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "Chủ đề & Cài đặt";
-
-// MARK: - Theme
-
 "theme.light" = "Sáng";
 "theme.dark" = "Tối";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "Theo thiết bị";
 "theme.auto.message" = "Ứng dụng Kinh Quran sẽ tự theo cài đặt giao diện trên iPhone của bạn";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "Giao diện";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Chủ đề";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Giấy";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Nguyên bản";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Yên tĩnh";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Êm dịu";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Tập trung";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "Mặc định";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "Đen & vàng kim";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "Xanh dương";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "Xanh lá";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "Than chì";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "Xanh hải quân & vàng kim";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "Cam";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "Tím";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "Đỏ";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "Xanh mòng két & trắng";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "Màu sắc";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "Biểu tượng";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "Đặc trưng";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "Biểu tượng ứng dụng";
-
-// MARK: - Tabs
-
+"app_icon.default" = "Mặc định";
+"app_icon.section.signature" = "Đặc trưng";
+"app_icon.section.colors" = "Màu sắc";
+"app_icon.section.icons" = "Biểu tượng";
+"app_icon.name.navy_gold" = "Xanh hải quân & vàng kim";
+"app_icon.name.teal_white" = "Xanh mòng két & trắng";
+"app_icon.name.black_gold" = "Đen & vàng kim";
+"app_icon.name.blue" = "Xanh dương";
+"app_icon.name.purple" = "Tím";
+"app_icon.name.red" = "Đỏ";
+"app_icon.name.orange" = "Cam";
+"app_icon.name.green" = "Xanh lá";
+"app_icon.name.graphite" = "Than chì";
 "tab.notes" = "Ghi chú";
-
-// MARK: - Update
-
+"tab.bookmarks" = "Đánh dấu";
+"tab.search" = "Tìm kiếm";
+"tab.settings" = "Cài đặt";
 "update.filesystem.title" = "Nâng cấp cơ sở dữ liệu...";
 "downloading_title" = "Đang tải xuống…";
-
-// MARK: - Reciters
-
 "reciters.title" = "Chọn người xướng đọc để nghe";
 "reciters.recent" = "Gần đây";
 "reciters.downloaded" = "Đã tải";
 "reciters.all" = "Tất cả";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Tất cả (%@)";
-
-// MARK: - Audio
-
 "audio.playing.action.modify" = "Sửa";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Đang phát %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Đang tải âm thanh %@";
-
 "audio.playing-verses.label" = "Câu đang Phát";
 "audio.adjust-end-verse-to-the-end.label" = "Điều chỉnh câu cuối thành kết thúc của";
-
 "audio.select-start-verse" = "Chọn Câu Đầu";
 "audio.select-end-verse" = "Chọn Câu Cuối";
-
-// MARK: - Bookmarks
-
+"audio.reciter" = "Người xướng đọc";
+"audio.playback-ayah-range" = "Phạm vi ayah phát";
+"audio.playback-speed" = "Tốc độ phát";
+"audio.play-up-to" = "Phát đến";
+"audio.play-up-to.quarter" = "¼ Hizb";
+"audio.play-up-to.page" = "Trang";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
+"audio.end-at.custom" = "Tùy chỉnh";
+"audio.end-at.description" = "Chọn một tùy chọn ngoài “Tùy chỉnh” cũng cập nhật cài đặt “Phát đến” của bạn.";
+"audio.streaming.title" = "Phát trực tuyến âm thanh";
+"audio.dim-other-ayahs.title" = "Làm mờ các ayah khác";
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
+"audio.dim-other-ayahs.footer" = "Khi đang phát âm thanh, làm mờ mọi ayah trừ ayah đang được đọc. Áp dụng ngay lập tức.";
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
+"audio.dim-other-ayahs.description" = "Khi đang phát âm thanh, làm mờ mọi ayah trừ ayah đang được đọc.";
+"audio.playback.title" = "Phát âm thanh";
+"audio.playback.footer.page" = "Phát tiếp đến cuối trang hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio.playback.footer.quarter" = "Phát tiếp đến cuối ¼ hizb hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio.playback.footer.hizb" = "Phát tiếp đến cuối hizb hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio.playback.footer.surah" = "Phát tiếp đến cuối surah hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio.playback.footer.juz" = "Phát tiếp đến cuối juz' hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio.playback.footer.quran" = "Phát tiếp đến cuối Kinh Quran. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
+"audio-manager.stream-hint" = "Để phát mà không cần tải xuống, hãy bật “Phát trực tuyến âm thanh” trong “Phát âm thanh”.";
+"audio-manager.title" = "Quản lý Âm thanh";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
+"audio.downloads.size-and-files" = "%1$@ · %2$@";
+"audio.delay.off" = "Tắt";
+"audio.repeat-count" = "Số lần lặp";
+"audio.verse-delay" = "Tạm dừng sau mỗi ayah";
+"audio.verse-delay.description" = "Chọn thời gian tạm dừng sau mỗi ayah. Ở mức 1×, khoảng nghỉ dài gần bằng thời gian phát ayah, giúp bạn có thời gian lặp lại hoặc ghi nhớ trước khi tiếp tục.";
+"audio.repetition-delay" = "Khoảng nghỉ giữa các lần lặp";
+"audio.repetition-delay.description" = "Đặt thời gian tạm dừng trước khi lần lặp tiếp theo bắt đầu.";
+"audio.repetition-delay.1s" = "1 giây";
+"audio.repetition-delay.2s" = "2 giây";
+"audio.repetition-delay.3s" = "3 giây";
+"audio.repetition-delay.5s" = "5 giây";
+"audio.repetition-delay.10s" = "10 giây";
+"audio.play" = "Phát";
+"audio.pause" = "Nghỉ";
+"audio.stop" = "Dừng";
+"audio.range.from" = "Từ";
+"audio.range.to" = "Đến";
+"audio.repeat.each-verse" = "Lần phát từng câu:";
+"audio.repeat.verses-range" = "Lần phát cả bộ câu:";
+/* The repeat count that repeats until playback stops. */
+"audio.repeat.loop" = "lặp";
 "bookmarks.no-data.title" = "Thêm Đánh dấu...";
 "bookmarks.no-data.text" = "Khi bạn đang đọc Kinh Quran, hãy nhấn vào nút Đánh dấu trang để đánh dấu trang hiện tại.";
-
-// MARK: - Notes
-
+"bookmarks.delete-all" = "Xóa tất cả";
+"bookmarks.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả dấu trang không?";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "Đánh dấu trang này";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "Bỏ đánh dấu trang này";
+"bookmarks.collections" = "Bộ sưu tập";
+"bookmarks.collections.add" = "Thêm bộ sưu tập";
+"bookmarks.highlights" = "Tô sáng";
+"bookmarks.collections.favorites" = "Yêu thích";
+"bookmarks.collections.mine" = "Bộ sưu tập của tôi";
+"bookmarks.collections.new" = "Bộ sưu tập mới…";
+"bookmarks.collections.new.placeholder" = "Tên bộ sưu tập";
+"bookmarks.collections.name.empty" = "Tên bộ sưu tập không được để trống.";
+"bookmarks.collections.name.too-long" = "Tên bộ sưu tập không được dài quá %d ký tự.";
+"bookmarks.collections.name.duplicate" = "Đã có bộ sưu tập tên “%@”.";
+"bookmarks.collections.name.reserved" = "“%@” là tên dành riêng.";
+"bookmarks.collections.read-only" = "Không thể đổi tên hoặc xóa bộ sưu tập này.";
+"bookmarks.collections.rename" = "Đổi tên";
+"bookmarks.collections.delete.confirmation.title" = "Xóa bộ sưu tập?";
+"bookmarks.collections.delete.confirmation.message" = "Bộ sưu tập này chứa dấu trang. Bạn có chắc muốn xóa không?";
+"bookmarks.collections.no-data.title" = "Chưa có bộ sưu tập";
+"bookmarks.collections.no-data.text" = "Tạo bộ sưu tập để sắp xếp các ayah theo chủ đề, dua hoặc kế hoạch ghi nhớ.";
+"bookmarks.collections.ayahs.delete-hint" = "Vuốt dấu trang sang trái để xóa.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả các ayah khỏi “%@” không?";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Bạn có chắc muốn xóa tất cả các tô sáng màu “%@” không?";
+"bookmarks.collections.ayahs.open-hint" = "Mở ayah này trong Quran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Mới nhất trước";
+"bookmarks.collections.ayahs.sort.quran-order" = "Thứ tự Quran";
+"bookmarks.collections.ayahs.no-data.title" = "Không có Đánh dấu";
+"bookmarks.collections.ayahs.no-data.text" = "Các ayah bạn đánh dấu khi đọc sẽ xuất hiện ở đây.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "Các ayah bạn tô sáng bằng màu %@ khi đọc sẽ xuất hiện ở đây.";
+"bookmarks.editor.collection.unselected" = "Chưa chọn";
+"bookmarks.editor.collection.mixed" = "Đã chọn một phần";
+"bookmarks.editor.collection.selected" = "Đã chọn";
+"bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz.";
 "notes.sync.no-data.title" = "Chưa có ghi chú";
 "notes.sync.no-data.text" = "Khi đọc, hãy chạm và giữ một ayah, sau đó chạm vào “Thêm Ghi chú” để viết ghi chú đầu tiên.";
-
 "notes.no-data.title" = "Thêm Tô sáng Ayah...";
 "notes.no-data.text" = "Chạm và giữ vào một Ayah. Bạn có thể mở rộng lựa chọn để bao gồm nhiều Ayat, sau đó chạm vào nút Đánh dấu.";
-"notes.verses-count" = "(+%d ayat)";
+"notes.new" = "Ghi chú mới";
 "notes.delete.alert.title" = "Xóa Tô sáng";
 "notes.delete.alert.body" = "Ghi chú liên quan cũng sẽ bị xóa.";
+"notes.delete-note.alert.title" = "Xóa ghi chú";
+"notes.delete-note.alert.body" = "Ghi chú này sẽ bị xóa.";
+"notes.editor.edited" = "Đã chỉnh sửa %@";
+"notes.editor.delete" = "Xóa ghi chú";
+"notes.editor.discard.title" = "Loại bỏ các thay đổi?";
+"notes.editor.discard.confirm" = "Loại bỏ";
+"notes.editor.discard.keep-editing" = "Tiếp tục sửa";
+"notes.editor.note-divider" = "GHI CHÚ CỦA BẠN";
 "notes.icloud.alert.title" = "Đồng bộ iCloud";
 "notes.icloud.alert.body" = "Ứng dụng sử dụng iCloud để đồng bộ hóa dấu trang và ghi chú trên các thiết bị của bạn. Bạn có thể tắt nó từ cài đặt iCloud của thiết bị.";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.placeholder.text" = "Tìm kiếm ghi chú của bạn";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.no-results.title" = "Không có ghi chú nào khớp với \"%@\"";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.search.no-results.text" = "Hãy thử một từ khác từ ghi chú bạn đã lưu hoặc tên sura.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
 "notes.highlights-tip.title" = "Tô sáng giờ nằm trong Đánh dấu";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
 "notes.highlights-tip.text" = "Ghi chú chỉ giữ những gì bạn viết. Các ayah bạn tô sáng nằm trong tab Đánh dấu, theo màu.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
+/* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Hiện tô sáng";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
+/* Notes empty state line when the user has highlights. */
 "notes.no-data.highlights.text" = "Các tô sáng của bạn nằm trong tab Đánh dấu.";
-
-// MARK: - Ayah Menu
-
 "ayah.menu.copy" = "Sao chép";
 "ayah.menu.share" = "Chia sẻ...";
+"ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập...";
 "ayah.menu.play-end-juz" = "đến cuối Juz'";
 "ayah.menu.play-end-surah" = "đến cuối Surah";
 "ayah.menu.play-end-page" = "đến cuối Trang";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-quarter" = "đến cuối ¼ Hizb";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-hizb" = "đến cuối Hizb";
-// Metadata: Translated by AI; human review required.
 "ayah.menu.play-end-quran" = "đến cuối Kinh Quran";
 "ayah.menu.repeat" = "Lặp lại";
 "ayah.menu.selected-verse" = "câu đã chọn";
@@ -266,12 +305,31 @@
 "ayah.menu.highlight-select-color" = "chọn màu";
 "ayah.menu.add-note" = "Thêm Ghi chú";
 "ayah.menu.edit-note" = "Sửa Ghi chú";
+"ayah.menu.notes-count" = "Ghi chú (%d)";
 "ayah.menu.delete-note" = "Xóa Ghi chú";
 "ayah.menu.delete-highlight" = "Xóa Tô sáng";
-
-// MARK: - Reading Selector
-
-// Selector UI
+"ayah.menu.reading-bookmark.title" = "Dấu trang đọc";
+"ayah.menu.reading-bookmark.single-ayah-only" = "Chọn một ayah";
+"ayah.menu.reading-bookmark.saved" = "Dấu trang đọc đã được lưu tại %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "Hãy di chuyển nó khi bạn đọc. Bạn có ba dấu trang, mỗi dấu cho một lần đọc.";
+"ayah.menu.reading-bookmark.moved-to" = "Dấu trang đọc đã được chuyển đến %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "Bạn di chuyển dấu trang đọc thay vì thêm dấu mới. Để giữ các ayah, hãy lưu chúng vào một bộ sưu tập.";
+"ayah.menu.reading-bookmark.removed" = "Dấu trang đọc tại %@ đã được xóa";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "Mới";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "Đỏ";
+"highlight.color.green" = "Xanh lá";
+"highlight.color.blue" = "Xanh dương";
+"highlight.color.yellow" = "Vàng";
+"highlight.color.purple" = "Tím";
+"highlight.color.pink" = "Hồng";
+"highlight.color.teal" = "Xanh mòng két";
+"highlight.color.orange" = "Cam";
+/* Selector UI */
 "reading.selector.selectMushaf.short" = "Chọn";
 "reading.selector.selectMushaf.long" = "Đặt làm Mushaf hiện tại";
 "reading.selector.title" = "Chọn Mushaf";
@@ -283,602 +341,318 @@
 "reading.selector.selection-description" = "Chạm vào Mushaf để biết thêm thông tin.";
 "reading.selector.property.hafs" = "Hafs Mushaf";
 "reading.selector.property.pages.604" = "604 trang";
+"reading.selector.property.pages.610" = "610 trang";
 "reading.selector.property.lines.15" = "15-dòng mỗi trang";
 "reading.selector.property.word-translation.supported" = "Dịch Từng Từ";
 "reading.selector.property.word-translation.not-supported" = "Không có Dịch Từng Từ";
-
-// Hafs 1405
+/* Hafs 1405 */
 "reading.hafs-1405.title" = "Hafs, Madina cổ điển, 1405 AH";
 "reading.hafs-1405.description" = "Hafs cổ điển Mushaf ban hành ở Medina vào năm 1405 Hijri. Ứng dụng đã từng cung cấp phiên bản này trong một thời gian dài.\nTừ Tổ hợp In ấn Kinh Quran của Vua Fahd.";
 "reading.hafs-1405.issue" = "Ban hành năm 1405 Hijri";
-
-// Hafs 1421
+/* Hafs 1421 */
 "reading.hafs-1421.title" = "Hafs, Medina, 1421 AH";
 "reading.hafs-1421.description" = "Hafs Mushaf ban hành ở Medina vào năm 1421 Hijri. Từ Tổ hợp in Kinh Quran King Fahd.";
 "reading.hafs-1421.issue" = "Ban hành năm 1421 Hijri";
-
-// Hafs 1440
+/* Hafs 1440 */
 "reading.hafs-1440.title" = "Hafs, Medina, 1440 AH";
 "reading.hafs-1440.description" = "Hafs Mushaf ban hành ở Medina vào năm 1440 Hijri. Từ Tổ hợp in Kinh Quran King Fahd.";
 "reading.hafs-1440.issue" = "Ban hành năm 1440 Hijri";
-
-// Hafs Tajweed
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "Mushaf Madani (1439)";
+"reading.hafs-1439.description" = "Phông chữ Madani 1439 từ Khu liên hợp In ấn Quran Vua Fahd. Được tối ưu cho màn hình lớn hơn.";
+"reading.hafs-1439.issue" = "Phát hành năm 1439 Hijri";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "Mushaf Madani (1441)";
+"reading.hafs-1441.description" = "Phông chữ Madani 1441 từ Khu liên hợp In ấn Quran Vua Fahd. Được tối ưu cho màn hình lớn hơn.";
+"reading.hafs-1441.issue" = "Phát hành năm 1441 Hijri";
+/* Hafs Tajweed */
 "reading.tajweed.title" = "Hafs, Tajweed";
 "reading.tajweed.description" = "Tajweed hafs Mushaf. Al-Quran Al-Kareem - Phiên bản Dar al-Marefa.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
+/* Hafs IndoPak */
+"reading.indopak.title" = "Ấn Độ–Pakistan – 15 dòng";
+"reading.indopak.description" = "Một Mushaf Hafs theo phong cách Naskh Ấn Độ–Pakistan, được sử dụng rộng rãi khắp Nam Á. Hình ảnh trang được lấy từ Khu liên hợp In ấn Quran Vua Fahd.";
 "diagnostics.title" = "Chuẩn đoán";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.details" = "Các cài đặt này được nhà phát triển ứng dụng sử dụng cụ thể cho mục đích gỡ lỗi và chẩn đoán.";
-
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.share_app_logs" = "Chia sẻ nhật ký ứng dụng";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.enable_debug_logs" = "Kích hoạt ghi nhật ký gỡ lỗi";
-// Metadata: Translated by ChatGPT; human review required.
 "diagnostics.enable_debug_logs.details" = "Cài đặt này sẽ có hiệu lực khi ứng dụng được khởi động lại lần tiếp theo.";
 "diagnostics.enable_debug_logs.always_on" = "Ghi nhật ký gỡ lỗi luôn được bật trong bản dựng này.";
-
-
-// MARK: - What's new
-
 "new.title" = "Có gì mới";
 "new.action" = "Tiếp";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "Ứng dụng Quran giờ mang dấu hiệu chung của một bộ công cụ được xây dựng xoay quanh lời của Allah. Dấu trang, ghi chú và tiến trình của bạn vẫn ở nguyên chỗ cũ.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "Chọn biểu tượng khác";
-// Metadata: Translated by AI; human review required.
+/* New app icon */
 "new.app_icon.title" = "Biểu tượng mới của chúng tôi đã có";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
+"new.app_icon.body" = "Ứng dụng Quran giờ mang dấu hiệu chung của một bộ công cụ được xây dựng xoay quanh lời của Allah. Dấu trang, ghi chú và tiến trình của bạn vẫn ở nguyên chỗ cũ.";
+"new.app_icon.choose_another" = "Chọn biểu tượng khác";
+/* Reading layouts */
 "new.reading_layouts" = "Các Mushaf Madani mới";
-// Metadata: Translated by ChatGPT; human review required.
 "new.reading_layouts.details" = "* Đã thêm Mushaf Madani 1439 và 1441, được tối ưu hóa để hiển thị toàn màn hình.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
+/* Experimental IndoPak */
 "new.experimental_indopak" = "Ấn Độ–Pakistan – 15 dòng";
-// Metadata: Translated by ChatGPT; human review required.
 "new.experimental_indopak.details" = "* Hãy thử bố cục đọc Ấn Độ–Pakistan 15 dòng mới theo phong cách Naskh.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
+/* Audio controls */
 "new.audio_controls" = "Tùy chọn âm thanh nâng cao";
-// Metadata: Translated by ChatGPT; human review required.
 "new.audio_controls.details" = "Tùy chọn âm thanh nâng cao đã được thiết kế lại và bổ sung thêm nhiều điều khiển — cảm ơn @OKKHALIL3.\n* Tốc độ phát từ 0,25× đến 2× — cảm ơn @OKKHALIL3.\n* Số lần lặp từ 1× đến 100×, cùng tùy chọn lặp liên tục — cảm ơn @OKKHALIL3.\n* Khoảng dừng có thể cấu hình giữa các ayah và phạm vi lặp — cảm ơn @abdorizak và @OKKHALIL3.\n* Phát trực tuyến âm thanh mà không cần tải xuống trước — cảm ơn @OKKHALIL3.\n* Bộ chọn ayah ngay trong dòng — cảm ơn @OKKHALIL3.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
+/* Notes */
 "new.notes_updates" = "Tìm kiếm và chỉnh sửa ghi chú";
-// Metadata: Translated by ChatGPT; human review required.
 "new.notes_updates.details" = "* Tìm ghi chú theo nội dung hoặc surah — cảm ơn @abdorizak.\n* Thẻ ghi chú và trình chỉnh sửa ghi chú đã được thiết kế lại.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
+/* Navigation */
 "new.navigation_updates" = "Trang chủ và điều hướng";
-// Metadata: Translated by ChatGPT; human review required.
 "new.navigation_updates.details" = "* Đã thêm các phần juz có thể thu gọn vào danh sách surah và juz trên Trang chủ — cảm ơn @OKKHALIL3.\n* Điều hướng giữa trang và ayah trở nên nhất quán hơn.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
+/* Translation */
 "new.translation_update" = "Cập nhật bản dịch";
-// Metadata: Translated by ChatGPT; human review required.
 "new.translation_update.details" = "* Đã sửa bản dịch tiếng Nga của “mushaf” — cảm ơn @pulatovpro.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "Tắt";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "Phát đến";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ Hizb";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "Tùy chỉnh";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "Chọn một tùy chọn ngoài “Tùy chỉnh” cũng cập nhật cài đặt “Phát đến” của bạn.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.reciter" = "Người xướng đọc";
-"audio.playback-ayah-range" = "Phạm vi ayah phát";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.playback-speed" = "Tốc độ phát";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "Số lần lặp";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "Khoảng nghỉ giữa các lần lặp";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10 giây";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1 giây";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2 giây";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3 giây";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5 giây";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "Đặt thời gian tạm dừng trước khi lần lặp tiếp theo bắt đầu.";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.streaming.title" = "Phát trực tuyến âm thanh";
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.title" = "Làm mờ các ayah khác";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.footer" = "Khi đang phát âm thanh, làm mờ mọi ayah trừ ayah đang được đọc. Áp dụng ngay lập tức.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
-"audio.dim-other-ayahs.description" = "Khi đang phát âm thanh, làm mờ mọi ayah trừ ayah đang được đọc.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.title" = "Phát âm thanh";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.page" = "Phát tiếp đến cuối trang hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quarter" = "Phát tiếp đến cuối ¼ hizb hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.hizb" = "Phát tiếp đến cuối hizb hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.surah" = "Phát tiếp đến cuối surah hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.juz" = "Phát tiếp đến cuối juz' hiện tại. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio.playback.footer.quran" = "Phát tiếp đến cuối Kinh Quran. Khi tắt phát trực tuyến, các câu đó sẽ được tải xuống trước; phát trực tuyến tiết kiệm dung lượng nhưng cần kết nối internet.";
-// Metadata: Translated by AI; human review required.
-"audio-manager.stream-hint" = "Để phát mà không cần tải xuống, hãy bật “Phát trực tuyến âm thanh” trong “Phát âm thanh”.";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
-"audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay" = "Tạm dừng sau mỗi ayah";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.verse-delay.description" = "Chọn thời gian tạm dừng sau mỗi ayah. Ở mức 1×, khoảng nghỉ dài gần bằng thời gian phát ayah, giúp bạn có thời gian lặp lại hoặc ghi nhớ trước khi tiếp tục.";
-
-// Ayah Menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "Ghi chú (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "Dấu trang đọc đã được chuyển đến %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "Mới";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "Bạn di chuyển dấu trang đọc thay vì thêm dấu mới. Để giữ các ayah, hãy lưu chúng vào một bộ sưu tập.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "Dấu trang đọc tại %@ đã được xóa";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "Dấu trang đọc đã được lưu tại %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "Hãy di chuyển nó khi bạn đọc. Bạn có ba dấu trang, mỗi dấu cho một lần đọc.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "Chọn một ayah";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "Dấu trang đọc";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections" = "Bộ sưu tập";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.add" = "Thêm bộ sưu tập";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Bạn có chắc muốn xóa tất cả các tô sáng màu “%@” không?";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả các ayah khỏi “%@” không?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "Vuốt dấu trang sang trái để xóa.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "Các ayah bạn tô sáng bằng màu %@ khi đọc sẽ xuất hiện ở đây.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "Các ayah bạn đánh dấu khi đọc sẽ xuất hiện ở đây.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "Mở ayah này trong Quran.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.highlights" = "Tô sáng";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "Bộ sưu tập này chứa dấu trang. Bạn có chắc muốn xóa không?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "Xóa bộ sưu tập?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.favorites" = "Yêu thích";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.mine" = "Bộ sưu tập của tôi";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.new" = "Bộ sưu tập mới…";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.new.placeholder" = "Tên bộ sưu tập";
-"bookmarks.collections.name.empty" = "Tên bộ sưu tập không được để trống.";
-"bookmarks.collections.name.too-long" = "Tên bộ sưu tập không được dài quá %d ký tự.";
-"bookmarks.collections.name.duplicate" = "Đã có bộ sưu tập tên “%@”.";
-"bookmarks.collections.name.reserved" = "“%@” là tên dành riêng.";
-"bookmarks.collections.read-only" = "Không thể đổi tên hoặc xóa bộ sưu tập này.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "Tạo bộ sưu tập để sắp xếp các ayah theo chủ đề, dua hoặc kế hoạch ghi nhớ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "Chưa có bộ sưu tập";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.rename" = "Đổi tên";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "Xóa tất cả";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả dấu trang không?";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "Đánh dấu trang này";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "Bỏ đánh dấu trang này";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "Đã chọn một phần";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "Đã chọn";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.unselected" = "Chưa chọn";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.error.highlight-unavailable" = "Màu tô sáng vẫn đang tải. Vui lòng thử lại.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
-"bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz. Màu tô sáng cũng ở đây.";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.old-page-bookmarks" = "Dấu trang trang cũ";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
+/* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Được lưu từ các dấu trang theo trang của bạn. Mỗi trang giờ là ayah đầu tiên của trang đó.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
 "bookmarks.old-page-bookmarks-tip.title" = "Các trang bạn đã đánh dấu ở đây";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
 "bookmarks.old-page-bookmarks-tip.text" = "Mỗi trang bạn đánh dấu trong phiên bản %@ giờ là ayah đầu tiên của trang đó, trong Dấu trang trang cũ. Để giữ vị trí khi đọc, hãy dùng dấu trang đọc.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Mở Dấu trang trang cũ";
-
-// Highlight Colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "Xanh dương";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "Xanh lá";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "Cam";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "Hồng";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "Tím";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "Đỏ";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "Xanh mòng két";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "Vàng";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "Ghi chú này sẽ bị xóa.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.title" = "Xóa ghi chú";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.edited" = "Đã chỉnh sửa %@";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.delete" = "Xóa ghi chú";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.editor.note-divider" = "GHI CHÚ CỦA BẠN";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "Ghi chú phải có ít nhất %d ký tự.";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.minimum-length.alert.title" = "Ghi chú quá ngắn";
+"notes.minimum-length.alert.body" = "Ghi chú phải có ít nhất %d ký tự.";
 "notes.maximum-length.alert.title" = "Ghi chú quá dài";
 "notes.maximum-length.alert.body" = "Ghi chú không được dài quá %d ký tự.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "Ghi chú mới";
-
-// Reading Selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "Phông chữ Madani 1439 từ Khu liên hợp In ấn Quran Vua Fahd. Được tối ưu cho màn hình lớn hơn.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "Phát hành năm 1439 Hijri";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "Mushaf Madani (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "Phông chữ Madani 1441 từ Khu liên hợp In ấn Quran Vua Fahd. Được tối ưu cho màn hình lớn hơn.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "Phát hành năm 1441 Hijri";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "Mushaf Madani (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "Một Mushaf Hafs theo phong cách Naskh Ấn Độ–Pakistan, được sử dụng rộng rãi khắp Nam Á. Hình ảnh trang được lấy từ Khu liên hợp In ấn Quran Vua Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "Ấn Độ–Pakistan – 15 dòng";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 trang";
-
-// Quran.com Account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "Giữ ghi chú ayah được đồng bộ";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "Giữ bộ sưu tập tùy chỉnh được đồng bộ";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "Quản lý tài khoản";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "Đã đăng nhập";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "Đăng xuất";
-"setting.quran_account.sign_out.confirmation.title" = "Đăng xuất khỏi Quran.com?";
-"setting.quran_account.sign_out.confirmation.message" = "Mọi thứ đã được đồng bộ với Quran.com. Dấu trang, bộ sưu tập và ghi chú của bạn sẽ bị xóa khỏi thiết bị này và được khôi phục khi bạn đăng nhập lại.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "Đồng bộ dấu trang trên mọi thiết bị";
-
-// Translation Text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "Chú thích #%d";
-"translation.text.verse-reference.toast" = "Đang hiển thị %@";
-"translation.text.verse-reference.back" = "Quay lại";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "câu %@";
 "audio.summary.range" = "đoạn %@";
 "audio.options" = "Tùy chọn âm thanh";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Đọc tiếp";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Dấu trang đọc";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Hiển thị ít hơn";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Dùng một dấu trang cho mỗi lần đọc, như khatmah hoặc học thuộc lòng của bạn.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Giữ vị trí của bạn trong tối đa ba lần đọc";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Gợi ý cho lần đọc đầu tiên của bạn";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Đã lưu tại đây";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Chưa đặt";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "tại %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Chuyển đến đây";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Đặt tại đây";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Tên dấu trang %@";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Mở";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
-"bookmarks.reading.choose.accessibility-label" = "Chọn dấu trang đọc";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "Đặt %@ tại đây";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "Chuyển %@ đến đây";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "Xóa %@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "Đặt dấu trang đọc tại đây";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "Chuyển dấu trang đọc đến đây";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "Xóa dấu trang đọc";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "%1$@ đã được lưu tại %2$@";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "%1$@ đã được chuyển đến %2$@";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%1$@ tại %2$@ đã được xóa";
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Đã mở rộng";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Đã thu gọn";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Thu gọn mục";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Mở rộng mục";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Vừa Đọc (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Đảo ngược thứ tự";
-
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
+"home.suras" = "Surah";
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
+"home.juzs" = "Juz'";
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Tài khoản và đồng bộ";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Đã đồng bộ %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "vừa xong";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Chưa đồng bộ";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Đang đồng bộ…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Không thể đồng bộ";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Sẽ thử lại sau giây lát";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Dấu trang, bộ sưu tập, ghi chú và tiến độ đọc";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "Không có kết nối";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com không chấp nhận đăng nhập của bạn";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com không khả dụng";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com không chấp nhận các thay đổi";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Đã xảy ra lỗi";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Đồng bộ ngay";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Đang đồng bộ";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Thử lại";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Không đồng bộ · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Các mục này ở lại trên thiết bị này cho đến khi bạn sửa chúng. Mọi thứ khác vẫn tiếp tục đồng bộ.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Ghi chú tại %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Bộ sưu tập “%@”";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Dấu trang tại %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Dấu trang đọc “%@”";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Tiến độ đọc";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Ghi chú đã xóa";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Bộ sưu tập đã xóa";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Dấu trang đã xóa";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Quá ngắn đối với Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Quá dài đối với Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com không nhận ra các câu này.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com không nhận ra vị trí này.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com dành riêng tên này cho danh sách của mình.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com không cho phép thay đổi bộ sưu tập này.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com không chấp nhận thay đổi này.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com không chấp nhận ghi chú này.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com không chấp nhận bộ sưu tập này.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com không chấp nhận dấu trang này.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "Đang chờ bộ sưu tập của nó đồng bộ.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "Đang chờ một mục khác đồng bộ.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Đang chờ lần đồng bộ đầu tiên với Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Lần đồng bộ gần đây";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "Chưa có lần đồng bộ nào";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Mỗi lần đồng bộ với Quran.com sẽ hiển thị ở đây.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Đồng bộ ngay";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Thay đổi trên thiết bị này";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Quay lại ứng dụng";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Mỗi %@ phút";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "Khởi động ứng dụng";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Đăng nhập";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "Đã gửi %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "Đã nhận %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "Giữ lại %@";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Tạm dừng gửi";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Đã dừng";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "Đã cập nhật";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Đã đồng bộ";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Mọi thứ khác đã đồng bộ %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Dấu trang, ghi chú và nhiều mục khác · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Dấu trang, ghi chú và nhiều mục khác";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Dấu trang và ghi chú ở lại trên thiết bị này · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Dấu trang và ghi chú ở lại trên thiết bị này";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Xem lại các mục không đồng bộ";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "Hoạt động đồng bộ";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "%@ lần đồng bộ gần nhất trên thiết bị này.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Hiện tất cả %@";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "Xem tất cả hoạt động";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Những thay đổi chưa được đồng bộ với Quran.com sẽ bị mất nếu bạn đăng xuất.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "Nếu bạn đăng xuất, mọi thứ chưa được đồng bộ sẽ bị mất.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Xem lại";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Sửa";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "từ %1$@ đến %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Ayah %1$@ đến %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Đã lưu ghi chú";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Đã tạo bộ sưu tập";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Đăng nhập để xem nó trên Quran.com và mọi thiết bị của bạn.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Đăng nhập";
-// What's New sync reveal chip, before an arrow and "Quran.com": sync is moving from iCloud to Quran.com. Keep "iCloud" in English.
-"new.sync_reveal.chip.from_icloud" = "Chuyển từ iCloud";
-// How VoiceOver reads the What's New sync reveal chip. Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.chip.accessibility" = "Chuyển từ iCloud sang Quran.com";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
+"new.sync_reveal.chip" = "Chuyển từ iCloud sang Quran ID";
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Quran của bạn, luôn kết nối";
-// What's New sync reveal benefit title, after a sync icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Chỗ đang đọc trên mọi thiết bị";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "Dấu trang, ghi chú và tiến độ đọc chuyển từ iCloud sang Quran.com.";
-// What's New sync reveal benefit title, after a book icon: study more on Quran.com without losing the reading place.
-"new.sync_reveal.go_deeper.title" = "Tìm hiểu sâu hơn mà không mất chỗ đang đọc";
-// What's New sync reveal benefit detail under "Go deeper without losing your place": Quran.com opens tafsir, reflections and lessons at the ayah the user stopped on. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "Tafseer, suy ngẫm và bài học trên Quran.com, ngay tại ayah bạn dừng lại.";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+"new.sync_reveal.every_device.subtitle" = "Xem dấu trang, ghi chú và tiến độ đọc trên iPhone, iPad và Quran.com";
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
+"new.sync_reveal.go_deeper.title" = "Từ đọc đến hiểu";
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+"new.sync_reveal.go_deeper.subtitle" = "Mở cùng ayah trên Quran.com để đọc tafseer, suy ngẫm, bài học và nhiều nội dung khác";
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Để sau";
-// What's New sync reveal footnote on iPhone.
-"new.sync_reveal.footnote.iphone" = "Nếu không đăng nhập, dấu trang của bạn chỉ ở trên iPhone này.";
-// What's New sync reveal footnote on iPad.
-"new.sync_reveal.footnote.ipad" = "Nếu không đăng nhập, dấu trang của bạn chỉ ở trên iPad này.";
-// What's New sync reveal footnote on Mac.
-"new.sync_reveal.footnote.mac" = "Nếu không đăng nhập, dấu trang của bạn chỉ ở trên Mac này.";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.iphone" = "Nếu không đăng nhập, thông tin của bạn chỉ ở trên iPhone này";
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.ipad" = "Nếu không đăng nhập, thông tin của bạn chỉ ở trên iPad này";
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.mac" = "Nếu không đăng nhập, thông tin của bạn chỉ ở trên Mac này";
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Đăng nhập bằng Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Mang Quran của bạn theo mọi nơi bạn đến";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Đồng bộ hành trình của bạn trên ứng dụng Kinh Quran, Quran.com và các ứng dụng đã kết nối khác.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "Tài khoản miễn phí từ Quran Foundation, tổ chức phi lợi nhuận đứng sau Quran.com.";
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+"quran_id.footnote" = "Tài khoản miễn phí từ Quran Foundation, tổ chức phi lợi nhuận đứng sau Quran.com";

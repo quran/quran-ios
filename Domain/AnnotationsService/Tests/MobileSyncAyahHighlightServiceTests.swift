@@ -83,6 +83,22 @@ final class MobileSyncAyahHighlightServiceTests: XCTestCase {
         XCTAssertEqual(highlights.keys.map(\.quran), [.hafsIndoPak])
     }
 
+    func test_highlightedAyahsSequence_carriesEachHighlightsLastUpdatedDate() async throws {
+        try await service.setHighlight(.pink, for: [ayah(1)])
+        try await service.setHighlight(.green, for: [ayah(2)])
+        let iterator = database.quranDataService.highlightsSequence().makeAsyncIterator()
+        let stored = try await iterator.next() ?? []
+        var highlightsIterator = service.highlightedAyahsSequence(quran: .hafsMadani1405).makeAsyncIterator()
+
+        let highlights = try await highlightsIterator.next() ?? []
+
+        let storedDates = Dictionary(uniqueKeysWithValues: stored.map { ($0.ayah, $0.lastUpdated) })
+        XCTAssertEqual(Set(highlights), [
+            HighlightedAyah(ayah: ayah(1), color: .pink, lastUpdated: try XCTUnwrap(storedDates[1])),
+            HighlightedAyah(ayah: ayah(2), color: .green, lastUpdated: try XCTUnwrap(storedDates[2])),
+        ])
+    }
+
     private func storedHighlights(
         quran: Quran = .hafsMadani1405,
         where predicate: ([AyahNumber: HighlightColor]) -> Bool

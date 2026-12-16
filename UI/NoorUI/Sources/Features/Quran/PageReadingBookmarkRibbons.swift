@@ -17,12 +17,12 @@ extension View {
     /// Tapping the ribbons calls `onTap` with their frame in global coordinates.
     public func pageReadingBookmarkRibbons(
         page: Page,
-        slots: [ReadingBookmarkSlot],
+        bookmarks: [ReadingBookmarkIndicator],
         onTap: @escaping (CGRect) -> Void
     ) -> some View {
         background {
-            if !slots.isEmpty {
-                PageReadingBookmarkRibbons(page: page, slots: slots, onTap: onTap)
+            if !bookmarks.isEmpty {
+                PageReadingBookmarkRibbons(page: page, bookmarks: bookmarks, onTap: onTap)
             }
         }
     }
@@ -35,10 +35,11 @@ struct PageReadingBookmarkRibbons: View {
     // MARK: Internal
 
     let page: Page
-    let slots: [ReadingBookmarkSlot]
+    let bookmarks: [ReadingBookmarkIndicator]
     let onTap: (CGRect) -> Void
 
     var body: some View {
+        let slots = bookmarks.map(\.slot)
         let lengths = Self.ribbonLengths(count: slots.count, width: width, available: readableInsets.top)
         ZStack(alignment: .top) {
             ForEach(Array(slots.enumerated()), id: \.element) { index, slot in
@@ -75,7 +76,7 @@ struct PageReadingBookmarkRibbons: View {
     }
 
     var accessibilityLabel: String {
-        slots.accessibilityLabel(prefixedBy: page.localizedName)
+        bookmarks.accessibilityLabel(prefixedBy: page.localizedName)
     }
 
     /// Each ribbon's length, front to back. The last one fills `available`, from the screen's top edge
@@ -105,7 +106,7 @@ private struct PageReadingBookmarkRibbonsPreview: View {
     var body: some View {
         VStack(spacing: 0) {
             QuranPageHeader(quarterName: "Juz 1", suras: page.suras)
-                .pageReadingBookmarkRibbons(page: page, slots: slots) { _ in tapCount += 1 }
+                .pageReadingBookmarkRibbons(page: page, bookmarks: slots.map { .init($0) }) { _ in tapCount += 1 }
             Spacer()
             Text("The ribbons hang from the screen's top edge, behind the page header.")
                 .font(.footnote)

@@ -31,5 +31,17 @@ public extension ReadingBookmarkSlot {
     var swiftUIColor: Color {
         Color(color)
     }
+
+    /// The slot's color for a thin outline ribbon on a light bar, where teal and orange fall below 3:1 contrast.
+    var outlineColor: UIColor {
+        let color = color
+        return UIColor { traits in
+            guard traits.userInterfaceStyle != .dark else {
+                return color.resolvedColor(with: traits)
+            }
+            let highContrast = UITraitCollection(traitsFrom: [traits, UITraitCollection(accessibilityContrast: .high)])
+            return color.resolvedColor(with: highContrast)
+        }
+    }
 }
 #endif

@@ -18,6 +18,7 @@ import NotePersistence
 import PageBookmarkPersistence
 import ReadingService
 #if QURAN_SYNC
+import AnnotationsService
 import AuthenticationClient
 import AuthenticationClientFake
 import LegacyDataMigration
@@ -48,6 +49,7 @@ public final class AppDependenciesFake: AppDependencies {
 
     #if QURAN_SYNC
     public let authenticationClient: any AuthenticationClient
+    public let likelyReadingBookmark = LikelyReadingBookmark()
 
     public var legacyDataImportCoordinator: LegacyDataImportCoordinator {
         LegacyDataImportCoordinator(

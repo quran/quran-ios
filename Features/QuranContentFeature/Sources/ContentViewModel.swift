@@ -31,6 +31,8 @@ public protocol ContentListener: AnyObject {
     func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber])
     #if QURAN_SYNC
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect)
+    /// An ayah's number or reading bookmark underline was tapped; its reading becomes the one the reader offers first.
+    func focusReadingBookmark(at ayah: AyahNumber)
     #endif
 }
 
@@ -69,6 +71,7 @@ public final class ContentViewModel: ObservableObject {
         self.deps = deps
         self.input = input
 
+        anchorPage = input.initialPage
         visiblePages = [input.initialPage]
 
         let overlayService = deps.overlayService
@@ -102,8 +105,8 @@ public final class ContentViewModel: ObservableObject {
             // within that emission would be overwritten, so react once the change is stored.
             .receive(on: scheduler)
             .sink { [weak self] oldValue, newValue in
-                if let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
-                    self?.visiblePages = [ayah.page]
+                if let self, let ayah = newValue.verseToScrollTo(comparingTo: oldValue) {
+                    showPages(anchoredAt: ayah.page)
                 }
             }
             .store(in: &cancellables)
@@ -121,6 +124,10 @@ public final class ContentViewModel: ObservableObject {
 
     @Published public var visiblePages: [Page] {
         didSet {
+            // A swipe moves off the anchor; re-anchor at the first visible page.
+            if !visiblePages.contains(anchorPage), let firstPage = visiblePages.first {
+                anchorPage = firstPage
+            }
             visiblePagesUpdated()
         }
     }
@@ -153,7 +160,7 @@ public final class ContentViewModel: ObservableObject {
 
     @PublishedBinding var quranMode: QuranMode
 
-    @PublishedBinding var twoPagesEnabled: Bool
+    @PublishedBinding var twoPagesEnabled: Bool?
     @Published var geometryActions: [PageGeometryActions] = []
     #if QURAN_SYNC
     weak var menuSourceView: UIView?
@@ -163,8 +170,9 @@ public final class ContentViewModel: ObservableObject {
 
     @Published var toast: Toast?
 
-    func pagingStrategy(windowSize: CGSize) -> PagingStrategy {
-        TwoPagesUtils.isEnabled(preference: twoPagesEnabled, windowSize: windowSize) ? .doublePage : .singlePage
+    func pagingStrategy(windowSize: CGSize, isRegularHeight: Bool) -> PagingStrategy {
+        let isEnabled = TwoPagesUtils.isEnabled(preference: twoPagesEnabled, windowSize: windowSize, isRegularHeight: isRegularHeight)
+        return isEnabled ? .doublePage : .singlePage
     }
 
     func onViewLongPressStarted(at point: CGPoint, sourceView: UIView, verse: AyahNumber) {
@@ -215,6 +223,13 @@ public final class ContentViewModel: ObservableObject {
         }
     }
 
+    /// Pagination writes the visible pages only on swipes, so without this the opening page, or the
+    /// pages shown before rotating, would stay the visible pages.
+    func onPagingStrategyChange(_ pagingStrategy: PagingStrategy) {
+        self.pagingStrategy = pagingStrategy
+        showPages(anchoredAt: anchorPage)
+    }
+
     /// Moves to a verse that a footnote refers to and highlights it, with a toast to go back to the footnote's verse.
     func followVerseReference(from verse: AyahNumber, to reference: AyahNumber) {
         logger.info("Following \(reference.nonLocalizedDescription) from a footnote of \(verse.nonLocalizedDescription)")
@@ -234,6 +249,7 @@ public final class ContentViewModel: ObservableObject {
             return
         }
         let point = sourceView.convert(globalPoint, from: nil)
+        listener?.focusReadingBookmark(at: ayah)
         onViewLongPressStarted(at: point, sourceView: sourceView, verse: ayah)
         onViewLongPressEnded()
     }
@@ -255,6 +271,9 @@ public final class ContentViewModel: ObservableObject {
     private let navigationHighlighter: NavigationHighlighter
     /// The layout pages last appeared in; nil until they first appear.
     private var contentLayout: ContentLayout?
+    private var pagingStrategy = PagingStrategy.singlePage
+    /// The page the reader is on, always one of the visible pages. Single pages show it after a spread.
+    private var anchorPage: Page
 
     private var longPressData: LongPressData? {
         didSet {
@@ -272,6 +291,14 @@ public final class ContentViewModel: ObservableObject {
             swap(&start, &end)
         }
         return start.array(to: end)
+    }
+
+    private func showPages(anchoredAt page: Page) {
+        anchorPage = page
+        let pages = pagingStrategy.visiblePages(containing: page, in: deps.quran.pages)
+        if pages != visiblePages {
+            visiblePages = pages
+        }
     }
 
     /// Shows `verse` the way the reader opens at a verse: on its page, scrolled to and highlighted.

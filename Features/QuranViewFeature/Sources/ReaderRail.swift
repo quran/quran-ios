@@ -8,9 +8,6 @@
 import AudioBannerFeature
 import Localization
 import NoorUI
-#if QURAN_SYNC
-import QuranAnnotations
-#endif
 import UIKit
 import UIx
 
@@ -45,11 +42,7 @@ final class ReaderRail {
         self.onPopoverDismiss = onPopoverDismiss
         moreItem = NavigationBarButton.secondary(image: .more, accessibilityLabel: l("button.more"), action: onMore)
         #if QURAN_SYNC
-        bookmarkItem = NavigationBarButton.secondary(
-            customImage: ReadingBookmarkIcon.image(style: .outline, badge: .ellipsis),
-            accessibilityLabel: l("bookmarks.reading.choose.accessibility-label"),
-            action: onBookmark
-        )
+        bookmarkItem = .readingBookmark(tap: onBookmark)
         #else
         bookmarkItem = NavigationBarButton.secondary(image: .bookmarkOutline, accessibilityLabel: l("bookmarks.page.add"), action: onBookmark)
         #endif
@@ -161,8 +154,12 @@ final class ReaderRail {
     }
 
     #if QURAN_SYNC
-    func updateReadingBookmark(_ bookmark: PlacedReadingBookmark?) {
-        bookmarkItem.configureReadingBookmark(bookmark, defaultTintColor: .label)
+    func updateReadingBookmark(
+        _ button: ReaderReadingBookmarkButton,
+        tap: @escaping @MainActor () -> Void,
+        showAll: @escaping @MainActor () -> Void
+    ) {
+        bookmarkItem.configureReadingBookmark(button, tap: tap, showAll: showAll)
     }
     #else
     func updatePageBookmark(isBookmarked: Bool) {

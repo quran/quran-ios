@@ -75,6 +75,8 @@ final class NoteEditorViewModel {
     weak var listener: NoteEditorListener?
     @Published private(set) var reading: Reading
     @Published private(set) var textLengthLimitError: TextLengthLimitError?
+    /// Whether Done is saving, so Cancel waits for it.
+    @Published private(set) var isSaving = false
 
     var minimumNoteBodyLength: Int { Self.minimumNoteBodyLength }
 
@@ -107,13 +109,32 @@ final class NoteEditorViewModel {
         !hasChanges || !hasNoteText || canSubmitNote
     }
 
-    var shouldAutoSaveOnDismiss: Bool {
-        canSubmitNote && hasChanges
+    /// Text differs from the stored note, or a new note has text that isn't just whitespace.
+    /// Legacy notes count a new color too.
+    var hasChanges: Bool {
+        #if QURAN_SYNC
+        return hasTextChanges
+        #else
+        return hasTextChanges || (editableNote?.selectedColor ?? note.color) != note.color
+        #endif
     }
 
-    /// Unsaved text blocks swipe-to-dismiss so the save runs on screen and a rejected save can't lose the text.
+    /// Unsaved changes block swipe-to-dismiss so the swipe asks to discard them, like Cancel.
     var allowsInteractiveDismissal: Bool {
-        canDismissNote && !shouldAutoSaveOnDismiss
+        !hasChanges
+    }
+
+    /// A new synced note is backed out of with Cancel. Legacy notes keep Delete, which also removes the
+    /// highlight that opening the editor added.
+    var canDeleteNote: Bool {
+        #if QURAN_SYNC
+        if case .edit = mode {
+            return true
+        }
+        return false
+        #else
+        return true
+        #endif
     }
 
     func fetchNote() async throws -> EditableNote {
@@ -167,6 +188,8 @@ final class NoteEditorViewModel {
             return false
         }
 
+        isSaving = true
+        defer { isSaving = false }
         do {
             #if QURAN_SYNC
             analytics.logEvent("UpdateNoteVersesNum", value: Set(verses).count.description)
@@ -206,11 +229,28 @@ final class NoteEditorViewModel {
         }
     }
 
+    /// Closes without saving when nothing changed. Returns false when the changes need a discard confirmation.
+    @discardableResult
+    func cancel() -> Bool {
+        logger.info("NoteEditor: cancel tapped")
+        guard !hasChanges else {
+            return false
+        }
+        listener?.dismissNoteEditor()
+        return true
+    }
+
+    /// Closes without saving the edits, leaving the stored note as it was.
+    func discardChangesAndExit() {
+        logger.info("NoteEditor: discard changes")
+        listener?.dismissNoteEditor()
+    }
+
     func forceDelete() async {
         logger.info("NoteEditor: force delete note")
         #if QURAN_SYNC
+        // Delete shows only for a saved note.
         guard case .edit(let note) = mode else {
-            listener?.dismissNoteEditor()
             return
         }
         #endif
@@ -264,12 +304,13 @@ final class NoteEditorViewModel {
         noteText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    private var hasChanges: Bool {
-        #if QURAN_SYNC
+    /// Saving stores the text as typed, so an edited note compares it as is. A note with no text yet
+    /// counts only text that isn't whitespace, which saving wouldn't keep as a note either.
+    private var hasTextChanges: Bool {
+        guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return hasNoteText
+        }
         return noteText != body
-        #else
-        return noteText != body || (editableNote?.selectedColor ?? note.color) != note.color
-        #endif
     }
 
     private var selectedColor: HighlightColor {

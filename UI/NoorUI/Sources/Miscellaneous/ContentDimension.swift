@@ -26,4 +26,7 @@ public enum ContentDimension {
     // MARK: Internal
 
     static let spacing: CGFloat = 8
+
+    /// The page's header and footer sit under the reader's bars, which stop growing at accessibility sizes.
+    static let maximumPageChromeTextSize = DynamicTypeSize.xxxLarge
 }

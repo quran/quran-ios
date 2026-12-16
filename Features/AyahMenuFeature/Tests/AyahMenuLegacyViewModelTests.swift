@@ -63,6 +63,28 @@ final class AyahMenuLegacyViewModelTests: XCTestCase {
         XCTAssertNil(listener.sharedLines)
     }
 
+    func test_copy_logsCopiedVerseCount() async {
+        useArabicQuranMode()
+        let analytics = AnalyticsLibrarySpy()
+        let sut = makeSUT(quranFileURL: QuranResources.quranUthmaniV2Database, analytics: analytics)
+        sut.listener = ListenerSpy()
+
+        await sut.copy()
+
+        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuCopyVersesNum", value: "2")])
+    }
+
+    func test_share_logsSharedVerseCount() async {
+        useArabicQuranMode()
+        let analytics = AnalyticsLibrarySpy()
+        let sut = makeSUT(quranFileURL: QuranResources.quranUthmaniV2Database, analytics: analytics)
+        sut.listener = ListenerSpy()
+
+        await sut.share()
+
+        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuShareVersesNum", value: "2")])
+    }
+
     func test_copy_showsErrorWhenVerseTextIsUnavailable() async {
         let sut = makeSUT()
         let listener = ListenerSpy()
@@ -75,13 +97,23 @@ final class AyahMenuLegacyViewModelTests: XCTestCase {
         XCTAssertFalse(listener.didDismiss)
     }
 
+    /// Shares only the Arabic text, so the test needs no translation databases.
+    private func useArabicQuranMode() {
+        let originalQuranMode = QuranContentStatePreferences.shared.quranMode
+        QuranContentStatePreferences.shared.quranMode = .arabic
+        addTeardownBlock { @MainActor in
+            QuranContentStatePreferences.shared.quranMode = originalQuranMode
+        }
+    }
+
     private func makeSUT(
         persistence: NotePersistence = NotePersistenceSpy(),
         verses: [AyahNumber] = [
             AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: 7)!,
             AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: 1)!,
         ],
-        quranFileURL: URL? = nil
+        quranFileURL: URL? = nil,
+        analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy()
     ) -> AyahMenuViewModel {
         let unavailableDatabase = URL(fileURLWithPath: "/tmp/unavailable-quran-database")
         return AyahMenuViewModel(deps: .init(
@@ -93,6 +125,7 @@ final class AyahMenuLegacyViewModelTests: XCTestCase {
                 quranFileURL: quranFileURL ?? unavailableDatabase
             ),
             notes: [],
+            analytics: analytics,
             noteService: NoteService(persistence: persistence, analytics: AnalyticsLibrarySpy())
         ))
     }

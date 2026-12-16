@@ -57,7 +57,7 @@ struct SyncStatusSummary: Equatable {
     // MARK: Lifecycle
 
     init(_ activity: SyncActivity, style: Style = .screen) {
-        let heldCount = activity.blockingItems.count
+        let heldCount = activity.blockingShownItems.count
         hasHeldItems = heldCount > 0
         let held = heldCount > 0 ? lFormat("sync.held.count", heldCount) : nil
         switch activity.state {

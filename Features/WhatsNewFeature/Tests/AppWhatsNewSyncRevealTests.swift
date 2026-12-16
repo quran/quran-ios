@@ -61,31 +61,9 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         #endif
     }
 
-    func test_updateFrom3_0_1_presentsSyncRevealOnlyInSyncBuilds() async {
-        store.lastSeenVersion = "3.0.1"
-        let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1"))
-
-        let versions = await sut.versionsToPresent(in: syncWhatsNew)
-
-        #if QURAN_SYNC
-        XCTAssertEqual(versions.map(\.version), ["3.1"])
-        #else
-        XCTAssertEqual(versions.map(\.version), [])
-        #endif
-    }
-
     #if QURAN_SYNC
 
     // MARK: Version bumps
-
-    func test_seenSyncReveal_presentsNothing() async {
-        store.lastSeenVersion = "3.1"
-        let sut = makeSUT(launchVersion: .sameVersion(version: "3.1"))
-
-        let versions = await sut.versionsToPresent(in: syncWhatsNew)
-
-        XCTAssertEqual(versions.map(\.version), [])
-    }
 
     func test_bumpedSyncRevealVersion_presentsAgain() async {
         // Each TestFlight build bumps the sync reveal's version in whats-new.plist by hand.
@@ -141,17 +119,6 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         XCTAssertEqual(store.lastSeenVersion, "3.1")
     }
 
-    func test_signedIn_skipsOnlySyncReveal() async {
-        store.lastSeenVersion = "2.6.2"
-        let authenticationClient = AuthenticationClientFake()
-        authenticationClient.authenticationStateValue = .authenticated
-        let sut = makeSUT(authenticationClient: authenticationClient, launchVersion: .update(from: "2.6.8", to: "3.1"))
-
-        let versions = await sut.versionsToPresent(in: syncWhatsNew)
-
-        XCTAssertEqual(versions.map(\.version), ["3.0.1"])
-    }
-
     func test_signedIn_olderRevealKeepsTheSkippedSyncRevealSeen() async throws {
         store.lastSeenVersion = "2.6.2"
         let authenticationClient = AuthenticationClientFake()
@@ -160,6 +127,7 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         let sut = makeSUT(authenticationClient: authenticationClient, launchVersion: .update(from: "2.6.8", to: "3.1"))
 
         let versions = await sut.versionsToPresent(in: syncWhatsNew)
+        XCTAssertEqual(versions.map(\.version), ["3.0.1"])
         sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
         try XCTUnwrap(presenter.presentedController as? AppIconRevealViewController).rootView.onContinue()
 

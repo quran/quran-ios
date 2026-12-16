@@ -1,180 +1,239 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
+  <dict>
     <key>bookmarks.collections.ayahs.count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@bookmarks@</string>
-        <key>bookmarks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 个书签</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@bookmarks@</string>
+      <key>bookmarks</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 个书签</string>
+      </dict>
     </dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
-    <key>bookmarks.editor.title</key>
-    <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@ayahs@</string>
-        <key>ayahs</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>保存经文…</string>
-        </dict>
-    </dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
     <key>notes.editor.words-count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@words@</string>
-        <key>words</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 个词</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@words@</string>
+      <key>words</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 个词</string>
+      </dict>
     </dict>
-    <!-- Additional reading bookmarks hidden by the collapsed section. -->
     <key>bookmarks.reading.more-count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@bookmarks@</string>
-        <key>bookmarks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>另外 %d 个书签</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@bookmarks@</string>
+      <key>bookmarks</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>另外 %li 个书签</string>
+      </dict>
     </dict>
-    <!-- How many items don't sync. -->
     <key>sync.held.count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 项未同步</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 项未同步</string>
+      </dict>
     </dict>
-    <!-- How many bookmarked verses don't sync until the item above them does. -->
     <key>sync.held.waiting.verses</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@verses@</string>
-        <key>verses</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 节经文正在等待</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@verses@</string>
+      <key>verses</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 节经文正在等待</string>
+      </dict>
     </dict>
-    <!-- How many items don't sync until the item above them does. -->
     <key>sync.held.waiting.items</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 项正在等待</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 项正在等待</string>
+      </dict>
     </dict>
-    <!-- How many times a failed sync tried, counting retries. -->
     <key>sync.run.attempts</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@attempts@</string>
-        <key>attempts</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 次尝试</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@attempts@</string>
+      <key>attempts</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 次尝试</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many changes the next sync would send, which signing out loses. -->
     <key>sync.sign-out.pending</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 项更改仍在等待同步到 Quran.com。</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 项更改仍在等待同步到 Quran.com。</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many items don't sync until the user fixes them, which signing out loses. -->
     <key>sync.sign-out.held</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%d 项内容需要你修复后才能同步。</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 项内容需要你修复后才能同步。</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many items don't sync until the user fixes them (held), and how many more wait on those. -->
     <key>sync.sign-out.held-waiting</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%1$#@held@，另有 %2$#@waiting@</string>
-        <key>held</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%1$d 项内容需要你修复后才能同步</string>
-        </dict>
-        <key>waiting</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>other</key>
-            <string>%2$d 项需等到那时才能同步。</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%1$#@held@，另有 %2$#@waiting@</string>
+      <key>held</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%1$d 项内容需要你修复后才能同步</string>
+      </dict>
+      <key>waiting</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%2$d 项需等到那时才能同步。</string>
+      </dict>
     </dict>
-</dict>
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@surahs@</string>
+      <key>surahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>已下载 %1$d 个苏拉</string>
+      </dict>
+    </dict>
+    <key>quran.ayahs.count</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@ayahs@</string>
+      <key>ayahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>%li 节</string>
+      </dict>
+    </dict>
+    <key>notes.verses-count</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@ayahs@</string>
+      <key>ayahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>（+%li 节经文）</string>
+      </dict>
+    </dict>
+    <key>sync.run.sent</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@changes@</string>
+      <key>changes</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>已发送 %li</string>
+      </dict>
+    </dict>
+    <key>sync.run.received</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@changes@</string>
+      <key>changes</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>已接收 %li</string>
+      </dict>
+    </dict>
+    <key>sync.run.held</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>other</key>
+        <string>已暂留 %li</string>
+      </dict>
+    </dict>
+  </dict>
 </plist>

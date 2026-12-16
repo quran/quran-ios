@@ -63,6 +63,7 @@ final class SyncActivityViewModelTests: XCTestCase {
     private func makeSUT() -> SyncActivityViewModel {
         SyncActivityViewModel(
             quranDataService: database.quranDataService,
+            showsEveryHeldItem: false,
             editor: SyncActivityBuilder(container: AppDependenciesFake()).heldItemEditor(navigationController: nil)
         )
     }

@@ -1,8 +1,10 @@
 #if QURAN_SYNC
 import AnnotationsService
 import Combine
+import FeaturesSupport
 import Localization
 import MobileSyncTestSupport
+import NoorUI
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -107,7 +109,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let storedBookmark = try await storedBookmark(in: .orange)
 
         XCTAssertEqual(storedBookmark?.placement, .ayah(selectedAyah))
-        XCTAssertNil(toast?.action)
+        XCTAssertNotNil(toast?.action, "Setting offers an undo that clears the slot")
     }
 
     func test_selectSlotPlacedElsewhere_movesOnlyThatSlot() async throws {
@@ -140,6 +142,17 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertNotNil(storedBookmark)
         XCTAssertEqual(storedBookmark?.placement, .unplaced)
         XCTAssertNotNil(toast?.action)
+    }
+
+    func test_selectSlot_makesItTheLikelyReading() async {
+        let likely = LikelyReadingBookmark()
+        let sut = makeSUT(target: .ayah(ayah(2)), likely: likely)
+        let startTask = await start(sut)
+        defer { startTask.cancel() }
+
+        _ = await sut.select(.red)
+
+        XCTAssertEqual(likely.slot(among: []), .red)
     }
 
     func test_firstSave_explainsSavingOnce() async throws {
@@ -270,46 +283,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         observation.cancel()
     }
 
-    func test_pageTarget_usesFirstVisiblePage() async throws {
-        let firstPage = Quran.hafsMadani1405.pages[40]
-        let secondPage = Quran.hafsMadani1405.pages[41]
-        let sut = makeSUT(target: .pages(firstPage, [secondPage, firstPage]))
-        let startTask = await start(sut)
-        defer { startTask.cancel() }
-
-        _ = await sut.select(.orange)
-        let storedBookmark = try await storedBookmark(in: .orange)
-
-        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
-    }
-
-    func test_selectUnsetSlotAtPageTarget_toastNamesPageWithItsFirstSura() async {
-        let page = Quran.hafsMadani1405.pages[199]
-        let sut = makeSUT(target: .pages(page, [page]))
-        let startTask = await start(sut)
-        defer { startTask.cancel() }
-
-        let toast = await sut.select(.orange)
-
-        XCTAssertEqual(
-            toast?.message.accessibilityText,
-            lFormat("ayah.menu.reading-bookmark.saved", "At-Tawbah, Page 200")
-        )
-    }
-
-    func test_pageTarget_exposesBookmarkOnCurrentPage() async throws {
-        let page = Quran.hafsMadani1405.pages[40]
-        try await service.addReadingBookmark(at: .page(page), slot: .teal)
-        let sut = makeSUT(target: .pages(page, [page]))
-        let startTask = await start(sut)
-        defer { startTask.cancel() }
-
-        let current = sut.items.first { $0.slot == .teal }
-        XCTAssertEqual(current?.placement, .page(page))
-        XCTAssertEqual(sut.target.placement, .page(page))
-    }
-
-    func test_clearedPin_isUnplacedAndDoesNotOfferMoveUndo() async throws {
+    func test_clearedPin_isUnplacedAndSettingItIsNotAMove() async throws {
         try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
         try await service.clearReadingBookmark(in: .teal)
         let sut = makeSUT(target: .ayah(ayah(2)))
@@ -321,8 +295,11 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.teal)
         let stored = try await storedBookmark(in: .teal)
         XCTAssertEqual(stored?.placement, .ayah(ayah(2)))
-        XCTAssertNotNil(toast)
-        XCTAssertNil(toast?.action)
+        XCTAssertEqual(
+            toast?.message.accessibilityText,
+            MultipartText.localizedFormat("bookmarks.reading.named.saved", .text(l("highlight.color.teal")), "\(ayah: ayah(2))")
+                .accessibilityText
+        )
     }
 
     func test_beginEditing_clearsDraftsWithoutCopyingSavedNames() async throws {
@@ -515,30 +492,19 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         ReadingBookmarkExplanationPreferences.shared.hasExplainedMove = false
     }
 
-    private func makeSUT(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
-        ReadingBookmarkMenuViewModel(service: service, target: target)
+    private func makeSUT(
+        target: ReadingBookmarkMenuViewModel.Target,
+        likely: LikelyReadingBookmark = LikelyReadingBookmark()
+    ) -> ReadingBookmarkMenuViewModel {
+        ReadingBookmarkMenuViewModel(service: service, actions: ReadingBookmarkActions(service: service, likely: likely), target: target)
     }
 
     private func start(_ sut: ReadingBookmarkMenuViewModel) async -> Task<Void, Never> {
-        let observed = expectation(description: "Loads reading bookmarks")
-        var didFulfill = false
-        let observation = sut.objectWillChange.receive(on: RunLoop.main).sink {
-            guard !didFulfill, !sut.items.isEmpty, !sut.isMutating else {
-                return
-            }
-            didFulfill = true
-            observed.fulfill()
-        }
-        let task = Task { await sut.start() }
-
-        await fulfillment(of: [observed], timeout: 2)
-        observation.cancel()
-        return task
+        await startMenu(sut)
     }
 
     private func storedBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark? {
-        var iterator = service.readingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next()?.first { $0.slot == slot }
+        try await storedReadingBookmark(in: slot, service: service)
     }
 
     private func bookmarkExpectation(

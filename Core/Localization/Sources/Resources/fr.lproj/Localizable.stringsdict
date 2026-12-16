@@ -1,204 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
+  <dict>
     <key>bookmarks.collections.ayahs.count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@bookmarks@</string>
-        <key>bookmarks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d signet</string>
-            <key>other</key>
-            <string>%d signets</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@bookmarks@</string>
+      <key>bookmarks</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li signet</string>
+        <key>other</key>
+        <string>%li signets</string>
+      </dict>
     </dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
-    <key>bookmarks.editor.title</key>
-    <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@ayahs@</string>
-        <key>ayahs</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>Enregistrer l’ayah...</string>
-            <key>other</key>
-            <string>Enregistrer les ayahs...</string>
-        </dict>
-    </dict>
-    <!-- Metadata: Translated by ChatGPT; human review required. -->
     <key>notes.editor.words-count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@words@</string>
-        <key>words</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d mot</string>
-            <key>other</key>
-            <string>%d mots</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@words@</string>
+      <key>words</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li mot</string>
+        <key>other</key>
+        <string>%li mots</string>
+      </dict>
     </dict>
-    <!-- Additional reading bookmarks hidden by the collapsed section. -->
     <key>bookmarks.reading.more-count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@bookmarks@</string>
-        <key>bookmarks</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d marque-page supplémentaire</string>
-            <key>other</key>
-            <string>%d marque-pages supplémentaires</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@bookmarks@</string>
+      <key>bookmarks</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li marque-page supplémentaire</string>
+        <key>other</key>
+        <string>%li marque-pages supplémentaires</string>
+      </dict>
     </dict>
-    <!-- How many items don't sync. -->
     <key>sync.held.count</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d élément n’est pas synchronisé</string>
-            <key>other</key>
-            <string>%d éléments ne sont pas synchronisés</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li élément n’est pas synchronisé</string>
+        <key>other</key>
+        <string>%li éléments ne sont pas synchronisés</string>
+      </dict>
     </dict>
-    <!-- How many bookmarked verses don't sync until the item above them does. -->
     <key>sync.held.waiting.verses</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@verses@</string>
-        <key>verses</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d ayah en attente</string>
-            <key>other</key>
-            <string>%d ayahs en attente</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@verses@</string>
+      <key>verses</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li ayah en attente</string>
+        <key>other</key>
+        <string>%li ayahs en attente</string>
+      </dict>
     </dict>
-    <!-- How many items don't sync until the item above them does. -->
     <key>sync.held.waiting.items</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d élément en attente</string>
-            <key>other</key>
-            <string>%d éléments en attente</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li élément en attente</string>
+        <key>other</key>
+        <string>%li éléments en attente</string>
+      </dict>
     </dict>
-    <!-- How many times a failed sync tried, counting retries. -->
     <key>sync.run.attempts</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@attempts@</string>
-        <key>attempts</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d tentative</string>
-            <key>other</key>
-            <string>%d tentatives</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@attempts@</string>
+      <key>attempts</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li tentative</string>
+        <key>other</key>
+        <string>%li tentatives</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many changes the next sync would send, which signing out loses. -->
     <key>sync.sign-out.pending</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d modification attend encore d’être synchronisée avec Quran.com.</string>
-            <key>other</key>
-            <string>%d modifications attendent encore d’être synchronisées avec Quran.com.</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li modification attend encore d’être synchronisée avec Quran.com.</string>
+        <key>other</key>
+        <string>%li modifications attendent encore d’être synchronisées avec Quran.com.</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many items don't sync until the user fixes them, which signing out loses. -->
     <key>sync.sign-out.held</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%#@items@</string>
-        <key>items</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%d élément ne peut pas être synchronisé tant que vous ne l’avez pas corrigé.</string>
-            <key>other</key>
-            <string>%d éléments ne peuvent pas être synchronisés tant que vous ne les avez pas corrigés.</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li élément ne peut pas être synchronisé tant que vous ne l’avez pas corrigé.</string>
+        <key>other</key>
+        <string>%li éléments ne peuvent pas être synchronisés tant que vous ne les avez pas corrigés.</string>
+      </dict>
     </dict>
-    <!-- Sign-out warning: how many items don't sync until the user fixes them (held), and how many more wait on those. -->
     <key>sync.sign-out.held-waiting</key>
     <dict>
-        <key>NSStringLocalizedFormatKey</key>
-        <string>%1$#@held@, et %2$#@waiting@</string>
-        <key>held</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%1$d élément ne peut pas être synchronisé tant que vous ne l’avez pas corrigé</string>
-            <key>other</key>
-            <string>%1$d éléments ne peuvent pas être synchronisés tant que vous ne les avez pas corrigés</string>
-        </dict>
-        <key>waiting</key>
-        <dict>
-            <key>NSStringFormatSpecTypeKey</key>
-            <string>NSStringPluralRuleType</string>
-            <key>NSStringFormatValueTypeKey</key>
-            <string>d</string>
-            <key>one</key>
-            <string>%2$d autre attendra jusque-là.</string>
-            <key>other</key>
-            <string>%2$d autres attendront jusque-là.</string>
-        </dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%1$#@held@, et %2$#@waiting@</string>
+      <key>held</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%1$d élément ne peut pas être synchronisé tant que vous ne l’avez pas corrigé</string>
+        <key>other</key>
+        <string>%1$d éléments ne peuvent pas être synchronisés tant que vous ne les avez pas corrigés</string>
+      </dict>
+      <key>waiting</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%2$d autre attendra jusque-là.</string>
+        <key>other</key>
+        <string>%2$d autres attendront jusque-là.</string>
+      </dict>
     </dict>
-</dict>
+    <key>audio-manager.surahs-downloaded</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@surahs@</string>
+      <key>surahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>1 sourate téléchargée</string>
+        <key>other</key>
+        <string>%1$d sourates téléchargées</string>
+      </dict>
+    </dict>
+    <key>quran.ayahs.count</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@ayahs@</string>
+      <key>ayahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li Aya</string>
+        <key>other</key>
+        <string>%li Ayāt</string>
+      </dict>
+    </dict>
+    <key>notes.verses-count</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@ayahs@</string>
+      <key>ayahs</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>(+%li verset)</string>
+        <key>other</key>
+        <string>(+%li versets)</string>
+      </dict>
+    </dict>
+    <key>sync.run.sent</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@changes@</string>
+      <key>changes</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li envoyé</string>
+        <key>other</key>
+        <string>%li envoyés</string>
+      </dict>
+    </dict>
+    <key>sync.run.received</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@changes@</string>
+      <key>changes</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li reçu</string>
+        <key>other</key>
+        <string>%li reçus</string>
+      </dict>
+    </dict>
+    <key>sync.run.held</key>
+    <dict>
+      <key>NSStringLocalizedFormatKey</key>
+      <string>%#@items@</string>
+      <key>items</key>
+      <dict>
+        <key>NSStringFormatSpecTypeKey</key>
+        <string>NSStringPluralRuleType</string>
+        <key>NSStringFormatValueTypeKey</key>
+        <string>li</string>
+        <key>one</key>
+        <string>%li retenu</string>
+        <key>other</key>
+        <string>%li retenus</string>
+      </dict>
+    </dict>
+  </dict>
 </plist>

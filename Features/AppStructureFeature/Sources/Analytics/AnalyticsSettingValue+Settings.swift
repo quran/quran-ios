@@ -66,6 +66,10 @@ extension AnalyticsSettingValue {
         }
     }
 
+    static func twoPages(_ preference: Bool?) -> String {
+        preference.map(onOff) ?? "auto"
+    }
+
     static func quranMode(_ mode: QuranMode) -> String {
         switch mode {
         case .arabic: "arabic"

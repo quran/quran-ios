@@ -24,7 +24,6 @@ enum NightfallPalette {
     static let tileMiddle = color(0x000C52)
     static let tileBottom = color(0x00153F)
     static let continueText = color(0x000A3D)
-    static let footnote = Color.white.opacity(0.62)
 
     // MARK: Private
 
@@ -59,49 +58,6 @@ struct NightfallPrimaryButton: View {
 
     /// The design height; the button grows beyond it with its text.
     private let minHeight: CGFloat = 52
-}
-
-/// Faint stars scattered over the night sky, placed relative to the screen so they spread on any size.
-struct NightfallStars: View {
-    // MARK: Internal
-
-    var body: some View {
-        GeometryReader { geometry in
-            ForEach(Self.stars.indices, id: \.self) { index in
-                let star = Self.stars[index]
-                Circle()
-                    .fill(Color.white.opacity(star.opacity))
-                    .frame(width: star.diameter, height: star.diameter)
-                    .position(x: star.x * geometry.size.width, y: star.y * geometry.size.height)
-            }
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-
-    // MARK: Private
-
-    private struct Star {
-        /// Where the star sits, as fractions of the width and height.
-        let x: CGFloat
-        let y: CGFloat
-        let diameter: CGFloat
-        let opacity: Double
-    }
-
-    private static let stars = [
-        Star(x: 0.10, y: 0.14, diameter: 2, opacity: 0.5),
-        Star(x: 0.82, y: 0.11, diameter: 2, opacity: 0.4),
-        Star(x: 0.54, y: 0.18, diameter: 1.5, opacity: 0.6),
-        Star(x: 0.23, y: 0.36, diameter: 1.5, opacity: 0.35),
-        Star(x: 0.90, y: 0.31, diameter: 2, opacity: 0.45),
-        Star(x: 0.06, y: 0.50, diameter: 1.5, opacity: 0.4),
-        Star(x: 0.94, y: 0.56, diameter: 1.5, opacity: 0.5),
-        Star(x: 0.36, y: 0.08, diameter: 1.5, opacity: 0.5),
-        Star(x: 0.69, y: 0.45, diameter: 1.5, opacity: 0.3),
-        Star(x: 0.15, y: 0.78, diameter: 1.5, opacity: 0.3),
-        Star(x: 0.86, y: 0.84, diameter: 2, opacity: 0.35),
-    ]
 }
 
 extension View {

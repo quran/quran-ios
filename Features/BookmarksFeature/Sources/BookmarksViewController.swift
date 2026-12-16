@@ -42,7 +42,7 @@ final class BookmarksViewController: UIHostingController<BookmarksView> {
     }
 
     private func initialize() {
-        title = lAndroid("menu_bookmarks")
+        title = l("tab.bookmarks")
         editController = NavigationEditModeController(
             navigationItem: navigationItem,
             reload: viewModel.objectWillChange.eraseToAnyPublisher(),

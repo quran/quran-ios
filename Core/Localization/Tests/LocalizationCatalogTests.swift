@@ -41,16 +41,53 @@ final class LocalizationCatalogTests: XCTestCase {
         }
     }
 
-    func testRequiredAndroidStringsExistInEveryLocalization() throws {
-        let requiredAndroidKeys = try requiredAndroidKeys()
+    func testLocalizableStringsdictPluralFormsMatchEnglishPlaceholders() throws {
+        let english = try stringsdict(for: "en")
+
+        for localization in supportedLocalizations where localization != "en" {
+            for (key, value) in try stringsdict(for: localization) {
+                let localizedEntry = try XCTUnwrap(value as? [String: Any], "\(localization) \(key)")
+                let englishEntry = try XCTUnwrap(english[key] as? [String: Any], "en \(key)")
+                for (variable, rules) in localizedEntry where variable != "NSStringLocalizedFormatKey" {
+                    let localizedRules = try XCTUnwrap(rules as? [String: String], "\(localization) \(key) \(variable)")
+                    let englishRules = try XCTUnwrap(
+                        englishEntry[variable] as? [String: String],
+                        "\(localization) \(key) has a plural variable English lacks: \(variable)."
+                    )
+                    let englishTokens = formatTokens(in: englishRules["other", default: ""])
+                    for (category, form) in localizedRules where !category.hasPrefix("NSString") {
+                        XCTAssertFalse(form.isEmpty, "\(localization) \(key) \(variable) \(category) is empty")
+                        let tokens = formatTokens(in: form)
+                        // Other forms may spell out the number, such as "One verse", but never add a placeholder.
+                        if category == "other" {
+                            XCTAssertEqual(tokens, englishTokens, "\(localization) \(key) \(variable) other: \(form)")
+                        } else {
+                            XCTAssertTrue(
+                                Set(tokens).isSubset(of: englishTokens),
+                                "\(localization) \(key) \(variable) \(category): \(form)"
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    func testLocalizableStringsdictPluralsHaveEveryVariableAndOtherForm() throws {
+        // iOS falls back to "other" for a count whose form is missing, so without it some counts show the wrong text.
+        let variableExpression = try NSRegularExpression(pattern: #"%(?:\d+\$)?#@(\w+)@"#)
         for localization in supportedLocalizations {
-            let availableKeys = Set(try strings(named: "Android", for: localization).keys)
-                .union(try stringsdict(named: "Android", for: localization).keys)
-            let missingKeys = requiredAndroidKeys.subtracting(availableKeys)
-            XCTAssertTrue(
-                missingKeys.isEmpty,
-                "\(localization) is missing used Android strings: \(missingKeys.sorted())."
-            )
+            for (key, value) in try stringsdict(for: localization) {
+                let entry = try XCTUnwrap(value as? [String: Any], "\(localization) \(key)")
+                let format = try XCTUnwrap(entry["NSStringLocalizedFormatKey"] as? String, "\(localization) \(key)")
+                let variables = variableExpression.matches(in: format, range: NSRange(format.startIndex..., in: format))
+                    .compactMap { Range($0.range(at: 1), in: format).map { String(format[$0]) } }
+                XCTAssertFalse(variables.isEmpty, "\(localization) \(key) names no plural variable: \(format)")
+                for variable in variables {
+                    let rules = try XCTUnwrap(entry[variable] as? [String: String], "\(localization) \(key) lacks \(variable)")
+                    XCTAssertFalse(rules["other", default: ""].isEmpty, "\(localization) \(key) \(variable) has no other form")
+                }
+            }
         }
     }
 
@@ -73,18 +110,6 @@ final class LocalizationCatalogTests: XCTestCase {
                     localized[key, default: ""].contains(referenceComma),
                     "\(localization) \(key) is missing \(referenceComma)"
                 )
-            }
-        }
-    }
-
-    func testAyahNumberFollowsAndroidExceptChineseWordOrder() throws {
-        for localization in supportedLocalizations {
-            let ayahNumber = try strings(for: localization)["quran.ayah.number", default: ""]
-            let android = try strings(named: "Android", for: localization)["quran_ayah", default: ""]
-            if localization == "zh" {
-                XCTAssertEqual(ayahNumber, "第%1$d节")
-            } else {
-                XCTAssertEqual(ayahNumber, android, "\(localization) quran.ayah.number differs from Android's quran_ayah")
             }
         }
     }
@@ -112,6 +137,8 @@ final class LocalizationCatalogTests: XCTestCase {
     }
 
     func testChineseUsesFullWidthColonsAndParentheses() throws {
+        // Chinese wraps the ayah number in 第…节.
+        XCTAssertEqual(try strings(for: "zh")["quran.ayah.number"], "第%1$d节")
         // A colon between two numbers, such as an ayah coordinate "%d:%d", stays half-width.
         let numericColon = try NSRegularExpression(pattern: #"(\d|%(\d+\$)?[@d]):(?=\d|%)"#)
         for (key, value) in try strings(for: "zh") {
@@ -201,45 +228,36 @@ final class LocalizationCatalogTests: XCTestCase {
         return try XCTUnwrap(propertyList as? [String: Value])
     }
 
-    private func requiredAndroidKeys() throws -> Set<String> {
-        let configurationURL = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appendingPathComponent("Generator/AndroidImport.json")
-        let data = try Data(contentsOf: configurationURL)
-        return try JSONDecoder()
-            .decode(AndroidImportConfiguration.self, from: data)
-            .requiredKeys
-    }
-
     private func formatTokens(in value: String) -> [String] {
-        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?([@d])"#)
+        // Any conversion, so a translation can't add one English lacks.
+        let formatExpression = try! NSRegularExpression(pattern: #"%(?:(\d+)\$)?((?:hh|h|ll|l|q|z|t|j)?[A-Za-z@])"#)
         let readerExpression = try! NSRegularExpression(pattern: #"%%Readers:[^%]+%%"#)
         let range = NSRange(value.startIndex..., in: value)
+        let readerTokens = readerExpression.matches(in: value, range: range).compactMap { match in
+            Range(match.range, in: value).map { String(value[$0]) }
+        }
+        let text = readerExpression.stringByReplacingMatches(in: value, range: range, withTemplate: "")
+            .replacingOccurrences(of: "%%", with: "")
 
         // Number bare placeholders in order, so "%@ - %@" matches "%2$@ - %1$@",
         // but a dropped or repeated positional placeholder doesn't.
         var bareIndex = 0
-        let formatTokens = formatExpression.matches(in: value, range: range).compactMap { match -> String? in
-            guard let typeRange = Range(match.range(at: 2), in: value) else {
-                return nil
+        let formatTokens = formatExpression.matches(in: text, range: NSRange(text.startIndex..., in: text))
+            .compactMap { match -> String? in
+                guard let typeRange = Range(match.range(at: 2), in: text) else {
+                    return nil
+                }
+                let index: String
+                if let indexRange = Range(match.range(at: 1), in: text) {
+                    index = String(text[indexRange])
+                } else {
+                    bareIndex += 1
+                    index = String(bareIndex)
+                }
+                // %d, %i, %ld and %li all take an Int. Lokalise writes stringsdict counts as %li.
+                let type = ["d", "i", "ld", "li"].contains(text[typeRange]) ? "d" : String(text[typeRange])
+                return "%\(index)$\(type)"
             }
-            let index: String
-            if let indexRange = Range(match.range(at: 1), in: value) {
-                index = String(value[indexRange])
-            } else {
-                bareIndex += 1
-                index = String(bareIndex)
-            }
-            return "%\(index)$\(value[typeRange])"
-        }
-        let readerTokens = readerExpression.matches(in: value, range: range).compactMap { match in
-            Range(match.range, in: value).map { String(value[$0]) }
-        }
         return (formatTokens + readerTokens).sorted()
     }
-}
-
-private struct AndroidImportConfiguration: Decodable {
-    let requiredKeys: Set<String>
 }

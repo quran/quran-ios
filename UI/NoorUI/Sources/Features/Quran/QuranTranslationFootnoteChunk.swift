@@ -38,7 +38,7 @@ public struct QuranTranslationFootnoteChunk: View {
         Text(string)
             .themedSecondaryForeground()
             .font(font)
-            .dynamicTypeSize(fontSize.dynamicTypeSize)
+            .readerDynamicTypeSize(fontSize)
             .textAlignment(follows: characterDirection)
             .padding(.top, marker == nil ? 0 : topPadding)
             .readableInsetsPadding(.horizontal)

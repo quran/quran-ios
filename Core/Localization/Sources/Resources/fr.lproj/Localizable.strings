@@ -1,137 +1,114 @@
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "Fermer";
-// Metadata: Translated by ChatGPT; human review required.
 "button.delete" = "Supprimer";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "Plus";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+"button.cancel" = "Annuler";
+"button.ok" = "Ok";
+"button.remove" = "Supprimer";
+"button.retry" = "Réessayer";
+"button.undo" = "Annuler";
+/* VoiceOver label or value while something loads. */
+"accessibility.loading" = "Chargement…";
+/* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
+"accessibility.toast.action" = "Bouton %@";
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "Erreur";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.connection_lost" = "La connexion Internet est perdue. Déplacez-vous vers un endroit où une connexion plus stable est disponible, ou attendez que la connexion redevienne stable.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.international_roaming_off" = "Le roaming international n'est pas autorisé. Changez les paramètres de roaming international, ou activez le Wi-Fi.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.not_connected_to_internet" = "Non connecté à internet. Activez le Wi-Fi ou autorisez la connexion de données cellulaires.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.general" = "Oups ! Quelque chose a mal tourné. Veuillez réessayer.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.no_disk_space" = "Pas d'espace disque disponible pour enregistrer les téléchargements.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "Stockage insuffisant";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "L’app Coran ne peut pas ouvrir vos signets et vos notes, car le stockage de votre appareil est saturé. Libérez de l’espace, puis réessayez.";
-
-// MARK: - Quran
-
-// Metadata: Translated by ChatGPT; human review required.
 "ayah" = "Ayah";
-// Metadata: Translated by ChatGPT; human review required.
 "surah" = "Sourate";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "Le Coran";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@, %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "Page %@";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@, %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "Hizb %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "Aya %1$d";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "Pages %1$@–%2$@, Juz' %3$@";
-
-// MARK: - Translation
-
-// Metadata: Translated by ChatGPT; human review required.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
+"quran.page.description" = "Page %1$@, Juz' %2$@";
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
+"quran.juz.name" = "Juz' %1$@";
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
+"quran.sura.title" = "Sourate %1$@";
+/* A surah revealed in Makkah, in the Home surah list. */
+"quran.sura.makki" = "Makki";
+/* A surah revealed in Madinah, in the Home surah list. */
+"quran.sura.madani" = "Madani";
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
+"quran.quarter.one-quarter" = "¼";
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
+"quran.quarter.half" = "½";
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
+"quran.quarter.three-quarters" = "¾";
 "translation.text-type.translation" = "Traduction";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text-type.transliteration" = "Translittération";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "Sélectionné";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.downloadedTranslations" = "Téléchargées";
+/* Title of the translations screen and its Settings row. */
+"translation.list.title" = "Traductions";
 "translation.translator" = "Traducteur: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.see-referenced-verse" = "Voir l'ayah %d.";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.read-more" = "Lire plus";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "Ayah suivante";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "Ayah précédente";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "Note de bas de page nº %d";
+"translation.text.verse-reference.toast" = "Affichage : %@";
+"translation.text.verse-reference.back" = "Retour";
 "error.translation.text-retrieval" = "Oups ! Quelque chose a mal tourné. Nous n'avons pas pu récupérer la traduction.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.translation.text-not-available" = "Pas de traduction disponible pour cette Ayah.";
-
-// MARK: - Search
-
-// Metadata: Translated by ChatGPT; human review required.
 "search.recents.title" = "Recherches récentes";
-// Metadata: Translated by ChatGPT; human review required.
 "search.popular.title" = "Essayez de rechercher avec";
-// Metadata: Translated by ChatGPT; human review required.
 "search.placeholder.text" = "Sourate, verset, traduction, tafsir et numéros";
-// Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@ (%d)";
-
-// MARK: - Settings
-
-// Metadata: Translated by ChatGPT; human review required.
+/* Search with no results: %@ is the search term. */
+"search.no-results" = "Aucun resultat pour \"%@\"";
 "setting.write_review" = "Rédiger un avis sur l'App Store...";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.contact_us" = "Contactez-nous";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "Faire un don";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.share_app" = "Partager l'application...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "Politique de confidentialité";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.app_version" = "Version de l'application";
-
-// MARK: - Quran Menu
-
-// Metadata: Translated by ChatGPT; human review required.
+"setting.quran_account.signed_in" = "Connecté";
+"setting.quran_account.profile" = "Gérer le compte";
+"setting.quran_account.sign_out" = "Se déconnecter";
+"setting.quran_account.sign_out.confirmation.title" = "Se déconnecter de Quran.com ?";
+"setting.quran_account.sign_out.confirmation.message" = "Tout est synchronisé avec Quran.com. Vos signets, collections et notes seront supprimés de cet appareil et restaurés lors de votre prochaine connexion.";
+"setting.quran_account.sync_devices" = "Synchroniser vos signets sur tous vos appareils";
+"setting.quran_account.custom_collections" = "Synchroniser vos collections personnalisées";
+"setting.quran_account.attach_notes" = "Synchroniser vos notes d’ayahs";
 "menu.arabic" = "Arabe";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translation" = "Traduction/Tafsir";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.select_translation" = "Sélectionner des traductions/tafsir";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer" = "Pointeur de traduction de mot";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer.select_translation" = "Affichage du pointeur";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.fontSizeLetter" = "A";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translationFontSize" = "Taille de la traduction";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.arabicFontSize" = "Taille du Coran";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.twoPages" = "2 pages côte à côte (en paysage)";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.verticalScrolling" = "Défilement vertical";
 "menu.linePageDividers" = "Séparateurs de lignes";
 "menu.linePageSidelines" = "Lignes latérales";
@@ -144,827 +121,538 @@
 "menu.footnotes" = "Texte des notes de bas de page";
 "menu.rotate_to_portrait" = "Pivoter en portrait";
 "menu.rotate_to_landscape" = "Pivoter en paysage";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "Thèmes et paramètres";
-
-// MARK: - Theme
-
-// Metadata: Translated by ChatGPT; human review required.
 "theme.light" = "Clair";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.dark" = "Sombre";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "Comme l’appareil";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.auto.message" = "L'application Coran adhérera aux paramètres d'apparence de votre iPhone";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "Apparence";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "Thèmes";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "Papier";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "Original";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "Discret";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "Calme";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "Concentration";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "Par défaut";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "Noir et or";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "Bleu";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "Vert";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "Graphite";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "Bleu marine et or";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "Orange";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "Violet";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "Rouge";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "Bleu sarcelle et blanc";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "Couleurs";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "Icônes";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "Signature";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "Icône de l’app";
-
-// MARK: - Tabs
-
-// Metadata: Translated by ChatGPT; human review required.
+"app_icon.default" = "Par défaut";
+"app_icon.section.signature" = "Signature";
+"app_icon.section.colors" = "Couleurs";
+"app_icon.section.icons" = "Icônes";
+"app_icon.name.navy_gold" = "Bleu marine et or";
+"app_icon.name.teal_white" = "Bleu sarcelle et blanc";
+"app_icon.name.black_gold" = "Noir et or";
+"app_icon.name.blue" = "Bleu";
+"app_icon.name.purple" = "Violet";
+"app_icon.name.red" = "Rouge";
+"app_icon.name.orange" = "Orange";
+"app_icon.name.green" = "Vert";
+"app_icon.name.graphite" = "Graphite";
 "tab.notes" = "Notes";
-
-// MARK: - Update
-
-// Metadata: Translated by ChatGPT; human review required.
+"tab.bookmarks" = "Favoris";
+"tab.search" = "Rechercher";
+"tab.settings" = "Paramètres";
 "update.filesystem.title" = "Mise à jour des bases de données...";
 "downloading_title" = "Téléchargement en cours…";
-
-// MARK: - Reciters
-
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.title" = "Sélectionnez le récitant à écouter";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.recent" = "Récents";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.downloaded" = "Téléchargé";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.all" = "Tous";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Tous (%@)";
-
-// MARK: - Audio
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing.action.modify" = "Modifier";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Lecture : %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "Téléchargement de l’audio : %@";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing-verses.label" = "Lecture des versets";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.adjust-end-verse-to-the-end.label" = "Ajuster le dernier verset à la fin";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-start-verse" = "Sélectionner le verset de départ";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "Sélectionner le verset final";
-
-// MARK: - Bookmarks
-
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.title" = "Ajout de signets...";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.text" = "Lorsque vous lisez le Coran, appuyez sur le bouton signet pour marquer la page actuelle.";
-
-// MARK: - Notes
-
-"notes.sync.no-data.title" = "Pas encore de notes";
-"notes.sync.no-data.text" = "Pendant la lecture, appuyez longuement sur une ayah, puis touchez « Ajouter une note » pour rédiger votre première note.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.title" = "Ajout de surbrillances Ayah...";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.text" = "Appuyez et maintenez sur une Ayah. Vous pouvez étendre la sélection pour inclure plusieurs Ayat, puis appuyez sur le bouton signet.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d versets)";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.title" = "Supprimer le surlignage";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.body" = "La note associée sera également supprimée.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.title" = "Synchronisation iCloud";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.body" = "L'application utilise iCloud pour synchroniser les signets et les notes sur vos appareils. Vous pouvez le désactiver dans les paramètres iCloud de votre appareil.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.placeholder.text" = "Rechercher dans vos notes";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.title" = "Aucune note ne correspond à \"%@\"";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.text" = "Essayez un autre mot tiré d'une note enregistrée ou un nom de sourate.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.title" = "Les surlignages sont maintenant dans Favoris";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.text" = "Notes ne garde que ce que vous écrivez. Vos ayahs surlignées sont dans l'onglet Favoris, par couleur.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
-"notes.highlights.show" = "Afficher les surlignages";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
-"notes.no-data.highlights.text" = "Vos surlignages sont dans l'onglet Favoris.";
-
-// MARK: - Ayah Menu
-
-"ayah.menu.copy" = "Copier";
-"ayah.menu.share" = "Partager…";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-juz" = "jusqu'à la fin du Juz'";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-surah" = "jusqu'à la fin de la Sourate";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-page" = "jusqu'à la fin de la page";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quarter" = "jusqu'à la fin du ¼ de Hizb";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-hizb" = "jusqu'à la fin du Hizb";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quran" = "jusqu'à la fin du Coran";
-"ayah.menu.repeat" = "Répéter";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verse" = "verset sélectionné";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verses" = "versets sélectionnés";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight" = "Surligner";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight-select-color" = "sélectionner la couleur";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.add-note" = "Ajouter une note";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.edit-note" = "Modifier la note";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-note" = "Supprimer la note";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-highlight" = "Supprimer la mise en évidence";
-
-// MARK: - Reading Selector
-
-// Selector UI
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.short" = "Sélectionner";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.long" = "Définir comme Mushaf actuel";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.title" = "Choisir le Mushaf";
-"reading.selector.group.uthmani" = "Uthmani";
-"reading.selector.group.tajweed" = "Tajwid";
-"reading.selector.group.indopak" = "Indo-pakistanais";
-"reading.selector.badge.experimental" = "Expérimental";
-"reading.selector.badge.large-screen-optimized" = "Optimisé pour les écrans plus grands";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selection-description" = "Touchez un Mushaf pour plus d'informations.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.hafs" = "Mushaf Hafs";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.604" = "604 pages";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.lines.15" = "page de 15 lignes";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.supported" = "Traduction mot à mot";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.not-supported" = "Pas de traduction mot à mot";
-
-// Hafs 1405
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.title" = "Hafs, Médine classique, 1405 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.description" = "Le Mushaf Hafs classique publié à Médine en 1405 Hijri. L'application a proposé cette version pendant longtemps.\nDu Complexe d'Impression du Coran Roi Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.issue" = "Publié en 1405 Hijri";
-
-// Hafs 1421
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.title" = "Hafs, Médine, 1421 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.description" = "Le Mushaf Hafs publié à Médine en 1421 Hijri. Du Complexe d'Impression du Coran Roi Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.issue" = "Publié en 1421 Hijri";
-
-// Hafs 1440
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.title" = "Hafs, Médine, 1440 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.description" = "Le Mushaf Hafs publié à Médine en 1440 Hijri. Du Complexe d'Impression du Coran Roi Fahd.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.issue" = "Publié en 1440 Hijri";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.title" = "Hafs, Tajweed";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.description" = "Le Mushaf Hafs Tajweed. Al-Quran Al-Kareem - Édition Dar al-Marefa.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.title" = "Diagnostics";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.details" = "Ces paramètres sont utilisés par le développeur de l'application spécifiquement à des fins de débogage et de diagnostic.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.share_app_logs" = "Partager les journaux de l'application";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs" = "Activer la journalisation de débogage";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs.details" = "Le paramètre prendra effet lors du prochain redémarrage de l'application.";
-"diagnostics.enable_debug_logs.always_on" = "La journalisation de débogage est toujours activée dans cette version.";
-
-
-// MARK: - What's new
-
-// Metadata: Translated by ChatGPT; human review required.
-"new.title" = "Quoi de neuf";
-// Metadata: Translated by ChatGPT; human review required.
-"new.action" = "Continuer";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "L’app Coran porte désormais le symbole commun d’une famille d’outils conçus autour de la parole d’Allah. Vos signets, vos notes et votre progression sont exactement là où vous les avez laissés.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "Choisir une autre icône";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.title" = "Notre nouvelle icône est là";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts" = "Nouveaux mushafs de Médine";
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts.details" = "* Ajout des Mushafs de Médine 1439 et 1441, optimisés pour occuper tout l’écran.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak" = "Indo-pakistanais – 15 lignes";
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak.details" = "* Essayez la nouvelle mise en page de lecture indo-pakistanaise à 15 lignes dans le style naskh.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls" = "Options audio avancées";
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls.details" = "Les Options audio avancées ont été repensées avec davantage de commandes, grâce à @OKKHALIL3.\n* Vitesses de lecture de 0,25× à 2×, grâce à @OKKHALIL3.\n* Nombre de répétitions de 1× à 100×, avec une option de boucle, grâce à @OKKHALIL3.\n* Pauses configurables entre les ayat et les plages répétées, grâce à @abdorizak et @OKKHALIL3.\n* Diffusion de l’audio sans téléchargement préalable, grâce à @OKKHALIL3.\n* Sélecteur d’ayah intégré, grâce à @OKKHALIL3.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates" = "Recherche et modification des notes";
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates.details" = "* Recherchez des notes par leur texte ou leur sourate, grâce à @abdorizak.\n* Les cartes de notes et l’éditeur de notes ont été repensés.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates" = "Accueil et navigation";
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates.details" = "* Ajout de sections de juz repliables aux listes de sourates et de juz de l’Accueil, grâce à @OKKHALIL3.\n* Navigation entre les pages et les ayat rendue plus cohérente.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update" = "Mise à jour de traduction";
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update.details" = "* Correction de la traduction russe de « mushaf », grâce à @pulatovpro.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "Désactivé";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "Lire jusqu'à";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ de Hizb";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "Personnalisé";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "Choisir une option autre que « Personnalisé » met aussi à jour votre réglage « Lire jusqu'à ».";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.reciter" = "Récitant";
 "audio.playback-ayah-range" = "Plage d’ayahs à lire";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playback-speed" = "Vitesse de lecture";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "Nombre de répétitions";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "Pause entre les répétitions";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5 s";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "Définit la durée de la pause avant le début de la répétition suivante.";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.play-up-to" = "Lire jusqu'à";
+"audio.play-up-to.quarter" = "¼ de Hizb";
+"audio.play-up-to.page" = "Page";
+"audio.play-up-to.hizb" = "Hizb";
+"audio.play-up-to.juz" = "Juz'";
+"audio.end-at.custom" = "Personnalisé";
+"audio.end-at.description" = "Choisir une option autre que « Personnalisé » met aussi à jour votre réglage « Lire jusqu'à ».";
 "audio.streaming.title" = "Diffuser l’audio";
-// Metadata: Translated by AI; human review required.
 "audio.dim-other-ayahs.title" = "Atténuer les autres ayahs";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
 "audio.dim-other-ayahs.footer" = "Pendant la lecture audio, atténue toutes les ayahs sauf celle en cours de récitation. S’applique immédiatement.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
 "audio.dim-other-ayahs.description" = "Pendant la lecture audio, atténue toutes les ayahs sauf celle en cours de récitation.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.title" = "Lecture audio";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.page" = "La lecture continue jusqu'à la fin de la page en cours. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quarter" = "La lecture continue jusqu'à la fin du ¼ de hizb en cours. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.hizb" = "La lecture continue jusqu'à la fin du hizb en cours. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.surah" = "La lecture continue jusqu'à la fin de la sourate en cours. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.juz" = "La lecture continue jusqu'à la fin du juz' en cours. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quran" = "La lecture continue jusqu'à la fin du Coran. Sans diffusion, ces versets sont d'abord téléchargés ; la diffusion économise de l'espace mais nécessite une connexion internet.";
-// Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "Pour écouter sans télécharger, activez « Diffuser l’audio » dans « Lecture audio ».";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
+"audio-manager.title" = "Gestionnaire audio";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.delay.off" = "Désactivé";
+"audio.repeat-count" = "Nombre de répétitions";
 "audio.verse-delay" = "Pause après chaque ayah";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.verse-delay.description" = "Choisissez la durée de la pause après chaque ayah. À 1×, la pause dure environ aussi longtemps que la lecture de l’ayah, afin de vous laisser le temps de la répéter ou de la mémoriser avant de continuer.";
-
-// Ayah menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "Notes (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "Signet de lecture déplacé vers %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "Nouveau";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "Vous déplacez vos signets de lecture au lieu d’en ajouter de nouveaux. Pour garder des ayahs, enregistrez-les dans une collection.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "Signet de lecture supprimé de %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "Signet de lecture enregistré à %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "Déplacez-le au fil de votre lecture. Vous en avez trois, un pour chaque lecture.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "Sélectionnez une seule ayah";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "Signet de lecture";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
+"audio.repetition-delay" = "Pause entre les répétitions";
+"audio.repetition-delay.description" = "Définit la durée de la pause avant le début de la répétition suivante.";
+"audio.repetition-delay.1s" = "1 s";
+"audio.repetition-delay.2s" = "2 s";
+"audio.repetition-delay.3s" = "3 s";
+"audio.repetition-delay.5s" = "5 s";
+"audio.repetition-delay.10s" = "10 s";
+"audio.play" = "Écouter";
+"audio.pause" = "Pause";
+"audio.stop" = "Stopper";
+"audio.range.from" = "Depuis";
+"audio.range.to" = "À";
+"audio.repeat.each-verse" = "Écouter chaque Aya :";
+"audio.repeat.verses-range" = "Écouter la selection de Ayāt :";
+/* The repeat count that repeats until playback stops. */
+"audio.repeat.loop" = "indéfiniment";
+"bookmarks.no-data.title" = "Ajout de signets...";
+"bookmarks.no-data.text" = "Lorsque vous lisez le Coran, appuyez sur le bouton signet pour marquer la page actuelle.";
+"bookmarks.delete-all" = "Tout supprimer";
+"bookmarks.delete-all.confirmation" = "Voulez-vous vraiment supprimer tous les signets ?";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "Ajouter la page aux favoris";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "Retirer la page des favoris";
 "bookmarks.collections" = "Collections";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.add" = "Ajouter une collection";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Voulez-vous vraiment retirer tous les surlignages de couleur « %@ » ?";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "Voulez-vous vraiment retirer toutes les ayahs de « %@ » ?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "Balayez un signet pour le supprimer.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "Les ayahs que vous surlignez en %@ pendant la lecture apparaîtront ici.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "Les ayahs que vous ajoutez aux signets pendant la lecture apparaîtront ici.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "Ouvre cette ayah dans le Coran.";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "Surlignages";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "Cette collection contient des signets. Voulez-vous vraiment la supprimer ?";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "Supprimer la collection ?";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.favorites" = "Favoris";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.mine" = "Mes collections";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new" = "Nouvelle collection...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new.placeholder" = "Nom de la collection";
 "bookmarks.collections.name.empty" = "Le nom de la collection ne peut pas être vide.";
 "bookmarks.collections.name.too-long" = "Les noms de collection ne peuvent pas dépasser %d caractères.";
 "bookmarks.collections.name.duplicate" = "Une collection nommée « %@ » existe déjà.";
 "bookmarks.collections.name.reserved" = "« %@ » est un nom réservé.";
 "bookmarks.collections.read-only" = "Cette collection ne peut pas être renommée ni supprimée.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "Créez une collection pour organiser les ayahs par thème, doua ou programme de mémorisation.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "Aucune collection pour le moment";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.rename" = "Renommer";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "Tout supprimer";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "Voulez-vous vraiment supprimer tous les signets ?";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "Ajouter la page aux favoris";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "Retirer la page des favoris";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "Partiellement sélectionné";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "Sélectionné";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.collections.delete.confirmation.title" = "Supprimer la collection ?";
+"bookmarks.collections.delete.confirmation.message" = "Cette collection contient des signets. Voulez-vous vraiment la supprimer ?";
+"bookmarks.collections.no-data.title" = "Aucune collection pour le moment";
+"bookmarks.collections.no-data.text" = "Créez une collection pour organiser les ayahs par thème, doua ou programme de mémorisation.";
+"bookmarks.collections.ayahs.delete-hint" = "Balayez un signet pour le supprimer.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "Voulez-vous vraiment retirer toutes les ayahs de « %@ » ?";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "Voulez-vous vraiment retirer tous les surlignages de couleur « %@ » ?";
+"bookmarks.collections.ayahs.open-hint" = "Ouvre cette ayah dans le Coran.";
+"bookmarks.collections.ayahs.sort.newest-first" = "Plus récents d’abord";
+"bookmarks.collections.ayahs.sort.quran-order" = "Ordre du Coran";
+"bookmarks.collections.ayahs.no-data.title" = "Aucun favori";
+"bookmarks.collections.ayahs.no-data.text" = "Les ayahs que vous ajoutez aux signets pendant la lecture apparaîtront ici.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "Les ayahs que vous surlignez en %@ pendant la lecture apparaîtront ici.";
 "bookmarks.editor.collection.unselected" = "Non sélectionné";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.error.highlight-unavailable" = "Les couleurs de surlignage sont encore en cours de chargement. Veuillez réessayer.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
-"bookmarks.editor.intro" = "Enregistrez des ayahs dans les Favoris ou dans vos propres collections, comme Douas ou Révision du hifz. Les couleurs de surlignage sont aussi ici.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.old-page-bookmarks" = "Anciens signets de page";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.explanation" = "Enregistrées depuis vos signets de page. Chaque page correspond désormais à sa première ayah.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.title" = "Vos signets de page sont ici";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.text" = "Chaque page que vous aviez mise en signet dans la version %@ est désormais sa première ayah, dans Anciens signets de page. Pour garder votre place pendant la lecture, utilisez les marque-pages de lecture.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.open" = "Ouvrir Anciens signets de page";
-
-// Highlight colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "Bleu";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "Vert";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "Orange";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "Rose";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "Violet";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "Rouge";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "Bleu sarcelle";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "Jaune";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "Cette note sera supprimée.";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.editor.collection.mixed" = "Partiellement sélectionné";
+"bookmarks.editor.collection.selected" = "Sélectionné";
+"bookmarks.editor.intro" = "Enregistrez des ayahs dans les Favoris ou dans vos propres collections, comme Douas ou Révision du hifz.";
+"notes.sync.no-data.title" = "Pas encore de notes";
+"notes.sync.no-data.text" = "Pendant la lecture, appuyez longuement sur une ayah, puis touchez « Ajouter une note » pour rédiger votre première note.";
+"notes.no-data.title" = "Ajout de surbrillances Ayah...";
+"notes.no-data.text" = "Appuyez et maintenez sur une Ayah. Vous pouvez étendre la sélection pour inclure plusieurs Ayat, puis appuyez sur le bouton signet.";
+"notes.new" = "Nouvelle note";
+"notes.delete.alert.title" = "Supprimer le surlignage";
+"notes.delete.alert.body" = "La note associée sera également supprimée.";
 "notes.delete-note.alert.title" = "Supprimer la note";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.delete-note.alert.body" = "Cette note sera supprimée.";
 "notes.editor.edited" = "Modifiée %@";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "Supprimer la note";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.editor.discard.title" = "Abandonner les modifications ?";
+"notes.editor.discard.confirm" = "Abandonner";
+"notes.editor.discard.keep-editing" = "Continuer à modifier";
 "notes.editor.note-divider" = "VOTRE NOTE";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "Les notes doivent comporter au moins %d caractères.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.icloud.alert.title" = "Synchronisation iCloud";
+"notes.icloud.alert.body" = "L'application utilise iCloud pour synchroniser les signets et les notes sur vos appareils. Vous pouvez le désactiver dans les paramètres iCloud de votre appareil.";
+"notes.search.placeholder.text" = "Rechercher dans vos notes";
+"notes.search.no-results.title" = "Aucune note ne correspond à \"%@\"";
+"notes.search.no-results.text" = "Essayez un autre mot tiré d'une note enregistrée ou un nom de sourate.";
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
+"notes.highlights-tip.title" = "Les surlignages sont maintenant dans Favoris";
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
+"notes.highlights-tip.text" = "Notes ne garde que ce que vous écrivez. Vos ayahs surlignées sont dans l'onglet Favoris, par couleur.";
+/* Opens the Bookmarks tab from the Notes card and empty state. */
+"notes.highlights.show" = "Afficher les surlignages";
+/* Notes empty state line when the user has highlights. */
+"notes.no-data.highlights.text" = "Vos surlignages sont dans l'onglet Favoris.";
+"ayah.menu.copy" = "Copier";
+"ayah.menu.share" = "Partager…";
+"ayah.menu.save-to-collection" = "Enregistrer dans une collection…";
+"ayah.menu.play-end-juz" = "jusqu'à la fin du Juz'";
+"ayah.menu.play-end-surah" = "jusqu'à la fin de la Sourate";
+"ayah.menu.play-end-page" = "jusqu'à la fin de la page";
+"ayah.menu.play-end-quarter" = "jusqu'à la fin du ¼ de Hizb";
+"ayah.menu.play-end-hizb" = "jusqu'à la fin du Hizb";
+"ayah.menu.play-end-quran" = "jusqu'à la fin du Coran";
+"ayah.menu.repeat" = "Répéter";
+"ayah.menu.selected-verse" = "verset sélectionné";
+"ayah.menu.selected-verses" = "versets sélectionnés";
+"ayah.menu.highlight" = "Surligner";
+"ayah.menu.highlight-select-color" = "sélectionner la couleur";
+"ayah.menu.add-note" = "Ajouter une note";
+"ayah.menu.edit-note" = "Modifier la note";
+"ayah.menu.notes-count" = "Notes (%d)";
+"ayah.menu.delete-note" = "Supprimer la note";
+"ayah.menu.delete-highlight" = "Supprimer la mise en évidence";
+"ayah.menu.reading-bookmark.title" = "Signet de lecture";
+"ayah.menu.reading-bookmark.single-ayah-only" = "Sélectionnez une seule ayah";
+"ayah.menu.reading-bookmark.saved" = "Signet de lecture enregistré à %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "Déplacez-le au fil de votre lecture. Vous en avez trois, un pour chaque lecture.";
+"ayah.menu.reading-bookmark.moved-to" = "Signet de lecture déplacé vers %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "Vous déplacez vos signets de lecture au lieu d’en ajouter de nouveaux. Pour garder des ayahs, enregistrez-les dans une collection.";
+"ayah.menu.reading-bookmark.removed" = "Signet de lecture supprimé de %@";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "Nouveau";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "Rouge";
+"highlight.color.green" = "Vert";
+"highlight.color.blue" = "Bleu";
+"highlight.color.yellow" = "Jaune";
+"highlight.color.purple" = "Violet";
+"highlight.color.pink" = "Rose";
+"highlight.color.teal" = "Bleu sarcelle";
+"highlight.color.orange" = "Orange";
+/* Selector UI */
+"reading.selector.selectMushaf.short" = "Sélectionner";
+"reading.selector.selectMushaf.long" = "Définir comme Mushaf actuel";
+"reading.selector.title" = "Choisir le Mushaf";
+"reading.selector.group.uthmani" = "Uthmani";
+"reading.selector.group.tajweed" = "Tajwid";
+"reading.selector.group.indopak" = "Indo-pakistanais";
+"reading.selector.badge.experimental" = "Expérimental";
+"reading.selector.badge.large-screen-optimized" = "Optimisé pour les écrans plus grands";
+"reading.selector.selection-description" = "Touchez un Mushaf pour plus d'informations.";
+"reading.selector.property.hafs" = "Mushaf Hafs";
+"reading.selector.property.pages.604" = "604 pages";
+"reading.selector.property.pages.610" = "610 pages";
+"reading.selector.property.lines.15" = "page de 15 lignes";
+"reading.selector.property.word-translation.supported" = "Traduction mot à mot";
+"reading.selector.property.word-translation.not-supported" = "Pas de traduction mot à mot";
+/* Hafs 1405 */
+"reading.hafs-1405.title" = "Hafs, Médine classique, 1405 AH";
+"reading.hafs-1405.description" = "Le Mushaf Hafs classique publié à Médine en 1405 Hijri. L'application a proposé cette version pendant longtemps.\nDu Complexe d'Impression du Coran Roi Fahd.";
+"reading.hafs-1405.issue" = "Publié en 1405 Hijri";
+/* Hafs 1421 */
+"reading.hafs-1421.title" = "Hafs, Médine, 1421 AH";
+"reading.hafs-1421.description" = "Le Mushaf Hafs publié à Médine en 1421 Hijri. Du Complexe d'Impression du Coran Roi Fahd.";
+"reading.hafs-1421.issue" = "Publié en 1421 Hijri";
+/* Hafs 1440 */
+"reading.hafs-1440.title" = "Hafs, Médine, 1440 AH";
+"reading.hafs-1440.description" = "Le Mushaf Hafs publié à Médine en 1440 Hijri. Du Complexe d'Impression du Coran Roi Fahd.";
+"reading.hafs-1440.issue" = "Publié en 1440 Hijri";
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "Mushaf de Médine (1439)";
+"reading.hafs-1439.description" = "L’écriture médinoise de 1439 du Complexe du roi Fahd pour l’impression du Saint Coran. Optimisée pour les écrans plus grands.";
+"reading.hafs-1439.issue" = "Publié en 1439 de l’Hégire";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "Mushaf de Médine (1441)";
+"reading.hafs-1441.description" = "Le Mushaf de Médine de 1441 du Complexe du roi Fahd pour l’impression du Saint Coran. Optimisé pour les écrans plus grands.";
+"reading.hafs-1441.issue" = "Publié en 1441 de l’Hégire";
+/* Hafs Tajweed */
+"reading.tajweed.title" = "Hafs, Tajweed";
+"reading.tajweed.description" = "Le Mushaf Hafs Tajweed. Al-Quran Al-Kareem - Édition Dar al-Marefa.";
+/* Hafs IndoPak */
+"reading.indopak.title" = "Indo-pakistanais – 15 lignes";
+"reading.indopak.description" = "Un Mushaf Hafs dans le style naskh indo-pakistanais, couramment utilisé en Asie du Sud. Les images des pages proviennent du Complexe du roi Fahd pour l’impression du Saint Coran.";
+"diagnostics.title" = "Diagnostics";
+"diagnostics.details" = "Ces paramètres sont utilisés par le développeur de l'application spécifiquement à des fins de débogage et de diagnostic.";
+"diagnostics.share_app_logs" = "Partager les journaux de l'application";
+"diagnostics.enable_debug_logs" = "Activer la journalisation de débogage";
+"diagnostics.enable_debug_logs.details" = "Le paramètre prendra effet lors du prochain redémarrage de l'application.";
+"diagnostics.enable_debug_logs.always_on" = "La journalisation de débogage est toujours activée dans cette version.";
+"new.title" = "Quoi de neuf";
+"new.action" = "Continuer";
+/* New app icon */
+"new.app_icon.title" = "Notre nouvelle icône est là";
+"new.app_icon.body" = "L’app Coran porte désormais le symbole commun d’une famille d’outils conçus autour de la parole d’Allah. Vos signets, vos notes et votre progression sont exactement là où vous les avez laissés.";
+"new.app_icon.choose_another" = "Choisir une autre icône";
+/* Reading layouts */
+"new.reading_layouts" = "Nouveaux mushafs de Médine";
+"new.reading_layouts.details" = "* Ajout des Mushafs de Médine 1439 et 1441, optimisés pour occuper tout l’écran.";
+/* Experimental IndoPak */
+"new.experimental_indopak" = "Indo-pakistanais – 15 lignes";
+"new.experimental_indopak.details" = "* Essayez la nouvelle mise en page de lecture indo-pakistanaise à 15 lignes dans le style naskh.";
+/* Audio controls */
+"new.audio_controls" = "Options audio avancées";
+"new.audio_controls.details" = "Les Options audio avancées ont été repensées avec davantage de commandes, grâce à @OKKHALIL3.\n* Vitesses de lecture de 0,25× à 2×, grâce à @OKKHALIL3.\n* Nombre de répétitions de 1× à 100×, avec une option de boucle, grâce à @OKKHALIL3.\n* Pauses configurables entre les ayat et les plages répétées, grâce à @abdorizak et @OKKHALIL3.\n* Diffusion de l’audio sans téléchargement préalable, grâce à @OKKHALIL3.\n* Sélecteur d’ayah intégré, grâce à @OKKHALIL3.";
+/* Notes */
+"new.notes_updates" = "Recherche et modification des notes";
+"new.notes_updates.details" = "* Recherchez des notes par leur texte ou leur sourate, grâce à @abdorizak.\n* Les cartes de notes et l’éditeur de notes ont été repensés.";
+/* Navigation */
+"new.navigation_updates" = "Accueil et navigation";
+"new.navigation_updates.details" = "* Ajout de sections de juz repliables aux listes de sourates et de juz de l’Accueil, grâce à @OKKHALIL3.\n* Navigation entre les pages et les ayat rendue plus cohérente.";
+/* Translation */
+"new.translation_update" = "Mise à jour de traduction";
+"new.translation_update.details" = "* Correction de la traduction russe de « mushaf », grâce à @pulatovpro.";
+"bookmarks.old-page-bookmarks" = "Anciens signets de page";
+/* Header of the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.explanation" = "Enregistrées depuis vos signets de page. Chaque page correspond désormais à sa première ayah.";
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
+"bookmarks.old-page-bookmarks-tip.title" = "Vos signets de page sont ici";
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
+"bookmarks.old-page-bookmarks-tip.text" = "Chaque page que vous aviez mise en signet dans la version %@ est désormais sa première ayah, dans Anciens signets de page. Pour garder votre place pendant la lecture, utilisez les marque-pages de lecture.";
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.open" = "Ouvrir Anciens signets de page";
 "notes.minimum-length.alert.title" = "La note est trop courte";
+"notes.minimum-length.alert.body" = "Les notes doivent comporter au moins %d caractères.";
 "notes.maximum-length.alert.title" = "La note est trop longue";
 "notes.maximum-length.alert.body" = "Les notes ne peuvent pas dépasser %d caractères.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "Nouvelle note";
-
-// Reading selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "L’écriture médinoise de 1439 du Complexe du roi Fahd pour l’impression du Saint Coran. Optimisée pour les écrans plus grands.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "Publié en 1439 de l’Hégire";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "Mushaf de Médine (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "Le Mushaf de Médine de 1441 du Complexe du roi Fahd pour l’impression du Saint Coran. Optimisé pour les écrans plus grands.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "Publié en 1441 de l’Hégire";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "Mushaf de Médine (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "Un Mushaf Hafs dans le style naskh indo-pakistanais, couramment utilisé en Asie du Sud. Les images des pages proviennent du Complexe du roi Fahd pour l’impression du Saint Coran.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "Indo-pakistanais – 15 lignes";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 pages";
-
-// Quran.com account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "Synchroniser vos notes d’ayahs";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "Synchroniser vos collections personnalisées";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "Gérer le compte";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "Connecté";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "Se déconnecter";
-"setting.quran_account.sign_out.confirmation.title" = "Se déconnecter de Quran.com ?";
-"setting.quran_account.sign_out.confirmation.message" = "Tout est synchronisé avec Quran.com. Vos signets, collections et notes seront supprimés de cet appareil et restaurés lors de votre prochaine connexion.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "Synchroniser vos signets sur tous vos appareils";
-
-// Translation text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "Note de bas de page nº %d";
-"translation.text.verse-reference.toast" = "Affichage : %@";
-"translation.text.verse-reference.back" = "Retour";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "verset %@";
 "audio.summary.range" = "plage %@";
 "audio.options" = "Options audio";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "Continuer la lecture";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Marque-pages de lecture";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Afficher moins";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "Utilisez-en un pour chaque lecture, comme votre khatma ou votre mémorisation.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "Gardez votre place dans jusqu'à trois lectures";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "Suggéré pour votre première lecture";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Enregistré ici";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Pas encore placé";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "à %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Déplacer ici";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Placer ici";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Nom du signet %@";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Ouvrir";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
-"bookmarks.reading.choose.accessibility-label" = "Choisir un signet de lecture";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "Placer %@ ici";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "Déplacer %@ ici";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "Supprimer %@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "Placer le marque-page de lecture ici";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "Déplacer le marque-page de lecture ici";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "Supprimer le marque-page de lecture";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "%1$@ enregistré à %2$@";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "%1$@ déplacé vers %2$@";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%1$@ supprimé de %2$@";
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Développé";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "Réduit";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "Réduire la section";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "Développer la section";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "Pages récente (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "Inverser l’ordre";
-
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
+"home.suras" = "Sourates";
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
+"home.juzs" = "Juz'";
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "; ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "Compte et synchronisation";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "Synchronisé %@";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "à l’instant";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "Pas encore synchronisé";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "Synchronisation…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "Échec de la synchronisation";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · Nouvel essai bientôt";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "Signets, collections, notes et progression de lecture";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "Pas de connexion";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com n’a pas accepté votre connexion";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com n’est pas disponible";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com n’a pas accepté les modifications";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "Une erreur s’est produite";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "Synchroniser maintenant";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "Synchronisation";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "Réessayer";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "Non synchronisés · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Ils restent sur cet appareil jusqu’à ce que vous les corrigiez. Tout le reste continue de se synchroniser.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Note sur %@";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "Collection « %@ »";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Signet sur %@";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "Marque-page de lecture « %@ »";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Progression de lecture";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "Note supprimée";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "Collection supprimée";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "Signet supprimé";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Trop court pour Quran.com.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Trop long pour Quran.com.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com ne reconnaît pas ces ayahs.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com ne reconnaît pas cet emplacement.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com réserve ce nom à sa propre liste.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com n’autorise pas les modifications de cette collection.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com n’a pas accepté cette modification.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com n’a pas accepté cette note.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com n’a pas accepté cette collection.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com n’a pas accepté ce signet.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "En attente de la synchronisation de sa collection.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "En attente de la synchronisation d’un autre élément.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "En attente de la première synchronisation avec Quran.com.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "Synchronisations récentes";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "Aucune synchronisation pour l’instant";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Chaque synchronisation avec Quran.com s’affiche ici.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Synchroniser maintenant";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "Modification sur cet appareil";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "Retour dans l’app";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "Toutes les %@ minutes";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "Démarrage de l’app";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "Connexion";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ envoyés";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ reçus";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ retenus";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "Envoi en pause";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "Arrêtée";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "À jour";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "Synchronisé";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "Tout le reste synchronisé %@";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "Signets, notes et plus encore · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "Signets, notes et plus encore";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "Les signets et les notes restent sur cet appareil · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "Les signets et les notes restent sur cet appareil";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "Voir ce qui n’est pas synchronisé";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "Activité de synchronisation";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "Les %@ dernières synchronisations sur cet appareil.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "Tout afficher (%@)";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "Voir toute l’activité";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Les modifications pas encore synchronisées avec Quran.com seront perdues si vous vous déconnectez.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "Si vous vous déconnectez, tout ce qui n’a pas été synchronisé sera perdu.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "Vérifier";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Modifier";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "de %1$@ à %2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "Ayas %1$@ à %2$@";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "Note enregistrée";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "Collection créée";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "Connectez-vous pour la retrouver sur Quran.com et tous vos appareils.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "Se connecter";
-// What's New sync reveal chip, before an arrow and "Quran.com": sync is moving from iCloud to Quran.com. Keep "iCloud" in English.
-"new.sync_reveal.chip.from_icloud" = "Passage d’iCloud";
-// How VoiceOver reads the What's New sync reveal chip. Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.chip.accessibility" = "Passage d’iCloud à Quran.com";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
+"new.sync_reveal.chip" = "Passage d’iCloud à Quran ID";
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "Votre Coran, connecté";
-// What's New sync reveal benefit title, after a sync icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "Là où vous en êtes, sur chaque appareil";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "Signets, notes et progression de lecture passent d’iCloud à Quran.com.";
-// What's New sync reveal benefit title, after a book icon: study more on Quran.com without losing the reading place.
-"new.sync_reveal.go_deeper.title" = "Approfondissez sans perdre le fil";
-// What's New sync reveal benefit detail under "Go deeper without losing your place": Quran.com opens tafsir, reflections and lessons at the ayah the user stopped on. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "Tafsir, réflexions et leçons sur Quran.com, à l’ayah où vous en étiez.";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+"new.sync_reveal.every_device.subtitle" = "Retrouvez vos signets, notes et progression de lecture sur iPhone, iPad et Quran.com";
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
+"new.sync_reveal.go_deeper.title" = "De la lecture à la compréhension";
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+"new.sync_reveal.go_deeper.subtitle" = "Ouvrez la même ayah sur Quran.com pour lire son tafsir, des réflexions, des leçons et plus encore";
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "Plus tard";
-// What's New sync reveal footnote on iPhone.
-"new.sync_reveal.footnote.iphone" = "Sans connexion, vos signets restent sur cet iPhone.";
-// What's New sync reveal footnote on iPad.
-"new.sync_reveal.footnote.ipad" = "Sans connexion, vos signets restent sur cet iPad.";
-// What's New sync reveal footnote on Mac.
-"new.sync_reveal.footnote.mac" = "Sans connexion, vos signets restent sur ce Mac.";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.iphone" = "Sans connexion, vos informations restent uniquement sur cet iPhone";
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.ipad" = "Sans connexion, vos informations restent uniquement sur cet iPad";
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.mac" = "Sans connexion, vos informations restent uniquement sur ce Mac";
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Se connecter avec Quran ID";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "Emportez votre Coran partout avec vous";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "Synchronisez votre parcours dans l’application Coran, sur Quran.com et dans d’autres applications connectées.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "Un compte gratuit de la Quran Foundation, l’organisation à but non lucratif derrière Quran.com.";
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+"quran_id.footnote" = "Un compte gratuit de la Quran Foundation, l’organisation à but non lucratif derrière Quran.com";

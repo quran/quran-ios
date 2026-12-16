@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import FeaturesSupport
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -8,11 +9,7 @@ import UIx
 
 @MainActor
 struct ReadingBookmarkMenuRow: View {
-    enum Action {
-        case remove
-        case moveHere
-        case setHere
-    }
+    typealias Action = ReadingBookmarkTargetAction
 
     enum ActionStyle {
         case destructive
@@ -21,7 +18,8 @@ struct ReadingBookmarkMenuRow: View {
     }
 
     let item: ReadingBookmarkMenuViewModel.Item
-    let target: PlacedReadingBookmark.Placement
+    /// The placements that count as "here", like both pages of an iPad spread.
+    let currentPlacements: [PlacedReadingBookmark.Placement]
     let isFirstRun: Bool
     @Binding var name: String
     let isEnabled: Bool
@@ -35,16 +33,16 @@ struct ReadingBookmarkMenuRow: View {
     @ScaledMetric private var verticalPadding = 12.0
     @ScaledMetric private var actionHorizontalPadding = 12.0
     @ScaledMetric private var actionVerticalPadding = 6.0
+    /// The Remove button's tap target, taller than its capsule.
+    @ScaledMetric private var minimumTapHeight = 44.0
 
     var action: Action {
-        switch item.placement {
-        case .unplaced:
-            .setHere
-        case .ayah(let ayah):
-            target == .ayah(ayah) ? .remove : .moveHere
-        case .page(let page):
-            target == .page(page) ? .remove : .moveHere
-        }
+        Action(item.placement, currentPlacements: currentPlacements)
+    }
+
+    /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
+    var actionAccessibilityLabel: String {
+        action.title(for: item, naming: .distinct)
     }
 
     var actionStyle: ActionStyle {
@@ -114,40 +112,59 @@ struct ReadingBookmarkMenuRow: View {
         .padding(.vertical, verticalPadding)
     }
 
-    private var bookmarkRow: some View {
-        AsyncButton {
-            await select()
-        } label: {
-            Group {
-                if dynamicTypeSize >= .xxLarge {
-                    // The action gets the row's full width under the labels, so neither breaks mid-word.
-                    VStack(alignment: .leading) {
-                        HStack {
-                            icon
-                            labels
-                            Spacer(minLength: 0)
-                        }
-                        actionLabel
-                            .fixedSize(horizontal: false, vertical: true)
-                            .opacity(isEnabled ? 1 : 0.4)
-                    }
-                } else {
+    /// The bookmark that's here offers only its Remove button, so tapping the row can't remove it unawares.
+    @ViewBuilder private var bookmarkRow: some View {
+        if action == .remove {
+            rowContent {
+                AsyncButton {
+                    await select()
+                } label: {
+                    actionLabel
+                        .frame(minHeight: minimumTapHeight)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(actionAccessibilityLabel)
+            }
+        } else {
+            AsyncButton {
+                await select()
+            } label: {
+                rowContent { actionLabel }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(BackgroundHighlightingStyle())
+        }
+    }
+
+    private func rowContent(@ViewBuilder action: () -> some View) -> some View {
+        Group {
+            if dynamicTypeSize >= .xxLarge {
+                // The action gets the row's full width under the labels, so neither breaks mid-word.
+                VStack(alignment: .leading) {
                     HStack {
                         icon
                         labels
                         Spacer(minLength: 0)
-                        actionLabel
-                            .fixedSize()
-                            .opacity(isEnabled ? 1 : 0.4)
                     }
+                    action()
+                        .fixedSize(horizontal: false, vertical: true)
+                        .opacity(isEnabled ? 1 : 0.4)
+                }
+            } else {
+                HStack {
+                    icon
+                    labels
+                    Spacer(minLength: 0)
+                    action()
+                        .fixedSize()
+                        .opacity(isEnabled ? 1 : 0.4)
                 }
             }
-            .padding(.horizontal)
-            .padding(.vertical, verticalPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(BackgroundHighlightingStyle())
+        .padding(.horizontal)
+        .padding(.vertical, verticalPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var labels: some View {
@@ -159,6 +176,8 @@ struct ReadingBookmarkMenuRow: View {
                 .foregroundColor(isEnabled ? .secondaryLabel : .tertiaryLabel)
                 .fixedSize(horizontal: false, vertical: true)
         }
+        // VoiceOver reads the name and where it is in one stop, before the row's Remove button.
+        .accessibilityElement(children: .combine)
     }
 
     private var icon: some View {
@@ -171,8 +190,7 @@ struct ReadingBookmarkMenuRow: View {
         Group {
             switch actionStyle {
             case .destructive:
-                Text(action.title)
-                    .foregroundStyle(Color.systemRed)
+                capsule(foreground: Color.systemRed, background: Color.systemRed.opacity(0.15))
             case .prominent:
                 capsule(foreground: Color.onAccent, background: Color.accentColor)
             case .plain:
@@ -183,7 +201,7 @@ struct ReadingBookmarkMenuRow: View {
     }
 
     private func capsule(foreground: Color, background: Color) -> some View {
-        Text(action.title)
+        Text(action.shortTitle)
             .foregroundStyle(foreground)
             .padding(.horizontal, actionHorizontalPadding)
             .padding(.vertical, actionVerticalPadding)
@@ -198,7 +216,7 @@ struct ReadingBookmarkMenuRow: View {
             name: nil,
             placement: .page(Quran.hafsMadani1405.pages[0])
         ),
-        target: .page(Quran.hafsMadani1405.pages[0]),
+        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: false,
         name: .constant(""),
         isEnabled: true,
@@ -209,10 +227,11 @@ struct ReadingBookmarkMenuRow: View {
 }
 
 private extension ReadingBookmarkMenuRow.Action {
-    var title: String {
+    /// The action alone, beside the bookmark's name in its row.
+    var shortTitle: String {
         switch self {
         case .remove:
-            lAndroid("remove_button")
+            l("button.remove")
         case .moveHere:
             l("bookmarks.reading.move-here")
         case .setHere:

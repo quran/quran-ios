@@ -33,6 +33,16 @@ public enum NavigationBarButton {
         button(systemItem: .close, tintColor: .label, action: action)
     }
 
+    /// Backs out of an editing flow without committing it, opposite Done. Like Done, it keeps its place when
+    /// the bar runs out of room, so backing out never hides in an overflow menu.
+    public static func cancel(action: @escaping @MainActor @Sendable () -> Void) -> UIBarButtonItem {
+        let button = button(systemItem: .cancel, tintColor: .label, action: action)
+        if #available(iOS 27.0, *) {
+            button.visibilityPriority = .high
+        }
+        return button
+    }
+
     public static func add(
         accessibilityLabel: String,
         action: @escaping @MainActor @Sendable () -> Void
@@ -68,15 +78,6 @@ public enum NavigationBarButton {
             tintColor: .label,
             action: action
         )
-    }
-
-    /// A secondary action with an image that isn't an SF Symbol, like the reading bookmark's ribbon.
-    public static func secondary(
-        customImage: UIImage?,
-        accessibilityLabel: String,
-        action: @escaping @MainActor @Sendable () -> Void
-    ) -> UIBarButtonItem {
-        button(image: customImage, title: accessibilityLabel, tintColor: .label, action: action)
     }
 
     /// Shares a whole list. It inherits the window tint, as it always has.

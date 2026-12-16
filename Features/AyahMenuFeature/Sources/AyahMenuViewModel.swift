@@ -6,8 +6,12 @@
 //  Copyright © 2019 Quran.com. All rights reserved.
 //
 
+import Analytics
 import AnnotationsService
 import Crashing
+#if QURAN_SYNC
+import FeaturesSupport
+#endif
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -52,11 +56,14 @@ final class AyahMenuViewModel {
         let verses: [AyahNumber]
         let textRetriever: ShareableVerseTextRetriever
         let notes: [QuranAnnotations.Note]
+        let analytics: AnalyticsLibrary
         #if QURAN_SYNC
+        let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
-        let readingBookmark: PlacedReadingBookmark?
-        let placedReadingBookmarks: [PlacedReadingBookmark]?
+        let readingBookmarks: [ReadingBookmark]?
+        let readingBookmarkActions: ReadingBookmarkActions
+        let showToast: (Toast) -> Void
         #else
         let noteService: NoteService
         #endif
@@ -83,13 +90,11 @@ final class AyahMenuViewModel {
         deps.quranContentStatePreferences.quranMode == .translation
     }
 
+    #if !QURAN_SYNC
     var highlightingColor: HighlightColor {
-        #if QURAN_SYNC
-        return HighlightPreferences.shared.lastUsedHighlightColor
-        #else
-        return deps.noteService.color(from: deps.notes)
-        #endif
+        deps.noteService.color(from: deps.notes)
     }
+    #endif
 
     var playSubtitle: String {
         if deps.verses.count > 1 { // multiple verses selected
@@ -106,28 +111,33 @@ final class AyahMenuViewModel {
     }
 
     #if QURAN_SYNC
-    var bookmarkTitle: String {
-        lFormat("bookmarks.editor.title", deps.verses.count)
-    }
-
     var notesTitle: String {
         lFormat("ayah.menu.notes-count", deps.notes.count)
     }
 
-    var bookmarkState: AyahMenuUI.BookmarkState {
-        let colors = deps.verses.compactMap { deps.highlightVerses[$0] }
-        guard !colors.isEmpty else {
-            let selectedVerses = Set(deps.verses)
-            return selectedVerses.isDisjoint(with: deps.bookmarkedVerses) ? .unhighlighted : .bookmarked
+    /// Whether any selected ayah is in Favorites or another collection.
+    var isInCollection: Bool {
+        !Set(deps.verses).isDisjoint(with: deps.bookmarkedVerses)
+    }
+
+    /// The color every selected ayah is highlighted in, or nil when their colors differ or some aren't highlighted.
+    var selectedHighlightColor: HighlightColor? {
+        let colors = deps.verses.map { deps.highlightVerses[$0] }
+        guard let color = colors.first, colors.allSatisfy({ $0 == color }) else {
+            return nil
         }
-        guard colors.count == deps.verses.count, Set(colors).count == 1, let color = colors.first else {
-            return .partiallyHighlighted
-        }
-        return .highlighted(color)
+        return color
+    }
+
+    var isHighlighted: Bool {
+        deps.verses.contains { deps.highlightVerses[$0] != nil }
     }
 
     /// Built on first read, when the menu is presented, so each presentation counts one view of the New badge.
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
+
+    /// The reading the row acts on, decided once so the row's title and its action agree.
+    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(among: deps.readingBookmarks ?? [])
     #endif
 
     var repeatSubtitle: String {
@@ -135,14 +145,6 @@ final class AyahMenuViewModel {
             return l("ayah.menu.selected-verse")
         }
         return l("ayah.menu.selected-verses")
-    }
-
-    var usesSyncedNotesIcon: Bool {
-        #if QURAN_SYNC
-        return true
-        #else
-        return false
-        #endif
     }
 
     var noteState: AyahMenuUI.NoteState {
@@ -178,6 +180,34 @@ final class AyahMenuViewModel {
     }
 
     #if QURAN_SYNC
+    /// Highlights the selected ayahs in `color`, or only dismisses the menu when they already all are.
+    func highlight(color: HighlightColor) async {
+        guard !isUpdatingHighlight else {
+            return
+        }
+        guard color != selectedHighlightColor else {
+            logger.info("AyahMenu: highlight \(color) already set. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+            listener?.dismissAyahMenu()
+            return
+        }
+        logger.info("AyahMenu: highlight \(color). Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+        await updateHighlight(failureReason: "Failed to update highlights") { [deps] in
+            try await deps.highlightService.setHighlight(color, for: deps.verses)
+            deps.analytics.highlight(verses: deps.verses)
+        }
+    }
+
+    func removeHighlight() async {
+        guard !isUpdatingHighlight else {
+            return
+        }
+        logger.info("AyahMenu: remove highlight. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
+        await updateHighlight(failureReason: "Failed to remove highlights") { [deps] in
+            try await deps.highlightService.removeHighlight(for: deps.verses)
+            deps.analytics.unhighlight(verses: deps.verses)
+        }
+    }
+
     func bookmark() {
         logger.info("AyahMenu: bookmark tapped. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         listener?.showCollectionEditor(for: deps.verses)
@@ -202,6 +232,33 @@ final class AyahMenuViewModel {
     #endif
 
     #if QURAN_SYNC
+    func toggleReadingBookmark() async {
+        guard let ayah = selectedAyah else {
+            return
+        }
+        // Disabled until the bookmarks load, since a bookmark placed elsewhere would be replaced without an undo.
+        guard let bookmarks = deps.readingBookmarks else {
+            return
+        }
+        logger.info("AyahMenu: toggle reading bookmark \(likelyReadingBookmarkSlot). Verses: \(ayah.nonLocalizedDescription)")
+        listener?.dismissAyahMenu()
+        do {
+            let change = try await deps.readingBookmarkActions.toggle(
+                likelyReadingBookmarkSlot,
+                at: .ayah(ayah),
+                bookmarks: bookmarks,
+                naming: .likely
+            )
+            deps.showToast(change.toast)
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: "Failed to change reading bookmark from the Ayah menu")
+            listener?.showError(error)
+        }
+    }
+
     func showReadingBookmarkMenu() {
         guard let ayah = selectedAyah else {
             return
@@ -244,6 +301,7 @@ final class AyahMenuViewModel {
             let lines = try await retrieveSelectedAyahText()
             listener?.dismissAyahMenu()
             UIPasteboard.general.string = lines.joined(separator: "\n")
+            deps.analytics.copyVerses(deps.verses)
         } catch {
             if error.isCancelled {
                 return
@@ -259,6 +317,7 @@ final class AyahMenuViewModel {
             let lines = try await retrieveSelectedAyahText()
             let withNewLines = lines.joined(separator: "\n")
             listener?.shareText([withNewLines], in: deps.sourceView, at: deps.pointInView)
+            deps.analytics.shareVerses(deps.verses)
         } catch {
             if error.isCancelled {
                 return
@@ -279,33 +338,63 @@ final class AyahMenuViewModel {
     private let deps: Deps
     #if QURAN_SYNC
     private let ayahMenuPreferences = AyahMenuPreferences.shared
+    /// True while a highlight write runs; color and remove taps are ignored meanwhile, so writes never interleave.
+    private var isUpdatingHighlight = false
     #endif
 
     // MARK: - Helper
 
     #if QURAN_SYNC
+    /// Dismisses the menu, then runs `write`; a failure is shown once the menu is gone.
+    private func updateHighlight(failureReason: String, write: () async throws -> Void) async {
+        isUpdatingHighlight = true
+        defer { isUpdatingHighlight = false }
+        listener?.dismissAyahMenu()
+        do {
+            try await write()
+        } catch {
+            if error.isCancelled {
+                return
+            }
+            crasher.recordError(error, reason: failureReason)
+            listener?.showError(error)
+        }
+    }
+
     private func makeReadingBookmarkState() -> AyahMenuUI.ReadingBookmarkState {
         let showsNewBadge = recordReadingBookmarkNewBadgeView()
-        guard selectedAyah != nil else {
+        guard let ayah = selectedAyah else {
             return .disabled(message: l("ayah.menu.reading-bookmark.single-ayah-only"))
         }
-        let subtitle = if let bookmark = deps.readingBookmark {
-            bookmark.displayName
-        } else if deps.placedReadingBookmarks?.isEmpty == true {
-            l("bookmarks.reading.set-here")
-        } else {
-            l("bookmarks.reading.move-here")
+        guard let bookmarks = deps.readingBookmarks else {
+            return .loading
         }
-        return .available(bookmark: deps.readingBookmark, subtitle: subtitle, showsNewBadge: showsNewBadge)
+        let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
+        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch bookmark.placement {
+        case .unplaced:
+            .unplaced
+        case .ayah(let bookmarkedAyah):
+            bookmarkedAyah == ayah ? .here : .elsewhere(.ayah(bookmarkedAyah))
+        case .page(let page):
+            .elsewhere(.page(page))
+        }
+        let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
+        return .available(.init(
+            slot: likelyReadingBookmarkSlot,
+            title: action.title(for: bookmark, naming: .likely),
+            displayName: bookmark.displayName,
+            location: location,
+            showsNewBadge: showsNewBadge
+        ))
     }
 
     private func recordReadingBookmarkNewBadgeView() -> Bool {
         // Unknown until the bookmarks load: neither show, count, nor retire.
-        guard let placedReadingBookmarks = deps.placedReadingBookmarks else {
+        guard let readingBookmarks = deps.readingBookmarks else {
             return false
         }
         // Retire for good once a bookmark exists, so removing every bookmark later doesn't bring it back.
-        if !placedReadingBookmarks.isEmpty {
+        if readingBookmarks.contains(where: { $0.placement != .unplaced }) {
             ayahMenuPreferences.isReadingBookmarkNewBadgeRetired = true
         }
         guard selectedAyah != nil,

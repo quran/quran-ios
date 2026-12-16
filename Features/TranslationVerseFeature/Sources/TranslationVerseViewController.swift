@@ -138,7 +138,7 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
         state.fontSize = .alwaysOn
         state.twoPages = .alwaysOff
         state.verticalScrolling = .alwaysOff
-        let viewController = moreMenuBuilder.build(withListener: self, model: MoreMenuModel(isWordPointerActive: false, state: state))
+        let viewController = moreMenuBuilder.build(withListener: self, model: MoreMenuModel(isWordPointerActive: false, state: state, isRegularHeight: false))
         presentPopover(viewController, pointingTo: item, permittedArrowDirections: [.up, .down])
     }
 
@@ -161,7 +161,11 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
             firstLineFont: .systemFont(ofSize: 15, weight: .light),
             secondLineFont: .boldSystemFont(ofSize: 15)
         )
-        titleView.firstLineAttributedText = firstLine.attributedString(ofSize: .subheadline)
+        // The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
+        titleView.firstLineAttributedText = firstLine.attributedString(
+            ofSize: .subheadline,
+            maximumContentSizeCategory: .extraExtraExtraLarge
+        )
         titleView.secondLine = secondLine
         titleView.isAccessibilityElement = true
         titleView.accessibilityLabel = accessibilityLabel
@@ -197,4 +201,10 @@ extension TranslationVerseViewController: MoreMenuListener {
     func onIsWordPointerActiveUpdated(to isWordPointerActive: Bool) {
         fatalError("Not supported in the translation verse screen.")
     }
+
+    #if QURAN_SYNC
+    /// The translation verse screen's More menu has no reading bookmarks row.
+    func onReadingBookmarksTapped() {
+    }
+    #endif
 }

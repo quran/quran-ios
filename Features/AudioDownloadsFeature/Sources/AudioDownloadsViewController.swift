@@ -40,7 +40,7 @@ final class AudioDownloadsViewController: UIHostingController<AudioDownloadsView
     }
 
     private func initialize() {
-        title = lAndroid("audio_manager")
+        title = l("audio-manager.title")
 
         editController = NavigationEditModeController(
             navigationItem: navigationItem,

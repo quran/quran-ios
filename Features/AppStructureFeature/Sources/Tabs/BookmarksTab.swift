@@ -56,7 +56,7 @@ private final class BookmarksTabInteractor: TabInteractor {
 final class BookmarksTabViewController: TabViewController {
     override func getTabBarItem() -> UITabBarItem {
         UITabBarItem(
-            title: lAndroid("menu_bookmarks"),
+            title: l("tab.bookmarks"),
             image: NoorSystemImage.bookmarkOutline.uiImage,
             selectedImage: NoorSystemImage.bookmark.uiImage
         )

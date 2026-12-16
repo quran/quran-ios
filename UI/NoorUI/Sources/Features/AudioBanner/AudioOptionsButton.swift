@@ -5,6 +5,17 @@ struct AudioOptionsButton: View {
     let summary: AudioOptionsSummary
     let action: () -> Void
 
+    var body: some View {
+        // Capped outside the content, so its scaled metrics follow the capped size too.
+        AudioOptionsButtonContent(summary: summary, action: action)
+            .dynamicTypeSize(...AudioControlMetrics.maximumControlTextSize)
+    }
+}
+
+private struct AudioOptionsButtonContent: View {
+    let summary: AudioOptionsSummary
+    let action: () -> Void
+
     @ScaledMetric private var dotSize = 8
     @ScaledMetric private var dotBorder = 2
     @ScaledMetric(relativeTo: .caption2) private var summarySpacing = 2

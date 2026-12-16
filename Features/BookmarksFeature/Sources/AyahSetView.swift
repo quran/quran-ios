@@ -45,19 +45,19 @@ private struct AyahSetContentView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.systemGroupedBackground)
+        .background(Color.systemGroupedBackground.ignoresSafeArea())
     }
 
     private var ayahList: some View {
         NoorList {
             Section {
                 NoorListRows(
-                    viewModel.content.ayahs.map(SelfIdentifiable.init),
-                    onDelete: { item in
-                        { await viewModel.removeAyah(item.value) }
+                    viewModel.entries,
+                    onDelete: { entry in
+                        { await viewModel.removeAyah(entry.ayah) }
                     }
-                ) { item in
-                    ayahRow(item.value)
+                ) { entry in
+                    ayahRow(entry)
                 }
             } header: {
                 if let header = viewModel.content.header {
@@ -84,7 +84,7 @@ private struct AyahSetContentView: View {
 
     private var emptyState: some View {
         NoorListEmptyState(
-            title: lAndroid("bookmarks_list_empty"),
+            title: l("bookmarks.collections.ayahs.no-data.title"),
             text: emptyStateText,
             image: viewModel.content.highlightColor == nil ? .star : .colorSwatch,
             style: .prominent(
@@ -103,11 +103,13 @@ private struct AyahSetContentView: View {
         )
     }
 
-    private func ayahRow(_ ayah: AyahNumber) -> some View {
-        NoorListItem(
+    private func ayahRow(_ entry: AyahSetEntry) -> some View {
+        let ayah = entry.ayah
+        return NoorListItem(
             rightPretitle: quranText(ayah),
             title: "\(ayah: ayah) · \(ayah.page.localizedName)",
             titleColor: .secondaryLabel,
+            subtitle: .init(text: .text(entry.date.timeAgo()), location: .trailing),
             action: .sync { viewModel.navigateTo(ayah) }
         )
         .accessibilityHint(l("bookmarks.collections.ayahs.open-hint"))

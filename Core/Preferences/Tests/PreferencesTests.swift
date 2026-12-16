@@ -46,6 +46,14 @@ final class PreferencesTests: XCTestCase {
         XCTAssertEqual(userDefaults.string(forKey: Self.optionalKey.key), "2.6.0")
     }
 
+    func testStoredFalseInOptionalBoolPreferenceReadsBackAsFalse() {
+        let key = PreferenceKey<Bool?>("optionalBool", nil)
+
+        preferences.setValue(false, forKey: key)
+
+        XCTAssertEqual(preferences.valueForKey(key), false)
+    }
+
     func testUnsetOptionalPreferenceReturnsDefaultValue() {
         let holder = OptionalPreferenceHolder(preferences: preferences)
 

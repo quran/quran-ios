@@ -8,9 +8,10 @@ import XCTest
 @MainActor
 final class AyahReadingBookmarkIndicatorTests: XCTestCase {
     func test_accessibilityLabel_identifiesAyahAndEveryReadingBookmark() {
+        let ayah = Quran.hafsMadani1405.suras[1].verses[254]
         let button = AyahReadingBookmarkButton(
-            ayah: Quran.hafsMadani1405.suras[1].verses[254],
-            slots: [.teal, .orange],
+            ayah: ayah,
+            bookmarks: [.init(.teal), .init(.orange)],
             size: CGSize(width: 12, height: 12),
             action: { _ in }
         )
@@ -21,10 +22,25 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         )
     }
 
+    func test_accessibilityLabel_usesCustomReadingBookmarkNames() {
+        let ayah = Quran.hafsMadani1405.suras[1].verses[77]
+        let button = AyahReadingBookmarkButton(
+            ayah: ayah,
+            bookmarks: [.init(.teal), .init(.orange, name: "Khatmah")],
+            size: CGSize(width: 12, height: 12),
+            action: { _ in }
+        )
+
+        XCTAssertEqual(
+            button.accessibilityLabel,
+            "Al-Baqarah, Ayah 78; Reading Bookmark: Teal; Reading Bookmark: Khatmah"
+        )
+    }
+
     func test_smallMarker_hasAtLeast44PointLayout() {
         let button = AyahReadingBookmarkButton(
             ayah: Quran.hafsMadani1405.suras[1].verses[4],
-            slots: [.teal],
+            bookmarks: [.init(.teal)],
             size: CGSize(width: 8, height: 8),
             action: { _ in }
         )
@@ -116,15 +132,31 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ayahs = Array(Quran.hafsMadani1405.suras[1].verses.prefix(3))
         let markers = ayahs.map { AyahMarkerPlacement(ayah: $0, frame: .zero) }
 
-        let bookmarked = markers.bookmarked(by: [ayahs[0]: [.teal], ayahs[1]: []])
+        let bookmarked = markers.bookmarked(by: [ayahs[0]: [.init(.teal)], ayahs[1]: []])
 
         XCTAssertEqual(bookmarked, [markers[0]])
     }
 
     func test_pageRibbons_accessibilityLabelNamesThePageAndEverySlot() {
-        let ribbons = PageReadingBookmarkRibbons(page: Quran.hafsMadani1405.pages[2], slots: [.teal, .red], onTap: { _ in })
+        let page = Quran.hafsMadani1405.pages[2]
+        let ribbons = PageReadingBookmarkRibbons(
+            page: page,
+            bookmarks: [.init(.teal), .init(.red)],
+            onTap: { _ in }
+        )
 
         XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Teal; Reading Bookmark: Red")
+    }
+
+    func test_pageRibbons_accessibilityLabelUsesCustomReadingBookmarkNames() {
+        let page = Quran.hafsMadani1405.pages[2]
+        let ribbons = PageReadingBookmarkRibbons(
+            page: page,
+            bookmarks: [.init(.teal, name: "Hifz"), .init(.red)],
+            onTap: { _ in }
+        )
+
+        XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Hifz; Reading Bookmark: Red")
     }
 
     func test_pageRibbons_stepByAFractionOfTheirWidth() {
@@ -146,23 +178,34 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
     }
 
     func test_readingPins_useSlotAccessibleNames() {
-        let teal = AyahIndicator.readingBookmark(.teal)
-        let orange = AyahIndicator.readingBookmark(.orange)
+        let teal = indicator(.teal)
+        let orange = indicator(.orange)
         let indicators: Set<AyahIndicator> = [orange, .note, teal]
 
         XCTAssertEqual(indicators.ordered, [teal, orange, .note])
         XCTAssertEqual(teal.accessibilityLabel, "Reading Bookmark: Teal")
     }
 
+    func test_readingPins_useCustomReadingBookmarkNames() {
+        let orange = indicator(.orange, name: "Khatmah")
+
+        XCTAssertEqual(Set<AyahIndicator>([.note, orange]).ordered, [orange, .note])
+        XCTAssertEqual(orange.accessibilityLabel, "Reading Bookmark: Khatmah")
+    }
+
     func test_readingPins_haveStableOrderAndDistinctAccessibleNames() {
-        let teal = AyahIndicator.readingBookmark(.teal)
-        let orange = AyahIndicator.readingBookmark(.orange)
-        let red = AyahIndicator.readingBookmark(.red)
+        let teal = indicator(.teal)
+        let orange = indicator(.orange)
+        let red = indicator(.red)
         let indicators: Set<AyahIndicator> = [.note, red, teal, orange]
 
         XCTAssertEqual(indicators.ordered, [teal, orange, red, .note])
         XCTAssertEqual(Set(indicators.ordered.map(\.accessibilityLabel)).count, 4)
         XCTAssertTrue(orange.accessibilityLabel.contains(ReadingBookmarkSlot.orange.displayName))
+    }
+
+    private func indicator(_ slot: ReadingBookmarkSlot, name: String? = nil) -> AyahIndicator {
+        .readingBookmark(.init(slot, name: name))
     }
 }
 #endif

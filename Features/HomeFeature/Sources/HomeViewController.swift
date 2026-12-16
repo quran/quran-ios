@@ -30,6 +30,11 @@ final class HomeViewController: UIHostingController<HomeView> {
 
     // MARK: Internal
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateLargeTitleDisplayMode()
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         viewModel.setListVisible(true)
@@ -49,11 +54,25 @@ final class HomeViewController: UIHostingController<HomeView> {
     private func initialize() {
         configureSegmentedControl()
         configureNavigationBarButtons()
+        if #available(iOS 27.1, *) {
+            registerForTraitChanges(
+                UITraitCollection.systemTraitsAffectingVerticalBarEdge
+            ) { (self: Self, _: UITraitCollection) in
+                self.updateLargeTitleDisplayMode()
+            }
+        }
+    }
+
+    /// With a vertical bar, like iPhone Duo's folded screen, the segmented control and the large title share a strip that
+    /// scrolls with the list, and going back to Home from a scrolled screen makes UIKit resize it forever. The segmented
+    /// control already names the list, so drop the large title there. Choose Mushaf inherits this mode.
+    private func updateLargeTitleDisplayMode() {
+        navigationItem.largeTitleDisplayMode = traitCollection.hasVerticalBar ? .never : .automatic
     }
 
     private func configureSegmentedControl() {
-        segmentedControl.insertSegment(withTitle: lAndroid("quran_sura"), at: 0, animated: false)
-        segmentedControl.insertSegment(withTitle: lAndroid("quran_juz2"), at: 1, animated: false)
+        segmentedControl.insertSegment(withTitle: l("home.suras"), at: 0, animated: false)
+        segmentedControl.insertSegment(withTitle: l("home.juzs"), at: 1, animated: false)
         segmentedControl.selectedSegmentIndex = viewModel.type.rawValue
         segmentedControl.addTarget(self, action: #selector(segmentChanged), for: .valueChanged)
         navigationItem.titleView = segmentedControl
@@ -104,9 +123,9 @@ final class HomeViewController: UIHostingController<HomeView> {
         let type = HomeViewType(rawValue: segmentedControl.selectedSegmentIndex) ?? .suras
         switch type {
         case .suras:
-            navigationItem.title = lAndroid("quran_sura")
+            navigationItem.title = l("home.suras")
         case .juzs:
-            navigationItem.title = lAndroid("quran_juz2")
+            navigationItem.title = l("home.juzs")
         }
         viewModel.type = type
     }

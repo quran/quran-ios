@@ -39,7 +39,7 @@ final class SearchViewController: UIViewController, UISearchBarDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = lAndroid("menu_search")
+        title = l("tab.search")
 
         addFullScreenChild(searchResultsViewController)
 

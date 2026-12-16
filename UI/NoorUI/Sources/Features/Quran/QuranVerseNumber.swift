@@ -92,9 +92,16 @@ public struct QuranVerseNumber: View {
 #if QURAN_SYNC
 #Preview("Verse number and indicators") {
     VStack(spacing: 0) {
-        ForEach([Set<AyahIndicator>(), [.note], [.readingBookmark(.teal), .readingBookmark(.orange), .collection, .note]], id: \.self) { indicators in
+        let verse = Quran.hafsMadani1405.suras[1].verses[7]
+        let bookmarks: Set<AyahIndicator> = [
+            .readingBookmark(.init(.teal)),
+            .readingBookmark(.init(.orange, name: "Khatmah")),
+            .collection,
+            .note,
+        ]
+        ForEach([Set<AyahIndicator>(), [.note], bookmarks], id: \.self) { indicators in
             QuranVerseNumber(
-                verse: Quran.hafsMadani1405.suras[1].verses[7],
+                verse: verse,
                 indicators: indicators,
                 onTapped: { _ in }
             )

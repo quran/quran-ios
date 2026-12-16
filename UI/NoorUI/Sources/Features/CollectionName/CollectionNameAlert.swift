@@ -51,7 +51,7 @@ public extension View {
             )
         ) {
             TextField(l("bookmarks.collections.new.placeholder"), text: name)
-            Button(lAndroid("cancel"), role: .cancel) {}
+            Button(l("button.cancel"), role: .cancel) {}
             Button(title) {
                 Task { await submit() }
             }

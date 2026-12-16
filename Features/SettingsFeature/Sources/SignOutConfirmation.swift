@@ -73,7 +73,7 @@ extension View {
                     review()
                 }
             } else {
-                Button(lAndroid("cancel"), role: .cancel) {}
+                Button(l("button.cancel"), role: .cancel) {}
             }
             Button(l("setting.quran_account.sign_out"), role: .destructive) {
                 Task { await signOut() }

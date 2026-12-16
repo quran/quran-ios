@@ -24,7 +24,7 @@ let mobileSyncPackageDependency: Package.Dependency = {
     if let localMobileSyncPackagePath, !localMobileSyncPackagePath.isEmpty {
         return .package(path: localMobileSyncPackagePath)
     }
-    return .package(url: "https://github.com/quran/mobile-sync-spm.git", .upToNextMinor(from: "0.4.16"))
+    return .package(url: "https://github.com/quran/mobile-sync-spm.git", .upToNextMinor(from: "0.5.0"))
 }()
 
 let mobileSyncPackageDependencies: [Package.Dependency] =
@@ -507,6 +507,7 @@ private func domainTargets() -> [[Target]] {
         ], testDependencies: [
             "TranslationServiceFake",
             "BatchDownloaderFake",
+            "VerseTextPersistence",
         ]),
 
         target(type, name: "TranslationServiceFake", hasTests: false, dependencies: [
@@ -620,6 +621,7 @@ private func featuresTargets() -> [[Target]] {
         target(type, name: "AppDependenciesFake", hasTests: false, dependencies: [
             "Analytics",
             "AnalyticsFake",
+            "AnnotationsService",
             "AppDependencies",
             "AuthenticationClient",
             "AuthenticationClientFake",
@@ -638,11 +640,14 @@ private func featuresTargets() -> [[Target]] {
         target(type, name: "FeaturesSupport", dependencies: [
             "BatchDownloader",
             "Analytics",
+            "AnnotationsService",
             "AuthenticationClient",
+            "Crashing",
             "Localization",
             "NoorUI",
             "Preferences",
             "QuranAnnotations",
+            "QuranKit",
             "SystemDependencies",
             "VLogging",
         ], testDependencies: [
@@ -660,9 +665,11 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "AyahMenuFeature", dependencies: [
+            "Analytics",
             "AppDependencies",
             "QuranAudioKit",
             "AnnotationsService",
+            "FeaturesSupport",
             "NoorUI",
             "Preferences",
             "QuranLocalization",
@@ -671,12 +678,12 @@ private func featuresTargets() -> [[Target]] {
             "AnalyticsFake",
             "NotePersistence",
             "QuranResources",
-        ]),
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
             "AnnotationsService",
             "AppDependencies",
-            "Crashing",
+            "FeaturesSupport",
             "Localization",
             "NoorUI",
             "Preferences",
@@ -816,10 +823,12 @@ private func featuresTargets() -> [[Target]] {
             "SystemDependenciesFake",
         ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
-        target(type, name: "QuranPagesFeature", hasTests: false, dependencies: [
+        target(type, name: "QuranPagesFeature", dependencies: [
             "NoorUI",
             "QuranKit",
             "Caching",
+        ], testDependencies: [
+            "QuranKit",
         ]),
 
         target(type, name: "QuranImageFeature", dependencies: [
@@ -963,7 +972,10 @@ private func featuresTargets() -> [[Target]] {
             "ReadingService",
             "QuranLocalization",
             "ReadingBookmarkMenuFeature",
-        ], testDependencies: mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+        ], testDependencies: [
+            "AnalyticsFake",
+            "AppDependenciesFake",
+        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
 
         target(type, name: "AppIconFeature", dependencies: [
             "Analytics",

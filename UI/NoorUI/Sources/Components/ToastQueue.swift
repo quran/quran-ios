@@ -19,8 +19,21 @@ struct ToastQueue<Target> {
         isShowing ? entries.first : nil
     }
 
+    /// Queues `toast` behind the others, dropping the waiting toasts it replaces.
     mutating func append(_ toast: Toast, to target: Target) {
+        removeWaiting { toast.replaces($0) }
         entries.append(Entry(toast: toast, target: target))
+    }
+
+    /// Swaps `toast` in for the showing toast it replaces, dropping the waiting ones it replaces too.
+    /// Returns `false`, changing nothing, otherwise.
+    mutating func replaceShowing(with toast: Toast, to target: Target) -> Bool {
+        guard let showing, toast.replaces(showing.toast) else {
+            return false
+        }
+        removeWaiting { toast.replaces($0) }
+        entries[0] = Entry(toast: toast, target: target)
+        return true
     }
 
     /// The entry to show next, now showing, or `nil` while one shows or none waits.
@@ -44,12 +57,16 @@ struct ToastQueue<Target> {
     /// Drops the waiting toasts with `id`. The showing toast stays until its presenter dismisses it
     /// and calls `removeShowing()`.
     mutating func removeWaiting(id: UUID) {
-        let firstWaiting = isShowing ? 1 : 0
-        entries[firstWaiting...].removeAll { $0.toast.id == id }
+        removeWaiting { $0.id == id }
     }
 
     // MARK: Private
 
     private var entries: [Entry] = []
     private var isShowing = false
+
+    private mutating func removeWaiting(where shouldRemove: (Toast) -> Bool) {
+        let firstWaiting = isShowing ? 1 : 0
+        entries[firstWaiting...].removeAll { shouldRemove($0.toast) }
+    }
 }

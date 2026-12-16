@@ -42,6 +42,11 @@ open class BaseNavigationController: UINavigationController {
         topViewController?.prefersStatusBarHidden ?? super.prefersStatusBarHidden
     }
 
+    /// The top screen picks the status bar style, so one like the reader can match its own background.
+    override public var childForStatusBarStyle: UIViewController? {
+        topViewController
+    }
+
     override public func setNavigationBarHidden(_ hidden: Bool, animated: Bool) {
         if let vc = topViewController as? ForcedNavigationBarVisibilityController {
             super.setNavigationBarHidden(vc.navigationBarHidden, animated: animated)

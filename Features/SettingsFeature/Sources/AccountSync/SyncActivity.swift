@@ -75,9 +75,33 @@ struct SyncActivity: Equatable {
         return max(at, lastRun ?? at)
     }
 
-    /// The held items the user can fix: the ones that don't just wait on another held item.
+    /// The held items the card and the Not syncing list show. Leaves out Favorites, which only a download links, and
+    /// what waits on it, until a sync has succeeded.
+    ///
+    /// `lastSynced` comes from MobileSync's history, which keeps only the latest 100 runs, so it is `nil` again after
+    /// 100 failed runs in a row. That's fine: the first successful sync linked Favorites, so nothing is left out.
+    var shownHeldItems: [MobileSyncHeldItem] {
+        guard lastSynced == nil else {
+            return heldItems
+        }
+        return heldItems.filter { $0.reason != .notYetLinked && $0.waitingOn?.reason != .notYetLinked }
+    }
+
+    /// The held items a Not syncing list shows: every one when `showsEvery`, as the sign-out warning counts them,
+    /// otherwise the ``shownHeldItems``.
+    func listedHeldItems(showsEvery: Bool) -> [MobileSyncHeldItem] {
+        showsEvery ? heldItems : shownHeldItems
+    }
+
+    /// Every held item the user can fix: the ones that don't just wait on another held item. Sign-out deletes them,
+    /// so its warning counts these.
     var blockingItems: [MobileSyncHeldItem] {
         heldItems.filter { $0.waitingOn == nil }
+    }
+
+    /// The ``blockingItems`` that ``shownHeldItems`` keeps.
+    var blockingShownItems: [MobileSyncHeldItem] {
+        shownHeldItems.filter { $0.waitingOn == nil }
     }
 
     /// Follows MobileSync's status, runs and held items until the task iterating it is cancelled.

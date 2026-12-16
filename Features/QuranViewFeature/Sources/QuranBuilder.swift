@@ -12,6 +12,7 @@ import AudioBannerFeature
 import AyahMenuFeature
 #if QURAN_SYNC
 import BookmarksFeature
+import FeaturesSupport
 #endif
 import MoreMenuFeature
 import NoteEditorFeature
@@ -46,11 +47,12 @@ public struct QuranBuilder {
         let quran = reading.quran
         #if QURAN_SYNC
         let noteService = container.mobileSyncNoteService()
+        let readingBookmarkService = container.readingBookmarkService()
         let annotationsObserver = QuranAnnotationsObserver(
             noteService: noteService,
             highlightService: container.ayahHighlightService(),
             collectionService: container.ayahBookmarkCollectionService(),
-            readingBookmarkService: container.readingBookmarkService(),
+            readingBookmarkService: readingBookmarkService,
             quran: quran,
             overlayService: overlayService
         )
@@ -66,10 +68,17 @@ public struct QuranBuilder {
             translationVerseBuilder: TranslationVerseBuilder(container: container),
             resources: container.readingResources,
             annotationsObserver: annotationsObserver,
+            analytics: container.analytics,
             ayahNotesBuilder: AyahNotesBuilder(container: container),
             bookmarkAyahsBuilder: BookmarkAyahsBuilder(container: container),
             noteService: noteService,
-            readingBookmarkMenuBuilder: ReadingBookmarkMenuBuilder(container: container)
+            readingBookmarks: ReaderReadingBookmarks(
+                actions: ReadingBookmarkActions(service: readingBookmarkService, likely: container.likelyReadingBookmark),
+                likely: container.likelyReadingBookmark,
+                openedFrom: input.openedReadingBookmark,
+                annotationsObserver: annotationsObserver,
+                menuBuilder: ReadingBookmarkMenuBuilder(container: container)
+            )
         )
         #else
         let pageBookmarkService = PageBookmarkService(persistence: container.pageBookmarkPersistence)
@@ -91,8 +100,8 @@ public struct QuranBuilder {
             translationVerseBuilder: TranslationVerseBuilder(container: container),
             resources: container.readingResources,
             annotationsObserver: annotationsObserver,
-            noteEditorBuilder: NoteEditorBuilder(container: container),
             analytics: container.analytics,
+            noteEditorBuilder: NoteEditorBuilder(container: container),
             pageBookmarkService: pageBookmarkService,
             noteService: noteService
         )

@@ -1,137 +1,114 @@
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "تاقاش";
-// Metadata: Translated by ChatGPT; human review required.
 "button.delete" = "ئۆچۈرۈش";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "تېخىمۇ كۆپ";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+"button.cancel" = "ۋاز كەچ";
+"button.ok" = "جەزملە";
+"button.remove" = "چىقىرىۋەت";
+"button.retry" = "قايتا سىنا";
+"button.undo" = "يېنىۋال";
+/* VoiceOver label or value while something loads. */
+"accessibility.loading" = "يۈكلەۋاتىدۇ…";
+/* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
+"accessibility.toast.action" = "%@ كۇنۇپكىسى";
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = "، ";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "خاتالىق";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.connection_lost" = "تور ئۇلىنىشى ئۈزۈلدى. تۇراقلىق ئۇلىنىش بار جايغا يۆتكىلىڭ ياكى ئۇلىنىش تۇراقلىق بولغۇچە ساقلاڭ.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.international_roaming_off" = "خەلقئارا ساياھەتچىلىككە رۇخسەت قىلىنمايدۇ. خەلقئارا ساياھەتچىلىك تەڭشەشنى ئۆزگەرتىڭ ياكى Wi-Fi قوزغىتىڭ.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.not_connected_to_internet" = "تورغا ئۇلانمىغان. Wi-Fi ياكى يانفون سانلىق مەلۇمات ئۇلىنىشىنى قوزغىتىڭ.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.general" = "ھەي! بىرەر نەرسە خاتا بولدى. قايتا سىناپ بېقىڭ.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.no_disk_space" = "چۈشۈرۈشلەرنى ساقلاش ۈچۈن بوش دىسكا ئورنى يوق.";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "ساقلاش بوشلۇقى يېتەرلىك ئەمەس";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "ئۈسكۈنىڭىزنىڭ ساقلاش بوشلۇقى توشۇپ كەتكەچكە، قۇرئان ئەپى خەتكۈچ ۋە ئىزاھاتلىرىڭىزنى ئاچالمايدۇ. ئازراق بوشلۇق بىكارلاپ، ئاندىن قايتا سىناڭ.";
-
-// MARK: - Quran
-
-// Metadata: Translated by ChatGPT; human review required.
 "ayah" = "ئايەت";
-// Metadata: Translated by ChatGPT; human review required.
 "surah" = "سۈرە";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "قۇرئان";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@، %2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "%@-بەت";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@، %2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "ھىزب %@";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%1$@ %2$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "%1$d-ئايەت";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "%1$@–%2$@-بەت، %3$@-پارە";
-
-// MARK: - Translation
-
-// Metadata: Translated by ChatGPT; human review required.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
+"quran.page.description" = "%1$@-بەت، %2$@-پارە";
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
+"quran.juz.name" = "%1$@ -پارە";
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
+"quran.sura.title" = "سۈرە %1$@";
+/* A surah revealed in Makkah, in the Home surah list. */
+"quran.sura.makki" = "مەككە";
+/* A surah revealed in Madinah, in the Home surah list. */
+"quran.sura.madani" = "مەدىنە";
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
+"quran.quarter.one-quarter" = "¼";
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
+"quran.quarter.half" = "½";
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
+"quran.quarter.three-quarters" = "¾";
 "translation.text-type.translation" = "تەرجىمە";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text-type.transliteration" = "يېزىق ئۆزگەرتىش";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "تاللانغان";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.downloadedTranslations" = "چۈشۈرۈلدى";
+/* Title of the translations screen and its Settings row. */
+"translation.list.title" = "تەرجىمىلەر";
 "translation.translator" = "تەرجىمان: ";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@:";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.see-referenced-verse" = "%d ئايەتنى كۆرۈڭ.";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.read-more" = "تېخىمۇ كۆپ ئوقۇڭ";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "كېيىنكى ئايەت";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "ئالدىنقى ئايەت";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "بەت ئاستى ئىزاھى #%d";
+"translation.text.verse-reference.toast" = "%@ كۆرسىتىلىۋاتىدۇ";
+"translation.text.verse-reference.back" = "قايتىش";
 "error.translation.text-retrieval" = "ھەي! بىرەر نەرسە خاتا بولدى. تەرجىمىنى قايتۇرالمىدۇق.";
-// Metadata: Translated by ChatGPT; human review required.
 "error.translation.text-not-available" = "بۇ ئايەت ئۈچۈن تەرجىمە يوق.";
-
-// MARK: - Search
-
-// Metadata: Translated by ChatGPT; human review required.
 "search.recents.title" = "يېقىندا ئىزدەش";
-// Metadata: Translated by ChatGPT; human review required.
 "search.popular.title" = "ئىزدەشنى مۇنداق سىناپ بېقىڭ";
-// Metadata: Translated by ChatGPT; human review required.
 "search.placeholder.text" = "سۈرە، ئايەت، تەرجىمە، تەپسىر ۋە سانلار";
-// Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "(%2$d) %1$@";
-
-// MARK: - Settings
-
-// Metadata: Translated by ChatGPT; human review required.
+/* Search with no results: %@ is the search term. */
+"search.no-results" = "\"%@\" نىڭ نەتىجىلىرى تېپىلمىدى";
 "setting.write_review" = "ئەپ دۇكىنىدا باھا يېزىڭ...";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.contact_us" = "بىز بىلەن ئالاقىلىشىڭ";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "ئىئانە قىلىش";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.share_app" = "ئەپنى ھەمبەھىرلەڭ...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "مەخپىيەتلىك سىياسىتى";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.app_version" = "ئەپ نەشرى";
-
-// MARK: - Quran Menu
-
-// Metadata: Translated by ChatGPT; human review required.
+"setting.quran_account.signed_in" = "كىردىڭىز";
+"setting.quran_account.profile" = "ھېساباتنى باشقۇرۇش";
+"setting.quran_account.sign_out" = "چىقىش";
+"setting.quran_account.sign_out.confirmation.title" = "Quran.com دىن چىقامسىز؟";
+"setting.quran_account.sign_out.confirmation.message" = "ھەممىسى Quran.com بىلەن ماسقەدەملەندى. خەتكۈچ، توپلام ۋە خاتىرىلىرىڭىز بۇ ئۈسكۈنىدىن ئۆچۈرۈلىدۇ، قايتا كىرگەندە ئەسلىگە كېلىدۇ.";
+"setting.quran_account.sync_devices" = "خەتكۈچلىرىڭىزنى بارلىق ئۈسكۈنىلەردە ماسقەدەملەڭ";
+"setting.quran_account.custom_collections" = "ئىختىيارىي توپلاملىرىڭىزنى ماسقەدەم ساقلاڭ";
+"setting.quran_account.attach_notes" = "ئايەت خاتىرىلىرىڭىزنى ماسقەدەم ساقلاڭ";
 "menu.arabic" = "ئەرەبچە";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translation" = "تەرجىمە/تەپسىر";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.select_translation" = "تەرجىمىلەرنى/تەپسىرنى تاللاڭ";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer" = "سۆز تەرجىمىسى كۆرسەتكۈچى";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer.select_translation" = "كۆرسەتكۈچنى كۆرسىتىش";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.fontSizeLetter" = "A";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translationFontSize" = "تەرجىمە چوڭلۇقى";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.arabicFontSize" = "قۇرئان چوڭلۇقى";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.twoPages" = "ئىككى بەت يانما-يان (شەكىل تەرتىپىدە)";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.verticalScrolling" = "تىك مېكىش";
 "menu.linePageDividers" = "قۇر ئايرىغۇچلار";
 "menu.linePageSidelines" = "يان سىزىقلار";
@@ -144,830 +121,538 @@
 "menu.footnotes" = "بەت ئاستى ئىزاھى تېكىستى";
 "menu.rotate_to_portrait" = "تىك ھالەتكە ئايلاندۇرۇش";
 "menu.rotate_to_landscape" = "توغرا ھالەتكە ئايلاندۇرۇش";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "ئۆرنەك ۋە تەڭشەك";
-
-// MARK: - Theme
-
-// Metadata: Translated by ChatGPT; human review required.
 "theme.light" = "يورۇق";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.dark" = "قاراڭغۇ";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "ئۈسكۈنىگە ماس";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.auto.message" = "قۇرئان ئەپى iPhone-نىڭ كۆرۈنمە تەڭشەكلىرىگە ماسلىشىدۇ";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "كۆرۈنمە";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "ئۆرنەكلەر";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "قەغەز";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "ئەسلى";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "جىمجىت";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "تىنچ";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "دىققەت";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "كۆڭۈلدىكى";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "قارا ۋە ئالتۇن رەڭ";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "كۆك";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "يېشىل";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "گرافىت";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "قېنىق كۆك ۋە ئالتۇن رەڭ";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "قىزغۇچ سېرىق";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "بىنەپشە";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "قىزىل";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "كۆكۈش يېشىل ۋە ئاق";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "رەڭلەر";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "سىنبەلگىلەر";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "ئالاھىدە";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "ئەپ سىنبەلگىسى";
-
-// MARK: - Tabs
-
-// Metadata: Translated by ChatGPT; human review required.
+"app_icon.default" = "كۆڭۈلدىكى";
+"app_icon.section.signature" = "ئالاھىدە";
+"app_icon.section.colors" = "رەڭلەر";
+"app_icon.section.icons" = "سىنبەلگىلەر";
+"app_icon.name.navy_gold" = "قېنىق كۆك ۋە ئالتۇن رەڭ";
+"app_icon.name.teal_white" = "كۆكۈش يېشىل ۋە ئاق";
+"app_icon.name.black_gold" = "قارا ۋە ئالتۇن رەڭ";
+"app_icon.name.blue" = "كۆك";
+"app_icon.name.purple" = "بىنەپشە";
+"app_icon.name.red" = "قىزىل";
+"app_icon.name.orange" = "قىزغۇچ سېرىق";
+"app_icon.name.green" = "يېشىل";
+"app_icon.name.graphite" = "گرافىت";
 "tab.notes" = "ئىزاھاتلار";
-
-// MARK: - Update
-
-// Metadata: Translated by ChatGPT; human review required.
+"tab.bookmarks" = "خەتكۈچلەر";
+"tab.search" = "ئىزدە";
+"tab.settings" = "تەڭشەكلەر";
 "update.filesystem.title" = "سانلىق مەلۇمات بازىسىنى يېڭىلاۋاتىدۇ...";
 "downloading_title" = "چۈشۈرۈۋاتىدۇ…";
-
-// MARK: - Reciters
-
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.title" = "ئاڭلاش ئۈچۈن قارىنى تاللاڭ";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.recent" = "يېقىندا";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.downloaded" = "چۈشۈرۈلگەن";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.all" = "ھەممىسى";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "ھەممىسى (%@)";
-
-// MARK: - Audio
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing.action.modify" = "تەھرىرلەڭ";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "%@ قويۇلۇۋاتىدۇ";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "%@ ئاۋازى چۈشۈرۈلۈۋاتىدۇ";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing-verses.label" = "ئايەتلەرنى قويۇش";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.adjust-end-verse-to-the-end.label" = "ئاخىرقى ئايەتنى ئاخىرىغا تەڭشەڭ";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-start-verse" = "باشلانغۇچ ئايەتنى تاللاڭ";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "ئاخىرقى ئايەتنى تاللاڭ";
-
-// MARK: - Bookmarks
-
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.title" = "خەتكۈچ قوشۇلۋاتىدۇ...";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.text" = "قۇرئاننى ئوقۇغاندا، نۆۋەتتىكى بەتنى بەلگىلەش ئۈچۈن خەتكۈچ توپچىسىنى بېسىڭ.";
-
-// MARK: - Notes
-
-"notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
-"notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.text" = "بىر ئايەتكە بېسىپ تۇتۇڭ. بىرنەچچە ئايەتنى ئۆز ئىچىگە ئالىدىغان قىلىپ تاللاشنى كېڭەيتەلەيسىز، ئاندىن خەتكۈچ توپچىسىنى بېسىڭ.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "(+%d ئايەت)";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.title" = "ئەڭ ياخشىسىنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.body" = "مۇناسىۋەتلىك ئىزاھاتمۇ ئۆچۈرۈلىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.title" = "iCloud مۇۋاپىقىيەتلىشىش";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.body" = "بۇ ئەپ iCloudنى ئىشلىتىپ، قۇرۇلمىلار ئارا بەلگە ۋە يازمىلارنى ماسلاشتۇرىدۇ. سىز ئۇنى قۇرۇلمىڭىزنىڭ iCloud تەڭشەكلىرىدىن ئۆچۈرەلەيسىز.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.placeholder.text" = "خاتىرىلىرىڭىزدىن ئىزدەش";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.title" = "\"%@\" گە ماس كېلىدىغان خاتىرە يوق";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.text" = "ساقلىغان خاتىرىڭىزدىكى باشقا سۆزنى ياكى سۈرە نامىنى سىناپ كۆرۈڭ.";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.title" = "يورۇتۇشلار ئەمدى خەتكۈچلەردە";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.text" = "ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ. يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە.";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
-"notes.highlights.show" = "يورۇتۇشلارنى كۆرسىتىش";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
-"notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
-
-// MARK: - Ayah Menu
-
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.copy" = "كۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.share" = "ھەمبەھرلەش...";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-page" = "بەت ئاخىرىغىچە";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quarter" = "¼ ھىزب ئاخىرىغىچە";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-hizb" = "ھىزب ئاخىرىغىچە";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quran" = "قۇرئان ئاخىرىغىچە";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.repeat" = "تەكرارلاش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verse" = "تاللانغان ئايەت";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verses" = "تاللانغان ئايەتلەر";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight" = "يورۇتۇش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight-select-color" = "رەڭ تاللاش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.add-note" = "قەيتىملىك قوشۇش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.edit-note" = "قەيتىملىكنى تەھرىرلەش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-note" = "قەيتىملىكنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-highlight" = "يورۇتۇشنى ئۆچۈرۈش";
-
-// MARK: - Reading Selector
-
-// Selector UI
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.short" = "تاللاش";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.long" = "نۆۋەتتىكى مۇشاف قىلىپ بەلگىلەش";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.title" = "مۇشاف تاللاش";
-"reading.selector.group.uthmani" = "ئوسمانى";
-"reading.selector.group.tajweed" = "تەجۋىد";
-"reading.selector.group.indopak" = "ھىندى-پاكىستان";
-"reading.selector.badge.experimental" = "تەجرىبە";
-"reading.selector.badge.large-screen-optimized" = "چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selection-description" = "تېخىمۇ كۆپ ئۇچۇرلار ئۈچۈن مۇشافنى تەكشۈرۈڭ.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.hafs" = "خافس مۇشاف";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.604" = "604 بەت";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.lines.15" = "15 قۇرلۇق بەت";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.supported" = "سۆزمۇ-سۆز تەرجىمە";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.not-supported" = "سۆزمۇ-سۆز تەرجىمىسى يوق";
-
-// Hafs 1405
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.title" = "حافس، ئەنئەنىۋى مەدىنە، 1405 ھ.ق.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.description" = "1405 ھ.ق. مەدىنىدە نەشر قىلىنغان ئەنئەنىۋى حافس مۇشافى. بۇ ئەپ ئۇزۇن ۋاقىت بۇ نەشرنى تەقدىم قىلغان.\nپادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.issue" = "1405 ھ.ق. نەشر قىلىنغان";
-
-// Hafs 1421
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.title" = "حافس، مەدىنە، 1421 ھ.ق.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.description" = "1421 ھ.ق. مەدىنىدە نەشر قىلىنغان حافس مۇشافى. پادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.issue" = "1421 ھ.ق. نەشر قىلىنغان";
-
-// Hafs 1440
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.title" = "حافس، مەدىنە، 1440 ھ.ق.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.description" = "1440 ھ.ق. مەدىنىدە نەشر قىلىنغان حافس مۇشافى. پادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.issue" = "1440 ھ.ق. نەشر قىلىنغان";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.title" = "حافس، تەجۋىد";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.description" = "تەجۋىد حافس مۇشافى. ئەلقۇرئان ئەلكەرىم - دار ئەلمەرىپە نەشرى.";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.title" = "تەكشۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.details" = "بۇ تەڭشەكلەر ئەپ ياسايدىغان تەرەپ تەرىپىدىن مەخسۇسىي تەكشۈرۈش ۋە دىياگنوز قىلىش مەقسىتىدە ئىشلىتىلىدۇ.";
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.share_app_logs" = "ئەپ خاتىرىلىرىنى ھەمبەھىرلەش";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs" = "تەكشۈرۈش خاتىرىسىنى يولغا قويۇش";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs.details" = "بۇ تەڭشەك كىيىنكى قېتىم ئەپ قايتا باشلاشتا ئىشقا ئاشىدۇ.";
-"diagnostics.enable_debug_logs.always_on" = "بۇ نەشرىدە تەكشۈرۈش خاتىرىسى ھەمىشە قوزغىتىلغان.";
-
-
-// MARK: - What's new
-
-// Metadata: Translated by ChatGPT; human review required.
-"new.title" = "يېڭىلىقلار";
-// Metadata: Translated by ChatGPT; human review required.
-"new.action" = "داۋاملاشتۇرۇش";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "قۇرئان ئەپى ئەمدى ئاللاھنىڭ كالامىنى چۆرىدىگەن ھالدا ياسالغان بىر يۈرۈش قوراللارنىڭ ئورتاق بەلگىسىنى ئېلىپ يۈرىدۇ. خەتكۈچلىرىڭىز، ئىزاھاتلىرىڭىز ۋە ئىلگىرىلەش ئەھۋالىڭىز دەل سىز قالدۇرغان جايدا.";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "باشقا سىنبەلگە تاللاش";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.title" = "يېڭى سىنبەلگىمىز كەلدى";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts" = "يېڭى مەدىنە مۇشاپلىرى";
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts.details" = "* مەدىنە مۇشاپى 1439 ۋە 1441 قوشۇلدى، پۈتۈن ئېكراننى تولدۇرۇش ئۈچۈن ئەلالاشتۇرۇلدى.";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak" = "ھىندى-پاكىستان — 15 قۇر";
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak.details" = "* يېڭى 15 قۇرلۇق ھىندى-پاكىستان نەسخ ئۇسلۇبىدىكى ئوقۇش كۆرۈنۈشىنى سىناپ بېقىڭ.";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls" = "ئىلغار ئاۋاز تاللانمىلىرى";
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls.details" = "ئىلغار ئاۋاز تاللانمىلىرى قايتا لايىھەلەندى ۋە تېخىمۇ كۆپ كونترول قوشۇلدى — @OKKHALIL3 غا رەھمەت.\n* قويۇش سۈرئىتى 0.25× دىن 2× گىچە — @OKKHALIL3 غا رەھمەت.\n* تەكرار سانى 1× دىن 100× گىچە ۋە ئايلانما تاللاش — @OKKHALIL3 غا رەھمەت.\n* ئايەتلەر ۋە تەكرارلىنىدىغان دائىرىلەر ئارىسىدىكى تەڭشىگىلى بولىدىغان توختاشلار — @abdorizak ۋە @OKKHALIL3 غا رەھمەت.\n* ئالدىن چۈشۈرمەي ئاۋازنى بىۋاسىتە قويۇش — @OKKHALIL3 غا رەھمەت.\n* قۇر ئىچىدىكى ئايەت تاللىغۇچ — @OKKHALIL3 غا رەھمەت.";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates" = "ئىزاھلارنى ئىزدەش ۋە تەھرىرلەش";
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates.details" = "* ئىزاھلارنى تېكىستى ياكى سۈرىسى بويىچە ئىزدەڭ — @abdorizak غا رەھمەت.\n* ئىزاھ كارتىلىرى ۋە ئىزاھ تەھرىرلىگۈچ قايتا لايىھەلەندى.";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates" = "باش بەت ۋە يولباشچىلىق";
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates.details" = "* باش بەتتىكى سۈرە ۋە جۇز تىزىملىكلىرىگە يىغىشقا بولىدىغان جۇز بۆلەكلىرى قوشۇلدى — @OKKHALIL3 غا رەھمەت.\n* بەتلەر ۋە ئايەتلەر ئارىسىدىكى يولباشچىلىق تېخىمۇ بىردەك قىلىندى.";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update" = "تەرجىمە يېڭىلىنىشى";
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update.details" = "* «مۇشاپ» سۆزىنىڭ رۇسچە تەرجىمىسى تۈزىتىلدى — @pulatovpro غا رەھمەت.";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "تاقاق";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "قويۇش چېكى";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼ ھىزب";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "ئىختىيارىي";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "«ئىختىيارىي»دىن باشقا تاللاش «قويۇش چېكى» تەڭشىكىڭىزنىمۇ يېڭىلايدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.reciter" = "قارى";
 "audio.playback-ayah-range" = "قويۇلىدىغان ئايەت دائىرىسى";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playback-speed" = "قويۇش سۈرئىتى";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "تەكرار سانى";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "تەكرارلار ئارىسىدىكى توختاش";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10 سېكۇنت";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1 سېكۇنت";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2 سېكۇنت";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3 سېكۇنت";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5 سېكۇنت";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "كېيىنكى تەكرار باشلىنىشتىن بۇرۇن قانچىلىك توختاشنى بەلگىلەيدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.play-up-to" = "قويۇش چېكى";
+"audio.play-up-to.quarter" = "¼ ھىزب";
+"audio.play-up-to.page" = "بەت";
+"audio.play-up-to.hizb" = "ھىزب";
+"audio.play-up-to.juz" = "پارە";
+"audio.end-at.custom" = "ئىختىيارىي";
+"audio.end-at.description" = "«ئىختىيارىي»دىن باشقا تاللاش «قويۇش چېكى» تەڭشىكىڭىزنىمۇ يېڭىلايدۇ.";
 "audio.streaming.title" = "ئاۋازنى تور ئارقىلىق قويۇش";
-// Metadata: Translated by AI; human review required.
 "audio.dim-other-ayahs.title" = "باشقا ئايەتلەرنى سۇسلاشتۇرۇش";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
 "audio.dim-other-ayahs.footer" = "ئاۋاز قويۇلۇۋاتقاندا، ئوقۇلۇۋاتقان ئايەتتىن باشقا ھەممە ئايەتلەرنى سۇسلاشتۇرىدۇ. دەرھال قوللىنىلىدۇ.";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
 "audio.dim-other-ayahs.description" = "ئاۋاز قويۇلۇۋاتقاندا، ئوقۇلۇۋاتقان ئايەتتىن باشقا ھەممە ئايەتلەرنى سۇسلاشتۇرىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.title" = "ئاۋاز قويۇش";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.page" = "قويۇش نۆۋەتتىكى بەتنىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quarter" = "قويۇش نۆۋەتتىكى ¼ ھىزبنىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.hizb" = "قويۇش نۆۋەتتىكى ھىزبنىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.surah" = "قويۇش نۆۋەتتىكى سۈرىنىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.juz" = "قويۇش نۆۋەتتىكى پارىنىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quran" = "قويۇش قۇرئاننىڭ ئاخىرىغىچە داۋاملىشىدۇ. تور ئارقىلىق قويۇش تاقالغاندا، ئۇ ئايەتلەر ئالدى بىلەن چۈشۈرۈلىدۇ؛ تور ئارقىلىق قويۇش بوشلۇق تېجەيدۇ، ئەمما تور ئۇلىنىشىنى تەلەپ قىلىدۇ.";
-// Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "چۈشۈرمەي قويۇش ئۈچۈن، «ئاۋاز قويۇش» دا «ئاۋازنى تور ئارقىلىق قويۇش» نى ئېچىڭ.";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
+"audio-manager.title" = "ئاۋاز تەڭشەكلىرى";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.delay.off" = "تاقاق";
+"audio.repeat-count" = "تەكرار سانى";
 "audio.verse-delay" = "ھەر ئايەتتىن كېيىن توختاش";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.verse-delay.description" = "ھەر ئايەتتىن كېيىن قانچىلىك توختاشنى تاللاڭ. 1× بولغاندا، توختاش ۋاقتى ئايەتنىڭ قويۇلۇش ۋاقتىغا تەخمىنەن تەڭ بولىدۇ، شۇنىڭ بىلەن داۋاملاشتۇرۇشتىن بۇرۇن تەكرارلاش ياكى يادلاشقا ۋاقتىڭىز بولىدۇ.";
-
-// Ayah menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "خاتىرىلەر (%d)";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "ئوقۇش خەتكۈچى %@ غا يۆتكەلدى";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "يېڭى";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "ئوقۇش خەتكۈچلىرىنى يېڭىسىنى قوشماي، يۆتكەيسىز. ئايەتلەرنى ساقلاش ئۈچۈن ئۇلارنى توپلامغا ساقلاڭ.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "%@ دىكى ئوقۇش خەتكۈچى ئۆچۈرۈلدى";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "ئوقۇش خەتكۈچى %@ دا ساقلاندى";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "ئوقۇغانسېرى ئۇنى يۆتكەڭ. سىزدە ئۈچ بار، ھەر بىر ئوقۇش ئۈچۈن بىردىن.";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "بىر ئايەتنى تاللاڭ";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "ئوقۇش خەتكۈچى";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
+"audio.repetition-delay" = "تەكرارلار ئارىسىدىكى توختاش";
+"audio.repetition-delay.description" = "كېيىنكى تەكرار باشلىنىشتىن بۇرۇن قانچىلىك توختاشنى بەلگىلەيدۇ.";
+"audio.repetition-delay.1s" = "1 سېكۇنت";
+"audio.repetition-delay.2s" = "2 سېكۇنت";
+"audio.repetition-delay.3s" = "3 سېكۇنت";
+"audio.repetition-delay.5s" = "5 سېكۇنت";
+"audio.repetition-delay.10s" = "10 سېكۇنت";
+"audio.play" = "قويۇش";
+"audio.pause" = "ۋاقتىنچە توختاش";
+"audio.stop" = "توختا";
+"audio.range.from" = "ئايەتتىن";
+"audio.range.to" = "ئايەتكىچە";
+"audio.repeat.each-verse" = "ھەر بىر ئايەتنى ئاڭلاڭ:";
+"audio.repeat.verses-range" = "بىر يۈرۈش ئايەتلەرنى ئاڭلاڭ:";
+/* The repeat count that repeats until playback stops. */
+"audio.repeat.loop" = "توختىماي";
+"bookmarks.no-data.title" = "خەتكۈچ قوشۇلۋاتىدۇ...";
+"bookmarks.no-data.text" = "قۇرئاننى ئوقۇغاندا، نۆۋەتتىكى بەتنى بەلگىلەش ئۈچۈن خەتكۈچ توپچىسىنى بېسىڭ.";
+"bookmarks.delete-all" = "ھەممىسىنى ئۆچۈرۈش";
+"bookmarks.delete-all.confirmation" = "بارلىق خەتكۈچلەرنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "بۇ بەتنى خەتكۈچلە";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "بەت خەتكۈچىنى ئۆچۈرۈش";
 "bookmarks.collections" = "توپلاملار";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.add" = "توپلام قوشۇش";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "«%@» رەڭدە يورۇتۇلغان بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "«%@» دىكى بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "خەتكۈچنى ئۆچۈرۈش ئۈچۈن سىيرىڭ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "ئوقۇش جەريانىدا %@ رەڭ بىلەن يورۇتقان ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "ئوقۇش جەريانىدا خەتكۈچلىگەن ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "بۇ ئايەتنى قۇرئاندا ئاچىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "يورۇتۇشلار";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "بۇ توپلامدا خەتكۈچلەر بار. ئۇنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "توپلامنى ئۆچۈرەمسىز؟";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.favorites" = "ياقتۇرىدىغانلار";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.mine" = "توپلاملىرىم";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new" = "يېڭى توپلام...";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new.placeholder" = "توپلام نامى";
 "bookmarks.collections.name.empty" = "توپلام نامى بوش بولسا بولمايدۇ.";
 "bookmarks.collections.name.too-long" = "توپلام نامى %d ھەرپتىن ئېشىپ كەتمەسلىكى كېرەك.";
 "bookmarks.collections.name.duplicate" = "«%@» ناملىق توپلام ئاللىبۇرۇن بار.";
 "bookmarks.collections.name.reserved" = "«%@» ساقلاپ قويۇلغان نام.";
 "bookmarks.collections.read-only" = "بۇ توپلامنىڭ نامىنى ئۆزگەرتكىلى ياكى ئۇنى ئۆچۈرگىلى بولمايدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "ئايەتلەرنى تېما، دۇئا ياكى يادلاش پىلانى بويىچە رەتلەش ئۈچۈن توپلام قۇرۇڭ.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "تېخى توپلام يوق";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.rename" = "نامىنى ئۆزگەرتىش";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "ھەممىسىنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "بارلىق خەتكۈچلەرنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "بۇ بەتنى خەتكۈچلە";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "بەت خەتكۈچىنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "قىسمەن تاللانغان";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "تاللانغان";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.collections.delete.confirmation.title" = "توپلامنى ئۆچۈرەمسىز؟";
+"bookmarks.collections.delete.confirmation.message" = "بۇ توپلامدا خەتكۈچلەر بار. ئۇنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
+"bookmarks.collections.no-data.title" = "تېخى توپلام يوق";
+"bookmarks.collections.no-data.text" = "ئايەتلەرنى تېما، دۇئا ياكى يادلاش پىلانى بويىچە رەتلەش ئۈچۈن توپلام قۇرۇڭ.";
+"bookmarks.collections.ayahs.delete-hint" = "خەتكۈچنى ئۆچۈرۈش ئۈچۈن سىيرىڭ.";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "«%@» دىكى بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "«%@» رەڭدە يورۇتۇلغان بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
+"bookmarks.collections.ayahs.open-hint" = "بۇ ئايەتنى قۇرئاندا ئاچىدۇ.";
+"bookmarks.collections.ayahs.sort.newest-first" = "ئەڭ يېڭىلىرى ئالدىدا";
+"bookmarks.collections.ayahs.sort.quran-order" = "قۇرئان تەرتىپى";
+"bookmarks.collections.ayahs.no-data.title" = "خەتكۈچ يوق";
+"bookmarks.collections.ayahs.no-data.text" = "ئوقۇش جەريانىدا خەتكۈچلىگەن ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
+"bookmarks.collections.ayahs.no-data.colored.text" = "ئوقۇش جەريانىدا %@ رەڭ بىلەن يورۇتقان ئايەتلىرىڭىز بۇ يەردە كۆرۈنىدۇ.";
 "bookmarks.editor.collection.unselected" = "تاللانمىغان";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.error.highlight-unavailable" = "يورۇتۇش رەڭلىرى تېخى يۈكلىنىۋاتىدۇ. قايتا سىناڭ.";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
-"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ. يورۇتۇش رەڭلىرىمۇ مۇشۇ يەردە.";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.old-page-bookmarks" = "كونا بەت خەتكۈچلىرى";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.explanation" = "بەت خەتكۈچلىرىڭىزدىن ساقلانغان. ھەر بىر بەت ئەمدى ئۇنىڭ تۇنجى ئايىتى بولدى.";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.title" = "بەت خەتكۈچلىرىڭىز بۇ يەردە";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.text" = "%@ نەشرىدە خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ. ئوقۇۋاتقاندا ئورنىڭىزنى ساقلاش ئۈچۈن ئوقۇش خەتكۈچلىرىنى ئىشلىتىڭ.";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.open" = "كونا بەت خەتكۈچلىرىنى ئېچىش";
-
-// Highlight colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "كۆك";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "يېشىل";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "قىزغۇچ سېرىق";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "ھالرەڭ";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "بىنەپشە";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "قىزىل";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "كۆكۈش يېشىل";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "سېرىق";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "بۇ خاتىرە ئۆچۈرۈلىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.editor.collection.mixed" = "قىسمەن تاللانغان";
+"bookmarks.editor.collection.selected" = "تاللانغان";
+"bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ.";
+"notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
+"notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
+"notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
+"notes.no-data.text" = "بىر ئايەتكە بېسىپ تۇتۇڭ. بىرنەچچە ئايەتنى ئۆز ئىچىگە ئالىدىغان قىلىپ تاللاشنى كېڭەيتەلەيسىز، ئاندىن خەتكۈچ توپچىسىنى بېسىڭ.";
+"notes.new" = "يېڭى خاتىرە";
+"notes.delete.alert.title" = "ئەڭ ياخشىسىنى ئۆچۈرۈش";
+"notes.delete.alert.body" = "مۇناسىۋەتلىك ئىزاھاتمۇ ئۆچۈرۈلىدۇ.";
 "notes.delete-note.alert.title" = "خاتىرىنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.delete-note.alert.body" = "بۇ خاتىرە ئۆچۈرۈلىدۇ.";
 "notes.editor.edited" = "%@ تەھرىرلەندى";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "خاتىرىنى ئۆچۈرۈش";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.editor.discard.title" = "ئۆزگەرتىشلەرنى تاشلامسىز؟";
+"notes.editor.discard.confirm" = "تاشلاش";
+"notes.editor.discard.keep-editing" = "تەھرىرلەشنى داۋاملاشتۇرۇش";
 "notes.editor.note-divider" = "خاتىرىڭىز";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "خاتىرە كەم دېگەندە %d ھەرپ بولۇشى كېرەك.";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.icloud.alert.title" = "iCloud مۇۋاپىقىيەتلىشىش";
+"notes.icloud.alert.body" = "بۇ ئەپ iCloudنى ئىشلىتىپ، قۇرۇلمىلار ئارا بەلگە ۋە يازمىلارنى ماسلاشتۇرىدۇ. سىز ئۇنى قۇرۇلمىڭىزنىڭ iCloud تەڭشەكلىرىدىن ئۆچۈرەلەيسىز.";
+"notes.search.placeholder.text" = "خاتىرىلىرىڭىزدىن ئىزدەش";
+"notes.search.no-results.title" = "\"%@\" گە ماس كېلىدىغان خاتىرە يوق";
+"notes.search.no-results.text" = "ساقلىغان خاتىرىڭىزدىكى باشقا سۆزنى ياكى سۈرە نامىنى سىناپ كۆرۈڭ.";
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
+"notes.highlights-tip.title" = "يورۇتۇشلار ئەمدى خەتكۈچلەردە";
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
+"notes.highlights-tip.text" = "ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ. يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە.";
+/* Opens the Bookmarks tab from the Notes card and empty state. */
+"notes.highlights.show" = "يورۇتۇشلارنى كۆرسىتىش";
+/* Notes empty state line when the user has highlights. */
+"notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
+"ayah.menu.copy" = "كۆچۈرۈش";
+"ayah.menu.share" = "ھەمبەھرلەش...";
+"ayah.menu.save-to-collection" = "توپلامغا ساقلاش...";
+"ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
+"ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
+"ayah.menu.play-end-page" = "بەت ئاخىرىغىچە";
+"ayah.menu.play-end-quarter" = "¼ ھىزب ئاخىرىغىچە";
+"ayah.menu.play-end-hizb" = "ھىزب ئاخىرىغىچە";
+"ayah.menu.play-end-quran" = "قۇرئان ئاخىرىغىچە";
+"ayah.menu.repeat" = "تەكرارلاش";
+"ayah.menu.selected-verse" = "تاللانغان ئايەت";
+"ayah.menu.selected-verses" = "تاللانغان ئايەتلەر";
+"ayah.menu.highlight" = "يورۇتۇش";
+"ayah.menu.highlight-select-color" = "رەڭ تاللاش";
+"ayah.menu.add-note" = "قەيتىملىك قوشۇش";
+"ayah.menu.edit-note" = "قەيتىملىكنى تەھرىرلەش";
+"ayah.menu.notes-count" = "خاتىرىلەر (%d)";
+"ayah.menu.delete-note" = "قەيتىملىكنى ئۆچۈرۈش";
+"ayah.menu.delete-highlight" = "يورۇتۇشنى ئۆچۈرۈش";
+"ayah.menu.reading-bookmark.title" = "ئوقۇش خەتكۈچى";
+"ayah.menu.reading-bookmark.single-ayah-only" = "بىر ئايەتنى تاللاڭ";
+"ayah.menu.reading-bookmark.saved" = "ئوقۇش خەتكۈچى %@ دا ساقلاندى";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "ئوقۇغانسېرى ئۇنى يۆتكەڭ. سىزدە ئۈچ بار، ھەر بىر ئوقۇش ئۈچۈن بىردىن.";
+"ayah.menu.reading-bookmark.moved-to" = "ئوقۇش خەتكۈچى %@ غا يۆتكەلدى";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "ئوقۇش خەتكۈچلىرىنى يېڭىسىنى قوشماي، يۆتكەيسىز. ئايەتلەرنى ساقلاش ئۈچۈن ئۇلارنى توپلامغا ساقلاڭ.";
+"ayah.menu.reading-bookmark.removed" = "%@ دىكى ئوقۇش خەتكۈچى ئۆچۈرۈلدى";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "يېڭى";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@: %2$@";
+"highlight.color.red" = "قىزىل";
+"highlight.color.green" = "يېشىل";
+"highlight.color.blue" = "كۆك";
+"highlight.color.yellow" = "سېرىق";
+"highlight.color.purple" = "بىنەپشە";
+"highlight.color.pink" = "ھالرەڭ";
+"highlight.color.teal" = "كۆكۈش يېشىل";
+"highlight.color.orange" = "قىزغۇچ سېرىق";
+/* Selector UI */
+"reading.selector.selectMushaf.short" = "تاللاش";
+"reading.selector.selectMushaf.long" = "نۆۋەتتىكى مۇشاف قىلىپ بەلگىلەش";
+"reading.selector.title" = "مۇشاف تاللاش";
+"reading.selector.group.uthmani" = "ئوسمانى";
+"reading.selector.group.tajweed" = "تەجۋىد";
+"reading.selector.group.indopak" = "ھىندى-پاكىستان";
+"reading.selector.badge.experimental" = "تەجرىبە";
+"reading.selector.badge.large-screen-optimized" = "چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان";
+"reading.selector.selection-description" = "تېخىمۇ كۆپ ئۇچۇرلار ئۈچۈن مۇشافنى تەكشۈرۈڭ.";
+"reading.selector.property.hafs" = "خافس مۇشاف";
+"reading.selector.property.pages.604" = "604 بەت";
+"reading.selector.property.pages.610" = "610 بەت";
+"reading.selector.property.lines.15" = "15 قۇرلۇق بەت";
+"reading.selector.property.word-translation.supported" = "سۆزمۇ-سۆز تەرجىمە";
+"reading.selector.property.word-translation.not-supported" = "سۆزمۇ-سۆز تەرجىمىسى يوق";
+/* Hafs 1405 */
+"reading.hafs-1405.title" = "حافس، ئەنئەنىۋى مەدىنە، 1405 ھ.ق.";
+"reading.hafs-1405.description" = "1405 ھ.ق. مەدىنىدە نەشر قىلىنغان ئەنئەنىۋى حافس مۇشافى. بۇ ئەپ ئۇزۇن ۋاقىت بۇ نەشرنى تەقدىم قىلغان.\nپادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
+"reading.hafs-1405.issue" = "1405 ھ.ق. نەشر قىلىنغان";
+/* Hafs 1421 */
+"reading.hafs-1421.title" = "حافس، مەدىنە، 1421 ھ.ق.";
+"reading.hafs-1421.description" = "1421 ھ.ق. مەدىنىدە نەشر قىلىنغان حافس مۇشافى. پادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
+"reading.hafs-1421.issue" = "1421 ھ.ق. نەشر قىلىنغان";
+/* Hafs 1440 */
+"reading.hafs-1440.title" = "حافس، مەدىنە، 1440 ھ.ق.";
+"reading.hafs-1440.description" = "1440 ھ.ق. مەدىنىدە نەشر قىلىنغان حافس مۇشافى. پادىشاھ فەھد قۇرئان بېسىش كومپلېكسىدىن.";
+"reading.hafs-1440.issue" = "1440 ھ.ق. نەشر قىلىنغان";
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "مەدىنە مۇسھەفى (1439)";
+"reading.hafs-1439.description" = "پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىنىڭ 1439-يىللىق مەدىنە خېتى. چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان.";
+"reading.hafs-1439.issue" = "ھىجرىيە 1439-يىلى نەشر قىلىنغان";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "مەدىنە مۇسھەفى (1441)";
+"reading.hafs-1441.description" = "پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىنىڭ 1441-يىللىق مەدىنە مۇسھەفى. چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان.";
+"reading.hafs-1441.issue" = "ھىجرىيە 1441-يىلى نەشر قىلىنغان";
+/* Hafs Tajweed */
+"reading.tajweed.title" = "حافس، تەجۋىد";
+"reading.tajweed.description" = "تەجۋىد حافس مۇشافى. ئەلقۇرئان ئەلكەرىم - دار ئەلمەرىپە نەشرى.";
+/* Hafs IndoPak */
+"reading.indopak.title" = "ھىندى-پاكىستان — 15 قۇر";
+"reading.indopak.description" = "جەنۇبىي ئاسىيادا كەڭ قوللىنىلىدىغان ھىندى-پاكىستان نەسخ ئۇسلۇبىدىكى ھەفس مۇسھەفى. بەت سۈرەتلىرى پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىدىن ئېلىنغان.";
+"diagnostics.title" = "تەكشۈرۈش";
+"diagnostics.details" = "بۇ تەڭشەكلەر ئەپ ياسايدىغان تەرەپ تەرىپىدىن مەخسۇسىي تەكشۈرۈش ۋە دىياگنوز قىلىش مەقسىتىدە ئىشلىتىلىدۇ.";
+"diagnostics.share_app_logs" = "ئەپ خاتىرىلىرىنى ھەمبەھىرلەش";
+"diagnostics.enable_debug_logs" = "تەكشۈرۈش خاتىرىسىنى يولغا قويۇش";
+"diagnostics.enable_debug_logs.details" = "بۇ تەڭشەك كىيىنكى قېتىم ئەپ قايتا باشلاشتا ئىشقا ئاشىدۇ.";
+"diagnostics.enable_debug_logs.always_on" = "بۇ نەشرىدە تەكشۈرۈش خاتىرىسى ھەمىشە قوزغىتىلغان.";
+"new.title" = "يېڭىلىقلار";
+"new.action" = "داۋاملاشتۇرۇش";
+/* New app icon */
+"new.app_icon.title" = "يېڭى سىنبەلگىمىز كەلدى";
+"new.app_icon.body" = "قۇرئان ئەپى ئەمدى ئاللاھنىڭ كالامىنى چۆرىدىگەن ھالدا ياسالغان بىر يۈرۈش قوراللارنىڭ ئورتاق بەلگىسىنى ئېلىپ يۈرىدۇ. خەتكۈچلىرىڭىز، ئىزاھاتلىرىڭىز ۋە ئىلگىرىلەش ئەھۋالىڭىز دەل سىز قالدۇرغان جايدا.";
+"new.app_icon.choose_another" = "باشقا سىنبەلگە تاللاش";
+/* Reading layouts */
+"new.reading_layouts" = "يېڭى مەدىنە مۇشاپلىرى";
+"new.reading_layouts.details" = "* مەدىنە مۇشاپى 1439 ۋە 1441 قوشۇلدى، پۈتۈن ئېكراننى تولدۇرۇش ئۈچۈن ئەلالاشتۇرۇلدى.";
+/* Experimental IndoPak */
+"new.experimental_indopak" = "ھىندى-پاكىستان — 15 قۇر";
+"new.experimental_indopak.details" = "* يېڭى 15 قۇرلۇق ھىندى-پاكىستان نەسخ ئۇسلۇبىدىكى ئوقۇش كۆرۈنۈشىنى سىناپ بېقىڭ.";
+/* Audio controls */
+"new.audio_controls" = "ئىلغار ئاۋاز تاللانمىلىرى";
+"new.audio_controls.details" = "ئىلغار ئاۋاز تاللانمىلىرى قايتا لايىھەلەندى ۋە تېخىمۇ كۆپ كونترول قوشۇلدى — @OKKHALIL3 غا رەھمەت.\n* قويۇش سۈرئىتى 0.25× دىن 2× گىچە — @OKKHALIL3 غا رەھمەت.\n* تەكرار سانى 1× دىن 100× گىچە ۋە ئايلانما تاللاش — @OKKHALIL3 غا رەھمەت.\n* ئايەتلەر ۋە تەكرارلىنىدىغان دائىرىلەر ئارىسىدىكى تەڭشىگىلى بولىدىغان توختاشلار — @abdorizak ۋە @OKKHALIL3 غا رەھمەت.\n* ئالدىن چۈشۈرمەي ئاۋازنى بىۋاسىتە قويۇش — @OKKHALIL3 غا رەھمەت.\n* قۇر ئىچىدىكى ئايەت تاللىغۇچ — @OKKHALIL3 غا رەھمەت.";
+/* Notes */
+"new.notes_updates" = "ئىزاھلارنى ئىزدەش ۋە تەھرىرلەش";
+"new.notes_updates.details" = "* ئىزاھلارنى تېكىستى ياكى سۈرىسى بويىچە ئىزدەڭ — @abdorizak غا رەھمەت.\n* ئىزاھ كارتىلىرى ۋە ئىزاھ تەھرىرلىگۈچ قايتا لايىھەلەندى.";
+/* Navigation */
+"new.navigation_updates" = "باش بەت ۋە يولباشچىلىق";
+"new.navigation_updates.details" = "* باش بەتتىكى سۈرە ۋە جۇز تىزىملىكلىرىگە يىغىشقا بولىدىغان جۇز بۆلەكلىرى قوشۇلدى — @OKKHALIL3 غا رەھمەت.\n* بەتلەر ۋە ئايەتلەر ئارىسىدىكى يولباشچىلىق تېخىمۇ بىردەك قىلىندى.";
+/* Translation */
+"new.translation_update" = "تەرجىمە يېڭىلىنىشى";
+"new.translation_update.details" = "* «مۇشاپ» سۆزىنىڭ رۇسچە تەرجىمىسى تۈزىتىلدى — @pulatovpro غا رەھمەت.";
+"bookmarks.old-page-bookmarks" = "كونا بەت خەتكۈچلىرى";
+/* Header of the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.explanation" = "بەت خەتكۈچلىرىڭىزدىن ساقلانغان. ھەر بىر بەت ئەمدى ئۇنىڭ تۇنجى ئايىتى بولدى.";
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
+"bookmarks.old-page-bookmarks-tip.title" = "بەت خەتكۈچلىرىڭىز بۇ يەردە";
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
+"bookmarks.old-page-bookmarks-tip.text" = "%@ نەشرىدە خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ. ئوقۇۋاتقاندا ئورنىڭىزنى ساقلاش ئۈچۈن ئوقۇش خەتكۈچلىرىنى ئىشلىتىڭ.";
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.open" = "كونا بەت خەتكۈچلىرىنى ئېچىش";
 "notes.minimum-length.alert.title" = "خاتىرە بەك قىسقا";
+"notes.minimum-length.alert.body" = "خاتىرە كەم دېگەندە %d ھەرپ بولۇشى كېرەك.";
 "notes.maximum-length.alert.title" = "خاتىرە بەك ئۇزۇن";
 "notes.maximum-length.alert.body" = "خاتىرە %d ھەرپتىن ئېشىپ كەتمەسلىكى كېرەك.";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "يېڭى خاتىرە";
-
-// Reading selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىنىڭ 1439-يىللىق مەدىنە خېتى. چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "ھىجرىيە 1439-يىلى نەشر قىلىنغان";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "مەدىنە مۇسھەفى (1439)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىنىڭ 1441-يىللىق مەدىنە مۇسھەفى. چوڭ ئېكرانلارغا ماسلاشتۇرۇلغان.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "ھىجرىيە 1441-يىلى نەشر قىلىنغان";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "مەدىنە مۇسھەفى (1441)";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "جەنۇبىي ئاسىيادا كەڭ قوللىنىلىدىغان ھىندى-پاكىستان نەسخ ئۇسلۇبىدىكى ھەفس مۇسھەفى. بەت سۈرەتلىرى پادىشاھ فەھد قۇرئان بېسىش مەجمۇئەسىدىن ئېلىنغان.";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "ھىندى-پاكىستان — 15 قۇر";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 بەت";
-
-// Quran.com account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "ئايەت خاتىرىلىرىڭىزنى ماسقەدەم ساقلاڭ";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "ئىختىيارىي توپلاملىرىڭىزنى ماسقەدەم ساقلاڭ";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "ھېساباتنى باشقۇرۇش";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "كىردىڭىز";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "چىقىش";
-"setting.quran_account.sign_out.confirmation.title" = "Quran.com دىن چىقامسىز؟";
-"setting.quran_account.sign_out.confirmation.message" = "ھەممىسى Quran.com بىلەن ماسقەدەملەندى. خەتكۈچ، توپلام ۋە خاتىرىلىرىڭىز بۇ ئۈسكۈنىدىن ئۆچۈرۈلىدۇ، قايتا كىرگەندە ئەسلىگە كېلىدۇ.";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "خەتكۈچلىرىڭىزنى بارلىق ئۈسكۈنىلەردە ماسقەدەملەڭ";
-
-// Translation text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "بەت ئاستى ئىزاھى #%d";
-"translation.text.verse-reference.toast" = "%@ كۆرسىتىلىۋاتىدۇ";
-"translation.text.verse-reference.back" = "قايتىش";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "ئايەت %@";
 "audio.summary.range" = "دائىرە %@";
 "audio.options" = "ئاۋاز تاللانمىلىرى";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "ئوقۇشنى داۋاملاشتۇرۇش";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "ئوقۇش خەتكۈچلىرى";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "ئازراق كۆرسىتىش";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "ھەر بىر ئوقۇش ئۈچۈن بىرنى ئىشلىتىڭ، مەسىلەن خەتمە ياكى يادلاش ئۈچۈن.";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "ئەڭ كۆپ ئۈچ ئوقۇشتا ئورنىڭىزنى ساقلاڭ";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "تۇنجى ئوقۇشىڭىز ئۈچۈن تەۋسىيە قىلىنىدۇ";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "بۇ يەردە ساقلاندى";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "تېخى قويۇلمىدى";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "%@ دا";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "بۇ يەرگە يۆتكەش";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "بۇ يەرگە قويۇش";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@ خەتكۈچنىڭ نامى";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "ئېچىش";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
-"bookmarks.reading.choose.accessibility-label" = "ئوقۇش خەتكۈچى تاللاش";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "بۇ يەرگە قويۇش: %@";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "بۇ يەرگە يۆتكەش: %@";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "چىقىرىۋەت: %@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە قويۇش";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە يۆتكەش";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "ئوقۇش خەتكۈچىنى چىقىرىۋەت";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "«%1$@» خەتكۈچى %2$@ دا ساقلاندى";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "«%1$@» خەتكۈچى %2$@ غا يۆتكەلدى";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "%2$@ دىكى «%1$@» خەتكۈچى ئۆچۈرۈلدى";
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "كېڭەيتىلگەن";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "يىغىلغان";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "بۆلەكنى يىغىش";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "بۆلەكنى يېيىش";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "يېقىنقى بەتلەر (%@)";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "تەرتىپنى ئەكسىچە قىلىش";
-
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
+"home.suras" = "سۈرە";
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
+"home.juzs" = "پارە";
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "؛ ";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "ھېسابات ۋە ماسقەدەملەش";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "%@ ماسقەدەملەندى";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "ھېلىلا";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "تېخى ماسقەدەملەنمىدى";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "ماسقەدەملىنىۋاتىدۇ…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "ماسقەدەملىگىلى بولمىدى";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · ھايال ئۆتمەي قايتا سىنايدۇ";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "خەتكۈچ، توپلام، خاتىرە ۋە ئوقۇش ئىلگىرىلىشى";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "تور ئۇلانمىدى";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com كىرىشىڭىزنى قوبۇل قىلمىدى";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com نى ئىشلەتكىلى بولمايدۇ";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com ئۆزگەرتىشلەرنى قوبۇل قىلمىدى";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "بىر خاتالىق كۆرۈلدى";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "ھازىر ماسقەدەملەش";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "ماسقەدەملىنىۋاتىدۇ";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "قايتا سىناش";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "ماسقەدەملەنمەيدۇ · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "بۇلار سىز تۈزەتكۈچە بۇ ئۈسكۈنىدە قالىدۇ. باشقا ھەممىسى ماسقەدەملىنىۋېرىدۇ.";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "%@ غا خاتىرە";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "«%@» توپلىمى";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "%@ دىكى خەتكۈچ";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "«%@» ئوقۇش خەتكۈچى";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "ئوقۇش ئىلگىرىلىشى";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "ئۆچۈرۈلگەن خاتىرە";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "ئۆچۈرۈلگەن توپلام";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "ئۆچۈرۈلگەن خەتكۈچ";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "Quran.com ئۈچۈن بەك قىسقا.";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "Quran.com ئۈچۈن بەك ئۇزۇن.";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com بۇ ئايەتلەرنى تونۇمايدۇ.";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com بۇ ئورۇننى تونۇمايدۇ.";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com بۇ نامنى ئۆز تىزىملىكى ئۈچۈن ساقلايدۇ.";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com بۇ توپلامنى ئۆزگەرتىشكە يول قويمايدۇ.";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com بۇ ئۆزگەرتىشنى قوبۇل قىلمىدى.";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com بۇ خاتىرىنى قوبۇل قىلمىدى.";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com بۇ توپلامنى قوبۇل قىلمىدى.";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com بۇ خەتكۈچنى قوبۇل قىلمىدى.";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "توپلىمىنىڭ ماسقەدەملىنىشىنى كۈتۈۋاتىدۇ.";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "باشقا بىر تۈرنىڭ ماسقەدەملىنىشىنى كۈتۈۋاتىدۇ.";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "Quran.com بىلەن تۇنجى ماسقەدەملەشنى كۈتۈۋاتىدۇ.";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "يېقىنقى ماسقەدەملەشلەر";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "تېخى ماسقەدەملەش يوق";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "Quran.com بىلەن بولغان ھەر بىر ماسقەدەملەش بۇ يەردە كۆرۈنىدۇ.";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "ھازىر ماسقەدەملەش";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "بۇ ئۈسكۈنىدىكى ئۆزگەرتىش";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "ئەپكە قايتىش";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "ھەر %@ مىنۇتتا";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "ئەپ قوزغىلىشى";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "كىرىش";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "%@ يوللاندى";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "%@ تاپشۇرۇۋېلىندى";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "%@ توختىتىپ قويۇلدى";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "يوللاش ۋاقىتلىق توختىدى";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "توختىتىلدى";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "ھەممىسى يېڭى";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "ماسقەدەملەندى";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "باشقا ھەممىسى %@ ماسقەدەملەندى";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "خەتكۈچ، خاتىرە ۋە باشقىلار · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "خەتكۈچ، خاتىرە ۋە باشقىلار";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "خەتكۈچ ۋە خاتىرىلەر بۇ ئۈسكۈنىدە قالىدۇ · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "خەتكۈچ ۋە خاتىرىلەر بۇ ئۈسكۈنىدە قالىدۇ";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "ماسقەدەملەنمىگەنلەرنى كۆرۈش";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "ماسقەدەملەش پائالىيىتى";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "بۇ ئۈسكۈنىدىكى ئاخىرقى %@ قېتىملىق ماسقەدەملەش.";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "ھەممىسىنى كۆرسىتىش (%@)";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "بارلىق پائالىيەتنى كۆرۈش";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "Quran.com بىلەن تېخى ماسقەدەملەنمىگەن ئۆزگەرتىشلەر چىقسىڭىز يوقىلىدۇ.";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "چىقسىڭىز، ماسقەدەملەنمىگەن ھەممە نەرسە يوقىلىدۇ.";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "تەكشۈرۈش";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "تەھرىرلەش";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "%1$@تىن %2$@كىچە";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "%1$@-ئايەتتىن %2$@-ئايەتكىچە";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "ئىزاھات ساقلاندى";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "توپلام قۇرۇلدى";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "ئۇنى Quran.com ۋە بارلىق ئۈسكۈنىلىرىڭىزدە كۆرۈش ئۈچۈن كىرىڭ.";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "كىرىش";
-// What's New sync reveal chip, before an arrow and "Quran.com": sync is moving from iCloud to Quran.com. Keep "iCloud" in English.
-"new.sync_reveal.chip.from_icloud" = "iCloud دىن يۆتكىلىش";
-// How VoiceOver reads the What's New sync reveal chip. Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.chip.accessibility" = "iCloud دىن Quran.com غا يۆتكىلىش";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
+"new.sync_reveal.chip" = "iCloud دىن Quran ID غا يۆتكىلىش";
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "قۇرئانىڭىز ھەمىشە ئۇلىنىشتا";
-// What's New sync reveal benefit title, after a sync icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "ھەر بىر ئۈسكۈنىدە ئوقۇغان يېرىڭىز";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "خەتكۈچ، ئىزاھات ۋە ئوقۇش ئىلگىرىلىشىڭىز iCloud دىن Quran.com غا يۆتكىلىدۇ.";
-// What's New sync reveal benefit title, after a book icon: study more on Quran.com without losing the reading place.
-"new.sync_reveal.go_deeper.title" = "ئورنىڭىزنى يوقاتماي چوڭقۇرلاپ ئوقۇڭ";
-// What's New sync reveal benefit detail under "Go deeper without losing your place": Quran.com opens tafsir, reflections and lessons at the ayah the user stopped on. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "Quran.com دىكى تەپسىر، تەپەككۇر ۋە دەرسلەر، توختىغان ئايىتىڭىزدە.";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+"new.sync_reveal.every_device.subtitle" = "خەتكۈچ، ئىزاھات ۋە ئوقۇش ئىلگىرىلىشىڭىزنى iPhone، iPad ۋە Quran.com دا كۆرۈڭ";
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
+"new.sync_reveal.go_deeper.title" = "ئوقۇشتىن چۈشىنىشكىچە";
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+"new.sync_reveal.go_deeper.subtitle" = "ئوخشاش ئايەتنى Quran.com دا ئېچىپ، تەپسىرى، تەپەككۇر، دەرسلەر ۋە باشقىلىرىنى ئوقۇڭ";
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "ھازىر ئەمەس";
-// What's New sync reveal footnote on iPhone.
-"new.sync_reveal.footnote.iphone" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ iPhone دا قالىدۇ.";
-// What's New sync reveal footnote on iPad.
-"new.sync_reveal.footnote.ipad" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ iPad تا قالىدۇ.";
-// What's New sync reveal footnote on Mac.
-"new.sync_reveal.footnote.mac" = "كىرمىسىڭىز، خەتكۈچلىرىڭىز مۇشۇ Mac تا قالىدۇ.";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.iphone" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ iPhone دا قالىدۇ";
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.ipad" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ iPad تا قالىدۇ";
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.mac" = "كىرمىسىڭىز، ئۇچۇرلىرىڭىز پەقەت مۇشۇ Mac تا قالىدۇ";
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "Quran ID بىلەن كىرىش";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "قۇرئانىڭىزنى قەيەرگە بارسىڭىز بىللە ئېلىپ مېڭىڭ";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "قۇرئان ئەپى، Quran.com ۋە باشقا ئۇلانغان ئەپلەردىكى سەپىرىڭىزنى ماسقەدەملەڭ.";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات.";
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+"quran_id.footnote" = "Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات";

@@ -8,9 +8,13 @@
 
 import AnnotationsService
 import AppDependencies
+import NoorUI
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
+#if QURAN_SYNC
+import FeaturesSupport
+#endif
 import UIKit
 
 public struct AyahMenuInput {
@@ -24,8 +28,7 @@ public struct AyahMenuInput {
         notes: [QuranAnnotations.Note],
         highlightVerses: [AyahNumber: HighlightColor] = [:],
         bookmarkedVerses: Set<AyahNumber> = [],
-        readingBookmark: PlacedReadingBookmark? = nil,
-        placedReadingBookmarks: [PlacedReadingBookmark]?
+        readingBookmarks: [ReadingBookmark]?
     ) {
         self.sourceView = sourceView
         self.pointInView = pointInView
@@ -33,8 +36,7 @@ public struct AyahMenuInput {
         self.notes = notes
         self.highlightVerses = highlightVerses
         self.bookmarkedVerses = bookmarkedVerses
-        self.readingBookmark = readingBookmark
-        self.placedReadingBookmarks = placedReadingBookmarks
+        self.readingBookmarks = readingBookmarks
     }
     #else
     public init(
@@ -59,9 +61,8 @@ public struct AyahMenuInput {
     #if QURAN_SYNC
     let highlightVerses: [AyahNumber: HighlightColor]
     let bookmarkedVerses: Set<AyahNumber>
-    let readingBookmark: PlacedReadingBookmark?
-    /// Every placed reading bookmark, in any slot, or nil while they're still loading.
-    let placedReadingBookmarks: [PlacedReadingBookmark]?
+    /// Every reading bookmark slot, or nil while they're still loading.
+    let readingBookmarks: [ReadingBookmark]?
     #endif
 }
 
@@ -87,10 +88,20 @@ public struct AyahMenuBuilder {
             verses: input.verses,
             textRetriever: textRetriever,
             notes: input.notes,
+            analytics: container.analytics,
+            highlightService: container.ayahHighlightService(),
             highlightVerses: input.highlightVerses,
             bookmarkedVerses: input.bookmarkedVerses,
-            readingBookmark: input.readingBookmark,
-            placedReadingBookmarks: input.placedReadingBookmarks
+            readingBookmarks: input.readingBookmarks,
+            readingBookmarkActions: ReadingBookmarkActions(
+                service: container.readingBookmarkService(),
+                likely: container.likelyReadingBookmark
+            ),
+            showToast: { [weak sourceView = input.sourceView] toast in
+                if let sourceView {
+                    ToastPresenter.shared.showToast(toast, from: sourceView)
+                }
+            }
         )
         #else
         let deps = AyahMenuViewModel.Deps(
@@ -99,6 +110,7 @@ public struct AyahMenuBuilder {
             verses: input.verses,
             textRetriever: textRetriever,
             notes: input.notes,
+            analytics: container.analytics,
             noteService: container.noteService()
         )
         #endif

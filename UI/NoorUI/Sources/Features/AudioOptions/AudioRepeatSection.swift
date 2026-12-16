@@ -64,8 +64,8 @@ public struct AudioRepeatSection<Delay: Hashable>: View {
 
     private var title: String {
         let title = switch kind {
-        case .eachVerse: lAndroid("play_each_verse")
-        case .setOfVerses: lAndroid("play_verses_range")
+        case .eachVerse: l("audio.repeat.each-verse")
+        case .setOfVerses: l("audio.repeat.verses-range")
         }
         return title.droppingTrailingLabelPunctuation()
     }
@@ -93,8 +93,8 @@ public struct AudioRepeatSection<Delay: Hashable>: View {
 }
 
 extension String {
-    /// Drops the colon or full stop, and any whitespace, that ends a label such as the Android
-    /// section titles "Play each verse:", "Écouter chaque Aya :" or "听听每一段经文。".
+    /// Drops the colon or full stop, and any whitespace, that ends a label such as the
+    /// repeat section titles "Play each verse:", "Écouter chaque Aya :" or "听听每一段经文。".
     func droppingTrailingLabelPunctuation() -> String {
         let terminators: Set<Character> = [":", "：", ".", "。"]
         guard let last = lastIndex(where: { !$0.isWhitespace && !terminators.contains($0) }) else {

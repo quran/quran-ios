@@ -7,6 +7,7 @@
 
 import SystemDependenciesFake
 import TranslationServiceFake
+import VerseTextPersistence
 import XCTest
 @testable import TranslationService
 
@@ -44,7 +45,7 @@ class TranslationDeleterTests: XCTestCase {
         var expected = translation
         expected.installedVersion = nil
         XCTAssertEqual(expected, deletedTranslation)
-        XCTAssertEqual(fileSystem.removedItems, [expected.localPath.url])
+        XCTAssertEqual(fileSystem.removedItems, [expected.localPath.url, SearchIndex.directory(for: expected.localPath.url)])
         XCTAssertEqual(preferences.selectedTranslationIds, [])
 
         let localTranslations = try await retriever.getLocalTranslations()
@@ -66,7 +67,7 @@ class TranslationDeleterTests: XCTestCase {
         expected.installedVersion = nil
         XCTAssertEqual(expected, deletedTranslation)
         let zipURL = expected.localPath.deletingPathExtension().appendingPathExtension("zip")
-        XCTAssertEqual(fileSystem.removedItems, [expected.localPath, zipURL].map(\.url))
+        XCTAssertEqual(fileSystem.removedItems, [expected.localPath, zipURL].map(\.url) + [SearchIndex.directory(for: expected.localPath.url)])
         XCTAssertEqual(preferences.selectedTranslationIds, [])
 
         let localTranslations = try await retriever.getLocalTranslations()
@@ -86,7 +87,7 @@ class TranslationDeleterTests: XCTestCase {
         let deletedTranslation = try await service.deleteTranslation(translation)
 
         XCTAssertEqual(translation, deletedTranslation)
-        XCTAssertEqual(fileSystem.removedItems, [translation.localPath.url])
+        XCTAssertEqual(fileSystem.removedItems, [translation.localPath.url, SearchIndex.directory(for: translation.localPath.url)])
         XCTAssertEqual(preferences.selectedTranslationIds, [])
 
         let localTranslations = try await retriever.getLocalTranslations()

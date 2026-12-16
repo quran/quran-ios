@@ -70,7 +70,7 @@ extension View {
         action: @escaping @MainActor (Item) async -> Void
     ) -> some View {
         alert(title, isPresented: isPresented, presenting: item) { item in
-            Button(lAndroid("cancel"), role: .cancel) {}
+            Button(l("button.cancel"), role: .cancel) {}
             Button(actionTitle, role: .destructive) {
                 Task { await action(item) }
             }

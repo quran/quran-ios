@@ -1,141 +1,114 @@
-
-
-// MARK: - General
-
-// Metadata: Translated by ChatGPT; human review required.
 "button.close" = "关闭";
-// Metadata: Translated by ChatGPT; human review required.
 "button.delete" = "删除";
-// VoiceOver label for an overflow (…) button that opens more options.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for an overflow (…) button that opens more options. */
 "button.more" = "更多";
-// Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator".
+"button.cancel" = "取消";
+"button.ok" = "确认";
+"button.remove" = "移除";
+"button.retry" = "重试";
+"button.undo" = "撤销";
+/* VoiceOver label or value while something loads. */
+"accessibility.loading" = "正在载入…";
+/* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
+"accessibility.toast.action" = "%@按钮";
+/* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = "，";
-
-// MARK: - Errors
-
-// Metadata: Translated by ChatGPT; human review required.
 "error.dialog.title" = "错误";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.connection_lost" = "互联网连接丢失。移动到一个有更稳定连接的地方，或等到连接变得稳定。";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.international_roaming_off" = "不允许国际漫游。更改国际漫游设置，或打开 Wi-Fi。";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.not_connected_to_internet" = "未连接到互联网。打开 Wi-Fi 或允许移动数据连接。";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.general" = "哎呀！出错了。请再试一次。";
-// Metadata: Translated by ChatGPT; human review required.
 "error.message.no_disk_space" = "没有可用的磁盘空间来保存下载内容。";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.title" = "存储空间不足";
-// Metadata: Translated by AI; human review required.
 "error.storage-full.message" = "由于设备存储空间已满，《古兰经》应用无法打开你的书签和笔记。请释放一些空间，然后重试。";
-
-// MARK: - Quran
-
-// Metadata: Translated by ChatGPT; human review required.
 "ayah" = "经文";
-// Metadata: Translated by ChatGPT; human review required.
 "surah" = "章";
-// Metadata: Translated by AI; human review required.
+/* Metadata: Translated by AI; human review required. */
 "quran_alquran" = "古兰经";
-// A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders.
+/* A verse reference: %1$@ is the surah name and %2$@ is the localized ayah, such as "Al-Baqarah, Ayah 255". Translators may reorder the placeholders. */
 "quran.ayah.name" = "%1$@，%2$@";
-// A page reference: %@ is the localized page number, such as "Page 42".
+/* A page reference: %@ is the localized page number, such as "Page 42". */
 "quran.page.name" = "第%@页";
-// A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders.
+/* A page location: %1$@ is the name of the page's first surah and %2$@ is the localized page, such as "At-Tawbah, Page 200". Translators may reorder the placeholders. */
 "quran.page.location" = "%1$@，%2$@";
-// Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* Ayahs across surahs: %1$@ is the start and %2$@ is the end reference, such as "Al-Baqarah 2:286 – Āli-ʿImrān 3:10". Ayahs in one surah are written "Al-Baqarah 2:1–10" without this format. Translators may reorder the placeholders. */
 "quran.range" = "%1$@ – %2$@";
-// A hizb reference: %@ is the localized hizb number, such as "Hizb 3".
-// Metadata: Translated by AI; human review required.
+/* A hizb reference: %@ is the localized hizb number, such as "Hizb 3". */
 "quran.hizb.name" = "第%@段";
-// A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* A quarter reference: %1$@ is the fraction (¼, ½ or ¾) and %2$@ is the hizb reference, such as "¼ Hizb 3". Translators may reorder the placeholders. */
 "quran.quarter.name" = "%2$@%1$@";
-// A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number.
-// Metadata: Translated by AI; human review required.
+/* A verse number: %1$d is the ayah number, such as "Ayah 255". Translators may move the number. */
 "quran.ayah.number" = "第%1$d节";
-// The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* The page subtitle when two pages show side by side: %1$@ and %2$@ are the first and last localized page numbers and %3$@ is the localized juz number, such as "Pages 2–3, Juz' 1". Translators may reorder the placeholders. */
 "quran.pages.description" = "第%3$@卷，第%1$@至%2$@页";
-
-// MARK: - Translation
-
-// Metadata: Translated by ChatGPT; human review required.
+/* The page subtitle: %1$@ is the localized page number and %2$@ is the localized juz number, such as "Page 2, Juz' 1". Translators may reorder the placeholders. */
+"quran.page.description" = "第%2$@卷，第%1$@页";
+/* A juz reference: %1$@ is the localized juz number, such as "Juz' 3". */
+"quran.juz.name" = "第%1$@卷";
+/* A surah name with its prefix: %1$@ is the surah name, such as "Surah Al-Fatihah". */
+"quran.sura.title" = "苏拉 %1$@";
+/* A surah revealed in Makkah, in the Home surah list. */
+"quran.sura.makki" = "麦加章";
+/* A surah revealed in Madinah, in the Home surah list. */
+"quran.sura.madani" = "麦地那章";
+/* The fraction in a quarter reference, such as "¼ Hizb 3". */
+"quran.quarter.one-quarter" = "¼";
+/* The fraction in a quarter reference, such as "½ Hizb 3". */
+"quran.quarter.half" = "½";
+/* The fraction in a quarter reference, such as "¾ Hizb 3". */
+"quran.quarter.three-quarters" = "¾";
 "translation.text-type.translation" = "翻译";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text-type.transliteration" = "音译";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.selectedTranslations" = "已选";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.downloadedTranslations" = "已经下载";
+/* Title of the translations screen and its Settings row. */
+"translation.list.title" = "译文";
 "translation.translator" = "译者：";
-// In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:".
+/* In shared verse text, the line above a translation's text: %@ is the translation name, such as "• Sahih International:". */
 "translation.share.heading" = "• %@：";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.see-referenced-verse" = "查看经文 %d。";
-// Metadata: Translated by ChatGPT; human review required.
 "translation.text.read-more" = "阅读更多";
-// VoiceOver label for the button that shows the next ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the next ayah's translation. */
 "translation.verse.next" = "下一节";
-// VoiceOver label for the button that shows the previous ayah's translation.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the button that shows the previous ayah's translation. */
 "translation.verse.previous" = "上一节";
-// Metadata: Translated by ChatGPT; human review required.
+"translation.text.ayah-number" = "%d:%d";
+"translation.text.footnote-number" = "[%d]";
+"translation.text.footnote-title" = "脚注 #%d";
+"translation.text.verse-reference.toast" = "正在显示 %@";
+"translation.text.verse-reference.back" = "返回";
 "error.translation.text-retrieval" = "哎呀！出错了。我们无法检索翻译。";
-// Metadata: Translated by ChatGPT; human review required.
 "error.translation.text-not-available" = "这个经文没有可用的翻译。";
-
-// MARK: - Search
-
-// Metadata: Translated by ChatGPT; human review required.
 "search.recents.title" = "最近搜索";
-// Metadata: Translated by ChatGPT; human review required.
 "search.popular.title" = "尝试搜索";
-// Metadata: Translated by ChatGPT; human review required.
 "search.placeholder.text" = "章节、经文、翻译、注释和数字";
-// Metadata: Translated by ChatGPT; human review required.
 "search.result.count" = "%@（%d）";
-
-// MARK: - Settings
-
-// Metadata: Translated by ChatGPT; human review required.
+/* Search with no results: %@ is the search term. */
+"search.no-results" = "未搜索到\"%@\"";
 "setting.write_review" = "撰写应用商店评论...";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.contact_us" = "联系我们";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.donate" = "捐赠";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.share_app" = "分享应用...";
-// Settings row that opens the Quran.com privacy policy.
-// Metadata: Translated by AI; human review required.
+/* Settings row that opens the Quran.com privacy policy. */
 "setting.privacy_policy" = "隐私政策";
-// Metadata: Translated by ChatGPT; human review required.
 "setting.app_version" = "应用版本";
-
-// MARK: - Quran Menu
-
-// Metadata: Translated by ChatGPT; human review required.
+"setting.quran_account.signed_in" = "已登录";
+"setting.quran_account.profile" = "管理账户";
+"setting.quran_account.sign_out" = "退出登录";
+"setting.quran_account.sign_out.confirmation.title" = "要退出 Quran.com 账户吗？";
+"setting.quran_account.sign_out.confirmation.message" = "所有内容均已同步到 Quran.com。你的书签、收藏集和笔记将从此设备上移除，重新登录后即可恢复。";
+"setting.quran_account.sync_devices" = "在所有设备间同步书签";
+"setting.quran_account.custom_collections" = "同步你的自定义收藏集";
+"setting.quran_account.attach_notes" = "同步你的经文笔记";
 "menu.arabic" = "阿拉伯语";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translation" = "翻译/注释";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.select_translation" = "选择翻译/注释";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer" = "单词翻译指针";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.pointer.select_translation" = "显示指针";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.fontSizeLetter" = "A";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.translationFontSize" = "翻译大小";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.arabicFontSize" = "古兰经大小";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.twoPages" = "2页并排（横向模式）";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.verticalScrolling" = "垂直滚动";
 "menu.linePageDividers" = "行分隔线";
 "menu.linePageSidelines" = "侧边线";
@@ -148,828 +121,538 @@
 "menu.footnotes" = "脚注内容";
 "menu.rotate_to_portrait" = "旋转为竖屏";
 "menu.rotate_to_landscape" = "旋转为横屏";
-// Metadata: Translated by ChatGPT; human review required.
 "menu.theme_settings" = "主题和设置";
-
-// MARK: - Theme
-
-// Metadata: Translated by ChatGPT; human review required.
 "theme.light" = "浅色";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.dark" = "深色";
-// Metadata: Translated by AI; human review required.
 "theme.match_device" = "跟随设备";
-// Metadata: Translated by ChatGPT; human review required.
 "theme.auto.message" = "古兰经应用将遵循您的 iPhone 外观设置";
-// Metadata: Translated by AI; human review required.
 "theme.appearance" = "外观";
-// Heading for the reading theme choices.
-// Metadata: Translated by AI; human review required.
+/* Heading for the reading theme choices. */
 "theme.styles" = "主题";
-// Reading theme with a light gray, paper-like background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a light gray, paper-like background. */
 "theme.style.paper" = "纸张";
-// Reading theme with the original white (or black) background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with the original white (or black) background. */
 "theme.style.original" = "原始";
-// Reading theme with a muted dark gray background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a muted dark gray background. */
 "theme.style.quiet" = "安静";
-// Reading theme with a warm sepia background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a warm sepia background. */
 "theme.style.calm" = "平静";
-// Reading theme with a soft cream background.
-// Metadata: Translated by AI; human review required.
+/* Reading theme with a soft cream background. */
 "theme.style.focus" = "专注";
-
-// MARK: - App Icon
-
-// Metadata: Translated by AI; human review required.
-"app_icon.default" = "默认";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.black_gold" = "黑色与金色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.blue" = "蓝色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.green" = "绿色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.graphite" = "石墨";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.navy_gold" = "藏青与金色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.orange" = "橙色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.purple" = "紫色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.red" = "红色";
-// Metadata: Translated by AI; human review required.
-"app_icon.name.teal_white" = "蓝绿与白色";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.colors" = "颜色";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.icons" = "图标";
-// Metadata: Translated by AI; human review required.
-"app_icon.section.signature" = "经典";
-// Metadata: Translated by AI; human review required.
 "app_icon.title" = "应用图标";
-
-// MARK: - Tabs
-
-// Metadata: Translated by ChatGPT; human review required.
+"app_icon.default" = "默认";
+"app_icon.section.signature" = "经典";
+"app_icon.section.colors" = "颜色";
+"app_icon.section.icons" = "图标";
+"app_icon.name.navy_gold" = "藏青与金色";
+"app_icon.name.teal_white" = "蓝绿与白色";
+"app_icon.name.black_gold" = "黑色与金色";
+"app_icon.name.blue" = "蓝色";
+"app_icon.name.purple" = "紫色";
+"app_icon.name.red" = "红色";
+"app_icon.name.orange" = "橙色";
+"app_icon.name.green" = "绿色";
+"app_icon.name.graphite" = "石墨";
 "tab.notes" = "笔记";
-
-// MARK: - Update
-
-// Metadata: Translated by ChatGPT; human review required.
+"tab.bookmarks" = "收藏";
+"tab.search" = "搜索";
+"tab.settings" = "设置";
 "update.filesystem.title" = "正在升级数据库...";
 "downloading_title" = "下载中…";
-
-// MARK: - Reciters
-
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.title" = "选择要聆听的诵经者";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.recent" = "最近";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.downloaded" = "已下载";
-// Metadata: Translated by ChatGPT; human review required.
 "reciters.all" = "全部";
-// Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)".
+/* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "全部（%@）";
-
-// MARK: - Audio
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing.action.modify" = "修改";
-// Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "正在播放 %@";
-// Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah.
-// Metadata: Translated by AI; human review required.
+/* Toast when audio starts downloading before it plays: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name for a whole surah. */
 "audio.downloading.toast" = "正在下载 %@ 的音频";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playing-verses.label" = "播放经文";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.adjust-end-verse-to-the-end.label" = "将最后一节调整至结束";
-
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-start-verse" = "选择起始经文";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.select-end-verse" = "选择结束经文";
-
-// MARK: - Bookmarks
-
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.title" = "正在添加书签...";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.no-data.text" = "阅读古兰经时，点击书签按钮以标记当前页面。";
-
-// MARK: - Notes
-
-"notes.sync.no-data.title" = "还没有笔记";
-"notes.sync.no-data.text" = "阅读时长按一节经文，然后轻点“添加笔记”来写下您的第一条笔记。";
-
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.title" = "添加经文高亮...";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.no-data.text" = "长按一节经文。您可以扩展选择以包含多个经文，然后点击书签按钮。";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.verses-count" = "（+%d 节经文）";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.title" = "删除高亮";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete.alert.body" = "关联的笔记也将被删除。";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.title" = "iCloud 同步";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.icloud.alert.body" = "该应用使用iCloud同步您设备上的书签和笔记。您可以在设备的iCloud设置中禁用它。";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.placeholder.text" = "搜索您的笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.title" = "没有笔记与 \"%@\" 匹配";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.search.no-results.text" = "请尝试您保存的笔记中的其他词或章节名称。";
-// Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.title" = "高亮现已移至收藏";
-// Body of the Notes card about highlights moving to the Bookmarks tab.
-// Metadata: Translated by AI; human review required.
-"notes.highlights-tip.text" = "笔记只保留您写下的内容。您高亮的经文按颜色列在“收藏”标签页中。";
-// Opens the Bookmarks tab from the Notes card and empty state.
-// Metadata: Translated by AI; human review required.
-"notes.highlights.show" = "显示高亮";
-// Notes empty state line when the user has highlights.
-// Metadata: Translated by AI; human review required.
-"notes.no-data.highlights.text" = "您的高亮在“收藏”标签页中。";
-
-// MARK: - Ayah Menu
-
-"ayah.menu.copy" = "拷贝";
-"ayah.menu.share" = "共享…";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-juz" = "直到Juz'结束";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-surah" = "直到苏拉结束";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.play-end-page" = "直到页面结束";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quarter" = "直到¼段落结束";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-hizb" = "直到段落结束";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.play-end-quran" = "直到古兰经结束";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.repeat" = "重复";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verse" = "选定的经文";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.selected-verses" = "选定的经文";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight" = "高亮";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.highlight-select-color" = "选择颜色";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.add-note" = "添加笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.edit-note" = "编辑笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-note" = "删除笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.delete-highlight" = "删除高亮";
-
-// MARK: - Reading Selector
-
-// Selector UI
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.short" = "选择";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selectMushaf.long" = "设为当前Mushaf";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.title" = "选择Mushaf";
-"reading.selector.group.uthmani" = "奥斯曼体";
-"reading.selector.group.tajweed" = "泰吉威德";
-"reading.selector.group.indopak" = "印巴版";
-"reading.selector.badge.experimental" = "实验性";
-"reading.selector.badge.large-screen-optimized" = "针对更大屏幕优化";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.selection-description" = "点击Mushaf获取更多信息。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.hafs" = "哈夫斯穆沙夫";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.604" = "604页";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.lines.15" = "15行页面";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.supported" = "逐字翻译";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.word-translation.not-supported" = "没有逐字翻译";
-
-// Hafs 1405
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.title" = "哈夫斯，古典麦地那，1405 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.description" = "公元1405年在麦地那发行的经典哈夫斯穆沙夫。该应用程序长时间提供了这个版本。\n来自法赫德国王古兰经印刷复合体。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1405.issue" = "公元1405年发行";
-
-// Hafs 1421
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.title" = "哈夫斯，麦地那，1421 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.description" = "公元1421年在麦地那发行的哈夫斯穆沙夫。来自法赫德国王古兰经印刷复合体。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1421.issue" = "公元1421年发行";
-
-// Hafs 1440
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.title" = "哈夫斯，麦地那，1440 AH";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.description" = "公元1440年在麦地那发行的哈夫斯穆沙夫。来自法赫德国王古兰经印刷复合体。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1440.issue" = "公元1440年发行";
-
-// Hafs Tajweed
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.title" = "哈夫斯，塔吉维德";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.tajweed.description" = "塔吉维德哈夫斯穆沙夫。阿尔古兰阿尔克里姆 - 达尔马雷法版。";
-
-// MARK: - Diagnostics
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.title" = "诊断";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.details" = "这些设置由应用程序开发者专门用于调试和诊断目的。";
-
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.share_app_logs" = "分享应用日志";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs" = "启用调试日志";
-// Metadata: Translated by ChatGPT; human review required.
-"diagnostics.enable_debug_logs.details" = "该设置将在应用程序下次重启时生效。";
-"diagnostics.enable_debug_logs.always_on" = "此版本始终启用调试日志。";
-
-
-// MARK: - What's new
-
-// Metadata: Translated by ChatGPT; human review required.
-"new.title" = "最新动态";
-// Metadata: Translated by ChatGPT; human review required.
-"new.action" = "继续";
-
-// New app icon
-// Metadata: Translated by AI; human review required.
-"new.app_icon.body" = "《古兰经》应用现在带有一系列围绕真主之言打造的工具的共同标志。你的书签、笔记和进度都原封不动地保留着。";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.choose_another" = "选择其他图标";
-// Metadata: Translated by AI; human review required.
-"new.app_icon.title" = "我们的新图标来了";
-
-// Reading layouts
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts" = "全新麦地那穆沙夫";
-// Metadata: Translated by ChatGPT; human review required.
-"new.reading_layouts.details" = "* 新增麦地那穆沙夫 1439 和 1441，已优化为全屏显示。";
-
-// Experimental IndoPak
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak" = "印巴版（15 行）";
-// Metadata: Translated by ChatGPT; human review required.
-"new.experimental_indopak.details" = "* 试用采用纳斯赫风格的全新 15 行印巴版阅读布局。";
-
-// Audio controls
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls" = "高级音频选项";
-// Metadata: Translated by ChatGPT; human review required.
-"new.audio_controls.details" = "重新设计高级音频选项并加入更多控制 — 感谢 @OKKHALIL3。\n* 播放速度支持 0.25× 至 2× — 感谢 @OKKHALIL3。\n* 重复次数支持 1× 至 100×，并提供循环选项 — 感谢 @OKKHALIL3。\n* 可配置经文之间及重复范围之间的暂停 — 感谢 @abdorizak 和 @OKKHALIL3。\n* 无需先下载即可串流播放音频 — 感谢 @OKKHALIL3。\n* 内嵌经文选择器 — 感谢 @OKKHALIL3。";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates" = "搜索与编辑笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"new.notes_updates.details" = "* 按笔记内容或苏拉搜索 — 感谢 @abdorizak。\n* 重新设计笔记卡片和笔记编辑器。";
-
-// Navigation
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates" = "主页与导航";
-// Metadata: Translated by ChatGPT; human review required.
-"new.navigation_updates.details" = "* 在主页的苏拉和朱兹列表中加入可折叠的朱兹分区 — 感谢 @OKKHALIL3。\n* 页面与经文之间的导航更加一致。";
-
-// Translation
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update" = "翻译更新";
-// Metadata: Translated by ChatGPT; human review required.
-"new.translation_update.details" = "* 修正了“穆沙夫”的俄语翻译 — 感谢 @pulatovpro。";
-
-// Audio
-// Metadata: Translated by ChatGPT; human review required.
-"audio.delay.off" = "关闭";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.play-up-to" = "播放到";
-// Metadata: Translated by AI; human review required.
-"audio.play-up-to.quarter" = "¼段落";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.end-at.custom" = "自定义";
-// Metadata: Translated by AI; human review required.
-"audio.end-at.description" = "选择“自定义”以外的选项时，也会更新“播放到”设置。";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.reciter" = "诵经者";
 "audio.playback-ayah-range" = "播放经文范围";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.playback-speed" = "播放速度";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repeat-count" = "重复次数";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay" = "重复间隔";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.10s" = "10秒";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.1s" = "1秒";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.2s" = "2秒";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.3s" = "3秒";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.5s" = "5秒";
-// Metadata: Translated by ChatGPT; human review required.
-"audio.repetition-delay.description" = "设置下一次重复开始前的暂停时长。";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.play-up-to" = "播放到";
+"audio.play-up-to.quarter" = "¼段落";
+"audio.play-up-to.page" = "页";
+"audio.play-up-to.hizb" = "段落";
+"audio.play-up-to.juz" = "卷";
+"audio.end-at.custom" = "自定义";
+"audio.end-at.description" = "选择“自定义”以外的选项时，也会更新“播放到”设置。";
 "audio.streaming.title" = "流式播放音频";
-// Metadata: Translated by AI; human review required.
 "audio.dim-other-ayahs.title" = "淡化其他经文";
-// Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Audio Options: what it does, then that it applies without tapping Play. */
 "audio.dim-other-ayahs.footer" = "播放音频时，淡化正在诵读的经文以外的所有经文。立即生效。";
-// Footer under the Dim Other Ayahs toggle in Settings › Audio Playback.
-// Metadata: Translated by AI; human review required.
+/* Footer under the Dim Other Ayahs toggle in Settings › Audio Playback. */
 "audio.dim-other-ayahs.description" = "播放音频时，淡化正在诵读的经文以外的所有经文。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.title" = "音频播放";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.page" = "播放将持续到当前页末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quarter" = "播放将持续到当前¼段落末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.hizb" = "播放将持续到当前段落末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.surah" = "播放将持续到当前章末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.juz" = "播放将持续到当前卷末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio.playback.footer.quran" = "播放将持续到古兰经末尾。关闭流式播放时，这些经文会先下载；流式播放可节省空间，但需要互联网连接。";
-// Metadata: Translated by AI; human review required.
 "audio-manager.stream-hint" = "如需不下载直接播放，请在“音频播放”中开启“流式播放音频”。";
-// Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders.
+"audio-manager.title" = "音频经理";
+/* Subtitle of a reciter in Audio Downloads: %1$@ is the downloaded size, such as "1.2GB", and %2$@ is the downloaded surahs count, such as "5 surahs downloaded". Translators may reorder the placeholders. */
 "audio.downloads.size-and-files" = "%1$@ · %2$@";
-// Metadata: Translated by ChatGPT; human review required.
+"audio.delay.off" = "关闭";
+"audio.repeat-count" = "重复次数";
 "audio.verse-delay" = "每节经文后暂停";
-// Metadata: Translated by ChatGPT; human review required.
 "audio.verse-delay.description" = "选择每节经文后的暂停时长。1× 时，暂停时间大约与经文播放时长相同，让你有时间在继续前跟读或背诵。";
-
-// Ayah Menu
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.notes-count" = "笔记（%d）";
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.moved-to" = "阅读书签已移至 %@";
-// Badge on the ayah menu's Reading Bookmark row.
-// Metadata: Translated by AI; human review required.
-"ayah.menu.reading-bookmark.new" = "新";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.moved.explanation" = "阅读书签由你移动，而不是新增。若要保留经文，请将其保存到收藏集。";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.removed" = "已移除 %@ 的阅读书签";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved" = "阅读书签已保存至 %@";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.saved.explanation" = "随着阅读移动它。你有三个，每段阅读进度各用一个。";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.single-ayah-only" = "请选择一节经文";
-// Metadata: Translated by ChatGPT; human review required.
-"ayah.menu.reading-bookmark.title" = "阅读书签";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's color, such as "Teal" */
-"ayah.indicator.reading-bookmark" = "%1$@：%2$@";
-
-// Bookmarks
-// Metadata: Translated by ChatGPT; human review required.
+"audio.repetition-delay" = "重复间隔";
+"audio.repetition-delay.description" = "设置下一次重复开始前的暂停时长。";
+"audio.repetition-delay.1s" = "1秒";
+"audio.repetition-delay.2s" = "2秒";
+"audio.repetition-delay.3s" = "3秒";
+"audio.repetition-delay.5s" = "5秒";
+"audio.repetition-delay.10s" = "10秒";
+"audio.play" = "播放";
+"audio.pause" = "暂停";
+"audio.stop" = "停止";
+"audio.range.from" = "来自";
+"audio.range.to" = "拟";
+"audio.repeat.each-verse" = "听听每一段经文。";
+"audio.repeat.verses-range" = "听听这组阿亚特。";
+/* The repeat count that repeats until playback stops. */
+"audio.repeat.loop" = "循环";
+"bookmarks.no-data.title" = "正在添加书签...";
+"bookmarks.no-data.text" = "阅读古兰经时，点击书签按钮以标记当前页面。";
+"bookmarks.delete-all" = "全部删除";
+"bookmarks.delete-all.confirmation" = "确定要删除所有书签吗？";
+/* VoiceOver label for the reader's button that bookmarks the current page. */
+"bookmarks.page.add" = "收藏此页";
+/* VoiceOver label for the reader's button that removes the current page bookmark. */
+"bookmarks.page.remove" = "取消收藏此页";
 "bookmarks.collections" = "收藏集";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.add" = "添加收藏集";
-// Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "确定要移除所有“%@”高亮吗？";
-// Delete All confirmation on a collection's page. %@ is the collection's name.
-// Metadata: Translated by AI; human review required.
-"bookmarks.collections.ayahs.delete-all.confirmation" = "确定要从“%@”中移除所有经文吗？";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.delete-hint" = "向左轻扫书签即可删除。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.colored.text" = "阅读时使用 %@ 高亮的经文会显示在这里。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.no-data.text" = "阅读时加入书签的经文会显示在这里。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.ayahs.open-hint" = "在《古兰经》中打开这节经文。";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.highlights" = "高亮";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.message" = "此收藏集包含书签。确定要删除吗？";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.delete.confirmation.title" = "删除收藏集？";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.favorites" = "收藏";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.mine" = "我的收藏集";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new" = "新建收藏集…";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.new.placeholder" = "收藏集名称";
 "bookmarks.collections.name.empty" = "收藏集名称不能为空。";
 "bookmarks.collections.name.too-long" = "收藏集名称不能超过 %d 个字符。";
 "bookmarks.collections.name.duplicate" = "已存在名为“%@”的收藏集。";
 "bookmarks.collections.name.reserved" = "“%@”是保留名称。";
 "bookmarks.collections.read-only" = "此收藏集无法重命名或删除。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.text" = "创建收藏集，按主题、杜阿或背诵计划整理经文。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.collections.no-data.title" = "暂无收藏集";
-// Metadata: Translated by ChatGPT; human review required.
 "bookmarks.collections.rename" = "重命名";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all" = "全部删除";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.delete-all.confirmation" = "确定要删除所有书签吗？";
-// VoiceOver label for the reader's button that bookmarks the current page.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.add" = "收藏此页";
-// VoiceOver label for the reader's button that removes the current page bookmark.
-// Metadata: Translated by AI; human review required.
-"bookmarks.page.remove" = "取消收藏此页";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.mixed" = "部分选中";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.collection.selected" = "已选中";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.collections.delete.confirmation.title" = "删除收藏集？";
+"bookmarks.collections.delete.confirmation.message" = "此收藏集包含书签。确定要删除吗？";
+"bookmarks.collections.no-data.title" = "暂无收藏集";
+"bookmarks.collections.no-data.text" = "创建收藏集，按主题、杜阿或背诵计划整理经文。";
+"bookmarks.collections.ayahs.delete-hint" = "向左轻扫书签即可删除。";
+/* Delete All confirmation on a collection's page. %@ is the collection's name. */
+"bookmarks.collections.ayahs.delete-all.confirmation" = "确定要从“%@”中移除所有经文吗？";
+/* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
+"bookmarks.collections.ayahs.delete-all.colored.confirmation" = "确定要移除所有“%@”高亮吗？";
+"bookmarks.collections.ayahs.open-hint" = "在《古兰经》中打开这节经文。";
+"bookmarks.collections.ayahs.sort.newest-first" = "最新优先";
+"bookmarks.collections.ayahs.sort.quran-order" = "古兰经顺序";
+"bookmarks.collections.ayahs.no-data.title" = "没有收藏";
+"bookmarks.collections.ayahs.no-data.text" = "阅读时加入书签的经文会显示在这里。";
+"bookmarks.collections.ayahs.no-data.colored.text" = "阅读时使用 %@ 高亮的经文会显示在这里。";
 "bookmarks.editor.collection.unselected" = "未选中";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.editor.error.highlight-unavailable" = "高亮颜色仍在加载，请重试。";
-// One-time intro at the top of the Save Ayah sheet that explains collections.
-// Metadata: Translated by AI; human review required.
-"bookmarks.editor.intro" = "将经文保存到收藏或你自己的收藏集，例如杜阿或背诵复习。高亮颜色也在这里。";
-// Metadata: Translated by ChatGPT; human review required.
-"bookmarks.old-page-bookmarks" = "旧页面书签";
-// Header of the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.explanation" = "保存自你的页面书签。每一页现在都对应该页的第一节经文。";
-// Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.title" = "您的页面书签在这里";
-// Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks-tip.text" = "您在 %@ 版中加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。要在阅读时记住位置，请使用阅读书签。";
-// Button on the Bookmarks card that opens the Old Page Bookmarks collection.
-// Metadata: Translated by AI; human review required.
-"bookmarks.old-page-bookmarks.open" = "打开旧页面书签";
-
-// Highlight Colors
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.blue" = "蓝色";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.green" = "绿色";
-// Metadata: Translated by AI; human review required.
-"highlight.color.orange" = "橙色";
-// Metadata: Translated by AI; human review required.
-"highlight.color.pink" = "粉色";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.purple" = "紫色";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.red" = "红色";
-// Metadata: Translated by AI; human review required.
-"highlight.color.teal" = "蓝绿色";
-// Metadata: Translated by ChatGPT; human review required.
-"highlight.color.yellow" = "黄色";
-
-// Notes
-// Metadata: Translated by ChatGPT; human review required.
-"notes.delete-note.alert.body" = "此笔记将被删除。";
-// Metadata: Translated by ChatGPT; human review required.
+"bookmarks.editor.collection.mixed" = "部分选中";
+"bookmarks.editor.collection.selected" = "已选中";
+"bookmarks.editor.intro" = "将经文保存到收藏或你自己的收藏集，例如杜阿或背诵复习。";
+"notes.sync.no-data.title" = "还没有笔记";
+"notes.sync.no-data.text" = "阅读时长按一节经文，然后轻点“添加笔记”来写下您的第一条笔记。";
+"notes.no-data.title" = "添加经文高亮...";
+"notes.no-data.text" = "长按一节经文。您可以扩展选择以包含多个经文，然后点击书签按钮。";
+"notes.new" = "新建笔记";
+"notes.delete.alert.title" = "删除高亮";
+"notes.delete.alert.body" = "关联的笔记也将被删除。";
 "notes.delete-note.alert.title" = "删除笔记";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.delete-note.alert.body" = "此笔记将被删除。";
 "notes.editor.edited" = "编辑于 %@";
-// Metadata: Translated by ChatGPT; human review required.
 "notes.editor.delete" = "删除笔记";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.editor.discard.title" = "放弃更改？";
+"notes.editor.discard.confirm" = "放弃";
+"notes.editor.discard.keep-editing" = "继续编辑";
 "notes.editor.note-divider" = "你的笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.minimum-length.alert.body" = "笔记至少需要 %d 个字符。";
-// Metadata: Translated by ChatGPT; human review required.
+"notes.icloud.alert.title" = "iCloud 同步";
+"notes.icloud.alert.body" = "该应用使用iCloud同步您设备上的书签和笔记。您可以在设备的iCloud设置中禁用它。";
+"notes.search.placeholder.text" = "搜索您的笔记";
+"notes.search.no-results.title" = "没有笔记与 \"%@\" 匹配";
+"notes.search.no-results.text" = "请尝试您保存的笔记中的其他词或章节名称。";
+/* Title of the Notes card telling upgraders that their highlights moved to the Bookmarks tab. */
+"notes.highlights-tip.title" = "高亮现已移至收藏";
+/* Body of the Notes card about highlights moving to the Bookmarks tab. */
+"notes.highlights-tip.text" = "笔记只保留您写下的内容。您高亮的经文按颜色列在“收藏”标签页中。";
+/* Opens the Bookmarks tab from the Notes card and empty state. */
+"notes.highlights.show" = "显示高亮";
+/* Notes empty state line when the user has highlights. */
+"notes.no-data.highlights.text" = "您的高亮在“收藏”标签页中。";
+"ayah.menu.copy" = "拷贝";
+"ayah.menu.share" = "共享…";
+"ayah.menu.save-to-collection" = "保存到收藏集…";
+"ayah.menu.play-end-juz" = "直到Juz'结束";
+"ayah.menu.play-end-surah" = "直到苏拉结束";
+"ayah.menu.play-end-page" = "直到页面结束";
+"ayah.menu.play-end-quarter" = "直到¼段落结束";
+"ayah.menu.play-end-hizb" = "直到段落结束";
+"ayah.menu.play-end-quran" = "直到古兰经结束";
+"ayah.menu.repeat" = "重复";
+"ayah.menu.selected-verse" = "选定的经文";
+"ayah.menu.selected-verses" = "选定的经文";
+"ayah.menu.highlight" = "高亮";
+"ayah.menu.highlight-select-color" = "选择颜色";
+"ayah.menu.add-note" = "添加笔记";
+"ayah.menu.edit-note" = "编辑笔记";
+"ayah.menu.notes-count" = "笔记（%d）";
+"ayah.menu.delete-note" = "删除笔记";
+"ayah.menu.delete-highlight" = "删除高亮";
+"ayah.menu.reading-bookmark.title" = "阅读书签";
+"ayah.menu.reading-bookmark.single-ayah-only" = "请选择一节经文";
+"ayah.menu.reading-bookmark.saved" = "阅读书签已保存至 %@";
+/* Subtitle of the toast shown the first time a reading bookmark is saved */
+"ayah.menu.reading-bookmark.saved.explanation" = "随着阅读移动它。你有三个，每段阅读进度各用一个。";
+"ayah.menu.reading-bookmark.moved-to" = "阅读书签已移至 %@";
+/* Subtitle of the toast shown the first time a reading bookmark is moved */
+"ayah.menu.reading-bookmark.moved.explanation" = "阅读书签由你移动，而不是新增。若要保留经文，请将其保存到收藏集。";
+"ayah.menu.reading-bookmark.removed" = "已移除 %@ 的阅读书签";
+/* Badge on the ayah menu's Reading Bookmark row. */
+"ayah.menu.reading-bookmark.new" = "新";
+/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+"ayah.indicator.reading-bookmark" = "%1$@：%2$@";
+"highlight.color.red" = "红色";
+"highlight.color.green" = "绿色";
+"highlight.color.blue" = "蓝色";
+"highlight.color.yellow" = "黄色";
+"highlight.color.purple" = "紫色";
+"highlight.color.pink" = "粉色";
+"highlight.color.teal" = "蓝绿色";
+"highlight.color.orange" = "橙色";
+/* Selector UI */
+"reading.selector.selectMushaf.short" = "选择";
+"reading.selector.selectMushaf.long" = "设为当前Mushaf";
+"reading.selector.title" = "选择Mushaf";
+"reading.selector.group.uthmani" = "奥斯曼体";
+"reading.selector.group.tajweed" = "泰吉威德";
+"reading.selector.group.indopak" = "印巴版";
+"reading.selector.badge.experimental" = "实验性";
+"reading.selector.badge.large-screen-optimized" = "针对更大屏幕优化";
+"reading.selector.selection-description" = "点击Mushaf获取更多信息。";
+"reading.selector.property.hafs" = "哈夫斯穆沙夫";
+"reading.selector.property.pages.604" = "604页";
+"reading.selector.property.pages.610" = "610 页";
+"reading.selector.property.lines.15" = "15行页面";
+"reading.selector.property.word-translation.supported" = "逐字翻译";
+"reading.selector.property.word-translation.not-supported" = "没有逐字翻译";
+/* Hafs 1405 */
+"reading.hafs-1405.title" = "哈夫斯，古典麦地那，1405 AH";
+"reading.hafs-1405.description" = "公元1405年在麦地那发行的经典哈夫斯穆沙夫。该应用程序长时间提供了这个版本。\n来自法赫德国王古兰经印刷复合体。";
+"reading.hafs-1405.issue" = "公元1405年发行";
+/* Hafs 1421 */
+"reading.hafs-1421.title" = "哈夫斯，麦地那，1421 AH";
+"reading.hafs-1421.description" = "公元1421年在麦地那发行的哈夫斯穆沙夫。来自法赫德国王古兰经印刷复合体。";
+"reading.hafs-1421.issue" = "公元1421年发行";
+/* Hafs 1440 */
+"reading.hafs-1440.title" = "哈夫斯，麦地那，1440 AH";
+"reading.hafs-1440.description" = "公元1440年在麦地那发行的哈夫斯穆沙夫。来自法赫德国王古兰经印刷复合体。";
+"reading.hafs-1440.issue" = "公元1440年发行";
+/* Hafs 1439 */
+"reading.hafs-1439.title" = "麦地那穆沙夫（1439）";
+"reading.hafs-1439.description" = "由法赫德国王《古兰经》印刷中心制作的 1439 年麦地那体，针对更大屏幕进行了优化。";
+"reading.hafs-1439.issue" = "发行于伊历 1439 年";
+/* Hafs 1441 */
+"reading.hafs-1441.title" = "麦地那穆沙夫（1441）";
+"reading.hafs-1441.description" = "由法赫德国王《古兰经》印刷中心制作的 1441 年麦地那体，针对更大屏幕进行了优化。";
+"reading.hafs-1441.issue" = "发行于伊历 1441 年";
+/* Hafs Tajweed */
+"reading.tajweed.title" = "哈夫斯，塔吉维德";
+"reading.tajweed.description" = "塔吉维德哈夫斯穆沙夫。阿尔古兰阿尔克里姆 - 达尔马雷法版。";
+/* Hafs IndoPak */
+"reading.indopak.title" = "印巴版（15 行）";
+"reading.indopak.description" = "一部采用印巴纳斯赫体的哈夫斯《古兰经》，广泛用于南亚。页面图像取自法赫德国王《古兰经》印刷中心。";
+"diagnostics.title" = "诊断";
+"diagnostics.details" = "这些设置由应用程序开发者专门用于调试和诊断目的。";
+"diagnostics.share_app_logs" = "分享应用日志";
+"diagnostics.enable_debug_logs" = "启用调试日志";
+"diagnostics.enable_debug_logs.details" = "该设置将在应用程序下次重启时生效。";
+"diagnostics.enable_debug_logs.always_on" = "此版本始终启用调试日志。";
+"new.title" = "最新动态";
+"new.action" = "继续";
+/* New app icon */
+"new.app_icon.title" = "我们的新图标来了";
+"new.app_icon.body" = "《古兰经》应用现在带有一系列围绕真主之言打造的工具的共同标志。你的书签、笔记和进度都原封不动地保留着。";
+"new.app_icon.choose_another" = "选择其他图标";
+/* Reading layouts */
+"new.reading_layouts" = "全新麦地那穆沙夫";
+"new.reading_layouts.details" = "* 新增麦地那穆沙夫 1439 和 1441，已优化为全屏显示。";
+/* Experimental IndoPak */
+"new.experimental_indopak" = "印巴版（15 行）";
+"new.experimental_indopak.details" = "* 试用采用纳斯赫风格的全新 15 行印巴版阅读布局。";
+/* Audio controls */
+"new.audio_controls" = "高级音频选项";
+"new.audio_controls.details" = "重新设计高级音频选项并加入更多控制 — 感谢 @OKKHALIL3。\n* 播放速度支持 0.25× 至 2× — 感谢 @OKKHALIL3。\n* 重复次数支持 1× 至 100×，并提供循环选项 — 感谢 @OKKHALIL3。\n* 可配置经文之间及重复范围之间的暂停 — 感谢 @abdorizak 和 @OKKHALIL3。\n* 无需先下载即可串流播放音频 — 感谢 @OKKHALIL3。\n* 内嵌经文选择器 — 感谢 @OKKHALIL3。";
+/* Notes */
+"new.notes_updates" = "搜索与编辑笔记";
+"new.notes_updates.details" = "* 按笔记内容或苏拉搜索 — 感谢 @abdorizak。\n* 重新设计笔记卡片和笔记编辑器。";
+/* Navigation */
+"new.navigation_updates" = "主页与导航";
+"new.navigation_updates.details" = "* 在主页的苏拉和朱兹列表中加入可折叠的朱兹分区 — 感谢 @OKKHALIL3。\n* 页面与经文之间的导航更加一致。";
+/* Translation */
+"new.translation_update" = "翻译更新";
+"new.translation_update.details" = "* 修正了“穆沙夫”的俄语翻译 — 感谢 @pulatovpro。";
+"bookmarks.old-page-bookmarks" = "旧页面书签";
+/* Header of the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.explanation" = "保存自你的页面书签。每一页现在都对应该页的第一节经文。";
+/* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
+"bookmarks.old-page-bookmarks-tip.title" = "您的页面书签在这里";
+/* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
+"bookmarks.old-page-bookmarks-tip.text" = "您在 %@ 版中加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。要在阅读时记住位置，请使用阅读书签。";
+/* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
+"bookmarks.old-page-bookmarks.open" = "打开旧页面书签";
 "notes.minimum-length.alert.title" = "笔记太短";
+"notes.minimum-length.alert.body" = "笔记至少需要 %d 个字符。";
 "notes.maximum-length.alert.title" = "笔记太长";
 "notes.maximum-length.alert.body" = "笔记不能超过 %d 个字符。";
-// Metadata: Translated by ChatGPT; human review required.
-"notes.new" = "新建笔记";
-
-// Reading Selector
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.description" = "由法赫德国王《古兰经》印刷中心制作的 1439 年麦地那体，针对更大屏幕进行了优化。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.issue" = "发行于伊历 1439 年";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1439.title" = "麦地那穆沙夫（1439）";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.description" = "由法赫德国王《古兰经》印刷中心制作的 1441 年麦地那体，针对更大屏幕进行了优化。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.issue" = "发行于伊历 1441 年";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.hafs-1441.title" = "麦地那穆沙夫（1441）";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.description" = "一部采用印巴纳斯赫体的哈夫斯《古兰经》，广泛用于南亚。页面图像取自法赫德国王《古兰经》印刷中心。";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.indopak.title" = "印巴版（15 行）";
-// Metadata: Translated by ChatGPT; human review required.
-"reading.selector.property.pages.610" = "610 页";
-
-// Quran.com Account
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.attach_notes" = "同步你的经文笔记";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.custom_collections" = "同步你的自定义收藏集";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.profile" = "管理账户";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.signed_in" = "已登录";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sign_out" = "退出登录";
-"setting.quran_account.sign_out.confirmation.title" = "要退出 Quran.com 账户吗？";
-"setting.quran_account.sign_out.confirmation.message" = "所有内容均已同步到 Quran.com。你的书签、收藏集和笔记将从此设备上移除，重新登录后即可恢复。";
-// Metadata: Translated by ChatGPT; human review required.
-"setting.quran_account.sync_devices" = "在所有设备间同步书签";
-
-// Translation Text
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.ayah-number" = "%d:%d";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-number" = "[%d]";
-// Metadata: Translated by ChatGPT; human review required.
-"translation.text.footnote-title" = "脚注 #%d";
-"translation.text.verse-reference.toast" = "正在显示 %@";
-"translation.text.verse-reference.back" = "返回";
-
 /* Audio banner options summary */
 "audio.summary.verse" = "节 %@";
 "audio.summary.range" = "范围 %@";
 "audio.options" = "音频选项";
-
-// MARK: - Continue reading and reading bookmarks
-
-// Home heading for saved reading positions and recent pages.
-// Metadata: Translated by AI; human review required.
+/* Home heading for saved reading positions and recent pages. */
 "home.continue-reading.title" = "继续阅读";
-// Collections heading for saved reading positions.
-// Metadata: Translated by AI; human review required.
+/* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "阅读书签";
-// Button that collapses the additional reading bookmarks.
-// Metadata: Translated by AI; human review required.
+/* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "收起";
-// Reading bookmarks menu explanation below its title.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu explanation below its title. */
 "bookmarks.reading.description" = "每项阅读各用一个，例如通读全经或背诵。";
-// Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.title" = "最多可在三项阅读中记住位置";
-// Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed.
-// Metadata: Translated by AI; human review required.
+/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
 "bookmarks.reading.first-run.suggested" = "建议用于你的第一项阅读";
-// Reading bookmark row subtitle when the bookmark is at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "已保存在这里";
-// Reading bookmark row subtitle when the bookmark has no position.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "尚未放置";
-// Reading bookmark row subtitle with the bookmark's ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "位于 %@";
-// Action that moves a reading bookmark to the current ayah or page; also the Ayah menu's subtitle when this ayah has no reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "移到这里";
-// Button that places an unplaced reading bookmark at the current ayah or page.
-// Metadata: Translated by AI; human review required.
+/* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "设在这里";
-// A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label.
-// Metadata: Translated by AI; human review required.
+/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@书签名称";
-// Long-press menu action that opens the Quran at a reading bookmark.
-// Metadata: Translated by AI; human review required.
+/* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "打开";
-// VoiceOver label for the reader's reading bookmarks button.
-// Metadata: Translated by AI; human review required.
-"bookmarks.reading.choose.accessibility-label" = "选择阅读书签";
-// VoiceOver state when the additional reading bookmarks are visible.
-// Metadata: Translated by AI; human review required.
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.set-named-here" = "将%@设在这里";
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.move-named-here" = "将%@移到这里";
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.remove-named" = "移除%@";
+/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+"bookmarks.reading.likely.set-here" = "将阅读书签设在这里";
+/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+"bookmarks.reading.likely.move-here" = "将阅读书签移到这里";
+/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+"bookmarks.reading.likely.remove" = "移除阅读书签";
+/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+"bookmarks.reading.named.saved" = "%1$@已保存至 %2$@";
+/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+"bookmarks.reading.named.moved-to" = "%1$@已移至 %2$@";
+/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+"bookmarks.reading.named.removed" = "已移除 %2$@ 的%1$@";
+/* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "已展开";
-// VoiceOver state when the additional reading bookmarks are hidden.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver state when the additional reading bookmarks are hidden. */
 "accessibility.collapsed" = "已收起";
-// VoiceOver hint for an expanded collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for an expanded collapsible section header. */
 "accessibility.section.collapse" = "收起分区";
-// VoiceOver hint for a collapsed collapsible section header.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver hint for a collapsed collapsible section header. */
 "accessibility.section.expand" = "展开分区";
-// Recent pages heading with a localized page count.
-// Metadata: Translated by AI; human review required.
+/* Recent pages heading with a localized page count. */
 "home.recent-pages.title" = "最近的页面（%@）";
-// VoiceOver label for the Home button that reverses the surah and juz list order.
-// Metadata: Translated by AI; human review required.
+/* VoiceOver label for the Home button that reverses the surah and juz list order. */
 "home.sort-order.reverse" = "倒序排列";
-
+/* Home list of the Quran's surahs: the Home tab title (with "home.juzs"), the Home list switcher and its title. */
+"home.suras" = "章";
+/* Home list of the Quran's 30 juz': the Home tab title (with "home.suras"), the Home list switcher and its title. */
+"home.juzs" = "卷";
 /* Separates the items of a list, such as a note's verse ranges. A semicolon, because items can contain commas ("Al-Fātihah, Ayah 1") */
 "list.separator" = "；";
-// Title of the Quran.com Account & Sync screen, opened from the account card in Settings.
+/* Title of the Quran.com Account & Sync screen, opened from the account card in Settings. */
 "sync.account.title" = "账户与同步";
-// Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago".
+/* Sync status when the last sync succeeded: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.synced" = "%@已同步";
-// How long ago a sync was when it was within the last minute, as in "Synced just now".
+/* How long ago a sync was when it was within the last minute, as in "Synced just now". */
 "sync.status.just-now" = "刚刚";
-// Sync status before the first sync with Quran.com.
+/* Sync status before the first sync with Quran.com. */
 "sync.status.never-synced" = "尚未同步";
-// Sync status while a sync runs.
+/* Sync status while a sync runs. */
 "sync.status.syncing" = "正在同步…";
-// Sync status when the latest sync failed.
+/* Sync status when the latest sync failed. */
 "sync.status.failed" = "无法同步";
-// Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection".
+/* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · 即将重试";
-// Detail under the sync status: what syncs with Quran.com.
+/* Detail under the sync status: what syncs with Quran.com. */
 "sync.status.all-items" = "书签、收藏集、笔记和阅读进度";
-// Why a sync failed: the device couldn't reach Quran.com.
+/* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "无网络连接";
-// Why a sync failed: Quran.com didn't accept the signed-in session.
+/* Why a sync failed: Quran.com didn't accept the signed-in session. */
 "sync.error.authentication" = "Quran.com 未接受你的登录";
-// Why a sync failed: Quran.com's server failed or was unavailable.
+/* Why a sync failed: Quran.com's server failed or was unavailable. */
 "sync.error.server" = "Quran.com 暂不可用";
-// Why a sync failed: Quran.com rejected the request.
+/* Why a sync failed: Quran.com rejected the request. */
 "sync.error.rejected" = "Quran.com 未接受这些更改";
-// Why a sync failed, when the reason is unknown.
+/* Why a sync failed, when the reason is unknown. */
 "sync.error.unknown" = "出了点问题";
-// Button that syncs with Quran.com right away.
+/* Button that syncs with Quran.com right away. */
 "sync.action.sync-now" = "立即同步";
-// The disabled sync button while a sync runs.
+/* The disabled sync button while a sync runs. */
 "sync.action.syncing" = "正在同步";
-// Button that syncs again after a sync failed.
+/* Button that syncs again after a sync failed. */
 "sync.action.try-again" = "重试";
-// Header of the list of items that don't sync: %@ is how many.
+/* Header of the list of items that don't sync: %@ is how many. */
 "sync.held.header" = "未同步 · %@";
-// Footer under the list of items that don't sync.
+/* Footer under the list of items that don't sync. */
 "sync.held.footer" = "这些内容会保留在此设备上，直到你修复它们。其他内容会继续同步。";
-// An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255".
+/* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "%@ 的笔记";
-// An item that doesn't sync: a collection, where %@ is its name.
+/* An item that doesn't sync: a collection, where %@ is its name. */
 "sync.held.collection" = "收藏集“%@”";
-// An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10".
+/* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "%@ 的书签";
-// An item that doesn't sync: a reading bookmark, where %@ is its name or color.
+/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
 "sync.held.reading-bookmark" = "阅读书签“%@”";
-// An item that doesn't sync: the user's reading progress.
+/* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "阅读进度";
-// An item that doesn't sync: a note deleted on this device.
+/* An item that doesn't sync: a note deleted on this device. */
 "sync.held.deleted-note" = "已删除的笔记";
-// An item that doesn't sync: a collection deleted on this device.
+/* An item that doesn't sync: a collection deleted on this device. */
 "sync.held.deleted-collection" = "已删除的收藏集";
-// An item that doesn't sync: a bookmark deleted on this device.
+/* An item that doesn't sync: a bookmark deleted on this device. */
 "sync.held.deleted-bookmark" = "已删除的书签";
-// Why an item doesn't sync: its text is shorter than Quran.com accepts.
+/* Why an item doesn't sync: its text is shorter than Quran.com accepts. */
 "sync.held.reason.too-short" = "对 Quran.com 来说太短。";
-// Why an item doesn't sync: its text is longer than Quran.com accepts.
+/* Why an item doesn't sync: its text is longer than Quran.com accepts. */
 "sync.held.reason.too-long" = "对 Quran.com 来说太长。";
-// Why an item doesn't sync: its verses don't exist.
+/* Why an item doesn't sync: its verses don't exist. */
 "sync.held.reason.invalid-verses" = "Quran.com 无法识别这些经文。";
-// Why an item doesn't sync: a reading bookmark's location doesn't exist.
+/* Why an item doesn't sync: a reading bookmark's location doesn't exist. */
 "sync.held.reason.invalid-location" = "Quran.com 无法识别此位置。";
-// Why an item doesn't sync: Quran.com reserves the collection's name.
+/* Why an item doesn't sync: Quran.com reserves the collection's name. */
 "sync.held.reason.reserved-name" = "Quran.com 将此名称保留给自己的列表。";
-// Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection.
+/* Why an item doesn't sync: Quran.com doesn't let users rename or delete the collection. */
 "sync.held.reason.read-only" = "Quran.com 不允许更改此收藏集。";
-// Why an item doesn't sync: Quran.com refused the change.
+/* Why an item doesn't sync: Quran.com refused the change. */
 "sync.held.reason.not-accepted" = "Quran.com 未接受此更改。";
-// Why a note doesn't sync: Quran.com refused it.
+/* Why a note doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.note" = "Quran.com 未接受此笔记。";
-// Why a collection doesn't sync: Quran.com refused it.
+/* Why a collection doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.collection" = "Quran.com 未接受此收藏集。";
-// Why a bookmark doesn't sync: Quran.com refused it.
+/* Why a bookmark doesn't sync: Quran.com refused it. */
 "sync.held.reason.not-accepted.bookmark" = "Quran.com 未接受此书签。";
-// Why an item doesn't sync: its collection doesn't sync yet.
+/* Why an item doesn't sync: its collection doesn't sync yet. */
 "sync.held.reason.waiting-on-collection" = "正在等待其收藏集同步。";
-// Why an item doesn't sync: another item that doesn't sync uses its name or slot.
+/* Why an item doesn't sync: another item that doesn't sync uses its name or slot. */
 "sync.held.reason.waiting-on-other" = "正在等待另一项同步。";
-// Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy.
+/* Why an item doesn't sync: it syncs after the first sync brings Quran.com's copy. */
 "sync.held.reason.not-linked" = "正在等待与 Quran.com 的首次同步。";
-// Header of the list of the latest syncs.
+/* Header of the list of the latest syncs. */
 "sync.runs.header" = "最近同步";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.title" = "暂无同步记录";
-// Shown in the list of the latest syncs before the first sync.
+/* Shown in the list of the latest syncs before the first sync. */
 "sync.runs.empty.body" = "每次与 Quran.com 同步都会显示在这里。";
-// A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now".
+/* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-// Separates the parts of a sync's details, such as "Sent 3 · Received 1".
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
 "sync.separator" = " · ";
-// What started a sync: the user tapped Sync now.
+/* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "立即同步";
-// What started a sync: a change on this device.
+/* What started a sync: a change on this device. */
 "sync.run.trigger.local-change" = "此设备上的更改";
-// What started a sync: the user returned to the app from the background.
+/* What started a sync: the user returned to the app from the background. */
 "sync.run.trigger.foreground" = "返回应用";
-// What started a sync: the periodic sync, where %@ is the number of minutes.
+/* What started a sync: the periodic sync, where %@ is the number of minutes. */
 "sync.run.trigger.periodic" = "每 %@ 分钟";
-// What started a sync: the app started.
+/* What started a sync: the app started. */
 "sync.run.trigger.app-start" = "应用启动";
-// What started a sync: the user signed in.
+/* What started a sync: the user signed in. */
 "sync.run.trigger.sign-in" = "登录";
-// A sync's details: %@ is how many changes it sent to Quran.com.
-"sync.run.sent" = "已发送 %@";
-// A sync's details: %@ is how many changes it received from Quran.com.
-"sync.run.received" = "已接收 %@";
-// A sync's details: %@ is how many items didn't sync.
-"sync.run.held" = "已暂留 %@";
-// A sync's details: it received changes but didn't send this device's changes.
+/* A sync's details: it received changes but didn't send this device's changes. */
 "sync.run.sending-paused" = "已暂停发送";
-// A sync's details: it was stopped before it finished, such as by another sync.
+/* A sync's details: it was stopped before it finished, such as by another sync. */
 "sync.run.stopped" = "已停止";
-// A sync's details: there was nothing to send or receive.
+/* A sync's details: there was nothing to send or receive. */
 "sync.run.up-to-date" = "已是最新";
-// Sync status on the Settings account card when everything synced. The time shows under it.
+/* Sync status on the Settings account card when everything synced. The time shows under it. */
 "sync.status.synced.short" = "已同步";
-// Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago".
+/* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "其他内容%@已同步";
-// Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now".
+/* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
 "sync.status.synced.card" = "书签、笔记等 · %@";
-// Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time.
+/* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
 "sync.status.items.short" = "书签、笔记等";
-// Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon".
+/* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
 "sync.status.failed.kept" = "书签和笔记仍保留在此设备上 · %@";
-// Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes.
+/* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
 "sync.status.failed.kept.paused" = "书签和笔记仍保留在此设备上";
-// Link on the Settings account card that opens the items that don't sync.
+/* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "查看未同步的内容";
-// Title of the screen with every item that doesn't sync and the latest syncs.
+/* Title of the screen with every item that doesn't sync and the latest syncs. */
 "sync.activity.title" = "同步记录";
-// Footer under the list of syncs: %@ is how many syncs the app keeps.
+/* Footer under the list of syncs: %@ is how many syncs the app keeps. */
 "sync.activity.footer" = "此设备上最近 %@ 次同步。";
-// Link under the first items that don't sync: %@ is how many there are in all.
+/* Link under the first items that don't sync: %@ is how many there are in all. */
 "sync.held.show-all" = "显示全部 %@ 项";
-// Link under the latest syncs that opens every sync.
+/* Link under the latest syncs that opens every sync. */
 "sync.runs.see-all" = "查看全部记录";
-// Sign-out confirmation when the app couldn't count the changes that haven't synced.
+/* Sign-out confirmation when the app couldn't count the changes that haven't synced. */
 "sync.sign-out.unsynced-unknown" = "尚未同步到 Quran.com 的更改会在退出登录后丢失。";
-// Sign-out warning, after how many changes haven't synced: what signing out does to them.
+/* Sign-out warning, after how many changes haven't synced: what signing out does to them. */
 "sync.sign-out.unsynced-lost" = "如果退出登录，所有尚未同步的内容都将丢失。";
-// Sign-out warning button that closes it to look at what hasn't synced instead of signing out.
+/* Sign-out warning button that closes it to look at what hasn't synced instead of signing out. */
 "sync.sign-out.review" = "查看";
-// Button on an item that doesn't sync: opens its note editor or renames its collection.
+/* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "编辑";
-
-// MARK: - Ayah ranges
-
-// How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "%1$@至%2$@";
-// How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders.
-// Metadata: Translated by AI; human review required.
+/* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */
 "quran.ayah.number-range" = "第%1$@至%2$@节";
-// Sign-in reminder toast title after a signed-out user saves a new note.
+/* Sign-in reminder toast title after a signed-out user saves a new note. */
 "sync.nudge.note-saved" = "笔记已保存";
-// Sign-in reminder toast title after a signed-out user creates a collection.
+/* Sign-in reminder toast title after a signed-out user creates a collection. */
 "sync.nudge.collection-created" = "收藏集已创建";
-// Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection.
+/* Sign-in reminder toast subtitle under "Note saved" or "Collection created": "it" is the note or collection. */
 "sync.nudge.subtitle" = "登录即可在 Quran.com 和您的所有设备上查看它。";
-// Sign-in reminder toast button that starts signing in to Quran.com.
+/* Sign-in reminder toast button that starts signing in to Quran.com. */
 "sync.nudge.sign-in" = "登录";
-// What's New sync reveal chip, before an arrow and "Quran.com": sync is moving from iCloud to Quran.com. Keep "iCloud" in English.
-"new.sync_reveal.chip.from_icloud" = "从 iCloud 迁移";
-// How VoiceOver reads the What's New sync reveal chip. Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.chip.accessibility" = "从 iCloud 迁移到 Quran.com";
-// What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com.
+/* What's New sync reveal chip, also read by VoiceOver: sync is moving from iCloud to a Quran ID account. Keep "iCloud" and "Quran ID" in English. */
+"new.sync_reveal.chip" = "从 iCloud 迁移到 Quran ID";
+/* What's New sync reveal title: the user's Quran reading is now connected across their devices and Quran.com. */
 "new.sync_reveal.title" = "你的古兰经，处处相连";
-// What's New sync reveal benefit title, after a sync icon: the user's reading place follows them on every device.
+/* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "每台设备都记得你读到哪里";
-// What's New sync reveal benefit detail under "Your place on every device". Keep "iCloud" and "Quran.com" in English.
-"new.sync_reveal.every_device.subtitle" = "书签、笔记和阅读进度将从 iCloud 迁移到 Quran.com。";
-// What's New sync reveal benefit title, after a book icon: study more on Quran.com without losing the reading place.
-"new.sync_reveal.go_deeper.title" = "深入学习，不丢失阅读位置";
-// What's New sync reveal benefit detail under "Go deeper without losing your place": Quran.com opens tafsir, reflections and lessons at the ayah the user stopped on. Keep "Quran.com" in English.
-"new.sync_reveal.go_deeper.subtitle" = "在 Quran.com 上阅读注释、感悟和课程，直接从你停下的经文开始。";
-// What's New sync reveal button that closes it without signing in.
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+"new.sync_reveal.every_device.subtitle" = "在 iPhone、iPad 和 Quran.com 上查看你的书签、笔记和阅读进度";
+/* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
+"new.sync_reveal.go_deeper.title" = "从阅读到理解";
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+"new.sync_reveal.go_deeper.subtitle" = "在 Quran.com 上打开同一节经文，阅读它的注释、感悟、课程等内容";
+/* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "以后再说";
-// What's New sync reveal footnote on iPhone.
-"new.sync_reveal.footnote.iphone" = "如果不登录，你的书签只会保留在这台 iPhone 上。";
-// What's New sync reveal footnote on iPad.
-"new.sync_reveal.footnote.ipad" = "如果不登录，你的书签只会保留在这台 iPad 上。";
-// What's New sync reveal footnote on Mac.
-"new.sync_reveal.footnote.mac" = "如果不登录，你的书签只会保留在这台 Mac 上。";
-// Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English.
+/* What's New sync reveal footnote on iPhone: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.iphone" = "如果不登录，你的信息只会保留在这台 iPhone 上";
+/* What's New sync reveal footnote on iPad: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.ipad" = "如果不登录，你的信息只会保留在这台 iPad 上";
+/* What's New sync reveal footnote on Mac: without signing in, the user's data is kept only on this device. */
+"new.sync_reveal.footnote.mac" = "如果不登录，你的信息只会保留在这台 Mac 上";
+/* Button that signs in to Quran.com with a Quran ID account. Keep "Quran ID" in English. */
 "quran_id.sign_in" = "使用 Quran ID 登录";
-// Headline of the Settings card that invites a signed-out user to sign in with Quran ID.
+/* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "无论走到哪里，古兰经都与你同行";
-// Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English.
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
 "quran_id.entry.subtitle" = "在古兰经应用、Quran.com 和其他已连接的应用中同步你的阅读历程。";
-// Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English.
-"quran_id.footnote" = "由 Quran.com 背后的非营利组织 Quran Foundation 提供的免费账户。";
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+"quran_id.footnote" = "由 Quran.com 背后的非营利组织 Quran Foundation 提供的免费账户";

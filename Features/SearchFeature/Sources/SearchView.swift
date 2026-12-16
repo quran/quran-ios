@@ -75,7 +75,7 @@ private struct SearchViewUI: View {
 
     var noResultsData: some View {
         DataUnavailableView(
-            title: lFormat("no_results", table: .android, term),
+            title: lFormat("search.no-results", term),
             text: "",
             image: .search
         )

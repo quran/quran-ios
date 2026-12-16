@@ -23,17 +23,13 @@ public struct BookmarkAyahsBuilder {
 
     public func build(
         verses: [AyahNumber],
-        collections: [AyahBookmarkCollection],
-        highlights: [AyahNumber: HighlightColor] = [:]
+        collections: [AyahBookmarkCollection]
     ) -> UIViewController {
         weak var sheet: UIViewController?
         let viewModel = BookmarkAyahsViewModel(
             verses: verses,
             collections: collections,
-            highlights: highlights,
-            analytics: container.analytics,
             ayahBookmarkCollectionService: container.ayahBookmarkCollectionService(),
-            ayahHighlightService: container.ayahHighlightService(),
             signInNudge: SyncSignInNudge(
                 authenticationClient: container.authenticationClient,
                 analytics: container.analytics,

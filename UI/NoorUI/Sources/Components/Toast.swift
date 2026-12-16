@@ -8,6 +8,7 @@
 // MARK: - Toast
 
 import Foundation
+import Localization
 import SwiftUI
 import UIKit
 import UIx
@@ -33,6 +34,16 @@ public struct ToastAction {
     public let title: String
     public let appearance: Appearance
     public let handler: () -> Void
+
+    // MARK: Internal
+
+    /// The name VoiceOver reads for the button.
+    var accessibilityTitle: String {
+        switch appearance {
+        case .accent: title
+        case .quranID: QuranIDButtonLabel.accessibilityTitle
+        }
+    }
 }
 
 public struct Toast: Identifiable {
@@ -44,7 +55,6 @@ public struct Toast: Identifiable {
         icon: Icon? = nil,
         action: ToastAction? = nil,
         onUserDismiss: (() -> Void)? = nil,
-        duration: TimeInterval = defaultDuration,
         bottomOffset: CGFloat = 40
     ) {
         self.message = message
@@ -52,13 +62,10 @@ public struct Toast: Identifiable {
         self.icon = icon
         self.action = action
         self.onUserDismiss = onUserDismiss
-        self.duration = duration
         self.bottomOffset = bottomOffset
     }
 
     // MARK: Public
-
-    public static let defaultDuration: TimeInterval = 4
 
     public struct Icon {
         // MARK: Lifecycle
@@ -84,14 +91,65 @@ public struct Toast: Identifiable {
     public let action: ToastAction?
     /// Runs once when the user dismisses the toast with a swipe or VoiceOver's dismiss action, not when it times out or its action runs.
     public let onUserDismiss: (() -> Void)?
-    public let duration: TimeInterval
     /// How far the toast sits above the window's bottom edge, unless it's raised to clear the bars at the bottom.
     public let bottomOffset: CGFloat
+
+    /// Longer with a subtitle to read or an action to reach.
+    public var duration: TimeInterval {
+        if subtitle != nil {
+            return 4
+        }
+        if action != nil {
+            return 3
+        }
+        return 2
+    }
+
+    // MARK: Internal
+
+    /// How long a toast shows at least while VoiceOver runs, to hear it out and reach its action.
+    static let minimumVoiceOverDuration: TimeInterval = 10
+
+    /// Toasts that replace each other rather than queue, so only the latest shows.
+    enum ReplacementGroup {
+        /// Saving, moving, or removing a reading bookmark, whose Undo belongs to the latest change.
+        case readingBookmark
+    }
+
+    var replacementGroup: ReplacementGroup?
+
+    /// What VoiceOver announces when the toast shows: its text as VoiceOver reads it, then its button's name.
+    var voiceOverAnnouncement: String {
+        let buttonName = action.map { lFormat("accessibility.toast.action", $0.accessibilityTitle) }
+        return [message.accessibilityText, subtitle?.accessibilityText, buttonName]
+            .compactMap { $0 }
+            .joined(separator: l("list.separator"))
+    }
+
+    func duration(isVoiceOverRunning: Bool) -> TimeInterval {
+        isVoiceOverRunning ? max(duration, Self.minimumVoiceOverDuration) : duration
+    }
+
+    func replaces(_ other: Toast) -> Bool {
+        replacementGroup != nil && replacementGroup == other.replacementGroup
+    }
 }
 
 final class ToastHostingController: UIHostingController<ToastView> {
-    init(toast: Toast, dismiss: @escaping () -> Void, userDismiss: @escaping () -> Void) {
-        super.init(rootView: ToastView(toast: toast, dismiss: dismiss, userDismiss: userDismiss))
+    // MARK: Lifecycle
+
+    init(
+        toast: Toast,
+        dismiss: @escaping () -> Void,
+        userDismiss: @escaping () -> Void,
+        voiceOverFocusChange: @escaping (Bool) -> Void
+    ) {
+        super.init(rootView: ToastView(
+            toast: toast,
+            dismiss: dismiss,
+            userDismiss: userDismiss,
+            voiceOverFocusChange: voiceOverFocusChange
+        ))
         view.backgroundColor = .clear
     }
 
@@ -99,6 +157,20 @@ final class ToastHostingController: UIHostingController<ToastView> {
     @objc
     dynamic required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: Internal
+
+    /// Shows `toast` in place of the showing one, without animating it out and in.
+    func replaceToast(with toast: Toast, dismiss: @escaping () -> Void) {
+        rootView = ToastView(
+            toast: toast,
+            dismiss: dismiss,
+            userDismiss: rootView.userDismiss,
+            voiceOverFocusChange: rootView.voiceOverFocusChange
+        )
+        // The new content can gain or lose lines, like a subtitle.
+        view.invalidateIntrinsicContentSize()
     }
 }
 
@@ -143,6 +215,8 @@ final class ToastContainerViewController: UIViewController {
     }
 
     var dismissCompletion: (() -> Void)?
+    /// Read when the toast shows and whenever the bars it clears change.
+    var placement: (UIWindow) -> CGFloat
 
     override var childForStatusBarHidden: UIViewController? { appScreen }
     override var childForStatusBarStyle: UIViewController? { appScreen }
@@ -242,7 +316,6 @@ final class ToastContainerViewController: UIViewController {
     // MARK: Private
 
     private let toastViewController: UIViewController
-    private let placement: (UIWindow) -> CGFloat
     private let userDismiss: () -> Void
     private var bottomOffset: CGFloat
     /// Whether the toast is on screen, from when it starts showing until it starts dismissing.
@@ -328,6 +401,8 @@ final class ToastContainerViewController: UIViewController {
 }
 
 final class ToastWindow: UIWindow {
+    // MARK: Lifecycle
+
     override init(windowScene: UIWindowScene) {
         super.init(windowScene: windowScene)
         windowLevel = UIWindow.Level.statusBar + 1
@@ -343,6 +418,11 @@ final class ToastWindow: UIWindow {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // MARK: Internal
+
+    /// Called as the first finger lands on the toast and the last lifts, or `endTouches()` ends them.
+    var touchChange: ((Bool) -> Void)?
+
     // Allow touches to pass through except for the ToastView
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hitView = super.hitTest(point, with: event)
@@ -351,4 +431,33 @@ final class ToastWindow: UIWindow {
         }
         return hitView
     }
+
+    /// Watches touches without taking part in the toast's gestures or its action's. The clear margins beside
+    /// the toast count too, since its hosting view spans the window's width.
+    override func sendEvent(_ event: UIEvent) {
+        super.sendEvent(event)
+        guard event.type == .touches else {
+            return
+        }
+        let touches = event.touches(for: self) ?? []
+        let isTouching = touches.contains { $0.phase != .ended && $0.phase != .cancelled }
+        guard isTouching != self.isTouching else {
+            return
+        }
+        self.isTouching = isTouching
+        touchChange?(isTouching)
+    }
+
+    /// For touches whose lift the window won't deliver, like a finger on the toast as the app resigns active.
+    func endTouches() {
+        guard isTouching else {
+            return
+        }
+        isTouching = false
+        touchChange?(false)
+    }
+
+    // MARK: Private
+
+    private var isTouching = false
 }

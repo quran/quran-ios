@@ -20,7 +20,7 @@ public struct NoteEditorView: View {
         note: EditableNote,
         showsColors: Bool = true,
         done: @escaping () -> Void,
-        delete: @escaping AsyncAction
+        delete: AsyncAction?
     ) {
         _note = StateObject(wrappedValue: note)
         self.showsColors = showsColors
@@ -45,7 +45,8 @@ public struct NoteEditorView: View {
 
     let showsColors: Bool
     let done: () -> Void
-    let delete: AsyncAction
+    /// Nil hides Delete note, like for a note that was never saved.
+    let delete: AsyncAction?
 }
 
 @MainActor
@@ -53,7 +54,7 @@ private struct NoteEditorContent: View {
     @ObservedObject var note: EditableNote
 
     let showsColors: Bool
-    let delete: AsyncAction
+    let delete: AsyncAction?
 
     @Environment(\.locale) private var locale
     @Environment(\.themeStyle) private var themeStyle
@@ -101,12 +102,13 @@ private struct NoteEditorContent: View {
 
     private var quranText: some View {
         let text: MultipartText = "\(quran: note.ayahText, font: note.reading.quranFont, color: .clear, lineLimit: 2)"
+        // Lay out inside the forced right-to-left direction so Arabic starts at the right edge in every language.
         return text
-            .view(ofSize: .footnote, alignment: .trailing)
+            .view(ofSize: .footnote, alignment: .leading)
             .foregroundColor(.secondaryLabel)
-            .environment(\.layoutDirection, .rightToLeft)
-            .frame(maxWidth: .infinity, alignment: .trailing)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
+            .environment(\.layoutDirection, .rightToLeft)
     }
 
     private var quranDivider: some View {
@@ -151,10 +153,12 @@ private struct NoteEditorContent: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            AsyncButton(action: delete) {
-                Text(l("notes.editor.delete"))
-                    .foregroundColor(.red)
-                    .fixedSize(horizontal: true, vertical: false)
+            if let delete {
+                AsyncButton(action: delete) {
+                    Text(l("notes.editor.delete"))
+                        .foregroundColor(.red)
+                        .fixedSize(horizontal: true, vertical: false)
+                }
             }
         }
         .font(.footnote)

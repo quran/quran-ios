@@ -30,12 +30,21 @@ final class NavigationActionsTests: XCTestCase {
         )
     }
 
-    func test_doneButton_keepsItsPlaceWhenTheBarRunsOutOfRoom() throws {
+    func test_cancelButton_usesSystemPresentation() {
+        assertSystemPresentation(
+            NavigationBarButton.cancel { },
+            systemItem: .cancel,
+            tintColor: .label
+        )
+    }
+
+    func test_doneAndCancelButtons_keepTheirPlaceWhenTheBarRunsOutOfRoom() throws {
         guard #available(iOS 27.0, *) else {
             throw XCTSkip("Bar item visibility priority needs iOS 27.")
         }
 
         XCTAssertEqual(NavigationBarButton.done { }.visibilityPriority, .high)
+        XCTAssertEqual(NavigationBarButton.cancel { }.visibilityPriority, .high)
         XCTAssertEqual(NavigationBarButton.edit { }.visibilityPriority, .standard)
     }
 

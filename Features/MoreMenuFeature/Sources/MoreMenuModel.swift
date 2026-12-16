@@ -8,15 +8,36 @@
 public struct MoreMenuModel {
     // MARK: Lifecycle
 
-    public init(isWordPointerActive: Bool, state: MoreMenuControlsState) {
+    public init(isWordPointerActive: Bool, state: MoreMenuControlsState, isRegularHeight: Bool) {
         self.isWordPointerActive = isWordPointerActive
         self.state = state
+        self.isRegularHeight = isRegularHeight
     }
+
+    #if QURAN_SYNC
+    public init(
+        isWordPointerActive: Bool,
+        state: MoreMenuControlsState,
+        isRegularHeight: Bool,
+        showsReadingBookmarks: Bool
+    ) {
+        self.init(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: isRegularHeight)
+        self.showsReadingBookmarks = showsReadingBookmarks
+    }
+    #endif
 
     // MARK: Public
 
     public var isWordPointerActive: Bool
     public var state: MoreMenuControlsState
+
+    // MARK: Internal
+
+    /// Decides two pages until the person chooses.
+    let isRegularHeight: Bool
+    #if QURAN_SYNC
+    private(set) var showsReadingBookmarks = false
+    #endif
 }
 
 public enum ConfigState {

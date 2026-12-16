@@ -223,6 +223,37 @@ final class ContentNavigationTargetTests: XCTestCase {
         XCTAssertEqual(model.scrollToVerse, target)
     }
 
+    func testLinePageKeepsTheVerseUntilTheReaderScrolls() async throws {
+        let reading = Reading.hafs_1441
+        let metrics = try XCTUnwrap(reading.linePageMetrics)
+        let root = try makeLinePageFiles(metrics: metrics)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let page = reading.quran.pages[0]
+        let target = page.verses[3]
+        let service = VerseOverlayService()
+        service.overlays.navigationTarget = target
+        let model = ContentLineViewModel(
+            reading: reading,
+            page: page,
+            linePageAssetService: LinePageAssetService(
+                readingDirectory: root, metrics: metrics, quran: reading.quran, ayahMarkerURL: nil
+            ),
+            overlayService: service
+        )
+
+        // The page appears as it finishes loading, so both of their checks run once it has its geometry.
+        await model.loadLinePage()
+        model.onAppear()
+        await drainMainQueue()
+        XCTAssertEqual(model.scrollToVerse, target)
+        XCTAssertNil(service.overlays.navigationTarget)
+
+        model.onDisappear()
+        model.onAppear()
+        await drainMainQueue()
+        XCTAssertEqual(model.scrollToVerse, target)
+    }
+
     // MARK: Private
 
     private let reading = Reading.hafs_1405

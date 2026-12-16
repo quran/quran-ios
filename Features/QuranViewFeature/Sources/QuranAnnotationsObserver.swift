@@ -49,11 +49,14 @@ final class QuranAnnotationsObserver {
     @Published private(set) var notes: [Note] = []
     #if QURAN_SYNC
     private(set) var collections: [AyahBookmarkCollection] = []
+    /// The placed reading bookmarks, set after `readingBookmarkSlots`.
     @Published private(set) var readingBookmarks: [PlacedReadingBookmark] = []
+    /// Every slot, placed or not, with its name.
+    private(set) var readingBookmarkSlots: [ReadingBookmark] = []
 
-    /// `readingBookmarks` once the first value has arrived, or nil while it's still loading.
-    var loadedReadingBookmarks: [PlacedReadingBookmark]? {
-        hasLoadedReadingBookmarks ? readingBookmarks : nil
+    /// `readingBookmarkSlots` once the first value has arrived, or nil while it's still loading.
+    var loadedReadingBookmarkSlots: [ReadingBookmark]? {
+        hasLoadedReadingBookmarks ? readingBookmarkSlots : nil
     }
     #endif
 
@@ -81,7 +84,7 @@ final class QuranAnnotationsObserver {
             observer.updateCollections(collections)
         }
         observe(
-            readingBookmarkService.placedReadingBookmarksSequence(quran: quran),
+            readingBookmarkService.readingBookmarksSequence(quran: quran),
             task: \.readingBookmarksTask,
             failureReason: "Failed to observe reading bookmarks in Quran"
         ) { observer, bookmarks in
@@ -194,8 +197,10 @@ final class QuranAnnotationsObserver {
         overlayService.overlays.collectionVerses = Set(collections.flatMap { $0.bookmarks.map(\.ayah) })
     }
 
-    private func updateReadingBookmarks(_ bookmarks: [PlacedReadingBookmark]) {
+    private func updateReadingBookmarks(_ slots: [ReadingBookmark]) {
+        let bookmarks = slots.compactMap(PlacedReadingBookmark.init)
         hasLoadedReadingBookmarks = true
+        readingBookmarkSlots = slots
         readingBookmarks = bookmarks
         overlayService.overlays.readingBookmarks = bookmarks
     }

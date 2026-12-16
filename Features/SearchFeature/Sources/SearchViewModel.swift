@@ -60,7 +60,8 @@ final class SearchViewModel: ObservableObject {
         async let autocomplete: () = observeSearchTermChanges()
         async let recents: () = observeRecentSearchItemsChanges()
         async let search: () = observeSearchChanges()
-        _ = await [reading, autocomplete, recents, search]
+        async let prepareSearch: () = searchService.prepareSearch()
+        _ = await [reading, autocomplete, recents, search, prepareSearch]
     }
 
     func select(searchResult: SearchResult, source: SearchResults.Source) {

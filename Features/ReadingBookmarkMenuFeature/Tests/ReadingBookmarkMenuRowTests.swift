@@ -35,10 +35,12 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
         }
     }
 
-    func test_bookmarkAtCurrentAyah_offersRemove() {
-        let row = makeRow(placement: .ayah(ayah(2)), target: .ayah(ayah(2)))
+    func test_bookmarkAtCurrentAyah_offersADestructiveRemoveNamingIt() {
+        let row = makeRow(slot: .orange, placement: .ayah(ayah(2)), target: .ayah(ayah(2)))
 
         XCTAssertEqual(row.action, .remove)
+        XCTAssertEqual(row.actionStyle, .destructive)
+        XCTAssertEqual(row.actionAccessibilityLabel, lFormat("bookmarks.reading.remove-named", l("highlight.color.orange")))
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
     }
 
@@ -61,6 +63,15 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
     }
 
+    func test_bookmarkOnOtherPageOfSpread_offersRemove() {
+        let firstPage = Quran.hafsMadani1405.pages[298]
+        let secondPage = Quran.hafsMadani1405.pages[299]
+        let row = makeRow(placement: .page(secondPage), target: .page(firstPage), otherPlacements: [.page(secondPage)])
+
+        XCTAssertEqual(row.action, .remove)
+        XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
+    }
+
     func test_pageBookmarkAtAyahTarget_offersMoveHere() {
         let page = Quran.hafsMadani1405.pages[199]
         let row = makeRow(placement: .page(page), target: .ayah(ayah(2)))
@@ -76,11 +87,12 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
         slot: ReadingBookmarkSlot = .teal,
         placement: ReadingBookmark.Placement,
         target: PlacedReadingBookmark.Placement,
+        otherPlacements: [PlacedReadingBookmark.Placement] = [],
         isFirstRun: Bool = false
     ) -> ReadingBookmarkMenuRow {
         ReadingBookmarkMenuRow(
             item: .init(slot: slot, name: nil, placement: placement),
-            target: target,
+            currentPlacements: [target] + otherPlacements,
             isFirstRun: isFirstRun,
             name: .constant(""),
             isEnabled: true,

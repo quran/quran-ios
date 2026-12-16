@@ -34,7 +34,7 @@ public final class CircularDownloadProgressButton: UIButton {
 
         isAccessibilityElement = true
         accessibilityTraits = [.button, .updatesFrequently]
-        accessibilityLabel = lAndroid("cancel")
+        accessibilityLabel = l("button.cancel")
         updateLength()
         updateProgress()
     }

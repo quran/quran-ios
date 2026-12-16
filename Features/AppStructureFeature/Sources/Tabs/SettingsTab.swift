@@ -79,7 +79,7 @@ final class SettingsTabViewController: TabViewController {
 
     override func getTabBarItem() -> UITabBarItem {
         UITabBarItem(
-            title: lAndroid("menu_settings"),
+            title: l("tab.settings"),
             image: NoorSystemImage.settings.uiImage,
             selectedImage: NoorSystemImage.settingsFilled.uiImage
         )

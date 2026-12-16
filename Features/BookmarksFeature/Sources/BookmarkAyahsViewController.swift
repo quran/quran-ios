@@ -41,7 +41,9 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         }
 
         let label = UILabel()
-        label.attributedText = title.attributedString(ofSize: .body)
+        // Stops growing past the largest non-accessibility size, like the system's navigation titles, so
+        // accessibility sizes don't truncate it to the sura name.
+        label.attributedText = title.attributedString(ofSize: .body, maximumContentSizeCategory: .extraExtraExtraLarge)
         label.accessibilityLabel = title.accessibilityText
         navigationItem.titleView = label
     }

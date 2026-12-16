@@ -37,7 +37,7 @@ final class ContentTranslationViewModelTests: XCTestCase {
         ]
 
         let indicatedItem = try verseNumberItem(in: sut)
-        XCTAssertEqual(indicatedItem.indicators, [.note, .collection, .readingBookmark(.teal), .readingBookmark(.orange)])
+        XCTAssertEqual(indicatedItem.indicators, [.note, .collection, .readingBookmark(.init(.teal)), .readingBookmark(.init(.orange))])
         XCTAssertEqual(indicatedItem.id, originalItem.id)
         XCTAssertNotEqual(indicatedItem, originalItem)
 
@@ -65,7 +65,7 @@ final class ContentTranslationViewModelTests: XCTestCase {
             let sut = makeSUT(overlayService: service)
             sut.verses = [verse]
 
-            XCTAssertEqual(sut.indicatorsByVerse, [verse: [.note, .collection, .readingBookmark(.teal)]], "\(visibility)")
+            XCTAssertEqual(sut.indicatorsByVerse, [verse: [.note, .collection, .readingBookmark(.init(.teal))]], "\(visibility)")
         }
     }
 

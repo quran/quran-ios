@@ -27,6 +27,8 @@ private struct ThemeStyleOptionView: View {
                     .font(.largeTitle)
 
                 Text(themeStyle.localizedName)
+                    // Long names shrink at accessibility sizes, where tiles stop widening.
+                    .minimumScaleFactor(0.5)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .aspectRatio(1, contentMode: .fit)
@@ -54,9 +56,16 @@ public struct ThemeStyleSelector: View {
         _selectedStyle = selectedStyle
     }
 
-    let columns = [
-        GridItem(.adaptive(minimum: 100)),
-    ]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private let minimumTileWidth = 100.0
+    /// Wider tiles keep the names readable at accessibility sizes, still two to a row on phones.
+    private let accessibilityMinimumTileWidth = 160.0
+
+    var columns: [GridItem] {
+        let minimum = dynamicTypeSize.isAccessibilitySize ? accessibilityMinimumTileWidth : minimumTileWidth
+        return [GridItem(.adaptive(minimum: minimum))]
+    }
 
     let styles = ThemeStyle.styles
 

@@ -32,8 +32,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         ayahSetBuilder: AyahSetBuilder,
         signInNudge: SyncSignInNudge,
         navigationController: UINavigationController,
-        navigateToPage: @escaping (Page) -> Void,
-        navigateToAyah: @escaping (AyahNumber) -> Void
+        navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void
     ) {
         self.authenticationClient = authenticationClient
         self.quranDataService = quranDataService
@@ -43,8 +42,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         self.ayahSetBuilder = ayahSetBuilder
         self.signInNudge = signInNudge
         self.navigationController = navigationController
-        self.navigateToPage = navigateToPage
-        self.navigateToAyah = navigateToAyah
+        self.navigateToReadingBookmark = navigateToReadingBookmark
         hadLegacyPageBookmarks = legacyImportPreferences.hadPageBookmarks
         isOldPageBookmarksTipDismissed = bookmarksPreferences.isOldPageBookmarksTipDismissed
         // Follow sign-in and sign-out elsewhere, such as in Settings.
@@ -61,7 +59,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     // MARK: Internal
 
     @Published var collections: [AyahBookmarkCollection] = []
-    @Published var highlights: [AyahNumber: HighlightColor] = [:]
+    /// The highlights with their dates, which a color's page shows and sorts by.
+    @Published private(set) var highlightedAyahs: [HighlightedAyah] = []
     @Published var collectionPendingDeletion: AyahBookmarkCollection?
     /// The collection whose ayahs the Delete All confirmation is for.
     @Published var collectionPendingRemoveAll: AyahBookmarkCollection?
@@ -102,6 +101,10 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
         // Android names a collection Old Page Bookmarks too, so only a 3.0 import shows the card.
         return hadLegacyPageBookmarks && !isOldPageBookmarksTipDismissed && !editMode.isEditing
+    }
+
+    var highlights: [AyahNumber: HighlightColor] {
+        Dictionary(highlightedAyahs.map { ($0.ayah, $0.color) }, uniquingKeysWith: { $1 })
     }
 
     var displayedCollections: [AyahBookmarkCollection] {
@@ -197,7 +200,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
 
         do {
-            try await ayahBookmarkCollectionService.createCollection(named: name)
+            _ = try await ayahBookmarkCollectionService.createCollection(named: name)
             nameAlert = .hidden
             return await signInNudge.toast(after: .collection)
         } catch {
@@ -340,7 +343,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     func showHighlights(_ color: HighlightColor) {
         navigationController?.pushViewController(
-            ayahSetBuilder.buildHighlights(color: color, ayahs: ayahs(highlightedIn: color)),
+            ayahSetBuilder.buildHighlights(color: color, highlights: highlightedAyahs.filter { $0.color == color }),
             animated: true
         )
     }
@@ -354,7 +357,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             return nil
         }
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
-        return ReadingBookmarkUndoToast.removed(bookmark) {
+        return ReadingBookmarkUndoToast.removed(bookmark, name: bookmark.name) {
             Task { @MainActor in
                 await self.restoreReadingBookmark(bookmark)
             }
@@ -386,12 +389,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     }
 
     func navigateTo(_ readingBookmark: PlacedReadingBookmark) {
-        switch readingBookmark.placement {
-        case .ayah(let ayahNumber):
-            navigateToAyah(ayahNumber)
-        case .page(let page):
-            navigateToPage(page)
-        }
+        navigateToReadingBookmark(readingBookmark)
     }
 
     // MARK: Private
@@ -403,8 +401,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     private let readingBookmarkService: MobileSyncReadingBookmarkService
     private let ayahSetBuilder: AyahSetBuilder
     private let signInNudge: SyncSignInNudge
-    private let navigateToPage: (Page) -> Void
-    private let navigateToAyah: (AyahNumber) -> Void
+    private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
     private let readingPreferences = ReadingPreferences.shared
     private let bookmarksPreferences = BookmarksPreferences.shared
     private let legacyImportPreferences = LegacyImportPreferences.shared
@@ -420,12 +417,6 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             1
         case .user:
             2
-        }
-    }
-
-    private func ayahs(highlightedIn color: HighlightColor) -> [AyahNumber] {
-        highlights.compactMap { ayah, highlightColor in
-            highlightColor == color ? ayah : nil
         }
     }
 
@@ -446,11 +437,11 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     private func observeHighlights() async {
         let highlightsSequence = readingPreferences.readings().flatMapLatest { [ayahHighlightService] reading in
-            ayahHighlightService.highlightsSequence(quran: reading.quran)
+            ayahHighlightService.highlightedAyahsSequence(quran: reading.quran)
         }
         do {
-            for try await highlights in highlightsSequence {
-                self.highlights = highlights
+            for try await highlightedAyahs in highlightsSequence {
+                self.highlightedAyahs = highlightedAyahs
             }
         } catch {
             guard !Task.isCancelled else { return }

@@ -164,7 +164,7 @@ struct AdvancedAudioOptionsRootViewUI: View {
 
             PrimaryActionToolbarItem(
                 image: .play,
-                accessibilityLabel: lAndroid("play"),
+                accessibilityLabel: l("audio.play"),
                 action: play
             )
         }

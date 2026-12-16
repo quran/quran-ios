@@ -59,14 +59,14 @@ enum QuranReference {
         return .decoratedGlyph(decoratedGlyph)
     }
 
-    fileprivate func localizedName(locale: Locale) -> String? {
+    func localizedName(locale: Locale) -> String? {
         if nameStyle == .text, locale.isArabicLanguage {
             return sura.localizedName(language: .arabic)
         }
         return locale.isArabicLanguage ? nil : sura.localizedName()
     }
 
-    fileprivate func coordinate(locale: Locale) -> String? {
+    func coordinate(locale: Locale) -> String? {
         switch self {
         case .sura:
             nil
@@ -114,11 +114,7 @@ enum QuranReference {
             case .decoratedGlyph: size.suraUIFont
             case .indoPakText: size.quranUIFont(.indoPak)
             }
-            var arabicNameAttributes: [NSAttributedString.Key: Any] = [.font: arabicNameFont]
-            if !arabicName.isIndoPakText {
-                arabicNameAttributes[.baselineOffset] = -2
-            }
-            result.append(NSAttributedString(string: arabicName.text, attributes: arabicNameAttributes))
+            result.append(NSAttributedString(string: arabicName.text, attributes: [.font: arabicNameFont]))
         }
 
         if let coordinate = coordinate(locale: locale) {
@@ -139,7 +135,7 @@ enum QuranReference {
         }
     }
 
-    fileprivate func showsArabicName(locale: Locale) -> Bool {
+    func showsArabicName(locale: Locale) -> Bool {
         switch nameStyle {
         case .standard: locale.isArabicLanguage
         case .decorated: true
@@ -190,12 +186,16 @@ struct QuranReferenceView: View {
         reference: QuranReference,
         size: MultipartText.FontSize,
         emphasizesSura: Bool = false,
-        wrapsWhenNarrow: Bool = false
+        wrapsWhenNarrow: Bool = false,
+        trailingPunctuation: String? = nil,
+        rendersTailOnly: Bool = false
     ) {
         self.reference = reference
         self.size = size
         self.emphasizesSura = emphasizesSura
         self.wrapsWhenNarrow = wrapsWhenNarrow
+        self.trailingPunctuation = trailingPunctuation
+        self.rendersTailOnly = rendersTailOnly
     }
 
     // MARK: Internal
@@ -206,54 +206,66 @@ struct QuranReferenceView: View {
     /// Whether a reference wider than the space it gets moves its coordinate under a wrapping name,
     /// instead of overflowing. Where it fits, it keeps its one-line layout.
     let wrapsWhenNarrow: Bool
+    /// Punctuation that ends the reference's last line, such as the comma after a sura name, at accessibility text
+    /// sizes. It never starts a line of its own, and the reference's size includes it.
+    let trailingPunctuation: String?
+    /// Draws only the part of the reference that can't break, with its punctuation, to measure the narrowest
+    /// line the punctuated reference needs.
+    let rendersTailOnly: Bool
 
-    @Environment(\.locale) private var locale
-    @ScaledMetric private var spacing = 4
-    @ScaledMetric private var glyphTopPadding = 5
+    @Environment(\.locale) var locale
 
     var body: some View {
-        if wrapsWhenNarrow, #available(iOS 16.0, *) {
+        if rendersTailOnly {
+            tail
+        } else if wrapsWhenNarrow, #available(iOS 16.0, *) {
             ViewThatFits(in: .horizontal) {
                 oneLine
-                stacked
+                if let punctuated = punctuatedNameOnly {
+                    labeled(nameJoinedWithPunctuation(punctuated.name, punctuated.punctuation))
+                } else {
+                    stacked
+                    if dynamicTypeSize.isAccessibilitySize,
+                       reference.localizedName(locale: locale) != nil,
+                       reference.showsArabicName(locale: locale)
+                    {
+                        nameAboveArabicName
+                    }
+                }
             }
         } else {
             oneLine
         }
     }
 
-    // MARK: Private
-
-    private var oneLine: some View {
-        labeled(names)
-            .fixedSize()
+    func nameText(_ name: String) -> Text {
+        // A nil weight would drop one set by an enclosing view, like a toast's semibold title.
+        let text = Text(name).font(size.plainFont)
+        return emphasizesSura ? text.fontWeight(.heavy) : text
     }
 
-    private var stacked: some View {
-        labeled(
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: nameAlignment, spacing: spacing) {
-                    suraName
-                }
-                if let coordinate = reference.coordinate(locale: locale) {
-                    coordinateText(coordinate)
-                }
-            }
-        )
-        .fixedSize(horizontal: false, vertical: true)
+    func coordinateText(_ coordinate: String) -> some View {
+        Text(coordinate)
+            .font(size.plainFont)
+            .environment(\.layoutDirection, .leftToRight)
     }
 
-    private var nameAlignment: VerticalAlignment {
-        reference.arabicName.isIndoPakText ? .firstTextBaseline : .center
-    }
-
-    private func labeled(_ content: some View) -> some View {
+    func labeled(_ content: some View) -> some View {
         Group {
-            if reference.arabicName.isIndoPakText, reference.showsArabicName(locale: locale) {
-                // A hidden Madani glyph sizes and spaces the row, so IndoPak rows match Madani ones
-                // whatever the system font's language-dependent line metrics are.
-                ZStack {
-                    decoratedGlyph(reference.decoratedGlyph)
+            if reference.showsArabicName(locale: locale) {
+                // Hidden struts on the row's baseline keep rows with an Arabic name the same height whatever sits
+                // beside the name. A plain-text line keeps a glyph alone as tall as a glyph beside text, like " · "
+                // between sura names: depending on the typesetting language, either font can descend further. A
+                // Madani glyph keeps IndoPak rows as tall as Madani ones, whatever the system font's
+                // language-dependent line metrics are.
+                ZStack(alignment: Alignment(horizontal: .center, vertical: .firstTextBaseline)) {
+                    if reference.arabicName.isIndoPakText {
+                        decoratedGlyph(reference.decoratedGlyph)
+                            .hidden()
+                            .frame(width: 0)
+                    }
+                    Text(" ")
+                        .font(size.plainFont)
                         .hidden()
                         .frame(width: 0)
                     content
@@ -266,8 +278,57 @@ struct QuranReferenceView: View {
         .accessibilityLabel(reference.accessibilityText)
     }
 
+    // MARK: Private
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric private var spacing = 4
+
+    var oneLine: some View {
+        labeled(endingWithPunctuation(names))
+            .fixedSize()
+    }
+
+    private var stacked: some View {
+        labeled(
+            VStack(alignment: .leading, spacing: 0) {
+                if trailingPunctuation != nil, reference.coordinate(locale: locale) == nil {
+                    endingWithPunctuation(
+                        HStack(alignment: .firstTextBaseline, spacing: spacing) {
+                            suraName
+                        }
+                    )
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: spacing) {
+                        suraName
+                    }
+                    if let coordinate = reference.coordinate(locale: locale) {
+                        endingWithPunctuation(coordinateText(coordinate))
+                    }
+                }
+            }
+        )
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// For a name too wide to share a line with its Arabic name at accessibility sizes, which then goes on a line
+    /// of its own under it, instead of beside the name's wrapped lines.
+    private var nameAboveArabicName: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            localizedName
+            if let coordinate = reference.coordinate(locale: locale) {
+                labeled(arabicName)
+                endingWithPunctuation(coordinateText(coordinate))
+            } else {
+                labeled(endingWithPunctuation(arabicName))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(reference.accessibilityText)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
     private var names: some View {
-        HStack(alignment: nameAlignment, spacing: spacing) {
+        HStack(alignment: .firstTextBaseline, spacing: spacing) {
             suraName
 
             if let coordinate = reference.coordinate(locale: locale) {
@@ -277,12 +338,17 @@ struct QuranReferenceView: View {
     }
 
     @ViewBuilder private var suraName: some View {
-        if let localizedName = reference.localizedName(locale: locale) {
-            // A nil weight would drop one set by an enclosing view, like a toast's semibold title.
-            let name = Text(localizedName).font(size.plainFont)
-            emphasizesSura ? name.fontWeight(.heavy) : name
-        }
+        localizedName
+        arabicName
+    }
 
+    @ViewBuilder private var localizedName: some View {
+        if let localizedName = reference.localizedName(locale: locale) {
+            nameText(localizedName)
+        }
+    }
+
+    @ViewBuilder var arabicName: some View {
         if reference.showsArabicName(locale: locale) {
             switch reference.arabicName {
             case .decoratedGlyph(let text):
@@ -298,16 +364,9 @@ struct QuranReferenceView: View {
         }
     }
 
-    private func coordinateText(_ coordinate: String) -> some View {
-        Text(coordinate)
-            .font(size.plainFont)
-            .environment(\.layoutDirection, .leftToRight)
-    }
-
     private func decoratedGlyph(_ text: String) -> some View {
         Text(text)
             .font(size.suraFont)
-            .padding(.top, glyphTopPadding)
     }
 }
 
@@ -363,11 +422,14 @@ struct SuraNamesView: View {
     var body: some View {
         let references = suras.map { QuranReference.sura($0, nameStyle: nameStyle) }
         if references.contains(where: { $0.showsArabicName(locale: locale) }) {
-            HStack(spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
                 ForEach(Array(references.enumerated()), id: \.offset) { index, reference in
                     if index > 0 {
+                        // Right to left, Text lays out both spaces of " · " on the dot's left, so the name on its right
+                        // would touch it.
                         Text(Self.separator)
                             .font(size.plainFont)
+                            .environment(\.layoutDirection, .leftToRight)
                     }
                     QuranReferenceView(reference: reference, size: size)
                 }
@@ -422,7 +484,7 @@ extension MultipartText.FontSize {
         return -max(0, excessLineHeight / 2)
     }
 
-    private var uiTextStyle: UIFont.TextStyle {
+    var uiTextStyle: UIFont.TextStyle {
         switch self {
         case .title3: .title3
         case .body: .body

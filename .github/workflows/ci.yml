@@ -80,11 +80,11 @@ jobs:
 
     # Keeps this run's logs and result bundles out of the saved cache.
     - name: Remove logs before saving the build cache
-      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
       run: rm -rf .build/DerivedData/sync/Logs
 
     - name: Save Xcode build cache
-      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .build/DerivedData/sync
@@ -128,11 +128,11 @@ jobs:
 
       # Keeps this run's logs out of the saved cache.
       - name: Remove logs before saving the build cache
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
         run: rm -rf .build/DerivedData/sync/Logs
 
       - name: Save Xcode build cache
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/DerivedData/sync

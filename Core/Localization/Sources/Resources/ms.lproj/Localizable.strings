@@ -319,11 +319,7 @@
 "ayah.menu.reading-bookmark.removed" = "Penanda bacaan pada %@ telah dialih keluar";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Baharu";
-/* Subtitle of the Ayah menu's reading bookmark button for a bookmark with a name, used only where it fits one line; otherwise the name and where it is go on two lines. %1$@ is its name, such as "Khatmah", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
-"ayah.menu.reading-bookmark.subtitle" = "%1$@ · %2$@";
-/* VoiceOver value of the Ayah menu's reading bookmark button, read after its action, such as "Move here". %1$@ is the bookmark's name, or its color such as "Teal", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
-"ayah.menu.reading-bookmark.accessibility-value" = "Penanda bacaan %1$@, %2$@";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Merah";
 "highlight.color.green" = "Hijau";
@@ -570,7 +566,7 @@
 "sync.runs.empty.body" = "Setiap penyegerakan dengan Quran.com dipaparkan di sini.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Segerakkan sekarang";

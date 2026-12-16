@@ -118,7 +118,7 @@ extension AyahMenuUI.ReadingBookmarkRow {
         guard let name else {
             return locationText
         }
-        return .localizedFormat("ayah.menu.reading-bookmark.subtitle", .text(name), locationText)
+        return "\(name)\(l("sync.separator"))\(locationText)"
     }
 
     /// The name over where it is, for where the subtitle doesn't fit one line, so no line starts or ends with the dot.
@@ -129,13 +129,11 @@ extension AyahMenuUI.ReadingBookmarkRow {
         return [.text(name), locationText]
     }
 
-    /// What the icon and subtitle show, then the New badge, like "Teal reading bookmark, at Al-Fātihah, Ayah 5".
+    /// What the icon and subtitle show, then the New badge, like "Reading Bookmark: Teal, at Al-Fātihah, Ayah 5".
     var accessibilityValue: String {
-        let value = lFormat("ayah.menu.reading-bookmark.accessibility-value", displayName, locationText.accessibilityText)
-        guard showsNewBadge else {
-            return value
-        }
-        return [value, l("ayah.menu.reading-bookmark.new")].joined(separator: l("list.separator.comma"))
+        let parts = [accessibilityDescription, locationText.accessibilityText]
+            + (showsNewBadge ? [l("ayah.menu.reading-bookmark.new")] : [])
+        return parts.joined(separator: l("list.separator.comma"))
     }
 
     private var locationText: MultipartText {

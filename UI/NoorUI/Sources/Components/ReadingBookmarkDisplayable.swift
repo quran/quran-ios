@@ -1,4 +1,5 @@
 #if QURAN_SYNC
+import Localization
 import QuranAnnotations
 
 public protocol ReadingBookmarkDisplayable {
@@ -9,6 +10,13 @@ public protocol ReadingBookmarkDisplayable {
 public extension ReadingBookmarkDisplayable {
     var displayName: String {
         name ?? slot.displayName
+    }
+}
+
+extension ReadingBookmarkDisplayable {
+    /// Which reading bookmark, for VoiceOver, like "Reading Bookmark: Teal".
+    var accessibilityDescription: String {
+        lFormat("ayah.indicator.reading-bookmark", l("ayah.menu.reading-bookmark.title"), displayName)
     }
 }
 

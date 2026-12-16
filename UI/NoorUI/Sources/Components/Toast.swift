@@ -83,8 +83,7 @@ public struct Toast: Identifiable {
     /// How far the toast sits above the window's bottom edge, unless it's raised to clear the bars at the bottom.
     public let bottomOffset: CGFloat
 
-    /// How long the toast shows: longest with a subtitle to read, then with an action to reach, shortest
-    /// for a message alone.
+    /// Longer with a subtitle to read or an action to reach.
     public var duration: TimeInterval {
         if subtitle != nil {
             return 4

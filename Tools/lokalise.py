@@ -240,6 +240,14 @@ def keys_to_delete(keys, expected):
 # MARK: - Commands
 
 
+def warn(message):
+    """A GitHub Actions warning, also kept in the LOKALISE_WARNINGS file so the workflow can fail on it."""
+    print(f"::warning::{message}")
+    if os.environ.get("LOKALISE_WARNINGS"):
+        with open(os.environ["LOKALISE_WARNINGS"], "a", encoding="utf-8") as file:
+            file.write(message + "\n")
+
+
 def git(*arguments):
     return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -248,7 +256,7 @@ def push(since, max_deletions, force):
     if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
         sys.exit("The Lokalise workflow pushes main. Pass --force to push this checkout's files.")
     if since and not git("merge-base", "--is-ancestor", since, "HEAD"):
-        print(f"{since} isn't in this branch's history; only adding translations Lokalise lacks.")
+        print(f"{since} isn't in this branch's history; pushing without a base.")
         since = None
     forms = plural_forms()
     lokalise = download()
@@ -259,7 +267,8 @@ def push(since, max_deletions, force):
         new_keys[table] = set(english) - set(by_variable(table, lokalise["en", table][1]))
         base = by_variable(table, normalized(table, read("en", table, since), forms["en"])) if since else None
         english_changed[table] = {key for key, value in english.items() if base is not None and base.get(key) != value}
-        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
+    # Plan every upload before making any, so a push without a base can stop before it changes anything.
+    plans = []
     for language in TRANSLATIONS:
         for table in TABLES:
             repo = read(language, table)
@@ -270,14 +279,29 @@ def push(since, max_deletions, force):
                 new_keys=new_keys[table],
                 english_changed=english_changed[table],
             )
-            for key in sorted(conflicts):
-                print(f"::warning::{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
-            for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
-                print(f'::warning::{language}/{table}: {key} has a plural without "other", which iOS falls back to')
-            if keys:
-                entries = upload_entries(table, keys, repo, lokalise[language, table][1])
-                upload(language, table, serialize(table, entries), replace_modified=True)
+            plans.append((language, table, repo, keys, conflicts))
+    require_base(since, [f"{language}/{table}: {key}" for language, table, _, _, conflicts in plans for key in conflicts])
+    for table in TABLES:
+        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
+    for language, table, repo, keys, conflicts in plans:
+        for key in sorted(conflicts):
+            warn(f"{language}/{table}: kept Lokalise's translation of `{key}`, changed there and in the repo")
+        for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
+            warn(f'{language}/{table}: `{key}` has a plural without "other", which iOS falls back to')
+        if keys:
+            entries = upload_entries(table, keys, repo, lokalise[language, table][1])
+            upload(language, table, serialize(table, entries), replace_modified=True)
     delete_removed_keys(max_deletions)
+
+
+def require_base(since, differences):
+    """Stop a push without a base when translations differ: it can't tell whose edit is newer."""
+    if since is None and differences:
+        sys.exit(
+            f"No base to merge from, and {len(differences)} translations differ between the repo and Lokalise, "
+            f"such as {', '.join(differences[:5])}. Run the Lokalise workflow by hand with since set to the "
+            "commit Lokalise was last synced with, or push with --since, so the newer edit wins."
+        )
 
 
 def delete_removed_keys(max_deletions):
@@ -318,7 +342,7 @@ def pull():
             before, after = set(parse(table, current.encode())), set(parse(table, text.encode()))
             for change, keys in (("drops", before - after), ("adds", after - before)):
                 if keys:
-                    print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
+                    warn(f"{language}/{table}: the pull {change} {', '.join(f'`{key}`' for key in sorted(keys))}")
             path.write_text(text, encoding="utf-8")
             changed += 1
     print(f"Updated {changed} translation files from Lokalise; English stays the repo's.")

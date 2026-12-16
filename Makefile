@@ -155,7 +155,7 @@ lokalise-pull:
 	Tools/lokalise.py pull
 
 lokalise-push:
-	Tools/lokalise.py push $(if $(SINCE),--since "$(SINCE)") $(if $(MAX_DELETIONS),--max-deletions "$(MAX_DELETIONS)")
+	Tools/lokalise.py push $(if $(SINCE),--since "$$SINCE") $(if $(MAX_DELETIONS),--max-deletions "$$MAX_DELETIONS")
 
 test-lokalise-tools:
 	python3 -B -m unittest discover -s Tools -p 'lokalise_test.py'

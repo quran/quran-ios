@@ -80,8 +80,7 @@ public final class SyncSignInNudge {
             onUserDismiss: { [self] in
                 preferences.isStopped = true
                 analytics.quranSyncSignInNudgeDismissed(from: item.analyticsSource)
-            },
-            duration: 6
+            }
         )
     }
 

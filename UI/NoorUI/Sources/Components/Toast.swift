@@ -44,7 +44,6 @@ public struct Toast: Identifiable {
         icon: Icon? = nil,
         action: ToastAction? = nil,
         onUserDismiss: (() -> Void)? = nil,
-        duration: TimeInterval = defaultDuration,
         bottomOffset: CGFloat = 40
     ) {
         self.message = message
@@ -52,13 +51,10 @@ public struct Toast: Identifiable {
         self.icon = icon
         self.action = action
         self.onUserDismiss = onUserDismiss
-        self.duration = duration
         self.bottomOffset = bottomOffset
     }
 
     // MARK: Public
-
-    public static let defaultDuration: TimeInterval = 4
 
     public struct Icon {
         // MARK: Lifecycle
@@ -84,9 +80,19 @@ public struct Toast: Identifiable {
     public let action: ToastAction?
     /// Runs once when the user dismisses the toast with a swipe or VoiceOver's dismiss action, not when it times out or its action runs.
     public let onUserDismiss: (() -> Void)?
-    public let duration: TimeInterval
     /// How far the toast sits above the window's bottom edge, unless it's raised to clear the bars at the bottom.
     public let bottomOffset: CGFloat
+
+    /// Longer with a subtitle to read or an action to reach.
+    public var duration: TimeInterval {
+        if subtitle != nil {
+            return 4
+        }
+        if action != nil {
+            return 3
+        }
+        return 2
+    }
 }
 
 final class ToastHostingController: UIHostingController<ToastView> {

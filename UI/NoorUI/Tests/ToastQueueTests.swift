@@ -128,7 +128,6 @@ final class ToastQueueTests: XCTestCase {
         return toast
     }
 
-    /// The showing toast's ID, then each waiting toast's, in the order they show.
     private func remainingToastIDs(after queue: inout ToastQueue<String>) -> [UUID] {
         var ids: [UUID] = []
         while let entry = queue.showing ?? queue.showNext() {

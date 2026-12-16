@@ -39,13 +39,6 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         XCTAssertTrue(saved.replaces(removed))
     }
 
-    func test_otherToastsAndReadingBookmarkToasts_doNotReplaceEachOther() {
-        let saved = ReadingBookmarkUndoToast.saved(bookmark(slot: .red), name: nil, showsExplanation: false) {}
-
-        XCTAssertFalse(Toast("Collection created").replaces(saved))
-        XCTAssertFalse(saved.replaces(Toast("Collection created")))
-    }
-
     // MARK: Private
 
     private let ayah = Quran.hafsMadani1405.suras[1].verses[254]

@@ -81,15 +81,12 @@ public class ToastPresenter {
     private var currentToastWindow: ToastWindow?
     private var currentContainerVC: ToastContainerViewController?
     private var currentToastVC: ToastHostingController?
-    /// Times out the showing toast; restarted when another toast replaces it in place.
     private var dismissTimer: DispatchWorkItem?
-    /// Whether VoiceOver's focus is on the showing toast.
     private var isVoiceOverFocused = false
     private var isPlacementUpdateScheduled = false
     private let screenFollower = ToastScreenFollower()
-    /// Identifies the showing presentation and its content rather than their `Toast.id`, so a toast shown again
-    /// can't be dismissed by its earlier presentation's timeout, nor a toast that replaced another by a dismissal
-    /// asked for the replaced one.
+    /// Keyed by presentation and content rather than `Toast.id`, so a stale timeout or action can't dismiss
+    /// a toast shown again or the toast that replaced it.
     private var presentationState = ToastPresentationState()
 
     private func showToast(_ toast: Toast, in target: ToastTarget) {
@@ -103,15 +100,12 @@ public class ToastPresenter {
         }
     }
 
-    /// Whether a toast for `target` can take over the showing toast in place: it's on screen, not leaving,
-    /// and in `target`'s window scene.
     private func canReplaceShowingToast(in target: ToastTarget) -> Bool {
         presentationState.canReplace && queue.showing?.target.windowScene === target.windowScene
     }
 
-    /// Swaps `toast` in for the showing toast, which the queue already replaced, and restarts the timeout.
-    /// The replaced toast's `onUserDismiss` won't run, since dismissing reads the queue's showing toast, and
-    /// the dismissals asked for it but not yet run, like its timeout or its action's, won't dismiss `toast`.
+    /// Expects the queue to show `toast` already. The replaced toast's `onUserDismiss` won't run, since a
+    /// user dismissal reads the queue's showing toast.
     private func replaceShowingToast(with toast: Toast, in target: ToastTarget) {
         guard let contentID = presentationState.replaceContent() else { return }
         currentToastVC?.replaceToast(with: toast, dismiss: { [weak self] in self?.dismissToast(.content(contentID)) })
@@ -175,7 +169,6 @@ public class ToastPresenter {
         DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: timer)
     }
 
-    /// Where `toast` sits above the bottom edge of the window it's in.
     private func placement(for toast: Toast, from target: ToastTarget) -> (UIWindow) -> CGFloat {
         { [weak self] window in
             self?.bottomOffset(for: toast, from: target, in: window) ?? toast.bottomOffset

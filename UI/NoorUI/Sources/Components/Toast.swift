@@ -102,10 +102,8 @@ public struct Toast: Identifiable {
         case readingBookmark
     }
 
-    /// When set, showing this toast drops the waiting toasts in its group and takes over the showing one in place.
     var replacementGroup: ReplacementGroup?
 
-    /// Whether this toast takes the place of `other` rather than waiting behind it.
     func replaces(_ other: Toast) -> Bool {
         replacementGroup != nil && replacementGroup == other.replacementGroup
     }
@@ -138,8 +136,6 @@ final class ToastHostingController: UIHostingController<ToastView> {
     // MARK: Internal
 
     /// Shows `toast` in place of the showing one, without animating it out and in.
-    ///
-    /// - Parameter dismiss: Dismisses `toast` once its action runs, unless another toast replaced it by then.
     func replaceToast(with toast: Toast, dismiss: @escaping () -> Void) {
         rootView = ToastView(
             toast: toast,
@@ -147,7 +143,7 @@ final class ToastHostingController: UIHostingController<ToastView> {
             userDismiss: rootView.userDismiss,
             voiceOverFocusChange: rootView.voiceOverFocusChange
         )
-        // The toast is as tall as its content, which can gain or lose lines, like a subtitle.
+        // The new content can gain or lose lines, like a subtitle.
         view.invalidateIntrinsicContentSize()
     }
 }
@@ -193,8 +189,7 @@ final class ToastContainerViewController: UIViewController {
     }
 
     var dismissCompletion: (() -> Void)?
-    /// Where the toast sits above the bottom edge of the window it's in, read when it shows and whenever
-    /// the bars it clears change.
+    /// Read when the toast shows and whenever the bars it clears change.
     var placement: (UIWindow) -> CGFloat
 
     override var childForStatusBarHidden: UIViewController? { appScreen }

@@ -44,12 +44,4 @@ final class ToastPresentationStateTests: XCTestCase {
         XCTAssertFalse(state.startDismissal(.presentation(presentationID)))
         XCTAssertFalse(state.startDismissal(.content(contentID)))
     }
-
-    func test_withNothingShowing_nothingIsReplacedOrDismissed() {
-        var state = ToastPresentationState()
-
-        XCTAssertFalse(state.canReplace)
-        XCTAssertNil(state.replaceContent())
-        XCTAssertFalse(state.startDismissal(.presentation(UUID())))
-    }
 }

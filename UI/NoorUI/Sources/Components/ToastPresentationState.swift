@@ -9,10 +9,8 @@ import Foundation
 
 /// Which toast is on screen, so a dismissal asked for one toast can't dismiss another.
 ///
-/// A presentation slides in once and out once. The content it shows changes when a toast replaces
-/// the showing one in place, which keeps the presentation.
+/// A presentation slides in and out once; its content changes each time a toast replaces it in place.
 struct ToastPresentationState {
-    /// What a dismissal takes off screen once it runs.
     enum Dismissal: Equatable {
         /// The presentation, whatever it shows by then, as when the user swipes it away.
         case presentation(UUID)
@@ -22,15 +20,13 @@ struct ToastPresentationState {
 
     /// The showing presentation, from `present()` until `didDismiss(presentationID:)`.
     private(set) var presentationID: UUID?
-    /// The content the showing presentation shows, new each time a toast replaces it.
+    /// New each time a toast replaces the showing one.
     private(set) var contentID: UUID?
 
-    /// Whether a toast can replace the showing one in place: one shows and isn't leaving.
     var canReplace: Bool {
         presentationID != nil && dismissingPresentationID != presentationID
     }
 
-    /// Starts a presentation and returns it with its first content.
     mutating func present() -> (presentationID: UUID, contentID: UUID) {
         let presentationID = UUID()
         let contentID = UUID()
@@ -40,7 +36,7 @@ struct ToastPresentationState {
         return (presentationID, contentID)
     }
 
-    /// Marks the showing presentation's content as replaced and returns the new content, or `nil` when none shows.
+    /// Returns the new content, or `nil` when no toast shows.
     mutating func replaceContent() -> UUID? {
         guard presentationID != nil else {
             return nil
@@ -50,8 +46,8 @@ struct ToastPresentationState {
         return contentID
     }
 
-    /// Starts dismissing the showing presentation for `dismissal`. Returns `false`, changing nothing, when
-    /// `dismissal` is for a toast no longer on screen or the presentation is already leaving.
+    /// Returns `false`, changing nothing, when `dismissal` is for a toast no longer on screen or the
+    /// presentation is already leaving.
     mutating func startDismissal(_ dismissal: Dismissal) -> Bool {
         guard let presentationID, dismissingPresentationID != presentationID else {
             return false
@@ -70,8 +66,7 @@ struct ToastPresentationState {
         return true
     }
 
-    /// Ends the presentation with `id` once it's off screen. Returns `false`, changing nothing, when it isn't
-    /// the showing one.
+    /// Returns `false`, changing nothing, when `id` isn't the showing presentation.
     mutating func didDismiss(presentationID id: UUID) -> Bool {
         guard presentationID == id else {
             return false

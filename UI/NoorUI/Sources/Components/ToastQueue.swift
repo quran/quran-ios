@@ -25,8 +25,8 @@ struct ToastQueue<Target> {
         entries.append(Entry(toast: toast, target: target))
     }
 
-    /// Swaps `toast` in for the showing toast when it replaces it, dropping the waiting toasts it replaces too.
-    /// Returns `false`, changing nothing, when no toast shows or `toast` doesn't replace the showing one.
+    /// Swaps `toast` in for the showing toast it replaces, dropping the waiting ones it replaces too.
+    /// Returns `false`, changing nothing, otherwise.
     mutating func replaceShowing(with toast: Toast, to target: Target) -> Bool {
         guard let showing, toast.replaces(showing.toast) else {
             return false

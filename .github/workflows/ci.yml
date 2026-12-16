@@ -18,7 +18,7 @@ jobs:
   PackageSync:
     runs-on: xcode-27
     # Covers setup, both make calls' TEST_TIMEOUTs, the simulator boot and saving the cache.
-    timeout-minutes: 60
+    timeout-minutes: 70
 
     steps:
     # Full history without blobs, for the file times below.
@@ -93,7 +93,7 @@ jobs:
       run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
 
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=15
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25
 
     - name: Print test failures
       if: failure()

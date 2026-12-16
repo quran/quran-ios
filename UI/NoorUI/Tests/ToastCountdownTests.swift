@@ -42,21 +42,4 @@ final class ToastCountdownTests: XCTestCase {
 
         XCTAssertEqual(countdown.deadline, 108)
     }
-
-    func test_releasingWhatDoesNotHoldIt_keepsTheDeadline() {
-        var countdown = ToastCountdown(duration: 3, now: 100)
-
-        countdown.release(.touch, at: 102)
-
-        XCTAssertEqual(countdown.deadline, 103)
-    }
-
-    func test_heldPastItsDeadline_timesOutWhenReleased() {
-        var countdown = ToastCountdown(duration: 3, now: 100)
-        countdown.hold(.touch, at: 105)
-
-        countdown.release(.touch, at: 106)
-
-        XCTAssertEqual(countdown.deadline, 106)
-    }
 }

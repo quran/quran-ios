@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// Times a toast out, pausing while VoiceOver's focus or a finger holds it. Its owner cancels it
-/// once the toast leaves.
+/// Times a toast out, pausing while it's held. Its owner cancels it once the toast leaves.
 @MainActor
 final class ToastTimer {
     // MARK: Lifecycle
@@ -21,8 +20,7 @@ final class ToastTimer {
 
     // MARK: Internal
 
-    /// Starts counting `duration` again for `timeout`, as when another toast takes over this one, keeping
-    /// what holds it.
+    /// Counts `duration` again for `timeout`, keeping the current holds.
     func restart(duration: TimeInterval, timeout: @escaping () -> Void) {
         countdown = ToastCountdown(duration: duration, holds: countdown.holds, now: Self.now)
         self.timeout = timeout

@@ -7,8 +7,7 @@
 
 import Foundation
 
-/// Counts down a toast's time on screen. It stops while anything holds the toast, like VoiceOver's focus
-/// or a finger on it, and goes on with the time left once nothing does.
+/// Counts down a toast's time on screen, paused while anything holds it.
 ///
 /// Instants are seconds on a clock that only moves forward, like the system uptime.
 struct ToastCountdown {

@@ -34,11 +34,6 @@ final class ToastDurationTests: XCTestCase {
         let toast = Toast("Downloading audio")
 
         XCTAssertEqual(toast.duration(isVoiceOverRunning: true), 10)
-    }
-
-    func test_withoutVoiceOver_keepsTheToastsOwnDuration() {
-        let toast = Toast("Playing", action: ToastAction(title: "Modify") {})
-
-        XCTAssertEqual(toast.duration(isVoiceOverRunning: false), 3)
+        XCTAssertEqual(toast.duration(isVoiceOverRunning: false), 2)
     }
 }

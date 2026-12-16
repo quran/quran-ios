@@ -81,15 +81,12 @@ public class ToastPresenter {
     private var currentToastWindow: ToastWindow?
     private var currentContainerVC: ToastContainerViewController?
     private var currentToastVC: ToastHostingController?
-    /// Times out the showing toast, pausing while VoiceOver's focus or a finger is on it; restarted when
-    /// another toast replaces it in place.
     private var timer: ToastTimer?
     private var isPlacementUpdateScheduled = false
     private let screenFollower = ToastScreenFollower()
     /// Keyed by presentation and content rather than `Toast.id`, so a stale timeout or action can't dismiss
     /// a toast shown again or the toast that replaced it.
     private var presentationState = ToastPresentationState()
-    /// Ends the holds on the showing toast whose end it won't hear of, while it shows.
     private var holdEndObservers: [NSObjectProtocol] = []
 
     private func showToast(_ toast: Toast, in target: ToastTarget) {

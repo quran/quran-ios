@@ -38,9 +38,10 @@ TEST_ACTION ?= build test
 BUILD_TIMING_LOG ?=
 # Parallel test workers, each on its own clone of the destination simulator; empty runs tests serially.
 TEST_WORKERS ?=
-# Simulator test bundles need no signature beyond the linker's, and the package has no App Intents, so
-# skip both steps: each ran once per test bundle, and package targets relink into every bundle.
-PACKAGE_TEST_SETTINGS ?= CODE_SIGNING_ALLOWED=NO LM_SKIP_METADATA_EXTRACTION=YES
+# Simulator test bundles need no signature beyond the linker's, the package has no App Intents, and the
+# OS ships the Swift libraries the bundles use, so skip signing, App Intents extraction and the Swift
+# library copy: each ran once per test bundle, and package targets relink into every bundle.
+PACKAGE_TEST_SETTINGS ?= CODE_SIGNING_ALLOWED=NO LM_SKIP_METADATA_EXTRACTION=YES DONT_RUN_SWIFT_STDLIB_TOOL=YES
 
 SWIFT_FORMAT_REPO=https://github.com/nicklockwood/SwiftFormat
 SWIFT_FORMAT_VERSION=0.62.1

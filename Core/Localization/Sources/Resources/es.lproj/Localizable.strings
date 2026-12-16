@@ -75,7 +75,9 @@
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "Nota al pie n.º %d";
+/* Toast shown when a footnote's verse reference takes the reader to that verse: %@ is the verse, such as "Al-Baqarah, Ayah 255". */
 "translation.text.verse-reference.toast" = "Mostrando %@";
+/* Button on the toast shown when a footnote's verse reference takes the reader to that verse. It goes back to the footnote's verse. */
 "translation.text.verse-reference.back" = "Volver";
 "error.translation.text-retrieval" = "¡Ups! Algo salió mal. No pudimos recuperar la traducción.";
 "error.translation.text-not-available" = "No hay traducción disponible para esta Aleya.";

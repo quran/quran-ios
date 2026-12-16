@@ -75,7 +75,9 @@
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "Түсіндірме №%d";
+/* Toast shown when a footnote's verse reference takes the reader to that verse: %@ is the verse, such as "Al-Baqarah, Ayah 255". */
 "translation.text.verse-reference.toast" = "%@ көрсетілуде";
+/* Button on the toast shown when a footnote's verse reference takes the reader to that verse. It goes back to the footnote's verse. */
 "translation.text.verse-reference.back" = "Артқа";
 "error.translation.text-retrieval" = "Кешіріңіз! Бірдеңе дұрыс болмады. Аударманы қайтара алмадық.";
 "error.translation.text-not-available" = "Бұл аят үшін аударма жоқ.";

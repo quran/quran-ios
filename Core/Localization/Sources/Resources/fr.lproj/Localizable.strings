@@ -75,7 +75,9 @@
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "Note de bas de page nº %d";
+/* Toast shown when a footnote's verse reference takes the reader to that verse: %@ is the verse, such as "Al-Baqarah, Ayah 255". */
 "translation.text.verse-reference.toast" = "Affichage : %@";
+/* Button on the toast shown when a footnote's verse reference takes the reader to that verse. It goes back to the footnote's verse. */
 "translation.text.verse-reference.back" = "Retour";
 "error.translation.text-retrieval" = "Oups ! Quelque chose a mal tourné. Nous n'avons pas pu récupérer la traduction.";
 "error.translation.text-not-available" = "Pas de traduction disponible pour cette Ayah.";

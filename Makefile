@@ -31,10 +31,10 @@ QURAN_OAUTH_CLIENT_ID ?=
 # Minutes a package test command, its build included, may run before its process group is killed.
 TEST_TIMEOUT ?= 40
 # xcodebuild actions of the package test targets. CI runs build-for-testing and then
-# test-without-building, so its simulator boots during the build.
+# test-without-building, so CI can boot its simulator between the build and the tests.
 TEST_ACTION ?= build test
 # A file that also gets the test command's raw xcodebuild output, with its build timing summary,
-# which xcbeautify drops.
+# which xcbeautify drops. Each line is prefixed with its wall-clock time, HH:MM:SS.mmm.
 BUILD_TIMING_LOG ?=
 # Parallel test workers, each on its own clone of the destination simulator; empty runs tests serially.
 TEST_WORKERS ?=
@@ -49,7 +49,9 @@ BUILD_SCHEME=$(if $(TARGET),$(TARGET),$(PACKAGE_SCHEME))
 TEST_TARGET=$(if $(TARGET),$(if $(filter %Tests,$(TARGET)),$(TARGET),$(TARGET)Tests))
 TEST_FILTER=$(if $(TEST_TARGET),-only-testing:$(TEST_TARGET))
 BUILD_TIMING_FLAGS=$(if $(BUILD_TIMING_LOG),-showBuildTimingSummary)
-BUILD_TIMING_TEE=$(if $(BUILD_TIMING_LOG),| tee "$(BUILD_TIMING_LOG)")
+# Passes each line to stdout unchanged and writes it to BUILD_TIMING_LOG after the time it arrived.
+BUILD_TIMING_FILTER=perl -MPOSIX=strftime -MTime::HiRes=time -e 'open(my $$log, ">", $$ARGV[0]) or die "$$ARGV[0]: $$!\n"; $$log->autoflush(1); STDOUT->autoflush(1); while (<STDIN>) { my $$now = time; print; printf $$log "%s.%03d %s", strftime("%H:%M:%S", localtime $$now), ($$now - int $$now) * 1000, $$_ }' "$(BUILD_TIMING_LOG)"
+BUILD_TIMING_TEE=$(if $(BUILD_TIMING_LOG),| $(BUILD_TIMING_FILTER))
 TEST_PARALLEL_FLAGS=$(if $(TEST_WORKERS),-parallel-testing-enabled YES -parallel-testing-worker-count $(TEST_WORKERS))
 WITH_TEST_TIMEOUT=perl Tools/run-with-timeout.pl $(TEST_TIMEOUT)
 WITHOUT_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=

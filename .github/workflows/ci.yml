@@ -17,8 +17,8 @@ jobs:
   # CI checks only the sync build of the packages and the Example app; the no-sync builds aren't checked here.
   PackageSync:
     runs-on: xcode-27
-    # Covers setup, both make calls' TEST_TIMEOUTs and saving the cache.
-    timeout-minutes: 50
+    # Covers setup, both make calls' TEST_TIMEOUTs, the simulator boot and saving the cache.
+    timeout-minutes: 60
 
     steps:
     # Full history without blobs, for the file times below.
@@ -48,12 +48,6 @@ jobs:
           ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
           ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
 
-    # Boot before building, so the simulator does its first-boot work while the build runs; only the tests
-    # wait for it, because a test runner launched during that work can hang. Building doesn't need it booted.
-    # After the cache step: while the simulator booted, the cache key's hashFiles once ran past its 120 s limit.
-    - name: Boot the test simulator
-      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
-
     # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
     - name: Install xcbeautify if missing
       run: command -v xcbeautify >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcbeautify
@@ -62,33 +56,33 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
-    # TEMP: backtraces say why each task ran; the heartbeat timestamps the raw log, which xcbeautify buffers.
+    # Builds for an iPhone 17e simulator, the device the boot step below picks on our image; building doesn't
+    # need it booted. NSUnbufferedIO makes xcodebuild flush each line, so the build log's timestamps show when
+    # each line was written.
     - name: Build for testing
       env:
+        NSUnbufferedIO: "YES"
+        # TEMP: makes Swift Build log, after each task, the chain of changes that made it run.
         EnableBuildBacktraceRecording: "YES"
-      run: |
-        log="$RUNNER_TEMP/build-for-testing.log"
-        ( while sleep 15; do echo "[heartbeat $(date -u +%T)] $(wc -l < "$log" 2>/dev/null | tr -d ' ') lines | $(tail -n 1 "$log" 2>/dev/null | cut -c1-160)"; done ) &
-        heartbeat=$!
-        trap 'kill $heartbeat 2>/dev/null' EXIT
-        echo "[heartbeat $(date -u +%T)] make starts"
-        make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$log"
-        echo "[heartbeat $(date -u +%T)] make ends"
+      run: make test-sync TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/build-for-testing.log"
 
-    # xcbeautify drops xcodebuild's build timing summary, so print it from the raw log.
+    # xcbeautify drops xcodebuild's build timing summary, and GitHub timestamps lines when xcbeautify flushes
+    # them, not when xcodebuild wrote them, so print the summary and the long gaps from the timestamped raw log.
+    # This step and the upload below continue on error, so neither can skip the tests and the cache save.
     - name: Print build timing summary
       if: ${{ !cancelled() }}
-      run: |
-        log="$RUNNER_TEMP/build-for-testing.log"
-        if [ -f "$log" ]; then sed -n '/^Build Timing Summary$/,/^\*\* /p' "$log" | grep -v '^$' || true; fi
+      continue-on-error: true
+      run: Tools/print-build-timing.sh "$RUNNER_TEMP/build-for-testing.log"
 
     # TEMP: the root cause of each task's invalidation, counted by task kind.
     - name: Summarize build backtraces
       if: ${{ !cancelled() }}
+      continue-on-error: true
       run: |
         python3 - "$RUNNER_TEMP/build-for-testing.log" <<'EOF'
         import collections, re, sys
-        lines = open(sys.argv[1], errors="replace").read().splitlines()
+        stamp = re.compile(r"^\d\d:\d\d:\d\d\.\d\d\d ")
+        lines = [stamp.sub("", line) for line in open(sys.argv[1], errors="replace").read().splitlines()]
         header, roots, shown, examples = None, collections.Counter(), collections.Counter(), {}
         for i, line in enumerate(lines):
             if line and not line.startswith(" ") and i + 1 < len(lines) and lines[i + 1].startswith("    cd "):
@@ -114,8 +108,25 @@ jobs:
             print(f"{count:5} {kind:30} {pattern}\n      e.g. {examples[(kind, pattern)]}")
         EOF
 
+    - name: Upload build log
+      if: ${{ !cancelled() }}
+      continue-on-error: true
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: PackageSync-build-log
+        path: ${{ runner.temp }}/build-for-testing.log
+        retention-days: 7
+        if-no-files-found: ignore
+
+    # Boot only after building: a simulator's first boot keeps the small runner's CPUs busy for minutes, and
+    # booting it during the build seemed to starve the build. The tests wait for the boot to finish, because
+    # a test runner launched during that work can hang.
+    - name: Boot the test simulator
+      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
+
     - name: Wait for the test simulator
-      run: xcrun simctl bootstatus "$TEST_SIMULATOR"
+      timeout-minutes: 10
+      run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
 
     - name: Run tests
       run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=15

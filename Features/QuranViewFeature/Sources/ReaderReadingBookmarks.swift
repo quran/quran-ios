@@ -71,12 +71,9 @@ final class ReaderReadingBookmarks {
         )
     }
 
-    /// Whether a change from the reader bar's popover is still saving, so another waits.
     var isChanging: Bool { isMutating }
 
-    /// Sets, moves, or removes `bookmark` at `target`, deciding from `bookmark` as the popover showed it.
-    ///
-    /// Returns the change, or nil while another change is saving.
+    /// Decides from `bookmark` as the popover showed it. Returns nil while another change is saving.
     func toggle(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) async throws -> ReadingBookmarkChange? {
         guard !isMutating else {
             logger.info("Quran: ignore reading bookmark change while another is saving")
@@ -100,8 +97,6 @@ final class ReaderReadingBookmarks {
         }
     }
 
-    /// The reading bookmark button's popover for `pages`, or, with `showsList`, the list of every reading bookmark that
-    /// its chevron opens.
     func popover(
         at pages: [Page],
         showsList: Bool,

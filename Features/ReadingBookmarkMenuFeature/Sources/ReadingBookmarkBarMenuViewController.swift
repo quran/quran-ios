@@ -7,8 +7,7 @@ import NoorUI
 import UIKit
 import UIx
 
-/// Holds the reader bar's reading bookmark popover. It starts the popover's tap guard once the presentation finishes,
-/// widens the popover with Dynamic Type, and animates its height when the chevron turns it into the list.
+/// The reader bar's reading bookmark popover.
 @MainActor
 public final class ReadingBookmarkBarMenuViewController: UIViewController {
     // MARK: Lifecycle
@@ -58,8 +57,7 @@ public final class ReadingBookmarkBarMenuViewController: UIViewController {
         }
     }
 
-    /// Turns the popover into the list of every reading bookmark, as a long press on the ribbon does while it shows.
-    /// Returns whether it did, which it doesn't while the list already shows.
+    /// For a long press on the ribbon while the popover shows. Returns false when the list already shows.
     public func showList() -> Bool {
         viewModel.switchToList()
     }
@@ -68,8 +66,7 @@ public final class ReadingBookmarkBarMenuViewController: UIViewController {
 
     let viewModel: ReadingBookmarkBarMenuViewModel
 
-    /// A popover's usual width, grown with Dynamic Type so a named reading doesn't wrap onto many lines, and kept a
-    /// margin inside the window.
+    /// Grows with Dynamic Type so a named reading doesn't wrap onto many lines.
     static func preferredWidth(windowWidth: CGFloat?, traits: UITraitCollection) -> CGFloat {
         let scaled = UIFontMetrics(forTextStyle: .body).scaledValue(for: baseWidth, compatibleWith: traits)
         let width = min(max(baseWidth, scaled), maximumWidth)
@@ -85,7 +82,6 @@ public final class ReadingBookmarkBarMenuViewController: UIViewController {
     private static let baseWidth: CGFloat = 320
     /// Past this, lines get too long to read comfortably.
     private static let maximumWidth: CGFloat = 560
-    /// The popover's room from the window's edges.
     private static let windowMargin: CGFloat = 16
 
     private var preferredWidth: CGFloat {

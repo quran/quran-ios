@@ -7,8 +7,7 @@ import NoorUI
 import QuranAnnotations
 
 public extension AyahMenuUI.ReadingBookmarkRow {
-    /// The reading bookmark button for `bookmark` acting at `target`: its action alone, like "Move here", and where
-    /// the bookmark is.
+    /// Titled by its action alone, like "Move here".
     init(_ bookmark: ReadingBookmark, target: ReadingBookmarkTarget, showsNewBadge: Bool = false) {
         let action = ReadingBookmarkTargetAction(bookmark.placement, target: target)
         let location: Location = switch (action, bookmark.placement) {

@@ -30,10 +30,8 @@ public struct ReadingBookmarkMenuBuilder {
     /// The reader bar's popover for the likely reading at `pages`, or, with `showsList`, the list of every reading
     /// bookmark that its chevron opens.
     ///
-    /// - Parameters:
-    ///   - toggleLikely: Sets, moves, or removes the reading the popover's button shows, as it shows it, at `pages`.
-    ///     Returns whether it took the change; the popover closes when it did.
-    ///   - listShown: Called when the chevron shows the list.
+    /// - Parameter toggleLikely: Changes the reading as the popover's button shows it. Returns whether it took the
+    ///   change, so the popover closes.
     public func buildBar(
         page: Page,
         pages: [Page],

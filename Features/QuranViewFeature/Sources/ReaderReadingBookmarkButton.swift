@@ -7,8 +7,7 @@ import FeaturesSupport
 import NoorUI
 import QuranAnnotations
 
-/// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail. It shows the likely
-/// reading's ribbon and opens a popover to set, move, or remove it.
+/// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail.
 struct ReaderReadingBookmarkButton: Equatable {
     // MARK: Lifecycle
 
@@ -39,7 +38,7 @@ struct ReaderReadingBookmarkButton: Equatable {
     let isEnabled: Bool
     /// Whether the likely reading is on the pages on screen, so the ribbon fills and the popover removes it.
     let isHere: Bool
-    /// What the popover's button does to the likely reading, or nil while the bookmarks load.
+    /// What the popover's button does to the likely reading.
     let action: ReadingBookmarkTargetAction?
     /// Which reading and where, like "Teal, at Page 21", for VoiceOver.
     let accessibilityValue: String?

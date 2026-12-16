@@ -28,11 +28,9 @@ public struct AyahMenuReadingBookmarkButton: View {
 
     // MARK: Public
 
-    /// The button's own surface.
     public enum Fill {
-        /// A gray fill, like the ayah menu's tiles.
         case tertiary
-        /// None, for a container whose surface is the button's, like a popover holding only this button.
+        /// For a container whose surface is the button's, like a popover holding only this button.
         case none
     }
 

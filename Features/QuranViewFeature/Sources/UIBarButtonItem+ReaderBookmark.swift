@@ -15,8 +15,7 @@ import UIKit
 /// The reader's bookmark button, in its own bar and in the rail.
 extension UIBarButtonItem {
     #if QURAN_SYNC
-    /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading. A tap opens
-    /// its popover.
+    /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading.
     static func readingBookmark(tap: @escaping @MainActor () -> Void) -> UIBarButtonItem {
         let view = ReaderReadingBookmarkButtonView(tap: tap)
         view.setRibbon(NoorSystemImage.bookmarkOutline.uiImage, color: .label)
@@ -51,7 +50,6 @@ extension UIBarButtonItem {
             }]
             : nil
         if #available(iOS 16.0, *) {
-            // In the bar's overflow menu, the item opens its popover like a tap.
             menuRepresentation = UIAction(
                 title: l("ayah.menu.reading-bookmark.title"),
                 image: image?.withTintColor(button.slot.color, renderingMode: .alwaysOriginal),

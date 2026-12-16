@@ -5,8 +5,8 @@ import QuranKit
 import SwiftUI
 import UIx
 
-/// The reader bar's reading bookmark popover. It starts as the likely reading's button, on the popover's glass, and
-/// its chevron turns the same popover into the list of every reading bookmark.
+/// The reader bar's reading bookmark popover: the likely reading's button, whose chevron turns it into the list of
+/// every reading bookmark.
 @MainActor
 struct ReadingBookmarkBarMenuView: View {
     // MARK: Lifecycle
@@ -63,8 +63,7 @@ private struct ReadingBookmarkBarButton: View {
     @Environment(\.dismiss) private var dismiss
 }
 
-/// The reading bookmark button without a surface of its own, a small inset from the popover's edges, so its halves'
-/// pressed highlights follow the popover's corners.
+/// Without a surface of its own, so its halves' pressed highlights follow the popover's corners.
 private struct ReadingBookmarkBarButtonContent: View {
     // MARK: Internal
 

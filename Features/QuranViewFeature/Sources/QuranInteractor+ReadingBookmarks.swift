@@ -11,7 +11,6 @@ import UIKit
 import VLogging
 
 extension QuranInteractor {
-    /// Opens the reading bookmark button's popover with the likely reading's button, or closes it while it shows.
     func onReadingBookmarkButtonTapped() {
         logger.info("Quran: reading bookmark button tapped")
         if presenter?.dismissReadingBookmarkPopover() == true {
@@ -21,8 +20,7 @@ extension QuranInteractor {
         presentReadingBookmarkPopover(showsList: false)
     }
 
-    /// Opens the button's popover on the list of every reading bookmark, from the button's long press or VoiceOver
-    /// action, or turns the popover that shows into it.
+    /// From the reading bookmark button's long press or VoiceOver action.
     func onAllReadingBookmarksSelected() {
         logger.info("Quran: all reading bookmarks selected from the reading bookmark button")
         if let popover = presenter?.readingBookmarkPopover {
@@ -51,7 +49,6 @@ extension QuranInteractor {
 
     // MARK: Private
 
-    /// Presents the popover for the pages on screen. `presented` runs once it shows, and not when UIKit drops it.
     private func presentReadingBookmarkPopover(showsList: Bool, presented: @escaping () -> Void = {}) {
         let pages = visiblePages
         let popover = readingBookmarks.popover(
@@ -72,8 +69,7 @@ extension QuranInteractor {
         presenter?.presentReadingBookmarkPopover(popover, at: pages, presented: presented)
     }
 
-    /// Changes `bookmark` as the popover showed it. Returns whether it took the change, which it doesn't while
-    /// another change is saving, so the popover stays open.
+    /// Returns false while another change is saving, so the popover stays open.
     private func toggleReadingBookmark(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) -> Bool {
         guard !readingBookmarks.isChanging else {
             logger.info("Quran: keep the reading bookmark popover open while another change saves")

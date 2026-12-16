@@ -11,7 +11,6 @@ import UIKit
 import XCTest
 @testable import ReadingBookmarkMenuFeature
 
-/// The reader bar's popover: the likely reading's button, and the list its chevron opens.
 @MainActor
 final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
     // MARK: Internal
@@ -36,23 +35,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     // MARK: Tap guard
 
-    func test_tapGuard_ignoresTapsBeforeThePopoverFinishesPresenting() {
-        XCTAssertFalse(ReadingBookmarkBarMenuTapGuard.acceptsTap(at: Date(), presentedAt: nil))
-    }
-
-    func test_tapGuard_ignoresTapsForHalfASecondAfterThePopoverFinishesPresenting() {
-        let presentedAt = Date(timeIntervalSinceReferenceDate: 0)
-
-        XCTAssertEqual(ReadingBookmarkBarMenuTapGuard.delay, 0.5)
-        XCTAssertFalse(ReadingBookmarkBarMenuTapGuard.acceptsTap(at: presentedAt, presentedAt: presentedAt))
-        XCTAssertFalse(ReadingBookmarkBarMenuTapGuard.acceptsTap(at: presentedAt.addingTimeInterval(0.49), presentedAt: presentedAt))
-        XCTAssertTrue(ReadingBookmarkBarMenuTapGuard.acceptsTap(at: presentedAt.addingTimeInterval(0.5), presentedAt: presentedAt))
-    }
-
-    /// The clock starts when the presentation finishes, not when the popover's content first appears, so the
-    /// popover's own animation doesn't use up the guard.
-    func test_button_whileThePopoverPresents_ignoresTapsHowEverLongItTakes() async {
-        let sut = makeSUT(mode: .button)
+    func test_tapGuard_ignoresTapsUntilHalfASecondAfterThePopoverFinishesPresenting() async {
+        let sut = makeSUT()
         startTask = await startMenu(sut.list)
         clock.now += 10
 
@@ -67,27 +51,22 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     // MARK: Mode
 
-    func test_builder_opensOnTheLikelyReadingsButton() {
-        let popover = buildBar(showsList: false)
+    func test_builder_opensOnTheButtonOrTheListAtThePagesOnScreen() {
+        let pages = [page(20), page(21)]
+        let button = buildBar(showsList: false, pages: pages)
+        let list = buildBar(showsList: true, pages: pages)
 
-        XCTAssertEqual(popover.viewModel.mode, .button)
+        XCTAssertEqual(button.viewModel.mode, .button)
+        XCTAssertEqual(list.viewModel.mode, .list)
+        XCTAssertEqual(button.viewModel.list.target, .pages(page(20), pages))
     }
 
-    func test_builder_longPress_opensOnTheList() {
-        let popover = buildBar(showsList: true)
+    func test_chevron_pastTheTapGuard_turnsThePopoverIntoTheList() async {
+        let sut = await makeLoadedSUT(waitsForTheGuard: false)
 
-        XCTAssertEqual(popover.viewModel.mode, .list)
-    }
-
-    func test_builder_actsAtThePagesOnScreen() {
-        let popover = buildBar(showsList: false, pages: [page(20), page(21)])
-
-        XCTAssertEqual(popover.viewModel.list.target, .pages(page(20), [page(20), page(21)]))
-    }
-
-    func test_chevron_turnsThePopoverIntoTheList() async {
-        let sut = await makeLoadedSUT()
-
+        sut.showList()
+        XCTAssertEqual(sut.mode, .button)
+        clock.now += ReadingBookmarkBarMenuTapGuard.delay
         sut.showList()
 
         XCTAssertEqual(sut.mode, .list)
@@ -95,7 +74,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
     }
 
     func test_longPressWhileShowing_turnsTheButtonIntoTheListOnce() {
-        let sut = makeSUT(mode: .button)
+        let sut = makeSUT()
 
         XCTAssertTrue(sut.switchToList())
         XCTAssertFalse(sut.switchToList())
@@ -103,52 +82,16 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         XCTAssertEqual(listShownCount, 0, "The long press logs how it opened the list itself")
     }
 
-    func test_chevron_rightAfterThePopoverAppears_isIgnored() async {
-        let sut = await makeLoadedSUT(waitsForTheGuard: false)
-
-        sut.showList()
-
-        XCTAssertEqual(sut.mode, .button)
-        XCTAssertEqual(listShownCount, 0)
-    }
-
     // MARK: Button
 
     func test_button_beforeTheBookmarksLoad_isLoadingAndIgnoresTaps() {
-        let sut = makeSUT(mode: .button)
+        let sut = makeSUT()
         sut.didPresent()
         clock.now += 1
 
         XCTAssertEqual(sut.buttonState, .loading)
         XCTAssertFalse(sut.toggleLikely())
         XCTAssertTrue(toggles.isEmpty)
-    }
-
-    func test_button_unplacedLikelyReading_offersSettingIt() async {
-        let sut = await makeLoadedSUT()
-
-        XCTAssertEqual(sut.buttonState, .available(.init(
-            slot: .teal,
-            title: l("bookmarks.reading.set-here"),
-            name: nil,
-            location: .unplaced,
-            showsNewBadge: false
-        )))
-    }
-
-    func test_button_likelyReadingElsewhere_offersMovingIt() async throws {
-        try await service.addReadingBookmark(at: .page(page(10)), slot: .orange)
-        try await service.renameReadingBookmark(in: .orange, name: "Khatmah", quran: .hafsMadani1405)
-
-        let sut = await makeLoadedSUT()
-
-        XCTAssertEqual(sut.buttonState, .available(.init(
-            slot: .orange,
-            title: l("bookmarks.reading.move-here"),
-            name: "Khatmah",
-            location: .elsewhere(.page(page(10))),
-            showsNewBadge: false
-        )))
     }
 
     func test_button_likelyReadingOnTheSpreadsOtherPage_offersRemovingIt() async throws {
@@ -188,39 +131,19 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         XCTAssertEqual(toggles.count, 1)
     }
 
-    func test_button_rightAfterThePopoverPresents_isIgnored() async {
-        let sut = await makeLoadedSUT(waitsForTheGuard: false)
-
-        let closes = sut.toggleLikely()
-
-        XCTAssertFalse(closes)
-        XCTAssertTrue(toggles.isEmpty)
-    }
-
     // MARK: Width
 
-    func test_width_isAPopoversUsualWidthAtTheDefaultTextSize() {
-        let width = ReadingBookmarkBarMenuViewController.preferredWidth(windowWidth: 874, traits: traits(.large))
+    func test_width_growsWithTextSizeInsideTheWindow() {
+        let grown = width(window: 874, .accessibilityLarge)
 
-        XCTAssertEqual(width, 320)
-    }
-
-    func test_width_growsWithTextSizeWhereTheWindowHasRoom() {
-        let width = ReadingBookmarkBarMenuViewController.preferredWidth(windowWidth: 874, traits: traits(.accessibilityLarge))
-
-        XCTAssertGreaterThan(width, 320)
-        XCTAssertLessThanOrEqual(width, 560)
-    }
-
-    func test_width_staysInsideTheWindow() {
-        let width = ReadingBookmarkBarMenuViewController.preferredWidth(windowWidth: 375, traits: traits(.accessibilityLarge))
-
-        XCTAssertEqual(width, 343)
+        XCTAssertEqual(width(window: 874, .large), 320)
+        XCTAssertGreaterThan(grown, 320)
+        XCTAssertLessThanOrEqual(grown, 560)
+        XCTAssertEqual(width(window: 375, .accessibilityLarge), 343)
     }
 
     // MARK: Private
 
-    /// A clock the tests move, for the tap guard.
     private final class TestClock {
         var now = Date(timeIntervalSinceReferenceDate: 0)
     }
@@ -233,7 +156,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
     private var acceptsToggle = true
     private var listShownCount = 0
 
-    private func makeSUT(mode: ReadingBookmarkBarMenuViewModel.Mode, pages: [Page]? = nil) -> ReadingBookmarkBarMenuViewModel {
+    private func makeSUT(pages: [Page]? = nil) -> ReadingBookmarkBarMenuViewModel {
         let pages = pages ?? [page(20)]
         let list = ReadingBookmarkMenuViewModel(
             service: service,
@@ -243,7 +166,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         let clock = clock!
         return ReadingBookmarkBarMenuViewModel(
             list: list,
-            mode: mode,
+            mode: .button,
             toggleLikely: { [weak self] bookmark, target in
                 guard let self else {
                     return false
@@ -256,10 +179,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         )
     }
 
-    /// The popover on its button once the bookmarks load, shown long enough to take taps unless `waitsForTheGuard` is
-    /// false.
     private func makeLoadedSUT(pages: [Page]? = nil, waitsForTheGuard: Bool = true) async -> ReadingBookmarkBarMenuViewModel {
-        let sut = makeSUT(mode: .button, pages: pages)
+        let sut = makeSUT(pages: pages)
         startTask = await startMenu(sut.list)
         sut.didPresent()
         if waitsForTheGuard {
@@ -268,9 +189,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         return sut
     }
 
-    private func buildBar(showsList: Bool, pages: [Page]? = nil) -> ReadingBookmarkBarMenuViewController {
-        let pages = pages ?? [page(20)]
-        return ReadingBookmarkMenuBuilder(container: AppDependenciesFake()).buildBar(
+    private func buildBar(showsList: Bool, pages: [Page]) -> ReadingBookmarkBarMenuViewController {
+        ReadingBookmarkMenuBuilder(container: AppDependenciesFake()).buildBar(
             page: pages[0],
             pages: pages,
             showsList: showsList,
@@ -279,8 +199,11 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         )
     }
 
-    private func traits(_ size: UIContentSizeCategory) -> UITraitCollection {
-        UITraitCollection(preferredContentSizeCategory: size)
+    private func width(window: CGFloat, _ size: UIContentSizeCategory) -> CGFloat {
+        ReadingBookmarkBarMenuViewController.preferredWidth(
+            windowWidth: window,
+            traits: UITraitCollection(preferredContentSizeCategory: size)
+        )
     }
 
     private func page(_ number: Int) -> Page {

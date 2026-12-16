@@ -7,7 +7,6 @@ import QuranAnnotations
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
     public let toast: Toast
-    /// What the change did: set the reading here, moved it here, or removed it.
     public let action: ReadingBookmarkTargetAction
 }
 

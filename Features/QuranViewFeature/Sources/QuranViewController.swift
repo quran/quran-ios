@@ -443,8 +443,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         self?.interactor.onReadingBookmarkButtonTapped()
     }
 
-    /// The reader bar's reading bookmark popover last presented. Not private, for the extension in
-    /// QuranViewController+ReadingBookmarkPopover.swift.
+    /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
     var lastReadingBookmarkPopover = ReaderReadingBookmarkPopover()
     #endif
 

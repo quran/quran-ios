@@ -9,7 +9,6 @@ import UIKit
 import UIx
 import VLogging
 
-/// The reader bar's reading bookmark popover, and the pages it acts on.
 @MainActor
 struct ReaderReadingBookmarkPopover {
     // MARK: Lifecycle
@@ -24,7 +23,6 @@ struct ReaderReadingBookmarkPopover {
     private(set) weak var viewController: ReadingBookmarkBarMenuViewController?
     let pages: [Page]
 
-    /// Whether it acts on pages other than `pages`, so it closes once they show, like when audio turns the page.
     func isStale(showing pages: [Page]) -> Bool {
         viewController != nil && self.pages != pages
     }

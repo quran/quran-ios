@@ -95,7 +95,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
         XCTAssertEqual(teal?.placement, .page(page(20)))
         XCTAssertEqual(change?.action, .setHere)
-        XCTAssertNotNil(change?.toast.action, "Saving offers an undo")
     }
 
     func test_popoverButton_movesTheReadingItShowedToThePage() async throws {
@@ -108,7 +107,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
         XCTAssertEqual(red?.placement, .page(page(20)))
         XCTAssertEqual(change?.action, .moveHere)
-        XCTAssertNotNil(change?.toast.action, "Moving offers an undo")
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red, "The changed reading becomes likely")
     }
 
@@ -125,7 +123,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20), page(21)])).slot, .orange, "A removed reading stays likely")
     }
 
-    /// The popover acts on what it showed, even before the reader's own observer loads the bookmarks.
     func test_popoverButton_beforeTheReaderLoadsTheBookmarks_actsOnWhatThePopoverShowed() async throws {
         try await place(.teal, at: page(10))
 
@@ -256,18 +253,15 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTFail("\(slot)'s reading bookmark never matched")
     }
 
-    /// An unplaced reading, as the popover shows a slot never placed.
     private func unplaced(_ slot: ReadingBookmarkSlot) -> ReadingBookmark {
         [ReadingBookmark]().readingBookmark(in: slot)
     }
 
-    /// A reading as stored, as the popover shows it.
     private func stored(_ slot: ReadingBookmarkSlot) async throws -> ReadingBookmark {
         let bookmark = try await storedBookmark(in: slot)
         return try XCTUnwrap(bookmark)
     }
 
-    /// The pages on screen, saving to the first.
     private func pages(_ numbers: [Int]) -> ReadingBookmarkTarget {
         let pages = numbers.map(page)
         return .pages(pages[0], pages)

@@ -66,7 +66,6 @@ struct AyahMenuTiles: View {
 }
 
 struct AyahMenuTileButtonStyle: ButtonStyle {
-    /// The corners away from the menu's, and every corner before iOS 26, when they don't follow the menu's.
     static let cornerRadius = 12.0
 
     func makeBody(configuration: Configuration) -> some View {

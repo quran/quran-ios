@@ -62,8 +62,18 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
+    # TEMP: backtraces say why each task ran; the heartbeat timestamps the raw log, which xcbeautify buffers.
     - name: Build for testing
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/build-for-testing.log"
+      env:
+        EnableBuildBacktraceRecording: "YES"
+      run: |
+        log="$RUNNER_TEMP/build-for-testing.log"
+        ( while sleep 15; do echo "[heartbeat $(date -u +%T)] $(wc -l < "$log" 2>/dev/null | tr -d ' ') lines | $(tail -n 1 "$log" 2>/dev/null | cut -c1-160)"; done ) &
+        heartbeat=$!
+        trap 'kill $heartbeat 2>/dev/null' EXIT
+        echo "[heartbeat $(date -u +%T)] make starts"
+        make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$log"
+        echo "[heartbeat $(date -u +%T)] make ends"
 
     # xcbeautify drops xcodebuild's build timing summary, so print it from the raw log.
     - name: Print build timing summary
@@ -71,6 +81,38 @@ jobs:
       run: |
         log="$RUNNER_TEMP/build-for-testing.log"
         if [ -f "$log" ]; then sed -n '/^Build Timing Summary$/,/^\*\* /p' "$log" | grep -v '^$' || true; fi
+
+    # TEMP: the root cause of each task's invalidation, counted by task kind.
+    - name: Summarize build backtraces
+      if: ${{ !cancelled() }}
+      run: |
+        python3 - "$RUNNER_TEMP/build-for-testing.log" <<'EOF'
+        import collections, re, sys
+        lines = open(sys.argv[1], errors="replace").read().splitlines()
+        header, roots, shown, examples = None, collections.Counter(), collections.Counter(), {}
+        for i, line in enumerate(lines):
+            if line and not line.startswith(" ") and i + 1 < len(lines) and lines[i + 1].startswith("    cd "):
+                header = line
+            if line != "Build Backtrace:":
+                continue
+            chain = []
+            for follow in lines[i + 1:]:
+                if not follow.strip():
+                    break
+                chain.append(follow)
+            kind = (header or "?").split(" ")[0]
+            root = chain[-1] if chain else "?"
+            pattern = re.sub(r"'[^']*'", "'…'", root)
+            roots[(kind, pattern[:160])] += 1
+            examples.setdefault((kind, pattern[:160]), root[:300])
+            if kind in ("Ld", "CodeSign") and shown[kind] < 3:
+                shown[kind] += 1
+                print(f"--- {header}")
+                print("\n".join(chain))
+        print("=== Root causes (count, task kind, root):")
+        for (kind, pattern), count in roots.most_common(40):
+            print(f"{count:5} {kind:30} {pattern}\n      e.g. {examples[(kind, pattern)]}")
+        EOF
 
     - name: Wait for the test simulator
       run: xcrun simctl bootstatus "$TEST_SIMULATOR"
@@ -92,11 +134,11 @@ jobs:
 
     # Keeps this run's logs and result bundles out of the saved cache.
     - name: Remove logs before saving the build cache
-      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392' || github.head_ref == 'afifi/ci-link-time-0395c2')
       run: rm -rf .build/DerivedData/sync/Logs
 
     - name: Save Xcode build cache
-      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392' || github.head_ref == 'afifi/ci-link-time-0395c2')
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .build/DerivedData/sync
@@ -140,11 +182,11 @@ jobs:
 
       # Keeps this run's logs out of the saved cache.
       - name: Remove logs before saving the build cache
-        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392' || github.head_ref == 'afifi/ci-link-time-0395c2')
         run: rm -rf .build/DerivedData/sync/Logs
 
       - name: Save Xcode build cache
-        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392' || github.head_ref == 'afifi/ci-link-time-0395c2')
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/DerivedData/sync

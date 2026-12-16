@@ -16,13 +16,19 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         }
     }
 
-    /// At the default text size the popover still hugs the menu's one-line rows.
-    func test_menu_keepsItsOneLineWidthAtTheDefaultTextSize() {
+    /// The menu asks for its fixed width, not its content's, however much more the popover offers.
+    func test_menu_asksForItsFixedWidthAtTheDefaultTextSize() {
         guard #available(iOS 17.0, *) else { return }
-        let width = preferredWidth(at: .large)
 
-        XCTAssertLessThan(width, popoverWidth)
-        XCTAssertEqual(width, preferredWidth(at: .large, offeredWidth: 1000), accuracy: 0.5)
+        XCTAssertEqual(preferredWidth(at: .large), popoverWidth, accuracy: 0.5)
+        XCTAssertEqual(preferredWidth(at: .large, offeredWidth: 1000), popoverWidth, accuracy: 0.5)
+    }
+
+    /// On a screen narrower than the menu, the menu keeps to the width the popover offers.
+    func test_menu_keepsToANarrowerPopover() {
+        guard #available(iOS 17.0, *) else { return }
+
+        XCTAssertLessThanOrEqual(preferredWidth(at: .large, offeredWidth: 300), 300.5)
     }
 
     /// The popover then gives the menu the width it asked for, rounded to pixels, so a fraction of a point short.
@@ -62,14 +68,67 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     }
 
     #if QURAN_SYNC
-    /// The row's main part wraps its text, so with its trailing button it stays within the popover.
-    func test_readingBookmarkRow_fitsThePopoverWidthAtAccessibilityTextSizes() {
+    /// The button's main part wraps its text, so with its trailing chevron it stays within the popover.
+    func test_readingBookmarkButton_fitsThePopoverWidthAtAccessibilityTextSizes() {
         guard #available(iOS 17.0, *) else { return }
         for size in [DynamicTypeSize.accessibility1, .accessibility3, .accessibility5] {
-            XCTAssertLessThanOrEqual(readingBookmarkRowSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
+            XCTAssertLessThanOrEqual(readingBookmarkButtonSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
         }
     }
     #endif
+
+    // MARK: Tiles
+
+    func test_tileArrangement_oneRowNeedsTheWidestTileTimesTheCount() {
+        let width = AyahMenuTileArrangement.oneRowWidth(tileWidths: [24, 40, 62, 43], spacing: 6)
+
+        XCTAssertEqual(width, 4 * 62 + 3 * 6)
+    }
+
+    /// The sum of these tiles fits, but four tiles as wide as the widest don't, so they go two by two.
+    func test_tileArrangement_widestTileDecidesNotTheSum() {
+        let tileWidths: [CGFloat] = [20, 20, 20, 100]
+        let availableWidth: CGFloat = 296
+
+        XCTAssertLessThan(tileWidths.reduce(0, +) + 3 * 6, availableWidth)
+        XCTAssertGreaterThan(AyahMenuTileArrangement.oneRowWidth(tileWidths: tileWidths, spacing: 6), availableWidth)
+        XCTAssertLessThan(
+            AyahMenuTileArrangement.equalTileWidth(availableWidth: availableWidth, count: tileWidths.count, spacing: 6),
+            100
+        )
+    }
+
+    func test_tileArrangement_threeTilesFitWiderTiles() {
+        XCTAssertEqual(AyahMenuTileArrangement.equalTileWidth(availableWidth: 296, count: 3, spacing: 6), (296 - 12) / 3)
+        XCTAssertLessThanOrEqual(AyahMenuTileArrangement.oneRowWidth(tileWidths: [90, 40, 30], spacing: 6), 296)
+        XCTAssertGreaterThan(AyahMenuTileArrangement.oneRowWidth(tileWidths: [90, 40, 30, 20], spacing: 6), 296)
+    }
+
+    func test_tiles_englishLabelsFitOneRowAtTheDefaultTextSize() {
+        guard #available(iOS 17.0, *) else { return }
+        let oneRow = tilesSize(["A", "B", "C", "D"], at: .large)
+
+        XCTAssertEqual(tilesSize(englishTileTitles, at: .large).height, oneRow.height, accuracy: 0.5)
+        XCTAssertEqual(tilesSize(Array(englishTileTitles.dropLast()), at: .large).height, oneRow.height, accuracy: 0.5)
+    }
+
+    func test_tiles_oneWideLabelMovesThemTwoByTwo() {
+        guard #available(iOS 17.0, *) else { return }
+        let oneRow = tilesSize(["A", "B", "C", "D"], at: .large)
+        let twoByTwo = tilesSize(["A", "B", "C", "A label wider than a quarter"], at: .large)
+
+        XCTAssertGreaterThan(twoByTwo.height, oneRow.height * 1.3)
+        XCTAssertLessThanOrEqual(twoByTwo.width, tilesWidth)
+    }
+
+    func test_tiles_goTwoByTwoAtAccessibilityTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        let oneRow = tilesSize(["A", "B", "C", "D"], at: .accessibility3)
+        let english = tilesSize(englishTileTitles, at: .accessibility3)
+
+        XCTAssertGreaterThan(english.height, oneRow.height * 1.3)
+        XCTAssertLessThanOrEqual(english.width, tilesWidth)
+    }
 
     #if !QURAN_SYNC
     /// At Accessibility XL the five highlight colors needed about 446 points in one row, wider than the screen.
@@ -95,6 +154,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     // MARK: Private
 
     private let popoverWidth = 320.0
+    /// The menu's width less the tiles' 12-point insets.
+    private let tilesWidth = 296.0
+    private let englishTileTitles = ["Play", "Repeat", "Translation", "Share..."]
 
     @available(iOS 17.0, *)
     private func preferredWidth(at size: UIContentSizeCategory, offeredWidth: CGFloat? = nil) -> CGFloat {
@@ -170,19 +232,32 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
     }
 
+    @available(iOS 17.0, *)
+    private func tilesSize(_ titles: [String], at size: DynamicTypeSize) -> CGSize {
+        let tiles = titles.map { AyahMenuTile(title: $0, image: .play, action: {}) }
+        return UIHostingController(
+            rootView: AyahMenuTiles(tiles: tiles)
+                .environment(\.locale, Locale(identifier: "en-CA"))
+                .typesettingLanguage(Locale.Language(identifier: "en"))
+                .dynamicTypeSize(size)
+        )
+        .sizeThatFits(in: CGSize(width: tilesWidth, height: .greatestFiniteMagnitude))
+    }
+
     #if QURAN_SYNC
     private let readingBookmarkRow = AyahMenuUI.ReadingBookmarkRow(
         slot: .teal,
-        title: "Set Reading Bookmark Here",
-        displayName: "Teal",
+        title: "Set here",
+        name: "A long reading bookmark name",
         location: .unplaced,
         showsNewBadge: true
     )
 
     @available(iOS 17.0, *)
-    private func readingBookmarkRowSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
+    private func readingBookmarkButtonSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
         UIHostingController(
-            rootView: AyahMenuReadingBookmarkRow(state: .available(readingBookmarkRow), toggle: {}, showAll: {})
+            rootView: AyahMenuReadingBookmarkButton(state: .available(readingBookmarkRow), toggle: {}, showAll: {})
+                .padding(.horizontal, 12)
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
                 .dynamicTypeSize(size)
@@ -202,7 +277,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             addNote: {},
             deleteNote: {},
             showTranslation: {},
-            copy: {},
             share: {},
             toggleReadingBookmark: {},
             showReadingBookmarkMenu: {}
@@ -227,7 +301,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             addNote: {},
             deleteNote: {},
             showTranslation: {},
-            copy: {},
             share: {}
         )
         return AyahMenuUI.DataObject(

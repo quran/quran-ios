@@ -300,6 +300,8 @@
 "notes.no-data.highlights.text" = "Your highlights are in the Bookmarks tab.";
 "ayah.menu.copy" = "Copy";
 "ayah.menu.share" = "Share...";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Translation";
 "ayah.menu.save-to-collection" = "Save to Collection...";
 "ayah.menu.play-end-juz" = "to the end of Juz'";
 "ayah.menu.play-end-surah" = "to the end of Surah";
@@ -328,6 +330,10 @@
 "ayah.menu.reading-bookmark.removed" = "Reading bookmark removed from %@";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "New";
+/* Subtitle of the Ayah menu's reading bookmark button for a bookmark with a name. %1$@ is its name, such as "Khatmah", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5" or "Not placed yet". */
+"ayah.menu.reading-bookmark.subtitle" = "%1$@ · %2$@";
+/* VoiceOver value of the Ayah menu's reading bookmark button, read after its action, such as "Move here". %1$@ is the bookmark's name, or its color such as "Teal", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
+"ayah.menu.reading-bookmark.accessibility-value" = "%1$@ reading bookmark, %2$@";
 /* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Red";
@@ -459,11 +465,11 @@
 "bookmarks.reading.move-named-here" = "Move %@ Here";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Remove %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+/* Reader's reading bookmark button that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
 "bookmarks.reading.likely.set-here" = "Set Reading Bookmark Here";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+/* Reader's reading bookmark button that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
 "bookmarks.reading.likely.move-here" = "Move Reading Bookmark Here";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+/* Reader's reading bookmark button that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
 "bookmarks.reading.likely.remove" = "Remove Reading Bookmark";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ saved at %2$@";

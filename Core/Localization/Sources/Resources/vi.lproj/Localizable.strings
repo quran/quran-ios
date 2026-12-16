@@ -287,6 +287,8 @@
 "notes.no-data.highlights.text" = "Các tô sáng của bạn nằm trong tab Đánh dấu.";
 "ayah.menu.copy" = "Sao chép";
 "ayah.menu.share" = "Chia sẻ...";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Bản dịch";
 "ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập...";
 "ayah.menu.play-end-juz" = "đến cuối Juz'";
 "ayah.menu.play-end-surah" = "đến cuối Surah";
@@ -315,6 +317,10 @@
 "ayah.menu.reading-bookmark.removed" = "Dấu trang đọc tại %@ đã được xóa";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Mới";
+/* Subtitle of the Ayah menu's reading bookmark button for a bookmark with a name. %1$@ is its name, such as "Khatmah", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5" or "Not placed yet". */
+"ayah.menu.reading-bookmark.subtitle" = "%1$@ · %2$@";
+/* VoiceOver value of the Ayah menu's reading bookmark button, read after its action, such as "Move here". %1$@ is the bookmark's name, or its color such as "Teal", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
+"ayah.menu.reading-bookmark.accessibility-value" = "Dấu trang đọc %1$@, %2$@";
 /* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Đỏ";
@@ -446,11 +452,11 @@
 "bookmarks.reading.move-named-here" = "Chuyển %@ đến đây";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Xóa %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
+/* Reader's reading bookmark button that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
 "bookmarks.reading.likely.set-here" = "Đặt dấu trang đọc tại đây";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
+/* Reader's reading bookmark button that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
 "bookmarks.reading.likely.move-here" = "Chuyển dấu trang đọc đến đây";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
+/* Reader's reading bookmark button that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
 "bookmarks.reading.likely.remove" = "Xóa dấu trang đọc";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ đã được lưu tại %2$@";

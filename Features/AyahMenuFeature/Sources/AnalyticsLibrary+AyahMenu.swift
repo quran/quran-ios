@@ -7,10 +7,6 @@ import QuranKit
 import VLogging
 
 extension AnalyticsLibrary {
-    func copyVerses(_ verses: [AyahNumber]) {
-        logVersesEvent("AyahMenuCopyVersesNum", verses: verses)
-    }
-
     func shareVerses(_ verses: [AyahNumber]) {
         logVersesEvent("AyahMenuShareVersesNum", verses: verses)
     }

@@ -293,24 +293,6 @@ final class AyahMenuViewModel {
         listener?.showTranslation(deps.verses)
     }
 
-    func copy() async {
-        logger.info("AyahMenu: copy. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        // Dismiss only after retrieval succeeds. On failure, `showError` dismisses the menu itself and
-        // presents the alert once that dismissal finishes; an earlier dismissal would still be in flight.
-        do {
-            let lines = try await retrieveSelectedAyahText()
-            listener?.dismissAyahMenu()
-            UIPasteboard.general.string = lines.joined(separator: "\n")
-            deps.analytics.copyVerses(deps.verses)
-        } catch {
-            if error.isCancelled {
-                return
-            }
-            crasher.recordError(error, reason: "Failed to retrieve verse text for copy")
-            listener?.showError(error)
-        }
-    }
-
     func share() async {
         logger.info("AyahMenu: share. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         do {
@@ -381,8 +363,8 @@ final class AyahMenuViewModel {
         let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
         return .available(.init(
             slot: likelyReadingBookmarkSlot,
-            title: action.title(for: bookmark, naming: .likely),
-            displayName: bookmark.displayName,
+            title: action.shortTitle,
+            name: bookmark.name,
             location: location,
             showsNewBadge: showsNewBadge
         ))

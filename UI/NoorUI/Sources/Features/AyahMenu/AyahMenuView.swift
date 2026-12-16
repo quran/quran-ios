@@ -115,7 +115,7 @@ private struct AyahMenuViewList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            AyahMenuTiles(tiles: tiles)
+            AyahMenuTiles(tiles: dataObject.tiles)
                 .padding(.horizontal, Self.contentHorizontalPadding)
                 .padding(.vertical, tilesVerticalPadding)
             NoorMenuGroupSeparator()
@@ -129,8 +129,8 @@ private struct AyahMenuViewList: View {
     /// The menu's width, or the popover's when it offers less, like on narrow screens at large text sizes.
     private static let width = 320.0
 
-    /// Insets the tiles and the reading bookmark button, which line up. Fixed, like the menu's width, so large text
-    /// sizes keep the width for the tiles.
+    /// Insets the tiles, the highlight colors, and the reading bookmark button, so their edges line up. Fixed, like
+    /// the menu's width, so large text sizes keep the width for the tiles.
     private static let contentHorizontalPadding = 12.0
 
     @ScaledMetric private var tilesVerticalPadding = 12.0
@@ -140,33 +140,6 @@ private struct AyahMenuViewList: View {
     @ScaledMetric private var readingBookmarkVerticalPadding = 6.0
     #endif
 
-    /// Play, Repeat, Translation (except in the translation view, which already shows it), and Share.
-    private var tiles: [AyahMenuTile] {
-        var tiles = [
-            AyahMenuTile(
-                title: l("audio.play"),
-                image: .play,
-                accessibilityValue: dataObject.playSubtitle,
-                action: dataObject.actions.play
-            ),
-            AyahMenuTile(
-                title: l("ayah.menu.repeat"),
-                image: .repeatRange,
-                accessibilityValue: dataObject.repeatSubtitle,
-                action: dataObject.actions.repeatVerses
-            ),
-        ]
-        if !dataObject.isTranslationView {
-            tiles.append(AyahMenuTile(
-                title: l("ayah.menu.translation"),
-                image: .translation,
-                action: dataObject.actions.showTranslation
-            ))
-        }
-        tiles.append(AyahMenuTile(title: l("ayah.menu.share"), image: .share, action: dataObject.actions.share))
-        return tiles
-    }
-
     @ViewBuilder private var annotations: some View {
         #if QURAN_SYNC
         NoteCircles(
@@ -175,7 +148,7 @@ private struct AyahMenuViewList: View {
             tapped: dataObject.actions.highlight,
             remove: dataObject.isHighlighted ? dataObject.actions.removeHighlight : nil
         )
-        .padding(.horizontal)
+        .padding(.horizontal, Self.contentHorizontalPadding)
         .padding(.vertical, colorsVerticalPadding)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(l("ayah.menu.highlight"))
@@ -240,6 +213,31 @@ private struct AyahMenuViewList: View {
         NoorSystemImage.notes.image
             .foregroundColor(dataObject.highlightingColor.color)
         #endif
+    }
+}
+
+extension AyahMenuUI.DataObject {
+    /// Play, Repeat, Translation (except in the translation view, which already shows it), and Share.
+    var tiles: [AyahMenuTile] {
+        var tiles = [
+            AyahMenuTile(
+                title: l("audio.play"),
+                image: .play,
+                accessibilityValue: playSubtitle,
+                action: actions.play
+            ),
+            AyahMenuTile(
+                title: l("ayah.menu.repeat"),
+                image: .repeatRange,
+                accessibilityValue: repeatSubtitle,
+                action: actions.repeatVerses
+            ),
+        ]
+        if !isTranslationView {
+            tiles.append(AyahMenuTile(title: l("ayah.menu.translation"), image: .translation, action: actions.showTranslation))
+        }
+        tiles.append(AyahMenuTile(title: l("ayah.menu.share-tile"), image: .share, action: actions.share))
+        return tiles
     }
 }
 

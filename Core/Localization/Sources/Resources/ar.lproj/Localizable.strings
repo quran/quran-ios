@@ -295,6 +295,8 @@
 "notes.no-data.highlights.text" = "تحديداتك موجودة في تبويب المرجعيات.";
 "ayah.menu.copy" = "نسخ";
 "ayah.menu.share" = "مشاركة...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "مشاركة";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "التفسير";
 "ayah.menu.save-to-collection" = "حفظ في مجموعة...";
@@ -325,7 +327,7 @@
 "ayah.menu.reading-bookmark.removed" = "تمت إزالة علامة موضع القراءة من %@";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "جديد";
-/* Subtitle of the Ayah menu's reading bookmark button for a bookmark with a name. %1$@ is its name, such as "Khatmah", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5" or "Not placed yet". */
+/* Subtitle of the Ayah menu's reading bookmark button for a bookmark with a name, used only where it fits one line; otherwise the name and where it is go on two lines. %1$@ is its name, such as "Khatmah", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
 "ayah.menu.reading-bookmark.subtitle" = "%1$@ · %2$@";
 /* VoiceOver value of the Ayah menu's reading bookmark button, read after its action, such as "Move here". %1$@ is the bookmark's name, or its color such as "Teal", and %2$@ is where it is, such as "at Al-Fātihah, Ayah 5", "Not placed yet", or "Saved here". */
 "ayah.menu.reading-bookmark.accessibility-value" = "علامة موضع القراءة %1$@، %2$@";

@@ -52,54 +52,27 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         )))
     }
 
-    func test_row_unnamedLikelyReadingElsewhere_saysWhereItIs() async throws {
-        try await place(.teal, at: ayah(5))
-        let sut = try await makeSUT(verses: [ayah(2)])
-        let location = locationText(ayah(5))
-
-        XCTAssertEqual(readingBookmarkRow(sut)?.subtitle?.accessibilityText, location)
-        XCTAssertEqual(
-            readingBookmarkRow(sut)?.accessibilityValue,
-            lFormat("ayah.menu.reading-bookmark.accessibility-value", l("highlight.color.teal"), location)
-        )
-    }
-
-    func test_row_namedLikelyReading_keepsTheShortTitleAndNamesItInTheSubtitle() async throws {
+    func test_state_namedLikelyReading_keepsTheShortTitleAndItsName() async throws {
         try await place(.orange, at: ayah(5))
         try await service.renameReadingBookmark(in: .orange, name: "Khatmah", quran: .hafsMadani1405)
         let sut = try await makeSUT(verses: [ayah(2)])
-        let row = try XCTUnwrap(readingBookmarkRow(sut))
-        let location = locationText(ayah(5))
 
-        XCTAssertEqual(row.title, l("bookmarks.reading.move-here"))
-        XCTAssertEqual(row.name, "Khatmah")
-        XCTAssertEqual(
-            row.subtitle?.accessibilityText,
-            MultipartText.localizedFormat("ayah.menu.reading-bookmark.subtitle", "Khatmah", .text(location)).accessibilityText
-        )
-        XCTAssertEqual(row.accessibilityValue, lFormat("ayah.menu.reading-bookmark.accessibility-value", "Khatmah", location))
+        XCTAssertEqual(sut.readingBookmarkState, .available(.init(
+            slot: .orange,
+            title: l("bookmarks.reading.move-here"),
+            name: "Khatmah",
+            location: .elsewhere(.ayah(ayah(5))),
+            showsNewBadge: false
+        )))
     }
 
-    func test_row_likelyReadingOnThisAyah_offersRemovingIt() async throws {
+    func test_state_likelyReadingOnThisAyah_offersRemovingIt() async throws {
         try await place(.red, at: ayah(2))
         let sut = try await makeSUT(verses: [ayah(2)])
         let row = try XCTUnwrap(readingBookmarkRow(sut))
 
         XCTAssertEqual(row.title, l("button.remove"))
         XCTAssertEqual(row.location, .here)
-        XCTAssertNil(row.subtitle, "The filled ribbon shows it's here")
-        XCTAssertEqual(
-            row.accessibilityValue,
-            lFormat("ayah.menu.reading-bookmark.accessibility-value", l("highlight.color.red"), l("bookmarks.reading.saved-here"))
-        )
-    }
-
-    func test_row_namedLikelyReadingOnThisAyah_showsOnlyItsName() async throws {
-        try await place(.red, at: ayah(2))
-        try await service.renameReadingBookmark(in: .red, name: "Hifz", quran: .hafsMadani1405)
-        let sut = try await makeSUT(verses: [ayah(2)])
-
-        XCTAssertEqual(readingBookmarkRow(sut)?.subtitle?.accessibilityText, "Hifz")
     }
 
     func test_state_withoutBookmarks_offersSettingTheFirstSlotWithTheNewBadge() async throws {
@@ -112,11 +85,6 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
             location: .unplaced,
             showsNewBadge: true
         )))
-        XCTAssertEqual(readingBookmarkRow(sut)?.subtitle?.accessibilityText, l("bookmarks.reading.not-placed"))
-        XCTAssertEqual(
-            readingBookmarkRow(sut)?.accessibilityValue,
-            lFormat("ayah.menu.reading-bookmark.accessibility-value", l("highlight.color.teal"), l("bookmarks.reading.not-placed"))
-        )
     }
 
     func test_toggle_movesTheLikelyReadingToThisAyah() async throws {
@@ -264,10 +232,6 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
             return nil
         }
         return row
-    }
-
-    private func locationText(_ ayah: AyahNumber) -> String {
-        MultipartText.localizedFormat("bookmarks.reading.location", "\(ayah: ayah)").accessibilityText
     }
 
     private func place(_ slot: ReadingBookmarkSlot, at ayah: AyahNumber) async throws {

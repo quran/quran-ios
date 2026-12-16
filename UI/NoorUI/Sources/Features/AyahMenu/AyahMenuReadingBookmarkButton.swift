@@ -34,8 +34,12 @@ struct AyahMenuReadingBookmarkButton: View {
 
     // MARK: Private
 
+    /// Insets the icon like the tiles above inset theirs, and leaves the text room for long words at accessibility
+    /// sizes, like German's "verschieben".
+    private static let horizontalPadding = 12.0
+
     /// Keeps the trailing button a comfortable target that still leaves room for the text at accessibility sizes.
-    private static let maximumTrailingWidth = 72.0
+    private static let maximumTrailingWidth = 56.0
 
     @ScaledMetric private var trailingWidth = 46.0
     @ScaledMetric private var dividerVerticalPadding = 10.0
@@ -55,6 +59,7 @@ struct AyahMenuReadingBookmarkButton: View {
                 title: l("ayah.menu.reading-bookmark.title"),
                 subtitle: .text(message),
                 subtitlePlacement: .below,
+                horizontalPadding: Self.horizontalPadding,
                 isEnabled: false,
                 action: toggle
             ) {
@@ -64,6 +69,7 @@ struct AyahMenuReadingBookmarkButton: View {
             AyahMenuRow(
                 title: l("ayah.menu.reading-bookmark.title"),
                 subtitlePlacement: .below,
+                horizontalPadding: Self.horizontalPadding,
                 isEnabled: false,
                 action: toggle
             ) {
@@ -73,7 +79,9 @@ struct AyahMenuReadingBookmarkButton: View {
             AyahMenuRow(
                 title: row.title,
                 subtitle: row.subtitle,
+                subtitleLines: row.subtitleLines,
                 subtitlePlacement: .below,
+                horizontalPadding: Self.horizontalPadding,
                 isDestructive: row.location == .here,
                 action: toggle,
                 accessory: row.showsNewBadge
@@ -106,32 +114,40 @@ struct AyahMenuReadingBookmarkButton: View {
 }
 
 extension AyahMenuUI.ReadingBookmarkRow {
-    /// The reading's name, if it has one, and where it is, like "Khatmah · at Al-Fātihah, Ayah 5".
-    public var subtitle: MultipartText? {
-        switch (name, locationText) {
-        case (nil, nil):
-            nil
-        case (let name?, nil):
-            .text(name)
-        case (nil, let location?):
-            location
-        case (let name?, let location?):
-            .localizedFormat("ayah.menu.reading-bookmark.subtitle", .text(name), location)
+    /// The reading's name, if it has one, and where it is, like "Khatmah · at Al-Fātihah, Ayah 5" or "Saved here".
+    ///
+    /// Every location has one, so the button keeps its height when the reading moves here or away.
+    var subtitle: MultipartText {
+        guard let name else {
+            return locationText
         }
+        return .localizedFormat("ayah.menu.reading-bookmark.subtitle", .text(name), locationText)
     }
 
-    /// Which reading and where it is, which the icon's color and fill and the subtitle show, like
-    /// "Teal reading bookmark, at Al-Fātihah, Ayah 5".
-    public var accessibilityValue: String {
-        let location = locationText?.accessibilityText ?? l("bookmarks.reading.saved-here")
-        return lFormat("ayah.menu.reading-bookmark.accessibility-value", displayName, location)
+    /// The subtitle's lines where it doesn't fit one: the name over where it is, so no line starts or ends with the
+    /// dot between them. Empty when the subtitle has nothing to break.
+    var subtitleLines: [MultipartText] {
+        guard let name else {
+            return []
+        }
+        return [.text(name), locationText]
     }
 
-    /// Where the reading is, or `nil` when it's on this ayah, which the filled icon shows.
-    private var locationText: MultipartText? {
+    /// Which reading and where it is, which the icon's color and fill and the subtitle show, then the New badge if it
+    /// shows, like "Teal reading bookmark, at Al-Fātihah, Ayah 5".
+    var accessibilityValue: String {
+        let value = lFormat("ayah.menu.reading-bookmark.accessibility-value", displayName, locationText.accessibilityText)
+        guard showsNewBadge else {
+            return value
+        }
+        return [value, l("ayah.menu.reading-bookmark.new")].joined(separator: l("list.separator.comma"))
+    }
+
+    /// Where the reading is: here, elsewhere, or not placed yet.
+    private var locationText: MultipartText {
         switch location {
         case .here:
-            nil
+            .text(l("bookmarks.reading.saved-here"))
         case .unplaced:
             .text(l("bookmarks.reading.not-placed"))
         case .elsewhere(.ayah(let ayah)):

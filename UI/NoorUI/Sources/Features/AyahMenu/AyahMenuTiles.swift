@@ -17,10 +17,11 @@ struct AyahMenuTile: Identifiable {
     var id: String { title }
 }
 
-/// The ayah menu's top tiles: one row when the widest label fits one tile on one line, else two by two.
+/// The ayah menu's top tiles: one row when the widest label fits one tile on one line; else two by two when it fits
+/// half the width on one line beside its icon; else one full-width tile per row.
 ///
 /// The choice depends only on the language and the text size, never on the ayah. Before iOS 16, the tiles are always
-/// two by two.
+/// two by two. When the tiles go two by two, a lone last tile spans the full width.
 struct AyahMenuTiles: View {
     // MARK: Internal
 
@@ -28,16 +29,14 @@ struct AyahMenuTiles: View {
 
     var body: some View {
         if #available(iOS 16.0, *) {
+            // Only the arrangement that fits exists, so VoiceOver reads each tile once.
             ViewThatFits(in: .horizontal) {
-                AyahMenuTileRowLayout(spacing: Self.spacing) {
-                    ForEach(tiles) { tile in
-                        AyahMenuTileButton(tile: tile, arrangement: .oneRow)
-                    }
-                }
-                twoByTwo
+                grid(.oneRow)
+                grid(.twoByTwo)
+                grid(.oneColumn)
             }
         } else {
-            twoByTwo
+            twoByTwoStacks
         }
     }
 
@@ -45,17 +44,21 @@ struct AyahMenuTiles: View {
 
     private static let spacing = 6.0
 
-    private var twoByTwo: some View {
+    @available(iOS 16.0, *)
+    private func grid(_ arrangement: AyahMenuTileArrangement) -> some View {
+        AyahMenuTileGridLayout(columns: arrangement.columns(tileCount: tiles.count), spacing: Self.spacing) {
+            ForEach(tiles) { tile in
+                AyahMenuTileButton(tile: tile, arrangement: arrangement)
+            }
+        }
+    }
+
+    private var twoByTwoStacks: some View {
         VStack(spacing: Self.spacing) {
-            ForEach(Array(stride(from: 0, to: tiles.count, by: 2)), id: \.self) { start in
+            ForEach(AyahMenuTileArrangement.rows(tileCount: tiles.count, columns: 2), id: \.self) { row in
                 HStack(spacing: Self.spacing) {
-                    ForEach(tiles[start ..< min(start + 2, tiles.count)]) { tile in
+                    ForEach(tiles[row]) { tile in
                         AyahMenuTileButton(tile: tile, arrangement: .twoByTwo)
-                    }
-                    if start + 1 == tiles.count {
-                        // A lone last tile keeps its column's width.
-                        Color.clear
-                            .frame(maxWidth: .infinity)
                     }
                 }
                 // The tiles in a row take the tallest one's height.
@@ -99,14 +102,12 @@ private struct AyahMenuTileButton: View {
     @ScaledMetric private var oneRowVerticalPadding = 10.0
     /// Small, so the widest label fits its tile in as many languages as possible.
     @ScaledMetric private var oneRowHorizontalPadding = 2.0
-    @ScaledMetric private var twoByTwoSpacing = 8.0
-    @ScaledMetric private var twoByTwoPadding = 12.0
+    @ScaledMetric private var besideSpacing = 8.0
+    @ScaledMetric private var besidePadding = 12.0
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    /// Spacing and padding stop growing past these, so a half-width tile keeps its width for the label.
-    private static let maximumTwoByTwoSpacing = 10.0
-    private static let maximumTwoByTwoPadding = 14.0
+    /// Spacing and padding stop growing past these, so a tile keeps its width for the label.
+    private static let maximumBesideSpacing = 10.0
+    private static let maximumBesidePadding = 14.0
 
     private var button: some View {
         AsyncButton(action: tile.action) {
@@ -121,7 +122,7 @@ private struct AyahMenuTileButton: View {
     private var alignment: Alignment {
         switch arrangement {
         case .oneRow: .center
-        case .twoByTwo: .leading
+        case .twoByTwo, .oneColumn: .leading
         }
     }
 
@@ -136,28 +137,18 @@ private struct AyahMenuTileButton: View {
             }
             .padding(.horizontal, oneRowHorizontalPadding)
             .padding(.vertical, oneRowVerticalPadding)
-        case .twoByTwo:
-            let spacing = min(twoByTwoSpacing, Self.maximumTwoByTwoSpacing)
-            Group {
-                if dynamicTypeSize.isAccessibilitySize {
-                    // The icon goes above the label, like the menu's rows, so the label gets the tile's full width
-                    // and words don't break.
-                    VStack(alignment: .leading, spacing: spacing) {
-                        icon
-                        twoByTwoLabel
-                    }
-                } else {
-                    HStack(spacing: spacing) {
-                        icon
-                        twoByTwoLabel
-                    }
-                }
+        case .twoByTwo, .oneColumn:
+            // Two by two only where the label fits beside its icon on one line; one column wraps it at word
+            // boundaries.
+            HStack(spacing: min(besideSpacing, Self.maximumBesideSpacing)) {
+                icon
+                besideLabel
             }
-            .padding(min(twoByTwoPadding, Self.maximumTwoByTwoPadding))
+            .padding(min(besidePadding, Self.maximumBesidePadding))
         }
     }
 
-    private var twoByTwoLabel: some View {
+    private var besideLabel: some View {
         Text(tile.title)
             .font(.subheadline)
             .multilineTextAlignment(.leading)
@@ -177,7 +168,7 @@ private struct AyahMenuTileButton: View {
         AyahMenuTile(title: "Play", image: .play, accessibilityValue: "to the end of Juz'", action: {}),
         AyahMenuTile(title: "Repeat", image: .repeatRange, accessibilityValue: "selected verse", action: {}),
         AyahMenuTile(title: "Translation", image: .translation, action: {}),
-        AyahMenuTile(title: "Share...", image: .share, action: {}),
+        AyahMenuTile(title: "Share", image: .share, action: {}),
     ]
     VStack(spacing: 24) {
         AyahMenuTiles(tiles: tiles)

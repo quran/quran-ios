@@ -1,4 +1,5 @@
 import QuranAnnotations
+import QuranKit
 import SwiftUI
 import UIKit
 import UIx
@@ -75,58 +76,165 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             XCTAssertLessThanOrEqual(readingBookmarkButtonSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
         }
     }
+
+    /// At accessibility sizes, a location like "at Al-Baqarah 2:255" was wider than the button's text, so the button
+    /// widened the menu past the popover.
+    func test_readingBookmarkButton_wrapsItsLocationAtAccessibilityTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        let ayah = Quran.hafsMadani1405.suras[1].verses[254]
+        for name in ["Khatmah", nil] as [String?] {
+            let row = AyahMenuUI.ReadingBookmarkRow(
+                slot: .orange, title: "Move here", name: name, location: .elsewhere(.ayah(ayah)), showsNewBadge: true
+            )
+            for size in [DynamicTypeSize.accessibility1, .accessibility3, .accessibility5] {
+                let width = readingBookmarkButtonSize(row, at: size, width: popoverWidth).width
+                XCTAssertLessThanOrEqual(width, popoverWidth, "\(name ?? "unnamed") at \(size)")
+            }
+        }
+    }
     #endif
 
     // MARK: Tiles
 
-    func test_tileArrangement_oneRowNeedsTheWidestTileTimesTheCount() {
-        let width = AyahMenuTileArrangement.oneRowWidth(tileWidths: [24, 40, 62, 43], spacing: 6)
+    func test_tiles_areTheMenusActionsWithoutCopy() {
+        let images = dataObject().tiles.map(\.image)
 
-        XCTAssertEqual(width, 4 * 62 + 3 * 6)
+        XCTAssertEqual(images, [.play, .repeatRange, .translation, .share])
+        XCTAssertFalse(images.contains(.copy))
     }
 
-    /// The sum of these tiles fits, but four tiles as wide as the widest don't, so they go two by two.
+    /// The translation view already shows the translation.
+    func test_tiles_leaveOutTranslationInTheTranslationView() {
+        XCTAssertEqual(dataObject(isTranslationView: true).tiles.map(\.image), [.play, .repeatRange, .share])
+    }
+
+    func test_tiles_shareWithoutAnEllipsis() throws {
+        let share = try XCTUnwrap(dataObject().tiles.last)
+
+        XCTAssertEqual(share.title, "Share")
+    }
+
+    func test_tileArrangement_rowsNeedTheWidestTileTimesTheColumns() {
+        let tileWidths: [CGFloat] = [24, 40, 62, 43]
+
+        XCTAssertEqual(AyahMenuTileArrangement.idealWidth(tileWidths: tileWidths, columns: 4, spacing: 6), 4 * 62 + 3 * 6)
+        XCTAssertEqual(AyahMenuTileArrangement.idealWidth(tileWidths: tileWidths, columns: 2, spacing: 6), 2 * 62 + 6)
+        XCTAssertEqual(AyahMenuTileArrangement.idealWidth(tileWidths: tileWidths, columns: 1, spacing: 6), 62)
+    }
+
+    /// The sum of these tiles fits, but four tiles as wide as the widest don't, so they leave one row.
     func test_tileArrangement_widestTileDecidesNotTheSum() {
         let tileWidths: [CGFloat] = [20, 20, 20, 100]
         let availableWidth: CGFloat = 296
 
         XCTAssertLessThan(tileWidths.reduce(0, +) + 3 * 6, availableWidth)
-        XCTAssertGreaterThan(AyahMenuTileArrangement.oneRowWidth(tileWidths: tileWidths, spacing: 6), availableWidth)
+        XCTAssertGreaterThan(
+            AyahMenuTileArrangement.idealWidth(tileWidths: tileWidths, columns: 4, spacing: 6),
+            availableWidth
+        )
         XCTAssertLessThan(
             AyahMenuTileArrangement.equalTileWidth(availableWidth: availableWidth, count: tileWidths.count, spacing: 6),
             100
         )
     }
 
+    /// Two by two needs the widest label on one line in half the width; wider, the tiles go one per row.
+    func test_tileArrangement_twoByTwoNeedsTheWidestTileInHalfTheWidth() {
+        let availableWidth: CGFloat = 296
+        let halfWidth = AyahMenuTileArrangement.equalTileWidth(availableWidth: availableWidth, count: 2, spacing: 6)
+
+        XCTAssertEqual(halfWidth, 145)
+        XCTAssertLessThanOrEqual(
+            AyahMenuTileArrangement.idealWidth(tileWidths: [60, 145, 80], columns: 2, spacing: 6),
+            availableWidth
+        )
+        XCTAssertGreaterThan(
+            AyahMenuTileArrangement.idealWidth(tileWidths: [60, 146, 80], columns: 2, spacing: 6),
+            availableWidth
+        )
+    }
+
     func test_tileArrangement_threeTilesFitWiderTiles() {
         XCTAssertEqual(AyahMenuTileArrangement.equalTileWidth(availableWidth: 296, count: 3, spacing: 6), (296 - 12) / 3)
-        XCTAssertLessThanOrEqual(AyahMenuTileArrangement.oneRowWidth(tileWidths: [90, 40, 30], spacing: 6), 296)
-        XCTAssertGreaterThan(AyahMenuTileArrangement.oneRowWidth(tileWidths: [90, 40, 30, 20], spacing: 6), 296)
+        XCTAssertLessThanOrEqual(AyahMenuTileArrangement.idealWidth(tileWidths: [90, 40, 30], columns: 3, spacing: 6), 296)
+        XCTAssertGreaterThan(AyahMenuTileArrangement.idealWidth(tileWidths: [90, 40, 30, 20], columns: 4, spacing: 6), 296)
+    }
+
+    /// Three tiles two by two leave a lone last tile, which takes the whole row rather than half of it.
+    func test_tileArrangement_loneLastTileSpansTheFullWidth() {
+        let rows = AyahMenuTileArrangement.rows(tileCount: 3, columns: 2)
+
+        XCTAssertEqual(rows, [0 ..< 2, 2 ..< 3])
+        XCTAssertEqual(AyahMenuTileArrangement.equalTileWidth(availableWidth: 296, count: rows[1].count, spacing: 6), 296)
+    }
+
+    func test_tileArrangement_columns() {
+        XCTAssertEqual(AyahMenuTileArrangement.oneRow.columns(tileCount: 3), 3)
+        XCTAssertEqual(AyahMenuTileArrangement.twoByTwo.columns(tileCount: 3), 2)
+        XCTAssertEqual(AyahMenuTileArrangement.oneColumn.columns(tileCount: 3), 1)
+        XCTAssertEqual(AyahMenuTileArrangement.rows(tileCount: 4, columns: 1), [0 ..< 1, 1 ..< 2, 2 ..< 3, 3 ..< 4])
     }
 
     func test_tiles_englishLabelsFitOneRowAtTheDefaultTextSize() {
         guard #available(iOS 17.0, *) else { return }
-        let oneRow = tilesSize(["A", "B", "C", "D"], at: .large)
+        let oneRow = tilesSize(["A"], at: .large)
 
         XCTAssertEqual(tilesSize(englishTileTitles, at: .large).height, oneRow.height, accuracy: 0.5)
         XCTAssertEqual(tilesSize(Array(englishTileTitles.dropLast()), at: .large).height, oneRow.height, accuracy: 0.5)
     }
 
-    func test_tiles_oneWideLabelMovesThemTwoByTwo() {
+    /// One label too wide for a quarter of the width, but not for half of it, moves the tiles two by two.
+    func test_tiles_aLabelWiderThanAQuarterMovesThemTwoByTwo() {
         guard #available(iOS 17.0, *) else { return }
-        let oneRow = tilesSize(["A", "B", "C", "D"], at: .large)
-        let twoByTwo = tilesSize(["A", "B", "C", "A label wider than a quarter"], at: .large)
+        let oneRow = tilesSize(["A"], at: .large)
+        let twoByTwo = tilesSize(["A", "B", "C", twoByTwoTitle], at: .large)
+        let oneColumn = tilesSize(["A", "B", "C", "A label wider than half the tiles"], at: .large)
 
-        XCTAssertGreaterThan(twoByTwo.height, oneRow.height * 1.3)
+        XCTAssertGreaterThan(twoByTwo.height, oneRow.height * 1.3, "Two rows")
+        XCTAssertLessThan(twoByTwo.height, oneColumn.height * 0.75, "Not four")
         XCTAssertLessThanOrEqual(twoByTwo.width, tilesWidth)
     }
 
-    func test_tiles_goTwoByTwoAtAccessibilityTextSizes() {
+    /// Two by two, a lone last tile takes the whole row rather than half of it, so its label wraps only where the
+    /// full width can't hold it.
+    func test_tileGrid_loneLastTileSpansTheFullWidth() {
         guard #available(iOS 17.0, *) else { return }
-        let oneRow = tilesSize(["A", "B", "C", "D"], at: .accessibility3)
-        let english = tilesSize(englishTileTitles, at: .accessibility3)
+        let line = hostedSize(Text("A"), width: tilesWidth).height
+        let grid = hostedSize(
+            AyahMenuTileGridLayout(columns: 2, spacing: 6) {
+                Text("A")
+                Text("B")
+                // Wider than half the width, narrower than all of it.
+                Text("A label wider than half the width")
+                    .fixedSize(horizontal: false, vertical: true)
+            },
+            width: tilesWidth
+        )
 
-        XCTAssertGreaterThan(english.height, oneRow.height * 1.3)
+        XCTAssertEqual(grid.height, 2 * line + 6, accuracy: 0.5)
+    }
+
+    /// A label too wide for half the width on one line puts each tile on its own row, so no word breaks.
+    func test_tiles_aLabelWiderThanHalfPutsThemInOneColumn() {
+        guard #available(iOS 17.0, *) else { return }
+        let titles = ["A", "B", "C", "A label wider than half the tiles"]
+        let four = tilesSize(titles, at: .large)
+        let three = tilesSize(Array(titles.suffix(3)), at: .large)
+
+        XCTAssertGreaterThan(four.height, three.height + 20, "A fourth tile adds a row")
+        XCTAssertLessThanOrEqual(four.width, tilesWidth)
+    }
+
+    /// At accessibility sizes, "Translation" no longer fits half the width beside its icon, so each tile takes a row.
+    func test_tiles_goOneTilePerRowForEnglishAtAccessibilityTextSizes() {
+        guard #available(iOS 17.0, *) else { return }
+        let singleTile = tilesSize(["A"], at: .accessibility3)
+        let shortLabels = tilesSize(["A", "B", "C", "D"], at: .accessibility3)
+        let english = tilesSize(englishTileTitles, at: .accessibility3)
+        let englishWithoutShare = tilesSize(Array(englishTileTitles.dropLast()), at: .accessibility3)
+
+        XCTAssertEqual(shortLabels.height, singleTile.height, accuracy: 0.5, "Short labels still fit one row")
+        XCTAssertGreaterThan(english.height, englishWithoutShare.height + 20, "Share adds a row")
         XCTAssertLessThanOrEqual(english.width, tilesWidth)
     }
 
@@ -156,7 +264,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     private let popoverWidth = 320.0
     /// The menu's width less the tiles' 12-point insets.
     private let tilesWidth = 296.0
-    private let englishTileTitles = ["Play", "Repeat", "Translation", "Share..."]
+    private let englishTileTitles = ["Play", "Repeat", "Translation", "Share"]
+    /// Wider than a quarter of the tiles in one row's caption, but fits half of them beside its icon.
+    private let twoByTwoTitle = "Translations"
 
     @available(iOS 17.0, *)
     private func preferredWidth(at size: UIContentSizeCategory, offeredWidth: CGFloat? = nil) -> CGFloat {
@@ -183,7 +293,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         defer { window.isHidden = true }
 
         let menu = AutoUpdatingPreferredContentSizeHostingController(
-            rootView: AyahMenuView(dataObject: dataObject)
+            rootView: AyahMenuView(dataObject: dataObject())
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
         )
@@ -224,7 +334,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true) -> CGSize {
         UIHostingController(
             rootView: NoteCircles(selectedColor: .green, style: .menuRow, tapped: { _ in }, remove: {})
-                .padding(.horizontal, padded ? nil : 0)
+                .padding(.horizontal, padded ? 12 : 0)
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
                 .dynamicTypeSize(size)
@@ -244,6 +354,17 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         .sizeThatFits(in: CGSize(width: tilesWidth, height: .greatestFiniteMagnitude))
     }
 
+    @available(iOS 17.0, *)
+    private func hostedSize(_ view: some View, width: CGFloat) -> CGSize {
+        UIHostingController(
+            rootView: view
+                .environment(\.locale, Locale(identifier: "en-CA"))
+                .typesettingLanguage(Locale.Language(identifier: "en"))
+                .dynamicTypeSize(.large)
+        )
+        .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+    }
+
     #if QURAN_SYNC
     private let readingBookmarkRow = AyahMenuUI.ReadingBookmarkRow(
         slot: .teal,
@@ -254,9 +375,13 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     )
 
     @available(iOS 17.0, *)
-    private func readingBookmarkButtonSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
+    private func readingBookmarkButtonSize(
+        _ row: AyahMenuUI.ReadingBookmarkRow? = nil,
+        at size: DynamicTypeSize,
+        width: CGFloat
+    ) -> CGSize {
         UIHostingController(
-            rootView: AyahMenuReadingBookmarkButton(state: .available(readingBookmarkRow), toggle: {}, showAll: {})
+            rootView: AyahMenuReadingBookmarkButton(state: .available(row ?? readingBookmarkRow), toggle: {}, showAll: {})
                 .padding(.horizontal, 12)
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))
@@ -266,7 +391,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     }
     #endif
 
-    private var dataObject: AyahMenuUI.DataObject {
+    private func dataObject(isTranslationView: Bool = false) -> AyahMenuUI.DataObject {
         #if QURAN_SYNC
         let actions = AyahMenuUI.Actions(
             play: {},
@@ -290,7 +415,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             playSubtitle: "to the end of Juz'",
             repeatSubtitle: "selected verse",
             actions: actions,
-            isTranslationView: false,
+            isTranslationView: isTranslationView,
             readingBookmarkState: .available(readingBookmarkRow)
         )
         #else
@@ -309,7 +434,7 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             playSubtitle: "to the end of Juz'",
             repeatSubtitle: "selected verse",
             actions: actions,
-            isTranslationView: false
+            isTranslationView: isTranslationView
         )
         #endif
     }

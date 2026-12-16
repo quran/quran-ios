@@ -17,7 +17,8 @@ jobs:
   # CI checks only the sync build of the packages and the Example app; the no-sync builds aren't checked here.
   PackageSync:
     runs-on: xcode-27
-    timeout-minutes: 45
+    # Covers setup, both make calls' TEST_TIMEOUTs and saving the cache.
+    timeout-minutes: 50
 
     steps:
     # Full history without blobs, for the file times below.
@@ -47,7 +48,8 @@ jobs:
           ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
           ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
 
-    # Boot before building, so the simulator finishes its first-boot work before a test runner launches.
+    # Boot before building, so the simulator does its first-boot work while the build runs; only the tests
+    # wait for it, because a test runner launched during that work can hang. Building doesn't need it booted.
     # After the cache step: while the simulator booted, the cache key's hashFiles once ran past its 120 s limit.
     - name: Boot the test simulator
       run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
@@ -60,11 +62,21 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
+    - name: Build for testing
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/build-for-testing.log"
+
+    # xcbeautify drops xcodebuild's build timing summary, so print it from the raw log.
+    - name: Print build timing summary
+      if: ${{ !cancelled() }}
+      run: |
+        log="$RUNNER_TEMP/build-for-testing.log"
+        if [ -f "$log" ]; then sed -n '/^Build Timing Summary$/,/^\*\* /p' "$log" | grep -v '^$' || true; fi
+
     - name: Wait for the test simulator
       run: xcrun simctl bootstatus "$TEST_SIMULATOR"
 
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR"
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=15
 
     - name: Print test failures
       if: failure()

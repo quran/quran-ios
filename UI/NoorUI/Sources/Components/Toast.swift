@@ -8,6 +8,7 @@
 // MARK: - Toast
 
 import Foundation
+import Localization
 import SwiftUI
 import UIKit
 import UIx
@@ -33,6 +34,16 @@ public struct ToastAction {
     public let title: String
     public let appearance: Appearance
     public let handler: () -> Void
+
+    // MARK: Internal
+
+    /// The name VoiceOver reads for the button.
+    var accessibilityTitle: String {
+        switch appearance {
+        case .accent: title
+        case .quranID: QuranIDButtonLabel.accessibilityTitle
+        }
+    }
 }
 
 public struct Toast: Identifiable {
@@ -106,6 +117,14 @@ public struct Toast: Identifiable {
     }
 
     var replacementGroup: ReplacementGroup?
+
+    /// What VoiceOver announces when the toast shows: its text as VoiceOver reads it, then its button's name.
+    var voiceOverAnnouncement: String {
+        let buttonName = action.map { lFormat("accessibility.toast.action", $0.accessibilityTitle) }
+        return [message.accessibilityText, subtitle?.accessibilityText, buttonName]
+            .compactMap { $0 }
+            .joined(separator: l("list.separator"))
+    }
 
     func duration(isVoiceOverRunning: Bool) -> TimeInterval {
         isVoiceOverRunning ? max(duration, Self.minimumVoiceOverDuration) : duration

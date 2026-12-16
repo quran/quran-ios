@@ -119,7 +119,7 @@ public struct QuranIDButtonLabel: View {
     private let size: Size
     private let isInProgress: Bool
 
-    private static var accessibilityTitle: String { l("quran_id.sign_in") }
+    static var accessibilityTitle: String { l("quran_id.sign_in") }
 
     private var inputLabels: [Text] {
         let titles = title == Self.accessibilityTitle ? [title] : [title, Self.accessibilityTitle]

@@ -131,6 +131,8 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     #if QURAN_SYNC
     /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
     let readingBookmarks: ReaderReadingBookmarks
+    /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
+    var analytics: AnalyticsLibrary { deps.analytics }
     #endif
 
     // MARK: - Preferences

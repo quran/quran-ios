@@ -13,7 +13,7 @@ import ReadingBookmarkMenuFeature
 import UIKit
 import VLogging
 
-/// The reader's reading bookmarks: the button for the pages on screen, what its taps and the page's ribbons and
+/// The reader's reading bookmarks: the button for the pages on screen, what its popover and the page's ribbons and
 /// underlines do, and the list of every reading bookmark.
 @MainActor
 final class ReaderReadingBookmarks {
@@ -93,7 +93,7 @@ final class ReaderReadingBookmarks {
             bookmarks: bookmarks,
             naming: .likely
         )
-        // Until the observer catches up, so a quick second tap removes what the first one placed.
+        // Until the observer catches up, so the ribbon shows the change at once.
         pendingWrites[change.bookmark.slot] = change.bookmark
         // The observer may have caught up while the change saved.
         dropObservedWrites()
@@ -105,6 +105,20 @@ final class ReaderReadingBookmarks {
         if let bookmark = annotationsObserver.latestReadingBookmark(at: [placement]) {
             likely.choose(bookmark.slot)
         }
+    }
+
+    /// The reading bookmark button's popover for `pages`, or, with `showsList`, the list of every reading bookmark that
+    /// its chevron opens.
+    func popover(
+        at pages: [Page],
+        showsList: Bool,
+        toggleLikely: @escaping @MainActor () -> Void,
+        listShown: @escaping @MainActor () -> Void
+    ) -> UIViewController? {
+        guard let page = pages.min() else {
+            return nil
+        }
+        return menuBuilder.buildBar(page: page, pages: pages, showsList: showsList, toggleLikely: toggleLikely, listShown: listShown)
     }
 
     /// The list of every reading bookmark, saving to the first of `pages`, where every one counts as "here".

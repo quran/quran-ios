@@ -450,12 +450,6 @@
 "bookmarks.reading.move-named-here" = "%@ hierheen verplaatsen";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "%@ verwijderen";
-/* Reader's reading bookmark button that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Leesbladwijzer hier plaatsen";
-/* Reader's reading bookmark button that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Leesbladwijzer hierheen verplaatsen";
-/* Reader's reading bookmark button that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Leesbladwijzer verwijderen";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ opgeslagen bij %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */

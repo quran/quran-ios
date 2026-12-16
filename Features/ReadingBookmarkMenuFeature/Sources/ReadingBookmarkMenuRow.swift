@@ -42,7 +42,7 @@ struct ReadingBookmarkMenuRow: View {
 
     /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
     var actionAccessibilityLabel: String {
-        action.title(for: item, naming: .distinct)
+        action.title(for: item)
     }
 
     var actionStyle: ActionStyle {

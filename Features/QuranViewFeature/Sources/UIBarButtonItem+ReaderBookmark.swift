@@ -15,7 +15,8 @@ import UIKit
 /// The reader's bookmark button, in its own bar and in the rail.
 extension UIBarButtonItem {
     #if QURAN_SYNC
-    /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading.
+    /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading. A tap opens
+    /// its popover.
     static func readingBookmark(tap: @escaping @MainActor () -> Void) -> UIBarButtonItem {
         let view = ReaderReadingBookmarkButtonView(tap: tap)
         view.setRibbon(NoorSystemImage.bookmarkOutline.uiImage, color: .label)
@@ -27,7 +28,7 @@ extension UIBarButtonItem {
     }
 
     /// Shows the likely reading's ribbon, filled when it's on the pages on screen. A long press opens the list of
-    /// every reading bookmark, which VoiceOver gets as a custom action and the bar's overflow menu beside the tap.
+    /// every reading bookmark, which VoiceOver gets as a custom action.
     func configureReadingBookmark(
         _ button: ReaderReadingBookmarkButton,
         tap: @escaping @MainActor () -> Void,
@@ -42,28 +43,20 @@ extension UIBarButtonItem {
         view.isEnabled = button.isEnabled
         isEnabled = button.isEnabled
         view.longPress = showAll
-        view.accessibilityLabel = button.title
         view.accessibilityValue = button.accessibilityValue
-        let showAllTitle = l("bookmarks.reading.title")
         view.accessibilityCustomActions = button.isEnabled
-            ? [UIAccessibilityCustomAction(name: showAllTitle) { _ in
+            ? [UIAccessibilityCustomAction(name: l("bookmarks.reading.title")) { _ in
                 showAll()
                 return true
             }]
             : nil
         if #available(iOS 16.0, *) {
-            let attributes: UIMenuElement.Attributes = button.isEnabled ? [] : .disabled
-            let tapAction = UIAction(
-                title: button.title,
+            // In the bar's overflow menu, the item opens its popover like a tap.
+            menuRepresentation = UIAction(
+                title: l("ayah.menu.reading-bookmark.title"),
                 image: image?.withTintColor(button.slot.color, renderingMode: .alwaysOriginal),
-                attributes: attributes
+                attributes: button.isEnabled ? [] : .disabled
             ) { _ in tap() }
-            let showAllAction = UIAction(
-                title: showAllTitle,
-                image: ReadingBookmarkIcon.stack,
-                attributes: attributes
-            ) { _ in showAll() }
-            menuRepresentation = UIMenu(title: button.title, image: image, children: [tapAction, showAllAction])
         }
     }
     #else

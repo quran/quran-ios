@@ -27,6 +27,7 @@ import QuranContentFeature
 import QuranKit
 import QuranText
 import QuranTextKit
+import ReadingBookmarkMenuFeature
 import ReadingService
 import TranslationService
 import TranslationsFeature
@@ -66,7 +67,18 @@ protocol QuranPresentable: UIViewController {
     func presentMoreMenu(_ viewController: UIViewController)
     func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint)
     #if QURAN_SYNC
-    func presentReadingBookmarkMenu(_ viewController: UIViewController)
+    /// Presents the reader bar's reading bookmark popover, which acts on `pages`, below its ribbon. `presented` runs
+    /// once it shows, and not when UIKit drops it.
+    func presentReadingBookmarkPopover(
+        _ popover: ReadingBookmarkBarMenuViewController,
+        at pages: [Page],
+        presented: @escaping () -> Void
+    )
+    /// The reader bar's reading bookmark popover while it's presented.
+    var readingBookmarkPopover: ReadingBookmarkBarMenuViewController? { get }
+    /// Closes the reader bar's reading bookmark popover. Returns whether it was showing, or still opening or closing.
+    @discardableResult
+    func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentBookmarkAyahs(_ viewController: UIViewController)
     func presentAyahNotes(_ viewController: UIViewController)

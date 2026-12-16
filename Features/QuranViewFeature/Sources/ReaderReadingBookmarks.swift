@@ -71,15 +71,13 @@ final class ReaderReadingBookmarks {
         )
     }
 
-    /// Sets, moves, or removes the likely reading at `pages`.
+    /// Whether a change from the reader bar's popover is still saving, so another waits.
+    var isChanging: Bool { isMutating }
+
+    /// Sets, moves, or removes `bookmark` at `target`, deciding from `bookmark` as the popover showed it.
     ///
-    /// Returns the toast to show, or nil when it's ignored: before the bookmarks load, so a bookmark placed
-    /// elsewhere isn't replaced without an undo, or while another change is saving.
-    func toggle(at pages: [Page]) async throws -> Toast? {
-        guard let bookmarks = loadedBookmarks, let page = pages.min() else {
-            logger.info("Quran: ignore reading bookmark change before the bookmarks and pages load")
-            return nil
-        }
+    /// Returns the change, or nil while another change is saving.
+    func toggle(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) async throws -> ReadingBookmarkChange? {
         guard !isMutating else {
             logger.info("Quran: ignore reading bookmark change while another is saving")
             return nil
@@ -87,17 +85,12 @@ final class ReaderReadingBookmarks {
         isMutating = true
         defer { isMutating = false }
 
-        let change = try await actions.toggle(
-            actions.likelySlot(among: bookmarks),
-            at: .pages(page, pages),
-            bookmarks: bookmarks,
-            naming: .likely
-        )
+        let change = try await actions.toggle(bookmark.slot, at: target, bookmarks: [bookmark], naming: .likely)
         // Until the observer catches up, so the ribbon shows the change at once.
         pendingWrites[change.bookmark.slot] = change.bookmark
         // The observer may have caught up while the change saved.
         dropObservedWrites()
-        return change.toast
+        return change
     }
 
     /// Makes the newest reading bookmark at `placement` the likely one, as when its ribbon or underline is tapped.
@@ -112,9 +105,9 @@ final class ReaderReadingBookmarks {
     func popover(
         at pages: [Page],
         showsList: Bool,
-        toggleLikely: @escaping @MainActor () -> Void,
+        toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
         listShown: @escaping @MainActor () -> Void
-    ) -> UIViewController? {
+    ) -> ReadingBookmarkBarMenuViewController? {
         guard let page = pages.min() else {
             return nil
         }

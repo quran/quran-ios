@@ -2,18 +2,19 @@
 import FeaturesSupport
 import Foundation
 import NoorUI
+import QuranAnnotations
 
-/// The reader bar's reading bookmark popover opens under the finger that tapped the ribbon, so a quick second tap
-/// would land on its button. It ignores taps until it has shown for a moment.
+/// The reader bar's reading bookmark popover can catch a tap meant for the ribbon, like a quick second tap. It ignores
+/// taps until it has finished presenting and shown for a moment.
 enum ReadingBookmarkBarMenuTapGuard {
-    static let delay: TimeInterval = 0.3
+    static let delay: TimeInterval = 0.5
 
-    /// Whether a tap at `date` counts, for a popover that appeared at `appearedAt`, or nil before it appears.
-    static func acceptsTap(at date: Date, appearedAt: Date?) -> Bool {
-        guard let appearedAt else {
+    /// Whether a tap at `date` counts, for a popover that finished presenting at `presentedAt`, or nil before then.
+    static func acceptsTap(at date: Date, presentedAt: Date?) -> Bool {
+        guard let presentedAt else {
             return false
         }
-        return date.timeIntervalSince(appearedAt) >= delay
+        return date.timeIntervalSince(presentedAt) >= delay
     }
 }
 
@@ -26,18 +27,25 @@ final class ReadingBookmarkBarMenuViewModel: ObservableObject {
         case button
         /// Every reading bookmark, as their list shows them.
         case list
+
+        // MARK: Lifecycle
+
+        init(showsList: Bool) {
+            self = showsList ? .list : .button
+        }
     }
 
     // MARK: Lifecycle
 
     /// - Parameters:
-    ///   - toggleLikely: Sets, moves, or removes the likely reading where the list saves, as the ribbon did.
+    ///   - toggleLikely: Sets, moves, or removes the reading the button shows, as it shows it, at the list's target.
+    ///     Returns whether it took the change, so the popover closes.
     ///   - listShown: Called when the chevron shows the list.
-    ///   - now: The clock for ignoring taps right after the popover appears.
+    ///   - now: The clock for ignoring taps right after the popover presents.
     init(
         list: ReadingBookmarkMenuViewModel,
         mode: Mode,
-        toggleLikely: @escaping @MainActor () -> Void,
+        toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
         listShown: @escaping @MainActor () -> Void,
         now: @escaping () -> Date = Date.init
     ) {
@@ -61,21 +69,22 @@ final class ReadingBookmarkBarMenuViewModel: ObservableObject {
         return .available(.init(likely, target: list.target))
     }
 
-    func didAppear() {
-        if appearedAt == nil {
-            appearedAt = now()
+    /// Called once the popover finishes presenting, which starts the moment it ignores taps.
+    func didPresent() {
+        if presentedAt == nil {
+            presentedAt = now()
         }
     }
 
-    /// Sets, moves, or removes the likely reading. Returns whether it did, so the popover closes.
+    /// Sets, moves, or removes the reading the button shows. Returns whether it did, so the popover closes.
     func toggleLikely() -> Bool {
-        guard acceptsTap, list.likelyBookmark != nil else {
+        guard acceptsTap, let likely = list.likelyBookmark else {
             return false
         }
-        toggleLikelyAction()
-        return true
+        return toggleLikelyAction(likely, list.target)
     }
 
+    /// Turns the popover into the list from its chevron.
     func showList() {
         guard acceptsTap, mode != .list else {
             return
@@ -84,15 +93,25 @@ final class ReadingBookmarkBarMenuViewModel: ObservableObject {
         listShown()
     }
 
+    /// Turns the popover into the list without the chevron, as a long press on the ribbon does while it shows.
+    /// Returns whether it did.
+    func switchToList() -> Bool {
+        guard mode != .list else {
+            return false
+        }
+        mode = .list
+        return true
+    }
+
     // MARK: Private
 
-    private let toggleLikelyAction: @MainActor () -> Void
+    private let toggleLikelyAction: @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool
     private let listShown: @MainActor () -> Void
     private let now: () -> Date
-    private var appearedAt: Date?
+    private var presentedAt: Date?
 
     private var acceptsTap: Bool {
-        ReadingBookmarkBarMenuTapGuard.acceptsTap(at: now(), appearedAt: appearedAt)
+        ReadingBookmarkBarMenuTapGuard.acceptsTap(at: now(), presentedAt: presentedAt)
     }
 }
 #endif

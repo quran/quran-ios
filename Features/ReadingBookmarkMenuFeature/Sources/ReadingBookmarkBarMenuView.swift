@@ -20,16 +20,15 @@ struct ReadingBookmarkBarMenuView: View {
     @StateObject var viewModel: ReadingBookmarkBarMenuViewModel
 
     var body: some View {
-        Group {
-            switch viewModel.mode {
-            case .button:
-                ReadingBookmarkBarButton(viewModel: viewModel, list: viewModel.list)
-            case .list:
-                ReadingBookmarkMenuView(viewModel: viewModel.list)
-            }
-        }
-        .onAppear {
-            viewModel.didAppear()
+        // One layout replaces the other without a crossfade, so the button never shows over the list's title. The
+        // popover animates its height instead.
+        switch viewModel.mode {
+        case .button:
+            ReadingBookmarkBarButton(viewModel: viewModel, list: viewModel.list)
+                .transition(.identity)
+        case .list:
+            ReadingBookmarkMenuView(viewModel: viewModel.list)
+                .transition(.identity)
         }
     }
 }
@@ -50,9 +49,7 @@ private struct ReadingBookmarkBarButton: View {
                 }
             },
             showAll: {
-                withAnimation(NoorAnimation.standard) {
-                    viewModel.showList()
-                }
+                viewModel.showList()
             }
         )
         .task {
@@ -86,6 +83,7 @@ private struct ReadingBookmarkBarButtonContent: View {
 
     // MARK: Private
 
+    /// Fixed, not scaled: it only keeps the halves' highlights off the popover's edge, which doesn't grow with text.
     private static let inset = 4.0
 }
 

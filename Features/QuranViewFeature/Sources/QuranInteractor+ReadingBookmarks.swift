@@ -4,24 +4,35 @@
 //
 
 import Crashing
+import FeaturesSupport
 import QuranAnnotations
 import QuranKit
 import UIKit
 import VLogging
 
 extension QuranInteractor {
-    /// Opens the reading bookmark button's popover with the likely reading's button.
+    /// Opens the reading bookmark button's popover with the likely reading's button, or closes it while it shows.
     func onReadingBookmarkButtonTapped() {
         logger.info("Quran: reading bookmark button tapped")
+        if presenter?.dismissReadingBookmarkPopover() == true {
+            logger.info("Quran: closed the reading bookmark popover from its button")
+            return
+        }
         presentReadingBookmarkPopover(showsList: false)
     }
 
     /// Opens the button's popover on the list of every reading bookmark, from the button's long press or VoiceOver
-    /// action.
+    /// action, or turns the popover that shows into it.
     func onAllReadingBookmarksSelected() {
         logger.info("Quran: all reading bookmarks selected from the reading bookmark button")
-        if presentReadingBookmarkPopover(showsList: true) {
-            analytics.readerBarReadingBookmarksList(from: .longPress)
+        if let popover = presenter?.readingBookmarkPopover {
+            if popover.showList() {
+                analytics.readerBarReadingBookmarksList(from: .longPress)
+            }
+            return
+        }
+        presentReadingBookmarkPopover(showsList: true) { [weak self] in
+            self?.analytics.readerBarReadingBookmarksList(from: .longPress)
         }
     }
 
@@ -40,15 +51,14 @@ extension QuranInteractor {
 
     // MARK: Private
 
-    /// Returns whether it presented, which it doesn't while no page shows.
-    @discardableResult
-    private func presentReadingBookmarkPopover(showsList: Bool) -> Bool {
+    /// Presents the popover for the pages on screen. `presented` runs once it shows, and not when UIKit drops it.
+    private func presentReadingBookmarkPopover(showsList: Bool, presented: @escaping () -> Void = {}) {
         let pages = visiblePages
         let popover = readingBookmarks.popover(
             at: pages,
             showsList: showsList,
-            toggleLikely: { [weak self] in
-                self?.toggleReadingBookmark(at: pages)
+            toggleLikely: { [weak self] bookmark, target in
+                self?.toggleReadingBookmark(bookmark, at: target) ?? false
             },
             listShown: { [weak self] in
                 logger.info("Quran: all reading bookmarks selected from the reading bookmark popover")
@@ -57,22 +67,24 @@ extension QuranInteractor {
         )
         guard let popover else {
             logger.info("Quran: ignore reading bookmark button when no visible pages")
-            return false
+            return
         }
-        presenter?.presentReadingBookmarkMenu(popover)
-        return true
+        presenter?.presentReadingBookmarkPopover(popover, at: pages, presented: presented)
     }
 
-    private func toggleReadingBookmark(at pages: [Page]) {
+    /// Changes `bookmark` as the popover showed it. Returns whether it took the change, which it doesn't while
+    /// another change is saving, so the popover stays open.
+    private func toggleReadingBookmark(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) -> Bool {
+        guard !readingBookmarks.isChanging else {
+            logger.info("Quran: keep the reading bookmark popover open while another change saves")
+            return false
+        }
         logger.info("Quran: toggle reading bookmark from the reading bookmark popover")
-        let action = readingBookmarks.button(for: pages)?.action
         Task {
             do {
-                if let toast = try await readingBookmarks.toggle(at: pages) {
-                    presenter?.showToast(toast)
-                    if let action {
-                        analytics.readerBarReadingBookmark(action)
-                    }
+                if let change = try await readingBookmarks.toggle(bookmark, at: target) {
+                    presenter?.showToast(change.toast)
+                    analytics.readerBarReadingBookmark(change.action)
                 }
             } catch is CancellationError {
             } catch {
@@ -80,6 +92,7 @@ extension QuranInteractor {
                 presenter?.showErrorAlert(error: error)
             }
         }
+        return true
     }
 }
 #endif

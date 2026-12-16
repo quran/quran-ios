@@ -3,6 +3,7 @@ import AnnotationsService
 import AppDependencies
 import FeaturesSupport
 import NoorUI
+import QuranAnnotations
 import QuranKit
 import SwiftUI
 import UIKit
@@ -30,24 +31,23 @@ public struct ReadingBookmarkMenuBuilder {
     /// bookmark that its chevron opens.
     ///
     /// - Parameters:
-    ///   - toggleLikely: Sets, moves, or removes the likely reading at `pages`. The popover closes after it.
+    ///   - toggleLikely: Sets, moves, or removes the reading the popover's button shows, as it shows it, at `pages`.
+    ///     Returns whether it took the change; the popover closes when it did.
     ///   - listShown: Called when the chevron shows the list.
     public func buildBar(
         page: Page,
         pages: [Page],
         showsList: Bool,
-        toggleLikely: @escaping @MainActor () -> Void,
+        toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
         listShown: @escaping @MainActor () -> Void
-    ) -> UIViewController {
+    ) -> ReadingBookmarkBarMenuViewController {
         let viewModel = ReadingBookmarkBarMenuViewModel(
             list: listViewModel(target: .pages(page, pages)),
-            mode: showsList ? .list : .button,
+            mode: .init(showsList: showsList),
             toggleLikely: toggleLikely,
             listShown: listShown
         )
-        let view = ReadingBookmarkBarMenuView(viewModel: viewModel)
-            .enableToastPresenter()
-        return AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        return ReadingBookmarkBarMenuViewController(viewModel: viewModel)
     }
 
     // MARK: Private

@@ -21,13 +21,6 @@ extension QuranInteractor {
         showReadingBookmarks()
     }
 
-    func onReadingBookmarksTapped() {
-        logger.info("Quran: reading bookmarks tapped in the More menu")
-        presenter?.dismissPresentedViewController { [weak self] in
-            self?.showReadingBookmarks()
-        }
-    }
-
     /// Opens the list of every reading bookmark, anchored to the reading bookmark button.
     func showReadingBookmarks() {
         guard let viewController = readingBookmarks.list(at: visiblePages) else {

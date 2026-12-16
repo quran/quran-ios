@@ -210,16 +210,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let windowOptions = MoreMenuWindowOptions(window: presenter?.readerWindow)
         state.twoPages = windowOptions.twoPages
         state.orientation = windowOptions.orientation
-        #if QURAN_SYNC
-        let model = MoreMenuModel(
-            isWordPointerActive: isWordPointerActive,
-            state: state,
-            isRegularHeight: windowOptions.isRegularHeight,
-            showsReadingBookmarks: true
-        )
-        #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)
-        #endif
         let viewController = deps.moreMenuBuilder.build(withListener: self, model: model)
         presenter?.presentMoreMenu(viewController)
     }

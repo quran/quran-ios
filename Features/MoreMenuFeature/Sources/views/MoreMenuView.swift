@@ -51,9 +51,6 @@ private struct MoreMenuRootView: View {
 
     /// Each group is one section of the menu, like the sections of a native menu.
     private enum MenuGroup: CaseIterable {
-        #if QURAN_SYNC
-        case readingBookmarks
-        #endif
         case mode
         case translations
         case wordPointer
@@ -90,19 +87,6 @@ private struct MoreMenuRootView: View {
     @ViewBuilder
     private func content(of group: MenuGroup) -> some View {
         switch group {
-        #if QURAN_SYNC
-        case .readingBookmarks:
-            if store.showsReadingBookmarks {
-                Button {
-                    store.showReadingBookmarks()
-                } label: {
-                    MoreMenuReadingBookmarks()
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(BackgroundHighlightingStyle())
-            }
-        #endif
-
         case .mode:
             MoreMenuModeSelector(mode: $store.mode)
 
@@ -165,9 +149,6 @@ private struct MoreMenuRootView: View {
 
     private func isVisible(_ group: MenuGroup) -> Bool {
         switch group {
-        #if QURAN_SYNC
-        case .readingBookmarks: store.showsReadingBookmarks
-        #endif
         case .mode: isVisible(state.mode)
         case .translations: showsTranslationsSelection || showsArabicText || showsFootnotes
         case .wordPointer: isVisible(state.wordPointer, customCondition: store.mode == .arabic)

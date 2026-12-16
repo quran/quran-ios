@@ -304,9 +304,7 @@ public final class ContentViewModel: ObservableObject {
     /// Shows `verse` the way the reader opens at a verse: on its page, scrolled to and highlighted.
     private func navigate(to verse: AyahNumber) {
         navigationHighlighter.navigate(to: verse)
-        if !visiblePages.contains(verse.page) {
-            visiblePages = [verse.page]
-        }
+        showPages(anchoredAt: verse.page)
     }
 
     private func configureInitialPage() {

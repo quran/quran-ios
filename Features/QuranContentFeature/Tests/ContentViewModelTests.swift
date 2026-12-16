@@ -267,6 +267,33 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.visiblePages, [page(6)])
     }
 
+    func testVerseReferenceOnDoublePagesShowsTheReferencedSpreadThenItsPage() {
+        let reference = page(6).firstVerse
+        let sut = makeSUT(initialPage: page(1))
+        sut.onPagingStrategyChange(.doublePage)
+
+        sut.followVerseReference(from: page(1).firstVerse, to: reference)
+
+        XCTAssertEqual(sut.visiblePages, [page(5), page(6)])
+
+        sut.onPagingStrategyChange(.singlePage)
+
+        XCTAssertEqual(sut.visiblePages, [page(6)])
+        XCTAssertEqual(service.overlays.navigationHighlight, reference)
+    }
+
+    func testVerseReferenceWithinTheSpreadKeepsItsPageOnSinglePages() {
+        let reference = page(6).firstVerse
+        let sut = makeSUT(initialPage: page(5))
+        sut.onPagingStrategyChange(.doublePage)
+
+        sut.followVerseReference(from: page(5).firstVerse, to: reference)
+        sut.onPagingStrategyChange(.singlePage)
+
+        XCTAssertEqual(sut.visiblePages, [page(6)])
+        XCTAssertEqual(service.overlays.navigationHighlight, reference)
+    }
+
     // MARK: Dim Other Ayahs
 
     func testOverlaysStartWithTheDimOtherAyahsPreference() {

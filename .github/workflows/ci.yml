@@ -20,26 +20,41 @@ jobs:
     timeout-minutes: 45
 
     steps:
+    # Full history without blobs, for the file times below.
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: 0
+        filter: blob:none
+
+    # Xcode's incremental build compares mtimes, and a fresh checkout makes every file look modified.
+    - name: Restore file times from Git
+      run: Tools/restore-git-mtimes.py
 
     - name: Setting up Xcode
       run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
+    # Pull requests only restore: caches share a 10 GB repo cap and a pull request's cache is visible
+    # only to that pull request, so saving them evicted main's. Main saves after a successful run.
+    # Only pull requests fall back to a cache built for other packages: main builds those clean, so
+    # its cache never carries stale package builds forward. actions/cache skips the empty key on main.
     - name: Restore Xcode build cache
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      id: build-cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .build/DerivedData/sync
         key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-${{ github.sha }}
         restore-keys: |
           ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
+          ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
 
     # Boot before building, so the simulator finishes its first-boot work before a test runner launches.
     # After the cache step: while the simulator booted, the cache key's hashFiles once ran past its 120 s limit.
     - name: Boot the test simulator
       run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
 
-    - name: Install xcbeautify
-      run: brew install xcbeautify
+    # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
+    - name: Install xcbeautify if missing
+      run: command -v xcbeautify >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcbeautify
 
     # The restored cache can hold an earlier run's result bundles; upload only this run's.
     - name: Remove cached test results
@@ -49,7 +64,7 @@ jobs:
       run: xcrun simctl bootstatus "$TEST_SIMULATOR"
 
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR"
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_WORKERS=2
 
     - name: Print test failures
       if: failure()
@@ -63,33 +78,65 @@ jobs:
         path: .build/DerivedData/sync/Logs/Test/*.xcresult
         if-no-files-found: ignore
 
-    - uses: codecov/codecov-action@a99c28d3f0da835de33ff2feb2e15691c7b9641f # v7.0.0
+    # Keeps this run's logs and result bundles out of the saved cache.
+    - name: Remove logs before saving the build cache
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: rm -rf .build/DerivedData/sync/Logs
+
+    - name: Save Xcode build cache
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        token: ${{ secrets.CODECOV_TOKEN }}
+        path: .build/DerivedData/sync
+        key: ${{ steps.build-cache.outputs.cache-primary-key }}
 
   ExampleAppSync:
     runs-on: xcode-27
     timeout-minutes: 30
 
     steps:
+      # Full history without blobs, for the file times below.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      # Xcode's incremental build compares mtimes, and a fresh checkout makes every file look modified.
+      - name: Restore file times from Git
+        run: Tools/restore-git-mtimes.py
 
       - name: Setting up Xcode
         run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
+      # As in PackageSync, pull requests only restore, and only they fall back to other packages' caches.
       - name: Restore Xcode build cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: build-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/DerivedData/sync
           key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-
+            ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
 
-      - name: Install xcbeautify
-        run: brew install xcbeautify
-      
+      # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
+      - name: Install xcbeautify if missing
+        run: command -v xcbeautify >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcbeautify
+
       - name: Build
         run: make build-example-sync
+
+      # Keeps this run's logs out of the saved cache.
+      - name: Remove logs before saving the build cache
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: rm -rf .build/DerivedData/sync/Logs
+
+      - name: Save Xcode build cache
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build/DerivedData/sync
+          key: ${{ steps.build-cache.outputs.cache-primary-key }}
 
   SwiftFormat:
     runs-on: xcode-27

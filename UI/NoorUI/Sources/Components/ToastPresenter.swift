@@ -118,6 +118,8 @@ public class ToastPresenter {
             // VoiceOver doesn't read the focused toast's new text by itself; focusing the toast again reads it.
             toastView.layoutIfNeeded()
             UIAccessibility.post(notification: .layoutChanged, argument: toastView)
+        } else {
+            announce(toast, contentID: contentID)
         }
     }
 
@@ -166,6 +168,28 @@ public class ToastPresenter {
         currentContainerVC = containerVC
         currentToastVC = toastVC
         observeHoldEnds()
+        announce(toast, contentID: contentID)
+    }
+
+    /// Reads the toast to VoiceOver, which doesn't read a toast that shows away from its focus.
+    private func announce(_ toast: Toast, contentID: UUID) {
+        guard UIAccessibility.isVoiceOverRunning else { return }
+        // Waits out the focus move of a screen change that often comes with a toast, like a menu closing, which
+        // would cut the announcement off. A toast replaced in the meantime is announced only as the latest.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            // Skips a toast that's leaving, or that VoiceOver's focus already reads.
+            guard let self, presentationState.canReplace, presentationState.contentID == contentID,
+                  timer?.isHeld(by: .voiceOverFocus) != true
+            else {
+                return
+            }
+            // Interrupts what VoiceOver is saying, including the announcement of a toast this one replaced.
+            let announcement = NSAttributedString(
+                string: toast.voiceOverAnnouncement,
+                attributes: [.accessibilitySpeechQueueAnnouncement: false]
+            )
+            UIAccessibility.post(notification: .announcement, argument: announcement)
+        }
     }
 
     /// Ends the holds whose end the toast won't hear of: VoiceOver's focus when VoiceOver turns off, like with

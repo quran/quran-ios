@@ -9,6 +9,8 @@
 "button.undo" = "Hoàn tác";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Đang tải…";
+/* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
+"accessibility.toast.action" = "Nút %@";
 /* Separates the items of a short list whose items never contain commas, such as "Juz' 1, ¼ Hizb 1". Lists whose items can contain commas use "list.separator". */
 "list.separator.comma" = ", ";
 "error.dialog.title" = "Lỗi";

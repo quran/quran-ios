@@ -89,6 +89,8 @@ public class ToastPresenter {
     /// Keyed by presentation and content rather than `Toast.id`, so a stale timeout or action can't dismiss
     /// a toast shown again or the toast that replaced it.
     private var presentationState = ToastPresentationState()
+    /// Ends the holds on the showing toast whose end it won't hear of, while it shows.
+    private var holdEndObservers: [NSObjectProtocol] = []
 
     private func showToast(_ toast: Toast, in target: ToastTarget) {
         DispatchQueue.main.async {
@@ -166,6 +168,34 @@ public class ToastPresenter {
         currentToastWindow = toastWindow
         currentContainerVC = containerVC
         currentToastVC = toastVC
+        observeHoldEnds()
+    }
+
+    /// Ends the holds whose end the toast won't hear of: VoiceOver's focus when VoiceOver turns off, like with
+    /// the accessibility shortcut, and a finger on it when the app resigns active, like when the device locks.
+    private func observeHoldEnds() {
+        stopObservingHoldEnds()
+        let center = NotificationCenter.default
+        holdEndObservers = [
+            center.addObserver(forName: UIAccessibility.voiceOverStatusDidChangeNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard !UIAccessibility.isVoiceOverRunning else { return }
+                    self?.timer?.setHeld(false, by: .voiceOverFocus)
+                }
+            },
+            center.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.currentToastWindow?.endTouches()
+                }
+            },
+        ]
+    }
+
+    private func stopObservingHoldEnds() {
+        for observer in holdEndObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        holdEndObservers = []
     }
 
     private func placement(for toast: Toast, from target: ToastTarget) -> (UIWindow) -> CGFloat {
@@ -197,6 +227,7 @@ public class ToastPresenter {
         currentToastWindow?.isHidden = true
         currentToastWindow = nil
         screenFollower.stop()
+        stopObservingHoldEnds()
         currentContainerVC = nil
         currentToastVC = nil
         timer?.cancel()

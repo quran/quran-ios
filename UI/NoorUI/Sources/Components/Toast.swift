@@ -402,7 +402,8 @@ final class ToastWindow: UIWindow {
 
     // MARK: Internal
 
-    /// Tells whether a finger is on the toast, as the first one lands and the last one lifts.
+    /// Tells whether a finger is on the toast, or the clear margins beside it, as the first one lands and
+    /// the last one lifts, or `endTouches()` ends them.
     var touchChange: ((Bool) -> Void)?
 
     // Allow touches to pass through except for the ToastView
@@ -414,8 +415,9 @@ final class ToastWindow: UIWindow {
         return hitView
     }
 
-    /// Watches the touches the window delivers, which all land on the toast, without taking part in
-    /// its gestures or its action's.
+    /// Watches the touches the window delivers, without taking part in the toast's gestures or its action's.
+    /// They land on the toast's hosting view, which spans the window's width: on the toast or the clear
+    /// horizontal margins beside it.
     override func sendEvent(_ event: UIEvent) {
         super.sendEvent(event)
         guard event.type == .touches else {
@@ -428,6 +430,16 @@ final class ToastWindow: UIWindow {
         }
         self.isTouching = isTouching
         touchChange?(isTouching)
+    }
+
+    /// Ends the touches on the toast whose lift the window won't deliver, like a finger on it as the app
+    /// resigns active.
+    func endTouches() {
+        guard isTouching else {
+            return
+        }
+        isTouching = false
+        touchChange?(false)
     }
 
     // MARK: Private

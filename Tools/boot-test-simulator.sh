@@ -1,15 +1,22 @@
 #!/bin/bash
-# Usage: boot-test-simulator.sh <device-name>
+# Usage: boot-test-simulator.sh [--no-boot] <device-name>
 #
-# Starts booting the <device-name> simulator of the newest iOS runtime, the one the Makefile's
-# `name=<device-name>,OS=latest` destination picks, and prints its UDID without waiting for the boot.
+# Finds the <device-name> simulator of the newest iOS runtime, the one the Makefile's
+# `name=<device-name>,OS=latest` destination picks, and prints its UDID. Without --no-boot it also starts
+# booting it, without waiting for the boot.
 #
-# CI boots it after building and waits for the boot before testing: a simulator's first boot keeps a
-# small runner's CPUs busy for minutes, which seemed to starve a build running meanwhile, and a test
-# runner launched during it can hang before it connects to xcodebuild.
+# CI looks the simulator up with --no-boot, to warm it for the snapshot cache or to lay that snapshot over
+# its data before its first boot. The tests boot it after building and wait for the boot: a simulator's
+# first boot keeps a small runner's CPUs busy for minutes, which seemed to starve a build running
+# meanwhile, and a test runner launched during it can hang before it connects to xcodebuild.
 set -euo pipefail
 
-name=${1:?usage: $0 <device-name>}
+boot=true
+if [[ ${1:-} == --no-boot ]]; then
+    boot=false
+    shift
+fi
+name=${1:?usage: $0 [--no-boot] <device-name>}
 udid=$(xcrun simctl list devices available -j | jq -r --arg name "$name" '
     .devices
     | to_entries
@@ -27,6 +34,8 @@ if [[ -z $udid ]]; then
     exit 1
 fi
 
-# Booting an already booted simulator fails, which is fine here.
-xcrun simctl boot "$udid" >&2 || true
+if $boot; then
+    # Booting an already booted simulator fails, which is fine here.
+    xcrun simctl boot "$udid" >&2 || true
+fi
 echo "$udid"

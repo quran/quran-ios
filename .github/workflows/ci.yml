@@ -17,8 +17,9 @@ jobs:
   # CI checks only the sync build of the packages and the Example app; the no-sync builds aren't checked here.
   PackageSync:
     runs-on: xcode-27
-    # Covers setup, both make calls' TEST_TIMEOUTs, the simulator boot and saving the cache.
-    timeout-minutes: 70
+    # Covers setup, restoring and laying the warm simulator snapshot, both make calls' TEST_TIMEOUTs, the
+    # simulator boot and saving the cache.
+    timeout-minutes: 75
 
     steps:
     # Full history without blobs, for the file times below.
@@ -54,6 +55,28 @@ jobs:
           ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
           ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
 
+    # Finds the image's never-booted iPhone 17e without booting it, so the warm snapshot can go over its data
+    # before its first boot.
+    - name: Find the test simulator
+      run: |
+        udid=$(Tools/boot-test-simulator.sh --no-boot 'iPhone 17e')
+        echo "TEST_SIMULATOR=$udid" >> "$GITHUB_ENV"
+
+    # The WarmSimulator job's snapshot of a settled simulator, explained there. Restored before the build so
+    # the steps after the build only unpack it.
+    - name: Compute the warm simulator key
+      id: warm-simulator-key
+      run: |
+        key=$(Tools/warm-simulator-key.sh "$TEST_SIMULATOR")
+        echo "key=$key" >> "$GITHUB_OUTPUT"
+
+    - name: Restore the warm simulator snapshot
+      id: warm-simulator
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/warm-simulator.tar.zst
+        key: ${{ steps.warm-simulator-key.outputs.key }}
+
     # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
     - name: Install xcbeautify if missing
       run: command -v xcbeautify >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcbeautify
@@ -62,7 +85,7 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
-    # Builds for an iPhone 17e simulator, the device the boot step below picks on our image; building doesn't
+    # Builds for an iPhone 17e simulator, the device the find step above picks on our image; building doesn't
     # need it booted. NSUnbufferedIO makes xcodebuild flush each line, so the build log's timestamps show when
     # each line was written.
     - name: Build for testing
@@ -88,11 +111,27 @@ jobs:
         retention-days: 7
         if-no-files-found: ignore
 
+    # On a hit the test simulator boots from settled data instead of setting itself up; without a snapshot it
+    # boots cold as before. A failed overlay puts the simulator's own data back, so it boots cold too.
+    - name: Lay the warm snapshot over the test simulator
+      if: steps.warm-simulator.outputs.cache-hit == 'true'
+      continue-on-error: true
+      run: |
+        status=0
+        { command -v zstd >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install zstd; } &&
+          Tools/overlay-warm-simulator.sh "$RUNNER_TEMP/warm-simulator.tar.zst" "$TEST_SIMULATOR" || status=$?
+        rm -f "$RUNNER_TEMP/warm-simulator.tar.zst"
+        if ((status)); then
+          echo "::warning::Couldn't lay the warm snapshot over the test simulator; it boots cold"
+          exit "$status"
+        fi
+
     # Boot only after building: a simulator's first boot keeps the small runner's CPUs busy for minutes, and
     # booting it during the build seemed to starve the build. The tests wait for the boot to finish, because
-    # a test runner launched during that work can hang.
+    # a test runner launched during that work can hang. If the warm snapshot removes that first-boot work, the
+    # boot could move back before the build to overlap it; the CPU samples will tell.
     - name: Boot the test simulator
-      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
+      run: xcrun simctl boot "$TEST_SIMULATOR"
 
     - name: Wait for the test simulator
       timeout-minutes: 10
@@ -148,6 +187,62 @@ jobs:
       with:
         path: .build/DerivedData/sync
         key: ${{ steps.build-cache.outputs.cache-primary-key }}
+
+  # A simulator's first boot sets it up for many minutes. On PackageSync's 3-vCPU runner it pushed the load
+  # average from ~17 to 300-690 for the whole ~17-minute test step (wallpaper and widget extensions, assetsd,
+  # Siri and Health daemons), so the tests took 2-3x longer and a CPU-heavy one ran out of time. This job
+  # boots the image's own never-booted test simulator, which has the same UDID on every runner of the image,
+  # waits until it settles, and caches its data folder (~2 GB, 1.1 GB compressed). PackageSync lays it over
+  # the same simulator before its first boot. It has to be the same simulator: the data's files and symlinks
+  # hold the device's host path.
+  # Like the build caches, only main saves the snapshot, so pull requests reuse main's instead of evicting
+  # caches under the repository's 10 GB cap; other pull requests skip the warm-up they couldn't save. The
+  # key carries the macOS, Xcode and runtime builds, the device type and the UDID, because a snapshot fits
+  # only the simulator software and device that wrote it, so an image that changes any of them warms a new
+  # one. This job runs beside PackageSync, so PackageSync boots cold until main's first run with a new key
+  # has saved the snapshot.
+  WarmSimulator:
+    runs-on: xcode-27
+    # Covers setup, the warm step, and saving the snapshot.
+    timeout-minutes: 50
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setting up Xcode
+        run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
+
+      # The same lookup and key as PackageSync's, so both jobs agree on the snapshot.
+      - name: Compute the warm simulator key
+        id: warm-simulator-key
+        run: |
+          udid=$(Tools/boot-test-simulator.sh --no-boot 'iPhone 17e')
+          key=$(Tools/warm-simulator-key.sh "$udid")
+          echo "TEST_SIMULATOR=$udid" >> "$GITHUB_ENV"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Look up the warm simulator snapshot
+        id: warm-simulator
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/warm-simulator.tar.zst
+          key: ${{ steps.warm-simulator-key.outputs.key }}
+          lookup-only: true
+
+      # The warm script allows the boot 10 minutes and the settling 25, and archiving takes a minute or two.
+      - name: Warm the test simulator and snapshot its data
+        if: steps.warm-simulator.outputs.cache-hit != 'true' && success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        timeout-minutes: 42
+        run: |
+          command -v zstd >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install zstd
+          Tools/warm-simulator.sh "$TEST_SIMULATOR" "$RUNNER_TEMP/warm-simulator.tar.zst"
+
+      - name: Save the warm simulator snapshot
+        if: steps.warm-simulator.outputs.cache-hit != 'true' && success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/warm-simulator.tar.zst
+          key: ${{ steps.warm-simulator-key.outputs.key }}
 
   ExampleAppSync:
     runs-on: xcode-27

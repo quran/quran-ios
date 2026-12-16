@@ -119,6 +119,12 @@ class LokaliseTests(unittest.TestCase):
         self.assertEqual((keys, conflicts), (["k::held"], []))
         self.assertEqual(lokalise.upload_entries(table, keys, repo, lokalise_values), {"k": entry("H2", "W-reviewed")})
 
+    def test_push_without_a_base_stops_when_translations_differ(self):
+        with self.assertRaises(SystemExit):
+            lokalise.require_base(None, ["fa/Localizable.strings: held"])
+        lokalise.require_base(None, [])
+        lokalise.require_base("abc123", ["fa/Localizable.strings: held"])
+
     def test_keys_to_delete_spares_other_files_and_kept_plural_variables(self):
         def key(name, filename):
             return {"key_name": {"ios": name}, "filenames": {"ios": filename}}

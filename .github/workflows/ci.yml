@@ -64,7 +64,7 @@ jobs:
       run: xcrun simctl bootstatus "$TEST_SIMULATOR"
 
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_WORKERS=2
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR"
 
     - name: Print test failures
       if: failure()

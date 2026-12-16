@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+import contextlib
+import io
+import os
+import tempfile
 import unittest
 
 import lokalise
@@ -119,6 +123,16 @@ class LokaliseTests(unittest.TestCase):
         self.assertEqual((keys, conflicts), (["k::held"], []))
         self.assertEqual(lokalise.upload_entries(table, keys, repo, lokalise_values), {"k": entry("H2", "W-reviewed")})
 
+    def test_warn_keeps_warnings_for_the_workflow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "warnings.txt")
+            with mock_environment(LOKALISE_WARNINGS=path), contextlib.redirect_stdout(io.StringIO()) as output:
+                lokalise.warn("fa: held")
+                lokalise.warn("ku: title")
+            self.assertEqual(output.getvalue(), "::warning::fa: held\n::warning::ku: title\n")
+            with open(path, encoding="utf-8") as file:
+                self.assertEqual(file.read(), "fa: held\nku: title\n")
+
     def test_push_without_a_base_stops_when_translations_differ(self):
         with self.assertRaises(SystemExit):
             lokalise.require_base(None, ["fa/Localizable.strings: held"])
@@ -146,6 +160,20 @@ class LokaliseTests(unittest.TestCase):
             [k["key_name"]["ios"] for k in lokalise.keys_to_delete(keys, expected)],
             ["dropped", "count::gone"],
         )
+
+
+@contextlib.contextmanager
+def mock_environment(**values):
+    saved = {key: os.environ.get(key) for key in values}
+    os.environ.update(values)
+    try:
+        yield
+    finally:
+        for key, value in saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 
 if __name__ == "__main__":

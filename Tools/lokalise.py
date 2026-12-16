@@ -240,6 +240,14 @@ def keys_to_delete(keys, expected):
 # MARK: - Commands
 
 
+def warn(message):
+    """A GitHub Actions warning, also kept in the LOKALISE_WARNINGS file so the workflow can fail on it."""
+    print(f"::warning::{message}")
+    if os.environ.get("LOKALISE_WARNINGS"):
+        with open(os.environ["LOKALISE_WARNINGS"], "a", encoding="utf-8") as file:
+            file.write(message + "\n")
+
+
 def git(*arguments):
     return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -277,9 +285,9 @@ def push(since, max_deletions, force):
         upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
     for language, table, repo, keys, conflicts in plans:
         for key in sorted(conflicts):
-            print(f"::warning::{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
+            warn(f"{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
         for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
-            print(f'::warning::{language}/{table}: {key} has a plural without "other", which iOS falls back to')
+            warn(f'{language}/{table}: {key} has a plural without "other", which iOS falls back to')
         if keys:
             entries = upload_entries(table, keys, repo, lokalise[language, table][1])
             upload(language, table, serialize(table, entries), replace_modified=True)
@@ -334,7 +342,7 @@ def pull():
             before, after = set(parse(table, current.encode())), set(parse(table, text.encode()))
             for change, keys in (("drops", before - after), ("adds", after - before)):
                 if keys:
-                    print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
+                    warn(f"{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
             path.write_text(text, encoding="utf-8")
             changed += 1
     print(f"Updated {changed} translation files from Lokalise; English stays the repo's.")

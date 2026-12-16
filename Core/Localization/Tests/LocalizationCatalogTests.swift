@@ -73,6 +73,24 @@ final class LocalizationCatalogTests: XCTestCase {
         }
     }
 
+    func testLocalizableStringsdictPluralsHaveEveryVariableAndOtherForm() throws {
+        // iOS falls back to "other" for a count whose form is missing, so without it some counts show the wrong text.
+        let variableExpression = try NSRegularExpression(pattern: #"%(?:\d+\$)?#@(\w+)@"#)
+        for localization in supportedLocalizations {
+            for (key, value) in try stringsdict(for: localization) {
+                let entry = try XCTUnwrap(value as? [String: Any], "\(localization) \(key)")
+                let format = try XCTUnwrap(entry["NSStringLocalizedFormatKey"] as? String, "\(localization) \(key)")
+                let variables = variableExpression.matches(in: format, range: NSRange(format.startIndex..., in: format))
+                    .compactMap { Range($0.range(at: 1), in: format).map { String(format[$0]) } }
+                XCTAssertFalse(variables.isEmpty, "\(localization) \(key) names no plural variable: \(format)")
+                for variable in variables {
+                    let rules = try XCTUnwrap(entry[variable] as? [String: String], "\(localization) \(key) lacks \(variable)")
+                    XCTAssertFalse(rules["other", default: ""].isEmpty, "\(localization) \(key) \(variable) has no other form")
+                }
+            }
+        }
+    }
+
     func testReferenceFormatsUseEachLocalizationsComma() throws {
         let commas = [
             "ar": "، ",

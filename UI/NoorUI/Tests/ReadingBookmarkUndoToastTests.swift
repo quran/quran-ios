@@ -39,7 +39,7 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         XCTAssertTrue(saved.replaces(removed))
     }
 
-    func test_otherToasts_waitBehindAReadingBookmarkToast() {
+    func test_otherToastsAndReadingBookmarkToasts_doNotReplaceEachOther() {
         let saved = ReadingBookmarkUndoToast.saved(bookmark(slot: .red), name: nil, showsExplanation: false) {}
 
         XCTAssertFalse(Toast("Collection created").replaces(saved))

@@ -29,8 +29,8 @@ public class ToastPresenter {
         // Runs after the `showToast` calls before it have queued their toasts.
         DispatchQueue.main.async {
             self.queue.removeWaiting(id: id)
-            guard self.queue.showing?.toast.id == id, let presentationID = self.currentToastID else { return }
-            self.dismissToast(id: presentationID)
+            guard self.queue.showing?.toast.id == id, let contentID = self.presentationState.contentID else { return }
+            self.performDismissal(.content(contentID))
         }
     }
 
@@ -87,10 +87,10 @@ public class ToastPresenter {
     private var isVoiceOverFocused = false
     private var isPlacementUpdateScheduled = false
     private let screenFollower = ToastScreenFollower()
-    /// Identifies the showing presentation rather than its `Toast.id`, so a toast shown again
-    /// can't be dismissed by its earlier presentation's timeout.
-    private var currentToastID: UUID?
-    private var dismissingToastID: UUID?
+    /// Identifies the showing presentation and its content rather than their `Toast.id`, so a toast shown again
+    /// can't be dismissed by its earlier presentation's timeout, nor a toast that replaced another by a dismissal
+    /// asked for the replaced one.
+    private var presentationState = ToastPresentationState()
 
     private func showToast(_ toast: Toast, in target: ToastTarget) {
         DispatchQueue.main.async {
@@ -106,20 +106,18 @@ public class ToastPresenter {
     /// Whether a toast for `target` can take over the showing toast in place: it's on screen, not leaving,
     /// and in `target`'s window scene.
     private func canReplaceShowingToast(in target: ToastTarget) -> Bool {
-        guard let currentToastID, dismissingToastID != currentToastID else {
-            return false
-        }
-        return queue.showing?.target.windowScene === target.windowScene
+        presentationState.canReplace && queue.showing?.target.windowScene === target.windowScene
     }
 
     /// Swaps `toast` in for the showing toast, which the queue already replaced, and restarts the timeout.
-    /// The replaced toast's `onUserDismiss` won't run, since dismissing reads the queue's showing toast.
+    /// The replaced toast's `onUserDismiss` won't run, since dismissing reads the queue's showing toast, and
+    /// the dismissals asked for it but not yet run, like its timeout or its action's, won't dismiss `toast`.
     private func replaceShowingToast(with toast: Toast, in target: ToastTarget) {
-        guard let toastID = currentToastID else { return }
-        currentToastVC?.replaceToast(with: toast)
+        guard let contentID = presentationState.replaceContent() else { return }
+        currentToastVC?.replaceToast(with: toast, dismiss: { [weak self] in self?.dismissToast(.content(contentID)) })
         currentContainerVC?.placement = placement(for: toast, from: target)
         currentContainerVC?.updatePlacement()
-        scheduleDismissal(of: toastID, after: toast.duration)
+        scheduleDismissal(of: contentID, after: toast.duration)
         if isVoiceOverFocused, let toastView = currentToastVC?.view {
             // VoiceOver doesn't read the focused toast's new text by itself; focusing the toast again reads it.
             toastView.layoutIfNeeded()
@@ -133,16 +131,15 @@ public class ToastPresenter {
     }
 
     private func present(toast: Toast, in target: ToastTarget) {
-        let toastID = UUID()
-        currentToastID = toastID
+        let (toastID, contentID) = presentationState.present()
         isVoiceOverFocused = false
 
         let toastVC = ToastHostingController(
             toast: toast,
-            dismiss: { [weak self] in self?.dismissToast(id: toastID) },
-            userDismiss: { [weak self] in self?.dismissToast(id: toastID, byUser: true) },
+            dismiss: { [weak self] in self?.dismissToast(.content(contentID)) },
+            userDismiss: { [weak self] in self?.dismissToast(.presentation(toastID), byUser: true) },
             voiceOverFocusChange: { [weak self] isFocused in
-                guard self?.currentToastID == toastID else { return }
+                guard self?.presentationState.presentationID == toastID else { return }
                 self?.isVoiceOverFocused = isFocused
             }
         )
@@ -151,7 +148,7 @@ public class ToastPresenter {
             toastViewController: toastVC,
             bottomOffset: toast.bottomOffset,
             placement: placement(for: toast, from: target),
-            userDismiss: { [weak self] in self?.dismissToast(id: toastID, byUser: true) }
+            userDismiss: { [weak self] in self?.dismissToast(.presentation(toastID), byUser: true) }
         )
 
         containerVC.dismissCompletion = { [weak self] in
@@ -166,13 +163,13 @@ public class ToastPresenter {
         currentContainerVC = containerVC
         currentToastVC = toastVC
 
-        scheduleDismissal(of: toastID, after: toast.duration)
+        scheduleDismissal(of: contentID, after: toast.duration)
     }
 
-    private func scheduleDismissal(of toastID: UUID, after duration: TimeInterval) {
+    private func scheduleDismissal(of contentID: UUID, after duration: TimeInterval) {
         dismissTimer?.cancel()
         let timer = DispatchWorkItem { [weak self] in
-            self?.dismissToast(id: toastID)
+            self?.dismissToast(.content(contentID))
         }
         dismissTimer = timer
         DispatchQueue.main.asyncAfter(deadline: .now() + duration, execute: timer)
@@ -204,7 +201,7 @@ public class ToastPresenter {
     }
 
     private func toastDidDismiss(id: UUID) {
-        guard currentToastID == id else { return }
+        guard presentationState.didDismiss(presentationID: id) else { return }
         currentToastWindow?.isHidden = true
         currentToastWindow = nil
         screenFollower.stop()
@@ -213,21 +210,23 @@ public class ToastPresenter {
         dismissTimer?.cancel()
         dismissTimer = nil
         isVoiceOverFocused = false
-        currentToastID = nil
         queue.removeShowing()
         displayNextToast()
     }
 
     /// Dismisses the toast once, however many of its swipe, VoiceOver dismiss, action and timeout ask to.
-    private func dismissToast(id: UUID, byUser: Bool = false) {
+    private func dismissToast(_ dismissal: ToastPresentationState.Dismissal, byUser: Bool = false) {
         DispatchQueue.main.async {
-            guard self.currentToastID == id, self.dismissingToastID != id else { return }
-            self.dismissingToastID = id
-            if byUser {
-                self.queue.showing?.toast.onUserDismiss?()
-            }
-            self.currentContainerVC?.dismissToast()
+            self.performDismissal(dismissal, byUser: byUser)
         }
+    }
+
+    private func performDismissal(_ dismissal: ToastPresentationState.Dismissal, byUser: Bool = false) {
+        guard presentationState.startDismissal(dismissal) else { return }
+        if byUser {
+            queue.showing?.toast.onUserDismiss?()
+        }
+        currentContainerVC?.dismissToast()
     }
 }
 

@@ -138,13 +138,17 @@ final class ToastHostingController: UIHostingController<ToastView> {
     // MARK: Internal
 
     /// Shows `toast` in place of the showing one, without animating it out and in.
-    func replaceToast(with toast: Toast) {
+    ///
+    /// - Parameter dismiss: Dismisses `toast` once its action runs, unless another toast replaced it by then.
+    func replaceToast(with toast: Toast, dismiss: @escaping () -> Void) {
         rootView = ToastView(
             toast: toast,
-            dismiss: rootView.dismiss,
+            dismiss: dismiss,
             userDismiss: rootView.userDismiss,
             voiceOverFocusChange: rootView.voiceOverFocusChange
         )
+        // The toast is as tall as its content, which can gain or lose lines, like a subtitle.
+        view.invalidateIntrinsicContentSize()
     }
 }
 

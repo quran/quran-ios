@@ -19,7 +19,7 @@
 # NPKCompanionAgent, bulletindistributord, addressbooksyncd, appconduitd, pairedsyncd, pairedunlockd,
 # nanoappregistryd, nanomapscd, nanonewscd, nanosystemsettingsd, companionmessagesd,
 # companionfindlocallyd, eventkitsyncd, brook.brookcompaniond, security.otpaird, schooltimed). Disabling
-# them here has no effect; Tools/stop-watch-companion-jobs.sh stops them after the boot instead.
+# them here has no effect.
 #
 # A disabled job's clients get an invalid XPC connection at once. Tests that need one of these services
 # (Photos, HealthKit, EventKit, CoreSpotlight, remote push notifications (apsd), StoreKit, MobileAsset

@@ -38,17 +38,6 @@ TEST_ACTION ?= build test
 BUILD_TIMING_LOG ?=
 # Parallel test workers, each on its own clone of the destination simulator; empty runs tests serially.
 TEST_WORKERS ?=
-# Package test targets to run, separated by spaces, such as TEST_TARGETS="UtilitiesTests PreferencesTests".
-# It adds to TARGET: the run covers TARGET's tests and every target listed. With both empty, the whole test
-# plan runs.
-TEST_TARGETS ?=
-# Where the package test command writes its result bundle, which must not exist yet. Concurrent runs that
-# share a DerivedData folder need one each, so their bundles can't collide.
-RESULT_BUNDLE_PATH ?=
-# An .xctestrun file from build-for-testing, for TEST_ACTION=test-without-building: the tests run from it
-# instead of the scheme, which skips resolving packages and loading the project. It carries the test plan's
-# settings.
-XCTESTRUN ?=
 # Simulator test bundles need no signature beyond the linker's, the package has no App Intents, and the
 # OS ships the Swift libraries the bundles use, so skip signing, App Intents extraction and the Swift
 # library copy: each ran once per test bundle, and package targets relink into every bundle.
@@ -65,10 +54,7 @@ SWIFT_FORMAT_VERSION_FILE=$(abspath $(SWIFT_FORMAT_DIR))/.swiftformat-version
 
 BUILD_SCHEME=$(if $(TARGET),$(TARGET),$(PACKAGE_SCHEME))
 TEST_TARGET=$(if $(TARGET),$(if $(filter %Tests,$(TARGET)),$(TARGET),$(TARGET)Tests))
-TEST_FILTER=$(addprefix -only-testing:,$(TEST_TARGET) $(TEST_TARGETS))
-RESULT_BUNDLE_FLAGS=$(if $(RESULT_BUNDLE_PATH),-resultBundlePath "$(RESULT_BUNDLE_PATH)")
-TEST_RUN_FLAGS=$(strip $(TEST_FILTER) $(RESULT_BUNDLE_FLAGS))
-TEST_SOURCE_FLAGS=$(if $(XCTESTRUN),-xctestrun "$(XCTESTRUN)",-scheme "$(PACKAGE_SCHEME)")
+TEST_FILTER=$(if $(TEST_TARGET),-only-testing:$(TEST_TARGET))
 BUILD_TIMING_FLAGS=$(if $(BUILD_TIMING_LOG),-showBuildTimingSummary)
 # Passes each line to stdout unchanged and writes it to BUILD_TIMING_LOG after the time it arrived.
 BUILD_TIMING_FILTER=perl -MPOSIX=strftime -MTime::HiRes=time -e 'open(my $$log, ">", $$ARGV[0]) or die "$$ARGV[0]: $$!\n"; $$log->autoflush(1); STDOUT->autoflush(1); while (<STDIN>) { my $$now = time; print; printf $$log "%s.%03d %s", strftime("%H:%M:%S", localtime $$now), ($$now - int $$now) * 1000, $$_ }' "$(BUILD_TIMING_LOG)"
@@ -125,10 +111,10 @@ endef
 .PHONY: export-example-app-icon-images
 
 test-no-sync:
-	$(WITHOUT_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) $(TEST_SOURCE_FLAGS) $(TEST_RUN_FLAGS) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(WITHOUT_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 test-sync:
-	$(WITH_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) $(TEST_SOURCE_FLAGS) $(TEST_RUN_FLAGS) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(WITH_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 build-no-sync:
 	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
@@ -149,7 +135,7 @@ build-sync-local-debug: build-mobile-sync-spm
 	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
 test-sync-local-debug: build-mobile-sync-spm
-	$(WITH_LOCAL_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) $(TEST_SOURCE_FLAGS) $(TEST_RUN_FLAGS) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(WITH_LOCAL_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 build-example-no-sync:
 	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions

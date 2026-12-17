@@ -1,0 +1,155 @@
+# launchd jobs that Tools/disable-simulator-jobs.sh disables in the test simulator before its first boot.
+# One label per line; `#` starts a comment.
+#
+# Why: on a 3-vCPU runner, a fresh iOS 27.2 simulator's background services (posters, widgets, asset
+# downloads, Siri, Health, Photos and more) kept the load average at 250-480 for the whole test step and
+# made tests time out. `simctl bootstatus` returns long before that work ends. With these jobs disabled,
+# a local first boot used about 60 CPU-seconds in its first three minutes instead of about 540, and went
+# idle after 40 s instead of 90.
+#
+# Must stay enabled:
+# - com.apple.sleepd: without it SpringBoard and mobiletimerd retry its XPC service in a tight loop,
+#   which keeps the simulator at about 350% CPU for good.
+# - com.apple.nanoregistryd and com.apple.nanoregistrylaunchd: without them CoreSimulatorBridge stalls on
+#   its NanoRegistry query and `simctl bootstatus` never returns.
+# - Anything logging, crash reporting or test hosting uses: logd, diagnosticd (it forwards the simulator's
+#   logs to the host), ReportCrash, spindump, testmanagerd, cfprefsd, lsd, containermanagerd, installd.
+#
+# Left out: the Apple Watch companion jobs that CoreSimulator re-enables at every boot (companionappd,
+# NPKCompanionAgent, bulletindistributord, addressbooksyncd, appconduitd, pairedsyncd, pairedunlockd,
+# nanoappregistryd, nanomapscd, nanonewscd, nanosystemsettingsd, companionmessagesd,
+# companionfindlocallyd, eventkitsyncd, brook.brookcompaniond, security.otpaird, schooltimed). Disabling
+# them here has no effect.
+#
+# A disabled job's clients get an invalid XPC connection at once. Tests that need one of these services
+# (Photos, HealthKit, EventKit, CoreSpotlight, push, StoreKit, MobileAsset downloads) would fail fast.
+# After changing this list, boot a simulator with it and check that `simctl bootstatus` returns and that
+# no process retries a missing service in a loop (`log show` for "failed to do a bootstrap look-up").
+
+# Posters, widgets and live activities. PosterBoard and chronod launch every poster and widget extension.
+com.apple.PosterBoard
+com.apple.chronod
+com.apple.contacts.postersyncd
+com.apple.liveactivitiesd
+
+# Apple Watch companion jobs that CoreSimulator leaves alone
+com.apple.nanotimekitcompaniond
+com.apple.nanoprefsyncd
+com.apple.activitysharingd
+com.apple.activityawardsd
+com.apple.wcd
+
+# MobileAsset, Trial and model downloads, unzipped by STExtractionService in nsurlsessiond
+com.apple.mobileassetd
+com.apple.assetsubscriptiond
+com.apple.triald
+com.apple.modelcatalogd
+com.apple.modelmanagerd
+com.apple.jetpackassetd
+com.apple.managedassetsd
+com.apple.accessibility.axassetsd
+
+# Photos and media
+com.apple.assetsd
+com.apple.assetsd.nebulad
+com.apple.photoanalysisd
+com.apple.mediaanalysisd
+com.apple.medialibraryd
+com.apple.itunescloudd
+com.apple.cmfsyncagent
+
+# Health and Fitness
+com.apple.healthd
+com.apple.healthappd
+com.apple.fitcore
+com.apple.fitnesscoachingd
+com.apple.fitnessintelligenced
+
+# Screen Time and Family
+com.apple.ScreenTimeAgent
+com.apple.ScreenTimeSettingsAgent
+com.apple.FamilyControlsAgent
+com.apple.UsageTrackingAgent
+com.apple.familycircled
+com.apple.familynotification
+com.apple.dmd
+com.apple.ManagedSettingsAgent
+
+# Siri, intelligence, search and suggestions
+com.apple.assistantd
+com.apple.assistant_cdmd
+com.apple.siriactionsd
+com.apple.siriinferenced
+com.apple.siriknowledged
+com.apple.sirittsd
+com.apple.corespeechd
+com.apple.speechmaintenanced
+com.apple.intelligenceplatformd
+com.apple.intelligenceflowd
+com.apple.intelligencecontextd
+com.apple.generativeexperiencesd
+com.apple.mlhostd
+com.apple.textunderstandingd
+com.apple.spotlightknowledged
+com.apple.spotlightknowledged.updater
+com.apple.searchd
+com.apple.hybridsearchd
+com.apple.fileindexerd
+com.apple.linkd
+com.apple.biomesyncd
+com.apple.suggestd
+com.apple.parsecd
+com.apple.parsec-fbf
+com.apple.voicebankingd
+com.apple.translationd
+com.apple.tipsd
+com.apple.peopled
+
+# Built-in apps' daemons
+com.apple.remindd
+com.apple.calaccessd
+com.apple.dataaccess.dataaccessd
+com.apple.email.maild
+com.apple.icloudmailagent
+com.apple.newsd
+com.apple.homed
+com.apple.homeeventsd
+com.apple.weatherd
+com.apple.findmy.findmylocated
+com.apple.Maps.mapssyncd
+com.apple.navd
+com.apple.routined
+com.apple.WebBookmarks.webbookmarksd
+com.apple.SafariBookmarksSyncAgent
+com.apple.gamed
+com.apple.passd
+com.apple.financed
+com.apple.tvremoted
+com.apple.carkitd
+com.apple.avatarsd
+com.apple.ClipServices.clipserviced
+com.apple.sociallayerd
+com.apple.businessservicesd
+com.apple.geoanalyticsd
+
+# Store, ads, accounts and cloud
+com.apple.amsengagementd
+com.apple.ap.promotedcontentd
+com.apple.ap.adprivacyd
+com.apple.appstored
+com.apple.followupd
+com.apple.protectedcloudstorage.protectedcloudkeysyncing
+com.apple.cksharingmanagementd
+com.apple.AuthenticationServicesCore.AuthenticationServicesAgent
+
+# Push, IDS, sharing and setup
+com.apple.apsd
+com.apple.identityservicesd
+com.apple.ids_simd
+com.apple.rapportd
+com.apple.sharingd
+com.apple.eligibilityd
+com.apple.diagnosticextensionsd
+com.apple.purplebuddy.budd
+com.apple.revisiond
+com.apple.replicatord

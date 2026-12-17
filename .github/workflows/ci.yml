@@ -34,11 +34,29 @@ jobs:
     - name: Setting up Xcode
       run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
+    # TEMP: the CPU samples showed the host's Spotlight (mds_stores, mdworker_shared) near the top.
+    - name: Turn off Spotlight indexing
+      run: sudo mdutil -a -i off || true
+
     # TEMP: samples the load average and the busiest processes every 15 s for the rest of the job, to find
-    # what keeps the runner busy after the simulator boots.
+    # what keeps the runner busy after the simulator boots. Each process line is its CPU %, its executable's
+    # name and [sim] for a simulator's process: its command line names a simulator runtime or device, or its
+    # executable is in the iPhoneSimulator platform, like xctest. Host compilers only pass that SDK's path.
     - name: Start CPU sampler
       run: |
-        nohup bash -c 'while true; do echo "=== $(date +%T) load $(sysctl -n vm.loadavg)"; ps -Aco pcpu,rss,comm -r | sed -n 2,9p; sleep 15; done' > "$RUNNER_TEMP/cpu.log" 2>&1 &
+        cat > "$RUNNER_TEMP/cpu-sampler.sh" <<'EOF'
+        while true; do
+          echo "=== $(date +%T) load $(sysctl -n vm.loadavg)"
+          ps -Axwwo pcpu=,command= -r | head -8 | awk '{
+            pcpu = $1; cmd = $0; sub(/^ *[0-9.]+ +/, "", cmd)
+            exe = cmd; sub(/ [-\/].*$/, "", exe); n = split(exe, parts, "/")
+            sim = (cmd ~ /CoreSimulator\/(Profiles\/Runtimes|Devices)\// || exe ~ /iPhoneSimulator\.platform\//) ? " [sim]" : ""
+            print pcpu, parts[n] sim
+          }'
+          sleep 15
+        done
+        EOF
+        nohup bash "$RUNNER_TEMP/cpu-sampler.sh" > "$RUNNER_TEMP/cpu.log" 2>&1 &
 
     # Pull requests only restore: caches share a 10 GB repo cap and a pull request's cache is visible
     # only to that pull request, so saving them evicted main's. Main saves after a successful run.
@@ -90,9 +108,11 @@ jobs:
 
     # Boot only after building: a simulator's first boot keeps the small runner's CPUs busy for minutes, and
     # booting it during the build seemed to starve the build. The tests wait for the boot to finish, because
-    # a test runner launched during that work can hang.
+    # a test runner launched during that work can hang. Before the boot, the script disables the launchd jobs
+    # in Tools/simulator-disabled-jobs.txt: their services otherwise kept the load at 250-480 through the
+    # tests, long after the boot finished, and made tests time out.
     - name: Boot the test simulator
-      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh 'iPhone 17e')" >> "$GITHUB_ENV"
+      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e')" >> "$GITHUB_ENV"
 
     - name: Wait for the test simulator
       timeout-minutes: 10
@@ -111,7 +131,7 @@ jobs:
       run: |
         Tools/print-build-timing.sh "$RUNNER_TEMP/test.log"
         echo
-        awk '/^===/ { if (line) print line; line = $2 " load " $5 ":"; n = 0; next } n++ < 3 { pcpu = $1; $1 = $2 = ""; sub(/^ +/, ""); line = line "  " pcpu "% " $0 } END { print line }' "$RUNNER_TEMP/cpu.log"
+        awk '/^===/ { if (line) print line; line = $2 " load " $5 ":"; n = 0; next } n++ < 3 { pcpu = $1; $1 = ""; sub(/^ +/, ""); line = line "  " pcpu "% " $0 } END { print line }' "$RUNNER_TEMP/cpu.log"
 
     - name: Upload test and CPU logs
       if: ${{ !cancelled() }}

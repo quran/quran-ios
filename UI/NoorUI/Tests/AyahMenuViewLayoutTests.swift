@@ -125,6 +125,18 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         XCTAssertEqual(tilesSize(Array(englishTileTitles.dropLast()), at: .large).height, oneRow.height, accuracy: 0.5)
     }
 
+    /// Regression: "Translation" had 2 pt on each side of its one-row tile.
+    func test_tiles_leaveRoomBesideAOneRowLabel() {
+        guard #available(iOS 17.0, *) else { return }
+        let label = hostedSize(Text("Translation").font(.caption2).fixedSize(), width: .greatestFiniteMagnitude)
+        let tile = hostedSize(
+            AyahMenuTiles(tiles: [AyahMenuTile(title: "Translation", image: .translation, action: {})]).fixedSize(),
+            width: .greatestFiniteMagnitude
+        )
+
+        XCTAssertGreaterThanOrEqual(tile.width - label.width, 2 * 5.5)
+    }
+
     /// A label too wide for a quarter of the width moves the tiles two by two; too wide for half of it on one line,
     /// one per row, so no word breaks.
     func test_tiles_aWiderLabelMovesThemTwoByTwoThenToOneColumn() {

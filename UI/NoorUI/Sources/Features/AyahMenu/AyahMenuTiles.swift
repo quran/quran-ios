@@ -105,8 +105,9 @@ private struct AyahMenuTileButton: View {
     @ScaledMetric private var iconSize = 24.0
     @ScaledMetric private var oneRowSpacing = 4.0
     @ScaledMetric private var oneRowVerticalPadding = 10.0
-    /// Small, so the widest label fits its tile in as many languages as possible.
-    @ScaledMetric private var oneRowHorizontalPadding = 2.0
+    /// Room on each side of a one-row label, growing with the text so larger labels aren't cramped; they move to two
+    /// by two sooner instead. With the 11 pt caption, English's "Translation" fits one row at the default size.
+    @ScaledMetric private var oneRowHorizontalPadding = 5.5
     @ScaledMetric private var besideSpacing = 8.0
     @ScaledMetric private var besidePadding = 12.0
 
@@ -137,7 +138,7 @@ private struct AyahMenuTileButton: View {
             VStack(spacing: oneRowSpacing) {
                 icon
                 Text(tile.title)
-                    .font(.caption)
+                    .font(.caption2)
                     .lineLimit(1)
             }
             .padding(.horizontal, oneRowHorizontalPadding)

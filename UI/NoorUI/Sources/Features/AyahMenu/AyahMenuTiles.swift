@@ -105,15 +105,15 @@ private struct AyahMenuTileButton: View {
     @ScaledMetric private var iconSize = 24.0
     @ScaledMetric private var oneRowSpacing = 4.0
     @ScaledMetric private var oneRowVerticalPadding = 10.0
+    /// Room on each side of a one-row label, growing with the text so larger labels aren't cramped; they move to two
+    /// by two sooner instead. With the 11 pt caption, English's "Translation" fits one row at the default size.
+    @ScaledMetric private var oneRowHorizontalPadding = 5.5
     @ScaledMetric private var besideSpacing = 8.0
     @ScaledMetric private var besidePadding = 12.0
 
     /// Spacing and padding stop growing past these, so a tile keeps its width for the label.
     private static let maximumBesideSpacing = 10.0
     private static let maximumBesidePadding = 14.0
-    /// Room on each side of a one-row label. With the 11 pt caption, English's "Translation" fits one row with it. It
-    /// doesn't grow with the text, so short labels still fit one row at larger sizes.
-    private static let oneRowHorizontalPadding = 5.5
 
     private var button: some View {
         AsyncButton(action: tile.action) {
@@ -141,7 +141,7 @@ private struct AyahMenuTileButton: View {
                     .font(.caption2)
                     .lineLimit(1)
             }
-            .padding(.horizontal, Self.oneRowHorizontalPadding)
+            .padding(.horizontal, oneRowHorizontalPadding)
             .padding(.vertical, oneRowVerticalPadding)
         case .twoByTwo, .oneColumn:
             HStack(spacing: min(besideSpacing, Self.maximumBesideSpacing)) {

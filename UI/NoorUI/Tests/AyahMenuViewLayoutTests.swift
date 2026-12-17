@@ -175,12 +175,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     /// At accessibility sizes, "Translation" no longer fits half the width beside its icon, so each tile takes a row.
     func test_tiles_goOneTilePerRowForEnglishAtAccessibilityTextSizes() {
         guard #available(iOS 17.0, *) else { return }
-        let singleTile = tilesSize(["A"], at: .accessibility3)
-        let shortLabels = tilesSize(["A", "B", "C", "D"], at: .accessibility3)
         let english = tilesSize(englishTileTitles, at: .accessibility3)
         let englishWithoutShare = tilesSize(Array(englishTileTitles.dropLast()), at: .accessibility3)
 
-        XCTAssertEqual(shortLabels.height, singleTile.height, accuracy: 0.5, "Short labels still fit one row")
         XCTAssertGreaterThan(english.height, englishWithoutShare.height + 20, "Share adds a row")
         XCTAssertLessThanOrEqual(english.width, tilesWidth)
     }

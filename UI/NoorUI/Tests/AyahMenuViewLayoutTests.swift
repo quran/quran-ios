@@ -269,7 +269,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
 
     @available(iOS 17.0, *)
     private func tilesSize(_ titles: [String], at size: DynamicTypeSize) -> CGSize {
-        let tiles = titles.map { AyahMenuTile(title: $0, image: .play, action: {}) }
+        let images: [NoorSystemImage] = [.play, .repeatRange, .translation, .share]
+        precondition(titles.count <= images.count)
+        let tiles = zip(titles, images).map { AyahMenuTile(title: $0, image: $1, action: {}) }
         return hostedSize(AyahMenuTiles(tiles: tiles), at: size, width: tilesWidth)
     }
 

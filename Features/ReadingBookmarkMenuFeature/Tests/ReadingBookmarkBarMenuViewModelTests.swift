@@ -19,7 +19,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         try await super.setUp()
         try await database.reset()
         service = MobileSyncReadingBookmarkService(quranDataService: database.quranDataService)
-        clock = TestClock()
         toggles = []
         acceptsToggle = true
         listShownCount = 0
@@ -31,35 +30,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         service = nil
         try await database.reset()
         try await super.tearDown()
-    }
-
-    // MARK: Tap guard
-
-    func test_tapGuard_ignoresTapsForADoubleTapsLengthAfterThePopoverStartsPresenting() async {
-        let sut = makeSUT()
-        startTask = await startMenu(sut.list)
-        let presentedAt = clock.now
-
-        XCTAssertFalse(sut.toggleLikely())
-        sut.willPresent()
-        clock.now = presentedAt + ReadingBookmarkBarMenuTapGuard.delay - 0.01
-        XCTAssertFalse(sut.toggleLikely())
-        clock.now = presentedAt + ReadingBookmarkBarMenuTapGuard.delay
-        XCTAssertTrue(sut.toggleLikely())
-        XCTAssertEqual(toggles.count, 1)
-    }
-
-    /// Regression: the guard started at viewDidAppear, which on iOS 26 comes over a second after the popover looks open,
-    /// so the first tap on it did nothing.
-    func test_tapGuard_startsWhenThePopoverStartsAppearingNotWhenItSettles() async {
-        let sut = makeSUT()
-        startTask = await startMenu(sut.list)
-        let controller = ReadingBookmarkBarMenuViewController(viewModel: sut)
-
-        controller.beginAppearanceTransition(true, animated: true)
-        clock.now += ReadingBookmarkBarMenuTapGuard.delay
-
-        XCTAssertTrue(sut.toggleLikely())
     }
 
     // MARK: Mode
@@ -74,12 +44,9 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         XCTAssertEqual(button.viewModel.list.target, .pages(page(20), pages))
     }
 
-    func test_chevron_pastTheTapGuard_turnsThePopoverIntoTheList() async {
-        let sut = await makeLoadedSUT(waitsForTheGuard: false)
+    func test_chevron_turnsThePopoverIntoTheList() async {
+        let sut = await makeLoadedSUT()
 
-        sut.showList()
-        XCTAssertEqual(sut.mode, .button)
-        clock.now += ReadingBookmarkBarMenuTapGuard.delay
         sut.showList()
 
         XCTAssertEqual(sut.mode, .list)
@@ -99,8 +66,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     func test_button_beforeTheBookmarksLoad_isLoadingAndIgnoresTaps() {
         let sut = makeSUT()
-        sut.willPresent()
-        clock.now += 1
 
         XCTAssertEqual(sut.buttonState, .loading)
         XCTAssertFalse(sut.toggleLikely())
@@ -157,13 +122,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     // MARK: Private
 
-    private final class TestClock {
-        var now = Date(timeIntervalSinceReferenceDate: 0)
-    }
-
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
-    private var clock: TestClock!
     private var startTask: Task<Void, Never>?
     private var toggles: [(bookmark: ReadingBookmark, target: ReadingBookmarkTarget)] = []
     private var acceptsToggle = true
@@ -176,7 +136,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .pages(pages[0], pages)
         )
-        let clock = clock!
         return ReadingBookmarkBarMenuViewModel(
             list: list,
             mode: .button,
@@ -187,18 +146,13 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
                 toggles.append((bookmark, target))
                 return acceptsToggle
             },
-            listShown: { [weak self] in self?.listShownCount += 1 },
-            now: { clock.now }
+            listShown: { [weak self] in self?.listShownCount += 1 }
         )
     }
 
-    private func makeLoadedSUT(pages: [Page]? = nil, waitsForTheGuard: Bool = true) async -> ReadingBookmarkBarMenuViewModel {
+    private func makeLoadedSUT(pages: [Page]? = nil) async -> ReadingBookmarkBarMenuViewModel {
         let sut = makeSUT(pages: pages)
         startTask = await startMenu(sut.list)
-        sut.willPresent()
-        if waitsForTheGuard {
-            clock.now += ReadingBookmarkBarMenuTapGuard.delay
-        }
         return sut
     }
 

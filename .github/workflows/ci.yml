@@ -17,7 +17,8 @@ jobs:
   # CI checks only the sync build of the packages and the Example app; the no-sync builds aren't checked here.
   PackageSync:
     runs-on: xcode-27
-    # Covers setup, both make calls' TEST_TIMEOUTs, the simulator boot and saving the cache.
+    # Covers setup, the build's and the concurrent test shares' TEST_TIMEOUTs, the simulator boots and saving
+    # the cache.
     timeout-minutes: 70
 
     steps:
@@ -76,19 +77,23 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
-    # Before booting, the script disables the launchd jobs in Tools/simulator-disabled-jobs.txt: their
+    # Two simulators, so the tests run as two concurrent shares: the image's iPhone 17e and a new one like
+    # it. Xcode's parallel testing would clone the simulator instead, and a clone boots with every background
+    # job. Before booting, the script disables the launchd jobs in Tools/simulator-disabled-jobs.txt: their
     # services kept the small runner's load at 250-480 through the tests and made tests time out. That
-    # heavy first boot also starved a build running beside it; with the jobs disabled the boot is light, so
-    # it overlaps the build. The tests still wait for the boot to finish, because a test runner launched
-    # during it can hang.
-    - name: Boot the test simulator
+    # heavy first boot also starved a build running beside it; with the jobs disabled the boots are light,
+    # so they overlap the build. The tests still wait for the boots to finish, because a test runner
+    # launched during one can hang.
+    - name: Boot the test simulators
       run: |
         udid=$(Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e')
+        udid_2=$(Tools/boot-test-simulator.sh --disable-background-jobs --new 'iPhone 17e 2' 'iPhone 17e')
         echo "TEST_SIMULATOR=$udid" >> "$GITHUB_ENV"
+        echo "TEST_SIMULATOR_2=$udid_2" >> "$GITHUB_ENV"
 
     # Builds for an iPhone 17e simulator, the device the boot step above picks on our image; building doesn't
-    # need it booted. NSUnbufferedIO makes xcodebuild flush each line, so the build log's timestamps show when
-    # each line was written.
+    # need it booted, and the tests run the build on both simulators. NSUnbufferedIO makes xcodebuild flush
+    # each line, so the build log's timestamps show when each line was written.
     - name: Build for testing
       env:
         NSUnbufferedIO: "YES"
@@ -113,22 +118,30 @@ jobs:
         if-no-files-found: ignore
 
     # The limit also stops a boot that never finishes, as when a new runtime needs a disabled job.
-    - name: Wait for the test simulator
+    - name: Wait for the test simulators
       timeout-minutes: 10
-      run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
+      run: |
+        xcrun simctl bootstatus "$TEST_SIMULATOR" -b
+        xcrun simctl bootstatus "$TEST_SIMULATOR_2" -b
 
-    # TEMP: the timestamped log shows where the test step's time goes outside the test bundles.
+    # Runs half the test targets on each simulator at once, and prints each half's output after both finish.
+    # TEST_TIMEOUT applies to each half. TEMP: each half's timestamped log shows where its time goes outside
+    # the test bundles.
     - name: Run tests
       env:
         NSUnbufferedIO: "YES"
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/test.log"
+        TEST_TIMEOUT: 25
+      run: Tools/run-test-shares.sh test-sync .build/DerivedData/sync/Logs/Test "$RUNNER_TEMP" "$TEST_SIMULATOR" "$TEST_SIMULATOR_2"
 
-    # TEMP: gaps in the test log, one line per CPU sample, and both logs as an artifact.
+    # TEMP: gaps in each half's test log, one line per CPU sample, and the logs as an artifact.
     - name: Print test timing and CPU samples
       if: ${{ !cancelled() }}
       continue-on-error: true
       run: |
-        Tools/print-build-timing.sh "$RUNNER_TEMP/test.log"
+        for log in "$RUNNER_TEMP"/test-[0-9].log; do
+          echo "=== $log"
+          Tools/print-build-timing.sh "$log"
+        done
         echo
         awk '/^===/ { if (line) print line; line = $2 " load " $5 ":"; n = 0; next } n++ < 3 { pcpu = $1; $1 = ""; sub(/^ +/, ""); line = line "  " pcpu "% " $0 } END { print line }' "$RUNNER_TEMP/cpu.log"
 
@@ -139,14 +152,14 @@ jobs:
       with:
         name: PackageSync-diagnostics
         path: |
-          ${{ runner.temp }}/test.log
+          ${{ runner.temp }}/test-*.log
           ${{ runner.temp }}/cpu.log
         retention-days: 7
         if-no-files-found: ignore
 
     - name: Print test failures
       if: failure()
-      run: Tools/print-xcresult-failures.sh .build/DerivedData/sync
+      run: Tools/print-xcresult-failures.sh .build/DerivedData/sync/Logs/Test/share-0.xcresult .build/DerivedData/sync/Logs/Test/share-1.xcresult
 
     - name: Upload test results
       if: failure()

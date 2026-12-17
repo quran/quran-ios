@@ -19,4 +19,12 @@ if [[ -z $mount || ! -d $mount/Metal.xctoolchain ]]; then
     rm -f "$link"
     exit 0
 fi
-ln -sfn "$mount/Metal.xctoolchain" "$link"
+# Concurrent make runs, such as CI's test shares, call this at once. `ln -sfn` removes the link and then
+# creates it, so one call's create could find another's new link and fail; leave a correct link alone,
+# and replace a stale one in one rename (-h: don't move it into the directory the old link points to).
+target="$mount/Metal.xctoolchain"
+if [[ $(readlink "$link" || true) == "$target" ]]; then
+    exit 0
+fi
+ln -sfn "$target" "$link.$$"
+mv -fh "$link.$$" "$link"

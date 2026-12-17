@@ -36,7 +36,8 @@ extension QuranViewController {
         return popover
     }
 
-    /// Presents the popover below the ribbon, which stays uncovered and takes taps, so a second tap closes it.
+    /// Presents the popover from the ribbon. Where the ribbon stays uncovered (before iOS 26, and beside the rail),
+    /// it takes taps, so a second tap closes the popover.
     func presentReadingBookmarkPopover(
         _ popover: ReadingBookmarkBarMenuViewController,
         at pages: [Page],
@@ -47,20 +48,9 @@ extension QuranViewController {
         if rail.isActive {
             ribbon = rail.bookmarkView
             rail.presentPopover(popover, from: .bookmark, ownBarItem: readingBookmarkNavigationButton, completion: presented)
-        } else if let view = readingBookmarkNavigationButton.customView, view.window != nil {
-            ribbon = view
-            // From the bar item itself, iOS 26 grows the popover out of the bar's glass, over the ribbon. Pointing
-            // from the reader's view at the ribbon puts it below the bar on every version.
-            presentPopover(
-                popover,
-                pointingTo: self.view,
-                at: view.convert(view.bounds, to: self.view),
-                permittedArrowDirections: .up,
-                completion: presented
-            )
         } else {
-            // The ribbon isn't on screen while the item is in the bar's overflow menu.
-            ribbon = nil
+            // Nil while the item is in the bar's overflow menu.
+            ribbon = readingBookmarkNavigationButton.customView.flatMap { $0.window == nil ? nil : $0 }
             presentPopover(popover, pointingTo: readingBookmarkNavigationButton, completion: presented)
         }
         if let ribbon, presentedViewController === popover {

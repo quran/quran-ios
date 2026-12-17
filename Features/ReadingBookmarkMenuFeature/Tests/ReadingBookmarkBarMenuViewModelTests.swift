@@ -19,7 +19,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         try await super.setUp()
         try await database.reset()
         service = MobileSyncReadingBookmarkService(quranDataService: database.quranDataService)
-        clock = TestClock()
         toggles = []
         acceptsToggle = true
         listShownCount = 0
@@ -31,22 +30,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         service = nil
         try await database.reset()
         try await super.tearDown()
-    }
-
-    // MARK: Tap guard
-
-    func test_tapGuard_ignoresTapsUntilHalfASecondAfterThePopoverFinishesPresenting() async {
-        let sut = makeSUT()
-        startTask = await startMenu(sut.list)
-        clock.now += 10
-
-        XCTAssertFalse(sut.toggleLikely())
-        sut.didPresent()
-        clock.now += 0.49
-        XCTAssertFalse(sut.toggleLikely())
-        clock.now += 0.01
-        XCTAssertTrue(sut.toggleLikely())
-        XCTAssertEqual(toggles.count, 1)
     }
 
     // MARK: Mode
@@ -61,12 +44,9 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         XCTAssertEqual(button.viewModel.list.target, .pages(page(20), pages))
     }
 
-    func test_chevron_pastTheTapGuard_turnsThePopoverIntoTheList() async {
-        let sut = await makeLoadedSUT(waitsForTheGuard: false)
+    func test_chevron_turnsThePopoverIntoTheList() async {
+        let sut = await makeLoadedSUT()
 
-        sut.showList()
-        XCTAssertEqual(sut.mode, .button)
-        clock.now += ReadingBookmarkBarMenuTapGuard.delay
         sut.showList()
 
         XCTAssertEqual(sut.mode, .list)
@@ -86,8 +66,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     func test_button_beforeTheBookmarksLoad_isLoadingAndIgnoresTaps() {
         let sut = makeSUT()
-        sut.didPresent()
-        clock.now += 1
 
         XCTAssertEqual(sut.buttonState, .loading)
         XCTAssertFalse(sut.toggleLikely())
@@ -144,13 +122,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     // MARK: Private
 
-    private final class TestClock {
-        var now = Date(timeIntervalSinceReferenceDate: 0)
-    }
-
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
-    private var clock: TestClock!
     private var startTask: Task<Void, Never>?
     private var toggles: [(bookmark: ReadingBookmark, target: ReadingBookmarkTarget)] = []
     private var acceptsToggle = true
@@ -163,7 +136,6 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .pages(pages[0], pages)
         )
-        let clock = clock!
         return ReadingBookmarkBarMenuViewModel(
             list: list,
             mode: .button,
@@ -174,18 +146,13 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
                 toggles.append((bookmark, target))
                 return acceptsToggle
             },
-            listShown: { [weak self] in self?.listShownCount += 1 },
-            now: { clock.now }
+            listShown: { [weak self] in self?.listShownCount += 1 }
         )
     }
 
-    private func makeLoadedSUT(pages: [Page]? = nil, waitsForTheGuard: Bool = true) async -> ReadingBookmarkBarMenuViewModel {
+    private func makeLoadedSUT(pages: [Page]? = nil) async -> ReadingBookmarkBarMenuViewModel {
         let sut = makeSUT(pages: pages)
         startTask = await startMenu(sut.list)
-        sut.didPresent()
-        if waitsForTheGuard {
-            clock.now += ReadingBookmarkBarMenuTapGuard.delay
-        }
         return sut
     }
 

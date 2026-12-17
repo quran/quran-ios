@@ -1,7 +1,8 @@
 #!/bin/bash
 # Usage: link-metal-toolchain.sh <dir>
 #
-# Links <dir>/Metal.xctoolchain to Xcode's Metal toolchain, for builds run with EXTERNAL_TOOLCHAINS_DIR=<dir>.
+# Links <dir>/Metal.xctoolchain to Xcode's Metal toolchain, for builds run with EXTERNAL_TOOLCHAINS_DIR=<dir>,
+# and prints what it did to stderr. The Makefile uses it for package tests only.
 #
 # Xcode mounts the Metal toolchain, a downloaded component, at a path that changes on every boot, and builds
 # with it: its path goes into every link's environment and into other tasks' command lines, so after a
@@ -17,6 +18,8 @@ mkdir -p "$dir"
 mount="$(xcrun xcodebuild -showComponent metalToolchain 2>/dev/null | sed -n 's/^Toolchain Search Path: //p' || true)"
 if [[ -z $mount || ! -d $mount/Metal.xctoolchain ]]; then
     rm -f "$link"
+    echo "link-metal-toolchain: no Metal toolchain found; removed $link" >&2
     exit 0
 fi
 ln -sfn "$mount/Metal.xctoolchain" "$link"
+echo "link-metal-toolchain: linked $link to $mount/Metal.xctoolchain" >&2

@@ -62,13 +62,17 @@ BUILD_TIMING_TEE=$(if $(BUILD_TIMING_LOG),| $(BUILD_TIMING_FILTER))
 TEST_PARALLEL_FLAGS=$(if $(TEST_WORKERS),-parallel-testing-enabled YES -parallel-testing-worker-count $(TEST_WORKERS))
 WITH_TEST_TIMEOUT=perl Tools/run-with-timeout.pl $(TEST_TIMEOUT)
 # Xcode mounts the Metal toolchain at a path that changes on every boot and puts it in every link's
-# environment, so builds reach it through a link at this fixed path instead; see Tools/link-metal-toolchain.sh.
+# environment, so package tests reach it through a link at this fixed path instead and don't relink every
+# test bundle; see Tools/link-metal-toolchain.sh. Only the test-* targets use it. The build-* targets use
+# Xcode's own lookup: they link little, and the example app's device build intermittently failed with
+# "missing Metal Toolchain" while it used the link.
 STABLE_TOOLCHAINS_DIR ?= $(abspath .build/Toolchains)
-WITH_STABLE_TOOLCHAINS=Tools/link-metal-toolchain.sh "$(STABLE_TOOLCHAINS_DIR)" && env EXTERNAL_TOOLCHAINS_DIR="$(STABLE_TOOLCHAINS_DIR)"
-WITHOUT_QURAN_SYNC=set -o pipefail; $(WITH_STABLE_TOOLCHAINS) QURAN_SYNC=
-WITH_QURAN_SYNC=set -o pipefail; $(WITH_STABLE_TOOLCHAINS) QURAN_SYNC=QURAN_SYNC
+LINK_STABLE_TOOLCHAINS=Tools/link-metal-toolchain.sh "$(STABLE_TOOLCHAINS_DIR)"
+WITH_STABLE_TOOLCHAINS=env EXTERNAL_TOOLCHAINS_DIR="$(STABLE_TOOLCHAINS_DIR)"
+WITHOUT_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=
+WITH_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC
 WITH_LOCAL_MOBILE_SYNC=set -o pipefail; env MOBILE_SYNC_XCFRAMEWORK_PATH="$(MOBILE_SYNC_XCFRAMEWORK_PATH)"
-WITH_LOCAL_QURAN_SYNC=set -o pipefail; $(WITH_STABLE_TOOLCHAINS) QURAN_SYNC=QURAN_SYNC MOBILE_SYNC_SPM_PATH="$(MOBILE_SYNC_SPM_PATH)" MOBILE_SYNC_XCFRAMEWORK_PATH="$(MOBILE_SYNC_XCFRAMEWORK_PATH)"
+WITH_LOCAL_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC MOBILE_SYNC_SPM_PATH="$(MOBILE_SYNC_SPM_PATH)" MOBILE_SYNC_XCFRAMEWORK_PATH="$(MOBILE_SYNC_XCFRAMEWORK_PATH)"
 WITHOUT_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/no-sync
 WITH_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync
 WITH_LOCAL_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync-local-$(MOBILE_SYNC_CONFIGURATION)
@@ -111,10 +115,12 @@ endef
 .PHONY: export-example-app-icon-images
 
 test-no-sync:
-	$(WITHOUT_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(LINK_STABLE_TOOLCHAINS)
+	$(WITHOUT_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 test-sync:
-	$(WITH_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(LINK_STABLE_TOOLCHAINS)
+	$(WITH_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 build-no-sync:
 	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
@@ -135,7 +141,8 @@ build-sync-local-debug: build-mobile-sync-spm
 	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
 test-sync-local-debug: build-mobile-sync-spm
-	$(WITH_LOCAL_QURAN_SYNC) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(LINK_STABLE_TOOLCHAINS)
+	$(WITH_LOCAL_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
 build-example-no-sync:
 	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions

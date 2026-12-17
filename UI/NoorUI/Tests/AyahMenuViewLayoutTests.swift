@@ -47,9 +47,19 @@ final class AyahMenuViewLayoutTests: XCTestCase {
 
     func test_menuRowColors_keepFullTapAreasAtSmallTextSizes() {
         guard #available(iOS 17.0, *) else { return }
-        let size = menuRowSize(at: .xSmall, width: .greatestFiniteMagnitude, padded: false)
+        let size = menuRowSize(at: .xSmall, width: .greatestFiniteMagnitude, padded: false, ideal: true)
 
         XCTAssertEqual(size.width, 6 * 44, accuracy: 0.5)
+        XCTAssertEqual(size.height, 44, accuracy: 0.5)
+    }
+
+    func test_menuRowColors_spreadAcrossTheRowWhileTheyFitOnOneLine() {
+        guard #available(iOS 17.0, *) else { return }
+        let rowWidth = 296.0
+
+        let size = menuRowSize(at: .large, width: rowWidth, padded: false)
+
+        XCTAssertEqual(size.width, rowWidth, accuracy: 0.5)
         XCTAssertEqual(size.height, 44, accuracy: 0.5)
     }
 
@@ -256,9 +266,10 @@ final class AyahMenuViewLayoutTests: XCTestCase {
     #endif
 
     @available(iOS 17.0, *)
-    private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true) -> CGSize {
+    private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true, ideal: Bool = false) -> CGSize {
         UIHostingController(
             rootView: NoteCircles(selectedColor: .green, style: .menuRow, tapped: { _ in }, remove: {})
+                .fixedSize(horizontal: ideal, vertical: false)
                 .padding(.horizontal, padded ? 12 : 0)
                 .environment(\.locale, Locale(identifier: "en-CA"))
                 .typesettingLanguage(Locale.Language(identifier: "en"))

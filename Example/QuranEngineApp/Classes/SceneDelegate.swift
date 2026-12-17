@@ -31,7 +31,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // A link that launches the app arrives here, not in `scene(_:openURLContexts:)`.
         if let urlContext = connectionOptions.urlContexts.first {
             launchStartup?.handleIncomingUrl(urlContext: urlContext)
-        } else if let userActivity = connectionOptions.userActivities.first {
+        } else if let userActivity = connectionOptions.userActivities.first(where: { $0.activityType == NSUserActivityTypeBrowsingWeb }) {
             launchStartup?.handleUserActivity(userActivity)
         }
     }

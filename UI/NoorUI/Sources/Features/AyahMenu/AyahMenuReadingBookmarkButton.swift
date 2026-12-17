@@ -9,16 +9,32 @@ import QuranKit
 import SwiftUI
 import UIx
 
-/// The ayah menu's reading bookmark button: its main part sets, moves, or removes the likely reading, and its trailing
-/// chevron opens every reading bookmark.
-struct AyahMenuReadingBookmarkButton: View {
-    // MARK: Internal
+/// The reading bookmark button, in the ayah menu and the reader bar's popover: its main part sets, moves, or removes
+/// the likely reading, and its trailing chevron opens every reading bookmark.
+public struct AyahMenuReadingBookmarkButton: View {
+    // MARK: Lifecycle
 
-    let state: AyahMenuUI.ReadingBookmarkState
-    let toggle: AsyncAction
-    let showAll: AsyncAction
+    public init(
+        state: AyahMenuUI.ReadingBookmarkState,
+        fill: Fill = .tertiary,
+        toggle: @escaping AsyncAction,
+        showAll: @escaping AsyncAction
+    ) {
+        self.state = state
+        self.fill = fill
+        self.toggle = toggle
+        self.showAll = showAll
+    }
 
-    var body: some View {
+    // MARK: Public
+
+    public enum Fill {
+        case tertiary
+        /// For a container whose surface is the button's, like a popover holding only this button.
+        case none
+    }
+
+    public var body: some View {
         HStack(spacing: 0) {
             main
             Divider()
@@ -28,9 +44,17 @@ struct AyahMenuReadingBookmarkButton: View {
         // The divider and the trailing button take the main part's height.
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.tertiarySystemFill)
-        .clipShape(RoundedRectangle(cornerRadius: AyahMenuTileButtonStyle.cornerRadius, style: .continuous))
+        .background(fill == .tertiary ? Color.tertiarySystemFill : Color.clear)
+        // The halves' pressed highlights take these corners too.
+        .clipShapeConcentric(minimumRadius: AyahMenuTileButtonStyle.cornerRadius)
     }
+
+    // MARK: Internal
+
+    let state: AyahMenuUI.ReadingBookmarkState
+    let fill: Fill
+    let toggle: AsyncAction
+    let showAll: AsyncAction
 
     // MARK: Private
 
@@ -136,6 +160,12 @@ extension AyahMenuUI.ReadingBookmarkRow {
         return parts.joined(separator: l("list.separator.comma"))
     }
 
+    /// Which reading and where, like "Teal, at Al-Fātihah, Ayah 5", for a control whose label already says it's a
+    /// reading bookmark.
+    public var nameAndLocationAccessibilityText: String {
+        [displayName, locationText.accessibilityText].joined(separator: l("list.separator.comma"))
+    }
+
     private var locationText: MultipartText {
         switch location {
         case .here:
@@ -163,6 +193,23 @@ extension AyahMenuUI.ReadingBookmarkRow {
         showAll: {}
     )
     .padding(.horizontal, 12)
+    .frame(width: 320)
+}
+
+#Preview("No fill") {
+    AyahMenuReadingBookmarkButton(
+        state: .available(.init(
+            slot: .orange,
+            title: "Move here",
+            name: "Khatmah",
+            location: .elsewhere(.page(Quran.hafsMadani1405.pages[20])),
+            showsNewBadge: false
+        )),
+        fill: .none,
+        toggle: {},
+        showAll: {}
+    )
+    .padding(4)
     .frame(width: 320)
 }
 

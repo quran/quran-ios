@@ -7,6 +7,7 @@ import QuranAnnotations
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
     public let toast: Toast
+    public let action: ReadingBookmarkTargetAction
 }
 
 /// Sets, moves, and removes reading bookmarks from the reader. The reading changed becomes the likely one.
@@ -40,23 +41,26 @@ public struct ReadingBookmarkActions {
             let cleared = try await service.clearReadingBookmark(in: slot)
             likely.choose(slot)
             let toast = ReadingBookmarkUndoToast.removed(previous, name: naming.toastName(of: previous), undo: undo)
-            return ReadingBookmarkChange(bookmark: cleared, toast: toast)
+            return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .remove)
         }
 
         let placed = try await service.addReadingBookmark(at: target.placement, slot: slot)
         likely.choose(slot)
         let name = naming.toastName(of: placed)
         let toast: Toast
+        let action: ReadingBookmarkTargetAction
         if previous != nil {
+            action = .moveHere
             let showsExplanation = !explanationPreferences.hasExplainedMove
             explanationPreferences.hasExplainedMove = true
             toast = ReadingBookmarkUndoToast.moved(to: placed, name: name, showsExplanation: showsExplanation, undo: undo)
         } else {
+            action = .setHere
             let showsExplanation = !explanationPreferences.hasExplainedSave
             explanationPreferences.hasExplainedSave = true
             toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
         }
-        return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast)
+        return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
     // MARK: Private

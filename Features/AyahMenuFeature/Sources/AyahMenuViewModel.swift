@@ -352,22 +352,7 @@ final class AyahMenuViewModel {
             return .loading
         }
         let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
-        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch bookmark.placement {
-        case .unplaced:
-            .unplaced
-        case .ayah(let bookmarkedAyah):
-            bookmarkedAyah == ayah ? .here : .elsewhere(.ayah(bookmarkedAyah))
-        case .page(let page):
-            .elsewhere(.page(page))
-        }
-        let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
-        return .available(.init(
-            slot: likelyReadingBookmarkSlot,
-            title: action.shortTitle,
-            name: bookmark.name,
-            location: location,
-            showsNewBadge: showsNewBadge
-        ))
+        return .available(.init(bookmark, target: .ayah(ayah), showsNewBadge: showsNewBadge))
     }
 
     private func recordReadingBookmarkNewBadgeView() -> Bool {

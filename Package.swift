@@ -690,7 +690,9 @@ private func featuresTargets() -> [[Target]] {
             "QuranAnnotations",
             "QuranKit",
             "UIx",
-        ], testDependencies: mobileSyncTestSupportDependencies),
+        ], testDependencies: [
+            "AppDependenciesFake",
+        ] + mobileSyncTestSupportDependencies),
 
         target(type, name: "WhatsNewFeature", dependencies: [
             "NoorUI",

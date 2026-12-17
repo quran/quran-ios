@@ -48,6 +48,14 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
     }
 
+    /// The reading the reader bar's button acts on, or nil while the bookmarks load.
+    var likelyBookmark: ReadingBookmark? {
+        if isLoading {
+            return nil
+        }
+        return storedBookmarks.readingBookmark(in: actions.likelySlot(among: storedBookmarks))
+    }
+
     var isFirstRun: Bool {
         // Not while editing, so a slot cleared elsewhere can't hide the Done button mid-edit.
         // A named slot means the user has set these up before, so they keep the Edit button.

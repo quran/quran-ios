@@ -73,7 +73,7 @@ struct AyahMenuTileButtonStyle: ButtonStyle {
         configuration.label
             .background(configuration.isPressed ? Color.systemFill : Color.clear)
             .background(Color.tertiarySystemFill)
-            .clipShape(RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous))
+            .clipShapeConcentric(minimumRadius: Self.cornerRadius)
     }
 }
 

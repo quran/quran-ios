@@ -284,10 +284,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }
 
     #if QURAN_SYNC
-    func presentReadingBookmarkMenu(_ viewController: UIViewController) {
-        rail.presentPopover(viewController, from: .bookmark, ownBarItem: readingBookmarkNavigationButton)
-    }
-
     func showToast(_ toast: Toast) {
         ToastPresenter.shared.showToast(toast, from: view)
     }
@@ -386,6 +382,9 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         title = pages.map { $0.startSura.localizedName(withPrefix: true) }.joined(separator: l("list.separator.comma"))
         rail.updateTitle()
         updateTitle(pages)
+        #if QURAN_SYNC
+        dismissReadingBookmarkPopover(ifNotShowing: pages)
+        #endif
     }
 
     #if QURAN_SYNC
@@ -439,12 +438,17 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     #if QURAN_SYNC
-    private lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
+    /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
+    lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
         self?.interactor.onReadingBookmarkButtonTapped()
     }
+
+    /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
+    var lastReadingBookmarkPopover = ReaderReadingBookmarkPopover()
     #endif
 
-    private lazy var rail: ReaderRail = .init(
+    /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
+    lazy var rail: ReaderRail = .init(
         viewController: self,
         onMore: { [weak self] in self?.interactor.onMoreBarButtonTapped() },
         onBookmark: { [weak self] in

@@ -66,16 +66,16 @@ public enum ReadingBookmarkTargetAction: Equatable {
 
     // MARK: Public
 
-    /// The action naming the reading as `naming` says, like "Move Teal Here" or "Remove Reading Bookmark".
-    public func title(for bookmark: some ReadingBookmarkDisplayable, naming: ReadingBookmarkNaming) -> String {
-        switch naming {
-        case .likely:
-            guard let name = bookmark.name else {
-                return unnamedLikelyTitle
-            }
-            return title(name: name)
-        case .distinct:
-            return title(name: bookmark.displayName)
+    /// The action naming the reading, by its color when it has no name, like "Move Teal Here".
+    public func title(for bookmark: some ReadingBookmarkDisplayable) -> String {
+        let name = bookmark.displayName
+        return switch self {
+        case .setHere:
+            lFormat("bookmarks.reading.set-named-here", name)
+        case .moveHere:
+            lFormat("bookmarks.reading.move-named-here", name)
+        case .remove:
+            lFormat("bookmarks.reading.remove-named", name)
         }
     }
 
@@ -90,31 +90,6 @@ public enum ReadingBookmarkTargetAction: Equatable {
             l("button.remove")
         }
     }
-
-    // MARK: Private
-
-    /// Says "Reading Bookmark" rather than the color, which reads oddly when the reading is offered on its own.
-    private var unnamedLikelyTitle: String {
-        switch self {
-        case .setHere:
-            l("bookmarks.reading.likely.set-here")
-        case .moveHere:
-            l("bookmarks.reading.likely.move-here")
-        case .remove:
-            l("bookmarks.reading.likely.remove")
-        }
-    }
-
-    private func title(name: String) -> String {
-        switch self {
-        case .setHere:
-            lFormat("bookmarks.reading.set-named-here", name)
-        case .moveHere:
-            lFormat("bookmarks.reading.move-named-here", name)
-        case .remove:
-            lFormat("bookmarks.reading.remove-named", name)
-        }
-    }
 }
 
 public extension [ReadingBookmark] {
@@ -124,9 +99,9 @@ public extension [ReadingBookmark] {
     }
 }
 
-/// How an action names the reading it acts on. Its toast names the reading the same way.
+/// How the toast after an action names the reading it changed.
 public enum ReadingBookmarkNaming {
-    /// The likely reading, offered on its own: its name, or "Reading Bookmark" when it has none.
+    /// The likely reading, offered on its own: its name, or "Reading bookmark" when it has none.
     case likely
     /// A reading offered beside the others: its name, or its color when it has none.
     case distinct

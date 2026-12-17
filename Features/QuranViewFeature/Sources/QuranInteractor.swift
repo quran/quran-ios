@@ -27,6 +27,7 @@ import QuranContentFeature
 import QuranKit
 import QuranText
 import QuranTextKit
+import ReadingBookmarkMenuFeature
 import ReadingService
 import TranslationService
 import TranslationsFeature
@@ -66,7 +67,15 @@ protocol QuranPresentable: UIViewController {
     func presentMoreMenu(_ viewController: UIViewController)
     func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint)
     #if QURAN_SYNC
-    func presentReadingBookmarkMenu(_ viewController: UIViewController)
+    func presentReadingBookmarkPopover(
+        _ popover: ReadingBookmarkBarMenuViewController,
+        at pages: [Page],
+        presented: @escaping () -> Void
+    )
+    var readingBookmarkPopover: ReadingBookmarkBarMenuViewController? { get }
+    /// Returns whether it was showing, or still opening or closing.
+    @discardableResult
+    func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentBookmarkAyahs(_ viewController: UIViewController)
     func presentAyahNotes(_ viewController: UIViewController)
@@ -131,6 +140,8 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     #if QURAN_SYNC
     /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
     let readingBookmarks: ReaderReadingBookmarks
+    /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
+    var analytics: AnalyticsLibrary { deps.analytics }
     #endif
 
     // MARK: - Preferences
@@ -210,16 +221,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let windowOptions = MoreMenuWindowOptions(window: presenter?.readerWindow)
         state.twoPages = windowOptions.twoPages
         state.orientation = windowOptions.orientation
-        #if QURAN_SYNC
-        let model = MoreMenuModel(
-            isWordPointerActive: isWordPointerActive,
-            state: state,
-            isRegularHeight: windowOptions.isRegularHeight,
-            showsReadingBookmarks: true
-        )
-        #else
         let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)
-        #endif
         let viewController = deps.moreMenuBuilder.build(withListener: self, model: model)
         presenter?.presentMoreMenu(viewController)
     }

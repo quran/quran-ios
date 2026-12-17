@@ -4,7 +4,6 @@
 //
 
 import FeaturesSupport
-import Localization
 import NoorUI
 import QuranAnnotations
 
@@ -14,37 +13,34 @@ struct ReaderReadingBookmarkButton: Equatable {
 
     init(likelySlot: ReadingBookmarkSlot, bookmarks: [ReadingBookmark], target: ReadingBookmarkTarget) {
         let likely = bookmarks.readingBookmark(in: likelySlot)
-        let likelyAction = ReadingBookmarkTargetAction(likely.placement, target: target)
+        let action = ReadingBookmarkTargetAction(likely.placement, target: target)
         slot = likelySlot
         isEnabled = true
-        isHere = likelyAction == .remove
-        title = likelyAction.title(for: likely, naming: .likely)
-        accessibilityValue = likely.displayName
-        self.target = target
+        isHere = action == .remove
+        self.action = action
+        accessibilityValue = AyahMenuUI.ReadingBookmarkRow(likely, target: target).nameAndLocationAccessibilityText
     }
 
-    /// A disabled button while the bookmarks load, since a tap can't tell yet whether it moves a bookmark.
+    /// A disabled button while the bookmarks load, since its popover can't tell yet whether it moves a bookmark.
     init(loadingAt target: ReadingBookmarkTarget, likelySlot: ReadingBookmarkSlot) {
         slot = likelySlot
         isEnabled = false
         isHere = false
-        title = l("ayah.menu.reading-bookmark.title")
+        action = nil
         accessibilityValue = nil
-        self.target = target
     }
 
     // MARK: Internal
 
-    /// The likely reading, which a tap acts on.
+    /// The likely reading, which the popover acts on.
     let slot: ReadingBookmarkSlot
-    /// Whether the bookmarks have loaded, so a tap can act.
+    /// Whether the bookmarks have loaded, so the popover can act.
     let isEnabled: Bool
-    /// Whether the likely reading is on the pages on screen, so the ribbon fills and a tap removes it.
+    /// Whether the likely reading is on the pages on screen, so the ribbon fills and the popover removes it.
     let isHere: Bool
-    /// What a tap does, like "Move Teal Here", which is also the button's VoiceOver label.
-    let title: String
-    /// The likely reading's name, or its color when it has none, for VoiceOver.
+    /// What the popover's button does to the likely reading.
+    let action: ReadingBookmarkTargetAction?
+    /// Which reading and where, like "Teal, at Page 21", for VoiceOver.
     let accessibilityValue: String?
-    let target: ReadingBookmarkTarget
 }
 #endif

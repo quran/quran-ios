@@ -14,7 +14,8 @@ struct AyahMenuTile: Identifiable {
     var accessibilityValue: String?
     let action: AsyncAction
 
-    var id: String { title }
+    /// Each tile has its own image, unlike its title, which two tiles could share in some language.
+    var id: NoorSystemImage { image }
 }
 
 /// The ayah menu's top tiles: one row when the widest label fits one tile on one line; else two by two when it fits

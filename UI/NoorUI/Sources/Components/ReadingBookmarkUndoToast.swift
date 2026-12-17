@@ -17,7 +17,6 @@ public enum ReadingBookmarkUndoToast {
             message(bookmark, name: name, key: "ayah.menu.reading-bookmark.saved", namedKey: "bookmarks.reading.named.saved"),
             subtitle: showsExplanation ? .text(l("ayah.menu.reading-bookmark.saved.explanation")) : nil,
             icon: icon(bookmark, style: .filled),
-            duration: showsExplanation ? explanationDuration : Toast.defaultDuration,
             undo: undo
         )
     }
@@ -32,7 +31,6 @@ public enum ReadingBookmarkUndoToast {
             message(bookmark, name: name, key: "ayah.menu.reading-bookmark.moved-to", namedKey: "bookmarks.reading.named.moved-to"),
             subtitle: showsExplanation ? .text(l("ayah.menu.reading-bookmark.moved.explanation")) : nil,
             icon: icon(bookmark, style: .filled),
-            duration: showsExplanation ? explanationDuration : Toast.defaultDuration,
             undo: undo
         )
     }
@@ -49,22 +47,20 @@ public enum ReadingBookmarkUndoToast {
         )
     }
 
-    private static let explanationDuration: TimeInterval = 6
-
     private static func makeToast(
         _ message: MultipartText,
         subtitle: MultipartText? = nil,
         icon: Toast.Icon,
-        duration: TimeInterval = Toast.defaultDuration,
         undo: @escaping () -> Void
     ) -> Toast {
-        Toast(
+        var toast = Toast(
             message,
             subtitle: subtitle,
             icon: icon,
-            action: ToastAction(title: l("button.undo"), handler: undo),
-            duration: duration
+            action: ToastAction(title: l("button.undo"), handler: undo)
         )
+        toast.replacementGroup = .readingBookmark
+        return toast
     }
 
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {

@@ -29,6 +29,16 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         XCTAssertEqual(named.message.accessibilityText, lFormat("bookmarks.reading.named.moved-to", "Khatmah", ayah.localizedName))
     }
 
+    func test_savedMovedAndRemoved_replaceEachOther() {
+        let saved = ReadingBookmarkUndoToast.saved(bookmark(slot: .red), name: nil, showsExplanation: true) {}
+        let moved = ReadingBookmarkUndoToast.moved(to: bookmark(slot: .red), name: nil, showsExplanation: false) {}
+        let removed = ReadingBookmarkUndoToast.removed(bookmark(slot: .red), name: nil) {}
+
+        XCTAssertTrue(moved.replaces(saved))
+        XCTAssertTrue(removed.replaces(moved))
+        XCTAssertTrue(saved.replaces(removed))
+    }
+
     // MARK: Private
 
     private let ayah = Quran.hafsMadani1405.suras[1].verses[254]

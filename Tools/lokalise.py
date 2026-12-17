@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Syncs Core/Localization's Localizable tables with the Quran iOS project on Lokalise.
 
-    Tools/lokalise.py push [--since REV]  upload English and translation changes, and delete keys English dropped
-    Tools/lokalise.py pull                write Lokalise's translations into the translation files
+    Tools/lokalise.py push [--since REV] [--conflicts FILE]  upload English and translation changes, and delete keys English dropped
+    Tools/lokalise.py pull [--conflicts FILE]                write Lokalise's translations into the translation files
 
 The repo owns English: a push replaces Lokalise's English, and a pull never writes it. Translations
 merge per string and per plural variable: a push uploads a translation the repo changed since REV
 while Lokalise still has REV's value, or whose English changed too; otherwise a reviewer's edit on
 Lokalise wins. Without REV, a push only adds translations Lokalise lacks. A pull edits translation
-files entry by entry, keeping their order and comments. The Lokalise workflow pushes from main;
+files entry by entry, keeping their order and comments. FILE keeps the conflicts a push kept
+Lokalise's side of until a pull applies them, so the pull can warn that it replaces the repo's
+translation. The Lokalise workflow pushes from main;
 pushing a local checkout needs --force. Reads the API token from LOKALISE_API_TOKEN. Needs macOS for plutil.
 """
 
@@ -180,6 +182,17 @@ def entries_to_upload(base, lokalise, repo, *, new_keys=frozenset(), english_cha
     return upload, conflicts
 
 
+def unresolved(conflicts, uploaded, repo, lokalise):
+    """The conflicted keys a pull would still change: in the repo, not uploaded, and unlike Lokalise's."""
+    return sorted(key for key in conflicts if key in repo and key not in uploaded and repo[key] != lokalise.get(key))
+
+
+def replaced(keys, table, current, text, forms):
+    """The keys whose translation differs between the table texts current and text."""
+    before, after = (by_variable(table, normalized(table, parse(table, file.encode()), forms)) for file in (current, text))
+    return sorted(key for key in keys if before.get(key) != after.get(key))
+
+
 def by_variable(table, entries):
     """entries with each stringsdict entry split as Lokalise keys it: "key" and "key::variable"."""
     if entries is None or table.endswith(".strings"):
@@ -240,18 +253,45 @@ def keys_to_delete(keys, expected):
 # MARK: - Commands
 
 
+def warn(message):
+    """A GitHub Actions warning, also kept in the LOKALISE_WARNINGS file so the workflow can fail on it."""
+    print(f"::warning::{message}")
+    if os.environ.get("LOKALISE_WARNINGS"):
+        with open(os.environ["LOKALISE_WARNINGS"], "a", encoding="utf-8") as file:
+            file.write(message + "\n")
+
+
+def read_conflicts(path):
+    """The keys of each table a push kept Lokalise's translation of, from path's "language/table<TAB>key" lines."""
+    conflicts = {}
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as file:
+            for line in file.read().splitlines():
+                if "\t" in line:
+                    name, key = line.split("\t", 1)
+                    conflicts.setdefault(name, set()).add(key)
+    return conflicts
+
+
+def write_conflicts(path, conflicts):
+    with open(path, "w", encoding="utf-8") as file:
+        file.writelines(f"{name}\t{key}\n" for name, key in conflicts)
+
+
 def git(*arguments):
     return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True).returncode == 0
 
 
-def push(since, max_deletions, force):
+def push(since, max_deletions, force, conflicts_path=None):
     if os.environ.get("GITHUB_ACTIONS") != "true" and not force:
         sys.exit("The Lokalise workflow pushes main. Pass --force to push this checkout's files.")
     if since and not git("merge-base", "--is-ancestor", since, "HEAD"):
-        print(f"{since} isn't in this branch's history; only adding translations Lokalise lacks.")
+        print(f"{since} isn't in this branch's history; pushing without a base.")
         since = None
     forms = plural_forms()
     lokalise = download()
+    carried = read_conflicts(conflicts_path)
+    pending = []
     new_keys, english_changed = {}, {}
     for table in TABLES:
         # Plurals merge variable by variable, as Lokalise keys them, so an edit to one leaves the others.
@@ -259,25 +299,48 @@ def push(since, max_deletions, force):
         new_keys[table] = set(english) - set(by_variable(table, lokalise["en", table][1]))
         base = by_variable(table, normalized(table, read("en", table, since), forms["en"])) if since else None
         english_changed[table] = {key for key, value in english.items() if base is not None and base.get(key) != value}
-        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
+    # Plan every upload before making any, so a push without a base can stop before it changes anything.
+    plans = []
     for language in TRANSLATIONS:
         for table in TABLES:
             repo = read(language, table)
+            repo_values = by_variable(table, normalized(table, repo, forms[language]))
+            lokalise_values = by_variable(table, normalized(table, lokalise[language, table][1], forms[language]))
             keys, conflicts = entries_to_upload(
                 by_variable(table, normalized(table, read(language, table, since), forms[language])) if since else None,
-                by_variable(table, normalized(table, lokalise[language, table][1], forms[language])),
-                by_variable(table, normalized(table, repo, forms[language])),
+                lokalise_values,
+                repo_values,
                 new_keys=new_keys[table],
                 english_changed=english_changed[table],
             )
-            for key in sorted(conflicts):
-                print(f"::warning::{language}/{table}: kept Lokalise's translation of {key}, changed there and in the repo")
-            for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
-                print(f'::warning::{language}/{table}: {key} has a plural without "other", which iOS falls back to')
-            if keys:
-                entries = upload_entries(table, keys, repo, lokalise[language, table][1])
-                upload(language, table, serialize(table, entries), replace_modified=True)
+            # A conflict stays until the repo and Lokalise agree, so every pull that applies it says so.
+            name = f"{language}/{table}"
+            pending += [(name, key) for key in unresolved(carried.get(name, set()) | set(conflicts), keys, repo_values, lokalise_values)]
+            plans.append((language, table, repo, keys, conflicts))
+    require_base(since, [f"{language}/{table}: {key}" for language, table, _, _, conflicts in plans for key in conflicts])
+    for table in TABLES:
+        upload("en", table, (ROOT / RESOURCES / "en.lproj" / table).read_bytes(), replace_modified=True, tag_new_keys=True)
+    for language, table, repo, keys, conflicts in plans:
+        for key in sorted(conflicts):
+            warn(f"{language}/{table}: kept Lokalise's translation of `{key}`, changed there and in the repo")
+        for key in sorted(key for key, entry in repo.items() if incomplete_plural(entry)):
+            warn(f'{language}/{table}: `{key}` has a plural without "other", which iOS falls back to')
+        if keys:
+            entries = upload_entries(table, keys, repo, lokalise[language, table][1])
+            upload(language, table, serialize(table, entries), replace_modified=True)
     delete_removed_keys(max_deletions)
+    if conflicts_path:
+        write_conflicts(conflicts_path, pending)
+
+
+def require_base(since, differences):
+    """Stop a push without a base when translations differ: it can't tell whose edit is newer."""
+    if since is None and differences:
+        sys.exit(
+            f"No base to merge from, and {len(differences)} translations differ between the repo and Lokalise, "
+            f"such as {', '.join(differences[:5])}. Run the Lokalise workflow by hand with since set to the "
+            "commit Lokalise was last synced with, or push with --since, so the newer edit wins."
+        )
 
 
 def delete_removed_keys(max_deletions):
@@ -294,8 +357,9 @@ def delete_removed_keys(max_deletions):
     print(f"Deleted {len(removed)} keys English no longer has: {names}")
 
 
-def pull():
+def pull(conflicts_path=None):
     forms_by_language = plural_forms()
+    conflicts = read_conflicts(conflicts_path)
     forms = forms_by_language["en"]
     lokalise = download()
     # Lokalise behind the repo would drop the repo's newest strings.
@@ -314,11 +378,13 @@ def pull():
             text = merged(table, current, lokalise[language, table][1], (ROOT / RESOURCES / "en.lproj" / table).read_text(encoding="utf-8"), forms_by_language[language])
             if text == current:
                 continue
+            for key in replaced(conflicts.get(f"{language}/{table}", ()), table, current, text, forms_by_language[language]):
+                warn(f"{language}/{table}: the pull replaces the repo's `{key}` with Lokalise's, which a push kept when both had changed")
             # LocalizationCatalogTests expects each language to have English's keys, except its fallbacks.
             before, after = set(parse(table, current.encode())), set(parse(table, text.encode()))
             for change, keys in (("drops", before - after), ("adds", after - before)):
                 if keys:
-                    print(f"::warning::{language}/{table}: the pull {change} {', '.join(sorted(keys))}")
+                    warn(f"{language}/{table}: the pull {change} {', '.join(f'`{key}`' for key in sorted(keys))}")
             path.write_text(text, encoding="utf-8")
             changed += 1
     print(f"Updated {changed} translation files from Lokalise; English stays the repo's.")
@@ -331,12 +397,14 @@ def main():
     push_parser.add_argument("--since", help="the last revision pushed; translations the repo changed after it merge in")
     push_parser.add_argument("--max-deletions", type=int, default=20)
     push_parser.add_argument("--force", action="store_true", help="push outside the Lokalise workflow")
-    commands.add_parser("pull")
+    pull_parser = commands.add_parser("pull")
+    for command in (push_parser, pull_parser):
+        command.add_argument("--conflicts", help="conflicts kept for the pull to report; a push updates the file")
     arguments = parser.parse_args()
     if arguments.command == "push":
-        push(arguments.since, arguments.max_deletions, arguments.force)
+        push(arguments.since, arguments.max_deletions, arguments.force, arguments.conflicts)
     else:
-        pull()
+        pull(arguments.conflicts)
 
 
 if __name__ == "__main__":

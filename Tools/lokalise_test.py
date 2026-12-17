@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+import contextlib
+import io
+import os
+import tempfile
 import unittest
 
 import lokalise
@@ -52,6 +56,25 @@ class LokaliseTests(unittest.TestCase):
             lokalise_files.normalized("Localizable.stringsdict", repo, forms),
             lokalise_files.normalized("Localizable.stringsdict", exported, forms),
         )
+
+    def test_conflicts_stay_until_the_repo_and_lokalise_agree(self):
+        repo = {"kept": "R", "agreed": "A", "uploaded": "U2", "old": "O"}
+        lokalise_values = {"kept": "L", "agreed": "A", "uploaded": "U"}
+        conflicts = {"kept", "agreed", "uploaded", "old", "deleted"}
+        self.assertEqual(lokalise.unresolved(conflicts, ["uploaded"], repo, lokalise_values), ["kept", "old"])
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "conflicts.tsv")
+            self.assertEqual(lokalise.read_conflicts(path), {})
+            lokalise.write_conflicts(path, [("fr/Localizable.strings", "close"), ("fr/Localizable.stringsdict", "count::ayahs")])
+            self.assertEqual(
+                lokalise.read_conflicts(path), {"fr/Localizable.strings": {"close"}, "fr/Localizable.stringsdict": {"count::ayahs"}}
+            )
+
+    def test_pull_names_the_conflicts_it_replaces(self):
+        current = '"close" = "Fermer";\n"intro" = "Intro";\n'
+        text = '"close" = "Fermer";\n"intro" = "Intro revue";\n'
+        self.assertEqual(lokalise.replaced({"close", "intro", "gone"}, "Localizable.strings", current, text, set()), ["intro"])
 
     def test_merged_edits_strings_in_place(self):
         english = '/* Closes a sheet. */\n"close" = "Close";\n"gone" = "Gone";\n/* Shown once. */\n"intro" = "Intro";\n"new" = "New";\n"tail" = "Tail";\n'
@@ -119,6 +142,22 @@ class LokaliseTests(unittest.TestCase):
         self.assertEqual((keys, conflicts), (["k::held"], []))
         self.assertEqual(lokalise.upload_entries(table, keys, repo, lokalise_values), {"k": entry("H2", "W-reviewed")})
 
+    def test_warn_keeps_warnings_for_the_workflow(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "warnings.txt")
+            with mock_environment(LOKALISE_WARNINGS=path), contextlib.redirect_stdout(io.StringIO()) as output:
+                lokalise.warn("fa: held")
+                lokalise.warn("ku: title")
+            self.assertEqual(output.getvalue(), "::warning::fa: held\n::warning::ku: title\n")
+            with open(path, encoding="utf-8") as file:
+                self.assertEqual(file.read(), "fa: held\nku: title\n")
+
+    def test_push_without_a_base_stops_when_translations_differ(self):
+        with self.assertRaises(SystemExit):
+            lokalise.require_base(None, ["fa/Localizable.strings: held"])
+        lokalise.require_base(None, [])
+        lokalise.require_base("abc123", ["fa/Localizable.strings: held"])
+
     def test_keys_to_delete_spares_other_files_and_kept_plural_variables(self):
         def key(name, filename):
             return {"key_name": {"ios": name}, "filenames": {"ios": filename}}
@@ -140,6 +179,20 @@ class LokaliseTests(unittest.TestCase):
             [k["key_name"]["ios"] for k in lokalise.keys_to_delete(keys, expected)],
             ["dropped", "count::gone"],
         )
+
+
+@contextlib.contextmanager
+def mock_environment(**values):
+    saved = {key: os.environ.get(key) for key in values}
+    os.environ.update(values)
+    try:
+        yield
+    finally:
+        for key, value in saved.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 
 if __name__ == "__main__":

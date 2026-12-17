@@ -74,8 +74,15 @@ private struct ReadingBookmarkBarButtonContent: View {
     var body: some View {
         PreferredContentSizeMatchesScrollView {
             ScrollView {
-                AyahMenuReadingBookmarkButton(state: state, fill: .none, toggle: toggle, showAll: showAll)
-                    .padding(Self.inset)
+                AyahMenuReadingBookmarkButton(
+                    state: state,
+                    fill: .none,
+                    // The scroll view keeps the button's corners from following the popover's on their own.
+                    cornerRadius: PopoverCorner.radius - Self.inset,
+                    toggle: toggle,
+                    showAll: showAll
+                )
+                .padding(Self.inset)
             }
         }
     }

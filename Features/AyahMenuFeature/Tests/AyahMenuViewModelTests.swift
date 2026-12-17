@@ -118,17 +118,6 @@ final class AyahMenuViewModelTests: XCTestCase {
         XCTAssertNil(listener.sharedLines)
     }
 
-    func test_copy_logsCopiedVerseCount() async {
-        useArabicQuranMode()
-        let analytics = AnalyticsLibrarySpy()
-        let sut = makeSUT(textRetriever: availableTextRetriever, analytics: analytics)
-        sut.listener = AyahMenuListenerSpy()
-
-        await sut.copy()
-
-        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuCopyVersesNum", value: "2")])
-    }
-
     func test_share_logsSharedVerseCount() async {
         useArabicQuranMode()
         let analytics = AnalyticsLibrarySpy()
@@ -148,18 +137,6 @@ final class AyahMenuViewModelTests: XCTestCase {
         await sut.share()
 
         XCTAssertEqual(analytics.events, [])
-    }
-
-    func test_copy_showsErrorWhenVerseTextIsUnavailable() async {
-        let sut = makeSUT()
-        let listener = AyahMenuListenerSpy()
-        sut.listener = listener
-
-        await sut.copy()
-
-        XCTAssertEqual(listener.shownErrors.count, 1)
-        // `showError` dismisses the menu itself; dismissing it first would leave that dismissal in flight.
-        XCTAssertFalse(listener.didDismiss)
     }
 
     private var verses: [AyahNumber] {

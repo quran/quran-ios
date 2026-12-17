@@ -79,6 +79,18 @@ public enum ReadingBookmarkTargetAction: Equatable {
         }
     }
 
+    /// The action alone, like "Move here", where something beside it says which reading it acts on.
+    public var shortTitle: String {
+        switch self {
+        case .setHere:
+            l("bookmarks.reading.set-here")
+        case .moveHere:
+            l("bookmarks.reading.move-here")
+        case .remove:
+            l("button.remove")
+        }
+    }
+
     // MARK: Private
 
     /// Says "Reading Bookmark" rather than the color, which reads oddly when the reading is offered on its own.

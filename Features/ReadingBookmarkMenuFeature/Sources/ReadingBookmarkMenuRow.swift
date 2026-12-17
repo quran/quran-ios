@@ -226,17 +226,4 @@ struct ReadingBookmarkMenuRow: View {
     )
 }
 
-private extension ReadingBookmarkMenuRow.Action {
-    /// The action alone, beside the bookmark's name in its row.
-    var shortTitle: String {
-        switch self {
-        case .remove:
-            l("button.remove")
-        case .moveHere:
-            l("bookmarks.reading.move-here")
-        case .setHere:
-            l("bookmarks.reading.set-here")
-        }
-    }
-}
 #endif

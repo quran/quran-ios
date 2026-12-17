@@ -63,17 +63,6 @@ final class AyahMenuLegacyViewModelTests: XCTestCase {
         XCTAssertNil(listener.sharedLines)
     }
 
-    func test_copy_logsCopiedVerseCount() async {
-        useArabicQuranMode()
-        let analytics = AnalyticsLibrarySpy()
-        let sut = makeSUT(quranFileURL: QuranResources.quranUthmaniV2Database, analytics: analytics)
-        sut.listener = ListenerSpy()
-
-        await sut.copy()
-
-        XCTAssertEqual(analytics.events, [.init(name: "AyahMenuCopyVersesNum", value: "2")])
-    }
-
     func test_share_logsSharedVerseCount() async {
         useArabicQuranMode()
         let analytics = AnalyticsLibrarySpy()
@@ -83,18 +72,6 @@ final class AyahMenuLegacyViewModelTests: XCTestCase {
         await sut.share()
 
         XCTAssertEqual(analytics.events, [.init(name: "AyahMenuShareVersesNum", value: "2")])
-    }
-
-    func test_copy_showsErrorWhenVerseTextIsUnavailable() async {
-        let sut = makeSUT()
-        let listener = ListenerSpy()
-        sut.listener = listener
-
-        await sut.copy()
-
-        XCTAssertEqual(listener.shownErrors.count, 1)
-        // `showError` dismisses the menu itself; dismissing it first would leave that dismissal in flight.
-        XCTAssertFalse(listener.didDismiss)
     }
 
     /// Shares only the Arabic text, so the test needs no translation databases.

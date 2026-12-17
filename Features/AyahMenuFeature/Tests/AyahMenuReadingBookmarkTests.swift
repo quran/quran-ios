@@ -45,28 +45,30 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
 
         XCTAssertEqual(sut.readingBookmarkState, .available(.init(
             slot: .teal,
-            title: l("bookmarks.reading.likely.move-here"),
-            displayName: l("highlight.color.teal"),
+            title: l("bookmarks.reading.move-here"),
+            name: nil,
             location: .elsewhere(.ayah(ayah(5))),
             showsNewBadge: false
         )))
     }
 
-    func test_state_namedLikelyReading_usesItsName() async throws {
+    func test_state_namedLikelyReading_keepsTheShortTitleAndItsName() async throws {
         try await place(.orange, at: ayah(5))
         try await service.renameReadingBookmark(in: .orange, name: "Khatmah", quran: .hafsMadani1405)
         let sut = try await makeSUT(verses: [ayah(2)])
+        let row = try XCTUnwrap(readingBookmarkRow(sut))
 
-        XCTAssertEqual(readingBookmarkRow(sut)?.title, lFormat("bookmarks.reading.move-named-here", "Khatmah"))
-        XCTAssertEqual(readingBookmarkRow(sut)?.displayName, "Khatmah")
+        XCTAssertEqual(row.title, l("bookmarks.reading.move-here"))
+        XCTAssertEqual(row.name, "Khatmah")
     }
 
     func test_state_likelyReadingOnThisAyah_offersRemovingIt() async throws {
         try await place(.red, at: ayah(2))
         let sut = try await makeSUT(verses: [ayah(2)])
+        let row = try XCTUnwrap(readingBookmarkRow(sut))
 
-        XCTAssertEqual(readingBookmarkRow(sut)?.title, l("bookmarks.reading.likely.remove"))
-        XCTAssertEqual(readingBookmarkRow(sut)?.location, .here)
+        XCTAssertEqual(row.title, l("button.remove"))
+        XCTAssertEqual(row.location, .here)
     }
 
     func test_state_withoutBookmarks_offersSettingTheFirstSlotWithTheNewBadge() async throws {
@@ -74,8 +76,8 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
 
         XCTAssertEqual(sut.readingBookmarkState, .available(.init(
             slot: .teal,
-            title: l("bookmarks.reading.likely.set-here"),
-            displayName: l("highlight.color.teal"),
+            title: l("bookmarks.reading.set-here"),
+            name: nil,
             location: .unplaced,
             showsNewBadge: true
         )))

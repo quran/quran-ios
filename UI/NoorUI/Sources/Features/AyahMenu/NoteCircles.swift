@@ -13,7 +13,8 @@ struct NoteCircles: View {
         /// The colors fill the ayah menu on their own: one row, widening the popover, until accessibility sizes,
         /// where one row is wider than the screen and they wrap.
         case palette
-        /// One of the ayah menu's rows, wrapping to its width, with full tap areas and a checkmark on the selection.
+        /// One of the ayah menu's rows, spread across it while the colors fit on one line, else wrapping from the leading
+        /// edge, with full tap areas and a checkmark on the selection.
         case menuRow
     }
 
@@ -44,20 +45,23 @@ struct NoteCircles: View {
     let remove: AsyncAction?
 
     var body: some View {
-        if wraps, #available(iOS 16.0, *) {
-            WrappingHStack(
-                alignment: style == .menuRow ? .leading : .center,
-                horizontalSpacing: spacing,
-                verticalSpacing: spacing,
-                fitContentWidth: true
-            ) {
-                buttons(items)
+        if style == .menuRow, #available(iOS 16.0, *) {
+            ViewThatFits(in: .horizontal) {
+                spreadRow
+                wrappingStack
             }
+        } else if style == .palette, dynamicTypeSize.isAccessibilitySize, #available(iOS 16.0, *) {
+            wrappingStack
         } else if style == .menuRow {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(Self.rows(of: items, perRow: itemsPerRowWithoutWrapping), id: \.self) { row in
-                    HStack(spacing: 0) {
-                        buttons(row)
+            let rows = Self.rows(of: items, perRow: itemsPerRowWithoutWrapping)
+            if rows.count == 1 {
+                spreadRow
+            } else {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(rows, id: \.self) { row in
+                        HStack(spacing: 0) {
+                            buttons(row)
+                        }
                     }
                 }
             }
@@ -96,13 +100,32 @@ struct NoteCircles: View {
         Int((Double(items.count) * minimumTapLength / tapAreaLength).rounded(.down))
     }
 
-    private func buttons(_ items: [Item]) -> some View {
+    /// Each tap area widens to an equal share of the row, so the gaps between the colors are tappable too.
+    private var spreadRow: some View {
+        HStack(spacing: 0) {
+            buttons(items, fillsWidth: true)
+        }
+    }
+
+    @available(iOS 16.0, *)
+    private var wrappingStack: some View {
+        WrappingHStack(
+            alignment: style == .menuRow ? .leading : .center,
+            horizontalSpacing: spacing,
+            verticalSpacing: spacing,
+            fitContentWidth: true
+        ) {
+            buttons(items)
+        }
+    }
+
+    private func buttons(_ items: [Item], fillsWidth: Bool = false) -> some View {
         ForEach(items, id: \.self) { item in
             switch item {
             case .color(let color):
                 AsyncButton(
                     action: { await tapped(color) },
-                    label: { colorLabel(color) }
+                    label: { colorLabel(color, fillsWidth: fillsWidth) }
                 )
                 .accessibilityLabel(color.localizedName)
                 .accessibilityAddTraits(color == selectedColor ? .isSelected : [])
@@ -110,7 +133,7 @@ struct NoteCircles: View {
                 if let remove {
                     AsyncButton(
                         action: remove,
-                        label: { removeLabel }
+                        label: { removeLabel(fillsWidth: fillsWidth) }
                     )
                     .accessibilityLabel(l("ayah.menu.delete-highlight"))
                 }
@@ -118,14 +141,7 @@ struct NoteCircles: View {
         }
     }
 
-    private var wraps: Bool {
-        switch style {
-        case .palette: dynamicTypeSize.isAccessibilitySize
-        case .menuRow: true
-        }
-    }
-
-    private func colorLabel(_ color: HighlightColor) -> some View {
+    private func colorLabel(_ color: HighlightColor, fillsWidth: Bool) -> some View {
         ZStack {
             NoteCircle(color: color.color, selected: color == selectedColor)
             if style == .menuRow, color == selectedColor {
@@ -135,16 +151,16 @@ struct NoteCircles: View {
                     .foregroundColor(.black.opacity(0.72))
             }
         }
-        .modifier(TapArea(length: style == .menuRow ? tapAreaLength : nil))
+        .modifier(TapArea(length: style == .menuRow ? tapAreaLength : nil, fillsWidth: fillsWidth))
     }
 
-    private var removeLabel: some View {
+    private func removeLabel(fillsWidth: Bool) -> some View {
         NoorSystemImage.removeHighlight.image
             .resizable()
             .scaledToFit()
             .foregroundColor(.red)
             .frame(width: removeLength, height: removeLength)
-            .modifier(TapArea(length: tapAreaLength))
+            .modifier(TapArea(length: tapAreaLength, fillsWidth: fillsWidth))
     }
 
     /// The scaled tap length, but never below the minimum tap target at small text sizes.
@@ -163,11 +179,13 @@ struct NoteCircles: View {
 
 private struct TapArea: ViewModifier {
     let length: CGFloat?
+    let fillsWidth: Bool
 
     func body(content: Content) -> some View {
         if let length {
             content
                 .frame(width: length, height: length)
+                .frame(maxWidth: fillsWidth ? .infinity : length)
                 .contentShape(Rectangle())
         } else {
             content

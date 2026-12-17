@@ -78,18 +78,22 @@ jobs:
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
     # Two simulators, so the tests run as two concurrent shares: the image's iPhone 17e and a new one like
-    # it. Xcode's parallel testing would clone the simulator instead, and a clone boots with every background
-    # job. Before booting, the script disables the launchd jobs in Tools/simulator-disabled-jobs.txt: their
-    # services kept the small runner's load at 250-480 through the tests and made tests time out. That
-    # heavy first boot also starved a build running beside it; with the jobs disabled the boots are light,
-    # so they overlap the build. The tests still wait for the boots to finish, because a test runner
-    # launched during one can hang.
+    # it, set up at the same time. Xcode's parallel testing would clone the simulator instead, and a clone
+    # boots with every background job. Before booting, the script disables the launchd jobs in
+    # Tools/simulator-disabled-jobs.txt: their services kept the small runner's load at 250-480 through the
+    # tests and made tests time out. That heavy first boot also starved a build running beside it; with the
+    # jobs disabled the boots are light, so they overlap the build. The tests still wait for the boots to
+    # finish, because a test runner launched during one can hang.
     - name: Boot the test simulators
       run: |
-        udid=$(Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e')
-        udid_2=$(Tools/boot-test-simulator.sh --disable-background-jobs --new 'iPhone 17e 2' 'iPhone 17e')
-        echo "TEST_SIMULATOR=$udid" >> "$GITHUB_ENV"
-        echo "TEST_SIMULATOR_2=$udid_2" >> "$GITHUB_ENV"
+        Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e' > "$RUNNER_TEMP/test-simulator-1" &
+        first=$!
+        Tools/boot-test-simulator.sh --disable-background-jobs --new 'iPhone 17e 2' 'iPhone 17e' > "$RUNNER_TEMP/test-simulator-2" &
+        second=$!
+        wait "$first"
+        wait "$second"
+        echo "TEST_SIMULATOR=$(cat "$RUNNER_TEMP/test-simulator-1")" >> "$GITHUB_ENV"
+        echo "TEST_SIMULATOR_2=$(cat "$RUNNER_TEMP/test-simulator-2")" >> "$GITHUB_ENV"
 
     # Builds for an iPhone 17e simulator, the device the boot step above picks on our image; building doesn't
     # need it booted, and the tests run the build on both simulators. NSUnbufferedIO makes xcodebuild flush
@@ -117,21 +121,25 @@ jobs:
         retention-days: 7
         if-no-files-found: ignore
 
-    # The limit also stops a boot that never finishes, as when a new runtime needs a disabled job.
+    # The limit also stops a boot that never finishes, as when a new runtime needs a disabled job. Once a
+    # simulator has booted, the Watch companion jobs, which CoreSimulator starts at every boot, are stopped;
+    # they otherwise kept it busy for minutes.
     - name: Wait for the test simulators
       timeout-minutes: 10
       run: |
-        xcrun simctl bootstatus "$TEST_SIMULATOR" -b
-        xcrun simctl bootstatus "$TEST_SIMULATOR_2" -b
+        for udid in "$TEST_SIMULATOR" "$TEST_SIMULATOR_2"; do
+          xcrun simctl bootstatus "$udid" -b
+          Tools/stop-watch-companion-jobs.sh "$udid"
+        done
 
-    # Runs half the test targets on each simulator at once, and prints each half's output after both finish.
-    # TEST_TIMEOUT applies to each half. TEMP: each half's timestamped log shows where its time goes outside
-    # the test bundles.
+    # Runs half the test targets on each simulator at once, from the build's .xctestrun, and prints each
+    # half's output after both finish. TEST_TIMEOUT applies to each half. TEMP: each half's timestamped log
+    # shows where its time goes outside the test bundles.
     - name: Run tests
       env:
         NSUnbufferedIO: "YES"
         TEST_TIMEOUT: 25
-      run: Tools/run-test-shares.sh test-sync .build/DerivedData/sync/Logs/Test "$RUNNER_TEMP" "$TEST_SIMULATOR" "$TEST_SIMULATOR_2"
+      run: Tools/run-test-shares.sh test-sync .build/DerivedData/sync "$RUNNER_TEMP" "$TEST_SIMULATOR" "$TEST_SIMULATOR_2"
 
     # TEMP: gaps in each half's test log, one line per CPU sample, and the logs as an artifact.
     - name: Print test timing and CPU samples

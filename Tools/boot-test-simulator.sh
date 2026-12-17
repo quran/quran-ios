@@ -29,6 +29,10 @@ while (($# > 1)); do
         ;;
     --new)
         new_name=$2
+        if [[ -z $new_name || $new_name == --* ]]; then
+            echo "$usage" >&2
+            exit 1
+        fi
         shift 2
         ;;
     *) break ;;

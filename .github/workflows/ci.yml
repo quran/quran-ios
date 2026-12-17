@@ -34,10 +34,6 @@ jobs:
     - name: Setting up Xcode
       run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
-    # TEMP: the CPU samples showed the host's Spotlight (mds_stores, mdworker_shared) near the top.
-    - name: Turn off Spotlight indexing
-      run: sudo mdutil -a -i off || true
-
     # TEMP: samples the load average and the busiest processes every 15 s for the rest of the job, to find
     # what keeps the runner busy after the simulator boots. Each process line is its CPU %, its executable's
     # name and [sim] for a simulator's process: its command line names a simulator runtime or device, or its
@@ -80,7 +76,17 @@ jobs:
     - name: Remove cached test results
       run: rm -rf .build/DerivedData/sync/Logs/Test
 
-    # Builds for an iPhone 17e simulator, the device the boot step below picks on our image; building doesn't
+    # Before booting, the script disables the launchd jobs in Tools/simulator-disabled-jobs.txt: their
+    # services kept the small runner's load at 250-480 through the tests and made tests time out. That
+    # heavy first boot also starved a build running beside it; with the jobs disabled the boot is light, so
+    # it overlaps the build. The tests still wait for the boot to finish, because a test runner launched
+    # during it can hang.
+    - name: Boot the test simulator
+      run: |
+        udid=$(Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e')
+        echo "TEST_SIMULATOR=$udid" >> "$GITHUB_ENV"
+
+    # Builds for an iPhone 17e simulator, the device the boot step above picks on our image; building doesn't
     # need it booted. NSUnbufferedIO makes xcodebuild flush each line, so the build log's timestamps show when
     # each line was written.
     - name: Build for testing
@@ -106,14 +112,7 @@ jobs:
         retention-days: 7
         if-no-files-found: ignore
 
-    # Boot only after building: a simulator's first boot keeps the small runner's CPUs busy for minutes, and
-    # booting it during the build seemed to starve the build. The tests wait for the boot to finish, because
-    # a test runner launched during that work can hang. Before the boot, the script disables the launchd jobs
-    # in Tools/simulator-disabled-jobs.txt: their services otherwise kept the load at 250-480 through the
-    # tests, long after the boot finished, and made tests time out.
-    - name: Boot the test simulator
-      run: echo "TEST_SIMULATOR=$(Tools/boot-test-simulator.sh --disable-background-jobs 'iPhone 17e')" >> "$GITHUB_ENV"
-
+    # The limit also stops a boot that never finishes, as when a new runtime needs a disabled job.
     - name: Wait for the test simulator
       timeout-minutes: 10
       run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b

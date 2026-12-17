@@ -31,7 +31,7 @@ QURAN_OAUTH_CLIENT_ID ?=
 # Minutes a package test command, its build included, may run before its process group is killed.
 TEST_TIMEOUT ?= 40
 # xcodebuild actions of the package test targets. CI runs build-for-testing and then
-# test-without-building, so CI can boot its simulator between the build and the tests.
+# test-without-building, so CI can wait for its simulator's boot between the build and the tests.
 TEST_ACTION ?= build test
 # A file that also gets the test command's raw xcodebuild output, with its build timing summary,
 # which xcbeautify drops. Each line is prefixed with its wall-clock time, HH:MM:SS.mmm.

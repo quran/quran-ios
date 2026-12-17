@@ -8,9 +8,9 @@
 # services (posters, widgets, asset downloads and more) from ever starting. It fails if the simulator is
 # already booted, and the jobs stay disabled for the simulator's later boots.
 #
-# CI boots it after building and waits for the boot before testing: a simulator's first boot keeps a
-# small runner's CPUs busy for minutes, which seemed to starve a build running meanwhile, and a test
-# runner launched during it can hang before it connects to xcodebuild.
+# CI disables the background jobs and boots it while building, then waits for the boot before testing:
+# a test runner launched during the boot can hang before it connects to xcodebuild. Without the disabled
+# jobs, the first boot kept a small runner's CPUs busy for minutes and starved a build running beside it.
 set -euo pipefail
 
 disable_jobs=false
@@ -40,6 +40,7 @@ if $disable_jobs; then
     "$(dirname "$0")/disable-simulator-jobs.sh" "$udid" >&2
 fi
 
-# Booting an already booted simulator fails, which is fine here.
+# Without --disable-background-jobs, booting an already booted simulator fails, which is fine here; with
+# it, disable-simulator-jobs.sh has already refused an already booted simulator.
 xcrun simctl boot "$udid" >&2 || true
 echo "$udid"

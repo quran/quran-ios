@@ -8,7 +8,8 @@
 # stays until the folder is deleted.
 #
 # That path and format are private and undocumented. If a future CoreSimulator moves or ignores the
-# file, or renames a job, the list just stops helping; the simulator still boots.
+# file, or renames a job, the list just stops helping. A new runtime could also need a listed job to
+# finish booting, as it needed nanoregistryd; CI's 10-minute limit on waiting for the boot bounds that.
 set -euo pipefail
 
 udid=${1:?usage: $0 <udid> [list]}
@@ -24,7 +25,11 @@ if [[ $state != Shutdown ]]; then
     exit 1
 fi
 
-labels=$(sed -e 's/#.*//' -e 's/[[:space:]]//g' -e '/^$/d' "$list")
+labels=$(sed -e 's/#.*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$list")
+if [[ -z $labels ]]; then
+    echo "No launchd labels in $list, only comments or blank lines" >&2
+    exit 1
+fi
 if grep -v -E '^[A-Za-z0-9._-]+$' <<<"$labels" >&2; then
     echo "Invalid launchd labels above in $list" >&2
     exit 1

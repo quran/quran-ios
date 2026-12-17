@@ -22,7 +22,8 @@
 # them here has no effect.
 #
 # A disabled job's clients get an invalid XPC connection at once. Tests that need one of these services
-# (Photos, HealthKit, EventKit, CoreSpotlight, push, StoreKit, MobileAsset downloads) would fail fast.
+# (Photos, HealthKit, EventKit, CoreSpotlight, remote push notifications (apsd), StoreKit, MobileAsset
+# downloads) would fail fast. Local notifications, through usernotificationsd, stay enabled.
 # After changing this list, boot a simulator with it and check that `simctl bootstatus` returns and that
 # no process retries a missing service in a loop (`log show` for "failed to do a bootstrap look-up").
 

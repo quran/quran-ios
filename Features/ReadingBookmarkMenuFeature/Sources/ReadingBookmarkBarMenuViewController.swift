@@ -35,12 +35,8 @@ public final class ReadingBookmarkBarMenuViewController: UIViewController {
         super.viewWillAppear(animated)
         // Before the content lays out, so it reports its height at this width.
         preferredContentSize.width = preferredWidth
-    }
-
-    /// After the presentation transition, so taps during the popover's own animation don't count.
-    override public func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        viewModel.didPresent()
+        // Not viewDidAppear: on iOS 26 it waits for the spring to settle, over a second after the popover looks open.
+        viewModel.willPresent()
     }
 
     override public func preferredContentSizeDidChange(forChildContentContainer container: UIContentContainer) {

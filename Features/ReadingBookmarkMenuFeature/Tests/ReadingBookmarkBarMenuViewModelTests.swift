@@ -35,18 +35,31 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     // MARK: Tap guard
 
-    func test_tapGuard_ignoresTapsUntilHalfASecondAfterThePopoverFinishesPresenting() async {
+    func test_tapGuard_ignoresTapsForADoubleTapsLengthAfterThePopoverStartsPresenting() async {
         let sut = makeSUT()
         startTask = await startMenu(sut.list)
-        clock.now += 10
+        let presentedAt = clock.now
 
         XCTAssertFalse(sut.toggleLikely())
-        sut.didPresent()
-        clock.now += 0.49
+        sut.willPresent()
+        clock.now = presentedAt + ReadingBookmarkBarMenuTapGuard.delay - 0.01
         XCTAssertFalse(sut.toggleLikely())
-        clock.now += 0.01
+        clock.now = presentedAt + ReadingBookmarkBarMenuTapGuard.delay
         XCTAssertTrue(sut.toggleLikely())
         XCTAssertEqual(toggles.count, 1)
+    }
+
+    /// Regression: the guard started at viewDidAppear, which on iOS 26 comes over a second after the popover looks open,
+    /// so the first tap on it did nothing.
+    func test_tapGuard_startsWhenThePopoverStartsAppearingNotWhenItSettles() async {
+        let sut = makeSUT()
+        startTask = await startMenu(sut.list)
+        let controller = ReadingBookmarkBarMenuViewController(viewModel: sut)
+
+        controller.beginAppearanceTransition(true, animated: true)
+        clock.now += ReadingBookmarkBarMenuTapGuard.delay
+
+        XCTAssertTrue(sut.toggleLikely())
     }
 
     // MARK: Mode
@@ -86,7 +99,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     func test_button_beforeTheBookmarksLoad_isLoadingAndIgnoresTaps() {
         let sut = makeSUT()
-        sut.didPresent()
+        sut.willPresent()
         clock.now += 1
 
         XCTAssertEqual(sut.buttonState, .loading)
@@ -182,7 +195,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
     private func makeLoadedSUT(pages: [Page]? = nil, waitsForTheGuard: Bool = true) async -> ReadingBookmarkBarMenuViewModel {
         let sut = makeSUT(pages: pages)
         startTask = await startMenu(sut.list)
-        sut.didPresent()
+        sut.willPresent()
         if waitsForTheGuard {
             clock.now += ReadingBookmarkBarMenuTapGuard.delay
         }

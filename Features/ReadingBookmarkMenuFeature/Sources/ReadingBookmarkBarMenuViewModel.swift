@@ -4,10 +4,10 @@ import Foundation
 import NoorUI
 import QuranAnnotations
 
-/// The popover can catch a tap meant for the ribbon, like a quick second tap, so it ignores taps until it has finished
-/// presenting and shown for a moment.
+/// The popover covers the ribbon, so the second tap of a quick double tap on the ribbon lands on it. It ignores taps for
+/// about a double tap's length after it starts presenting.
 enum ReadingBookmarkBarMenuTapGuard {
-    static let delay: TimeInterval = 0.5
+    static let delay: TimeInterval = 0.35
 
     static func acceptsTap(at date: Date, presentedAt: Date?) -> Bool {
         guard let presentedAt else {
@@ -58,7 +58,7 @@ final class ReadingBookmarkBarMenuViewModel: ObservableObject {
         return .available(.init(likely, target: list.target))
     }
 
-    func didPresent() {
+    func willPresent() {
         if presentedAt == nil {
             presentedAt = now()
         }

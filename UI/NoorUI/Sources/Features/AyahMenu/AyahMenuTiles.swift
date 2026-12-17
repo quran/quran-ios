@@ -67,7 +67,15 @@ struct AyahMenuTiles: View {
 }
 
 struct AyahMenuTileButtonStyle: ButtonStyle {
-    static let cornerRadius = 12.0
+    /// Every corner's radius: from iOS 26, the radius of the corners beside the popover's, 12 pt inside it, so they
+    /// all match.
+    static let cornerRadius: CGFloat = {
+        if #available(iOS 26.0, *) {
+            PopoverCorner.radius - 12
+        } else {
+            12
+        }
+    }()
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

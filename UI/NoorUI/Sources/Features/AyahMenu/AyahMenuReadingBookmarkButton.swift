@@ -17,11 +17,13 @@ public struct AyahMenuReadingBookmarkButton: View {
     public init(
         state: AyahMenuUI.ReadingBookmarkState,
         fill: Fill = .tertiary,
+        cornerRadius: CGFloat? = nil,
         toggle: @escaping AsyncAction,
         showAll: @escaping AsyncAction
     ) {
         self.state = state
         self.fill = fill
+        self.cornerRadius = cornerRadius ?? AyahMenuTileButtonStyle.cornerRadius
         self.toggle = toggle
         self.showAll = showAll
     }
@@ -46,13 +48,14 @@ public struct AyahMenuReadingBookmarkButton: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(fill == .tertiary ? Color.tertiarySystemFill : Color.clear)
         // The halves' pressed highlights take these corners too.
-        .clipShapeConcentric(minimumRadius: AyahMenuTileButtonStyle.cornerRadius)
+        .clipShapeConcentric(minimumRadius: cornerRadius)
     }
 
     // MARK: Internal
 
     let state: AyahMenuUI.ReadingBookmarkState
     let fill: Fill
+    let cornerRadius: CGFloat
     let toggle: AsyncAction
     let showAll: AsyncAction
 

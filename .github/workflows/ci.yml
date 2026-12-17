@@ -34,26 +34,6 @@ jobs:
     - name: Setting up Xcode
       run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
-    # TEMP: samples the load average and the busiest processes every 15 s for the rest of the job, to find
-    # what keeps the runner busy after the simulator boots. Each process line is its CPU %, its executable's
-    # name and [sim] for a simulator's process: its command line names a simulator runtime or device, or its
-    # executable is in the iPhoneSimulator platform, like xctest. Host compilers only pass that SDK's path.
-    - name: Start CPU sampler
-      run: |
-        cat > "$RUNNER_TEMP/cpu-sampler.sh" <<'EOF'
-        while true; do
-          echo "=== $(date +%T) load $(sysctl -n vm.loadavg)"
-          ps -Axwwo pcpu=,command= -r | head -8 | awk '{
-            pcpu = $1; cmd = $0; sub(/^ *[0-9.]+ +/, "", cmd)
-            exe = cmd; sub(/ [-\/].*$/, "", exe); n = split(exe, parts, "/")
-            sim = (cmd ~ /CoreSimulator\/(Profiles\/Runtimes|Devices)\// || exe ~ /iPhoneSimulator\.platform\//) ? " [sim]" : ""
-            print pcpu, parts[n] sim
-          }'
-          sleep 15
-        done
-        EOF
-        nohup bash "$RUNNER_TEMP/cpu-sampler.sh" > "$RUNNER_TEMP/cpu.log" 2>&1 &
-
     # Pull requests only restore: caches share a 10 GB repo cap and a pull request's cache is visible
     # only to that pull request, so saving them evicted main's. Main saves after a successful run.
     # Only pull requests fall back to a cache built for other packages: main builds those clean, so
@@ -117,32 +97,8 @@ jobs:
       timeout-minutes: 10
       run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
 
-    # TEMP: the timestamped log shows where the test step's time goes outside the test bundles.
     - name: Run tests
-      env:
-        NSUnbufferedIO: "YES"
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/test.log"
-
-    # TEMP: gaps in the test log, one line per CPU sample, and both logs as an artifact.
-    - name: Print test timing and CPU samples
-      if: ${{ !cancelled() }}
-      continue-on-error: true
-      run: |
-        Tools/print-build-timing.sh "$RUNNER_TEMP/test.log"
-        echo
-        awk '/^===/ { if (line) print line; line = $2 " load " $5 ":"; n = 0; next } n++ < 3 { pcpu = $1; $1 = ""; sub(/^ +/, ""); line = line "  " pcpu "% " $0 } END { print line }' "$RUNNER_TEMP/cpu.log"
-
-    - name: Upload test and CPU logs
-      if: ${{ !cancelled() }}
-      continue-on-error: true
-      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-      with:
-        name: PackageSync-diagnostics
-        path: |
-          ${{ runner.temp }}/test.log
-          ${{ runner.temp }}/cpu.log
-        retention-days: 7
-        if-no-files-found: ignore
+      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25
 
     - name: Print test failures
       if: failure()
@@ -158,11 +114,11 @@ jobs:
 
     # Keeps this run's logs and result bundles out of the saved cache.
     - name: Remove logs before saving the build cache
-      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
       run: rm -rf .build/DerivedData/sync/Logs
 
     - name: Save Xcode build cache
-      if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .build/DerivedData/sync
@@ -206,11 +162,11 @@ jobs:
 
       # Keeps this run's logs out of the saved cache.
       - name: Remove logs before saving the build cache
-        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: rm -rf .build/DerivedData/sync/Logs
 
       - name: Save Xcode build cache
-        if: success() && (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.head_ref == 'afifi/ios-ci-performance-241392')
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/DerivedData/sync

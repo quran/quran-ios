@@ -75,13 +75,15 @@ public final class LaunchStartup {
     }
 
     public func handleIncomingUrl(urlContext: UIOpenURLContext) {
-        let url = urlContext.url
-        guard let deepLink = QuranDeepLink(url: url, quran: ReadingPreferences.shared.reading.quran) else {
-            logger.notice("Deep link: ignoring unsupported url \(url)")
+        handleIncomingUrl(urlContext.url)
+    }
+
+    /// Handles a universal link, which iOS delivers as a web browsing activity.
+    public func handleUserActivity(_ userActivity: NSUserActivity) {
+        guard userActivity.activityType == NSUserActivityTypeBrowsingWeb, let url = userActivity.webpageURL else {
             return
         }
-        logger.info("Deep link: handling \(url)")
-        navigate(to: deepLink)
+        handleIncomingUrl(url)
     }
 
     // MARK: Private
@@ -287,6 +289,15 @@ public final class LaunchStartup {
             self.pendingDeepLink = nil
             appViewController.navigate(to: pendingDeepLink)
         }
+    }
+
+    private func handleIncomingUrl(_ url: URL) {
+        guard let deepLink = QuranDeepLink(url: url, quran: ReadingPreferences.shared.reading.quran) else {
+            logger.notice("Deep link: ignoring unsupported url \(url)")
+            return
+        }
+        logger.info("Deep link: handling \(url)")
+        navigate(to: deepLink)
     }
 
     /// Links can arrive while the app is still migrating or waiting for protected data,

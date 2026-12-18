@@ -62,10 +62,10 @@ final class ReaderReadingBookmarks {
         }
         let target = ReadingBookmarkTarget.pages(page, pages)
         guard let bookmarks = loadedBookmarks else {
-            return ReaderReadingBookmarkButton(loadingAt: target, likelySlot: actions.likelySlot(among: []))
+            return ReaderReadingBookmarkButton(loadingAt: target, likelySlot: actions.likelySlot(among: [], at: target))
         }
         return ReaderReadingBookmarkButton(
-            likelySlot: actions.likelySlot(among: bookmarks),
+            likelySlot: actions.likelySlot(among: bookmarks, at: target),
             bookmarks: bookmarks,
             target: target
         )

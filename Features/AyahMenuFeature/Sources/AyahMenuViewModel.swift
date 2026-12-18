@@ -137,7 +137,10 @@ final class AyahMenuViewModel {
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
 
     /// The reading the row acts on, decided once so the row's title and its action agree.
-    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(among: deps.readingBookmarks ?? [])
+    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(
+        among: deps.readingBookmarks ?? [],
+        at: selectedAyah.map(ReadingBookmarkTarget.ayah)
+    )
     #endif
 
     var repeatSubtitle: String {

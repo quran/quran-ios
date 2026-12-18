@@ -53,7 +53,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         if isLoading {
             return nil
         }
-        return storedBookmarks.readingBookmark(in: actions.likelySlot(among: storedBookmarks))
+        return storedBookmarks.readingBookmark(in: actions.likelySlot(among: storedBookmarks, at: target))
     }
 
     var isFirstRun: Bool {

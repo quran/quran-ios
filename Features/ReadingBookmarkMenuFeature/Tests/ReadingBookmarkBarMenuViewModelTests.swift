@@ -86,6 +86,23 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         )))
     }
 
+    func test_button_readingOnThePagesOnScreen_isOfferedOverTheChosenReading() async throws {
+        try await service.addReadingBookmark(at: .page(page(10)), slot: .teal)
+        try await service.addReadingBookmark(at: .page(page(21)), slot: .orange)
+        likely.choose(.teal)
+
+        let sut = await makeLoadedSUT(pages: [page(20), page(21)])
+
+        XCTAssertEqual(sut.list.likelyBookmark?.slot, .orange)
+        XCTAssertEqual(sut.buttonState, .available(.init(
+            slot: .orange,
+            title: l("button.remove"),
+            name: nil,
+            location: .here,
+            showsNewBadge: false
+        )))
+    }
+
     func test_button_actsOnTheReadingItShowsAtThePagesOnScreenAndClosesThePopover() async throws {
         try await service.addReadingBookmark(at: .page(page(21)), slot: .red)
         let stored = try await storedReadingBookmark(in: .red, service: service)
@@ -124,6 +141,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
     private let database = MobileSyncTestDatabase.shared
     private var service: MobileSyncReadingBookmarkService!
+    private var likely = LikelyReadingBookmark()
     private var startTask: Task<Void, Never>?
     private var toggles: [(bookmark: ReadingBookmark, target: ReadingBookmarkTarget)] = []
     private var acceptsToggle = true
@@ -133,7 +151,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         let pages = pages ?? [page(20)]
         let list = ReadingBookmarkMenuViewModel(
             service: service,
-            actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
+            actions: ReadingBookmarkActions(service: service, likely: likely),
             target: .pages(pages[0], pages)
         )
         return ReadingBookmarkBarMenuViewModel(

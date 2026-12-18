@@ -22,8 +22,9 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    public func likelySlot(among bookmarks: [ReadingBookmark]) -> ReadingBookmarkSlot {
-        likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init))
+    /// Prefers a reading saved at `target`, when there is one.
+    public func likelySlot(among bookmarks: [ReadingBookmark], at target: ReadingBookmarkTarget?) -> ReadingBookmarkSlot {
+        likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init), here: target?.currentPlacements ?? [])
     }
 
     /// Removes `slot`'s reading bookmark when it's at `target`, and otherwise sets it or moves it there, deciding from

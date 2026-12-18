@@ -65,6 +65,53 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1)]), .orange)
     }
 
+    // MARK: Saved here
+
+    func test_readingSavedHere_winsOverTheOpenedReadingWithoutBeingChosen() {
+        let sut = LikelyReadingBookmark()
+        sut.quranOpened(from: .red)
+        let bookmarks = [
+            bookmark(.red, at: .page(page(10)), modifiedAt: 2),
+            bookmark(.orange, at: .page(page(20)), modifiedAt: 1),
+        ]
+
+        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(20))]), .orange)
+        XCTAssertEqual(sut.chosenSlot, .red, "Showing it doesn't choose it")
+        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(30))]), .red, "Elsewhere, the opened reading again")
+    }
+
+    func test_severalSavedHere_preferTheOpenedReadingThenTheMostRecent() {
+        let sut = LikelyReadingBookmark()
+        let here = PlacedReadingBookmark.Placement.page(page(20))
+        let bookmarks = [
+            bookmark(.red, at: here, modifiedAt: 1),
+            bookmark(.orange, at: here, modifiedAt: 2),
+            bookmark(.teal, at: .page(page(10)), modifiedAt: 3),
+        ]
+
+        let mostRecent = sut.slot(among: bookmarks, here: [here])
+        sut.quranOpened(from: .red)
+        let opened = sut.slot(among: bookmarks, here: [here])
+
+        XCTAssertEqual(mostRecent, .orange)
+        XCTAssertEqual(opened, .red)
+    }
+
+    /// A page and an ayah on it are different places.
+    func test_onlyTheExactPlacementCountsAsHere() {
+        let sut = LikelyReadingBookmark()
+        sut.quranOpened(from: .teal)
+        let ayahOnPage = page(20).firstVerse
+        let bookmarks = [
+            bookmark(.teal, at: .page(page(10)), modifiedAt: 1),
+            bookmark(.red, at: .page(page(20)), modifiedAt: 2),
+            bookmark(.orange, at: .ayah(page(30).firstVerse), modifiedAt: 3),
+        ]
+
+        XCTAssertEqual(sut.slot(among: bookmarks, here: [.ayah(ayahOnPage)]), .teal, "Not the bookmark on its page")
+        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(30))]), .teal, "Not a bookmark on one of its ayahs")
+    }
+
     // MARK: Private
 
     private let database = MobileSyncTestDatabase.shared
@@ -81,11 +128,15 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         return try await iterator.next() ?? []
     }
 
-    private func bookmark(_ slot: ReadingBookmarkSlot, modifiedAt timestamp: TimeInterval) -> PlacedReadingBookmark {
+    private func bookmark(
+        _ slot: ReadingBookmarkSlot,
+        at placement: PlacedReadingBookmark.Placement? = nil,
+        modifiedAt timestamp: TimeInterval
+    ) -> PlacedReadingBookmark {
         PlacedReadingBookmark(
             id: "\(slot)",
             slot: slot,
-            placement: .page(page(10)),
+            placement: placement ?? .page(page(10)),
             modifiedOn: Date(timeIntervalSince1970: timestamp)
         )
     }

@@ -71,6 +71,28 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(row.location, .here)
     }
 
+    func test_state_readingOnThisAyah_isOfferedOverTheOpenedReading() async throws {
+        try await place(.teal, at: ayah(5))
+        try await place(.red, at: ayah(2))
+        likely.quranOpened(from: .teal)
+        let sut = try await makeSUT(verses: [ayah(2)])
+        let row = try XCTUnwrap(readingBookmarkRow(sut))
+
+        XCTAssertEqual(row.slot, .red)
+        XCTAssertEqual(row.title, l("button.remove"))
+    }
+
+    func test_state_readingOnThisAyahsPage_isNotOfferedOverTheOpenedReading() async throws {
+        try await place(.teal, at: ayah(5))
+        try await service.addReadingBookmark(at: .page(ayah(2).page), slot: .red)
+        likely.quranOpened(from: .teal)
+        let sut = try await makeSUT(verses: [ayah(2)])
+        let row = try XCTUnwrap(readingBookmarkRow(sut))
+
+        XCTAssertEqual(row.slot, .teal)
+        XCTAssertEqual(row.title, l("bookmarks.reading.move-here"))
+    }
+
     func test_state_withoutBookmarks_offersSettingTheFirstSlotWithTheNewBadge() async throws {
         let sut = try await makeSUT(verses: [ayah(2)])
 

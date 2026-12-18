@@ -55,32 +55,44 @@ struct TextInk {
 
     // MARK: Lifecycle
 
+    /// Draws the view on the CPU, into a white bitmap. `ImageRenderer.cgImage` renders with Metal instead, which
+    /// can time out on CI's virtual GPU and return an empty image.
     @MainActor
     init(rendering content: some View, width: CGFloat) throws {
         let renderer = ImageRenderer(
             content: content
                 .foregroundStyle(Color.black)
-                .background(Color.white)
                 .environment(\.colorScheme, .light)
         )
         renderer.proposedSize = ProposedViewSize(width: width, height: nil)
-        renderer.scale = 3
-        let image = try XCTUnwrap(renderer.cgImage)
-        size = CGSize(width: CGFloat(image.width) / 3, height: CGFloat(image.height) / 3)
-
-        let width = image.width
-        let height = image.height
-        var pixels = [UInt8](repeating: 0, count: width * height)
-        let context = try XCTUnwrap(CGContext(
-            data: &pixels,
-            width: width,
-            height: height,
-            bitsPerComponent: 8,
-            bytesPerRow: width,
-            space: CGColorSpaceCreateDeviceGray(),
-            bitmapInfo: CGImageAlphaInfo.none.rawValue
-        ))
-        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let scale: CGFloat = 3
+        var rendered: (size: CGSize, width: Int, height: Int, pixels: [UInt8])?
+        renderer.render(rasterizationScale: scale) { size, draw in
+            let width = Int((size.width * scale).rounded(.up))
+            let height = Int((size.height * scale).rounded(.up))
+            var pixels = [UInt8](repeating: 255, count: width * height)
+            let drawn = pixels.withUnsafeMutableBytes { bytes -> Bool in
+                guard let context = CGContext(
+                    data: bytes.baseAddress,
+                    width: width,
+                    height: height,
+                    bitsPerComponent: 8,
+                    bytesPerRow: width,
+                    space: CGColorSpaceCreateDeviceGray(),
+                    bitmapInfo: CGImageAlphaInfo.none.rawValue
+                ) else {
+                    return false
+                }
+                context.scaleBy(x: scale, y: scale)
+                draw(context)
+                return true
+            }
+            if drawn {
+                rendered = (size, width, height, pixels)
+            }
+        }
+        let (renderedSize, width, height, pixels) = try XCTUnwrap(rendered)
+        size = renderedSize
         // The bitmap's first row is the image's top row.
         let isInk = { (x: Int, y: Int) in pixels[y * width + x] < 128 }
 

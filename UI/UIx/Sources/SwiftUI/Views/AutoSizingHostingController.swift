@@ -24,7 +24,14 @@ public class AutoSizingHostingController<Content: View>: UIHostingController<Con
         if preferredContentSize == .zero || newSize == preferredContentSize {
             preferredContentSize = newSize
         } else {
-            UIView.animate(withDuration: 0.1, delay: 0, usingSpringWithDamping: 1, initialSpringVelocity: 0) {
+            // Keeps taking touches, so a tap right after the popover starts resizing isn't dropped.
+            UIView.animate(
+                withDuration: 0.1,
+                delay: 0,
+                usingSpringWithDamping: 1,
+                initialSpringVelocity: 0,
+                options: [.allowUserInteraction]
+            ) {
                 self.preferredContentSize = newSize
             }
         }

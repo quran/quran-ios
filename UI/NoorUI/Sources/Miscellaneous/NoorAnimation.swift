@@ -16,7 +16,8 @@ public enum NoorAnimation {
         }
     }
 
-    /// Animates UIKit changes with a critically damped spring that approximates `standard`.
+    /// Animates UIKit changes with a critically damped spring that approximates `standard`. The animated views keep
+    /// taking touches, so a tap on a bar or toast that is still fading in isn't dropped.
     ///
     /// Avoid animating UIKit views with `UIView.animate(_:changes:completion:)` and a SwiftUI animation. UIKit may
     /// advance those on its in-process animation thread, the likely source of 3.0.1's iOS 18 crashes laying out
@@ -28,7 +29,7 @@ public enum NoorAnimation {
             delay: 0,
             usingSpringWithDamping: 1,
             initialSpringVelocity: 0,
-            options: [.beginFromCurrentState],
+            options: [.beginFromCurrentState, .allowUserInteraction],
             animations: changes,
             completion: { _ in completion?() }
         )

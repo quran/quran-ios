@@ -25,8 +25,8 @@ import VLogging
 open class BaseViewController: UIViewController {
     // MARK: Open
 
-    // Presenting mid-transition can leave UIKit stuck (see `presentationWouldStartMidTransition(_:)`), so
-    // drop the presentation instead. A dropped presentation never calls `completion`; it calls
+    // UIKit refuses a presentation while another is still opening, so drop it (see
+    // `presentationWouldStartMidTransition(_:)`). A dropped presentation never calls `completion`; it calls
     // `presentationWasDropped(_:)` instead.
     override open func present(
         _ viewControllerToPresent: UIViewController,

@@ -67,15 +67,6 @@ public extension UIViewController {
         return deepPresented
     }
 
-    /// Whether the presented view controller is still being presented or dismissed. To decide whether
-    /// to present now, use `presentationWouldStartMidTransition(_:)`.
-    var isPresentationTransitioning: Bool {
-        guard let presentedViewController else {
-            return false
-        }
-        return presentedViewController.isBeingPresented || presentedViewController.isBeingDismissed
-    }
-
     /// Searches the receiver and its containment hierarchy breadth-first for a view controller of the requested type.
     func findViewController<T: UIViewController>(ofType type: T.Type) -> T? {
         var queue = [self]

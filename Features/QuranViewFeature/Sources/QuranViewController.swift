@@ -366,8 +366,9 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             }
             return
         }
-        // What `completion` presents would be dropped mid-transition, so wait for the transition to end. UIKit may
-        // still report it inside the completion, so wait a turn.
+        // Still opening, or closing on its own, e.g. tapped outside while a note was being deleted: what `completion`
+        // presents would be dropped, so wait for the transition to end. UIKit may still report it inside the
+        // completion, so wait a turn.
         if presentedViewController.isBeingDismissed || presentedViewController.isBeingPresented {
             let coordinator = presentedViewController.transitionCoordinator ?? transitionCoordinator
             let queued = coordinator?.animate(alongsideTransition: nil) { [weak self] _ in
@@ -378,7 +379,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             }
             return
         }
-        dismissBeforePresenting(completion: completion)
+        dismissToPresent(completion: completion)
     }
 
     func didDismissPopover() {

@@ -89,13 +89,15 @@ public struct Navigator {
         navigationController.present(viewController, animated: animated)
     }
 
+    /// Dismisses the navigation controller. Pass `completion` to present something in its place; a popover then
+    /// closes at once, as `dismissToPresent(completion:)` explains.
     public func dismiss(animated: Bool = true, completion: (() -> Void)? = nil) {
         guard let navigationController else {
             completion?()
             return
         }
         if let completion {
-            navigationController.dismissBeforePresenting(animated: animated, completion: completion)
+            navigationController.dismissToPresent(completion: completion)
         } else {
             navigationController.dismiss(animated: animated)
         }

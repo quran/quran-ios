@@ -83,12 +83,11 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
     }
 
     func testListKeepsTheReaderPositionWhenResizedAfterTheyScroll() async throws {
-        let list = try hostList()
+        let list = try await hostList()
         defer { list.window.isHidden = true }
         await waitUntilScrolled(list)
 
-        // XCTest can't drive the list's pan gesture, so run what its `.began` runs.
-        try XCTUnwrap(list.window.findSubview(ofType: ScrollDragObserverView.self)).action()
+        readerStartsDragging(list)
         scrollToTop(list.scrollView)
         resize(list.window, to: CGSize(width: 420, height: 460))
         try? await Task.sleep(nanoseconds: 500_000_000)
@@ -98,7 +97,7 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
     }
 
     func testListKeepsTheVerseInViewWhenResizedBeforeTheReaderScrolls() async throws {
-        let list = try hostList()
+        let list = try await hostList()
         defer { list.window.isHidden = true }
         await waitUntilScrolled(list)
 
@@ -109,12 +108,6 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
     }
 
     // MARK: Private
-
-    private struct HostedList {
-        let window: UIWindow
-        let scrollView: UIScrollView
-        let viewModel: ContentTranslationViewModel
-    }
 
     private var animationsWereEnabled = true
     private let verses = Array(Quran.hafsMadani1405.pages[2].verses.prefix(3))
@@ -132,7 +125,7 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
     }
 
     /// Hosts a page's translation, long enough to scroll, with its last verse as the navigation target.
-    private func hostList() throws -> HostedList {
+    private func hostList() async throws -> HostedTranslationList {
         let pageVerses = Quran.hafsMadani1405.pages[2].verses
         let service = VerseOverlayService()
         service.overlays.navigationTarget = pageVerses.last
@@ -146,40 +139,17 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
                 (verse, makeVerseText(translationCount: 1) { _ in longText })
             })
         )
-        #if QURAN_SYNC
-        let view = ContentTranslationView(viewModel: viewModel, onAyahNumberTapped: nil)
-        #else
-        let view = ContentTranslationView(viewModel: viewModel)
-        #endif
-        let controller = UIHostingController(rootView: view.ignoresSafeArea())
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 375, height: 400))
-        window.rootViewController = controller
-        window.makeKeyAndVisible()
-        window.layoutIfNeeded()
-        let scrollView = try XCTUnwrap(window.findSubview(ofType: UICollectionView.self) ?? window.findSubview(ofType: UITableView.self))
-        return HostedList(window: window, scrollView: scrollView, viewModel: viewModel)
+        return try await hostTranslationList(viewModel, size: CGSize(width: 375, height: 400))
     }
 
-    private func waitUntilScrolled(_ list: HostedList) async {
+    private func waitUntilScrolled(_ list: HostedTranslationList) async {
         let scrollView = list.scrollView
-        let expectation = XCTNSPredicateExpectation(
-            predicate: NSPredicate { _, _ in
-                MainActor.assumeIsolated {
-                    scrollView.contentOffset.y > -scrollView.adjustedContentInset.top + 1
-                }
-            },
-            object: nil
-        )
-        let result = await XCTWaiter.fulfillment(of: [expectation], timeout: 5)
-        XCTAssertEqual(result, .completed, "List scrolls to the verse: offset=\(scrollView.contentOffset), content=\(scrollView.contentSize)")
+        await waitUntil("List scrolls to the verse: offset=\(scrollView.contentOffset), content=\(scrollView.contentSize)") {
+            scrollView.contentOffset.y > -scrollView.adjustedContentInset.top + 1
+        }
     }
 
     private func scrollToTop(_ scrollView: UIScrollView) {
         scrollView.setContentOffset(CGPoint(x: 0, y: -scrollView.adjustedContentInset.top), animated: false)
-    }
-
-    private func resize(_ window: UIWindow, to size: CGSize) {
-        window.frame = CGRect(origin: .zero, size: size)
-        window.layoutIfNeeded()
     }
 }

@@ -81,6 +81,20 @@ public extension UIViewController {
         return presentedViewController.isBeingPresented || presentedViewController.isBeingDismissed
     }
 
+    /// Runs `action` once the presented view controller finishes being presented or dismissed, a turn after the
+    /// transition ends, since UIKit may still report it inside its completion. Returns false, without running
+    /// `action`, when there is no transition to wait for.
+    @discardableResult
+    func whenPresentationTransitionEnds(_ action: @escaping () -> Void) -> Bool {
+        guard isPresentationTransitioning, let presentedViewController else {
+            return false
+        }
+        let coordinator = presentedViewController.transitionCoordinator ?? transitionCoordinator
+        return coordinator?.animate(alongsideTransition: nil) { _ in
+            DispatchQueue.main.async(execute: action)
+        } ?? false
+    }
+
     /// Searches the receiver and its containment hierarchy breadth-first for a view controller of the requested type.
     func findViewController<T: UIViewController>(ofType type: T.Type) -> T? {
         var queue = [self]

@@ -360,12 +360,11 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             return
         }
         // Dismissing mid-transition may be ignored, and presenting would be dropped, so retry once
-        // the transition ends. UIKit may still report it inside the completion, so wait a turn.
-        if presentedViewController.isBeingDismissed || presentedViewController.isBeingPresented {
-            let coordinator = presentedViewController.transitionCoordinator ?? transitionCoordinator
-            let queued = coordinator?.animate(alongsideTransition: nil) { [weak self] _ in
-                DispatchQueue.main.async { self?.dismissPresentedViewController(completion: completion) }
-            } ?? false
+        // the transition ends.
+        if isPresentationTransitioning {
+            let queued = whenPresentationTransitionEnds { [weak self] in
+                self?.dismissPresentedViewController(completion: completion)
+            }
             if !queued {
                 completion?()
             }

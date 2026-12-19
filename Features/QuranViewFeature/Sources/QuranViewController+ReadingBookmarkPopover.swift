@@ -43,6 +43,16 @@ extension QuranViewController {
         at pages: [Page],
         presented: @escaping () -> Void
     ) {
+        // On iOS 26 the last popover morphs closed for about half a second, and presenting before it ends corrupts
+        // UIKit's state, so a tap in that time opens this one once it has closed.
+        if presentedViewController?.isBeingDismissed == true {
+            let queued = whenPresentationTransitionEnds { [weak self] in
+                self?.presentReadingBookmarkPopover(popover, at: pages, presented: presented)
+            }
+            if queued {
+                return
+            }
+        }
         lastReadingBookmarkPopover = ReaderReadingBookmarkPopover(popover, pages: pages)
         let ribbon: UIView?
         if rail.isActive {
@@ -60,11 +70,8 @@ extension QuranViewController {
 
     @discardableResult
     func dismissReadingBookmarkPopover() -> Bool {
-        guard let popover = presentedReadingBookmarkPopover else {
+        guard readingBookmarkPopover != nil else {
             return false
-        }
-        if popover.isBeingDismissed {
-            return true
         }
         // Waits for an opening popover to finish, since UIKit ignores a dismissal mid-transition.
         dismissPresentedViewController(completion: nil)

@@ -116,7 +116,7 @@ public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIA
         recordCurrentPresentation(phase: "presenting", interactive: false)
         presentedViewController = viewController
         // Presenting mid-transition can leave UIKit stuck, so drop the request instead.
-        guard !presentingViewController.isPresentationTransitioning else {
+        guard !presentingViewController.presentationWouldStartMidTransition(viewController) else {
             didDropPresentation(of: viewController)
             return
         }
@@ -154,7 +154,8 @@ public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIA
             perform(action)
             return
         }
-        presentedViewController.dismiss(animated: true) { [weak self, weak presentedViewController] in
+        // A held request may present once this ends.
+        presentedViewController.dismissBeforePresenting { [weak self, weak presentedViewController] in
             guard let presentedViewController else { return }
             self?.didDismiss(presentedViewController)
         }

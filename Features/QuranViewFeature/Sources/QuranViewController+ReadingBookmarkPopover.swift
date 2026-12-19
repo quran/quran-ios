@@ -63,7 +63,7 @@ extension QuranViewController {
         guard readingBookmarkPopover != nil else {
             return false
         }
-        // Waits for an opening popover to finish, since UIKit ignores a dismissal mid-transition.
+        // Closes at once, even one still opening.
         dismissPresentedViewController(completion: nil)
         return true
     }

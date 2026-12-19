@@ -359,19 +359,26 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             completion?()
             return
         }
-        // Dismissing mid-transition may be ignored, and presenting would be dropped, so retry once
-        // the transition ends. UIKit may still report it inside the completion, so wait a turn.
+        // UIKit dismisses a popover that is still opening, so close it at once; one already closing needs nothing.
+        guard let completion else {
+            if !presentedViewController.isBeingDismissed {
+                dismiss(animated: true)
+            }
+            return
+        }
+        // What `completion` presents would be dropped mid-transition, so wait for the transition to end. UIKit may
+        // still report it inside the completion, so wait a turn.
         if presentedViewController.isBeingDismissed || presentedViewController.isBeingPresented {
             let coordinator = presentedViewController.transitionCoordinator ?? transitionCoordinator
             let queued = coordinator?.animate(alongsideTransition: nil) { [weak self] _ in
                 DispatchQueue.main.async { self?.dismissPresentedViewController(completion: completion) }
             } ?? false
             if !queued {
-                completion?()
+                completion()
             }
             return
         }
-        dismiss(animated: true, completion: completion)
+        dismissBeforePresenting(completion: completion)
     }
 
     func didDismissPopover() {

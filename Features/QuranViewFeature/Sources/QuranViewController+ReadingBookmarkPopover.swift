@@ -60,13 +60,10 @@ extension QuranViewController {
 
     @discardableResult
     func dismissReadingBookmarkPopover() -> Bool {
-        guard let popover = presentedReadingBookmarkPopover else {
+        guard readingBookmarkPopover != nil else {
             return false
         }
-        if popover.isBeingDismissed {
-            return true
-        }
-        // Waits for an opening popover to finish, since UIKit ignores a dismissal mid-transition.
+        // Closes at once, even one still opening.
         dismissPresentedViewController(completion: nil)
         return true
     }

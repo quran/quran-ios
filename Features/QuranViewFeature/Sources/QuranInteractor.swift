@@ -73,7 +73,8 @@ protocol QuranPresentable: UIViewController {
         presented: @escaping () -> Void
     )
     var readingBookmarkPopover: ReadingBookmarkBarMenuViewController? { get }
-    /// Returns whether it was showing, or still opening or closing.
+    /// Returns whether it was showing or still opening. One already closing counts as closed, so a tap on the
+    /// ribbon while it closes opens it again.
     @discardableResult
     func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
@@ -255,7 +256,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let noteService = deps.noteService
         let notesToDelete = notesInteractingVerses(verses)
         if !notesToDelete.isEmpty {
-            // The ayah menu may still be dismissing; presenting during that would be dropped.
             presenter?.dismissPresentedViewController {
                 self.presenter?.confirmNoteDelete(
                     delete: { [weak self] in
@@ -278,7 +278,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             !(note.text ?? "").isEmpty
         }
         if containsText {
-            // confirm deletion first if there is text, once the ayah menu finishes dismissing
+            // confirm deletion first if there is text
             presenter?.dismissPresentedViewController {
                 self.presenter?.confirmNoteDelete(
                     delete: { await self.forceDeleteNotes(notes, verses: verses) },

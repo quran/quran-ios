@@ -179,7 +179,7 @@ extension TranslationVerseViewController: MoreMenuListener {
     private class TranslationsSelectionNavigationController: BaseNavigationController {}
 
     func onTranslationsSelectionsTapped() {
-        dismiss(animated: true) {
+        dismissToPresent {
             self.presentTranslationsSelection()
         }
     }

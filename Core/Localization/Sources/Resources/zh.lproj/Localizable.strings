@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "启用调试日志";
 "diagnostics.enable_debug_logs.details" = "该设置将在应用程序下次重启时生效。";
 "diagnostics.enable_debug_logs.always_on" = "此版本始终启用调试日志。";
+"diagnostics.enable_debug_logs.contents" = "调试日志还会记录你同步的笔记、收藏、姓名和电子邮件。请只与你信任的人分享。";
 "new.title" = "最新动态";
 "new.action" = "继续";
 /* New app icon */

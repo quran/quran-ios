@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "فعال‌سازی ثبت خطاها";
 "diagnostics.enable_debug_logs.details" = "این تنظیم در راه‌اندازی مجدد بعدی برنامه اعمال خواهد شد.";
 "diagnostics.enable_debug_logs.always_on" = "ثبت خطاها در این نسخه همیشه فعال است.";
+"diagnostics.enable_debug_logs.contents" = "گزارش‌های ثبت خطا همچنین یادداشت‌ها و نشانک‌های همگام‌شده، نام و ایمیل شما را ثبت می‌کنند. آن‌ها را فقط با کسی که به او اعتماد دارید به اشتراک بگذارید.";
 "new.title" = "چه خبر جدیدی است";
 "new.action" = "ادامه";
 /* New app icon */

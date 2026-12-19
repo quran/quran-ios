@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Hata ayıklama kaydını etkinleştir";
 "diagnostics.enable_debug_logs.details" = "Ayar, uygulamanın bir sonraki yeniden başlatılmasında etkili olacak.";
 "diagnostics.enable_debug_logs.always_on" = "Bu derlemede hata ayıklama kaydı her zaman açıktır.";
+"diagnostics.enable_debug_logs.contents" = "Hata ayıklama günlükleri, eşitlenen notlarınızı, sayfa işaretlerinizi, adınızı ve e-posta adresinizi de kaydeder. Bunları yalnızca güvendiğiniz biriyle paylaşın.";
 "new.title" = "Yenilikler";
 "new.action" = "Devam Et";
 /* New app icon */

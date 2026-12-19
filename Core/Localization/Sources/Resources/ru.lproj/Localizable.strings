@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Включить журналирование отладки";
 "diagnostics.enable_debug_logs.details" = "Настройка вступит в силу при следующем перезапуске приложения.";
 "diagnostics.enable_debug_logs.always_on" = "В этой сборке журналирование отладки всегда включено.";
+"diagnostics.enable_debug_logs.contents" = "Журналы отладки также содержат ваши синхронизированные заметки и закладки, имя и адрес электронной почты. Делитесь ими только с теми, кому доверяете.";
 "new.title" = "Что нового";
 "new.action" = "Продолжить";
 /* New app icon */

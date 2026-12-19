@@ -392,6 +392,8 @@
 "diagnostics.enable_debug_logs" = "Enable debug logging";
 "diagnostics.enable_debug_logs.details" = "The setting will take effect upon the next restart of the app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug logging is always on in this build.";
+/* Shown under the debug logging switch in builds that sync. The logs are shared with "Share app logs". */
+"diagnostics.enable_debug_logs.contents" = "Debug logs also record your synced notes, bookmarks, name and email. Share them only with someone you trust.";
 "new.title" = "What's new";
 "new.action" = "Continue";
 /* New app icon */

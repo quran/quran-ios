@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Habilitar registro de depuração";
 "diagnostics.enable_debug_logs.details" = "A configuração entrará em vigor no próximo reinício do aplicativo.";
 "diagnostics.enable_debug_logs.always_on" = "O registro de depuração está sempre ativado nesta versão.";
+"diagnostics.enable_debug_logs.contents" = "Os logs de depuração também registram suas notas e favoritos sincronizados, seu nome e seu e-mail. Compartilhe-os apenas com alguém de confiança.";
 "new.title" = "O que há de novo";
 "new.action" = "Continuar";
 /* New app icon */

@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Debug-logging inschakelen";
 "diagnostics.enable_debug_logs.details" = "De instelling wordt van kracht bij de volgende herstart van de app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug-logging staat in deze build altijd aan.";
+"diagnostics.enable_debug_logs.contents" = "Debug-logs bevatten ook je gesynchroniseerde notities en bladwijzers, je naam en je e-mailadres. Deel ze alleen met iemand die je vertrouwt.";
 "new.title" = "Wat is er nieuw";
 "new.action" = "Ga verder";
 /* New app icon */

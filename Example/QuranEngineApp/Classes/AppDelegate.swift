@@ -28,7 +28,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             return handler
         }
         #if QURAN_SYNC
-        MobileSyncLogBridge.install(level: .debug)
+        MobileSyncLogBridge.install(level: .debug, fullDetail: true)
         #endif
 
         Task {

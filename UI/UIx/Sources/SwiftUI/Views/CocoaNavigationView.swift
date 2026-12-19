@@ -94,7 +94,11 @@ public struct Navigator {
             completion?()
             return
         }
-        navigationController.dismiss(animated: animated, completion: completion)
+        if let completion {
+            navigationController.dismissBeforePresenting(animated: animated, completion: completion)
+        } else {
+            navigationController.dismiss(animated: animated)
+        }
     }
 
     // MARK: Internal

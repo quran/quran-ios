@@ -63,7 +63,12 @@ extension PopoverPresenter {
         presented.popoverPresentationController?.sourceView = sourceView
         presented.popoverPresentationController?.sourceRect = sourceRect
         presented.popoverPresentationController?.permittedArrowDirections = permittedArrowDirections
-        presenting.present(presented, animated: animated, completion: completion)
+        var stopWatching: () -> Void = {}
+        presenting.present(presented, animated: animated) {
+            stopWatching()
+            completion?()
+        }
+        stopWatching = PopoverTapOutsideWhileOpening.watch(presented, presentedBy: presenting)
     }
 }
 
@@ -101,8 +106,6 @@ extension UIViewController {
         completion: (() -> Void)?,
         anchor: (UIPopoverPresentationController) -> Void
     ) {
-        // Bar buttons stay tappable while a popover morphs back into them; see
-        // `isPresentationTransitioning`.
         guard !presentationWouldStartMidTransition(presented) else {
             logger.warning("Dropped presenting popover \(type(of: presented)) during a presentation transition")
             return
@@ -113,6 +116,11 @@ extension UIViewController {
             anchor(popover)
             popover.permittedArrowDirections = permittedArrowDirections
         }
-        present(presented, animated: animated, completion: completion)
+        var stopWatching: () -> Void = {}
+        present(presented, animated: animated) {
+            stopWatching()
+            completion?()
+        }
+        stopWatching = PopoverTapOutsideWhileOpening.watch(presented, presentedBy: self)
     }
 }

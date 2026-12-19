@@ -8,11 +8,6 @@
 import UIKit
 import VLogging
 
-/// A view controller whose dismissal never leads to another presentation, so a new one can be presented while the
-/// last one still closes. Tested on iOS 26.5 and 27.2; the corruption `isPresentationTransitioning` describes needs a
-/// presentation queued behind the closing one.
-public protocol ReplaceableWhileClosing: UIViewController {}
-
 public extension UIViewController {
     func addFullScreenChild(_ viewController: UIViewController) {
         addChild(viewController)
@@ -72,31 +67,13 @@ public extension UIViewController {
         return deepPresented
     }
 
-    /// Whether the presented view controller is still being presented or dismissed.
-    ///
-    /// On iOS 26 a dismissing popover morphs back into its source for about a second while the
-    /// screen stays interactive. Presenting during that transition corrupts UIKit's state: the next
-    /// presented sheet keeps `isBeingDismissed` stuck and ignores every dismiss. Check this before
-    /// presenting and drop the presentation instead, as `presentPopover(_:pointingTo:)`,
-    /// NoorUI's `BaseViewController` and `ModalPresentationCoordinator` do, through
-    /// `presentationWouldStartMidTransition(_:)` for the first two.
+    /// Whether the presented view controller is still being presented or dismissed. To decide whether
+    /// to present now, use `presentationWouldStartMidTransition(_:)`.
     var isPresentationTransitioning: Bool {
         guard let presentedViewController else {
             return false
         }
         return presentedViewController.isBeingPresented || presentedViewController.isBeingDismissed
-    }
-
-    /// Whether presenting `viewController` now would start mid-transition. A `ReplaceableWhileClosing` view
-    /// controller may still replace a closing one of its own type.
-    func presentationWouldStartMidTransition(_ viewController: UIViewController) -> Bool {
-        guard isPresentationTransitioning, let presentedViewController else {
-            return false
-        }
-        let replacesItself = viewController is ReplaceableWhileClosing
-            && presentedViewController.isBeingDismissed
-            && type(of: presentedViewController) == type(of: viewController)
-        return !replacesItself
     }
 
     /// Searches the receiver and its containment hierarchy breadth-first for a view controller of the requested type.

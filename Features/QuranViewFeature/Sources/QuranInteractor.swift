@@ -73,7 +73,8 @@ protocol QuranPresentable: UIViewController {
         presented: @escaping () -> Void
     )
     var readingBookmarkPopover: ReadingBookmarkBarMenuViewController? { get }
-    /// Returns whether it was showing, or still opening or closing.
+    /// Returns whether it was showing or still opening. One already closing counts as closed, so a tap on the
+    /// ribbon while it closes opens it again.
     @discardableResult
     func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)

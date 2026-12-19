@@ -103,7 +103,7 @@ extension UIViewController {
     ) {
         // Bar buttons stay tappable while a popover morphs back into them; see
         // `isPresentationTransitioning`.
-        guard !isPresentationTransitioning else {
+        guard !presentationWouldStartMidTransition(presented) else {
             logger.warning("Dropped presenting popover \(type(of: presented)) during a presentation transition")
             return
         }

@@ -33,7 +33,7 @@ open class BaseViewController: UIViewController {
         animated flag: Bool,
         completion: (() -> Void)? = nil
     ) {
-        guard !isPresentationTransitioning else {
+        guard !presentationWouldStartMidTransition(viewControllerToPresent) else {
             logger.warning("Dropped presenting \(type(of: viewControllerToPresent)) during a presentation transition")
             presentationWasDropped(viewControllerToPresent)
             return

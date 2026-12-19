@@ -8,6 +8,11 @@
 import UIKit
 import VLogging
 
+/// A view controller whose dismissal never leads to another presentation, so a new one can be presented while the
+/// last one still closes. Tested on iOS 26.5 and 27.2; the corruption `isPresentationTransitioning` describes needs a
+/// presentation queued behind the closing one.
+public protocol ReplaceableWhileClosing: UIViewController {}
+
 public extension UIViewController {
     func addFullScreenChild(_ viewController: UIViewController) {
         addChild(viewController)
@@ -73,7 +78,8 @@ public extension UIViewController {
     /// screen stays interactive. Presenting during that transition corrupts UIKit's state: the next
     /// presented sheet keeps `isBeingDismissed` stuck and ignores every dismiss. Check this before
     /// presenting and drop the presentation instead, as `presentPopover(_:pointingTo:)`,
-    /// NoorUI's `BaseViewController` and `ModalPresentationCoordinator` do.
+    /// NoorUI's `BaseViewController` and `ModalPresentationCoordinator` do, through
+    /// `presentationWouldStartMidTransition(_:)` for the first two.
     var isPresentationTransitioning: Bool {
         guard let presentedViewController else {
             return false
@@ -81,18 +87,16 @@ public extension UIViewController {
         return presentedViewController.isBeingPresented || presentedViewController.isBeingDismissed
     }
 
-    /// Runs `action` once the presented view controller finishes being presented or dismissed, a turn after the
-    /// transition ends, since UIKit may still report it inside its completion. Returns false, without running
-    /// `action`, when there is no transition to wait for.
-    @discardableResult
-    func whenPresentationTransitionEnds(_ action: @escaping () -> Void) -> Bool {
+    /// Whether presenting `viewController` now would start mid-transition. A `ReplaceableWhileClosing` view
+    /// controller may still replace a closing one of its own type.
+    func presentationWouldStartMidTransition(_ viewController: UIViewController) -> Bool {
         guard isPresentationTransitioning, let presentedViewController else {
             return false
         }
-        let coordinator = presentedViewController.transitionCoordinator ?? transitionCoordinator
-        return coordinator?.animate(alongsideTransition: nil) { _ in
-            DispatchQueue.main.async(execute: action)
-        } ?? false
+        let replacesItself = viewController is ReplaceableWhileClosing
+            && presentedViewController.isBeingDismissed
+            && type(of: presentedViewController) == type(of: viewController)
+        return !replacesItself
     }
 
     /// Searches the receiver and its containment hierarchy breadth-first for a view controller of the requested type.

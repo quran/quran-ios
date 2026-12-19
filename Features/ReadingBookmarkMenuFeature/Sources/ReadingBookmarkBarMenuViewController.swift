@@ -7,9 +7,10 @@ import NoorUI
 import UIKit
 import UIx
 
-/// The reader bar's reading bookmark popover.
+/// The reader bar's reading bookmark popover. On iOS 26 it morphs back into the ribbon for about half a second as it
+/// closes, and a tap on the ribbon then opens a new one at once.
 @MainActor
-public final class ReadingBookmarkBarMenuViewController: UIViewController {
+public final class ReadingBookmarkBarMenuViewController: UIViewController, ReplaceableWhileClosing {
     // MARK: Lifecycle
 
     init(viewModel: ReadingBookmarkBarMenuViewModel) {

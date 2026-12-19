@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Aktifkan pencatatan penyahpepijatan";
 "diagnostics.enable_debug_logs.details" = "Tetapan akan berkuatkuasa pada mulanya semula aplikasi seterusnya.";
 "diagnostics.enable_debug_logs.always_on" = "Pencatatan penyahpepijatan sentiasa aktif dalam binaan ini.";
+"diagnostics.enable_debug_logs.contents" = "Log penyahpepijatan juga merekodkan nota dan penanda anda yang disegerakkan, serta nama dan e-mel anda. Kongsikannya hanya dengan orang yang anda percayai.";
 "new.title" = "Apa yang baru";
 "new.action" = "Teruskan";
 /* New app icon */

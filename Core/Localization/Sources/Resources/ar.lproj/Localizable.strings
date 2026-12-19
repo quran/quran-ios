@@ -387,6 +387,7 @@
 "diagnostics.enable_debug_logs" = "تمكين تسجيل التصحيح";
 "diagnostics.enable_debug_logs.details" = "سيكون للإعداد تأثير عند إعادة تشغيل التطبيق التالية.";
 "diagnostics.enable_debug_logs.always_on" = "تسجيل التصحيح مفعّل دائمًا في هذا الإصدار.";
+"diagnostics.enable_debug_logs.contents" = "تسجّل سجلات التصحيح أيضًا ملاحظاتك ومرجعياتك المتزامنة واسمك وبريدك الإلكتروني. لا تشاركها إلا مع من تثق به.";
 "new.title" = "المضاف حديثاً";
 "new.action" = "استمر";
 /* New app icon */

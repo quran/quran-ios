@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Tuzatish qaydini yoqish";
 "diagnostics.enable_debug_logs.details" = "Bu sozlama ilovani keyingi qayta ishga tushirilganda amalga oshadi.";
 "diagnostics.enable_debug_logs.always_on" = "Bu versiyada tuzatish qaydi doim yoqilgan.";
+"diagnostics.enable_debug_logs.contents" = "Tuzatish qaydlari sinxronlangan eslatmalaringiz, xatchoʻplaringiz, ismingiz va email manzilingizni ham yozib oladi. Ularni faqat ishonchli odam bilan ulashing.";
 "new.title" = "Yangiliklar";
 "new.action" = "Davom etish";
 /* New app icon */

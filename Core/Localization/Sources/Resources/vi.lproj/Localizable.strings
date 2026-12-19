@@ -379,6 +379,7 @@
 "diagnostics.enable_debug_logs" = "Kích hoạt ghi nhật ký gỡ lỗi";
 "diagnostics.enable_debug_logs.details" = "Cài đặt này sẽ có hiệu lực khi ứng dụng được khởi động lại lần tiếp theo.";
 "diagnostics.enable_debug_logs.always_on" = "Ghi nhật ký gỡ lỗi luôn được bật trong bản dựng này.";
+"diagnostics.enable_debug_logs.contents" = "Nhật ký gỡ lỗi cũng ghi lại ghi chú và đánh dấu đã đồng bộ, tên và email của bạn. Chỉ chia sẻ chúng với người bạn tin tưởng.";
 "new.title" = "Có gì mới";
 "new.action" = "Tiếp";
 /* New app icon */

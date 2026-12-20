@@ -24,19 +24,28 @@ public enum QuranSyncSignIn {
     ) async throws(AuthenticationClientError) -> AuthenticationState? {
         analytics.quranSyncSignIn(from: source)
         logger.info("Quran Sync: starting sign in from \(source.rawValue)")
+        let start = Date()
+        func logResult(_ result: QuranSyncSignInResult) {
+            analytics.quranSyncSignInResult(result, from: source, duration: Date().timeIntervalSince(start))
+        }
         do {
             try await authenticationClient.login(on: viewController)
         } catch .cancelled {
             logger.info("Quran Sync: sign in cancelled from \(source.rawValue)")
+            logResult(.cancelled)
             return nil
         } catch {
             logger.error("Quran Sync: failed to sign in from \(source.rawValue): \(error)")
+            logResult(.failed(error))
             throw error
         }
         let state = await authenticationClient.authenticationState
         logger.info("Quran Sync: sign in completed from \(source.rawValue). State: \(state)")
         if state == .authenticated {
+            logResult(.signedIn)
             SyncSignInNudge.stopAfterSignIn()
+        } else {
+            logResult(.notSignedIn)
         }
         return state
     }

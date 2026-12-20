@@ -85,6 +85,45 @@ public final class CollectionTracker<Item: Hashable> {
         }
         return nil
     }
+
+    /// The tracked collection's visible items, from the top of its scroll view down, or none while
+    /// it's out of a window.
+    ///
+    /// The top excludes the scroll view's content inset, such as the safe area. Side-by-side collections
+    /// can share the tracker's view hierarchy, so only the scroll view under the tracked collection counts.
+    public func itemsFromVisibleTop() -> [Item] {
+        guard let view, view.window != nil else {
+            return []
+        }
+        let center = view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
+        let scrollView = visibleViews.lazy
+            .compactMap(\.enclosingScrollView)
+            .first { $0.convert($0.bounds, to: nil).contains(center) }
+        guard let scrollView else {
+            return []
+        }
+        let views = visibleViews.filter { $0.enclosingScrollView === scrollView }
+        let top = scrollView.contentOffset.y + scrollView.adjustedContentInset.top
+        let bottom = scrollView.contentOffset.y + scrollView.bounds.height - scrollView.adjustedContentInset.bottom
+        return views
+            .map { (item: $0.item, frame: $0.convert($0.bounds, to: scrollView)) }
+            .filter { $0.frame.maxY > top && $0.frame.minY < bottom }
+            .sorted { $0.frame.minY < $1.frame.minY }
+            .map(\.item)
+    }
+}
+
+private extension UIView {
+    var enclosingScrollView: UIScrollView? {
+        var view = superview
+        while let current = view {
+            if let scrollView = current as? UIScrollView {
+                return scrollView
+            }
+            view = current.superview
+        }
+        return nil
+    }
 }
 
 private struct CollectionTrackerModifier<Item: Hashable>: ViewModifier {

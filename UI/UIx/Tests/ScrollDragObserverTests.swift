@@ -112,6 +112,30 @@ final class ScrollDragObserverTests: XCTestCase {
         XCTAssertEqual(drags, 0)
     }
 
+    func test_scrollWithoutADragRunsSettledOnceItComesToRest() throws {
+        var drags = 0
+        var settles = 0
+        let host = host(
+            ScrollView {
+                Color.clear.frame(height: 2000)
+            }
+            .onScroll(dragBegan: { drags += 1 }, settled: { settles += 1 })
+        )
+        defer { host.window.isHidden = true }
+        let observer = try XCTUnwrap(host.content.findSubview(ofType: ScrollDragObserverView.self))
+        let scrollView = try XCTUnwrap(observer.scrollView)
+
+        // Such as VoiceOver or keyboard scrolling, which move the content without the pan gesture.
+        scrollView.setContentOffset(CGPoint(x: 0, y: 300), animated: false)
+        scrollView.setContentOffset(CGPoint(x: 0, y: 500), animated: false)
+        XCTAssertEqual(settles, 0)
+
+        XCTAssertTrue(wait { settles > 0 })
+        drainMainQueue()
+        XCTAssertEqual(settles, 1)
+        XCTAssertEqual(drags, 0)
+    }
+
     func test_observesModifiedScrollViewInsteadOfAnEarlierHorizontalOne() throws {
         let host = host(
             VStack(spacing: 0) {
@@ -443,6 +467,15 @@ final class ScrollDragObserverTests: XCTestCase {
         page.view.layoutIfNeeded()
         drainMainQueue()
         return (window, pager, page.view)
+    }
+
+    /// Runs the main run loop until `condition` holds, returning whether it did before the timeout.
+    private func wait(timeout: TimeInterval = 5, until condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !condition(), Date() < deadline {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+        }
+        return condition()
     }
 
     private func drainMainQueue() {

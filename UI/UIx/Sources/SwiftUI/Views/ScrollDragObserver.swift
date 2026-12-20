@@ -16,8 +16,19 @@ extension View {
     /// scroll view's pan gesture: programmatic ones such as `ScrollViewProxy.scrollTo`, VoiceOver and
     /// keyboard scrolling, or a status-bar tap.
     public func onScrollDragBegan(perform action: @escaping () -> Void) -> some View {
+        onScroll(dragBegan: action)
+    }
+
+    /// Observes the vertical `ScrollView` or `List` this modifier is applied to.
+    ///
+    /// - Parameters:
+    ///   - dragBegan: Called when the user starts a drag that can scroll it, as `onScrollDragBegan` describes.
+    ///   - settled: Called once it stops moving after any scroll, whatever moved it: a drag and its
+    ///     deceleration, `ScrollViewProxy.scrollTo`, VoiceOver and keyboard scrolling, or a status-bar tap.
+    ///     It isn't called while the content is out of a window.
+    public func onScroll(dragBegan: (() -> Void)? = nil, settled: (() -> Void)? = nil) -> some View {
         background(
-            ScrollDragObserver(action: action)
+            ScrollDragObserver(dragBeganAction: dragBegan, settledAction: settled)
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
         )
@@ -25,14 +36,16 @@ extension View {
 }
 
 private struct ScrollDragObserver: UIViewRepresentable {
-    let action: () -> Void
+    let dragBeganAction: (() -> Void)?
+    let settledAction: (() -> Void)?
 
     func makeUIView(context: Context) -> ScrollDragObserverView {
-        ScrollDragObserverView(action: action)
+        ScrollDragObserverView(dragBeganAction: dragBeganAction, settledAction: settledAction)
     }
 
     func updateUIView(_ view: ScrollDragObserverView, context: Context) {
-        view.action = action
+        view.dragBeganAction = dragBeganAction
+        view.settledAction = settledAction
         // SwiftUI may have inserted or replaced the scroll view. It usually calls this on each body
         // update because the action's captured context changes, though that's undocumented; layout
         // and window changes remain the fallback.
@@ -40,15 +53,17 @@ private struct ScrollDragObserver: UIViewRepresentable {
     }
 }
 
-/// Watches the pan gesture of the scroll view that the observer is the background of.
+/// Watches the pan gesture and the content offset of the scroll view that the observer is the background of.
 ///
 /// Adding a target to the pan gesture doesn't change how the scroll view scrolls,
-/// unlike a SwiftUI drag gesture on the scrolling content.
+/// unlike a SwiftUI drag gesture on the scrolling content. The scroll view's delegate belongs to
+/// SwiftUI, so its content offset tells when scrolling settles.
 final class ScrollDragObserverView: UIView {
     // MARK: Lifecycle
 
-    init(action: @escaping () -> Void) {
-        self.action = action
+    init(dragBeganAction: (() -> Void)?, settledAction: (() -> Void)? = nil) {
+        self.dragBeganAction = dragBeganAction
+        self.settledAction = settledAction
         super.init(frame: .zero)
         isHidden = true
         isUserInteractionEnabled = false
@@ -61,8 +76,23 @@ final class ScrollDragObserverView: UIView {
 
     // MARK: Internal
 
-    var action: () -> Void
-    private(set) weak var scrollView: UIScrollView?
+    var dragBeganAction: (() -> Void)?
+
+    var settledAction: (() -> Void)? {
+        didSet {
+            if (oldValue == nil) != (settledAction == nil) {
+                updateContentOffsetObservation()
+            }
+        }
+    }
+
+    private(set) weak var scrollView: UIScrollView? {
+        didSet {
+            if oldValue !== scrollView {
+                updateContentOffsetObservation()
+            }
+        }
+    }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
@@ -91,13 +121,59 @@ final class ScrollDragObserverView: UIView {
     func panGestureChanged(_ gesture: UIPanGestureRecognizer) {
         // Content that fits still bounces before iOS 16.4's `scrollBounceBehavior(.basedOnSize)`.
         if gesture.state == .began, let scrollView, scrollView.canScrollContentVertically {
-            action()
+            dragBeganAction?()
         }
     }
 
     // MARK: Private
 
+    /// How long the content offset stays put before scrolling counts as settled.
+    private static let settleDelay: TimeInterval = 0.15
+
     private var isScrollViewUpdateScheduled = false
+    private var contentOffsetObservation: NSKeyValueObservation?
+    /// The wait after the latest move; each move restarts it.
+    private var pendingSettle: DispatchWorkItem?
+
+    /// Watches the content offset only while there's a settled action to call.
+    private func updateContentOffsetObservation() {
+        pendingSettle?.cancel()
+        pendingSettle = nil
+        guard settledAction != nil, let scrollView else {
+            contentOffsetObservation = nil
+            return
+        }
+        contentOffsetObservation = scrollView.observe(\.contentOffset, options: [.old, .new]) { [weak self] _, change in
+            guard change.oldValue != change.newValue else {
+                return
+            }
+            MainActor.assumeIsolated {
+                self?.scheduleSettle()
+            }
+        }
+    }
+
+    /// Calls the settled action once the content offset stops changing and no finger holds the content.
+    private func scheduleSettle() {
+        pendingSettle?.cancel()
+        guard window != nil else {
+            pendingSettle = nil
+            return
+        }
+        let settle = DispatchWorkItem { [weak self] in
+            guard let self, window != nil, let scrollView else {
+                return
+            }
+            if scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating {
+                scheduleSettle()
+            } else {
+                pendingSettle = nil
+                settledAction?()
+            }
+        }
+        pendingSettle = settle
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.settleDelay, execute: settle)
+    }
 
     private func updateScrollViewOrRetry() {
         // SwiftUI can insert or lay out the scroll view after its background, such as moving it after

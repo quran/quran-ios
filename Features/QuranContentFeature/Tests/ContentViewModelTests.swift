@@ -111,6 +111,17 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(service.overlays.navigationTarget, verse(1))
     }
 
+    func testModeChangeForgetsTheTranslationReaderPositions() {
+        let sut = makeSUT()
+        let positions = sut.deps.translationDataSourceBuilder.readerPositions
+        let page = verse(1).page
+        positions.setItem(.verseNumber(verse(3)), on: page)
+
+        QuranContentStatePreferences.shared.quranMode = .translation
+
+        XCTAssertNil(positions.item(on: page))
+    }
+
     func testPaginationChangeScrollsRebuiltContentToTheNavigatedVerse() {
         let sut = makeSUT()
         sut.onPageContentAppear(pagingStrategy: .singlePage)
@@ -231,6 +242,28 @@ final class ContentViewModelTests: XCTestCase {
         sut.onPagingStrategyChange(.singlePage)
 
         XCTAssertEqual(sut.visiblePages, [page(6)])
+    }
+
+    func testPaginationChangeKeepsTheTranslationRowsOfTheShownPages() {
+        let sut = makeSUT(initialPage: page(4))
+        sut.onPagingStrategyChange(.singlePage)
+        let positions = sut.deps.translationDataSourceBuilder.readerPositions
+        let row3 = TranslationItemId.verseNumber(page(3).firstVerse)
+        let row4 = TranslationItemId.verseNumber(page(4).firstVerse)
+        positions.setItem(row4, on: page(4))
+
+        sut.onPagingStrategyChange(.doublePage)
+        positions.setItem(row3, on: page(3))
+
+        XCTAssertEqual(positions.item(on: page(3)), row3)
+        XCTAssertEqual(positions.item(on: page(4)), row4)
+
+        sut.onPagingStrategyChange(.singlePage)
+        // A late settle from the spread's other page, which is leaving, saves nothing.
+        positions.setItem(row3, on: page(3))
+
+        XCTAssertNil(positions.item(on: page(3)))
+        XCTAssertEqual(positions.item(on: page(4)), row4)
     }
 
     // MARK: Dim Other Ayahs

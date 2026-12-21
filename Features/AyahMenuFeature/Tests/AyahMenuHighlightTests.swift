@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
@@ -235,4 +234,3 @@ final class AyahMenuHighlightTests: XCTestCase {
         return try await iterator.next() ?? []
     }
 }
-#endif

@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClient
 import AuthenticationClientFake
 import Combine
 import Localization
-import MobileSync
+import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -948,5 +947,3 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 private final class LatestReadingBookmarks {
     var value: [PlacedReadingBookmark]?
 }
-
-#endif

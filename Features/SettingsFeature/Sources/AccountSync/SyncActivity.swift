@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivity.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import VLogging
 
 /// What MobileSync says about syncing: the live status, the recent runs and the items that don't sync.
@@ -152,4 +151,3 @@ func forward<Element, Value>(
         }
     }
 }
-#endif

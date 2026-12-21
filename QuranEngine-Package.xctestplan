@@ -157,20 +157,6 @@
     {
       "target" : {
         "containerPath" : "container:",
-        "identifier" : "NotePersistenceTests",
-        "name" : "NotePersistenceTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:",
-        "identifier" : "PageBookmarkPersistenceTests",
-        "name" : "PageBookmarkPersistenceTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:",
         "identifier" : "SQLitePersistenceTests",
         "name" : "SQLitePersistenceTests"
       }
@@ -390,13 +376,6 @@
         "containerPath" : "container:",
         "identifier" : "SearchFeatureTests",
         "name" : "SearchFeatureTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:",
-        "identifier" : "SyncedPageBookmarkPersistenceTests",
-        "name" : "SyncedPageBookmarkPersistenceTests"
       }
     },
     {

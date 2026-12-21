@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import Analytics
 import AnalyticsFake
@@ -14,8 +13,8 @@ import CoreDataPersistenceTestSupport
 import FeaturesSupport
 import Foundation
 import LegacyDataPersistence
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import ReadingSelectorFeature
 import SettingsService
 import TranslationsFeature
@@ -549,5 +548,3 @@ private func makeUser(email: String?) -> MobileSyncUser {
         email: email
     )
 }
-
-#endif

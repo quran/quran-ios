@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 //
 //  MobileSyncAyahHighlightService.swift
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities
@@ -91,4 +90,3 @@ private extension HighlightColor {
         }
     }
 }
-#endif

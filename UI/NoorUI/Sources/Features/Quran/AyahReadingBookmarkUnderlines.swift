@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahReadingBookmarkUnderlines.swift
 //
@@ -129,4 +128,3 @@ private struct AyahReadingBookmarkUnderlinesPreview: View {
 #Preview("Reading bookmark underlines") {
     AyahReadingBookmarkUnderlinesPreview()
 }
-#endif

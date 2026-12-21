@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkCollectionsViewModel.swift
 //
@@ -9,7 +8,7 @@ import Combine
 import FeaturesSupport
 import Foundation
 import LegacyDataMigration
-import MobileSync
+import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -483,4 +482,3 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
     }
 }
-#endif

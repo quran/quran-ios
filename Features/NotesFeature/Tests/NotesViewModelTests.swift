@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AuthenticationClient
 import AuthenticationClientFake
 import Combine
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranLocalization
@@ -405,5 +404,3 @@ final class NotesViewModelTests: XCTestCase {
         XCTFail("Condition was not met in time", file: file, line: line)
     }
 }
-
-#endif

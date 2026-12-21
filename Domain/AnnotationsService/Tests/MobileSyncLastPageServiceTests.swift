@@ -1,6 +1,5 @@
-#if QURAN_SYNC
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranKit
 import XCTest
 @testable import AnnotationsService
@@ -345,4 +344,3 @@ final class MobileSyncLastPageServiceTests: XCTestCase {
         return try await iterator.next() ?? []
     }
 }
-#endif

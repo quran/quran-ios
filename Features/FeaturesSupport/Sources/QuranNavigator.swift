@@ -12,8 +12,6 @@ import QuranKit
 public protocol QuranNavigator: AnyObject {
     func navigateTo(page: Page, lastPage: LastPage?)
     func navigateTo(ayah: AyahNumber, lastPage: LastPage?)
-    #if QURAN_SYNC
     /// Opens the Quran at `readingBookmark`, which the reader then offers first.
     func navigateTo(readingBookmark: PlacedReadingBookmark)
-    #endif
 }

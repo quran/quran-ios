@@ -1,8 +1,7 @@
-#if QURAN_SYNC
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import NoorUI
 import XCTest
 @testable import SettingsFeature
@@ -433,5 +432,3 @@ func date(_ seconds: TimeInterval) -> Date {
 private func nonBreaking(_ time: String) -> String {
     time.replacingOccurrences(of: " ", with: "\u{00A0}")
 }
-
-#endif

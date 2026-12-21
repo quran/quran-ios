@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import SwiftUI
@@ -208,4 +207,3 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         .readingBookmark(.init(slot, name: name))
     }
 }
-#endif

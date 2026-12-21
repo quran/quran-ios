@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "Menambah penanda buku...";
 "bookmarks.no-data.text" = "Ketika anda membaca Al-Quran, tekan butang penanda buku untuk menandakan halaman semasa.";
 "bookmarks.delete-all" = "Padam semua";
-"bookmarks.delete-all.confirmation" = "Adakah anda pasti mahu memadam semua penanda halaman?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Tanda halaman ini";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Alih keluar penanda halaman";
 "bookmarks.collections" = "Koleksi";
 "bookmarks.collections.add" = "Tambah koleksi";
 "bookmarks.highlights" = "Sorotan";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "Simpan ayat dalam Kegemaran atau koleksi anda sendiri, seperti Doa atau Ulangan Hafazan.";
 "notes.sync.no-data.title" = "Belum ada nota";
 "notes.sync.no-data.text" = "Tekan dan tahan pada Ayah semasa membaca, kemudian tekan “Tambah nota” untuk menulis nota pertama anda.";
-"notes.no-data.title" = "Menambah penekanan Ayah...";
-"notes.no-data.text" = "Tekan dan tahan pada Ayah. Anda boleh meluaskan pilihan untuk merangkumi beberapa Ayat, kemudian tekan butang penanda buku.";
 "notes.new" = "Nota baharu";
-"notes.delete.alert.title" = "Padamkan penonjolan";
-"notes.delete.alert.body" = "Nota yang berkaitan juga akan dipadamkan.";
 "notes.delete-note.alert.title" = "Padam nota";
 "notes.delete-note.alert.body" = "Nota ini akan dipadamkan.";
 "notes.editor.edited" = "Disunting %@";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "Buang";
 "notes.editor.discard.keep-editing" = "Teruskan mengedit";
 "notes.editor.note-divider" = "NOTA ANDA";
-"notes.icloud.alert.title" = "Penyegerakan iCloud";
-"notes.icloud.alert.body" = "Aplikasi ini menggunakan iCloud untuk menyelaraskan penanda buku & nota di seluruh peranti anda. Anda boleh mematikannya dari tetapan iCloud peranti anda.";
 "notes.search.placeholder.text" = "Cari nota anda";
 "notes.search.no-results.title" = "Tiada nota yang sepadan dengan \"%@\"";
 "notes.search.no-results.text" = "Cuba perkataan lain daripada nota yang anda simpan atau nama surah.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
 "ayah.menu.copy" = "Salin";
 "ayah.menu.share" = "Kongsi...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Kongsi";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Terjemahan";
 "ayah.menu.save-to-collection" = "Simpan ke koleksi...";
 "ayah.menu.play-end-juz" = "hingga akhir Juz'";
 "ayah.menu.play-end-surah" = "hingga akhir Surah";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "ayat yang dipilih";
 "ayah.menu.selected-verses" = "ayat-ayat yang dipilih";
 "ayah.menu.highlight" = "Sorot";
-"ayah.menu.highlight-select-color" = "pilih warna";
 "ayah.menu.add-note" = "Tambah nota";
 "ayah.menu.edit-note" = "Edit nota";
 "ayah.menu.notes-count" = "Nota (%d)";
-"ayah.menu.delete-note" = "Padam nota";
 "ayah.menu.delete-highlight" = "Padam sorotan";
 "ayah.menu.reading-bookmark.title" = "Penanda bacaan";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Pilih satu ayat sahaja";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "Penanda bacaan pada %@ telah dialih keluar";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Baharu";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Merah";
 "highlight.color.green" = "Hijau";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "Aktifkan pencatatan penyahpepijatan";
 "diagnostics.enable_debug_logs.details" = "Tetapan akan berkuatkuasa pada mulanya semula aplikasi seterusnya.";
 "diagnostics.enable_debug_logs.always_on" = "Pencatatan penyahpepijatan sentiasa aktif dalam binaan ini.";
+"diagnostics.enable_debug_logs.contents" = "Log penyahpepijatan juga merekodkan nota dan penanda anda yang disegerakkan, serta nama dan e-mel anda. Kongsikannya hanya dengan orang yang anda percayai.";
 "new.title" = "Apa yang baru";
 "new.action" = "Teruskan";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "Alih %@ ke sini";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Hapus %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Letak penanda bacaan di sini";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Alih penanda bacaan ke sini";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Hapus penanda bacaan";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ disimpan pada %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Setiap penyegerakan dengan Quran.com dipaparkan di sini.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Segerakkan sekarang";

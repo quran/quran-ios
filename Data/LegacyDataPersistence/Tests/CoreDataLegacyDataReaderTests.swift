@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  CoreDataLegacyDataReaderTests.swift
 //
@@ -11,7 +10,7 @@ import CoreDataModel
 import CoreDataPersistence
 import CoreDataPersistenceTestSupport
 import LegacyDataPersistence
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import XCTest
 
@@ -362,4 +361,3 @@ private extension NSManagedObjectContext {
         }
     }
 }
-#endif

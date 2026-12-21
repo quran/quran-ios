@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "Xatcho'plar qo'shilmoqda...";
 "bookmarks.no-data.text" = "Qur'onni o'qiyotganda, joriy sahifani belgilash uchun xatcho'p tugmasini bosing.";
 "bookmarks.delete-all" = "Hammasini o‘chirish";
-"bookmarks.delete-all.confirmation" = "Barcha xatcho‘plarni o‘chirmoqchi ekaningizga ishonchingiz komilmi?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Sahifani xatchoʻplash";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Sahifa xatchoʻpini oʻchirish";
 "bookmarks.collections" = "To‘plamlar";
 "bookmarks.collections.add" = "To‘plam qo‘shish";
 "bookmarks.highlights" = "Ajratilganlar";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "Oyatlarni Sevimlilarga yoki Duolar, Hifz takrori kabi o‘z to‘plamlaringizga saqlang.";
 "notes.sync.no-data.title" = "Hali eslatmalar yo‘q";
 "notes.sync.no-data.text" = "O‘qish paytida oyat ustiga bosib turing, so‘ng birinchi eslatmangizni yozish uchun “Eslatma qo‘shish”ni bosing.";
-"notes.no-data.title" = "Oyat ta'kidlarini qo'shish...";
-"notes.no-data.text" = "Oyat ustiga bosing va ushlab turing. Tanlovni bir nechta oyatlarni o'z ichiga oladigan qilib kengaytirishingiz mumkin, keyin xatcho'p tugmasini bosing.";
 "notes.new" = "Yangi eslatma";
-"notes.delete.alert.title" = "Ta'kidni o'chirish";
-"notes.delete.alert.body" = "Bog'liq eslatma ham o'chiriladi.";
 "notes.delete-note.alert.title" = "Eslatmani o‘chirish";
 "notes.delete-note.alert.body" = "Bu eslatma o‘chiriladi.";
 "notes.editor.edited" = "%@ tahrirlandi";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "Voz kechish";
 "notes.editor.discard.keep-editing" = "Tahrirlashni davom ettirish";
 "notes.editor.note-divider" = "ESLATMANGIZ";
-"notes.icloud.alert.title" = "iCloud sinxronizatsiyasi";
-"notes.icloud.alert.body" = "Ushbu ilova qurilmalaringizda xatcho'plar va eslatmalar sinxronlash uchun iCloud'dan foydalanadi. Uni qurilmangizning iCloud sozlamalaridan o'chirib qo'yishingiz mumkin.";
 "notes.search.placeholder.text" = "Eslatmalaringizdan qidiring";
 "notes.search.no-results.title" = "\"%@\" ga mos keluvchi eslatma yo'q";
 "notes.search.no-results.text" = "Saqlangan eslatmadan boshqa so'z yoki sura nomini sinab ko'ring.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "Ajratilganlaringiz Xatchoʻplar boʻlimida.";
 "ayah.menu.copy" = "Nusxalash";
 "ayah.menu.share" = "Ulashish...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Ulashish";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Tarjima";
 "ayah.menu.save-to-collection" = "To‘plamga saqlash...";
 "ayah.menu.play-end-juz" = "Juz' oxirigacha";
 "ayah.menu.play-end-surah" = "Surah oxirigacha";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "tanlangan oyat";
 "ayah.menu.selected-verses" = "tanlangan oyatlar";
 "ayah.menu.highlight" = "Ajratib ko'rsatish";
-"ayah.menu.highlight-select-color" = "rangni tanlash";
 "ayah.menu.add-note" = "Eslatma qo'shish";
 "ayah.menu.edit-note" = "Eslatmani tahrirlash";
 "ayah.menu.notes-count" = "Eslatmalar (%d)";
-"ayah.menu.delete-note" = "Eslatmani o'chirish";
 "ayah.menu.delete-highlight" = "Ajratib ko'rsatishni o'chirish";
 "ayah.menu.reading-bookmark.title" = "O‘qish xatcho‘pi";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Bitta oyatni tanlang";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "%@ dagi o‘qish xatcho‘pi olib tashlandi";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Yangi";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Qizil";
 "highlight.color.green" = "Yashil";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "Tuzatish qaydini yoqish";
 "diagnostics.enable_debug_logs.details" = "Bu sozlama ilovani keyingi qayta ishga tushirilganda amalga oshadi.";
 "diagnostics.enable_debug_logs.always_on" = "Bu versiyada tuzatish qaydi doim yoqilgan.";
+"diagnostics.enable_debug_logs.contents" = "Tuzatish qaydlari sinxronlangan eslatmalaringiz, xatchoʻplaringiz, ismingiz va email manzilingizni ham yozib oladi. Ularni faqat ishonchli odam bilan ulashing.";
 "new.title" = "Yangiliklar";
 "new.action" = "Davom etish";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "Bu yerga ko‘chirish: %@";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Oʻchirish: %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "O‘qish xatcho‘pini shu yerga qo‘yish";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "O‘qish xatcho‘pini bu yerga ko‘chirish";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "O‘qish xatcho‘pini o‘chirish";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "“%1$@” xatcho‘pi %2$@ da saqlandi";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Quran.com bilan har bir sinxronlash shu yerda ko‘rinadi.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Hozir sinxronlash";

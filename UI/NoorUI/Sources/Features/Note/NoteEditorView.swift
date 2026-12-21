@@ -7,7 +7,6 @@
 //
 
 import Localization
-import QuranAnnotations
 import QuranKit
 import SwiftUI
 import UIx
@@ -18,12 +17,10 @@ public struct NoteEditorView: View {
 
     public init(
         note: EditableNote,
-        showsColors: Bool = true,
         done: @escaping () -> Void,
         delete: AsyncAction?
     ) {
         _note = StateObject(wrappedValue: note)
-        self.showsColors = showsColors
         self.done = done
         self.delete = delete
     }
@@ -33,7 +30,6 @@ public struct NoteEditorView: View {
     public var body: some View {
         NoteEditorContent(
             note: note,
-            showsColors: showsColors,
             delete: delete
         )
         .populateThemeStyle()
@@ -43,7 +39,6 @@ public struct NoteEditorView: View {
 
     @StateObject var note: EditableNote
 
-    let showsColors: Bool
     let done: () -> Void
     /// Nil hides Delete note, like for a note that was never saved.
     let delete: AsyncAction?
@@ -53,24 +48,18 @@ public struct NoteEditorView: View {
 private struct NoteEditorContent: View {
     @ObservedObject var note: EditableNote
 
-    let showsColors: Bool
     let delete: AsyncAction?
 
     @Environment(\.locale) private var locale
     @Environment(\.themeStyle) private var themeStyle
     @Environment(\.themeColors) private var themeColors
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @ScaledMetric private var highlightSpacing = 12.0
 
     var body: some View {
         VStack(spacing: 0) {
-            if verticalSizeClass != .compact && !showsColors {
+            if verticalSizeClass != .compact {
                 quranDivider
                 quranText
-            }
-
-            if showsColors {
-                highlightPicker
             }
 
             if verticalSizeClass != .compact {
@@ -130,21 +119,6 @@ private struct NoteEditorContent: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
         }
-    }
-
-    private var highlightPicker: some View {
-        HStack(spacing: highlightSpacing) {
-            ForEach(HighlightColor.sortedColors, id: \.self) { color in
-                Button {
-                    note.selectedColor = color
-                } label: {
-                    NoteCircle(color: color.color, selected: color == note.selectedColor)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top)
-        .padding(.bottom, verticalSizeClass == .compact ? 0 : nil)
     }
 
     private var footer: some View {
@@ -209,8 +183,6 @@ private struct NoteEditorContent: View {
 
 @MainActor
 private struct NoteEditorPreview: View {
-    let showsColors: Bool
-
     var body: some View {
         let verses = Quran.hafsMadani1405.suras[15].verses
         NoteEditorView(
@@ -219,20 +191,14 @@ private struct NoteEditorPreview: View {
                 ayahText: "وَقَالَ ٱلَّذِينَ أَشْرَكُوا۟ لَوْ شَآءَ ٱللَّهُ مَا عَبَدْنَا مِن دُونِهِۦ مِن شَىْءٍ نَّحْنُ وَلَآ ءَابَآؤُنَا",
                 reading: .hafs_1405,
                 editedSince: Date(timeIntervalSince1970: 1).timeAgo(),
-                selectedColor: .blue,
                 note: "The “if Allah willed” excuse — the same argument every nation made. Cross-ref 6:148."
             ),
-            showsColors: showsColors,
             done: {},
             delete: {}
         )
     }
 }
 
-#Preview("Synced note") {
-    NoteEditorPreview(showsColors: false)
-}
-
-#Preview("Legacy note") {
-    NoteEditorPreview(showsColors: true)
+#Preview {
+    NoteEditorPreview()
 }

@@ -2,6 +2,7 @@ import AnalyticsFake
 import AnnotationsService
 import AppDependenciesFake
 import CombineSchedulers
+import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranImageFeature
@@ -12,17 +13,12 @@ import UIKit
 import XCTest
 @testable import QuranContentFeature
 @testable import QuranTranslationFeature
-#if QURAN_SYNC
-import MobileSyncTestSupport
-#endif
 
 @MainActor
 final class ContentViewModelTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
-        #if QURAN_SYNC
         try await MobileSyncTestDatabase.shared.reset()
-        #endif
         previousQuranMode = QuranContentStatePreferences.shared.quranMode
         previousDimsOtherAyahs = QuranContentStatePreferences.shared.dimsOtherAyahs
         QuranContentStatePreferences.shared.quranMode = .arabic
@@ -31,9 +27,7 @@ final class ContentViewModelTests: XCTestCase {
     override func tearDown() async throws {
         QuranContentStatePreferences.shared.quranMode = previousQuranMode
         QuranContentStatePreferences.shared.dimsOtherAyahs = previousDimsOtherAyahs
-        #if QURAN_SYNC
         try await MobileSyncTestDatabase.shared.reset()
-        #endif
         try await super.tearDown()
     }
 

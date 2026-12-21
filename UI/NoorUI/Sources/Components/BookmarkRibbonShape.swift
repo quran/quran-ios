@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkRibbonShape.swift
 //
@@ -44,4 +43,3 @@ struct BookmarkRibbonShape: Shape {
     }
     .padding()
 }
-#endif

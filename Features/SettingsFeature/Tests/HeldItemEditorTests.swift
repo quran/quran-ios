@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 
 import AnnotationsService
 import AppDependenciesFake
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import NoorUI
 import NoteEditorFeature
 import UIKit
@@ -170,5 +169,3 @@ final class HeldItemEditorTests: XCTestCase {
         return try await iterator.next()?.map(\.collection.name) ?? []
     }
 }
-
-#endif

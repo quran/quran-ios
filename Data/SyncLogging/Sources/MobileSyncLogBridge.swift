@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncLogBridge.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Logging
-import MobileSync
+import MobileCore
 
 /// Sends Mobile Sync's logs, including its HTTP calls, to swift-log.
 public enum MobileSyncLogBridge {
@@ -16,10 +15,16 @@ public enum MobileSyncLogBridge {
     public static let label = "mobile-sync"
 
     /// Call once after `LoggingSystem.bootstrap` and before the Mobile Sync graph is created.
-    public static func install(level: Logger.Level) {
+    ///
+    /// `fullDetail` adds, at `.debug` and below, sync request and response bodies (notes and bookmarks),
+    /// the profile's name and email, response headers and failure stack traces. Credentials stay out.
+    /// Pass it only for a recording the user turned on, and keep the `label` logger's debug lines out of
+    /// crash reports and the system log.
+    public static func install(level: Logger.Level, fullDetail: Bool = false) {
         MobileSyncLogging.configure(
             sink: MobileSyncSwiftLogSink(logger: Logger(label: label)),
-            minSeverity: minSeverity(for: level)
+            minSeverity: minSeverity(for: level),
+            detail: fullDetail ? .full : .safe
         )
     }
 
@@ -65,4 +70,3 @@ struct MobileSyncSwiftLogSink: MobileSyncLogSink {
 
     private let logger: Logger
 }
-#endif

@@ -8,10 +8,8 @@
 import Analytics
 import AnalyticsFake
 import AppMigrator
-#if QURAN_SYNC
 import AuthenticationClient
 import AuthenticationClientFake
-#endif
 import NoorUI
 import UIKit
 @testable import WhatsNewFeature
@@ -21,7 +19,6 @@ import UIKit
 enum WhatsNewControllerFactory {
     // MARK: Internal
 
-    #if QURAN_SYNC
     static func make(
         analytics: AnalyticsLibrary = AnalyticsLibrarySpy(),
         authenticationClient: any AuthenticationClient = AuthenticationClientFake(),
@@ -34,14 +31,6 @@ enum WhatsNewControllerFactory {
             authenticationClient: authenticationClient
         )
     }
-    #else
-    static func make(
-        analytics: AnalyticsLibrary = AnalyticsLibrarySpy(),
-        launchVersion: LaunchVersionUpdate
-    ) -> AppWhatsNewController {
-        AppWhatsNewController(analytics: analytics, launchVersion: launchVersion, appIconCatalog: appIconCatalog)
-    }
-    #endif
 
     // MARK: Private
 

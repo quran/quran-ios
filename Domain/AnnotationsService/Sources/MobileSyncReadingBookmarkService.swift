@@ -1,9 +1,8 @@
-#if QURAN_SYNC
 //
 //  MobileSyncReadingBookmarkService.swift
 //
 
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities
@@ -180,4 +179,3 @@ private extension QuranAnnotations.ReadingBookmarkSlot {
         }
     }
 }
-#endif

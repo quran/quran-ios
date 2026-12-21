@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import Localization
 import QuranAnnotations
@@ -84,4 +83,3 @@ public enum ReadingBookmarkUndoToast {
         }
     }
 }
-#endif

@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "خەتكۈچ قوشۇلۋاتىدۇ...";
 "bookmarks.no-data.text" = "قۇرئاننى ئوقۇغاندا، نۆۋەتتىكى بەتنى بەلگىلەش ئۈچۈن خەتكۈچ توپچىسىنى بېسىڭ.";
 "bookmarks.delete-all" = "ھەممىسىنى ئۆچۈرۈش";
-"bookmarks.delete-all.confirmation" = "بارلىق خەتكۈچلەرنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "بۇ بەتنى خەتكۈچلە";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "بەت خەتكۈچىنى ئۆچۈرۈش";
 "bookmarks.collections" = "توپلاملار";
 "bookmarks.collections.add" = "توپلام قوشۇش";
 "bookmarks.highlights" = "يورۇتۇشلار";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ.";
 "notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
 "notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
-"notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
-"notes.no-data.text" = "بىر ئايەتكە بېسىپ تۇتۇڭ. بىرنەچچە ئايەتنى ئۆز ئىچىگە ئالىدىغان قىلىپ تاللاشنى كېڭەيتەلەيسىز، ئاندىن خەتكۈچ توپچىسىنى بېسىڭ.";
 "notes.new" = "يېڭى خاتىرە";
-"notes.delete.alert.title" = "ئەڭ ياخشىسىنى ئۆچۈرۈش";
-"notes.delete.alert.body" = "مۇناسىۋەتلىك ئىزاھاتمۇ ئۆچۈرۈلىدۇ.";
 "notes.delete-note.alert.title" = "خاتىرىنى ئۆچۈرۈش";
 "notes.delete-note.alert.body" = "بۇ خاتىرە ئۆچۈرۈلىدۇ.";
 "notes.editor.edited" = "%@ تەھرىرلەندى";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "تاشلاش";
 "notes.editor.discard.keep-editing" = "تەھرىرلەشنى داۋاملاشتۇرۇش";
 "notes.editor.note-divider" = "خاتىرىڭىز";
-"notes.icloud.alert.title" = "iCloud مۇۋاپىقىيەتلىشىش";
-"notes.icloud.alert.body" = "بۇ ئەپ iCloudنى ئىشلىتىپ، قۇرۇلمىلار ئارا بەلگە ۋە يازمىلارنى ماسلاشتۇرىدۇ. سىز ئۇنى قۇرۇلمىڭىزنىڭ iCloud تەڭشەكلىرىدىن ئۆچۈرەلەيسىز.";
 "notes.search.placeholder.text" = "خاتىرىلىرىڭىزدىن ئىزدەش";
 "notes.search.no-results.title" = "\"%@\" گە ماس كېلىدىغان خاتىرە يوق";
 "notes.search.no-results.text" = "ساقلىغان خاتىرىڭىزدىكى باشقا سۆزنى ياكى سۈرە نامىنى سىناپ كۆرۈڭ.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
 "ayah.menu.copy" = "كۆچۈرۈش";
 "ayah.menu.share" = "ھەمبەھرلەش...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "ھەمبەھرلەش";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "تەرجىمە";
 "ayah.menu.save-to-collection" = "توپلامغا ساقلاش...";
 "ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
 "ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "تاللانغان ئايەت";
 "ayah.menu.selected-verses" = "تاللانغان ئايەتلەر";
 "ayah.menu.highlight" = "يورۇتۇش";
-"ayah.menu.highlight-select-color" = "رەڭ تاللاش";
 "ayah.menu.add-note" = "قەيتىملىك قوشۇش";
 "ayah.menu.edit-note" = "قەيتىملىكنى تەھرىرلەش";
 "ayah.menu.notes-count" = "خاتىرىلەر (%d)";
-"ayah.menu.delete-note" = "قەيتىملىكنى ئۆچۈرۈش";
 "ayah.menu.delete-highlight" = "يورۇتۇشنى ئۆچۈرۈش";
 "ayah.menu.reading-bookmark.title" = "ئوقۇش خەتكۈچى";
 "ayah.menu.reading-bookmark.single-ayah-only" = "بىر ئايەتنى تاللاڭ";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "%@ دىكى ئوقۇش خەتكۈچى ئۆچۈرۈلدى";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "يېڭى";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "قىزىل";
 "highlight.color.green" = "يېشىل";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "تەكشۈرۈش خاتىرىسىنى يولغا قويۇش";
 "diagnostics.enable_debug_logs.details" = "بۇ تەڭشەك كىيىنكى قېتىم ئەپ قايتا باشلاشتا ئىشقا ئاشىدۇ.";
 "diagnostics.enable_debug_logs.always_on" = "بۇ نەشرىدە تەكشۈرۈش خاتىرىسى ھەمىشە قوزغىتىلغان.";
+"diagnostics.enable_debug_logs.contents" = "تەكشۈرۈش خاتىرىلىرى ماس قەدەملەنگەن ئىزاھاتلىرىڭىز، خەتكۈچلىرىڭىز، ئىسمىڭىز ۋە ئېلخەت ئادرېسىڭىزنىمۇ خاتىرىلەيدۇ. ئۇلارنى پەقەت ئىشەنچلىك كىشى بىلەنلا ھەمبەھىرلەڭ.";
 "new.title" = "يېڭىلىقلار";
 "new.action" = "داۋاملاشتۇرۇش";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "بۇ يەرگە يۆتكەش: %@";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "چىقىرىۋەت: %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە قويۇش";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "ئوقۇش خەتكۈچىنى بۇ يەرگە يۆتكەش";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "ئوقۇش خەتكۈچىنى چىقىرىۋەت";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "«%1$@» خەتكۈچى %2$@ دا ساقلاندى";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Quran.com بىلەن بولغان ھەر بىر ماسقەدەملەش بۇ يەردە كۆرۈنىدۇ.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "ھازىر ماسقەدەملەش";

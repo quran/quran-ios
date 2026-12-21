@@ -18,7 +18,6 @@ public struct QuranInput {
         self.navigationAyah = navigationAyah
     }
 
-    #if QURAN_SYNC
     /// Opens the Quran at a reading bookmark, which becomes the reading the reader offers first.
     public init(readingBookmark: PlacedReadingBookmark) {
         switch readingBookmark.placement {
@@ -29,15 +28,12 @@ public struct QuranInput {
         }
         openedReadingBookmark = readingBookmark.slot
     }
-    #endif
 
     // MARK: Public
 
     public let initialPage: Page
     public let lastPage: LastPage?
     public let navigationAyah: AyahNumber?
-    #if QURAN_SYNC
     /// The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
     public private(set) var openedReadingBookmark: ReadingBookmarkSlot?
-    #endif
 }

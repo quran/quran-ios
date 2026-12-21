@@ -1,6 +1,5 @@
-#if QURAN_SYNC
 import Localization
-import MobileSync
+import MobileCore
 import SwiftUI
 
 /// What the sign-out confirmation says: that everything synced, or what signing out loses.
@@ -83,4 +82,3 @@ extension View {
         }
     }
 }
-#endif

@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "Ayraçlar ekleniyor...";
 "bookmarks.no-data.text" = "Kur'an okurken, bulunduğunuz sayfayı işaretlemek için Ayraç butonuna basın.";
 "bookmarks.delete-all" = "Tümünü sil";
-"bookmarks.delete-all.confirmation" = "Tüm yer imlerini silmek istediğinizden emin misiniz?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Sayfayı işaretle";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Sayfa işaretini kaldır";
 "bookmarks.collections" = "Koleksiyonlar";
 "bookmarks.collections.add" = "Koleksiyon ekle";
 "bookmarks.highlights" = "Vurgular";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin.";
 "notes.sync.no-data.title" = "Henüz not yok";
 "notes.sync.no-data.text" = "Okurken bir ayete basılı tutun, ardından ilk notunuzu yazmak için “Not Ekle”ye dokunun.";
-"notes.no-data.title" = "Vurgulanan ayetler kaydediliyor...";
-"notes.no-data.text" = "Ayete dokunup basılı tutun. Birden fazla ayet seçmek için parmağınızı sürükleyebilirsiniz, sonrasında tekrar Ayraç butonuna basın.";
 "notes.new" = "Yeni not";
-"notes.delete.alert.title" = "Vurguyu silin";
-"notes.delete.alert.body" = "İlgili not silinecek.";
 "notes.delete-note.alert.title" = "Notu sil";
 "notes.delete-note.alert.body" = "Bu not silinecek.";
 "notes.editor.edited" = "%@ düzenlendi";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "Değişiklikleri at";
 "notes.editor.discard.keep-editing" = "Düzenlemeye devam et";
 "notes.editor.note-divider" = "NOTUNUZ";
-"notes.icloud.alert.title" = "iCloud Senkronizasyonu";
-"notes.icloud.alert.body" = "Uygulama ayraçları ve notlarınızı farklı cihazlarınız arasında kullanabilmeniz için iCloud senkronizasyonunu kullanmaktadır. Bu özelliği cihazınızın iCloud ayarlarından kapatabilirsiniz.";
 "notes.search.placeholder.text" = "Notlarınızda arayın";
 "notes.search.no-results.title" = "\"%@\" ile eşleşen not yok";
 "notes.search.no-results.text" = "Kaydettiğiniz bir nottan başka bir kelime veya sure adı deneyin.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "Vurgularınız Sayfa işaretleri sekmesinde.";
 "ayah.menu.copy" = "Kopyala";
 "ayah.menu.share" = "Paylaş...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Paylaş";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Meal";
 "ayah.menu.save-to-collection" = "Koleksiyona kaydet...";
 "ayah.menu.play-end-juz" = "Cüzün sonuna kadar";
 "ayah.menu.play-end-surah" = "Sure'nin sonuna kadar";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "seçilen ayet";
 "ayah.menu.selected-verses" = "seçilen ayetler";
 "ayah.menu.highlight" = "Vurgula";
-"ayah.menu.highlight-select-color" = "renk seç";
 "ayah.menu.add-note" = "Not Ekle";
 "ayah.menu.edit-note" = "Notu Düzenle";
 "ayah.menu.notes-count" = "Notlar (%d)";
-"ayah.menu.delete-note" = "Notu Sil";
 "ayah.menu.delete-highlight" = "Vurgulanan Yeri Sil";
 "ayah.menu.reading-bookmark.title" = "Okuma yer imi";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Tek bir ayet seçin";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "%@ konumundaki okuma yer imi kaldırıldı";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Yeni";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Kırmızı";
 "highlight.color.green" = "Yeşil";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "Hata ayıklama kaydını etkinleştir";
 "diagnostics.enable_debug_logs.details" = "Ayar, uygulamanın bir sonraki yeniden başlatılmasında etkili olacak.";
 "diagnostics.enable_debug_logs.always_on" = "Bu derlemede hata ayıklama kaydı her zaman açıktır.";
+"diagnostics.enable_debug_logs.contents" = "Hata ayıklama günlükleri, eşitlenen notlarınızı, sayfa işaretlerinizi, adınızı ve e-posta adresinizi de kaydeder. Bunları yalnızca güvendiğiniz biriyle paylaşın.";
 "new.title" = "Yenilikler";
 "new.action" = "Devam Et";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "Buraya taşı: %@";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Kaldır: %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Okuma yer imini buraya koy";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Okuma yer imini buraya taşı";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Okuma yer imini kaldır";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "“%1$@” yer imi %2$@ konumuna kaydedildi";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Quran.com ile her eşitleme burada görünür.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Şimdi eşitle";

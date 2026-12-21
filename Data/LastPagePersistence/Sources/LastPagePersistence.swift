@@ -18,15 +18,6 @@
 //  GNU General Public License for more details.
 //
 
-import Combine
-import QuranKit
-
 public protocol LastPagePersistence: Sendable {
-    func lastPages() -> AnyPublisher<[LastPagePersistenceModel], Never>
     func retrieveAll() async throws -> [LastPagePersistenceModel]
-    func add(at page: Page) async throws -> LastPagePersistenceModel
-    func update(
-        pages: Set<Page>,
-        to destination: Page
-    ) async throws -> LastPagePersistenceModel
 }

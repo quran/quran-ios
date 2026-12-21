@@ -6,8 +6,7 @@
 //  Copyright © 2023 Quran.com. All rights reserved.
 //
 
-#if QURAN_SYNC
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities
@@ -81,4 +80,3 @@ public struct MobileSyncLastPageService: LastPageService {
         )
     }
 }
-#endif

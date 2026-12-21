@@ -42,7 +42,6 @@ enum AnalyticsSetting: String, CaseIterable {
 
     case appIcon = "app_icon"
     case syncSignedIn = "sync_signed_in"
-    case buildFlavor = "build_flavor"
     case appLanguage = "app_language"
 
     // MARK: Internal
@@ -68,7 +67,7 @@ enum AnalyticsSetting: String, CaseIterable {
         case .mushaf, .quranMode, .translationsCount, .arabicFontSize, .translationFontSize, .appearance, .themeStyle,
              .wordPointer, .twoPages, .arabicInTranslation, .footnotes, .ayahIndicators:
             .reading
-        case .appIcon, .syncSignedIn, .buildFlavor, .appLanguage:
+        case .appIcon, .syncSignedIn, .appLanguage:
             .app
         }
     }
@@ -76,8 +75,8 @@ enum AnalyticsSetting: String, CaseIterable {
     /// Whether a change logs `setting_changed`.
     var logsChanges: Bool {
         switch self {
-        // The user can't change them while the app runs.
-        case .buildFlavor, .appLanguage: false
+        // The user can't change it while the app runs.
+        case .appLanguage: false
         // Their own events report changes: `ChangeAppIcon*` and `QuranSyncSignIn`/`QuranSyncSignOut`.
         case .appIcon, .syncSignedIn: false
         default: true

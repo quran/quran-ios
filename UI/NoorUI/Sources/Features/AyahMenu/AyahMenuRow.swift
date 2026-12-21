@@ -16,7 +16,9 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     init(
         title: String,
         subtitle: MultipartText? = nil,
+        subtitleLines: [MultipartText] = [],
         subtitlePlacement: SubtitlePlacement = .inline,
+        horizontalPadding: CGFloat? = nil,
         isEnabled: Bool = true,
         isDestructive: Bool = false,
         action: @Sendable @escaping () async -> Void,
@@ -26,7 +28,9 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         accessory = nil
         self.title = title
         self.subtitle = subtitle
+        self.subtitleLines = subtitleLines
         self.subtitlePlacement = subtitlePlacement
+        self.horizontalPadding = horizontalPadding
         self.isEnabled = isEnabled
         self.isDestructive = isDestructive
         self.action = action
@@ -35,7 +39,9 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     init(
         title: String,
         subtitle: MultipartText? = nil,
+        subtitleLines: [MultipartText] = [],
         subtitlePlacement: SubtitlePlacement = .inline,
+        horizontalPadding: CGFloat? = nil,
         isEnabled: Bool = true,
         isDestructive: Bool = false,
         action: @Sendable @escaping () async -> Void,
@@ -46,7 +52,9 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         self.accessory = accessory
         self.title = title
         self.subtitle = subtitle
+        self.subtitleLines = subtitleLines
         self.subtitlePlacement = subtitlePlacement
+        self.horizontalPadding = horizontalPadding
         self.isEnabled = isEnabled
         self.isDestructive = isDestructive
         self.action = action
@@ -58,7 +66,10 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     let accessory: Accessory?
     let title: String
     let subtitle: MultipartText?
+    /// The lines `subtitle` breaks into where it doesn't fit one line, instead of wrapping wherever its words fall.
+    let subtitleLines: [MultipartText]
     let subtitlePlacement: SubtitlePlacement
+    let horizontalPadding: CGFloat?
     let isEnabled: Bool
     let isDestructive: Bool
     let action: @Sendable () async -> Void
@@ -84,7 +95,7 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
                     }
                 }
             }
-            .padding(.horizontal)
+            .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
@@ -169,11 +180,31 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
             Text(title)
                 .foregroundColor(primaryColor)
             if let subtitle {
-                subtitle.view(ofSize: .footnote, allowsWrapping: wraps)
-                    .foregroundColor(secondaryColor)
-                    .lineLimit(wraps ? nil : 1)
-                    .truncationMode(.tail)
+                Group {
+                    if wraps, !subtitleLines.isEmpty, #available(iOS 16.0, *) {
+                        ViewThatFits(in: .horizontal) {
+                            oneLineSubtitle(subtitle)
+                            VStack(alignment: .leading, spacing: 1) {
+                                ForEach(0 ..< subtitleLines.count, id: \.self) { i in
+                                    subtitleLines[i].view(ofSize: .footnote, wrapsWideReferences: true)
+                                }
+                            }
+                        }
+                    } else if wraps {
+                        // A reading bookmark's location can be wider than the row at accessibility sizes.
+                        subtitle.view(ofSize: .footnote, wrapsWideReferences: true)
+                    } else {
+                        oneLineSubtitle(subtitle)
+                    }
+                }
+                .foregroundColor(secondaryColor)
             }
         }
+    }
+
+    private func oneLineSubtitle(_ subtitle: MultipartText) -> some View {
+        subtitle.view(ofSize: .footnote, allowsWrapping: false)
+            .lineLimit(1)
+            .truncationMode(.tail)
     }
 }

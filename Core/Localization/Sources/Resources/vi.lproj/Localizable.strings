@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "Thêm Đánh dấu...";
 "bookmarks.no-data.text" = "Khi bạn đang đọc Kinh Quran, hãy nhấn vào nút Đánh dấu trang để đánh dấu trang hiện tại.";
 "bookmarks.delete-all" = "Xóa tất cả";
-"bookmarks.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả dấu trang không?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Đánh dấu trang này";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Bỏ đánh dấu trang này";
 "bookmarks.collections" = "Bộ sưu tập";
 "bookmarks.collections.add" = "Thêm bộ sưu tập";
 "bookmarks.highlights" = "Tô sáng";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz.";
 "notes.sync.no-data.title" = "Chưa có ghi chú";
 "notes.sync.no-data.text" = "Khi đọc, hãy chạm và giữ một ayah, sau đó chạm vào “Thêm Ghi chú” để viết ghi chú đầu tiên.";
-"notes.no-data.title" = "Thêm Tô sáng Ayah...";
-"notes.no-data.text" = "Chạm và giữ vào một Ayah. Bạn có thể mở rộng lựa chọn để bao gồm nhiều Ayat, sau đó chạm vào nút Đánh dấu.";
 "notes.new" = "Ghi chú mới";
-"notes.delete.alert.title" = "Xóa Tô sáng";
-"notes.delete.alert.body" = "Ghi chú liên quan cũng sẽ bị xóa.";
 "notes.delete-note.alert.title" = "Xóa ghi chú";
 "notes.delete-note.alert.body" = "Ghi chú này sẽ bị xóa.";
 "notes.editor.edited" = "Đã chỉnh sửa %@";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "Loại bỏ";
 "notes.editor.discard.keep-editing" = "Tiếp tục sửa";
 "notes.editor.note-divider" = "GHI CHÚ CỦA BẠN";
-"notes.icloud.alert.title" = "Đồng bộ iCloud";
-"notes.icloud.alert.body" = "Ứng dụng sử dụng iCloud để đồng bộ hóa dấu trang và ghi chú trên các thiết bị của bạn. Bạn có thể tắt nó từ cài đặt iCloud của thiết bị.";
 "notes.search.placeholder.text" = "Tìm kiếm ghi chú của bạn";
 "notes.search.no-results.title" = "Không có ghi chú nào khớp với \"%@\"";
 "notes.search.no-results.text" = "Hãy thử một từ khác từ ghi chú bạn đã lưu hoặc tên sura.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "Các tô sáng của bạn nằm trong tab Đánh dấu.";
 "ayah.menu.copy" = "Sao chép";
 "ayah.menu.share" = "Chia sẻ...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Chia sẻ";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Bản dịch";
 "ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập...";
 "ayah.menu.play-end-juz" = "đến cuối Juz'";
 "ayah.menu.play-end-surah" = "đến cuối Surah";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "câu đã chọn";
 "ayah.menu.selected-verses" = "bộ câu đã chọn";
 "ayah.menu.highlight" = "Tô sáng";
-"ayah.menu.highlight-select-color" = "chọn màu";
 "ayah.menu.add-note" = "Thêm Ghi chú";
 "ayah.menu.edit-note" = "Sửa Ghi chú";
 "ayah.menu.notes-count" = "Ghi chú (%d)";
-"ayah.menu.delete-note" = "Xóa Ghi chú";
 "ayah.menu.delete-highlight" = "Xóa Tô sáng";
 "ayah.menu.reading-bookmark.title" = "Dấu trang đọc";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Chọn một ayah";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "Dấu trang đọc tại %@ đã được xóa";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Mới";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Đỏ";
 "highlight.color.green" = "Xanh lá";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "Kích hoạt ghi nhật ký gỡ lỗi";
 "diagnostics.enable_debug_logs.details" = "Cài đặt này sẽ có hiệu lực khi ứng dụng được khởi động lại lần tiếp theo.";
 "diagnostics.enable_debug_logs.always_on" = "Ghi nhật ký gỡ lỗi luôn được bật trong bản dựng này.";
+"diagnostics.enable_debug_logs.contents" = "Nhật ký gỡ lỗi cũng ghi lại ghi chú và đánh dấu đã đồng bộ, tên và email của bạn. Chỉ chia sẻ chúng với người bạn tin tưởng.";
 "new.title" = "Có gì mới";
 "new.action" = "Tiếp";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "Chuyển %@ đến đây";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Xóa %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Đặt dấu trang đọc tại đây";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Chuyển dấu trang đọc đến đây";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Xóa dấu trang đọc";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ đã được lưu tại %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Mỗi lần đồng bộ với Quran.com sẽ hiển thị ở đây.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Đồng bộ ngay";

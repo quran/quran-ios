@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkAyahsBuilder.swift
 //
@@ -55,4 +54,3 @@ public struct BookmarkAyahsBuilder {
         return navigationController
     }
 }
-#endif

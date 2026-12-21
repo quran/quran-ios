@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivityViewModel.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import VLogging
 
 @MainActor
@@ -68,4 +67,3 @@ final class SyncActivityViewModel: ObservableObject {
         }
     }
 }
-#endif

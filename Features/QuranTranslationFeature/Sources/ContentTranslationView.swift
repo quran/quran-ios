@@ -16,7 +16,6 @@ import Utilities
 public struct ContentTranslationView: View {
     @StateObject var viewModel: ContentTranslationViewModel
 
-    #if QURAN_SYNC
     private let onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?
 
     /// A `nil` `onAyahNumberTapped` shows the verse numbers without making them tappable.
@@ -24,15 +23,9 @@ public struct ContentTranslationView: View {
         _viewModel = StateObject(wrappedValue: viewModel())
         self.onAyahNumberTapped = onAyahNumberTapped
     }
-    #else
-    public init(viewModel: @autoclosure @escaping () -> ContentTranslationViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel())
-    }
-    #endif
 
     @ViewBuilder
     private var content: some View {
-        #if QURAN_SYNC
         ContentTranslationViewBody(
             items: viewModel.items(quranFont: viewModel.reading.quranFont),
             arabicFontSize: viewModel.arabicFontSize,
@@ -45,19 +38,6 @@ public struct ContentTranslationView: View {
             openURL: { viewModel.openURL($0) },
             onAyahNumberTapped: onAyahNumberTapped
         )
-        #else
-        ContentTranslationViewBody(
-            items: viewModel.items(quranFont: viewModel.reading.quranFont),
-            arabicFontSize: viewModel.arabicFontSize,
-            translationFontSize: viewModel.translationFontSize,
-            highlights: viewModel.highlights,
-            scrollToItem: viewModel.scrollToItem,
-            onReaderScroll: { viewModel.onReaderScroll() },
-            tracker: viewModel.tracker,
-            footnote: $viewModel.footnote,
-            openURL: { viewModel.openURL($0) }
-        )
-        #endif
     }
 
     public var body: some View {
@@ -90,18 +70,12 @@ private struct ContentTranslationViewBody: View {
     @Binding var footnote: TranslationFootnote?
 
     let openURL: (TranslationURL) -> Void
-    #if QURAN_SYNC
     let onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?
-    #endif
 
     var body: some View {
         List {
             ForEach(items) { item in
-                #if QURAN_SYNC
                 item.view(onAyahNumberTapped: onAyahNumberTapped)
-                #else
-                item.view()
-                #endif
             }
         }
         .listStyle(.plain)

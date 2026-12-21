@@ -1,7 +1,6 @@
-#if QURAN_SYNC
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -356,4 +355,3 @@ final class AyahBookmarkCollectionServiceTests: XCTestCase {
 private enum TestError: Error {
     case expectedDatabaseStateNotObserved
 }
-#endif

@@ -5,11 +5,9 @@
 //  Created by Mohannad Hassan on 19/12/2024.
 //
 
-#if QURAN_SYNC
-
 import Combine
 import Foundation
-import MobileSync
+import MobileCore
 import UIKit
 import Utilities
 
@@ -88,5 +86,3 @@ public extension AuthenticationClient {
         }
     }
 }
-
-#endif

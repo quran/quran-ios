@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountSyncBuilder.swift
 //
@@ -8,7 +7,7 @@
 
 import AppDependencies
 import Localization
-import MobileSync
+import MobileCore
 import SwiftUI
 import UIKit
 
@@ -39,4 +38,3 @@ struct AccountSyncBuilder {
         return viewController
     }
 }
-#endif

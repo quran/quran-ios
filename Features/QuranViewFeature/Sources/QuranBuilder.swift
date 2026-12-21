@@ -10,21 +10,14 @@ import AnnotationsService
 import AppDependencies
 import AudioBannerFeature
 import AyahMenuFeature
-#if QURAN_SYNC
 import BookmarksFeature
 import FeaturesSupport
-#endif
 import MoreMenuFeature
-import NoteEditorFeature
-#if QURAN_SYNC
 import NotesFeature
-#endif
 import QuranContentFeature
 import QuranKit
-import ReadingService
-#if QURAN_SYNC
 import ReadingBookmarkMenuFeature
-#endif
+import ReadingService
 import TranslationsFeature
 import TranslationVerseFeature
 import UIKit
@@ -45,7 +38,6 @@ public struct QuranBuilder {
 
         let reading = ReadingPreferences.shared.reading
         let quran = reading.quran
-        #if QURAN_SYNC
         let noteService = container.mobileSyncNoteService()
         let readingBookmarkService = container.readingBookmarkService()
         let annotationsObserver = QuranAnnotationsObserver(
@@ -57,7 +49,6 @@ public struct QuranBuilder {
             overlayService: overlayService
         )
         let interactorDeps = QuranInteractor.Deps(
-            quran: quran,
             overlayService: overlayService,
             ayahMenuBuilder: AyahMenuBuilder(container: container),
             moreMenuBuilder: MoreMenuBuilder(),
@@ -71,7 +62,6 @@ public struct QuranBuilder {
             analytics: container.analytics,
             ayahNotesBuilder: AyahNotesBuilder(container: container),
             bookmarkAyahsBuilder: BookmarkAyahsBuilder(container: container),
-            noteService: noteService,
             readingBookmarks: ReaderReadingBookmarks(
                 actions: ReadingBookmarkActions(service: readingBookmarkService, likely: container.likelyReadingBookmark),
                 likely: container.likelyReadingBookmark,
@@ -80,32 +70,6 @@ public struct QuranBuilder {
                 menuBuilder: ReadingBookmarkMenuBuilder(container: container)
             )
         )
-        #else
-        let pageBookmarkService = PageBookmarkService(persistence: container.pageBookmarkPersistence)
-        let noteService = container.noteService()
-        let annotationsObserver = QuranAnnotationsObserver(
-            noteService: noteService,
-            quran: quran,
-            overlayService: overlayService
-        )
-        let interactorDeps = QuranInteractor.Deps(
-            quran: quran,
-            overlayService: overlayService,
-            ayahMenuBuilder: AyahMenuBuilder(container: container),
-            moreMenuBuilder: MoreMenuBuilder(),
-            audioBannerBuilder: AudioBannerBuilder(container: container),
-            wordPointerBuilder: WordPointerBuilder(container: container),
-            contentBuilder: ContentBuilder(container: container, overlayService: overlayService),
-            translationsSelectionBuilder: TranslationsListBuilder(container: container),
-            translationVerseBuilder: TranslationVerseBuilder(container: container),
-            resources: container.readingResources,
-            annotationsObserver: annotationsObserver,
-            analytics: container.analytics,
-            noteEditorBuilder: NoteEditorBuilder(container: container),
-            pageBookmarkService: pageBookmarkService,
-            noteService: noteService
-        )
-        #endif
         let interactor = QuranInteractor(deps: interactorDeps, input: input)
         let viewController = QuranViewController(interactor: interactor)
         return viewController

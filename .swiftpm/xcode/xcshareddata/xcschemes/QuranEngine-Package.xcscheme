@@ -126,34 +126,6 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "NotePersistence"
-               BuildableName = "NotePersistence"
-               BlueprintName = "NotePersistence"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "PageBookmarkPersistence"
-               BuildableName = "PageBookmarkPersistence"
-               BlueprintName = "PageBookmarkPersistence"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "Preferences"
                BuildableName = "Preferences"
                BlueprintName = "Preferences"
@@ -549,34 +521,6 @@
                BlueprintIdentifier = "NetworkSupportTests"
                BuildableName = "NetworkSupportTests"
                BlueprintName = "NetworkSupportTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "NotePersistenceTests"
-               BuildableName = "NotePersistenceTests"
-               BlueprintName = "NotePersistenceTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "NO"
-            buildForArchiving = "NO"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "PageBookmarkPersistenceTests"
-               BuildableName = "PageBookmarkPersistenceTests"
-               BlueprintName = "PageBookmarkPersistenceTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
@@ -1602,20 +1546,6 @@
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SyncedPageBookmarkPersistence"
-               BuildableName = "SyncedPageBookmarkPersistence"
-               BlueprintName = "SyncedPageBookmarkPersistence"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -1677,26 +1607,6 @@
                BlueprintIdentifier = "NetworkSupportTests"
                BuildableName = "NetworkSupportTests"
                BlueprintName = "NetworkSupportTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "NotePersistenceTests"
-               BuildableName = "NotePersistenceTests"
-               BlueprintName = "NotePersistenceTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "PageBookmarkPersistenceTests"
-               BuildableName = "PageBookmarkPersistenceTests"
-               BlueprintName = "PageBookmarkPersistenceTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </TestableReference>
@@ -1837,16 +1747,6 @@
                BlueprintIdentifier = "AuthenticationClientTests"
                BuildableName = "AuthenticationClientTests"
                BlueprintName = "AuthenticationClientTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SyncedPageBookmarkPersistenceTests"
-               BuildableName = "SyncedPageBookmarkPersistenceTests"
-               BlueprintName = "SyncedPageBookmarkPersistenceTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </TestableReference>

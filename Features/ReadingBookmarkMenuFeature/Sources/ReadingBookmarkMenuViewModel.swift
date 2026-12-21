@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -46,6 +45,14 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
                 placement: bookmark?.placement ?? .unplaced
             )
         }
+    }
+
+    /// The reading the reader bar's button acts on, or nil while the bookmarks load.
+    var likelyBookmark: ReadingBookmark? {
+        if isLoading {
+            return nil
+        }
+        return storedBookmarks.readingBookmark(in: actions.likelySlot(among: storedBookmarks, at: target))
     }
 
     var isFirstRun: Bool {
@@ -162,4 +169,3 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         storedBookmarks.first { $0.slot == slot }
     }
 }
-#endif

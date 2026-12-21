@@ -50,7 +50,7 @@ final class LastPageUpdaterTests: XCTestCase {
         service.completeNextUpdate()
         await service.waitForNextUpdateCompletion()
         XCTAssertEqual(sut.lastPage?.page, quran.pages[1])
-        assertIdentity(sut.lastPage, syncID: "created-last-page", noSyncPage: quran.pages[1])
+        XCTAssertEqual(sut.lastPage?.id, "created-last-page")
     }
 
     func test_rapidScrolling_serializesWritesAndCoalescesLatestPage() async {
@@ -74,7 +74,7 @@ final class LastPageUpdaterTests: XCTestCase {
         service.completeNextUpdate()
         await service.waitForNextUpdateCompletion()
         XCTAssertEqual(sut.lastPage?.page, quran.pages[3])
-        assertIdentity(sut.lastPage, syncID: "last-page", noSyncPage: quran.pages[3])
+        XCTAssertEqual(sut.lastPage?.id, "last-page")
     }
 
     func test_scrollBackToInFlightPage_doesNotCreateRedundantWrite() async {
@@ -146,11 +146,11 @@ final class LastPageUpdaterTests: XCTestCase {
         XCTAssertEqual(updateCalls[1].page, quran.pages[10])
         XCTAssertEqual(updateCalls[1].toPage, quran.pages[11])
         XCTAssertEqual(sut.lastPage?.page, quran.pages[10])
-        assertIdentity(sut.lastPage, syncID: "new-session", noSyncPage: quran.pages[10])
+        XCTAssertEqual(sut.lastPage?.id, "new-session")
         service.completeNextUpdate()
         await service.waitForNextUpdateCompletion()
         XCTAssertEqual(sut.lastPage?.page, quran.pages[11])
-        assertIdentity(sut.lastPage, syncID: "new-session", noSyncPage: quran.pages[11])
+        XCTAssertEqual(sut.lastPage?.id, "new-session")
     }
 
     func test_deinit_cancelsInFlightWrite() async {
@@ -172,7 +172,7 @@ final class LastPageUpdaterTests: XCTestCase {
     private let quran = Quran.hafsMadani1405
 
     private func makeLastPage(page: Page, id: String = "last-page") -> LastPage {
-        makeTestLastPage(page: page, syncID: id)
+        LastPage(id: id, page: page, modifiedOn: Date())
     }
 }
 
@@ -251,12 +251,12 @@ private final class ControllableLastPageService: LastPageService {
 
     func completeNextAdd() {
         let pending = pendingAdds.removeFirst()
-        pending.continuation.resume(returning: makeTestLastPage(page: pending.page, syncID: "created-last-page"))
+        pending.continuation.resume(returning: LastPage(id: "created-last-page", page: pending.page, modifiedOn: Date()))
     }
 
     func completeNextUpdate() {
         let pending = pendingUpdates.removeFirst()
-        pending.continuation.resume(returning: updatedLastPage(pending.lastPage, page: pending.page))
+        pending.continuation.resume(returning: LastPage(id: pending.lastPage.id, page: pending.page, modifiedOn: Date()))
     }
 
     private typealias PendingAdd = (
@@ -316,14 +316,14 @@ private final class LastPageServiceSpy: LastPageService {
         addCallCount += 1
         addPages.append(page)
         addStarted.signal()
-        return makeTestLastPage(page: page, syncID: "created-last-page")
+        return LastPage(id: "created-last-page", page: page, modifiedOn: Date())
     }
 
     func update(lastPage: LastPage, toPage: Page) async throws -> LastPage {
         updateCallCount += 1
         updateCalls.append(UpdateCall(page: lastPage.page, toPage: toPage))
         updateStarted.signal()
-        return updatedLastPage(lastPage, page: toPage)
+        return LastPage(id: lastPage.id, page: toPage, modifiedOn: Date())
     }
 
     private let addStarted = TestSignal()
@@ -352,34 +352,4 @@ private final class TestSignal {
 
     private var bufferedSignals = 0
     private var waiters: [CheckedContinuation<Void, Never>] = []
-}
-
-private func makeTestLastPage(page: Page, syncID: String) -> LastPage {
-    #if QURAN_SYNC
-    LastPage(id: syncID, page: page, modifiedOn: Date())
-    #else
-    LastPage(page: page, createdOn: Date(), modifiedOn: Date())
-    #endif
-}
-
-private func updatedLastPage(_ lastPage: LastPage, page: Page) -> LastPage {
-    #if QURAN_SYNC
-    LastPage(id: lastPage.id, page: page, modifiedOn: Date())
-    #else
-    LastPage(page: page, createdOn: lastPage.createdOn, modifiedOn: Date())
-    #endif
-}
-
-private func assertIdentity(
-    _ lastPage: LastPage?,
-    syncID: String,
-    noSyncPage: Page,
-    file: StaticString = #filePath,
-    line: UInt = #line
-) {
-    #if QURAN_SYNC
-    XCTAssertEqual(lastPage?.id, syncID, file: file, line: line)
-    #else
-    XCTAssertEqual(lastPage?.id, noSyncPage, file: file, line: line)
-    #endif
 }

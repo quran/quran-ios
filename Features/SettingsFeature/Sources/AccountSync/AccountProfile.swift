@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountProfile.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 
 /// The signed-in user, as the account card and screen show them.
 struct AccountProfile: Equatable {
@@ -51,4 +50,3 @@ private extension String {
         isEmpty ? nil : self
     }
 }
-#endif

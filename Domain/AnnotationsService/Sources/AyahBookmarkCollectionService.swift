@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahBookmarkCollectionService.swift
 //
@@ -6,7 +5,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities
@@ -177,4 +176,3 @@ public struct AyahBookmarkCollectionService {
         )
     }
 }
-#endif

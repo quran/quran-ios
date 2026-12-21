@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranKit
 import XCTest
 @testable import QuranAnnotations
@@ -173,4 +172,3 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         PlacedReadingBookmark(id: "\(slot)", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast, name: name)
     }
 }
-#endif

@@ -23,7 +23,6 @@ public struct ContentTranslationBuilder {
         self.overlayService = overlayService
     }
 
-    #if QURAN_SYNC
     @MainActor
     public func build(
         at page: Page,
@@ -35,12 +34,6 @@ public struct ContentTranslationBuilder {
             onAyahNumberTapped: onAyahNumberTapped
         )
     }
-    #else
-    @MainActor
-    public func build(at page: Page, onVerseReferenceTapped: @escaping (AyahNumber, AyahNumber) -> Void) -> some View {
-        ContentTranslationView(viewModel: makeViewModel(at: page, onVerseReferenceTapped: onVerseReferenceTapped))
-    }
-    #endif
 
     @MainActor
     private func makeViewModel(at page: Page, onVerseReferenceTapped: @escaping (AyahNumber, AyahNumber) -> Void) -> ContentTranslationViewModel {

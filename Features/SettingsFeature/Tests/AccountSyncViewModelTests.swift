@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AppDependenciesFake
 import AuthenticationClient
@@ -6,8 +5,8 @@ import AuthenticationClientFake
 import Combine
 import Foundation
 import Localization
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import SwiftUI
 import UIKit
 import XCTest
@@ -443,5 +442,3 @@ private final class WebPagesFake {
 
     private var closers: [@MainActor (_ wasShown: Bool) -> Void] = []
 }
-
-#endif

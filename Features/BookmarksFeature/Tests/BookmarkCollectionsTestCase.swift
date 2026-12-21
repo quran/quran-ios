@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClient
 import AuthenticationClientFake
 import FeaturesSupport
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranResources
@@ -120,4 +119,3 @@ class BookmarkCollectionsTestCase: XCTestCase {
 }
 
 private struct CollectionNotFound: Error {}
-#endif

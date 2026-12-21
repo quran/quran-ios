@@ -7,31 +7,26 @@
 
 import Analytics
 import AnalyticsFake
+import AnnotationsService
 import AppDependencies
+import AuthenticationClient
+import AuthenticationClientFake
 import BatchDownloader
 import CoreDataPersistence
 import CoreDataPersistenceTestSupport
 import Foundation
 import LastPagePersistence
-import NoorUI
-import NotePersistence
-import PageBookmarkPersistence
-import ReadingService
-#if QURAN_SYNC
-import AnnotationsService
-import AuthenticationClient
-import AuthenticationClientFake
 import LegacyDataMigration
 import LegacyDataPersistence
-import MobileSync
-import MobileSyncTestSupport
-#endif
+import MobileCore
+import MobileCoreTestSupport
+import NoorUI
+import ReadingService
 
 /// The dependencies feature builders read in tests, backed by real temporary stores; the rest are unused.
 public final class AppDependenciesFake: AppDependencies {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     public init(
         appIconCatalog: AppIconCatalog = primaryIconCatalog,
         authenticationClient: any AuthenticationClient = AuthenticationClientFake()
@@ -39,15 +34,9 @@ public final class AppDependenciesFake: AppDependencies {
         self.appIconCatalog = appIconCatalog
         self.authenticationClient = authenticationClient
     }
-    #else
-    public init(appIconCatalog: AppIconCatalog = primaryIconCatalog) {
-        self.appIconCatalog = appIconCatalog
-    }
-    #endif
 
     // MARK: Public
 
-    #if QURAN_SYNC
     public let authenticationClient: any AuthenticationClient
     public let likelyReadingBookmark = LikelyReadingBookmark()
 
@@ -60,9 +49,6 @@ public final class AppDependenciesFake: AppDependencies {
 
     public var quranDataService: MobileSyncDataService { MobileSyncTestDatabase.shared.quranDataService }
     public var lastPagePersistence: LastPagePersistence { fatalError("Unused in tests") }
-    #else
-    public private(set) lazy var lastPagePersistence: LastPagePersistence = CoreDataLastPagePersistence(stack: store.stack())
-    #endif
 
     public let appIconCatalog: AppIconCatalog
 
@@ -80,8 +66,6 @@ public final class AppDependenciesFake: AppDependencies {
     public var readingResources: ReadingResourcesService { fatalError("Unused in tests") }
     public var remoteResources: ReadingRemoteResources? { nil }
     public var coreDataStack: CoreDataStack { fatalError("Unused in tests") }
-    public var notePersistence: NotePersistence { fatalError("Unused in tests") }
-    public var pageBookmarkPersistence: PageBookmarkPersistence { fatalError("Unused in tests") }
 
     // MARK: Internal
 
@@ -103,6 +87,6 @@ public final class AppDependenciesFake: AppDependencies {
 
     // MARK: Private
 
-    /// Backs the last page store without sync, and the legacy import with sync.
+    /// Backs the legacy import.
     private let store = TemporaryCoreDataStore()
 }

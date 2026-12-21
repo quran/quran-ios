@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahIndicator.swift
 //
@@ -47,5 +46,3 @@ public struct ReadingBookmarkIndicator: Hashable, Sendable, Identifiable {
 
     public var id: ReadingBookmarkSlot { slot }
 }
-
-#endif

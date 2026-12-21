@@ -57,6 +57,25 @@ class LokaliseTests(unittest.TestCase):
             lokalise_files.normalized("Localizable.stringsdict", exported, forms),
         )
 
+    def test_conflicts_stay_until_the_repo_and_lokalise_agree(self):
+        repo = {"kept": "R", "agreed": "A", "uploaded": "U2", "old": "O"}
+        lokalise_values = {"kept": "L", "agreed": "A", "uploaded": "U"}
+        conflicts = {"kept", "agreed", "uploaded", "old", "deleted"}
+        self.assertEqual(lokalise.unresolved(conflicts, ["uploaded"], repo, lokalise_values), ["kept", "old"])
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "conflicts.tsv")
+            self.assertEqual(lokalise.read_conflicts(path), {})
+            lokalise.write_conflicts(path, [("fr/Localizable.strings", "close"), ("fr/Localizable.stringsdict", "count::ayahs")])
+            self.assertEqual(
+                lokalise.read_conflicts(path), {"fr/Localizable.strings": {"close"}, "fr/Localizable.stringsdict": {"count::ayahs"}}
+            )
+
+    def test_pull_names_the_conflicts_it_replaces(self):
+        current = '"close" = "Fermer";\n"intro" = "Intro";\n'
+        text = '"close" = "Fermer";\n"intro" = "Intro revue";\n'
+        self.assertEqual(lokalise.replaced({"close", "intro", "gone"}, "Localizable.strings", current, text, set()), ["intro"])
+
     def test_merged_edits_strings_in_place(self):
         english = '/* Closes a sheet. */\n"close" = "Close";\n"gone" = "Gone";\n/* Shown once. */\n"intro" = "Intro";\n"new" = "New";\n"tail" = "Tail";\n'
         current = '"close" = "Fermer";\n// Removed with its string.\n"gone" = "Parti";\n"intro" = "Intro FR";\n"tail" = "Fin";\n"orphan" = "Kept";\n'

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncSwiftLogSinkTests.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Logging
-import MobileSync
+import MobileCore
 import XCTest
 @testable import SyncLogging
 
@@ -59,4 +58,3 @@ private final class LogHandlerSpy: LogHandler {
         entries.append(Entry(level: level, message: message.description, source: source))
     }
 }
-#endif

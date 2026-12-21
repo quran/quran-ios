@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import QuranKit
 
@@ -74,4 +73,3 @@ public struct PlacedReadingBookmark: Hashable, Sendable {
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReaderReadingBookmarkButtonView.swift
 //
@@ -75,4 +74,3 @@ final class ReaderReadingBookmarkButtonView: UIButton {
         longPress?()
     }
 }
-#endif

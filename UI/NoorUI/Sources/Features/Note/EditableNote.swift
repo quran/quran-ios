@@ -8,7 +8,6 @@
 import Combine
 import Foundation
 import Localization
-import QuranAnnotations
 import QuranKit
 import QuranText
 
@@ -20,14 +19,12 @@ public class EditableNote: ObservableObject {
         ayahText: QuranText,
         reading: Reading,
         editedSince: String,
-        selectedColor: HighlightColor,
         note: String
     ) {
         self.ayahRanges = ayahRanges
         self.ayahText = ayahText
         self.reading = reading
         self.editedSince = editedSince
-        self.selectedColor = selectedColor
         self.note = note
         editing = false
     }
@@ -40,7 +37,6 @@ public class EditableNote: ObservableObject {
     public let ayahText: QuranText
     public let editedSince: String
     @Published public private(set) var reading: Reading
-    @Published public internal(set) var selectedColor: HighlightColor
     @Published public internal(set) var note: String
 
     public func updateReading(_ reading: Reading) {

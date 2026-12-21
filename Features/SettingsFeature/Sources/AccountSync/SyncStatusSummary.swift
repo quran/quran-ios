@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncStatusSummary.swift
 //
@@ -8,7 +7,7 @@
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import NoorUI
 
 /// The sync status line and its button.
@@ -151,4 +150,3 @@ private extension String {
         replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 }
-#endif

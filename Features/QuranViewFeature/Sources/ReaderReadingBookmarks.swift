@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReaderReadingBookmarks.swift
 //
@@ -13,7 +12,7 @@ import ReadingBookmarkMenuFeature
 import UIKit
 import VLogging
 
-/// The reader's reading bookmarks: the button for the pages on screen, what its taps and the page's ribbons and
+/// The reader's reading bookmarks: the button for the pages on screen, what its popover and the page's ribbons and
 /// underlines do, and the list of every reading bookmark.
 @MainActor
 final class ReaderReadingBookmarks {
@@ -62,24 +61,19 @@ final class ReaderReadingBookmarks {
         }
         let target = ReadingBookmarkTarget.pages(page, pages)
         guard let bookmarks = loadedBookmarks else {
-            return ReaderReadingBookmarkButton(loadingAt: target, likelySlot: actions.likelySlot(among: []))
+            return ReaderReadingBookmarkButton(loadingAt: target, likelySlot: actions.likelySlot(among: [], at: target))
         }
         return ReaderReadingBookmarkButton(
-            likelySlot: actions.likelySlot(among: bookmarks),
+            likelySlot: actions.likelySlot(among: bookmarks, at: target),
             bookmarks: bookmarks,
             target: target
         )
     }
 
-    /// Sets, moves, or removes the likely reading at `pages`.
-    ///
-    /// Returns the toast to show, or nil when it's ignored: before the bookmarks load, so a bookmark placed
-    /// elsewhere isn't replaced without an undo, or while another change is saving.
-    func toggle(at pages: [Page]) async throws -> Toast? {
-        guard let bookmarks = loadedBookmarks, let page = pages.min() else {
-            logger.info("Quran: ignore reading bookmark change before the bookmarks and pages load")
-            return nil
-        }
+    var isChanging: Bool { isMutating }
+
+    /// Decides from `bookmark` as the popover showed it. Returns nil while another change is saving.
+    func toggle(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) async throws -> ReadingBookmarkChange? {
         guard !isMutating else {
             logger.info("Quran: ignore reading bookmark change while another is saving")
             return nil
@@ -87,17 +81,12 @@ final class ReaderReadingBookmarks {
         isMutating = true
         defer { isMutating = false }
 
-        let change = try await actions.toggle(
-            actions.likelySlot(among: bookmarks),
-            at: .pages(page, pages),
-            bookmarks: bookmarks,
-            naming: .likely
-        )
-        // Until the observer catches up, so a quick second tap removes what the first one placed.
+        let change = try await actions.toggle(bookmark.slot, at: target, bookmarks: [bookmark], naming: .likely)
+        // Until the observer catches up, so the ribbon shows the change at once.
         pendingWrites[change.bookmark.slot] = change.bookmark
         // The observer may have caught up while the change saved.
         dropObservedWrites()
-        return change.toast
+        return change
     }
 
     /// Makes the newest reading bookmark at `placement` the likely one, as when its ribbon or underline is tapped.
@@ -105,6 +94,18 @@ final class ReaderReadingBookmarks {
         if let bookmark = annotationsObserver.latestReadingBookmark(at: [placement]) {
             likely.choose(bookmark.slot)
         }
+    }
+
+    func popover(
+        at pages: [Page],
+        showsList: Bool,
+        toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
+        listShown: @escaping @MainActor () -> Void
+    ) -> ReadingBookmarkBarMenuViewController? {
+        guard let page = pages.min() else {
+            return nil
+        }
+        return menuBuilder.buildBar(page: page, pages: pages, showsList: showsList, toggleLikely: toggleLikely, listShown: listShown)
     }
 
     /// The list of every reading bookmark, saving to the first of `pages`, where every one counts as "here".
@@ -145,4 +146,3 @@ final class ReaderReadingBookmarks {
         }
     }
 }
-#endif

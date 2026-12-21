@@ -85,18 +85,14 @@ final class AppWhatsNewControllerTests: XCTestCase {
         XCTAssertEqual(versions.flatMap(\.items).count, 0)
     }
 
-    func test_bundledWhatsNew_showsSyncRevealOnlyInSyncBuilds() async {
+    func test_bundledWhatsNew_showsSyncRevealForUpdatesFrom3_0() async {
         store.lastSeenVersion = "3.0.1"
         let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1"))
 
         let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
 
-        #if QURAN_SYNC
         XCTAssertEqual(versions.map(\.version), ["3.1"])
         XCTAssertEqual(versions.map(\.reveal), [.sync])
-        #else
-        XCTAssertEqual(versions.map(\.version), [])
-        #endif
     }
 
     // MARK: Reveal actions

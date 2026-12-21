@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahSetSortOrder.swift
 //
@@ -21,4 +20,3 @@ enum AyahSetSortOrder: Int, CaseIterable {
         }
     }
 }
-#endif

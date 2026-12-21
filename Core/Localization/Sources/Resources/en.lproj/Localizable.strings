@@ -237,11 +237,6 @@
 "bookmarks.no-data.title" = "Adding Bookmarks...";
 "bookmarks.no-data.text" = "When you're reading the Quran, tap the Bookmark button to mark the current page.";
 "bookmarks.delete-all" = "Delete All";
-"bookmarks.delete-all.confirmation" = "Are you sure you want to delete all bookmarks?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Bookmark page";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Remove page bookmark";
 "bookmarks.collections" = "Collections";
 "bookmarks.collections.add" = "Add Collection";
 "bookmarks.highlights" = "Highlights";
@@ -278,11 +273,7 @@
 "bookmarks.editor.intro" = "Save ayahs to Favorites or your own collections, like Duas or Hifz review.";
 "notes.sync.no-data.title" = "No notes yet";
 "notes.sync.no-data.text" = "Tap and hold an ayah while reading, then tap Add Note to write your first note.";
-"notes.no-data.title" = "Adding Ayah Highlights...";
-"notes.no-data.text" = "Tap and hold on an Ayah. You can extend the selection to include multiple Ayat, then tap the Bookmark button.";
 "notes.new" = "New Note";
-"notes.delete.alert.title" = "Delete Highlight";
-"notes.delete.alert.body" = "The associated note will also be deleted.";
 "notes.delete-note.alert.title" = "Delete Note";
 "notes.delete-note.alert.body" = "This note will be deleted.";
 "notes.editor.edited" = "Edited %@";
@@ -291,8 +282,6 @@
 "notes.editor.discard.confirm" = "Discard";
 "notes.editor.discard.keep-editing" = "Keep Editing";
 "notes.editor.note-divider" = "YOUR NOTE";
-"notes.icloud.alert.title" = "iCloud Sync";
-"notes.icloud.alert.body" = "The app uses iCloud to sync bookmarks & notes across your devices. You can disable it from your device's iCloud settings.";
 "notes.search.placeholder.text" = "Search your notes";
 "notes.search.no-results.title" = "No notes match \"%@\"";
 "notes.search.no-results.text" = "Try a different word from a note you saved or a sura name.";
@@ -306,6 +295,10 @@
 "notes.no-data.highlights.text" = "Your highlights are in the Bookmarks tab.";
 "ayah.menu.copy" = "Copy";
 "ayah.menu.share" = "Share...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Share";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Translation";
 "ayah.menu.save-to-collection" = "Save to Collection...";
 "ayah.menu.play-end-juz" = "to the end of Juz'";
 "ayah.menu.play-end-surah" = "to the end of Surah";
@@ -317,11 +310,9 @@
 "ayah.menu.selected-verse" = "selected verse";
 "ayah.menu.selected-verses" = "selected verses";
 "ayah.menu.highlight" = "Highlight";
-"ayah.menu.highlight-select-color" = "select color";
 "ayah.menu.add-note" = "Add Note";
 "ayah.menu.edit-note" = "Edit Note";
 "ayah.menu.notes-count" = "Notes (%d)";
-"ayah.menu.delete-note" = "Delete Note";
 "ayah.menu.delete-highlight" = "Delete Highlight";
 "ayah.menu.reading-bookmark.title" = "Reading Bookmark";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Select a single Ayah";
@@ -334,7 +325,7 @@
 "ayah.menu.reading-bookmark.removed" = "Reading bookmark removed from %@";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "New";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Red";
 "highlight.color.green" = "Green";
@@ -392,6 +383,8 @@
 "diagnostics.enable_debug_logs" = "Enable debug logging";
 "diagnostics.enable_debug_logs.details" = "The setting will take effect upon the next restart of the app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug logging is always on in this build.";
+/* Shown under the debug logging switch in builds that sync. The logs are shared with "Share app logs". */
+"diagnostics.enable_debug_logs.contents" = "Debug logs also record your synced notes, bookmarks, name and email. Share them only with someone you trust.";
 "new.title" = "What's new";
 "new.action" = "Continue";
 /* New app icon */
@@ -465,12 +458,6 @@
 "bookmarks.reading.move-named-here" = "Move %@ Here";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "Remove %@";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Set Reading Bookmark Here";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Move Reading Bookmark Here";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Remove Reading Bookmark";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ saved at %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -581,7 +568,7 @@
 "sync.runs.empty.body" = "Each sync with Quran.com shows here.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Sync now";

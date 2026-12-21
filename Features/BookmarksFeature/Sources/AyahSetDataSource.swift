@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Foundation
 import NoorUI
@@ -159,4 +158,3 @@ struct HighlightAyahSetDataSource: AyahSetDataSource {
         )
     }
 }
-#endif

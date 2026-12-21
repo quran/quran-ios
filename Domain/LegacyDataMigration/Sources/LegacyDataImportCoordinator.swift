@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataImportCoordinator.swift
 //
@@ -9,7 +8,7 @@
 import Crashing
 import Foundation
 import LegacyDataPersistence
-import MobileSync
+import MobileCore
 import Preferences
 import VLogging
 
@@ -198,4 +197,3 @@ public struct LegacyImportPreferences {
         defaultValue: false
     )
 }
-#endif

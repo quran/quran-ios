@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import QuranAnnotations
 import QuranKit
@@ -21,4 +20,3 @@ final class PlacedReadingBookmarkSurasTests: XCTestCase {
         PlacedReadingBookmark(id: "bookmark", slot: .orange, placement: placement, modifiedOn: Date(timeIntervalSince1970: 0))
     }
 }
-#endif

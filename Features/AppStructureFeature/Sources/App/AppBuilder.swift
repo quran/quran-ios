@@ -46,20 +46,12 @@ struct AppBuilder {
     // MARK: Private
 
     private func whatsNewController(launchVersion: LaunchVersionUpdate) -> AppWhatsNewController {
-        #if QURAN_SYNC
         AppWhatsNewController(
             analytics: container.analytics,
             launchVersion: launchVersion,
             appIconCatalog: container.appIconCatalog,
             authenticationClient: container.authenticationClient
         )
-        #else
-        AppWhatsNewController(
-            analytics: container.analytics,
-            launchVersion: launchVersion,
-            appIconCatalog: container.appIconCatalog
-        )
-        #endif
     }
 }
 

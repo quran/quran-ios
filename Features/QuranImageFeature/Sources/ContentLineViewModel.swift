@@ -91,7 +91,6 @@ final class ContentLineViewModel: ObservableObject {
         overlays.versesByHighlights().mapValues { Color($0) }
     }
 
-    #if QURAN_SYNC
     var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
         overlays.readingBookmarksByVerse
     }
@@ -99,7 +98,6 @@ final class ContentLineViewModel: ObservableObject {
     var pageReadingBookmarks: [ReadingBookmarkIndicator] {
         overlays.pageReadingBookmarks(on: page)
     }
-    #endif
 
     var drawsAyahNumbersAndSuraHeaders: Bool {
         reading.drawsAyahNumbersAndSuraHeaders

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncNoteService.swift
 //
@@ -6,7 +5,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities
@@ -86,4 +85,3 @@ public struct MobileSyncNoteService {
 
     private let quranDataService: MobileSyncDataService
 }
-#endif

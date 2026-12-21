@@ -1,9 +1,8 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -533,4 +532,3 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: number)!
     }
 }
-#endif

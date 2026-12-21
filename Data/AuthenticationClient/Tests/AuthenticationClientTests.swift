@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AuthenticationClientFake
 import XCTest
@@ -37,5 +36,3 @@ final class AuthenticationClientTests: XCTestCase {
         XCTAssertEqual(error.underlyingError as NSError?, underlyingError)
     }
 }
-
-#endif

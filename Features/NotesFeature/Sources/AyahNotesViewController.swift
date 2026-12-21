@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahNotesViewController.swift
 //
@@ -107,4 +106,3 @@ final class AyahNotesViewController: UIHostingController<AyahNotesView>, NoteEdi
         present(viewController, animated: true)
     }
 }
-#endif

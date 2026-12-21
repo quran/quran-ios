@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import ImageService
@@ -98,4 +97,3 @@ final class ContentOverlayTests: XCTestCase {
         PlacedReadingBookmark(id: "\(slot)-\(placement)", slot: slot, placement: placement, modifiedOn: .distantPast)
     }
 }
-#endif

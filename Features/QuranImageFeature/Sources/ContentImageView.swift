@@ -15,14 +15,11 @@ import SwiftUI
 
 struct ContentImageView: View {
     @StateObject var viewModel: ContentImageViewModel
-    #if QURAN_SYNC
     let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
-    #endif
 
     var body: some View {
         VStack {
-            #if QURAN_SYNC
             ContentImageViewBody(
                 decorations: viewModel.decorations,
                 ayahReadingBookmarks: viewModel.ayahReadingBookmarks,
@@ -37,18 +34,6 @@ struct ContentImageView: View {
                 onScaleChange: { viewModel.scale = $0 },
                 onGlobalFrameChange: { viewModel.imageFrame = $0 }
             )
-            #else
-            ContentImageViewBody(
-                decorations: viewModel.decorations,
-                image: viewModel.imagePage?.image,
-                page: viewModel.page,
-                scrollToVerse: viewModel.scrollToVerse,
-                wordFrames: viewModel.imagePage?.wordFrames,
-                onReaderScroll: { viewModel.onReaderScroll() },
-                onScaleChange: { viewModel.scale = $0 },
-                onGlobalFrameChange: { viewModel.imageFrame = $0 }
-            )
-            #endif
         }
         .geometryActions(
             PageGeometryActions(
@@ -67,12 +52,10 @@ struct ContentImageView: View {
 
 private struct ContentImageViewBody: View {
     let decorations: ImageDecorations
-    #if QURAN_SYNC
     var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:]
     var pageReadingBookmarks: [ReadingBookmarkIndicator] = []
     var onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void = { _, _ in }
     var onPageReadingBookmarkTap: (CGRect) -> Void = { _ in }
-    #endif
     let image: UIImage?
     let page: Page
     let scrollToVerse: AyahNumber?
@@ -82,7 +65,6 @@ private struct ContentImageViewBody: View {
     let onGlobalFrameChange: (CGRect) -> Void
 
     var body: some View {
-        #if QURAN_SYNC
         let content = AdaptiveImageScrollView(
             decorations: decorations,
             ayahReadingBookmarks: ayahReadingBookmarks
@@ -99,19 +81,6 @@ private struct ContentImageViewBody: View {
         } footer: {
             QuranPageFooter(page: page.localizedNumber)
         }
-        #else
-        let content = AdaptiveImageScrollView(decorations: decorations) {
-            image
-        } onScaleChange: {
-            onScaleChange($0)
-        } onGlobalFrameChange: {
-            onGlobalFrameChange($0)
-        } header: {
-            header
-        } footer: {
-            QuranPageFooter(page: page.localizedNumber)
-        }
-        #endif
         return content
             .font(.footnote)
             .populateReadableInsets()
@@ -120,9 +89,7 @@ private struct ContentImageViewBody: View {
 
     private var header: some View {
         QuranPageHeader(quarterName: page.localizedQuarterName, suras: page.suras)
-        #if QURAN_SYNC
             .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
-        #endif
     }
 }
 

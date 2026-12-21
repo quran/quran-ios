@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HeldItemLookup.swift
 //
@@ -7,7 +6,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 
 /// The local items that held items refer to by id, to name them.
 struct HeldItemLookup: Equatable {
@@ -67,4 +66,3 @@ struct HeldItemLookup: Equatable {
         Dictionary(items.map { (id($0), $0) }, uniquingKeysWith: { first, _ in first })
     }
 }
-#endif

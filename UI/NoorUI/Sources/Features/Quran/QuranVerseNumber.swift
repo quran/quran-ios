@@ -20,7 +20,6 @@ public struct QuranVerseNumber: View {
 
     let verse: AyahNumber
 
-    #if QURAN_SYNC
     private let indicators: Set<AyahIndicator>
     private let onTapped: ((CGPoint) -> Void)?
     @State private var capsuleFrame: CGRect = .zero
@@ -31,11 +30,6 @@ public struct QuranVerseNumber: View {
         self.indicators = indicators
         self.onTapped = onTapped
     }
-    #else
-    public init(verse: AyahNumber) {
-        self.verse = verse
-    }
-    #endif
 
     public var body: some View {
         content
@@ -46,7 +40,6 @@ public struct QuranVerseNumber: View {
 
     @ViewBuilder
     private var content: some View {
-        #if QURAN_SYNC
         if let onTapped {
             Button {
                 onTapped(CGPoint(x: capsuleFrame.midX, y: capsuleFrame.midY))
@@ -60,15 +53,11 @@ public struct QuranVerseNumber: View {
         } else {
             capsule
         }
-        #else
-        capsule
-        #endif
     }
 
     private var capsule: some View {
         HStack(spacing: spacing) {
             Text(lFormat("translation.text.ayah-number", verse.sura.suraNumber, verse.ayah))
-            #if QURAN_SYNC
             if !indicators.isEmpty {
                 Divider()
                     .frame(height: dividerHeight)
@@ -76,7 +65,6 @@ public struct QuranVerseNumber: View {
                     AyahIndicatorIcon(indicator: indicator)
                 }
             }
-            #endif
         }
         .font(.footnote)
         .fixedSize()
@@ -89,7 +77,6 @@ public struct QuranVerseNumber: View {
     }
 }
 
-#if QURAN_SYNC
 #Preview("Verse number and indicators") {
     VStack(spacing: 0) {
         let verse = Quran.hafsMadani1405.suras[1].verses[7]
@@ -110,10 +97,3 @@ public struct QuranVerseNumber: View {
     .padding()
     .themedBackground()
 }
-#else
-#Preview("Verse number") {
-    QuranVerseNumber(verse: Quran.hafsMadani1405.suras[1].verses[7])
-        .padding()
-        .themedBackground()
-}
-#endif

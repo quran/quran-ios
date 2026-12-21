@@ -1,10 +1,9 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AppDependenciesFake
 import Combine
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -61,7 +60,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertFalse(button.isEnabled)
     }
 
-    func test_button_unnamedLikelyReadingElsewhere_offersMovingItAndNamesItsColorToVoiceOver() async throws {
+    func test_button_unnamedLikelyReadingElsewhere_offersMovingItAndTellsVoiceOverItsColorAndWhereItIs() async throws {
         try await place(.teal, at: page(10))
         await observe { $0.count == 1 }
 
@@ -70,8 +69,9 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertTrue(button.isEnabled)
         XCTAssertEqual(button.slot, .teal)
         XCTAssertFalse(button.isHere)
-        XCTAssertEqual(button.title, l("bookmarks.reading.likely.move-here"))
-        XCTAssertEqual(button.accessibilityValue, l("highlight.color.teal"))
+        XCTAssertEqual(button.action, .moveHere)
+        let location = MultipartText.localizedFormat("bookmarks.reading.location", "\(page: page(10))").accessibilityText
+        XCTAssertEqual(button.accessibilityValue, l("highlight.color.teal") + l("list.separator.comma") + location)
     }
 
     func test_button_likelyReadingOnTheSpreadsOtherPage_isHere() async throws {
@@ -84,54 +84,66 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertTrue(button.isHere)
     }
 
-    // MARK: Tap
+    // MARK: Popover button
 
-    func test_tap_movesTheLikelyReadingToThePage() async throws {
+    func test_popoverButton_setsAnUnplacedReadingHere() async throws {
+        await observe { $0.isEmpty }
+
+        let change = try await sut.toggle(unplaced(.teal), at: pages([20]))
+        let teal = try await storedBookmark(in: .teal)
+
+        XCTAssertEqual(teal?.placement, .page(page(20)))
+        XCTAssertEqual(change?.action, .setHere)
+    }
+
+    func test_popoverButton_movesTheReadingItShowedToThePage() async throws {
         try await place(.red, at: page(10))
         try await place(.teal, at: page(30))
         await observe { $0.count == 2 }
-        likely.quranOpened(from: .red)
 
-        let toast = try await sut.toggle(at: [page(20)])
+        let change = try await sut.toggle(stored(.red), at: pages([20]))
         let red = try await storedBookmark(in: .red)
 
         XCTAssertEqual(red?.placement, .page(page(20)))
-        XCTAssertNotNil(toast?.action, "Moving offers an undo")
+        XCTAssertEqual(change?.action, .moveHere)
+        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red, "The changed reading becomes likely")
     }
 
-    func test_tap_whenTheLikelyReadingIsHere_removesIt() async throws {
-        try await place(.orange, at: page(20))
+    func test_popoverButton_readingOnTheSpreadsOtherPage_removesIt() async throws {
+        try await place(.orange, at: page(21))
         await observe { $0.count == 1 }
 
-        let toast = try await sut.toggle(at: [page(20)])
+        let change = try await sut.toggle(stored(.orange), at: pages([20, 21]))
         let orange = try await storedBookmark(in: .orange)
 
         XCTAssertEqual(orange?.placement, .unplaced)
-        XCTAssertNotNil(toast?.action, "Removing offers an undo")
-        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .orange, "A removed reading stays likely")
+        XCTAssertEqual(change?.action, .remove)
+        XCTAssertNotNil(change?.toast.action, "Removing offers an undo")
+        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20), page(21)])).slot, .orange, "A removed reading stays likely")
     }
 
-    /// The second tap comes before the observer sees the first tap's bookmark.
-    func test_twoQuickTaps_placeThenRemove() async throws {
-        await observe { $0.isEmpty }
-
-        _ = try await sut.toggle(at: [page(20)])
-        let afterFirstTap = try XCTUnwrap(sut.button(for: [page(20)]))
-        _ = try await sut.toggle(at: [page(20)])
-        let teal = try await storedBookmark(in: .teal)
-
-        XCTAssertTrue(afterFirstTap.isHere)
-        XCTAssertEqual(teal?.placement, .unplaced)
-    }
-
-    func test_tap_beforeTheBookmarksLoad_isIgnored() async throws {
+    func test_popoverButton_beforeTheReaderLoadsTheBookmarks_actsOnWhatThePopoverShowed() async throws {
         try await place(.teal, at: page(10))
 
-        let toast = try await sut.toggle(at: [page(20)])
+        let change = try await sut.toggle(stored(.teal), at: pages([20]))
         let teal = try await storedBookmark(in: .teal)
 
-        XCTAssertNil(toast)
-        XCTAssertEqual(teal?.placement, .page(page(10)))
+        XCTAssertEqual(change?.action, .moveHere)
+        XCTAssertEqual(teal?.placement, .page(page(20)))
+    }
+
+    /// The second change comes before the observer sees the first one's bookmark.
+    func test_actingTwiceQuickly_placesThenRemoves() async throws {
+        await observe { $0.isEmpty }
+
+        let first = try await sut.toggle(unplaced(.teal), at: pages([20]))
+        let afterFirstChange = try XCTUnwrap(sut.button(for: [page(20)]))
+        let second = try await sut.toggle(try XCTUnwrap(first?.bookmark), at: pages([20]))
+        let teal = try await storedBookmark(in: .teal)
+
+        XCTAssertTrue(afterFirstChange.isHere)
+        XCTAssertEqual(second?.action, .remove)
+        XCTAssertEqual(teal?.placement, .unplaced)
     }
 
     // MARK: Undo
@@ -141,8 +153,8 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         try await place(.teal, at: page(30))
         await observe { $0.count == 2 }
 
-        let toast = try await sut.toggle(at: [page(20)])
-        try XCTUnwrap(toast?.action).handler()
+        let change = try await sut.toggle(stored(.teal), at: pages([20]))
+        try XCTUnwrap(change?.toast.action).handler()
         try await waitForStoredBookmark(in: .teal) { $0?.placement == .page(page(30)) }
 
         XCTAssertNil(likely.chosenSlot, "The most recently placed reading is likely again, not a chosen one")
@@ -151,21 +163,21 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     func test_undoingASave_clearsTheBookmark() async throws {
         await observe { $0.isEmpty }
 
-        let toast = try await sut.toggle(at: [page(20)])
-        try XCTUnwrap(toast?.action, "Saving offers an undo").handler()
+        let change = try await sut.toggle(unplaced(.teal), at: pages([20]))
+        try XCTUnwrap(change?.toast.action, "Saving offers an undo").handler()
 
         try await waitForStoredBookmark(in: .teal) { $0?.placement == .unplaced }
     }
 
     // MARK: Toasts
 
-    func test_tapToast_callsAnUnnamedLikelyReadingAReadingBookmark() async throws {
+    func test_popoverButtonToast_callsAnUnnamedLikelyReadingAReadingBookmark() async throws {
         await observe { $0.isEmpty }
 
-        let toast = try await sut.toggle(at: [page(20)])
+        let change = try await sut.toggle(unplaced(.teal), at: pages([20]))
 
         XCTAssertEqual(
-            toast?.message.accessibilityText,
+            change?.toast.message.accessibilityText,
             MultipartText.localizedFormat("ayah.menu.reading-bookmark.saved", "\(page: page(20))").accessibilityText
         )
     }
@@ -240,8 +252,21 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTFail("\(slot)'s reading bookmark never matched")
     }
 
+    private func unplaced(_ slot: ReadingBookmarkSlot) -> ReadingBookmark {
+        [ReadingBookmark]().readingBookmark(in: slot)
+    }
+
+    private func stored(_ slot: ReadingBookmarkSlot) async throws -> ReadingBookmark {
+        let bookmark = try await storedBookmark(in: slot)
+        return try XCTUnwrap(bookmark)
+    }
+
+    private func pages(_ numbers: [Int]) -> ReadingBookmarkTarget {
+        let pages = numbers.map(page)
+        return .pages(pages[0], pages)
+    }
+
     private func page(_ number: Int) -> Page {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 }
-#endif

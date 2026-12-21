@@ -31,13 +31,13 @@ final class DiagnosticsViewModelTests: XCTestCase {
     func test_enableDebugLoggingFooter_saysAlwaysOnWhenTheBuildAlwaysLogsDebug() {
         let sut = makeSUT(isDebugLoggingAlwaysEnabled: true)
 
-        XCTAssertEqual(sut.enableDebugLoggingFooter, l("diagnostics.enable_debug_logs.always_on"))
+        XCTAssertEqual(sut.enableDebugLoggingFooter, footer(l("diagnostics.enable_debug_logs.always_on")))
     }
 
     func test_enableDebugLoggingFooter_asksForARestartOtherwise() {
         let sut = makeSUT(isDebugLoggingAlwaysEnabled: false)
 
-        XCTAssertEqual(sut.enableDebugLoggingFooter, l("diagnostics.enable_debug_logs.details"))
+        XCTAssertEqual(sut.enableDebugLoggingFooter, footer(l("diagnostics.enable_debug_logs.details")))
     }
 
     func test_enableDebugLogging_isOnAndDisabledWhenTheBuildAlwaysLogsDebug() {
@@ -111,6 +111,11 @@ final class DiagnosticsViewModelTests: XCTestCase {
     private var directory: URL!
     private var originalEnableDebugLogging = false
     private let bundle = SystemBundleFake()
+
+    /// The footer also says what debug logs record.
+    private func footer(_ state: String) -> String {
+        "\(state)\n\(l("diagnostics.enable_debug_logs.contents"))"
+    }
 
     private func makeSUT(isDebugLoggingAlwaysEnabled: Bool) -> DiagnosticsViewModel {
         DiagnosticsViewModel(

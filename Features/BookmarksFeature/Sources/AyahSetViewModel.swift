@@ -1,7 +1,5 @@
-#if QURAN_SYNC
 import Combine
 import NoorUI
-import QuranAnnotations
 import QuranKit
 import QuranText
 import QuranTextKit
@@ -199,4 +197,3 @@ final class AyahSetViewModel: ObservableObject {
             .mapValues(\.arabicText)
     }
 }
-#endif

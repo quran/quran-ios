@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  NotesPreferences.swift
 //
@@ -29,4 +28,3 @@ struct NotesPreferences {
         defaultValue: false
     )
 }
-#endif

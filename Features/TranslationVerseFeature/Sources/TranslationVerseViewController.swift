@@ -179,7 +179,7 @@ extension TranslationVerseViewController: MoreMenuListener {
     private class TranslationsSelectionNavigationController: BaseNavigationController {}
 
     func onTranslationsSelectionsTapped() {
-        dismiss(animated: true) {
+        dismissToPresent {
             self.presentTranslationsSelection()
         }
     }
@@ -201,10 +201,4 @@ extension TranslationVerseViewController: MoreMenuListener {
     func onIsWordPointerActiveUpdated(to isWordPointerActive: Bool) {
         fatalError("Not supported in the translation verse screen.")
     }
-
-    #if QURAN_SYNC
-    /// The translation verse screen's More menu has no reading bookmarks row.
-    func onReadingBookmarksTapped() {
-    }
-    #endif
 }

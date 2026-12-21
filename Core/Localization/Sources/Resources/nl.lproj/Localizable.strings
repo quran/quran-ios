@@ -226,11 +226,6 @@
 "bookmarks.no-data.title" = "Bladwijzers toevoegen...";
 "bookmarks.no-data.text" = "Tik tijdens het lezen van de Koran op de knop Bladwijzer om de huidige pagina te markeren.";
 "bookmarks.delete-all" = "Alles verwijderen";
-"bookmarks.delete-all.confirmation" = "Weet je zeker dat je alle bladwijzers wilt verwijderen?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Bladwijzer voor deze pagina toevoegen";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Paginabladwijzer verwijderen";
 "bookmarks.collections" = "Verzamelingen";
 "bookmarks.collections.add" = "Verzameling toevoegen";
 "bookmarks.highlights" = "Markeringen";
@@ -265,11 +260,7 @@
 "bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling.";
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
-"notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
-"notes.no-data.text" = "Tik op een Ayah en houd deze vast. U kunt de selectie uitbreiden om meerdere Ayat op te nemen en tik vervolgens op de bladwijzerknop.";
 "notes.new" = "Nieuwe notitie";
-"notes.delete.alert.title" = "Hoogtepunt verwijderen";
-"notes.delete.alert.body" = "De bijbehorende notitie zal ook worden verwijderd.";
 "notes.delete-note.alert.title" = "Notitie verwijderen";
 "notes.delete-note.alert.body" = "Deze notitie wordt verwijderd.";
 "notes.editor.edited" = "Bewerkt %@";
@@ -278,8 +269,6 @@
 "notes.editor.discard.confirm" = "Weggooien";
 "notes.editor.discard.keep-editing" = "Doorgaan met wijzigen";
 "notes.editor.note-divider" = "JOUW NOTITIE";
-"notes.icloud.alert.title" = "iCloud-synchronisatie";
-"notes.icloud.alert.body" = "De app gebruikt iCloud om bladwijzers en notities op al je apparaten te synchroniseren. U kunt het uitschakelen via de iCloud-instellingen van uw apparaat.";
 "notes.search.placeholder.text" = "Doorzoek je notities";
 "notes.search.no-results.title" = "Geen notities komen overeen met \"%@\"";
 "notes.search.no-results.text" = "Probeer een ander woord uit een opgeslagen notitie of een soeranaam.";
@@ -293,6 +282,10 @@
 "notes.no-data.highlights.text" = "Je markeringen staan op het tabblad Bladwijzers.";
 "ayah.menu.copy" = "Kopieer";
 "ayah.menu.share" = "Deel...";
+/* Ayah menu tile that shares the selected ayahs. It labels a small tile, so no trailing ellipsis. */
+"ayah.menu.share-tile" = "Deel";
+/* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
+"ayah.menu.translation" = "Vertaling";
 "ayah.menu.save-to-collection" = "Opslaan in verzameling...";
 "ayah.menu.play-end-juz" = "tot het einde van Juz'";
 "ayah.menu.play-end-surah" = "tot het einde van Soera";
@@ -304,11 +297,9 @@
 "ayah.menu.selected-verse" = "geselecteerd vers";
 "ayah.menu.selected-verses" = "geselecteerde verzen";
 "ayah.menu.highlight" = "Markeer";
-"ayah.menu.highlight-select-color" = "selecteer kleur";
 "ayah.menu.add-note" = "Voeg Notitie Toe";
 "ayah.menu.edit-note" = "Bewerk Notitie";
 "ayah.menu.notes-count" = "Notities (%d)";
-"ayah.menu.delete-note" = "Verwijder Notitie";
 "ayah.menu.delete-highlight" = "Verwijder Hoogtepunt";
 "ayah.menu.reading-bookmark.title" = "Leesbladwijzer";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Selecteer één ayah";
@@ -321,7 +312,7 @@
 "ayah.menu.reading-bookmark.removed" = "Leesbladwijzer verwijderd van %@";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Nieuw";
-/* VoiceOver label for a reading bookmark on an ayah. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
 "highlight.color.red" = "Rood";
 "highlight.color.green" = "Groen";
@@ -379,6 +370,7 @@
 "diagnostics.enable_debug_logs" = "Debug-logging inschakelen";
 "diagnostics.enable_debug_logs.details" = "De instelling wordt van kracht bij de volgende herstart van de app.";
 "diagnostics.enable_debug_logs.always_on" = "Debug-logging staat in deze build altijd aan.";
+"diagnostics.enable_debug_logs.contents" = "Debug-logs bevatten ook je gesynchroniseerde notities en bladwijzers, je naam en je e-mailadres. Deel ze alleen met iemand die je vertrouwt.";
 "new.title" = "Wat is er nieuw";
 "new.action" = "Ga verder";
 /* New app icon */
@@ -452,12 +444,6 @@
 "bookmarks.reading.move-named-here" = "%@ hierheen verplaatsen";
 /* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.remove-named" = "%@ verwijderen";
-/* Reader's reading bookmark button and Ayah menu action that places the reading bookmark the reader offers first, which has no name, at the current ayah or page. */
-"bookmarks.reading.likely.set-here" = "Leesbladwijzer hier plaatsen";
-/* Reader's reading bookmark button and Ayah menu action that moves the reading bookmark the reader offers first, which has no name, to the current ayah or page. */
-"bookmarks.reading.likely.move-here" = "Leesbladwijzer hierheen verplaatsen";
-/* Reader's reading bookmark button and Ayah menu action that removes the reading bookmark the reader offers first, which has no name, from the current ayah or page. */
-"bookmarks.reading.likely.remove" = "Leesbladwijzer verwijderen";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ opgeslagen bij %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
@@ -568,7 +554,7 @@
 "sync.runs.empty.body" = "Elke synchronisatie met Quran.com verschijnt hier.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Nu synchroniseren";

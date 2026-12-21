@@ -15,7 +15,6 @@ import XCTest
 
 @MainActor
 final class ContentTranslationViewModelTests: XCTestCase {
-    #if QURAN_SYNC
     func testVerseNumberItemsIncludeLiveIndicatorsAndRemoveClearedBadges() throws {
         let verse = Quran.hafsMadani1405.firstVerse
         let service = VerseOverlayService()
@@ -128,7 +127,6 @@ final class ContentTranslationViewModelTests: XCTestCase {
     private func verseNumberItem(in viewModel: ContentTranslationViewModel) throws -> TranslationVerseNumber {
         try XCTUnwrap(verseNumbers(in: viewModel).first)
     }
-    #endif
 
     func testVerseNumberPrecedesArabicText() {
         let verse = Quran.hafsMadani1405.firstVerse

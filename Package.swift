@@ -12,31 +12,19 @@ let swiftConcurrencySettings: [SwiftSetting] = [
     ]),
 ]
 
-let quranSyncValue = ProcessInfo.processInfo.environment["QURAN_SYNC"]?
+let localMobileCorePackagePath = ProcessInfo.processInfo.environment["MOBILE_CORE_PATH"]?
     .trimmingCharacters(in: .whitespacesAndNewlines)
-let quranSyncEnabled = quranSyncValue != nil && quranSyncValue != "0" && quranSyncValue != ""
-let quranSyncSettings: [SwiftSetting] = quranSyncEnabled ? [
-    .define("QURAN_SYNC"),
-] : []
-let localMobileSyncPackagePath = ProcessInfo.processInfo.environment["MOBILE_SYNC_SPM_PATH"]?
-    .trimmingCharacters(in: .whitespacesAndNewlines)
-let mobileSyncPackageDependency: Package.Dependency = {
-    if let localMobileSyncPackagePath, !localMobileSyncPackagePath.isEmpty {
-        return .package(path: localMobileSyncPackagePath)
+let mobileCorePackageDependency: Package.Dependency = {
+    if let localMobileCorePackagePath, !localMobileCorePackagePath.isEmpty {
+        return .package(path: localMobileCorePackagePath)
     }
-    return .package(url: "https://github.com/quran/mobile-sync-spm.git", .upToNextMinor(from: "0.5.0"))
+    return .package(url: "https://github.com/quran/mobile-core.git", .upToNextMinor(from: "0.2.0"))
 }()
 
-let mobileSyncPackageDependencies: [Package.Dependency] =
-    quranSyncEnabled ? [mobileSyncPackageDependency] : []
-let mobileSyncTargetDependencies: [Target.Dependency] = quranSyncEnabled ? [
-    .product(name: "MobileSync", package: "mobile-sync-spm"),
-] : []
-let mobileSyncTestSupportDependencies: [Target.Dependency] = quranSyncEnabled ? [
-    .product(name: "MobileSyncTestSupport", package: "mobile-sync-spm"),
-] : []
+let mobileCore: Target.Dependency = .product(name: "MobileCore", package: "mobile-core")
+let mobileCoreTestSupport: Target.Dependency = .product(name: "MobileCoreTestSupport", package: "mobile-core")
 
-let settings = (enforceSwiftConcurrencyChecks ? swiftConcurrencySettings : []) + quranSyncSettings
+let settings = enforceSwiftConcurrencyChecks ? swiftConcurrencySettings : []
 
 let targets = [
     coreTargets(),
@@ -80,7 +68,9 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.9.0"),
         .package(url: "https://github.com/pointfreeco/combine-schedulers", from: "1.0.0"),
 
-    ] + mobileSyncPackageDependencies, targets: validated(targets) + [testTargetLinkingAllPackageTargets(targets)]
+        // Mobile Sync
+        mobileCorePackageDependency,
+    ], targets: validated(targets) + [testTargetLinkingAllPackageTargets(targets)]
 )
 
 private func coreTargets() -> [[Target]] {
@@ -228,26 +218,10 @@ private func dataTargets() -> [[Target]] {
     return [
         target(type, name: "SyncLogging", dependencies: [
             .product(name: "Logging", package: "swift-log"),
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             .product(name: "Logging", package: "swift-log"),
-        ] + mobileSyncTargetDependencies),
-
-        // MARK: - Page Bookmarks
-
-        target(type, name: "PageBookmarkPersistence", dependencies: [
-            "CoreDataModel",
-            "CoreDataPersistence",
-            "QuranKit",
-        ], testDependencies: [
-            "AsyncUtilitiesForTesting",
-            "CoreDataPersistenceTestSupport",
-        ]),
-
-        target(type, name: "SyncedPageBookmarkPersistence", dependencies: [
-            "SQLitePersistence",
-            .product(name: "GRDB", package: "GRDB.swift"),
-        ], testDependencies: [
-            "AsyncUtilitiesForTesting",
+            mobileCore,
         ]),
 
         // MARK: - Core Data
@@ -257,7 +231,6 @@ private func dataTargets() -> [[Target]] {
             "CoreDataPersistence",
             "QuranKit",
         ], testDependencies: [
-            "AsyncUtilitiesForTesting",
             "CoreDataPersistenceTestSupport",
         ]),
 
@@ -266,19 +239,12 @@ private func dataTargets() -> [[Target]] {
             "CoreDataPersistence",
             "QuranAnnotations",
             "QuranKit",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "CoreDataModel",
             "CoreDataPersistenceTestSupport",
             "QuranAnnotations",
-        ] + mobileSyncTargetDependencies),
-
-        target(type, name: "NotePersistence", dependencies: [
-            "CoreDataModel",
-            "CoreDataPersistence",
-            "SystemDependencies",
-        ], testDependencies: [
-            "AsyncUtilitiesForTesting",
-            "CoreDataPersistenceTestSupport",
+            mobileCore,
         ]),
 
         target(type, name: "CoreDataPersistence", dependencies: [
@@ -287,7 +253,6 @@ private func dataTargets() -> [[Target]] {
             "Crashing",
             "SystemDependencies",
         ], testDependencies: [
-            "AsyncUtilitiesForTesting",
             "CoreDataModel",
             "CoreDataPersistenceTestSupport",
         ]),
@@ -390,14 +355,18 @@ private func dataTargets() -> [[Target]] {
             "Localization",
             "Utilities",
             "VLogging",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "AuthenticationClientFake",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "AuthenticationClientFake", hasTests: false, dependencies: [
             "AuthenticationClient",
             "Utilities",
-        ] + mobileSyncTargetDependencies),
+            mobileCore,
+        ]),
     ]
 }
 
@@ -561,34 +530,32 @@ private func domainTargets() -> [[Target]] {
         target(type, name: "AnnotationsService", dependencies: [
             "QuranAnnotations",
             "QuranKit",
-            "LastPagePersistence",
-            "NotePersistence",
-            "PageBookmarkPersistence",
-            "Preferences",
             "QuranTextKit",
             "Localization",
             "Analytics",
             "Utilities",
-        ] + mobileSyncTargetDependencies, testDependencies: [
-            "AnalyticsFake",
-            "LastPagePersistence",
-            "PageBookmarkPersistence",
+            mobileCore,
+        ], testDependencies: [
             "QuranKit",
-        ] + mobileSyncTestSupportDependencies),
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "LegacyDataMigration", dependencies: [
             "Crashing",
             "LegacyDataPersistence",
             "Preferences",
             "VLogging",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "AsyncUtilitiesForTesting",
             "CoreDataModel",
             "CoreDataPersistence",
             "CoreDataPersistenceTestSupport",
             "LegacyDataPersistence",
             .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "SettingsService", hasTests: false, dependencies: [
             "Analytics",
@@ -604,7 +571,6 @@ private func featuresTargets() -> [[Target]] {
     return [
         target(type, name: "AppDependencies", hasTests: false, dependencies: [
             "CoreDataPersistence",
-            "NotePersistence",
             "QuranTextKit",
             "Analytics",
             "AnnotationsService",
@@ -616,7 +582,8 @@ private func featuresTargets() -> [[Target]] {
             "AuthenticationClient",
             "LegacyDataMigration",
             "SystemDependencies",
-        ] + mobileSyncTargetDependencies),
+            mobileCore,
+        ]),
 
         target(type, name: "AppDependenciesFake", hasTests: false, dependencies: [
             "Analytics",
@@ -632,10 +599,10 @@ private func featuresTargets() -> [[Target]] {
             "LegacyDataMigration",
             "LegacyDataPersistence",
             "NoorUI",
-            "NotePersistence",
-            "PageBookmarkPersistence",
             "ReadingService",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "FeaturesSupport", dependencies: [
             "BatchDownloader",
@@ -676,9 +643,10 @@ private func featuresTargets() -> [[Target]] {
             "Utilities",
         ], testDependencies: [
             "AnalyticsFake",
-            "NotePersistence",
             "QuranResources",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
             "AnnotationsService",
@@ -690,7 +658,10 @@ private func featuresTargets() -> [[Target]] {
             "QuranAnnotations",
             "QuranKit",
             "UIx",
-        ], testDependencies: mobileSyncTestSupportDependencies),
+        ], testDependencies: [
+            "AppDependenciesFake",
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "WhatsNewFeature", dependencies: [
             "NoorUI",
@@ -708,7 +679,8 @@ private func featuresTargets() -> [[Target]] {
             "AnalyticsFake",
             "AppMigrator",
             "AuthenticationClientFake",
-        ] + mobileSyncTargetDependencies),
+            mobileCore,
+        ]),
 
         target(type, name: "WordPointerFeature", dependencies: [
             "AppDependencies",
@@ -734,7 +706,9 @@ private func featuresTargets() -> [[Target]] {
             "CoreDataPersistenceTestSupport",
             "LegacyDataMigration",
             "LegacyDataPersistence",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "AdvancedAudioOptionsFeature", dependencies: [
             "QuranAudio",
@@ -796,10 +770,10 @@ private func featuresTargets() -> [[Target]] {
             "QuranKit",
             "QuranResources",
             "SystemDependenciesFake",
-        ] + mobileSyncTestSupportDependencies),
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "BookmarksFeature", dependencies: [
-            "Analytics",
             "AppDependencies",
             "AuthenticationClient",
             "FeaturesSupport",
@@ -811,17 +785,19 @@ private func featuresTargets() -> [[Target]] {
             "QuranLocalization",
             "ReadingService",
             "Utilities",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "Analytics",
             "AnalyticsFake",
             "AnnotationsService",
             "AuthenticationClient",
             "AuthenticationClientFake",
             "LegacyDataMigration",
-            "PageBookmarkPersistence",
             "QuranResources",
             "SystemDependenciesFake",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "QuranPagesFeature", dependencies: [
             "NoorUI",
@@ -883,7 +859,8 @@ private func featuresTargets() -> [[Target]] {
             "QuranAnnotations",
             "QuranKit",
             .product(name: "CombineSchedulers", package: "combine-schedulers"),
-        ] + mobileSyncTestSupportDependencies),
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "TranslationsFeature", dependencies: [
             "AppDependencies",
@@ -910,11 +887,14 @@ private func featuresTargets() -> [[Target]] {
             "NoorUI",
             "QuranLocalization",
             "NoteEditorFeature",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "AuthenticationClientFake",
             "LegacyDataMigration",
             "QuranResources",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "TranslationVerseFeature", hasTests: false, dependencies: [
             "AppDependencies",
@@ -960,7 +940,6 @@ private func featuresTargets() -> [[Target]] {
             "QuranContentFeature",
             "AyahMenuFeature",
             "MoreMenuFeature",
-            "NoteEditorFeature",
             "NotesFeature",
             "WordPointerFeature",
             "WordTextService",
@@ -975,7 +954,9 @@ private func featuresTargets() -> [[Target]] {
         ], testDependencies: [
             "AnalyticsFake",
             "AppDependenciesFake",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "AppIconFeature", dependencies: [
             "Analytics",
@@ -1017,7 +998,8 @@ private func featuresTargets() -> [[Target]] {
             "Preferences",
             "SystemDependencies",
             "ZIPFoundation",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "Analytics",
             "AnalyticsFake",
             "AppDependencies",
@@ -1043,7 +1025,9 @@ private func featuresTargets() -> [[Target]] {
             "SystemDependenciesFake",
             "TranslationsFeature",
             "ZIPFoundation",
-        ] + mobileSyncTargetDependencies + mobileSyncTestSupportDependencies),
+            mobileCore,
+            mobileCoreTestSupport,
+        ]),
 
         target(type, name: "AppStructureFeature", dependencies: [
             "Analytics",
@@ -1075,15 +1059,18 @@ private func featuresTargets() -> [[Target]] {
             "WhatsNewFeature",
             "AudioUpdater",
             "AppMigrationFeature",
+            // Not imported here: the apps import SyncLogging through this target, their only product.
             "SyncLogging",
             "Utilities",
-        ] + mobileSyncTargetDependencies, testDependencies: [
+            mobileCore,
+        ], testDependencies: [
             "AnalyticsFake",
             "AuthenticationClientFake",
             "CoreDataModel",
             "ReciterServiceFake",
             "SystemDependenciesFake",
-        ] + mobileSyncTestSupportDependencies),
+            mobileCoreTestSupport,
+        ]),
     ]
 }
 

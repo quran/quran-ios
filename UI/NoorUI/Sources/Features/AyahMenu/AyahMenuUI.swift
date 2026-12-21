@@ -12,7 +12,6 @@ public enum AyahMenuUI {
     public struct Actions {
         // MARK: Lifecycle
 
-        #if QURAN_SYNC
         public init(
             play: @escaping AsyncAction,
             repeatVerses: @escaping AsyncAction,
@@ -20,9 +19,7 @@ public enum AyahMenuUI {
             removeHighlight: @escaping AsyncAction,
             bookmark: @escaping AsyncAction,
             addNote: @escaping AsyncAction,
-            deleteNote: @escaping AsyncAction,
             showTranslation: @escaping AsyncAction,
-            copy: @escaping AsyncAction,
             share: @escaping AsyncAction,
             toggleReadingBookmark: @escaping AsyncAction,
             showReadingBookmarkMenu: @escaping AsyncAction
@@ -33,60 +30,30 @@ public enum AyahMenuUI {
             self.removeHighlight = removeHighlight
             self.bookmark = bookmark
             self.addNote = addNote
-            self.deleteNote = deleteNote
             self.showTranslation = showTranslation
-            self.copy = copy
             self.share = share
             self.toggleReadingBookmark = toggleReadingBookmark
             self.showReadingBookmarkMenu = showReadingBookmarkMenu
         }
-        #else
-        public init(
-            play: @escaping AsyncAction,
-            repeatVerses: @escaping AsyncAction,
-            highlight: @Sendable @escaping (HighlightColor) async -> Void,
-            addNote: @escaping AsyncAction,
-            deleteNote: @escaping AsyncAction,
-            showTranslation: @escaping AsyncAction,
-            copy: @escaping AsyncAction,
-            share: @escaping AsyncAction
-        ) {
-            self.play = play
-            self.repeatVerses = repeatVerses
-            self.highlight = highlight
-            self.addNote = addNote
-            self.deleteNote = deleteNote
-            self.showTranslation = showTranslation
-            self.copy = copy
-            self.share = share
-        }
-        #endif
 
         // MARK: Internal
 
         let play: AsyncAction
         let repeatVerses: AsyncAction
         let highlight: @Sendable (HighlightColor) async -> Void
-        #if QURAN_SYNC
         let removeHighlight: AsyncAction
         let bookmark: AsyncAction
-        #endif
         let addNote: AsyncAction
-        let deleteNote: AsyncAction
         let showTranslation: AsyncAction
-        let copy: AsyncAction
         let share: AsyncAction
-        #if QURAN_SYNC
         /// Sets, moves, or removes the likely reading at the ayah.
         let toggleReadingBookmark: AsyncAction
         let showReadingBookmarkMenu: AsyncAction
-        #endif
     }
 
     public struct DataObject {
         // MARK: Lifecycle
 
-        #if QURAN_SYNC
         public init(
             state: NoteState,
             notesTitle: String,
@@ -110,29 +77,11 @@ public enum AyahMenuUI {
             self.isTranslationView = isTranslationView
             self.readingBookmarkState = readingBookmarkState
         }
-        #else
-        public init(
-            highlightingColor: HighlightColor,
-            state: NoteState,
-            playSubtitle: String,
-            repeatSubtitle: String,
-            actions: Actions,
-            isTranslationView: Bool
-        ) {
-            self.highlightingColor = highlightingColor
-            self.state = state
-            self.playSubtitle = playSubtitle
-            self.repeatSubtitle = repeatSubtitle
-            self.actions = actions
-            self.isTranslationView = isTranslationView
-        }
-        #endif
 
         // MARK: Internal
 
         let state: NoteState
         let actions: Actions
-        #if QURAN_SYNC
         let notesTitle: String
         /// Whether any selected ayah is in Favorites or another collection.
         let isInCollection: Bool
@@ -141,9 +90,6 @@ public enum AyahMenuUI {
         /// Whether any selected ayah is highlighted.
         let isHighlighted: Bool
         let readingBookmarkState: ReadingBookmarkState
-        #else
-        let highlightingColor: HighlightColor
-        #endif
         let playSubtitle: String
         let repeatSubtitle: String
         let isTranslationView: Bool
@@ -153,11 +99,9 @@ public enum AyahMenuUI {
 
     public enum NoteState {
         case noHighlight
-        case highlighted
         case noted
     }
 
-    #if QURAN_SYNC
     public enum ReadingBookmarkState: Equatable {
         case disabled(message: String)
         /// The bookmarks are still loading, so the row can't tell what its action would do yet.
@@ -165,15 +109,16 @@ public enum AyahMenuUI {
         case available(ReadingBookmarkRow)
     }
 
-    /// The reading bookmark row's action on the likely reading, like "Move Teal Here".
-    public struct ReadingBookmarkRow: Equatable {
+    /// The reading bookmark button's action on the likely reading, like "Move here".
+    public struct ReadingBookmarkRow: Equatable, ReadingBookmarkDisplayable {
         // MARK: Lifecycle
 
-        /// - Parameter displayName: The likely reading's name, or its color when it has none, for VoiceOver.
-        public init(slot: ReadingBookmarkSlot, title: String, displayName: String, location: Location, showsNewBadge: Bool) {
+        /// - Parameter title: The action alone, like "Move here", since the icon's color and the subtitle say which
+        ///   reading.
+        public init(slot: ReadingBookmarkSlot, title: String, name: String?, location: Location, showsNewBadge: Bool) {
             self.slot = slot
             self.title = title
-            self.displayName = displayName
+            self.name = name
             self.location = location
             self.showsNewBadge = showsNewBadge
         }
@@ -181,7 +126,7 @@ public enum AyahMenuUI {
         // MARK: Public
 
         public enum Location: Equatable {
-            /// At this ayah, so the row removes it.
+            /// At this ayah, so the button removes it.
             case here
             case elsewhere(PlacedReadingBookmark.Placement)
             case unplaced
@@ -189,9 +134,8 @@ public enum AyahMenuUI {
 
         public let slot: ReadingBookmarkSlot
         public let title: String
-        public let displayName: String
+        public let name: String?
         public let location: Location
         public let showsNewBadge: Bool
     }
-    #endif
 }

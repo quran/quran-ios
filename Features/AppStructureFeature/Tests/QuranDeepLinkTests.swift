@@ -71,6 +71,33 @@ final class QuranDeepLinkTests: XCTestCase {
         XCTAssertEqual(deepLink("quran://2/286"), .ayah(ayah(sura: 2, ayah: 286)))
     }
 
+    func testUniversalLink() {
+        XCTAssertEqual(deepLink("https://mobile.quran.app/2/255"), .ayah(ayah(sura: 2, ayah: 255)))
+        XCTAssertEqual(deepLink("https://mobile-staging.quran.app/114/6"), .ayah(quran.lastVerse))
+        XCTAssertEqual(deepLink("https://MOBILE.quran.app/1/1"), .ayah(quran.firstVerse))
+    }
+
+    func testUniversalLinkIgnoresTrailingSlashAndQuery() {
+        XCTAssertEqual(deepLink("https://mobile.quran.app/2/255/?utm_source=x"), .ayah(ayah(sura: 2, ayah: 255)))
+    }
+
+    func testUniversalLinkNeedsSuraAndAyah() {
+        XCTAssertNil(deepLink("https://mobile.quran.app/"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/2"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/2/255/1"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/sura/2/255"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/2/a"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/1/8"))
+        XCTAssertNil(deepLink("https://mobile.quran.app/115/1"))
+    }
+
+    func testUniversalLinkOnlyFromKnownHosts() {
+        XCTAssertNil(deepLink("https://quran.com/2/255"))
+        XCTAssertNil(deepLink("http://mobile.quran.app/2/255"))
+        XCTAssertNil(deepLink("https://mobile.quran.foundation/2/255"))
+        XCTAssertNil(deepLink("https://evil.example/2/255"))
+    }
+
     // MARK: Private
 
     private let quran = Quran.hafsMadani1405

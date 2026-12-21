@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahNotesViewModel.swift
 //
@@ -94,4 +93,3 @@ final class AyahNotesViewModel: ObservableObject {
         notes.insert(note, at: min(index, notes.endIndex))
     }
 }
-#endif

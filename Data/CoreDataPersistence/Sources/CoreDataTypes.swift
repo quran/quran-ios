@@ -41,10 +41,6 @@ extension NSManagedObject {
 }
 
 public extension NSPredicate {
-    convenience init<Key: CoreDataKey>(equals keysAndValues: (Key, Any)...) {
-        self.init(equals: keysAndValues)
-    }
-
     convenience init(equals keysAndValues: [(some CoreDataKey, Any)]) {
         let values = keysAndValues.map(\.1)
         let keysFormats = keysAndValues.map { "\($0.0.rawValue) == %@" }

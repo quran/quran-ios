@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahReadingBookmarkTargets.swift
 //
@@ -104,4 +103,3 @@ struct AyahReadingBookmarkButton: View {
 
     @State private var globalFrame: CGRect = .zero
 }
-#endif

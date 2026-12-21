@@ -1,8 +1,7 @@
-#if QURAN_SYNC
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import QuranKit
 import QuranLocalization
 import XCTest
@@ -175,5 +174,3 @@ final class SyncActivityRowsTests: XCTestCase {
         )
     }
 }
-
-#endif

@@ -14,18 +14,6 @@ public struct MoreMenuModel {
         self.isRegularHeight = isRegularHeight
     }
 
-    #if QURAN_SYNC
-    public init(
-        isWordPointerActive: Bool,
-        state: MoreMenuControlsState,
-        isRegularHeight: Bool,
-        showsReadingBookmarks: Bool
-    ) {
-        self.init(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: isRegularHeight)
-        self.showsReadingBookmarks = showsReadingBookmarks
-    }
-    #endif
-
     // MARK: Public
 
     public var isWordPointerActive: Bool
@@ -35,9 +23,6 @@ public struct MoreMenuModel {
 
     /// Decides two pages until the person chooses.
     let isRegularHeight: Bool
-    #if QURAN_SYNC
-    private(set) var showsReadingBookmarks = false
-    #endif
 }
 
 public enum ConfigState {
@@ -59,9 +44,7 @@ public struct MoreMenuControlsState {
     public var footnotes = ConfigState.conditional
     public var wordPointer = ConfigState.conditional
     public var linePageDisplay = ConfigState.alwaysOff
-    #if QURAN_SYNC
     public var ayahIndicators = ConfigState.alwaysOff
-    #endif
     public var orientation = ConfigState.conditional
     public var fontSize = ConfigState.conditional
     public var twoPages = ConfigState.conditional

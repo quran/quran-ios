@@ -41,11 +41,7 @@ final class ReaderRail {
         self.onModeChange = onModeChange
         self.onPopoverDismiss = onPopoverDismiss
         moreItem = NavigationBarButton.secondary(image: .more, accessibilityLabel: l("button.more"), action: onMore)
-        #if QURAN_SYNC
         bookmarkItem = .readingBookmark(tap: onBookmark)
-        #else
-        bookmarkItem = NavigationBarButton.secondary(image: .bookmarkOutline, accessibilityLabel: l("bookmarks.page.add"), action: onBookmark)
-        #endif
         if #available(iOS 27.1, *) {
             for item in [moreItem, bookmarkItem] {
                 item.axisBehavior = .verticalPreferred
@@ -153,7 +149,6 @@ final class ReaderRail {
         viewController.navigationItem.title = isActive ? nil : viewController.title
     }
 
-    #if QURAN_SYNC
     func updateReadingBookmark(
         _ button: ReaderReadingBookmarkButton,
         tap: @escaping @MainActor () -> Void,
@@ -161,20 +156,22 @@ final class ReaderRail {
     ) {
         bookmarkItem.configureReadingBookmark(button, tap: tap, showAll: showAll)
     }
-    #else
-    func updatePageBookmark(isBookmarked: Bool) {
-        bookmarkItem.configurePageBookmark(isBookmarked: isBookmarked, defaultTintColor: .label)
-    }
-    #endif
 
     /// Presents a popover from the rail's control while it's active, otherwise from `ownBarItem`.
-    func presentPopover(_ popover: UIViewController, from control: Control, ownBarItem: UIBarButtonItem) {
+    ///
+    /// `completion` runs once the popover shows, and not when UIKit drops it.
+    func presentPopover(
+        _ popover: UIViewController,
+        from control: Control,
+        ownBarItem: UIBarButtonItem,
+        completion: (() -> Void)? = nil
+    ) {
         guard let viewController else {
             return
         }
         self.popover = popover
         guard isActive, #available(iOS 17.0, *), let view = viewController.viewIfLoaded else {
-            viewController.presentPopover(popover, pointingTo: ownBarItem)
+            viewController.presentPopover(popover, pointingTo: ownBarItem, completion: completion)
             return
         }
         // UIKit places a vertical bar item's popover over the bar, ignoring arrow directions, and drops the item's
@@ -187,7 +184,18 @@ final class ReaderRail {
             safeAreaInsets: view.window?.safeAreaInsets ?? .zero,
             side: view.window?.traitCollection.verticalBarSide ?? trailingSide
         )
-        viewController.presentPopover(popover, pointingTo: view, at: anchor.rect, permittedArrowDirections: anchor.arrowDirection)
+        viewController.presentPopover(
+            popover,
+            pointingTo: view,
+            at: anchor.rect,
+            permittedArrowDirections: anchor.arrowDirection,
+            completion: completion
+        )
+    }
+
+    /// The rail's reading bookmark ribbon, which takes taps while its popover shows.
+    var bookmarkView: UIView? {
+        bookmarkItem.customView
     }
 
     /// Folding, unfolding and rotating move the rail, so its popover would point at nothing.

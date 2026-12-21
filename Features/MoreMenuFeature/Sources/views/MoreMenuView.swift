@@ -5,7 +5,6 @@
 //  Created by Afifi, Mohamed on 9/5/21.
 //
 
-import Localization
 import NoorUI
 import QuranText
 import SwiftUI
@@ -51,16 +50,11 @@ private struct MoreMenuRootView: View {
 
     /// Each group is one section of the menu, like the sections of a native menu.
     private enum MenuGroup: CaseIterable {
-        #if QURAN_SYNC
-        case readingBookmarks
-        #endif
         case mode
         case translations
         case wordPointer
         case linePageDisplay
-        #if QURAN_SYNC
         case ayahIndicators
-        #endif
         case orientation
         case twoPages
         case verticalScrolling
@@ -90,19 +84,6 @@ private struct MoreMenuRootView: View {
     @ViewBuilder
     private func content(of group: MenuGroup) -> some View {
         switch group {
-        #if QURAN_SYNC
-        case .readingBookmarks:
-            if store.showsReadingBookmarks {
-                Button {
-                    store.showReadingBookmarks()
-                } label: {
-                    MoreMenuReadingBookmarks()
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(BackgroundHighlightingStyle())
-            }
-        #endif
-
         case .mode:
             MoreMenuModeSelector(mode: $store.mode)
 
@@ -141,10 +122,8 @@ private struct MoreMenuRootView: View {
                 showSidelines: $store.showLinePageSidelines
             )
 
-        #if QURAN_SYNC
         case .ayahIndicators:
             MoreMenuAyahIndicators(visibility: $store.indicatorVisibility)
-        #endif
 
         case .orientation:
             MoreMenuDeviceRotation()
@@ -165,16 +144,11 @@ private struct MoreMenuRootView: View {
 
     private func isVisible(_ group: MenuGroup) -> Bool {
         switch group {
-        #if QURAN_SYNC
-        case .readingBookmarks: store.showsReadingBookmarks
-        #endif
         case .mode: isVisible(state.mode)
         case .translations: showsTranslationsSelection || showsArabicText || showsFootnotes
         case .wordPointer: isVisible(state.wordPointer, customCondition: store.mode == .arabic)
         case .linePageDisplay: isVisible(state.linePageDisplay, customCondition: store.mode == .arabic)
-        #if QURAN_SYNC
         case .ayahIndicators: isVisible(state.ayahIndicators)
-        #endif
         case .orientation: isVisible(state.orientation, customCondition: store.mode == .arabic)
         case .twoPages: isVisible(state.twoPages)
         case .verticalScrolling: isVisible(state.verticalScrolling)

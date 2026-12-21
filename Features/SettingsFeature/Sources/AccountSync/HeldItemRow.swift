@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HeldItemRow.swift
 //
@@ -8,7 +7,7 @@
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -248,4 +247,3 @@ private extension ReadingBookmarkSlot {
         }
     }
 }
-#endif

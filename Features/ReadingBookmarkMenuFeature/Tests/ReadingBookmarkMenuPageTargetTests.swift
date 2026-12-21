@@ -1,8 +1,7 @@
-#if QURAN_SYNC
 import AnnotationsService
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -141,4 +140,3 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         try await storedReadingBookmark(in: slot, service: service)
     }
 }
-#endif

@@ -35,7 +35,6 @@ final class AyahMenuViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        #if QURAN_SYNC
         let actions = AyahMenuUI.Actions(
             play: { [weak self] in self?.viewModel.play() },
             repeatVerses: { [weak self] in self?.viewModel.repeatVerses() },
@@ -43,26 +42,11 @@ final class AyahMenuViewController: UIViewController {
             removeHighlight: { [weak self] in await self?.viewModel.removeHighlight() },
             bookmark: { [weak self] in self?.viewModel.bookmark() },
             addNote: { [weak self] in await self?.viewModel.editNote() },
-            deleteNote: { [weak self] in await self?.viewModel.deleteNotes() },
             showTranslation: { [weak self] in self?.viewModel.showTranslation() },
-            copy: { [weak self] in await self?.viewModel.copy() },
             share: { [weak self] in await self?.viewModel.share() },
             toggleReadingBookmark: { [weak self] in await self?.viewModel.toggleReadingBookmark() },
             showReadingBookmarkMenu: { [weak self] in self?.viewModel.showReadingBookmarkMenu() }
         )
-        #else
-        let actions = AyahMenuUI.Actions(
-            play: { [weak self] in self?.viewModel.play() },
-            repeatVerses: { [weak self] in self?.viewModel.repeatVerses() },
-            highlight: { [weak self] color in await self?.viewModel.updateHighlight(color: color) },
-            addNote: { [weak self] in await self?.viewModel.editNote() },
-            deleteNote: { [weak self] in await self?.viewModel.deleteNotes() },
-            showTranslation: { [weak self] in self?.viewModel.showTranslation() },
-            copy: { [weak self] in await self?.viewModel.copy() },
-            share: { [weak self] in await self?.viewModel.share() }
-        )
-        #endif
-        #if QURAN_SYNC
         let dataObject = AyahMenuUI.DataObject(
             state: viewModel.noteState,
             notesTitle: viewModel.notesTitle,
@@ -75,16 +59,6 @@ final class AyahMenuViewController: UIViewController {
             isTranslationView: viewModel.isTranslationView,
             readingBookmarkState: viewModel.readingBookmarkState
         )
-        #else
-        let dataObject = AyahMenuUI.DataObject(
-            highlightingColor: viewModel.highlightingColor,
-            state: viewModel.noteState,
-            playSubtitle: viewModel.playSubtitle,
-            repeatSubtitle: viewModel.repeatSubtitle,
-            actions: actions,
-            isTranslationView: viewModel.isTranslationView
-        )
-        #endif
         showAyahMenu(dataObject)
     }
 

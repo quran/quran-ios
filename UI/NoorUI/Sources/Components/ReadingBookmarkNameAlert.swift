@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReadingBookmarkNameAlert.swift
 //
@@ -41,4 +40,3 @@ public extension View {
         }
     }
 }
-#endif

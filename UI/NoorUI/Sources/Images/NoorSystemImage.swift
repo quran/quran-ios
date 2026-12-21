@@ -99,7 +99,6 @@ public enum NoorSystemImage: String {
 
     // MARK: Account and sync
 
-    case cloudSyncInfo = "link.icloud"
     case syncSucceeded = "checkmark.circle"
     case syncStatusFailed = "exclamationmark.circle"
     case syncStatusHeld = "exclamationmark.triangle"
@@ -120,6 +119,7 @@ public enum NoorSystemImage: String {
     public static var autoTheme: NoorSystemImage { .appearance }
     public static var syncRunFailed: NoorSystemImage { .closeCircle }
     public static var website: NoorSystemImage { .translation }
+    public static var allReadingBookmarks: NoorSystemImage { .expand }
 
     public var image: Image {
         Image(systemName: rawValue)

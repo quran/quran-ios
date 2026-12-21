@@ -9,9 +9,7 @@
 import Analytics
 import AnnotationsService
 import Crashing
-#if QURAN_SYNC
 import FeaturesSupport
-#endif
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -19,7 +17,6 @@ import QuranAudioKit
 import QuranKit
 import QuranLocalization
 import QuranTextKit
-import ReadingService
 import UIKit
 import Utilities
 import VLogging
@@ -34,16 +31,9 @@ public protocol AyahMenuListener: AnyObject {
     /// Dismisses the ayah menu and presents `error` to the user.
     func showError(_ error: Error)
     func showTranslation(_ verses: [AyahNumber])
-    #if QURAN_SYNC
     func showNotes(for verses: [AyahNumber], addingNewNote: Bool) async
-    #else
-    func showNoteEditor(for verses: [AyahNumber]) async
-    #endif
-    func deleteNotes(in verses: [AyahNumber]) async
-    #if QURAN_SYNC
     func showCollectionEditor(for verses: [AyahNumber])
     func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at point: CGPoint)
-    #endif
 }
 
 // MARK: - ViewModel
@@ -57,16 +47,12 @@ final class AyahMenuViewModel {
         let textRetriever: ShareableVerseTextRetriever
         let notes: [QuranAnnotations.Note]
         let analytics: AnalyticsLibrary
-        #if QURAN_SYNC
         let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
         let readingBookmarks: [ReadingBookmark]?
         let readingBookmarkActions: ReadingBookmarkActions
         let showToast: (Toast) -> Void
-        #else
-        let noteService: NoteService
-        #endif
         let quranContentStatePreferences = QuranContentStatePreferences.shared
     }
 
@@ -90,12 +76,6 @@ final class AyahMenuViewModel {
         deps.quranContentStatePreferences.quranMode == .translation
     }
 
-    #if !QURAN_SYNC
-    var highlightingColor: HighlightColor {
-        deps.noteService.color(from: deps.notes)
-    }
-    #endif
-
     var playSubtitle: String {
         if deps.verses.count > 1 { // multiple verses selected
             return l("ayah.menu.selected-verses")
@@ -110,7 +90,6 @@ final class AyahMenuViewModel {
         }
     }
 
-    #if QURAN_SYNC
     var notesTitle: String {
         lFormat("ayah.menu.notes-count", deps.notes.count)
     }
@@ -137,8 +116,10 @@ final class AyahMenuViewModel {
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
 
     /// The reading the row acts on, decided once so the row's title and its action agree.
-    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(among: deps.readingBookmarks ?? [])
-    #endif
+    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(
+        among: deps.readingBookmarks ?? [],
+        at: selectedAyah.map(ReadingBookmarkTarget.ayah)
+    )
 
     var repeatSubtitle: String {
         if deps.verses.count == 1 {
@@ -148,16 +129,7 @@ final class AyahMenuViewModel {
     }
 
     var noteState: AyahMenuUI.NoteState {
-        #if QURAN_SYNC
         return deps.notes.isEmpty ? .noHighlight : .noted
-        #else
-        if deps.notes.isEmpty {
-            return .noHighlight
-        } else if containsText(deps.notes) {
-            return .noted
-        }
-        return .highlighted
-        #endif
     }
 
     // MARK: - Items & Actions
@@ -179,7 +151,6 @@ final class AyahMenuViewModel {
         listener?.playAudio(verses[0], to: verses.last, repeatVerses: true)
     }
 
-    #if QURAN_SYNC
     /// Highlights the selected ayahs in `color`, or only dismisses the menu when they already all are.
     func highlight(color: HighlightColor) async {
         guard !isUpdatingHighlight else {
@@ -213,25 +184,6 @@ final class AyahMenuViewModel {
         listener?.showCollectionEditor(for: deps.verses)
     }
 
-    #else
-    func updateHighlight(color: HighlightColor) async {
-        logger.info("AyahMenu: update verse highlights. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        listener?.dismissAyahMenu()
-
-        do {
-            _ = try await deps.noteService.updateHighlight(
-                verses: deps.verses,
-                color: color,
-                quran: ReadingPreferences.shared.reading.quran
-            )
-            logger.info("AyahMenu: notes updated")
-        } catch {
-            crasher.recordError(error, reason: "Failed to update highlights")
-        }
-    }
-    #endif
-
-    #if QURAN_SYNC
     func toggleReadingBookmark() async {
         guard let ayah = selectedAyah else {
             return
@@ -270,45 +222,15 @@ final class AyahMenuViewModel {
             at: deps.pointInView
         )
     }
-    #endif
-
-    func deleteNotes() async {
-        logger.info("AyahMenu: delete notes. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        listener?.dismissAyahMenu()
-        await listener?.deleteNotes(in: deps.verses)
-    }
 
     func editNote() async {
-        #if QURAN_SYNC
         logger.info("AyahMenu: show notes. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         await listener?.showNotes(for: deps.verses, addingNewNote: deps.notes.isEmpty)
-        #else
-        logger.info("AyahMenu: edit notes. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        await listener?.showNoteEditor(for: deps.verses)
-        #endif
     }
 
     func showTranslation() {
         logger.info("AyahMenu: showTranslation. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         listener?.showTranslation(deps.verses)
-    }
-
-    func copy() async {
-        logger.info("AyahMenu: copy. Verses: \(deps.verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        // Dismiss only after retrieval succeeds. On failure, `showError` dismisses the menu itself and
-        // presents the alert once that dismissal finishes; an earlier dismissal would still be in flight.
-        do {
-            let lines = try await retrieveSelectedAyahText()
-            listener?.dismissAyahMenu()
-            UIPasteboard.general.string = lines.joined(separator: "\n")
-            deps.analytics.copyVerses(deps.verses)
-        } catch {
-            if error.isCancelled {
-                return
-            }
-            crasher.recordError(error, reason: "Failed to retrieve verse text for copy")
-            listener?.showError(error)
-        }
     }
 
     func share() async {
@@ -329,22 +251,17 @@ final class AyahMenuViewModel {
 
     // MARK: Private
 
-    #if QURAN_SYNC
     private static let readingBookmarkNewBadgeMaxViews = 5
-    #endif
 
     private let audioPreferences = AudioPreferences.shared
 
     private let deps: Deps
-    #if QURAN_SYNC
     private let ayahMenuPreferences = AyahMenuPreferences.shared
     /// True while a highlight write runs; color and remove taps are ignored meanwhile, so writes never interleave.
     private var isUpdatingHighlight = false
-    #endif
 
     // MARK: - Helper
 
-    #if QURAN_SYNC
     /// Dismisses the menu, then runs `write`; a failure is shown once the menu is gone.
     private func updateHighlight(failureReason: String, write: () async throws -> Void) async {
         isUpdatingHighlight = true
@@ -370,22 +287,7 @@ final class AyahMenuViewModel {
             return .loading
         }
         let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
-        let location: AyahMenuUI.ReadingBookmarkRow.Location = switch bookmark.placement {
-        case .unplaced:
-            .unplaced
-        case .ayah(let bookmarkedAyah):
-            bookmarkedAyah == ayah ? .here : .elsewhere(.ayah(bookmarkedAyah))
-        case .page(let page):
-            .elsewhere(.page(page))
-        }
-        let action = ReadingBookmarkTargetAction(bookmark.placement, target: .ayah(ayah))
-        return .available(.init(
-            slot: likelyReadingBookmarkSlot,
-            title: action.title(for: bookmark, naming: .likely),
-            displayName: bookmark.displayName,
-            location: location,
-            showsNewBadge: showsNewBadge
-        ))
+        return .available(.init(bookmark, target: .ayah(ayah), showsNewBadge: showsNewBadge))
     }
 
     private func recordReadingBookmarkNewBadgeView() -> Bool {
@@ -406,15 +308,6 @@ final class AyahMenuViewModel {
         ayahMenuPreferences.readingBookmarkNewBadgeViews += 1
         return true
     }
-    #endif
-
-    #if !QURAN_SYNC
-    private func containsText(_ notes: [QuranAnnotations.Note]) -> Bool {
-        notes.contains { note in
-            !(note.text ?? "").isEmpty
-        }
-    }
-    #endif
 
     private func retrieveSelectedAyahText() async throws -> [String] {
         try await deps.textRetriever.textForVerses(deps.verses)

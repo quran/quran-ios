@@ -1,6 +1,5 @@
-#if QURAN_SYNC
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -274,4 +273,3 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: number)!
     }
 }
-#endif

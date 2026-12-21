@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Crashing
 import NoorUI
@@ -7,6 +6,7 @@ import QuranAnnotations
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
     public let toast: Toast
+    public let action: ReadingBookmarkTargetAction
 }
 
 /// Sets, moves, and removes reading bookmarks from the reader. The reading changed becomes the likely one.
@@ -21,8 +21,9 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    public func likelySlot(among bookmarks: [ReadingBookmark]) -> ReadingBookmarkSlot {
-        likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init))
+    /// Prefers a reading saved at `target`, when there is one.
+    public func likelySlot(among bookmarks: [ReadingBookmark], at target: ReadingBookmarkTarget?) -> ReadingBookmarkSlot {
+        likely.slot(among: bookmarks.compactMap(PlacedReadingBookmark.init), here: target?.currentPlacements ?? [])
     }
 
     /// Removes `slot`'s reading bookmark when it's at `target`, and otherwise sets it or moves it there, deciding from
@@ -40,23 +41,26 @@ public struct ReadingBookmarkActions {
             let cleared = try await service.clearReadingBookmark(in: slot)
             likely.choose(slot)
             let toast = ReadingBookmarkUndoToast.removed(previous, name: naming.toastName(of: previous), undo: undo)
-            return ReadingBookmarkChange(bookmark: cleared, toast: toast)
+            return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .remove)
         }
 
         let placed = try await service.addReadingBookmark(at: target.placement, slot: slot)
         likely.choose(slot)
         let name = naming.toastName(of: placed)
         let toast: Toast
+        let action: ReadingBookmarkTargetAction
         if previous != nil {
+            action = .moveHere
             let showsExplanation = !explanationPreferences.hasExplainedMove
             explanationPreferences.hasExplainedMove = true
             toast = ReadingBookmarkUndoToast.moved(to: placed, name: name, showsExplanation: showsExplanation, undo: undo)
         } else {
+            action = .setHere
             let showsExplanation = !explanationPreferences.hasExplainedSave
             explanationPreferences.hasExplainedSave = true
             toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
         }
-        return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast)
+        return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
     // MARK: Private
@@ -86,4 +90,3 @@ public struct ReadingBookmarkActions {
         }
     }
 }
-#endif

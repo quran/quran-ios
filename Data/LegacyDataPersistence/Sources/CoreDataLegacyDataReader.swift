@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  CoreDataLegacyDataReader.swift
 //
@@ -10,7 +9,7 @@ import CoreData
 import CoreDataModel
 import CoreDataPersistence
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 
@@ -234,4 +233,3 @@ private extension NSManagedObject {
         value(forKey: key.rawValue) as? Date
     }
 }
-#endif

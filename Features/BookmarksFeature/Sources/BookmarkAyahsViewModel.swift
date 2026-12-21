@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkAyahsViewModel.swift
 //
@@ -226,4 +225,3 @@ final class BookmarkAyahsViewModel: ObservableObject {
         return verses.filter { seen.insert($0).inserted }
     }
 }
-#endif

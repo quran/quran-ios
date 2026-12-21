@@ -6,12 +6,10 @@
 //
 
 import Analytics
-#if QURAN_SYNC
 import AuthenticationClient
-import MobileSync
-#endif
 import Combine
 import Foundation
+import MobileCore
 import NoorUI
 import QuranAudioKit
 import QuranTextKit
@@ -28,7 +26,6 @@ import WordTextService
 final class AnalyticsSettingsReporter {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         analytics: AnalyticsLibrary,
         appIconService: AppIconService,
@@ -46,35 +43,16 @@ final class AnalyticsSettingsReporter {
         self.authenticationClient = authenticationClient
         self.notificationCenter = notificationCenter
     }
-    #else
-    init(
-        analytics: AnalyticsLibrary,
-        appIconService: AppIconService,
-        reciterRetriever: ReciterDataRetriever,
-        appLanguage: String?,
-        time: SystemTime,
-        notificationCenter: NotificationCenter = .default
-    ) {
-        self.analytics = analytics
-        self.appIconService = appIconService
-        self.reciterRetriever = reciterRetriever
-        self.appLanguage = appLanguage
-        self.time = time
-        self.notificationCenter = notificationCenter
-    }
-    #endif
 
     // MARK: Internal
 
     // Exposed for tests to await.
     private(set) var reciterUpdate: Task<Void, Never>?
     private(set) var snapshotUpdate: Task<Void, Never>?
-    #if QURAN_SYNC
     private(set) var syncSignedInUpdate: Task<Void, Never>?
     /// Follows the signed-in user; cancel it to stop. `LaunchStartup` keeps the reporter for the app's lifetime,
     /// so nothing cancels it on deinit.
     private(set) var userIDObservation: Task<Void, Never>?
-    #endif
 
     func start() {
         logger.info("Analytics: reporting settings")
@@ -83,9 +61,7 @@ final class AnalyticsSettingsReporter {
         reportApp()
         reportAudio()
         reportReading()
-        #if QURAN_SYNC
         observeUserID()
-        #endif
 
         logSnapshotIfDue()
         notificationCenter.publisher(for: UIApplication.didBecomeActiveNotification)
@@ -102,27 +78,18 @@ final class AnalyticsSettingsReporter {
     private let time: SystemTime
     private let notificationCenter: NotificationCenter
     private let preferences = AnalyticsSettingsPreferences.shared
-    #if QURAN_SYNC
     private let authenticationClient: any AuthenticationClient
-    #endif
 
     private var cancellables: Set<AnyCancellable> = []
     /// Every setting's latest value, nil for none.
     private var values: [AnalyticsSetting: String?] = [:]
     private var reciterId: Int?
-    #if QURAN_SYNC
     /// `.none` until the first user ID is sent.
     private var reportedUserID: String??
-    #endif
 
     // MARK: App
 
     private func reportApp() {
-        #if QURAN_SYNC
-        set("sync", for: .buildFlavor)
-        #else
-        set("standard", for: .buildFlavor)
-        #endif
         set(appLanguage.map(AnalyticsSettingValue.limited), for: .appLanguage)
 
         appIconService.currentOptionPublisher
@@ -131,16 +98,13 @@ final class AnalyticsSettingsReporter {
             }
             .store(in: &cancellables)
 
-        #if QURAN_SYNC
         authenticationClient.authenticationStateChanges
             .receive(on: DispatchQueue.main)
             .sink { [weak self] state in self?.setSyncSignedIn(state) }
             .store(in: &cancellables)
         readSyncSignedIn()
-        #endif
     }
 
-    #if QURAN_SYNC
     private func readSyncSignedIn() {
         syncSignedInUpdate?.cancel()
         syncSignedInUpdate = Task { [weak self, authenticationClient] in
@@ -204,7 +168,6 @@ final class AnalyticsSettingsReporter {
         logger.info("Analytics: \(userID == nil ? "cleared" : "set") the user ID")
         analytics.setUserID(userID)
     }
-    #endif
 
     // MARK: Audio
 
@@ -279,11 +242,9 @@ final class AnalyticsSettingsReporter {
         observe(.footnotes, changes: content.$showFootnotesInTranslation) {
             AnalyticsSettingValue.onOff(content.showFootnotesInTranslation)
         }
-        #if QURAN_SYNC
         observe(.ayahIndicators, changes: content.$ayahIndicatorVisibility) {
             AnalyticsSettingValue.ayahIndicators(content.ayahIndicatorVisibility)
         }
-        #endif
 
         let translations = SelectedTranslationsPreferences.shared
         observe(.translationsCount, changes: translations.$selectedTranslationIds) {
@@ -319,10 +280,8 @@ final class AnalyticsSettingsReporter {
     // MARK: Snapshot
 
     private func becameActive() {
-        #if QURAN_SYNC
         // A session the server ends doesn't notify the client.
         readSyncSignedIn()
-        #endif
         logSnapshotIfDue()
     }
 
@@ -345,11 +304,7 @@ final class AnalyticsSettingsReporter {
     }
 
     private var lookups: [Task<Void, Never>] {
-        #if QURAN_SYNC
         [reciterUpdate, syncSignedInUpdate].compactMap { $0 }
-        #else
-        [reciterUpdate].compactMap { $0 }
-        #endif
     }
 
     private func logSnapshotUnlessLoggedToday() {

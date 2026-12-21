@@ -48,9 +48,11 @@ final class DiagnosticsViewModel: ObservableObject {
     }
 
     var enableDebugLoggingFooter: String {
-        isDebugLoggingAlwaysEnabled
+        let state = isDebugLoggingAlwaysEnabled
             ? l("diagnostics.enable_debug_logs.always_on")
             : l("diagnostics.enable_debug_logs.details")
+        // Debug logging records sync payloads, so say what a shared log holds.
+        return "\(state)\n\(l("diagnostics.enable_debug_logs.contents"))"
     }
 
     var enableDebugLogging: Bool {

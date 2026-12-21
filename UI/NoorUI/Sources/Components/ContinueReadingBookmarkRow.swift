@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import NoorFont
 import QuranAnnotations
 import QuranKit
@@ -124,4 +123,3 @@ private struct ContinueReadingBookmarkRowPreview: View {
             .environment(\.dynamicTypeSize, .accessibility3)
     }
 }
-#endif

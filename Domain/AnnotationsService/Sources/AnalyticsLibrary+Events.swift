@@ -23,8 +23,4 @@ extension AnalyticsLibrary {
     public func unhighlight(verses: some Collection<AyahNumber>) {
         logVersesEvent("UnhighlightVersesNum", verses: verses)
     }
-
-    public func updateNote(verses: Set<AyahNumber>) {
-        logVersesEvent("UpdateNoteVersesNum", verses: verses)
-    }
 }

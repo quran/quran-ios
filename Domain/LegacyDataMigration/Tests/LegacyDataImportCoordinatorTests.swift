@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataImportCoordinatorTests.swift
 //
@@ -10,8 +9,8 @@ import CoreData
 import CoreDataPersistence
 import CoreDataPersistenceTestSupport
 import LegacyDataPersistence
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import XCTest
 @testable import LegacyDataMigration
 
@@ -256,4 +255,3 @@ private extension NSManagedObjectContext {
         }
     }
 }
-#endif

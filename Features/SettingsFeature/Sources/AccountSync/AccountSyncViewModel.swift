@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountSyncViewModel.swift
 //
@@ -8,7 +7,7 @@
 
 import AuthenticationClient
 import Foundation
-import MobileSync
+import MobileCore
 import UIKit
 import VLogging
 
@@ -220,4 +219,3 @@ final class AccountSyncViewModel: ObservableObject {
         navigationController.popToViewController(settings, animated: navigationController.view.window != nil)
     }
 }
-#endif

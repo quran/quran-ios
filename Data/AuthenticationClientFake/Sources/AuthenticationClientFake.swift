@@ -1,9 +1,8 @@
-#if QURAN_SYNC
 
 import AuthenticationClient
 import Combine
 import Foundation
-import MobileSync
+import MobileCore
 import UIKit
 import Utilities
 
@@ -171,5 +170,3 @@ public final class UnavailableAuthenticationClient: AuthenticationClient {
         throw .notAuthenticated(underlying: nil)
     }
 }
-
-#endif

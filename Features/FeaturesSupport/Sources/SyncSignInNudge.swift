@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncSignInNudge.swift
 //
@@ -157,4 +156,3 @@ private extension SyncSignInNudge.Item {
         }
     }
 }
-#endif

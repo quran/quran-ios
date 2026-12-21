@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import FeaturesSupport
 import Localization
 import QuranKit
@@ -21,25 +20,35 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
         XCTAssertEqual(showAllCount, 1)
     }
 
-    func test_overflowMenu_offersTheTapAndTheList() throws {
+    func test_overflowMenu_opensThePopoverLikeATap() throws {
         guard #available(iOS 16.0, *) else {
             throw XCTSkip("Bar items have overflow menu representations from iOS 16")
         }
+        var tapCount = 0
+        item.configureReadingBookmark(button, tap: { tapCount += 1 }, showAll: {})
+
+        let action = try XCTUnwrap(item.menuRepresentation as? UIAction)
+        action.performWithSender(nil, target: nil)
+
+        XCTAssertEqual(action.title, l("ayah.menu.reading-bookmark.title"))
+        XCTAssertEqual(tapCount, 1)
+    }
+
+    func test_voiceOver_saysItsAReadingBookmarkAndWhichOneAndWhere() throws {
         item.configureReadingBookmark(button, tap: {}, showAll: {})
 
-        let menu = try XCTUnwrap(item.menuRepresentation as? UIMenu)
-
-        XCTAssertEqual(menu.children.map(\.title), [l("bookmarks.reading.likely.set-here"), l("bookmarks.reading.title")])
+        let view = try XCTUnwrap(item.customView)
+        XCTAssertEqual(view.accessibilityLabel, l("ayah.menu.reading-bookmark.title"))
+        XCTAssertEqual(view.accessibilityValue, l("highlight.color.teal") + l("list.separator.comma") + l("bookmarks.reading.not-placed"))
     }
 
     // MARK: Private
 
     private lazy var item = UIBarButtonItem.readingBookmark {}
 
-    /// The likely reading, unplaced, so a tap sets it here.
+    /// The likely reading, unplaced, so its popover sets it here.
     private var button: ReaderReadingBookmarkButton {
         let page = Page(quran: .hafsMadani1405, pageNumber: 20)!
         return ReaderReadingBookmarkButton(likelySlot: .teal, bookmarks: [], target: .pages(page, [page]))
     }
 }
-#endif

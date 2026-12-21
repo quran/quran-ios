@@ -8,19 +8,16 @@
 
 import AnnotationsService
 import AppDependencies
+import FeaturesSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
-#if QURAN_SYNC
-import FeaturesSupport
-#endif
 import UIKit
 
 public struct AyahMenuInput {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     public init(
         sourceView: UIView,
         pointInView: CGPoint,
@@ -38,19 +35,6 @@ public struct AyahMenuInput {
         self.bookmarkedVerses = bookmarkedVerses
         self.readingBookmarks = readingBookmarks
     }
-    #else
-    public init(
-        sourceView: UIView,
-        pointInView: CGPoint,
-        verses: [AyahNumber],
-        notes: [QuranAnnotations.Note]
-    ) {
-        self.sourceView = sourceView
-        self.pointInView = pointInView
-        self.verses = verses
-        self.notes = notes
-    }
-    #endif
 
     // MARK: Internal
 
@@ -58,12 +42,10 @@ public struct AyahMenuInput {
     let pointInView: CGPoint
     let verses: [AyahNumber]
     let notes: [QuranAnnotations.Note]
-    #if QURAN_SYNC
     let highlightVerses: [AyahNumber: HighlightColor]
     let bookmarkedVerses: Set<AyahNumber>
     /// Every reading bookmark slot, or nil while they're still loading.
     let readingBookmarks: [ReadingBookmark]?
-    #endif
 }
 
 @MainActor
@@ -81,7 +63,6 @@ public struct AyahMenuBuilder {
             databasesURL: container.databasesURL,
             quranFileURL: container.quranUthmaniV2Database
         )
-        #if QURAN_SYNC
         let deps = AyahMenuViewModel.Deps(
             sourceView: input.sourceView,
             pointInView: input.pointInView,
@@ -103,17 +84,6 @@ public struct AyahMenuBuilder {
                 }
             }
         )
-        #else
-        let deps = AyahMenuViewModel.Deps(
-            sourceView: input.sourceView,
-            pointInView: input.pointInView,
-            verses: input.verses,
-            textRetriever: textRetriever,
-            notes: input.notes,
-            analytics: container.analytics,
-            noteService: container.noteService()
-        )
-        #endif
         let viewModel = AyahMenuViewModel(deps: deps)
         viewModel.listener = listener
         return AyahMenuViewController(viewModel: viewModel)

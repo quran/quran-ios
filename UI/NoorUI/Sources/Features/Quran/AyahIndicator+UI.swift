@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 
@@ -22,7 +21,7 @@ extension AyahIndicator {
     var accessibilityLabel: String {
         switch self {
         case .readingBookmark(let bookmark):
-            lFormat("ayah.indicator.reading-bookmark", l("ayah.menu.reading-bookmark.title"), bookmark.displayName)
+            bookmark.accessibilityDescription
         case .collection:
             l("bookmarks.collections")
         case .note:
@@ -38,4 +37,3 @@ extension [ReadingBookmarkIndicator] {
             .joined(separator: l("list.separator"))
     }
 }
-#endif

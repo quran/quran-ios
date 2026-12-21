@@ -1,8 +1,6 @@
 import AnnotationsService
 import Combine
-#if QURAN_SYNC
 import Crashing
-#endif
 import Foundation
 import QuranAnnotations
 import QuranKit
@@ -11,7 +9,6 @@ import QuranKit
 final class QuranAnnotationsObserver {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         noteService: MobileSyncNoteService,
         highlightService: MobileSyncAyahHighlightService,
@@ -27,27 +24,17 @@ final class QuranAnnotationsObserver {
         self.quran = quran
         self.overlayService = overlayService
     }
-    #else
-    init(noteService: NoteService, quran: Quran, overlayService: VerseOverlayService) {
-        self.noteService = noteService
-        self.quran = quran
-        self.overlayService = overlayService
-    }
-    #endif
 
     deinit {
-        #if QURAN_SYNC
         notesTask?.cancel()
         highlightsTask?.cancel()
         collectionsTask?.cancel()
         readingBookmarksTask?.cancel()
-        #endif
     }
 
     // MARK: Internal
 
     @Published private(set) var notes: [Note] = []
-    #if QURAN_SYNC
     private(set) var collections: [AyahBookmarkCollection] = []
     /// The placed reading bookmarks, set after `readingBookmarkSlots`.
     @Published private(set) var readingBookmarks: [PlacedReadingBookmark] = []
@@ -58,10 +45,8 @@ final class QuranAnnotationsObserver {
     var loadedReadingBookmarkSlots: [ReadingBookmark]? {
         hasLoadedReadingBookmarks ? readingBookmarkSlots : nil
     }
-    #endif
 
     func start() {
-        #if QURAN_SYNC
         observe(
             noteService.notesSequence(quran: quran),
             task: \.notesTask,
@@ -90,16 +75,9 @@ final class QuranAnnotationsObserver {
         ) { observer, bookmarks in
             observer.updateReadingBookmarks(bookmarks)
         }
-        #else
-        guard notesObservation == nil else { return }
-        notesObservation = noteService.notes(quran: quran)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] in self?.updateNotes($0) }
-        #endif
     }
 
     func stop() {
-        #if QURAN_SYNC
         notesTask?.cancel()
         notesTask = nil
         highlightsTask?.cancel()
@@ -108,29 +86,22 @@ final class QuranAnnotationsObserver {
         collectionsTask = nil
         readingBookmarksTask?.cancel()
         readingBookmarksTask = nil
-        #else
-        notesObservation?.cancel()
-        notesObservation = nil
-        #endif
     }
 
     func notes(interacting verses: [AyahNumber]) -> [Note] {
         notes.filter { $0.intersects(verses: verses) }
     }
 
-    #if QURAN_SYNC
     func latestReadingBookmark(at placements: [PlacedReadingBookmark.Placement]) -> PlacedReadingBookmark? {
         readingBookmarks
             .filter { placements.contains($0.placement) }
             .max { $0.modifiedOn < $1.modifiedOn }
     }
-    #endif
 
     // MARK: Private
 
     private let quran: Quran
     private let overlayService: VerseOverlayService
-    #if QURAN_SYNC
     private let noteService: MobileSyncNoteService
     private let highlightService: MobileSyncAyahHighlightService
     private let collectionService: AyahBookmarkCollectionService
@@ -140,24 +111,12 @@ final class QuranAnnotationsObserver {
     private var collectionsTask: Task<Void, Never>?
     private var readingBookmarksTask: Task<Void, Never>?
     private var hasLoadedReadingBookmarks = false
-    #else
-    private let noteService: NoteService
-    private var notesObservation: AnyCancellable?
-    #endif
 
     private func updateNotes(_ notes: [Note]) {
         self.notes = notes
         overlayService.overlays.notedVerses = Set(notes.flatMap(\.verses))
-        #if !QURAN_SYNC
-        overlayService.overlays.colorHighlights = notes.reduce(into: [:]) { colors, note in
-            for verse in note.verses {
-                colors[verse] = note.color
-            }
-        }
-        #endif
     }
 
-    #if QURAN_SYNC
     private func observe<Sequence: AsyncSequence>(
         _ sequence: Sequence,
         task: ReferenceWritableKeyPath<QuranAnnotationsObserver, Task<Void, Never>?>,
@@ -204,5 +163,4 @@ final class QuranAnnotationsObserver {
         readingBookmarks = bookmarks
         overlayService.overlays.readingBookmarks = bookmarks
     }
-    #endif
 }

@@ -126,20 +126,6 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "PageBookmarkPersistence"
-               BuildableName = "PageBookmarkPersistence"
-               BlueprintName = "PageBookmarkPersistence"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "Preferences"
                BuildableName = "Preferences"
                BlueprintName = "Preferences"
@@ -1560,20 +1546,6 @@
                ReferencedContainer = "container:">
             </BuildableReference>
          </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SyncedPageBookmarkPersistence"
-               BuildableName = "SyncedPageBookmarkPersistence"
-               BlueprintName = "SyncedPageBookmarkPersistence"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -1775,16 +1747,6 @@
                BlueprintIdentifier = "AuthenticationClientTests"
                BuildableName = "AuthenticationClientTests"
                BlueprintName = "AuthenticationClientTests"
-               ReferencedContainer = "container:">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SyncedPageBookmarkPersistenceTests"
-               BuildableName = "SyncedPageBookmarkPersistenceTests"
-               BlueprintName = "SyncedPageBookmarkPersistenceTests"
                ReferencedContainer = "container:">
             </BuildableReference>
          </TestableReference>

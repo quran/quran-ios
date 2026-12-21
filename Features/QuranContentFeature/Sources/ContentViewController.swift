@@ -9,7 +9,6 @@
 import NoorUI
 import QuranKit
 import QuranPagesFeature
-import QuranTextKit
 import SwiftUI
 import UIKit
 import UIx
@@ -44,9 +43,7 @@ public final class ContentViewController: UIViewController, UIGestureRecognizerD
 
     override public func viewDidLoad() {
         super.viewDidLoad()
-        #if QURAN_SYNC
         viewModel.menuSourceView = view
-        #endif
         setUpGesture()
         setUpPagesView()
     }

@@ -15,7 +15,6 @@ import XCTest
 @testable import NoorUI
 
 final class QuranTextViewTests: XCTestCase {
-    #if QURAN_SYNC
     func test_ayahNumber_withoutIndicators_keepsTheSameTouchTargetHeight() async {
         let sizes = await MainActor.run {
             let verse = Quran.hafsMadani1405.firstVerse
@@ -25,7 +24,6 @@ final class QuranTextViewTests: XCTestCase {
         }
         XCTAssertEqual(sizes.0.height, sizes.1.height, accuracy: 1)
     }
-    #endif
 
     func test_readingFont_usesIndoPakFontOnlyForIndoPakReading() {
         XCTAssertEqual(Reading.indoPak.quranFont, .indoPak)

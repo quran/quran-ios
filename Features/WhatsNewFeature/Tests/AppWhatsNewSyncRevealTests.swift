@@ -8,11 +8,9 @@
 import Analytics
 import AnalyticsFake
 import AppMigrator
-#if QURAN_SYNC
 import AuthenticationClient
 import AuthenticationClientFake
 import MobileCore
-#endif
 import UIKit
 import XCTest
 @testable import WhatsNewFeature
@@ -32,21 +30,7 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         try await super.tearDown()
     }
 
-    // MARK: Every build
-
-    func test_syncRevealShowsOnlyInSyncBuilds() async {
-        store.lastSeenVersion = "0"
-        let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1"))
-
-        let versions = await sut.versionsToPresent(in: syncWhatsNew)
-
-        #if QURAN_SYNC
-        XCTAssertEqual(versions.map(\.reveal), [.sync, .appIcon])
-        #else
-        XCTAssertEqual(versions.map(\.version), ["3.0.1"])
-        XCTAssertEqual(versions.map(\.reveal), [.appIcon])
-        #endif
-    }
+    // MARK: Fresh install
 
     func test_freshInstall_skipsSyncReveal() async {
         let sut = makeSUT(launchVersion: .firstLaunch(version: "3.1"))
@@ -54,14 +38,8 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         let versions = await sut.versionsToPresent(in: syncWhatsNew)
 
         XCTAssertEqual(versions.map(\.version), [])
-        #if QURAN_SYNC
         XCTAssertEqual(store.lastSeenVersion, "3.1")
-        #else
-        XCTAssertEqual(store.lastSeenVersion, "3.0.1")
-        #endif
     }
-
-    #if QURAN_SYNC
 
     // MARK: Version bumps
 
@@ -234,7 +212,6 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
         XCTAssertEqual(features.rootView.items.map(\.title), ["new.reading_layouts"])
         XCTAssertEqual(store.lastSeenVersion, "3.1")
     }
-    #endif
 
     // MARK: Private
 
@@ -252,7 +229,6 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
 
     private lazy var syncWhatsNew = AppWhatsNew(versions: [syncVersion, appIconVersion])
 
-    #if QURAN_SYNC
     private func makeSUT(
         analytics: AnalyticsLibrary = AnalyticsLibrarySpy(),
         authenticationClient: any AuthenticationClient = AuthenticationClientFake(),
@@ -275,9 +251,4 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
             await Task.yield()
         }
     }
-    #else
-    private func makeSUT(launchVersion: LaunchVersionUpdate) -> AppWhatsNewController {
-        WhatsNewControllerFactory.make(launchVersion: launchVersion)
-    }
-    #endif
 }

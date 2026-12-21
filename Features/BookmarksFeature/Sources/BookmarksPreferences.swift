@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarksPreferences.swift
 //
@@ -47,4 +46,3 @@ struct BookmarksPreferences {
         defaultValue: AyahSetSortOrder.newestFirst.rawValue
     )
 }
-#endif

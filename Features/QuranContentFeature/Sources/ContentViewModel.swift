@@ -28,11 +28,9 @@ public protocol ContentListener: AnyObject {
     func userWillBeginDragScroll()
     func contentViewDidChangeVisiblePage()
     func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber])
-    #if QURAN_SYNC
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect)
     /// An ayah's number or reading bookmark underline was tapped; its reading becomes the one the reader offers first.
     func focusReadingBookmark(at ayah: AyahNumber)
-    #endif
 }
 
 @MainActor
@@ -161,9 +159,7 @@ public final class ContentViewModel: ObservableObject {
 
     @PublishedBinding var twoPagesEnabled: Bool?
     @Published var geometryActions: [PageGeometryActions] = []
-    #if QURAN_SYNC
     weak var menuSourceView: UIView?
-    #endif
 
     @PublishedBinding var overlays: VerseOverlays
 
@@ -231,7 +227,6 @@ public final class ContentViewModel: ObservableObject {
         listener?.contentViewDidChangeVisiblePage()
     }
 
-    #if QURAN_SYNC
     func onAyahNumberTapped(_ ayah: AyahNumber, at globalPoint: CGPoint) {
         guard let sourceView = menuSourceView else {
             return
@@ -249,7 +244,6 @@ public final class ContentViewModel: ObservableObject {
         let rect = sourceView.convert(globalFrame, from: nil)
         listener?.presentReadingBookmarkMenu(for: page, in: sourceView, at: rect)
     }
-    #endif
 
     // MARK: Private
 

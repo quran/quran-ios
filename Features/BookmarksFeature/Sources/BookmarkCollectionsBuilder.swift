@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkCollectionsBuilder.swift
 //
@@ -47,4 +46,3 @@ struct BookmarkCollectionsBuilder {
         return BookmarkCollectionsViewController(viewModel: viewModel)
     }
 }
-#endif

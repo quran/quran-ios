@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
@@ -120,4 +119,3 @@ final class MobileSyncAyahHighlightServiceTests: XCTestCase {
 private enum HighlightTestError: Error {
     case expectedDatabaseStateNotObserved
 }
-#endif

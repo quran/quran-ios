@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AppDependencies
 import FeaturesSupport
@@ -67,4 +66,3 @@ public struct ReadingBookmarkMenuBuilder {
         )
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AuthenticationClient
 import AuthenticationClientFake
@@ -405,5 +404,3 @@ final class NotesViewModelTests: XCTestCase {
         XCTFail("Condition was not met in time", file: file, line: line)
     }
 }
-
-#endif

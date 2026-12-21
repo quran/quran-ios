@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReadingBookmarkPressFeedback.swift
 //
@@ -45,4 +44,3 @@ private struct ReadingBookmarkPressedModifier: ViewModifier {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 }
-#endif

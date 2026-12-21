@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import SwiftUI
@@ -106,4 +105,3 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         .environment(\.locale, Locale(identifier: "en-CA"))
     }
 }
-#endif

@@ -24,7 +24,7 @@ public struct NotesBuilder {
 
     // MARK: Public
 
-    /// - Parameter showHighlights: Opens the Bookmarks tab. Unused without QURAN_SYNC.
+    /// - Parameter showHighlights: Opens the Bookmarks tab.
     public func build(
         withListener listener: QuranNavigator,
         showHighlights: @escaping () -> Void
@@ -38,7 +38,6 @@ public struct NotesBuilder {
             databasesURL: container.databasesURL,
             quranFileURL: container.quranUthmaniV2Database
         )
-        #if QURAN_SYNC
         let noteService = container.mobileSyncNoteService()
         let viewModel = NotesViewModel(
             authenticationClient: container.authenticationClient,
@@ -53,17 +52,6 @@ public struct NotesBuilder {
             editNote: editNote,
             showHighlights: showHighlights
         )
-        #else
-        let viewModel = NotesViewModel(
-            noteService: container.noteService(),
-            textRetriever: textRetriever,
-            textService: textService,
-            navigateTo: { [weak listener] verse in
-                listener?.navigateTo(ayah: verse, lastPage: nil)
-            },
-            editNote: editNote
-        )
-        #endif
 
         let viewController = NotesViewController(
             viewModel: viewModel,

@@ -12,21 +12,6 @@ import UIKit
 import UIx
 
 extension UIViewController {
-    public func confirmNoteDelete(delete: @escaping AsyncAction, cancel: @escaping () -> Void) {
-        let alert = UIAlertController(
-            title: l("notes.delete.alert.title"),
-            message: l("notes.delete.alert.body"),
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: l("button.cancel"), style: .cancel) { _ in cancel() })
-        alert.addAction(UIAlertAction(title: l("button.delete"), style: .destructive) { _ in
-            Task {
-                await delete()
-            }
-        })
-        present(alert, animated: true)
-    }
-
     public func confirmSyncedNoteDelete(delete: @escaping AsyncAction, cancel: @escaping () -> Void) {
         let alert = UIAlertController(
             title: l("notes.delete-note.alert.title"),
@@ -70,28 +55,8 @@ extension UIViewController {
         showNoteLengthAlert(title: title, message: error.localizedMessage)
     }
 
-    public func addCloudSyncInfo() {
-        navigationItem.leftBarButtonItem = NavigationBarButton.secondary(
-            image: .cloudSyncInfo,
-            accessibilityLabel: l("notes.icloud.alert.title"),
-            glassSymbolScale: .medium
-        ) { [weak self] in
-            self?.presentCloudSyncInfo()
-        }
-    }
-
     private func showNoteLengthAlert(title: String, message: String) {
         let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: l("button.ok"), style: .default, handler: nil))
-        present(alert, animated: true)
-    }
-
-    private func presentCloudSyncInfo() {
-        let alert = UIAlertController(
-            title: l("notes.icloud.alert.title"),
-            message: l("notes.icloud.alert.body"),
-            preferredStyle: .alert
-        )
         alert.addAction(UIAlertAction(title: l("button.ok"), style: .default, handler: nil))
         present(alert, animated: true)
     }

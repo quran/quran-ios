@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncStatusSummary.swift
 //
@@ -151,4 +150,3 @@ private extension String {
         replacingOccurrences(of: " ", with: "\u{00A0}")
     }
 }
-#endif

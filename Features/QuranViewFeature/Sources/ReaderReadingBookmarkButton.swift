@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReaderReadingBookmarkButton.swift
 //
@@ -43,4 +42,3 @@ struct ReaderReadingBookmarkButton: Equatable {
     /// Which reading and where, like "Teal, at Page 21", for VoiceOver.
     let accessibilityValue: String?
 }
-#endif

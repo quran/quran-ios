@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import XCTest
 
@@ -10,4 +9,3 @@ final class HighlightSyncTests: XCTestCase {
         )
     }
 }
-#endif

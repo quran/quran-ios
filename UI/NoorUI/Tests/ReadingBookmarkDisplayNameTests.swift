@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -17,4 +16,3 @@ final class ReadingBookmarkDisplayNameTests: XCTestCase {
         }
     }
 }
-#endif

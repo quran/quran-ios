@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReaderReadingBookmarks.swift
 //
@@ -147,4 +146,3 @@ final class ReaderReadingBookmarks {
         }
     }
 }
-#endif

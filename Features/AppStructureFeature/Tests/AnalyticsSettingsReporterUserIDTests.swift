@@ -5,7 +5,6 @@
 //  Created by Mohamed Afifi on 2026-11-17.
 //
 
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClientFake
 import MobileCore
@@ -132,4 +131,3 @@ extension AnalyticsSettingsReporterTests {
         XCTAssertEqual(changes, expected, file: file, line: line)
     }
 }
-#endif

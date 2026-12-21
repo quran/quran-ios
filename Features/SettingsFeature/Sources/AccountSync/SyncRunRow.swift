@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncRunRow.swift
 //
@@ -122,4 +121,3 @@ extension MobileSyncRunError.Kind {
         }
     }
 }
-#endif

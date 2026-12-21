@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Preferences
 
 struct AyahMenuPreferences {
@@ -28,4 +27,3 @@ struct AyahMenuPreferences {
         defaultValue: false
     )
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivityRows.swift
 //
@@ -220,4 +219,3 @@ struct SyncLinkRow: View {
         .listRowSeparatorTint(background == nil ? nil : Color.cautionSeparator)
     }
 }
-#endif

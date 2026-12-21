@@ -15,7 +15,6 @@ struct SettingsRootView: View {
     @StateObject var viewModel: SettingsRootViewModel
 
     var body: some View {
-        #if QURAN_SYNC
         SettingsRootViewUI(
             appearanceMode: appearanceMode,
             error: $viewModel.error,
@@ -39,24 +38,6 @@ struct SettingsRootView: View {
             syncNow: { viewModel.syncNow() },
             loginAction: { await viewModel.loginToQuranCom() }
         )
-        #else
-        SettingsRootViewUI(
-            appearanceMode: appearanceMode,
-            error: $viewModel.error,
-            appIcon: viewModel.isAppIconAvailable ? viewModel.appIconOption : nil,
-            navigateToAppIcons: { viewModel.navigateToAppIcons() },
-            navigateToAudioPlayback: { viewModel.navigateToAudioPlayback() },
-            navigateToAudioManager: { viewModel.navigateToAudioManager() },
-            navigateToTranslationsList: { viewModel.navigateToTranslationsList() },
-            navigateToReadingSelector: { viewModel.navigateToReadingSelectors() },
-            donate: { viewModel.donate() },
-            shareApp: { viewModel.shareApp() },
-            writeReview: { viewModel.writeReview() },
-            contactUs: { viewModel.contactUs() },
-            openPrivacyPolicy: { viewModel.openPrivacyPolicy() },
-            navigateToDiagnotics: { viewModel.navigateToDiagnotics() }
-        )
-        #endif
     }
 
     private var appearanceMode: Binding<AppearanceMode> {
@@ -87,7 +68,6 @@ private struct SettingsRootViewUI: View {
     let openPrivacyPolicy: Action
     let navigateToDiagnotics: Action
 
-    #if QURAN_SYNC
     let accountState: QuranComAccountState
     let syncActivity: SyncActivity
     let navigateToAccountSync: Action
@@ -95,11 +75,9 @@ private struct SettingsRootViewUI: View {
     let observeSyncActivity: AsyncAction
     let syncNow: Action
     let loginAction: AsyncAction
-    #endif
 
     var body: some View {
         NoorList {
-            #if QURAN_SYNC
             NoorBasicSection {
                 // Refreshes "2 minutes ago".
                 TimelineView(.periodic(from: .now, by: 60)) { _ in
@@ -114,7 +92,6 @@ private struct SettingsRootViewUI: View {
                 .listRowInsets(.zero)
                 .listRowBackground(Color.clear)
             }
-            #endif
 
             NoorBasicSection {
                 AppearanceMenu(appearanceMode: $appearanceMode)
@@ -210,12 +187,10 @@ private struct SettingsRootViewUI: View {
                 )
             }
         }
-        #if QURAN_SYNC
         .task { await observeAuthentication() }
-            .task { await observeSyncActivity() }
-        #endif
-            .errorAlert(error: $error)
-            .noorListIconColumn()
+        .task { await observeSyncActivity() }
+        .errorAlert(error: $error)
+        .noorListIconColumn()
     }
 
     // MARK: Private
@@ -228,7 +203,6 @@ private struct SettingsRootViewUI: View {
         @State var appearanceMode = AppearanceMode.auto
 
         var body: some View {
-            #if QURAN_SYNC
             SettingsRootViewUI(
                 appearanceMode: $appearanceMode,
                 error: .constant(nil),
@@ -252,24 +226,6 @@ private struct SettingsRootViewUI: View {
                 syncNow: {},
                 loginAction: {}
             )
-            #else
-            SettingsRootViewUI(
-                appearanceMode: $appearanceMode,
-                error: .constant(nil),
-                appIcon: previewAppIcon,
-                navigateToAppIcons: {},
-                navigateToAudioPlayback: {},
-                navigateToAudioManager: {},
-                navigateToTranslationsList: {},
-                navigateToReadingSelector: {},
-                donate: {},
-                shareApp: {},
-                writeReview: {},
-                contactUs: {},
-                openPrivacyPolicy: {},
-                navigateToDiagnotics: {}
-            )
-            #endif
         }
     }
     return Container()

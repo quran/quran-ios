@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  CoreDataLegacyDataReader.swift
 //
@@ -234,4 +233,3 @@ private extension NSManagedObject {
         value(forKey: key.rawValue) as? Date
     }
 }
-#endif

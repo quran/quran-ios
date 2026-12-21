@@ -22,62 +22,20 @@ struct NotesView: View {
         NotesViewUI(
             editMode: $viewModel.editMode,
             error: $viewModel.error,
-            canRefresh: canRefresh,
-            refresh: { await refresh() },
+            canRefresh: viewModel.canRefresh,
+            refresh: { await viewModel.refresh() },
             notes: viewModel.filteredNotes,
             searchTerm: viewModel.searchTerm,
             quranFont: viewModel.reading.quranFont,
-            showsHighlightsTip: showsHighlightsTip,
-            highlightsSummary: highlightsSummary,
+            showsHighlightsTip: viewModel.showsHighlightsTip,
+            highlightsSummary: viewModel.highlightsSummary,
             start: { await viewModel.start() },
             selectAction: { viewModel.navigateTo($0) },
             editAction: { viewModel.editNote($0) },
             deleteAction: { viewModel.deleteItem($0) },
-            showHighlights: { showHighlights() },
-            dismissHighlightsTip: { dismissHighlightsTip() }
+            showHighlights: { viewModel.showHighlights() },
+            dismissHighlightsTip: { viewModel.dismissHighlightsTip() }
         )
-    }
-
-    private var canRefresh: Bool {
-        #if QURAN_SYNC
-        viewModel.canRefresh
-        #else
-        false
-        #endif
-    }
-
-    private var showsHighlightsTip: Bool {
-        #if QURAN_SYNC
-        viewModel.showsHighlightsTip
-        #else
-        false
-        #endif
-    }
-
-    private var highlightsSummary: NotesHighlightsSummary? {
-        #if QURAN_SYNC
-        viewModel.highlightsSummary
-        #else
-        nil
-        #endif
-    }
-
-    private func refresh() async {
-        #if QURAN_SYNC
-        await viewModel.refresh()
-        #endif
-    }
-
-    private func showHighlights() {
-        #if QURAN_SYNC
-        viewModel.showHighlights()
-        #endif
-    }
-
-    private func dismissHighlightsTip() {
-        #if QURAN_SYNC
-        viewModel.dismissHighlightsTip()
-        #endif
     }
 }
 
@@ -220,19 +178,11 @@ private struct NotesViewUI: View {
     }
 
     private var noDataTitle: String {
-        #if QURAN_SYNC
         l("notes.sync.no-data.title")
-        #else
-        l("notes.no-data.title")
-        #endif
     }
 
     private var noDataText: String {
-        #if QURAN_SYNC
         l("notes.sync.no-data.text")
-        #else
-        l("notes.no-data.text")
-        #endif
     }
 
     private var noResults: some View {
@@ -247,11 +197,6 @@ private struct NotesViewUI: View {
         let note = item.note
         let ayah = note.startAyah
         let page = ayah.page
-        #if QURAN_SYNC
-        let noteColor: Color? = nil
-        #else
-        let noteColor: Color? = note.color.color
-        #endif
         let noteText = item.noteText.trimmingCharacters(in: .whitespacesAndNewlines)
         return NoteCard(
             reference: subheadingText(for: item),
@@ -259,7 +204,6 @@ private struct NotesViewUI: View {
             quranText: quranText(item),
             noteText: noteText.isEmpty ? nil : titleText(for: noteText),
             modifiedDate: note.modifiedDate.timeAgo(),
-            noteColor: noteColor,
             editAccessibilityHint: l("ayah.menu.edit-note"),
             selectAction: { selectAction(item) },
             editAction: { editAction(item) }
@@ -304,91 +248,6 @@ private struct NotesViewUI: View {
         return "\(quran: text, font: quranFont, color: .clear, lineLimit: 2)"
     }
 }
-
-#if !QURAN_SYNC
-struct NotesView_Previews: PreviewProvider {
-    struct Preview: View {
-        static let quranText: QuranText = "وَإِذۡ قَالَ مُوسَىٰ لِقَوۡمِهِۦ يَٰقَوۡمِ إِنَّكُمۡ ظَلَمۡتُمۡ أَنفُسَكُم بِٱتِّخَاذِكُمُ ٱلۡعِجۡلَ فَتُوبُوٓاْ إِلَىٰ بَارِئِكُمۡ فَٱقۡتُلُوٓاْ أَنفُسَكُمۡ ذَٰلِكُمۡ خَيۡرٞ لَّكُمۡ عِندَ بَارِئِكُمۡ فَتَابَ عَلَيۡكُمۡۚ إِنَّهُۥ هُوَ ٱلتَّوَّابُ ٱلرَّحِيمُ"
-        static let quran = Quran.hafsMadani1405
-
-        static var staticItems: [NoteItem] {
-            [
-                NoteItem(
-                    note: Note(
-                        verses: [quran.suras[2].verses[3]],
-                        modifiedDate: Date(),
-                        text: nil,
-                        color: .purple
-                    ),
-                    quranText: quranText
-                ),
-                NoteItem(
-                    note: Note(
-                        verses: Set(quran.suras[2].verses),
-                        modifiedDate: Date().addingTimeInterval(-24 * 60),
-                        text: "Remind myself to memorize it",
-                        color: .green
-                    ),
-                    quranText: quranText
-                ),
-            ]
-        }
-
-        @State var items: [NoteItem] = staticItems
-        @State var editMode: EditMode = .inactive
-        @State var error: Error? = nil
-        @State var searchTerm: String = ""
-        @State var showsHighlightsTip = true
-
-        var body: some View {
-            NavigationView {
-                NotesViewUI(
-                    editMode: $editMode,
-                    error: $error,
-                    canRefresh: false,
-                    refresh: {},
-                    notes: items,
-                    searchTerm: searchTerm,
-                    quranFont: .uthmanicHafs,
-                    showsHighlightsTip: showsHighlightsTip,
-                    highlightsSummary: nil,
-                    start: {},
-                    selectAction: { _ in },
-                    editAction: { _ in },
-                    deleteAction: { item in
-                        items = items.filter { $0 != item }
-                        return {}
-                    },
-                    showHighlights: { showsHighlightsTip = false },
-                    dismissHighlightsTip: { showsHighlightsTip = false }
-                )
-                .navigationTitle("Notes")
-                .toolbar {
-                    if items.isEmpty {
-                        Button("Populate") { items = Self.staticItems }
-                    } else {
-                        Button("Empty") { items = [] }
-                    }
-
-                    if error == nil {
-                        Button("Error") { error = URLError(.notConnectedToInternet) }
-                    }
-
-                    EditModeButton(editMode: $editMode)
-                }
-            }
-        }
-    }
-
-    // MARK: Internal
-
-    static var previews: some View {
-        VStack {
-            Preview()
-        }
-    }
-}
-#endif
 
 private struct NotesEmptyPreview: View {
     @State private var editMode: EditMode = .inactive

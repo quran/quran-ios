@@ -16,19 +16,11 @@ struct NoteItem: Equatable, Identifiable {
     let quranText: QuranText?
 
     var id: String {
-        #if QURAN_SYNC
         note.id
-        #else
-        note.verses.description
-        #endif
     }
 
     var noteText: String {
-        #if QURAN_SYNC
         note.text
-        #else
-        note.text ?? ""
-        #endif
     }
 
     /// The ayahs after the first, such as "(+2 ayat)", or nil for a note on one ayah.
@@ -38,6 +30,4 @@ struct NoteItem: Equatable, Identifiable {
     }
 }
 
-#if QURAN_SYNC
 extension NoteItem: Sendable {}
-#endif

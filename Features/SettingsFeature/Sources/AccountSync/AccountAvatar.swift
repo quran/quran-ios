@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountAvatar.swift
 //
@@ -54,4 +53,3 @@ struct AccountAvatar: View {
         .background(Color.accentColor.opacity(0.1))
     }
 }
-#endif

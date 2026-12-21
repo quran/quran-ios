@@ -151,11 +151,9 @@ extension AnalyticsSettingsReporterTests {
         }
     }
 
-    #if QURAN_SYNC
     func test_ayahIndicatorsChange_logsIt() async {
         await assertChange(of: "ayah_indicators", to: "reading_bookmark") {
             QuranContentStatePreferences.shared.ayahIndicatorVisibility = .readingBookmark
         }
     }
-    #endif
 }

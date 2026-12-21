@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -69,4 +68,3 @@ final class AyahMenuReadingBookmarkRowTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: number)!
     }
 }
-#endif

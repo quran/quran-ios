@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import Localization
 import MobileCore
@@ -324,4 +323,3 @@ struct QuranComAccountCard: View {
     }
     .listStyle(.insetGrouped)
 }
-#endif

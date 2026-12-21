@@ -1,12 +1,10 @@
 import CoreData
 import CoreDataModel
 import CoreDataPersistence
+import MobileCore
 import Utilities
 import XCTest
 @testable import AppStructureFeature
-#if QURAN_SYNC
-import MobileCore
-#endif
 
 final class LaunchStoresTests: XCTestCase {
     // MARK: Internal
@@ -71,7 +69,6 @@ final class LaunchStoresTests: XCTestCase {
 
     // MARK: MobileSync errors
 
-    #if QURAN_SYNC
     func testMobileSyncStorageFullIsStorageFull() {
         let error = MobileSyncDatabaseError.storageFull(underlying: Self.sqliteError(code: 13))
 
@@ -107,7 +104,6 @@ final class LaunchStoresTests: XCTestCase {
 
         XCTAssertEqual(sut.failureMessage, "###MobileSyncGraph.openDatabase(): Failed to open the MobileSync database: \(underlying)")
     }
-    #endif
 
     // MARK: Reporting
 

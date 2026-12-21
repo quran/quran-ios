@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import SwiftUI
 
@@ -24,4 +23,3 @@ struct AyahIndicatorIcon: View {
         .accessibilityLabel(indicator.accessibilityLabel)
     }
 }
-#endif

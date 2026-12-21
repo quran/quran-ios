@@ -2,20 +2,18 @@
 
 ## Make commands
 
-The Makefile exposes explicit targets for each sync mode:
-
-- no sync: `make build-no-sync`, `make test-no-sync`, `make build-example-no-sync`, `make run-example-no-sync`
-- sync enabled: `make build-sync`, `make test-sync`, `make build-example-sync`, `make run-example-sync`
-- local sync: `make build-mobile-core`, `make build-sync-local-debug`, `make test-sync-local-debug`, `make build-example-sync-local-debug`, `make run-example-sync-local-debug`
+- Package: `make build`, `make test`
+- Example app: `make build-example`, `make run-example`, `make run-example-whats-new`
+- Local mobile-core: `make build-mobile-core`, `make build-local-debug`, `make test-local-debug`, `make build-example-local-debug`, `make run-example-local-debug`
 - SwiftFormat: `make format-lint`
 
-Package build targets honor `TARGET` as a scheme override, such as `make build-no-sync TARGET=NoorUI`. Package test targets always use the `QuranEngine-Package` scheme. Omit `TARGET` to run its full test plan, or set a production or test target to filter the run, such as `make test-sync TARGET=AyahMenuFeature` or `make test-sync TARGET=AyahMenuFeatureTests`. Keep every package test target in `QuranEngine-Package.xctestplan`. Ambient `QURAN_SYNC` may be set or unset through `launchctl`, so always use an explicit sync-mode target.
+Package build targets honor `TARGET` as a scheme override, such as `make build TARGET=NoorUI`. Package test targets always use the `QuranEngine-Package` scheme. Omit `TARGET` to run its full test plan, or set a production or test target to filter the run, such as `make test TARGET=AyahMenuFeature` or `make test TARGET=AyahMenuFeatureTests`. Keep every package test target in `QuranEngine-Package.xctestplan`.
 
-Hangs fail fast: the test plan gives each test 60 s (a test may raise its `executionTimeAllowance` up to 300 s; XCTest then kills it with a spindump and runs the rest), and `make test-*` kills the whole xcodebuild process group after `TEST_TIMEOUT` minutes (default 40, build included), such as `make test-no-sync TEST_TIMEOUT=60`.
+Hangs fail fast: the test plan gives each test 60 s (a test may raise its `executionTimeAllowance` up to 300 s; XCTest then kills it with a spindump and runs the rest), and `make test` and `make test-local-debug` kill the whole xcodebuild process group after `TEST_TIMEOUT` minutes (default 40, build included), such as `make test TEST_TIMEOUT=60`.
 
-Never overlap two package test runs on one simulator. Their test processes share its UserDefaults and Documents, so one run's resets break the other's preference tests. Give each concurrent run its own simulator through `PACKAGE_DESTINATION`, or run no-sync and sync one after the other. `TEST_WORKERS=<n>` runs test bundles in parallel, such as `make test-sync TEST_WORKERS=2`; each worker runs on its own clone of the destination simulator.
+Never overlap two package test runs on one simulator. Their test processes share its UserDefaults and Documents, so one run's resets break the other's preference tests. Give each concurrent run its own simulator through `PACKAGE_DESTINATION`, or run them one after the other. `TEST_WORKERS=<n>` runs test bundles in parallel, such as `make test TEST_WORKERS=2`; each worker runs on its own clone of the destination simulator.
 
-Local sync targets expect `quran-ios` and `mobile-core` under one workspace. The Makefile finds that workspace through `git rev-parse --git-common-dir`, so the defaults work from both the primary checkout and Git worktrees. Do not derive sibling repositories from `../` relative to a worktree. `MOBILE_CORE_DIR` locates the mobile-core checkout, which holds both the Gradle build and the Swift package; the Makefile passes it as `MOBILE_CORE_PATH` to select the local package and passes `MOBILE_CORE_XCFRAMEWORK_PATH` to select its local binary; path presence is the local/remote switch. The Makefile must supply and validate these paths. Keep the XCFramework path relative to the `mobile-core` root because SwiftPM binary target paths must be relative.
+Local mobile-core targets expect `quran-ios` and `mobile-core` under one workspace. The Makefile finds that workspace through `git rev-parse --git-common-dir`, so the defaults work from both the primary checkout and Git worktrees. Do not derive sibling repositories from `../` relative to a worktree. `MOBILE_CORE_DIR` locates the mobile-core checkout, which holds both the Gradle build and the Swift package; the Makefile passes it as `MOBILE_CORE_PATH` to select the local package and passes `MOBILE_CORE_XCFRAMEWORK_PATH` to select its local binary; path presence is the local/remote switch. The Makefile must supply and validate these paths. Keep the XCFramework path relative to the `mobile-core` root because SwiftPM binary target paths must be relative.
 
 Keeping these commands green locally should keep the CI workflow green as well.
 
@@ -61,7 +59,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - `Localizable` tables sync with Lokalise through `Tools/lokalise.py`. Add a new string in English and every language (AI translated if no translator is at hand); reviewers correct translations on Lokalise.
 - A merge to main that changes a `Localizable` table runs the Lokalise workflow's push: English replaces Lokalise's, keys English dropped are deleted, and translations the repo added or changed upload, unless Lokalise's changed too and the English didn't. On weekdays it also pulls Lokalise's translations into one pull request; fix translations on Lokalise, not in that pull request. A pull edits translation files entry by entry and never writes English; a key's Lokalise description is the English comment directly above it, and only an added translation copies it.
 - Before a release, run the Lokalise workflow by hand to pull. A push that would delete more than 20 keys stops; once the deletions are intended, run the workflow by hand with a higher `max_deletions`. A push with no base to merge from (no `lokalise-pushed` tag, or one outside main's history) stops, and skips that run's pull, if any translation differs between the repo and Lokalise; run the workflow by hand with `since` set to the commit Lokalise was last synced with. A re-run of a run given `since` stops, since `since` may be stale by then; run the workflow again instead. Any warning, such as a translation changed both here and on Lokalise, fails the Lokalise run once the sync finishes; the run's summary and the pull request list the warnings. A translation changed both here and on Lokalise keeps Lokalise's; until the pull brings it into main, each pull request warns that it replaces the repo's.
-- Run `make test-no-sync TARGET=LocalizationTests` and `make test-sync TARGET=LocalizationTests` after localization catalog changes.
+- Run `make test TARGET=LocalizationTests` after localization catalog changes.
 - Format user-facing numbers with `NumberFormatter.shared`, `lFormat`, or `MultipartText`, or give the formatter `Locale.fixedCurrentLocaleNumbers`, so every screen uses the same digits. Do not use `.formatted()`, `Locale.current`, or `.autoupdatingCurrent` for displayed numbers. A number passed to `lFormat` as `%@` must already be formatted one of these ways.
 
 ## Concurrency
@@ -77,11 +75,8 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Keep mapping between external SDK/data models and QuranEngine models in domain/data services, not features.
 - Treat migrations and sync mapping as user-data-sensitive; add narrow regression coverage when changing them.
 
-## Sync and build flags
+## Mobile Sync
 
-- Code behind `QURAN_SYNC` must compile both with and without the flag.
-- Any sync change should be checked with explicit sync and no-sync Make targets.
-- Do not rely on ambient shell/launchctl `QURAN_SYNC`.
 - Use only MobileCore's Swift API. Never `import Shared` or name its Kotlin types; add missing wrappers to `mobile-core`. `make format-lint` enforces this.
 
 ## Style
@@ -108,7 +103,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Keep tests in their owning module's `Tests` target. `AllTargetsTests` exists only to link otherwise-untested targets for coverage; do not add behavioral tests there without explicit confirmation.
 - Prefer real objects whenever practical. Use real model types, services, persistence stacks, parsers, mappers, builders, and value objects instead of test doubles.
 - Use fakes only at process or platform boundaries: filesystem, network/session, clock/time, bundle/resources, keychain, OAuth/auth SDK, external SDKs, UIKit navigation/presentation seams.
-- For `QURAN_SYNC` persistence behavior, always use the real MobileSync database through `MobileSyncTestDatabase` from mobile-core's `MobileCoreTestSupport` product; never fake `MobileSyncDataService`, `MobileSyncNoteService`, or another sync persistence service.
+- For sync persistence behavior, always use the real MobileSync database through `MobileSyncTestDatabase` from mobile-core's `MobileCoreTestSupport` product; never fake `MobileSyncDataService`, `MobileSyncNoteService`, or another sync persistence service.
 - Use `Domain/AnnotationsService/Tests/MobileSyncNoteServiceTests.swift` as the reference pattern: `override func setUp() async throws { try await database.reset() }` (and the same reset in `tearDown`), then exercise the production service and assert database-observable state.
 - Do not add mocks or a mocking framework. Avoid generated mocks.
 - Do not introduce protocols only to make something mockable. Protocols should represent real architectural boundaries already useful in production.
@@ -119,4 +114,4 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Fakes should be deterministic, small, and behavior-oriented. Do not reimplement the full production dependency.
 - For persistence behavior, prefer real in-memory/temp persistence or repo test support over fakes when feasible.
 - Bug fixes should include a regression test when the behavior is reachable without excessive scaffolding.
-- Keep tests focused: one behavior per test, explicit setup, no hidden dependence on ambient env like `QURAN_SYNC`.
+- Keep tests focused: one behavior per test, explicit setup, no hidden dependence on ambient env.

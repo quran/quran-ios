@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AnnotationsService
 import AppDependenciesFake
@@ -170,5 +169,3 @@ final class HeldItemEditorTests: XCTestCase {
         return try await iterator.next()?.map(\.collection.name) ?? []
     }
 }
-
-#endif

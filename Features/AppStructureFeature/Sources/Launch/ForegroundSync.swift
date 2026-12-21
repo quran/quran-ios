@@ -5,7 +5,6 @@
 //  Created by Mohamed Afifi on 2026-10-28.
 //
 
-#if QURAN_SYNC
 import Combine
 import MobileCore
 import UIKit
@@ -59,4 +58,3 @@ final class ForegroundSync {
     private var cancellables: Set<AnyCancellable> = []
     private var isInBackground = false
 }
-#endif

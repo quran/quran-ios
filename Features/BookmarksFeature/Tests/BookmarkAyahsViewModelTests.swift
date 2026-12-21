@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Analytics
 import AnalyticsFake
 import AuthenticationClientFake
@@ -301,5 +300,3 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         return Set(collection?.bookmarks.map { "\($0.sura):\($0.ayah)" } ?? [])
     }
 }
-
-#endif

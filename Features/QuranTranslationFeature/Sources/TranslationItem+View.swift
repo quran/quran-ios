@@ -41,7 +41,6 @@ extension TranslationArabicText: View {
 }
 
 extension TranslationVerseNumber {
-    #if QURAN_SYNC
     func view(onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?) -> some View {
         QuranVerseNumber(
             verse: verse,
@@ -49,11 +48,6 @@ extension TranslationVerseNumber {
             onTapped: onAyahNumberTapped.map { onAyahNumberTapped in { point in onAyahNumberTapped(verse, point) } }
         )
     }
-    #else
-    func view() -> some View {
-        QuranVerseNumber(verse: verse)
-    }
-    #endif
 }
 
 extension TranslationTextChunk {
@@ -116,15 +110,9 @@ extension TranslatorText: View {
 }
 
 extension TranslationItem {
-    #if QURAN_SYNC
     func view(onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?) -> some View {
         content { $0.view(onAyahNumberTapped: onAyahNumberTapped) }
     }
-    #else
-    func view() -> some View {
-        content { $0.view() }
-    }
-    #endif
 
     private func content(@ViewBuilder verseNumberView: (TranslationVerseNumber) -> some View) -> some View {
         VStack {
@@ -195,11 +183,7 @@ private struct ContentTranslationPreview: View {
     }
 
     private func itemView(_ item: TranslationItem) -> some View {
-        #if QURAN_SYNC
         item.view(onAyahNumberTapped: nil)
-        #else
-        item.view()
-        #endif
     }
 
     var chunks: [Range<String.Index>] {
@@ -214,11 +198,7 @@ private struct ContentTranslationPreview: View {
                     .init(sura: quran.firstSura, showsBesmAllah: true, quranFont: .uthmanicHafs, arabicFontSize: fontSize),
                     .init()
                 ))
-                #if QURAN_SYNC
                 itemView(TranslationItem.verseNumber(.init(verse: quran.firstVerse, indicators: []), .init()))
-                #else
-                itemView(TranslationItem.verseNumber(.init(verse: quran.firstVerse), .init()))
-                #endif
                 itemView(TranslationItem.arabicText(.init(
                     verse: quran.firstVerse,
                     text: QuranText(quran.arabicBesmAllah),

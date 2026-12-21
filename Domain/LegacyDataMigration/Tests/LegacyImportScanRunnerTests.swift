@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyImportScanRunnerTests.swift
 //
@@ -164,4 +163,3 @@ private actor Log {
 }
 
 private struct ScanFailure: Error {}
-#endif

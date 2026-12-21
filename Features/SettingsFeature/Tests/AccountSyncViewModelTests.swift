@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AppDependenciesFake
 import AuthenticationClient
@@ -443,5 +442,3 @@ private final class WebPagesFake {
 
     private var closers: [@MainActor (_ wasShown: Bool) -> Void] = []
 }
-
-#endif

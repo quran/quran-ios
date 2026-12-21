@@ -9,9 +9,7 @@ import CoreData
 import CoreDataPersistence
 import Crashing
 import Foundation
-#if QURAN_SYNC
 import MobileCore
-#endif
 import Utilities
 import VLogging
 
@@ -33,7 +31,6 @@ struct LaunchStores {
         } catch {
             return .failure(LaunchStoreError(coreDataError: error, availableCapacity: Self.availableCapacity()))
         }
-        #if QURAN_SYNC
         do {
             try MobileSyncGraph.openDatabase()
         } catch {
@@ -42,7 +39,6 @@ struct LaunchStores {
         }
         // Clears a failure recorded by an earlier attempt.
         crashContext.setPersistence(store: "mobile_sync", operation: "open", phase: "ready")
-        #endif
         return .success(())
     }
 
@@ -80,7 +76,6 @@ enum LaunchStoreError: Error {
         }
     }
 
-    #if QURAN_SYNC
     /// - Parameter availableCapacity: The free space on the database's volume, if it could be read.
     init(mobileSyncError error: MobileSyncDatabaseError, availableCapacity: Int?) {
         switch error {
@@ -95,7 +90,6 @@ enum LaunchStoreError: Error {
             }
         }
     }
-    #endif
 }
 
 /// Reported once per launch when a store can't open because the device is out of storage.

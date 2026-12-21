@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -22,4 +21,3 @@ final class NoteTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: sura, ayah: ayah)!
     }
 }
-#endif

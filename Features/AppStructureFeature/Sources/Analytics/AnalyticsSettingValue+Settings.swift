@@ -122,7 +122,6 @@ extension AnalyticsSettingValue {
         }
     }
 
-    #if QURAN_SYNC
     static func ayahIndicators(_ visibility: AyahIndicatorVisibility) -> String {
         switch visibility {
         case .all: "all"
@@ -130,5 +129,4 @@ extension AnalyticsSettingValue {
         case .none: "none"
         }
     }
-    #endif
 }

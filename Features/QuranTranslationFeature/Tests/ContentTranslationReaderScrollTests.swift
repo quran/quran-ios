@@ -146,11 +146,7 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
                 (verse, makeVerseText(translationCount: 1) { _ in longText })
             })
         )
-        #if QURAN_SYNC
         let view = ContentTranslationView(viewModel: viewModel, onAyahNumberTapped: nil)
-        #else
-        let view = ContentTranslationView(viewModel: viewModel)
-        #endif
         let controller = UIHostingController(rootView: view.ignoresSafeArea())
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 375, height: 400))
         window.rootViewController = controller

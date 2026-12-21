@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AppDependenciesFake
 import QuranKit
 import ReadingBookmarkMenuFeature
@@ -36,4 +35,3 @@ final class ReaderReadingBookmarkPopoverTests: XCTestCase {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 }
-#endif

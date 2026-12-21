@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Combine
 import Localization
 import NoorUI
@@ -206,4 +205,3 @@ private extension AyahSetSortOrder {
         }
     }
 }
-#endif

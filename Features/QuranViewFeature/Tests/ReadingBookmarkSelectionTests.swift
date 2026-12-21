@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import MobileCoreTestSupport
@@ -94,4 +93,3 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
         await fulfillment(of: [observed], timeout: 2)
     }
 }
-#endif

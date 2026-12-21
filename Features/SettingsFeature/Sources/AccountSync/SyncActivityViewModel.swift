@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivityViewModel.swift
 //
@@ -68,4 +67,3 @@ final class SyncActivityViewModel: ObservableObject {
         }
     }
 }
-#endif

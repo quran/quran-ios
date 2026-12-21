@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -118,4 +117,3 @@ public enum ReadingBookmarkNaming {
         }
     }
 }
-#endif

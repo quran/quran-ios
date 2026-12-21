@@ -228,11 +228,6 @@
 "bookmarks.no-data.title" = "إضافة الإشارات المرجعية...";
 "bookmarks.no-data.text" = "عندما تقرأ القرآن، اضغط على زر الإشارة المرجعية لإضافة الصفحة.";
 "bookmarks.delete-all" = "حذف الكل";
-"bookmarks.delete-all.confirmation" = "هل أنت متأكد من رغبتك في حذف جميع الإشارات المرجعية؟";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "أضف الصفحة إلى المرجعيات";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "أزل الصفحة من المرجعيات";
 "bookmarks.collections" = "المجموعات";
 "bookmarks.collections.add" = "إضافة مجموعة";
 "bookmarks.highlights" = "التحديدات";
@@ -269,11 +264,7 @@
 "bookmarks.editor.intro" = "أضف الآيات إلى المفضلة أو إلى مجموعاتك الخاصة، مثل الأدعية أو مراجعة الحفظ.";
 "notes.sync.no-data.title" = "لا توجد ملاحظات بعد";
 "notes.sync.no-data.text" = "اضغط مطولًا على آية أثناء القراءة، ثم اضغط على «اضف ملاحظة» لكتابة ملاحظتك الأولى.";
-"notes.no-data.title" = "إضافة آيات مرجعية...";
-"notes.no-data.text" = "اضغط مع الاستمرار على الآيات. يمكنك تمديد التحديد ليشمل عدة آيات ، ثم اضغط على زر الإشارة المرجعية.";
 "notes.new" = "ملاحظة جديدة";
-"notes.delete.alert.title" = "حذف الإشارة المرجعية";
-"notes.delete.alert.body" = "سيتم حذف الملاحظة أيضًا.";
 "notes.delete-note.alert.title" = "حذف الملاحظة";
 "notes.delete-note.alert.body" = "سيتم حذف هذه الملاحظة.";
 "notes.editor.edited" = "تم التعديل %@";
@@ -282,8 +273,6 @@
 "notes.editor.discard.confirm" = "تجاهل";
 "notes.editor.discard.keep-editing" = "متابعة التعديل";
 "notes.editor.note-divider" = "ملاحظتك";
-"notes.icloud.alert.title" = "مزامنة آي كلاود";
-"notes.icloud.alert.body" = "يستخدم التطبيق آي كلاود لمزامنة الإشارات المرجعية والملاحظات عبر أجهزتك. يمكنك تعطيله من جهازك من خلال إعدادات آي كلاود.";
 "notes.search.placeholder.text" = "ابحث في ملاحظاتك";
 "notes.search.no-results.title" = "لا توجد ملاحظات تطابق \"%@\"";
 "notes.search.no-results.text" = "جرب كلمة مختلفة من ملاحظة قمت بحفظها أو اسم سورة.";
@@ -312,11 +301,9 @@
 "ayah.menu.selected-verse" = "الآية المختارة";
 "ayah.menu.selected-verses" = "الآيات المختارة";
 "ayah.menu.highlight" = "تحديد";
-"ayah.menu.highlight-select-color" = "اختر لون";
 "ayah.menu.add-note" = "اضف ملاحظة";
 "ayah.menu.edit-note" = "تحرير الملاحظة";
 "ayah.menu.notes-count" = "الملاحظات (%d)";
-"ayah.menu.delete-note" = "حذف الملاحظة";
 "ayah.menu.delete-highlight" = "حذف التحديد";
 "ayah.menu.reading-bookmark.title" = "علامة موضع القراءة";
 "ayah.menu.reading-bookmark.single-ayah-only" = "حدد آية واحدة";

@@ -7,14 +7,11 @@
 
 import Localization
 import NoorUI
-#if QURAN_SYNC
 import QuranAnnotations
-#endif
 import UIKit
 
 /// The reader's bookmark button, in its own bar and in the rail.
 extension UIBarButtonItem {
-    #if QURAN_SYNC
     /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading.
     static func readingBookmark(tap: @escaping @MainActor () -> Void) -> UIBarButtonItem {
         let view = ReaderReadingBookmarkButtonView(tap: tap)
@@ -57,11 +54,4 @@ extension UIBarButtonItem {
             ) { _ in tap() }
         }
     }
-    #else
-    func configurePageBookmark(isBookmarked: Bool, defaultTintColor: UIColor?) {
-        image = (isBookmarked ? NoorSystemImage.bookmark : .bookmarkOutline).uiImage
-        accessibilityLabel = l(isBookmarked ? "bookmarks.page.remove" : "bookmarks.page.add")
-        tintColor = isBookmarked ? .systemRed : defaultTintColor
-    }
-    #endif
 }

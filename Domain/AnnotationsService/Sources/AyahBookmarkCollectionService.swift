@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahBookmarkCollectionService.swift
 //
@@ -177,4 +176,3 @@ public struct AyahBookmarkCollectionService {
         )
     }
 }
-#endif

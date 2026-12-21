@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataMigratorTests.swift
 //
@@ -75,4 +74,3 @@ final class LegacyDataMigratorTests: XCTestCase {
         return try await iterator.next() ?? []
     }
 }
-#endif

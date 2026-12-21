@@ -55,7 +55,6 @@ public struct AyahNumberView: View {
         AyahNumberView(number: 999, palette: palette)
             .frame(height: 40)
 
-        #if QURAN_SYNC
         let ayah = Quran.hafsMadani1405.suras[1].verses[99]
         AyahNumberView(number: 100, palette: palette)
             .frame(height: 40)
@@ -68,7 +67,6 @@ public struct AyahNumberView: View {
                 }
             }
             .padding(.bottom, 20)
-        #endif
     }
     .themedBackground()
     .environment(\.themeStyle, .paper)

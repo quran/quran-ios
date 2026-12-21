@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AnalyticsLibrary+ReadingBookmarks.swift
 //
@@ -29,4 +28,3 @@ extension AnalyticsLibrary {
         logEvent("ReaderBarReadingBookmarksList", value: source.rawValue)
     }
 }
-#endif

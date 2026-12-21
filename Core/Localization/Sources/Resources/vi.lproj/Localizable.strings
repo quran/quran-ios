@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Thêm Đánh dấu...";
 "bookmarks.no-data.text" = "Khi bạn đang đọc Kinh Quran, hãy nhấn vào nút Đánh dấu trang để đánh dấu trang hiện tại.";
 "bookmarks.delete-all" = "Xóa tất cả";
-"bookmarks.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả dấu trang không?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Đánh dấu trang này";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Bỏ đánh dấu trang này";
 "bookmarks.collections" = "Bộ sưu tập";
 "bookmarks.collections.add" = "Thêm bộ sưu tập";
 "bookmarks.highlights" = "Tô sáng";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Lưu các ayah vào Yêu thích hoặc bộ sưu tập của riêng bạn, như Dua hay Ôn hifz.";
 "notes.sync.no-data.title" = "Chưa có ghi chú";
 "notes.sync.no-data.text" = "Khi đọc, hãy chạm và giữ một ayah, sau đó chạm vào “Thêm Ghi chú” để viết ghi chú đầu tiên.";
-"notes.no-data.title" = "Thêm Tô sáng Ayah...";
-"notes.no-data.text" = "Chạm và giữ vào một Ayah. Bạn có thể mở rộng lựa chọn để bao gồm nhiều Ayat, sau đó chạm vào nút Đánh dấu.";
 "notes.new" = "Ghi chú mới";
-"notes.delete.alert.title" = "Xóa Tô sáng";
-"notes.delete.alert.body" = "Ghi chú liên quan cũng sẽ bị xóa.";
 "notes.delete-note.alert.title" = "Xóa ghi chú";
 "notes.delete-note.alert.body" = "Ghi chú này sẽ bị xóa.";
 "notes.editor.edited" = "Đã chỉnh sửa %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Loại bỏ";
 "notes.editor.discard.keep-editing" = "Tiếp tục sửa";
 "notes.editor.note-divider" = "GHI CHÚ CỦA BẠN";
-"notes.icloud.alert.title" = "Đồng bộ iCloud";
-"notes.icloud.alert.body" = "Ứng dụng sử dụng iCloud để đồng bộ hóa dấu trang và ghi chú trên các thiết bị của bạn. Bạn có thể tắt nó từ cài đặt iCloud của thiết bị.";
 "notes.search.placeholder.text" = "Tìm kiếm ghi chú của bạn";
 "notes.search.no-results.title" = "Không có ghi chú nào khớp với \"%@\"";
 "notes.search.no-results.text" = "Hãy thử một từ khác từ ghi chú bạn đã lưu hoặc tên sura.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "câu đã chọn";
 "ayah.menu.selected-verses" = "bộ câu đã chọn";
 "ayah.menu.highlight" = "Tô sáng";
-"ayah.menu.highlight-select-color" = "chọn màu";
 "ayah.menu.add-note" = "Thêm Ghi chú";
 "ayah.menu.edit-note" = "Sửa Ghi chú";
 "ayah.menu.notes-count" = "Ghi chú (%d)";
-"ayah.menu.delete-note" = "Xóa Ghi chú";
 "ayah.menu.delete-highlight" = "Xóa Tô sáng";
 "ayah.menu.reading-bookmark.title" = "Dấu trang đọc";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Chọn một ayah";

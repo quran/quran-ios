@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MoreMenuAyahIndicators.swift
 //
@@ -63,5 +62,3 @@ extension AyahIndicatorVisibility {
     }
     return Container()
 }
-
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReadingBookmarkBarMenuViewController.swift
 //
@@ -83,4 +82,3 @@ public final class ReadingBookmarkBarMenuViewController: UIViewController {
         return Self.preferredWidth(windowWidth: window?.bounds.width, traits: traitCollection)
     }
 }
-#endif

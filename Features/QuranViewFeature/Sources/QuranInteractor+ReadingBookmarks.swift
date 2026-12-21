@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  QuranInteractor+ReadingBookmarks.swift
 //
@@ -91,4 +90,3 @@ extension QuranInteractor {
         return true
     }
 }
-#endif

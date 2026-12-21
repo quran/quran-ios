@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountSyncViewModel.swift
 //
@@ -220,4 +219,3 @@ final class AccountSyncViewModel: ObservableObject {
         navigationController.popToViewController(settings, animated: navigationController.view.window != nil)
     }
 }
-#endif

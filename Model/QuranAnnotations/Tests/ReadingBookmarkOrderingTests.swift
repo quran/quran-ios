@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import QuranAnnotations
 import QuranKit
@@ -33,4 +32,3 @@ final class ReadingBookmarkOrderingTests: XCTestCase {
         )
     }
 }
-#endif

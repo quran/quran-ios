@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import UIKit
@@ -68,4 +67,3 @@ final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
         try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: number))
     }
 }
-#endif

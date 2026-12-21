@@ -8,10 +8,8 @@
 
 import Analytics
 import AppMigrator
-#if QURAN_SYNC
 import AuthenticationClient
 import FeaturesSupport
-#endif
 import NoorUI
 import UIKit
 import VLogging
@@ -20,7 +18,6 @@ import VLogging
 public class AppWhatsNewController {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     /// - Parameters:
     ///   - launchVersion: How this launch relates to the previous one,
     ///     captured before the launch commits the current app version.
@@ -37,17 +34,6 @@ public class AppWhatsNewController {
         self.appIconCatalog = appIconCatalog
         self.authenticationClient = authenticationClient
     }
-    #else
-    /// - Parameters:
-    ///   - launchVersion: How this launch relates to the previous one,
-    ///     captured before the launch commits the current app version.
-    ///   - appIconCatalog: The app's icons. The reveal shows its default icon.
-    public init(analytics: AnalyticsLibrary, launchVersion: LaunchVersionUpdate, appIconCatalog: AppIconCatalog) {
-        self.analytics = analytics
-        self.launchVersion = launchVersion
-        self.appIconCatalog = appIconCatalog
-    }
-    #endif
 
     // MARK: Public
 
@@ -70,10 +56,10 @@ public class AppWhatsNewController {
 
     /// Applies the show rules and returns the versions to present.
     /// A fresh install records every version as seen and presents nothing.
-    /// Versions whose reveal this build can't show are left out, and signed-in users skip the sync reveal.
+    /// Signed-in users skip the sync reveal.
     func versionsToPresent(in whatsNew: AppWhatsNew) async -> [WhatsNewVersion] {
         let plan = AppWhatsNewPlan(
-            whatsNew: AppWhatsNew(versions: whatsNew.versions.filter { $0.reveal?.isAvailable ?? true }),
+            whatsNew: whatsNew,
             lastSeenVersion: store.lastSeenVersion,
             launchVersion: launchVersion
         )
@@ -85,11 +71,7 @@ public class AppWhatsNewController {
             store.lastSeenVersion = version
             return []
         case .present(let versions):
-            #if QURAN_SYNC
             return await skippingSyncRevealIfSignedIn(versions)
-            #else
-            return versions
-            #endif
         }
     }
 
@@ -116,12 +98,10 @@ public class AppWhatsNewController {
         analytics.presentWhatsNew(versions: versions.map(\.version))
 
         let items = versions.flatMap(\.items)
-        #if QURAN_SYNC
         if versions.contains(where: { $0.reveal == .sync }) {
             presentSyncReveal(version: latestVersion, items: items, from: parent)
             return
         }
-        #endif
         if versions.contains(where: { $0.reveal == .appIcon }) {
             presentAppIconReveal(
                 version: latestVersion,
@@ -141,20 +121,17 @@ public class AppWhatsNewController {
     private let appIconCatalog: AppIconCatalog
     private let store = AppWhatsNewVersionStore()
 
-    /// Records `version` as seen. In sync builds it never moves back, such as when an older reveal
+    /// Records `version` as seen. It never moves back, such as when an older reveal
     /// is dismissed after a signed-in user skipped the newer sync reveal.
     private func markSeen(_ version: String) {
-        #if QURAN_SYNC
         if let lastSeenVersion = store.lastSeenVersion,
            lastSeenVersion.compare(version, options: .numeric) == .orderedDescending
         {
             return
         }
-        #endif
         store.lastSeenVersion = version
     }
 
-    #if QURAN_SYNC
     private let authenticationClient: any AuthenticationClient
 
     /// Signed-in users skip the sync reveal; older versions still present.
@@ -184,7 +161,6 @@ public class AppWhatsNewController {
         // The updates ended before the first one; the restore waits for the stored session.
         return await authenticationClient.safelyRestoreState() == .authenticated
     }
-    #endif
 
     private func presentAppIconReveal(
         version: String,
@@ -226,7 +202,6 @@ public class AppWhatsNewController {
         parent.present(viewController, animated: true)
     }
 
-    #if QURAN_SYNC
     /// The sync reveal replaces older reveals; "Not now" still shows older feature items.
     private func presentSyncReveal(version: String, items: [WhatsNewItem], from parent: UIViewController) {
         analytics.presentSyncReveal(version: version)
@@ -277,7 +252,6 @@ public class AppWhatsNewController {
             }
         }
     }
-    #endif
 
     private func presentFeatureList(_ items: [WhatsNewItem], version: String, from parent: UIViewController) {
         let navigationController = UINavigationController()

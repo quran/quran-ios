@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import FeaturesSupport
 import Foundation
 import NoorUI
@@ -73,4 +72,3 @@ final class ReadingBookmarkBarMenuViewModel: ObservableObject {
     private let toggleLikelyAction: @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool
     private let listShown: @MainActor () -> Void
 }
-#endif

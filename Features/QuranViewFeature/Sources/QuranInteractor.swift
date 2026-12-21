@@ -10,18 +10,12 @@ import Analytics
 import AnnotationsService
 import AudioBannerFeature
 import AyahMenuFeature
-#if QURAN_SYNC
 import BookmarksFeature
-#endif
 import Combine
-import Crashing
 import FeaturesSupport
 import MoreMenuFeature
 import NoorUI
-import NoteEditorFeature
-#if QURAN_SYNC
 import NotesFeature
-#endif
 import QuranAnnotations
 import QuranContentFeature
 import QuranKit
@@ -49,12 +43,8 @@ protocol QuranPresentable: UIViewController {
     func refreshBarScrollEdgeInteractions()
 
     func setVisiblePages(_ pages: [Page])
-    #if QURAN_SYNC
     func updateReadingBookmark(_ button: ReaderReadingBookmarkButton)
     func showToast(_ toast: Toast)
-    #else
-    func updateBookmark(_ isBookmarked: Bool)
-    #endif
 
     /// Presents the share sheet; `completion` runs once, when it is done, with the picked activity.
     func shareText(
@@ -66,7 +56,6 @@ protocol QuranPresentable: UIViewController {
 
     func presentMoreMenu(_ viewController: UIViewController)
     func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint)
-    #if QURAN_SYNC
     func presentReadingBookmarkPopover(
         _ popover: ReadingBookmarkBarMenuViewController,
         at pages: [Page],
@@ -80,7 +69,6 @@ protocol QuranPresentable: UIViewController {
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentBookmarkAyahs(_ viewController: UIViewController)
     func presentAyahNotes(_ viewController: UIViewController)
-    #endif
     func presentTranslatedVerse(_ viewController: UIViewController, didDismiss: @escaping () -> Void)
     func presentAudioBanner(_ audioBanner: UIViewController, toolbarItems: AudioToolbarItems)
     func presentWordPointer(_ viewController: UIViewController)
@@ -92,11 +80,10 @@ protocol QuranPresentable: UIViewController {
 }
 
 @MainActor
-final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorListener,
+final class QuranInteractor: WordPointerListener, ContentListener,
     MoreMenuListener, AudioBannerListener, AyahMenuListener
 {
     struct Deps {
-        let quran: Quran
         let overlayService: VerseOverlayService
         let ayahMenuBuilder: AyahMenuBuilder
         let moreMenuBuilder: MoreMenuBuilder
@@ -108,16 +95,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         let resources: ReadingResourcesService
         let annotationsObserver: QuranAnnotationsObserver
         let analytics: AnalyticsLibrary
-        #if QURAN_SYNC
         let ayahNotesBuilder: AyahNotesBuilder
         let bookmarkAyahsBuilder: BookmarkAyahsBuilder
-        let noteService: MobileSyncNoteService
         let readingBookmarks: ReaderReadingBookmarks
-        #else
-        let noteEditorBuilder: NoteEditorBuilder
-        let pageBookmarkService: PageBookmarkService
-        let noteService: NoteService
-        #endif
     }
 
     // MARK: Lifecycle
@@ -125,9 +105,7 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     init(deps: Deps, input: QuranInput) {
         self.deps = deps
         self.input = input
-        #if QURAN_SYNC
         readingBookmarks = deps.readingBookmarks
-        #endif
         isWordPointerActive = WordTextPreferences.shared.isWordPointerActive
         logger.info("Quran: opening quran \(input)")
     }
@@ -138,12 +116,10 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
 
     weak var presenter: QuranPresentable?
 
-    #if QURAN_SYNC
     /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
     let readingBookmarks: ReaderReadingBookmarks
     /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
     var analytics: AnalyticsLibrary { deps.analytics }
-    #endif
 
     // MARK: - Preferences
 
@@ -162,17 +138,10 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
     }
 
     func start() {
-        #if QURAN_SYNC
         readingBookmarks.changes
             .receive(on: DispatchQueue.main) // sink after the bookmark and likely reading properties are updated
             .sink { [weak self] _ in self?.reloadPageBookmark() }
             .store(in: &cancellables)
-        #else
-        deps.pageBookmarkService.pageBookmarks(quran: deps.quran)
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] in self?.pageBookmarks = $0 }
-            .store(in: &cancellables)
-        #endif
 
         deps.annotationsObserver.start()
 
@@ -251,47 +220,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         }
     }
 
-    func deleteNotes(in verses: [AyahNumber]) async {
-        #if QURAN_SYNC
-        let noteService = deps.noteService
-        let notesToDelete = notesInteractingVerses(verses)
-        if !notesToDelete.isEmpty {
-            presenter?.dismissPresentedViewController {
-                self.presenter?.confirmNoteDelete(
-                    delete: { [weak self] in
-                        do {
-                            self?.contentViewModel?.removeAyahMenuHighlight()
-                            for note in notesToDelete {
-                                try await noteService.removeNote(note)
-                            }
-                        } catch {
-                            crasher.recordError(error, reason: "Failed to delete synced notes")
-                        }
-                    },
-                    cancel: { self.contentViewModel?.removeAyahMenuHighlight() }
-                )
-            }
-        }
-        #else
-        let notes = notesInteractingVerses(verses)
-        let containsText = notes.contains { note in
-            !(note.text ?? "").isEmpty
-        }
-        if containsText {
-            // confirm deletion first if there is text
-            presenter?.dismissPresentedViewController {
-                self.presenter?.confirmNoteDelete(
-                    delete: { await self.forceDeleteNotes(notes, verses: verses) },
-                    cancel: { self.contentViewModel?.removeAyahMenuHighlight() }
-                )
-            }
-        } else {
-            // delete highlight
-            await forceDeleteNotes(notes, verses: verses)
-        }
-        #endif
-    }
-
     func shareText(_ lines: [String], in sourceView: UIView, at point: CGPoint) {
         logger.info("Quran: share text")
         dismissAyahMenu()
@@ -310,7 +238,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         }
     }
 
-    #if QURAN_SYNC
     func showNotes(for verses: [AyahNumber], addingNewNote: Bool) async {
         logger.info("Quran: show ayah notes. Verses: \(verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         contentViewModel?.removeAyahMenuHighlight()
@@ -326,24 +253,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         }
     }
 
-    #else
-    func showNoteEditor(for verses: [AyahNumber]) async {
-        let notes = notesInteractingVerses(verses)
-        if let note = notes.first {
-            presentNoteEditor(note: note)
-            return
-        }
-        do {
-            let color = deps.noteService.color(from: notes)
-            let note = try await deps.noteService.updateHighlight(verses: verses, color: color, quran: deps.quran)
-            presentNoteEditor(note: note)
-        } catch {
-            crasher.recordError(error, reason: "Failed to prepare note editor")
-        }
-    }
-    #endif
-
-    #if QURAN_SYNC
     func showCollectionEditor(for verses: [AyahNumber]) {
         logger.info("Quran: show bookmark editor. Verses: \(verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         contentViewModel?.removeAyahMenuHighlight()
@@ -370,12 +279,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: point)
         }
     }
-    #endif
-
-    func dismissNoteEditor() {
-        logger.info("Quran: dismiss note editor")
-        presenter?.dismiss(animated: true)
-    }
 
     func showTranslation(_ verses: [AyahNumber]) {
         guard let verse = verses.first else {
@@ -397,13 +300,10 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
 
     func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber]) {
         logger.info("Quran: present ayah menu, verses: \(verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
-        #if QURAN_SYNC
         let colorHighlights = deps.overlayService.overlays.colorHighlights
         let bookmarkedVerses = Set(deps.annotationsObserver.collections.flatMap { collection in
             collection.bookmarks.map(\.ayah)
         })
-        #endif
-        #if QURAN_SYNC
         let input = AyahMenuInput(
             sourceView: sourceView,
             pointInView: point,
@@ -413,14 +313,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
             bookmarkedVerses: bookmarkedVerses,
             readingBookmarks: readingBookmarks.loadedBookmarks
         )
-        #else
-        let input = AyahMenuInput(
-            sourceView: sourceView,
-            pointInView: point,
-            verses: verses,
-            notes: notesInteractingVerses(verses)
-        )
-        #endif
         let ayahMenuViewController = deps.ayahMenuBuilder.build(withListener: self, input: input)
         presenter?.presentAyahMenu(ayahMenuViewController, in: sourceView, at: point)
     }
@@ -466,46 +358,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         presenter?.refreshBarScrollEdgeInteractions()
     }
 
-    #if !QURAN_SYNC
-    func toogleBookmark() async {
-        guard !isBookmarkMutationInFlight else {
-            logger.info("Quran: ignore bookmark tap while mutation is in progress")
-            return
-        }
-        isBookmarkMutationInFlight = true
-        defer { isBookmarkMutationInFlight = false }
-
-        logger.info("Quran: onBookmarkBarButtonTapped")
-        let pages = visiblePages
-        let visibleBookmarks = pageBookmarks.filter { pages.contains($0.page) }
-
-        do {
-            let analytics = deps.analytics
-            let service = deps.pageBookmarkService
-            try await withThrowingTaskGroup(of: Void.self) { group in
-                if visibleBookmarks.isEmpty {
-                    for page in pages {
-                        group.addTask {
-                            analytics.bookmarkPage(page)
-                            try await service.insertPageBookmark(page)
-                        }
-                    }
-                } else {
-                    for bookmark in visibleBookmarks {
-                        group.addTask {
-                            analytics.removeBookmarkPage(bookmark.page)
-                            try await service.removePageBookmark(bookmark)
-                        }
-                    }
-                }
-                try await group.waitForAll()
-            }
-        } catch {
-            crasher.recordError(error, reason: "Failed to toggle page bookmark")
-        }
-    }
-    #endif
-
     // MARK: Private
 
     private let readingPreferences = ReadingPreferences.shared
@@ -530,15 +382,6 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
                 .sink { [weak self] in self?.setVisiblePages($0) }
         }
     }
-
-    #if !QURAN_SYNC
-    private var isBookmarkMutationInFlight = false
-    private var pageBookmarks: [PageBookmark] = [] {
-        didSet {
-            reloadPageBookmark()
-        }
-    }
-    #endif
 
     private func setVisiblePages(_ pages: [Page]) {
         logger.info("Quran: set visible pages \(pages)")
@@ -570,31 +413,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         }
     }
 
-    #if !QURAN_SYNC
-    private func forceDeleteNotes(_ notes: [Note], verses: [AyahNumber]) async {
-        contentViewModel?.removeAyahMenuHighlight()
-        do {
-            try await deps.noteService.removeNotes(with: verses)
-        } catch {
-            crasher.recordError(error, reason: "Failed to remove notes")
-        }
-    }
-    #endif
-
     private func notesInteractingVerses(_ verses: [AyahNumber]) -> [Note] {
         deps.annotationsObserver.notes(interacting: verses)
     }
-
-    #if !QURAN_SYNC
-    private func presentNoteEditor(note: Note) {
-        dismissAyahMenu()
-        presenter?.rotateToPortraitIfPhone()
-        let viewController = deps.noteEditorBuilder.build(withListener: self, note: note)
-        presenter?.dismissPresentedViewController { [weak self] in
-            self?.presenter?.present(viewController, animated: true)
-        }
-    }
-    #endif
 
     private func dismissWordPointer() {
         logger.info("Quran: dismiss word pointer")
@@ -642,26 +463,9 @@ final class QuranInteractor: WordPointerListener, ContentListener, NoteEditorLis
         }
     }
 
-    #if !QURAN_SYNC
-    private func bookmarked(_ pages: [Page]) -> Bool {
-        let visibleBookmarks = pageBookmarks.filter { pages.contains($0.page) }
-        return !visibleBookmarks.isEmpty
-    }
-    #endif
-
     private func showPageBookmarkIfNeeded(for pages: [Page]) {
-        #if QURAN_SYNC
         if let button = readingBookmarks.button(for: pages) {
             presenter?.updateReadingBookmark(button)
         }
-        #else
-        presenter?.updateBookmark(bookmarked(pages))
-        #endif
-    }
-}
-
-private extension AnalyticsLibrary {
-    func bookmarkPage(_ page: Page) {
-        logEvent("BookmarkPage", value: page.pageNumber.description)
     }
 }

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataMigrator.swift
 //
@@ -52,4 +51,3 @@ public struct LegacyDataMigrator: Migrator {
     private let coordinator: LegacyDataImportCoordinator
     private let retryDelay: TimeInterval
 }
-#endif

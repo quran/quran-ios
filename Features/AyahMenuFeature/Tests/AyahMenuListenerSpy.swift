@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranKit
 import UIKit
 @testable import AyahMenuFeature
@@ -31,7 +30,6 @@ final class AyahMenuListenerSpy: AyahMenuListener {
     }
 
     func showTranslation(_ verses: [AyahNumber]) {}
-    func deleteNotes(in verses: [AyahNumber]) async {}
 
     func showNotes(for verses: [AyahNumber], addingNewNote: Bool) async {
         shownNoteVerses = verses
@@ -46,4 +44,3 @@ final class AyahMenuListenerSpy: AyahMenuListener {
         readingBookmarkMenuAyah = ayah
     }
 }
-#endif

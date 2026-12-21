@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import MobileCore
 import MobileCoreTestSupport
@@ -148,4 +147,3 @@ final class AyahSetViewControllerTests: XCTestCase {
 private enum AyahSetViewControllerTestError: Error {
     case expectedDatabaseStateNotObserved
 }
-#endif

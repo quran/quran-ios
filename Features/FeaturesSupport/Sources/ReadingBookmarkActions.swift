@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Crashing
 import NoorUI
@@ -91,4 +90,3 @@ public struct ReadingBookmarkActions {
         }
     }
 }
-#endif

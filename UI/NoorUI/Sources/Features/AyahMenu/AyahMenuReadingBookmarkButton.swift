@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahMenuReadingBookmarkButton.swift
 //
@@ -248,4 +247,3 @@ extension AyahMenuUI.ReadingBookmarkRow {
     .padding(.horizontal, 12)
     .frame(width: 320)
 }
-#endif

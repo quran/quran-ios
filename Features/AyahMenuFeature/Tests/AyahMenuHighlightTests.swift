@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
@@ -235,4 +234,3 @@ final class AyahMenuHighlightTests: XCTestCase {
         return try await iterator.next() ?? []
     }
 }
-#endif

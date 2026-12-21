@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahNotesNavigationController.swift
 //
@@ -23,4 +22,3 @@ final class AyahNotesNavigationController: BaseNavigationController {
         nil
     }
 }
-#endif

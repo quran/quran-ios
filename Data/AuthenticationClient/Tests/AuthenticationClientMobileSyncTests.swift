@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Combine
 import MobileCore
 import MobileCoreTestSupport
@@ -64,4 +63,3 @@ final class AuthenticationClientMobileSyncTests: XCTestCase {
         observation.cancel()
     }
 }
-#endif

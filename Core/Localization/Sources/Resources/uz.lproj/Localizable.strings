@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Xatcho'plar qo'shilmoqda...";
 "bookmarks.no-data.text" = "Qur'onni o'qiyotganda, joriy sahifani belgilash uchun xatcho'p tugmasini bosing.";
 "bookmarks.delete-all" = "Hammasini o‘chirish";
-"bookmarks.delete-all.confirmation" = "Barcha xatcho‘plarni o‘chirmoqchi ekaningizga ishonchingiz komilmi?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Sahifani xatchoʻplash";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Sahifa xatchoʻpini oʻchirish";
 "bookmarks.collections" = "To‘plamlar";
 "bookmarks.collections.add" = "To‘plam qo‘shish";
 "bookmarks.highlights" = "Ajratilganlar";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Oyatlarni Sevimlilarga yoki Duolar, Hifz takrori kabi o‘z to‘plamlaringizga saqlang.";
 "notes.sync.no-data.title" = "Hali eslatmalar yo‘q";
 "notes.sync.no-data.text" = "O‘qish paytida oyat ustiga bosib turing, so‘ng birinchi eslatmangizni yozish uchun “Eslatma qo‘shish”ni bosing.";
-"notes.no-data.title" = "Oyat ta'kidlarini qo'shish...";
-"notes.no-data.text" = "Oyat ustiga bosing va ushlab turing. Tanlovni bir nechta oyatlarni o'z ichiga oladigan qilib kengaytirishingiz mumkin, keyin xatcho'p tugmasini bosing.";
 "notes.new" = "Yangi eslatma";
-"notes.delete.alert.title" = "Ta'kidni o'chirish";
-"notes.delete.alert.body" = "Bog'liq eslatma ham o'chiriladi.";
 "notes.delete-note.alert.title" = "Eslatmani o‘chirish";
 "notes.delete-note.alert.body" = "Bu eslatma o‘chiriladi.";
 "notes.editor.edited" = "%@ tahrirlandi";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Voz kechish";
 "notes.editor.discard.keep-editing" = "Tahrirlashni davom ettirish";
 "notes.editor.note-divider" = "ESLATMANGIZ";
-"notes.icloud.alert.title" = "iCloud sinxronizatsiyasi";
-"notes.icloud.alert.body" = "Ushbu ilova qurilmalaringizda xatcho'plar va eslatmalar sinxronlash uchun iCloud'dan foydalanadi. Uni qurilmangizning iCloud sozlamalaridan o'chirib qo'yishingiz mumkin.";
 "notes.search.placeholder.text" = "Eslatmalaringizdan qidiring";
 "notes.search.no-results.title" = "\"%@\" ga mos keluvchi eslatma yo'q";
 "notes.search.no-results.text" = "Saqlangan eslatmadan boshqa so'z yoki sura nomini sinab ko'ring.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "tanlangan oyat";
 "ayah.menu.selected-verses" = "tanlangan oyatlar";
 "ayah.menu.highlight" = "Ajratib ko'rsatish";
-"ayah.menu.highlight-select-color" = "rangni tanlash";
 "ayah.menu.add-note" = "Eslatma qo'shish";
 "ayah.menu.edit-note" = "Eslatmani tahrirlash";
 "ayah.menu.notes-count" = "Eslatmalar (%d)";
-"ayah.menu.delete-note" = "Eslatmani o'chirish";
 "ayah.menu.delete-highlight" = "Ajratib ko'rsatishni o'chirish";
 "ayah.menu.reading-bookmark.title" = "O‘qish xatcho‘pi";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Bitta oyatni tanlang";

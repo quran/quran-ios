@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Ajout de signets...";
 "bookmarks.no-data.text" = "Lorsque vous lisez le Coran, appuyez sur le bouton signet pour marquer la page actuelle.";
 "bookmarks.delete-all" = "Tout supprimer";
-"bookmarks.delete-all.confirmation" = "Voulez-vous vraiment supprimer tous les signets ?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Ajouter la page aux favoris";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Retirer la page des favoris";
 "bookmarks.collections" = "Collections";
 "bookmarks.collections.add" = "Ajouter une collection";
 "bookmarks.highlights" = "Surlignages";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Enregistrez des ayahs dans les Favoris ou dans vos propres collections, comme Douas ou Révision du hifz.";
 "notes.sync.no-data.title" = "Pas encore de notes";
 "notes.sync.no-data.text" = "Pendant la lecture, appuyez longuement sur une ayah, puis touchez « Ajouter une note » pour rédiger votre première note.";
-"notes.no-data.title" = "Ajout de surbrillances Ayah...";
-"notes.no-data.text" = "Appuyez et maintenez sur une Ayah. Vous pouvez étendre la sélection pour inclure plusieurs Ayat, puis appuyez sur le bouton signet.";
 "notes.new" = "Nouvelle note";
-"notes.delete.alert.title" = "Supprimer le surlignage";
-"notes.delete.alert.body" = "La note associée sera également supprimée.";
 "notes.delete-note.alert.title" = "Supprimer la note";
 "notes.delete-note.alert.body" = "Cette note sera supprimée.";
 "notes.editor.edited" = "Modifiée %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Abandonner";
 "notes.editor.discard.keep-editing" = "Continuer à modifier";
 "notes.editor.note-divider" = "VOTRE NOTE";
-"notes.icloud.alert.title" = "Synchronisation iCloud";
-"notes.icloud.alert.body" = "L'application utilise iCloud pour synchroniser les signets et les notes sur vos appareils. Vous pouvez le désactiver dans les paramètres iCloud de votre appareil.";
 "notes.search.placeholder.text" = "Rechercher dans vos notes";
 "notes.search.no-results.title" = "Aucune note ne correspond à \"%@\"";
 "notes.search.no-results.text" = "Essayez un autre mot tiré d'une note enregistrée ou un nom de sourate.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "verset sélectionné";
 "ayah.menu.selected-verses" = "versets sélectionnés";
 "ayah.menu.highlight" = "Surligner";
-"ayah.menu.highlight-select-color" = "sélectionner la couleur";
 "ayah.menu.add-note" = "Ajouter une note";
 "ayah.menu.edit-note" = "Modifier la note";
 "ayah.menu.notes-count" = "Notes (%d)";
-"ayah.menu.delete-note" = "Supprimer la note";
 "ayah.menu.delete-highlight" = "Supprimer la mise en évidence";
 "ayah.menu.reading-bookmark.title" = "Signet de lecture";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Sélectionnez une seule ayah";

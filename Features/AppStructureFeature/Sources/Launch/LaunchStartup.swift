@@ -60,11 +60,7 @@ public final class LaunchStartup {
         appIconService.applyAccent(to: window)
         crashApplicationObserver.start()
         crashContext.setStartupPhase("launching")
-        #if QURAN_SYNC
         crashContext.setSyncState("initializing")
-        #else
-        crashContext.setSyncState("disabled")
-        #endif
         logger.info("Crash context: startup phase launching")
         perform(
             protectedDataStartupState.launch(
@@ -108,9 +104,7 @@ public final class LaunchStartup {
     private var protectedDataStartupState = ProtectedDataStartupState()
     private var storeOpenStartupState = StoreOpenStartupState()
     private var foregroundObserver: NSObjectProtocol?
-    #if QURAN_SYNC
     private var foregroundSync: ForegroundSync?
-    #endif
 
     private func perform(_ action: ProtectedDataStartupState.Action, window: UIWindow) {
         switch action {
@@ -187,10 +181,8 @@ public final class LaunchStartup {
         switch action {
         case .continueLaunch:
             stopObservingForeground()
-            #if QURAN_SYNC
             startLegacyDataImport()
             syncOnReturningToForeground()
-            #endif
             startReportingSettings()
             upgradeIfNeeded(window: window)
         case .showStorageFull:
@@ -314,13 +306,11 @@ public final class LaunchStartup {
         appMigrator.register(migrator: fileSystemMigrator, for: "1.16.0")
         appMigrator.register(migrator: recitersPathMigrator, for: "1.19.1")
         appMigrator.register(migrator: downloadBackupMigrator, for: "2.6.9")
-        #if QURAN_SYNC
         // Upgrades import legacy data once before showing the UI.
         appMigrator.register(
             migrator: LegacyDataMigrator(coordinator: appBuilder.container.legacyDataImportCoordinator),
             for: "3.1.0"
         )
-        #endif
     }
 
     /// Preferences read while protected data is unavailable return their defaults.
@@ -331,7 +321,6 @@ public final class LaunchStartup {
         reporter.start()
     }
 
-    #if QURAN_SYNC
     /// Imports legacy data on every launch and after each change to the legacy store.
     /// Resolving the coordinator opens MobileSync, which needs protected data.
     private func startLegacyDataImport() {
@@ -346,7 +335,6 @@ public final class LaunchStartup {
         foregroundSync = sync
         sync.start()
     }
-    #endif
 
     private func updateAudioIfNeeded(launchVersion: LaunchVersionUpdate) {
         // don't run audio updater after upgrading the app

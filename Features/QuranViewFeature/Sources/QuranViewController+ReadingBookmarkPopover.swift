@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  QuranViewController+ReadingBookmarkPopover.swift
 //
@@ -87,4 +86,3 @@ extension QuranViewController {
         return popover
     }
 }
-#endif

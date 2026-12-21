@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Añadiendo marcadores...";
 "bookmarks.no-data.text" = "Cuando estés leyendo el Corán, toca el botón de marcador para marcar la página actual.";
 "bookmarks.delete-all" = "Eliminar todo";
-"bookmarks.delete-all.confirmation" = "¿Seguro que quieres eliminar todos los marcadores?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Agregar página a Favoritos";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Quitar página de Favoritos";
 "bookmarks.collections" = "Colecciones";
 "bookmarks.collections.add" = "Añadir colección";
 "bookmarks.highlights" = "Resaltados";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Guarda aleyas en Favoritos o en tus propias colecciones, como Duas o Repaso de hifz.";
 "notes.sync.no-data.title" = "Aún no hay notas";
 "notes.sync.no-data.text" = "Mantén pulsada una aleya mientras lees y toca «Añadir nota» para escribir tu primera nota.";
-"notes.no-data.title" = "Añadiendo destacados de Ayah...";
-"notes.no-data.text" = "Pulsa y mantén presionado sobre una Ayah. Puedes extender la selección para incluir múltiples Ayat, luego toca el botón de marcador.";
 "notes.new" = "Nueva nota";
-"notes.delete.alert.title" = "Eliminar destacado";
-"notes.delete.alert.body" = "La nota asociada también se eliminará.";
 "notes.delete-note.alert.title" = "Eliminar nota";
 "notes.delete-note.alert.body" = "Esta nota se eliminará.";
 "notes.editor.edited" = "Editada %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Descartar";
 "notes.editor.discard.keep-editing" = "Seguir editando";
 "notes.editor.note-divider" = "TU NOTA";
-"notes.icloud.alert.title" = "Sincronización de iCloud";
-"notes.icloud.alert.body" = "La aplicación utiliza iCloud para sincronizar marcadores y notas en tus dispositivos. Puedes desactivarlo desde los ajustes de iCloud de tu dispositivo.";
 "notes.search.placeholder.text" = "Busca en tus notas";
 "notes.search.no-results.title" = "No hay notas que coincidan con \"%@\"";
 "notes.search.no-results.text" = "Prueba con otra palabra de una nota guardada o el nombre de una sura.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "versículo seleccionado";
 "ayah.menu.selected-verses" = "versículos seleccionados";
 "ayah.menu.highlight" = "Resaltar";
-"ayah.menu.highlight-select-color" = "seleccionar color";
 "ayah.menu.add-note" = "Añadir nota";
 "ayah.menu.edit-note" = "Editar nota";
 "ayah.menu.notes-count" = "Notas (%d)";
-"ayah.menu.delete-note" = "Eliminar nota";
 "ayah.menu.delete-highlight" = "Eliminar resaltado";
 "ayah.menu.reading-bookmark.title" = "Marcador de lectura";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Selecciona una sola aleya";

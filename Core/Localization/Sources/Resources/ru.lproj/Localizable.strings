@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Добавление закладок...";
 "bookmarks.no-data.text" = "Когда вы читаете Коран, нажмите на кнопку закладки, чтобы отметить текущую страницу.";
 "bookmarks.delete-all" = "Удалить все";
-"bookmarks.delete-all.confirmation" = "Вы уверены, что хотите удалить все закладки?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Добавить страницу в закладки";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Удалить закладку страницы";
 "bookmarks.collections" = "Коллекции";
 "bookmarks.collections.add" = "Добавить коллекцию";
 "bookmarks.highlights" = "Выделения";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Сохраняйте аяты в Избранное или в свои коллекции, например «Дуа» или «Повторение хифза».";
 "notes.sync.no-data.title" = "Заметок пока нет";
 "notes.sync.no-data.text" = "Во время чтения нажмите и удерживайте аят, затем нажмите «Добавить заметку», чтобы написать первую заметку.";
-"notes.no-data.title" = "Добавление выделений Аята...";
-"notes.no-data.text" = "Нажмите и удерживайте Аят. Вы можете расширить выбор, чтобы включить несколько Аятов, затем нажмите на кнопку закладки.";
 "notes.new" = "Новая заметка";
-"notes.delete.alert.title" = "Удалить выделение";
-"notes.delete.alert.body" = "Связанная заметка также будет удалена.";
 "notes.delete-note.alert.title" = "Удалить заметку";
 "notes.delete-note.alert.body" = "Эта заметка будет удалена.";
 "notes.editor.edited" = "Изменено %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Отказаться";
 "notes.editor.discard.keep-editing" = "Продолжить редактирование";
 "notes.editor.note-divider" = "ВАША ЗАМЕТКА";
-"notes.icloud.alert.title" = "Синхронизация iCloud";
-"notes.icloud.alert.body" = "Приложение использует iCloud для синхронизации закладок и заметок на ваших устройствах. Вы можете отключить это в настройках iCloud вашего устройства.";
 "notes.search.placeholder.text" = "Поиск по заметкам";
 "notes.search.no-results.title" = "Нет заметок, соответствующих \"%@\"";
 "notes.search.no-results.text" = "Попробуйте другое слово из сохранённой заметки или название суры.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "выбранный стих";
 "ayah.menu.selected-verses" = "выбранные стихи";
 "ayah.menu.highlight" = "Выделить";
-"ayah.menu.highlight-select-color" = "выбрать цвет";
 "ayah.menu.add-note" = "Добавить заметку";
 "ayah.menu.edit-note" = "Редактировать заметку";
 "ayah.menu.notes-count" = "Заметки (%d)";
-"ayah.menu.delete-note" = "Удалить заметку";
 "ayah.menu.delete-highlight" = "Удалить выделение";
 "ayah.menu.reading-bookmark.title" = "Закладка чтения";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Выберите один аят";

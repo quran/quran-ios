@@ -39,11 +39,9 @@ class TabInteractor: QuranNavigator {
         )
     }
 
-    #if QURAN_SYNC
     func navigateTo(readingBookmark: PlacedReadingBookmark) {
         navigateTo(input: QuranInput(readingBookmark: readingBookmark))
     }
-    #endif
 
     func start() {
     }

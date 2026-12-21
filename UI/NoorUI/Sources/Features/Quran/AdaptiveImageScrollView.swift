@@ -17,23 +17,6 @@ import UIx
 public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
     // MARK: Lifecycle
 
-    #if !QURAN_SYNC
-    public init(
-        decorations: ImageDecorations,
-        image: () -> UIImage?,
-        onScaleChange: @escaping (WordFrameScale) -> Void,
-        onGlobalFrameChange: @escaping (CGRect) -> Void,
-        @ViewBuilder header: () -> Header,
-        @ViewBuilder footer: () -> Footer
-    ) {
-        self.decorations = decorations
-        self.image = image()
-        self.header = header()
-        self.footer = footer()
-        self.onScaleChange = onScaleChange
-        self.onGlobalFrameChange = onGlobalFrameChange
-    }
-    #else
     public init(
         decorations: ImageDecorations,
         ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:],
@@ -53,7 +36,6 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
         self.onScaleChange = onScaleChange
         self.onGlobalFrameChange = onGlobalFrameChange
     }
-    #endif
 
     // MARK: Public
 
@@ -86,11 +68,9 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
     @State private var imageViewSize: CGSize = .zero
     @State private var contentWidth: CGFloat = 0
     @Environment(\.layoutDirection) private var layoutDirection
-    #if QURAN_SYNC
     private let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     private let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
     @State private var pressedReadingBookmarkAyah: AyahNumber?
-    #endif
     private let onScaleChange: (WordFrameScale) -> Void
     private let onGlobalFrameChange: (CGRect) -> Void
 
@@ -121,14 +101,12 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
                 ZStack(alignment: .topLeading) {
                     AyahScrollAnchorsView(wordFrames: decorations.wordFrames, scale: scale)
                     ImageDecorationsView(layout: layout, chromeStyle: decorations.chromeStyle)
-                    #if QURAN_SYNC
                     // Behind the image, so underlines never cover Quran text.
                     AyahReadingBookmarkUnderlines(
                         markers: layout.ayahMarkers,
                         bookmarks: ayahReadingBookmarks,
                         pressedAyah: pressedReadingBookmarkAyah
                     )
-                    #endif
                 }
             }
             .overlay {
@@ -154,7 +132,6 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
                 ))
             }
             .allowsHitTesting(false)
-        #if QURAN_SYNC
             .overlay {
                 AyahReadingBookmarkTargets(
                     markers: layout.ayahMarkers,
@@ -163,7 +140,6 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
                     onTap: onAyahReadingBookmarkTap
                 )
             }
-        #endif
     }
 
     private func imageHeight(for availableContentSize: CGSize) -> CGFloat {
@@ -175,7 +151,6 @@ public struct AdaptiveImageScrollView<Header: View, Footer: View>: View {
     }
 }
 
-#if QURAN_SYNC
 private struct IndicatedAyahImagePreview: View {
     var body: some View {
         AdaptiveImageScrollView(
@@ -242,5 +217,3 @@ private struct IndicatedAyahImagePreview: View {
 #Preview("Reading bookmark underline and ribbon on Madani 1405") {
     IndicatedAyahImagePreview()
 }
-
-#endif

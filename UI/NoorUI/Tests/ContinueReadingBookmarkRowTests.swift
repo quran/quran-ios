@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -66,4 +65,3 @@ final class ContinueReadingBookmarkRowTests: XCTestCase {
         text.rawValue(locale: locale)
     }
 }
-#endif

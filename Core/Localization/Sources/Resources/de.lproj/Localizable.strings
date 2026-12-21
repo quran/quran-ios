@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Lesezeichen hinzufügen...";
 "bookmarks.no-data.text" = "Wenn Sie den Koran lesen, tippen Sie auf die Lesezeichen-Taste, um die aktuelle Seite zu markieren.";
 "bookmarks.delete-all" = "Alle löschen";
-"bookmarks.delete-all.confirmation" = "Möchtest du wirklich alle Lesezeichen löschen?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Lesezeichen für diese Seite hinzufügen";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Seiten-Lesezeichen entfernen";
 "bookmarks.collections" = "Sammlungen";
 "bookmarks.collections.add" = "Sammlung hinzufügen";
 "bookmarks.highlights" = "Hervorhebungen";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Speichere Ayahs in den Favoriten oder in eigenen Sammlungen, etwa Duas oder Hifz-Wiederholung.";
 "notes.sync.no-data.title" = "Noch keine Notizen";
 "notes.sync.no-data.text" = "Halte beim Lesen eine Ayah gedrückt und tippe dann auf „Notiz hinzufügen“, um deine erste Notiz zu schreiben.";
-"notes.no-data.title" = "Ayah-Highlights hinzufügen...";
-"notes.no-data.text" = "Tippen und halten Sie auf eine Ayah. Sie können die Auswahl erweitern, um mehrere Ayat einzuschließen, und dann auf die Lesezeichen-Taste tippen.";
 "notes.new" = "Neue Notiz";
-"notes.delete.alert.title" = "Highlight löschen";
-"notes.delete.alert.body" = "Die zugehörige Notiz wird ebenfalls gelöscht.";
 "notes.delete-note.alert.title" = "Notiz löschen";
 "notes.delete-note.alert.body" = "Diese Notiz wird gelöscht.";
 "notes.editor.edited" = "Bearbeitet %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Verwerfen";
 "notes.editor.discard.keep-editing" = "Weiter bearbeiten";
 "notes.editor.note-divider" = "DEINE NOTIZ";
-"notes.icloud.alert.title" = "iCloud-Synchronisation";
-"notes.icloud.alert.body" = "Die App verwendet iCloud, um Lesezeichen und Notizen auf Ihren Geräten zu synchronisieren. Sie können es in den iCloud-Einstellungen Ihres Geräts deaktivieren.";
 "notes.search.placeholder.text" = "Notizen durchsuchen";
 "notes.search.no-results.title" = "Keine Notizen passen zu \"%@\"";
 "notes.search.no-results.text" = "Versuchen Sie ein anderes Wort aus einer gespeicherten Notiz oder einen Surennamen.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "ausgewählter Vers";
 "ayah.menu.selected-verses" = "ausgewählte Verse";
 "ayah.menu.highlight" = "Hervorheben";
-"ayah.menu.highlight-select-color" = "Farbe wählen";
 "ayah.menu.add-note" = "Notiz hinzufügen";
 "ayah.menu.edit-note" = "Notiz bearbeiten";
 "ayah.menu.notes-count" = "Notizen (%d)";
-"ayah.menu.delete-note" = "Notiz löschen";
 "ayah.menu.delete-highlight" = "Hervorhebung löschen";
 "ayah.menu.reading-bookmark.title" = "Lesezeichen";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Wähle eine einzelne Ayah aus";

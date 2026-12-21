@@ -283,7 +283,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         )
     }
 
-    #if QURAN_SYNC
     func showToast(_ toast: Toast) {
         ToastPresenter.shared.showToast(toast, from: view)
     }
@@ -313,7 +312,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         }
         present(viewController, animated: true)
     }
-    #endif
 
     func presentQuranContent(_ viewController: ContentViewController) {
         contentViewController = viewController
@@ -390,12 +388,9 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         title = pages.map { $0.startSura.localizedName(withPrefix: true) }.joined(separator: l("list.separator.comma"))
         rail.updateTitle()
         updateTitle(pages)
-        #if QURAN_SYNC
         dismissReadingBookmarkPopover(ifNotShowing: pages)
-        #endif
     }
 
-    #if QURAN_SYNC
     func updateReadingBookmark(_ button: ReaderReadingBookmarkButton) {
         let tap: @MainActor () -> Void = { [weak self] in
             self?.interactor.onReadingBookmarkButtonTapped()
@@ -410,11 +405,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             animated: false
         )
     }
-    #else
-    func updateBookmark(_ isBookmarked: Bool) {
-        updateRightBarItems(animated: false, isBookmarked: isBookmarked)
-    }
-    #endif
 
     // MARK: Private
 
@@ -445,7 +435,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         return button
     }()
 
-    #if QURAN_SYNC
     /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
     lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
         self?.interactor.onReadingBookmarkButtonTapped()
@@ -453,18 +442,13 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
     var lastReadingBookmarkPopover = ReaderReadingBookmarkPopover()
-    #endif
 
     /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
     lazy var rail: ReaderRail = .init(
         viewController: self,
         onMore: { [weak self] in self?.interactor.onMoreBarButtonTapped() },
         onBookmark: { [weak self] in
-            #if QURAN_SYNC
             self?.interactor.onReadingBookmarkButtonTapped()
-            #else
-            self?.onBookmarkButtonTapped()
-            #endif
         },
         onModeChange: { [weak self] isActive in
             self?.quranView?.showsControlsInSystemBars = isActive
@@ -598,24 +582,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
             titleView?.accessibilityLabel = [suraReference.accessibilityText, pageDescription].joined(separator: l("list.separator"))
         }
     }
-
-    #if !QURAN_SYNC
-    private func updateRightBarItems(animated: Bool, isBookmarked: Bool) {
-        let bookmark = UIBarButtonItem(image: nil, style: .plain, target: self, action: #selector(onBookmarkButtonTapped))
-        bookmark.configurePageBookmark(isBookmarked: isBookmarked, defaultTintColor: nil)
-        quranView?.navigationItem.setRightBarButtonItems([moreNavigationButton, bookmark], animated: animated)
-        rail.updatePageBookmark(isBookmarked: isBookmarked)
-    }
-    #endif
-
-    #if !QURAN_SYNC
-    @objc
-    private func onBookmarkButtonTapped() {
-        Task {
-            await interactor.toogleBookmark()
-        }
-    }
-    #endif
 
     @objc
     private func onMoreBarButtonTapped(_ barButton: UIBarButtonItem) {

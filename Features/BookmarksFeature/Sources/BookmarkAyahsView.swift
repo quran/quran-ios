@@ -1,9 +1,7 @@
-#if QURAN_SYNC
 //
 //  BookmarkAyahsView.swift
 //
 
-import AnnotationsService
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -109,4 +107,3 @@ private struct BookmarkAyahsContent: View {
         }
     }
 }
-#endif

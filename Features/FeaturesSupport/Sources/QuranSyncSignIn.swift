@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  QuranSyncSignIn.swift
 //
@@ -50,4 +49,3 @@ public enum QuranSyncSignIn {
         return state
     }
 }
-#endif

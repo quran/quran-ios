@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReadingBookmarkRow+Target.swift
 //
@@ -19,4 +18,3 @@ public extension AyahMenuUI.ReadingBookmarkRow {
         self.init(slot: bookmark.slot, title: action.shortTitle, name: bookmark.name, location: location, showsNewBadge: showsNewBadge)
     }
 }
-#endif

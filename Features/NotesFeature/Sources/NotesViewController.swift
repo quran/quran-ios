@@ -62,11 +62,7 @@ final class NotesViewController: UIHostingController<NotesView>, UISearchBarDele
     }
 
     func editNote(_ note: Note) {
-        #if QURAN_SYNC
         let viewController = noteEditorBuilder.build(withListener: self, mode: .edit(note))
-        #else
-        let viewController = noteEditorBuilder.build(withListener: self, note: note)
-        #endif
         present(viewController, animated: true)
     }
 
@@ -91,9 +87,6 @@ final class NotesViewController: UIHostingController<NotesView>, UISearchBarDele
 
     private func initialize() {
         title = l("tab.notes")
-        #if !QURAN_SYNC
-        addCloudSyncInfo()
-        #endif
 
         let shareButton = NavigationBarButton.share(accessibilityLabel: l("ayah.menu.share")) { [weak self] in
             self?.shareAllNotes()

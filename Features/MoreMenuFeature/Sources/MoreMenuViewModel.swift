@@ -38,9 +38,7 @@ final class MoreMenuViewModel: ObservableObject {
         showLinePageSidelines = preferences.showLinePageSidelines
         showArabicText = preferences.showArabicInTranslation
         showFootnotes = preferences.showFootnotesInTranslation
-        #if QURAN_SYNC
         indicatorVisibility = preferences.ayahIndicatorVisibility
-        #endif
         appearanceMode = themeService.appearanceMode
 
         $mode
@@ -131,7 +129,6 @@ final class MoreMenuViewModel: ObservableObject {
             }
             .store(in: &cancellables)
 
-        #if QURAN_SYNC
         $indicatorVisibility
             .dropFirst()
             .sink { [weak self] newValue in
@@ -139,7 +136,6 @@ final class MoreMenuViewModel: ObservableObject {
                 self?.preferences.ayahIndicatorVisibility = newValue
             }
             .store(in: &cancellables)
-        #endif
 
         $appearanceMode
             .dropFirst()
@@ -177,9 +173,7 @@ final class MoreMenuViewModel: ObservableObject {
     @Published var showLinePageSidelines: Bool
     @Published var showArabicText: Bool
     @Published var showFootnotes: Bool
-    #if QURAN_SYNC
     @Published var indicatorVisibility: AyahIndicatorVisibility
-    #endif
 
     @Published var appearanceMode: AppearanceMode
 

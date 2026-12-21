@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HeldItemEditor.swift
 //
@@ -133,4 +132,3 @@ final class HeldItemEditor: ObservableObject, NoteEditorListener {
         }
     }
 }
-#endif

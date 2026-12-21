@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import XCTest
 @testable import QuranViewFeature
@@ -30,4 +29,3 @@ final class ReaderBarReadingBookmarkAnalyticsTests: XCTestCase {
         ])
     }
 }
-#endif

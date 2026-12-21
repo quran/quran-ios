@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncSignInNudgePreferences.swift
 //
@@ -49,4 +48,3 @@ public final class SyncSignInNudgePreferences {
         defaultValue: false
     )
 }
-#endif

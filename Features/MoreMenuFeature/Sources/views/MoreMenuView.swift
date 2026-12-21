@@ -5,7 +5,6 @@
 //  Created by Afifi, Mohamed on 9/5/21.
 //
 
-import Localization
 import NoorUI
 import QuranText
 import SwiftUI
@@ -55,9 +54,7 @@ private struct MoreMenuRootView: View {
         case translations
         case wordPointer
         case linePageDisplay
-        #if QURAN_SYNC
         case ayahIndicators
-        #endif
         case orientation
         case twoPages
         case verticalScrolling
@@ -125,10 +122,8 @@ private struct MoreMenuRootView: View {
                 showSidelines: $store.showLinePageSidelines
             )
 
-        #if QURAN_SYNC
         case .ayahIndicators:
             MoreMenuAyahIndicators(visibility: $store.indicatorVisibility)
-        #endif
 
         case .orientation:
             MoreMenuDeviceRotation()
@@ -153,9 +148,7 @@ private struct MoreMenuRootView: View {
         case .translations: showsTranslationsSelection || showsArabicText || showsFootnotes
         case .wordPointer: isVisible(state.wordPointer, customCondition: store.mode == .arabic)
         case .linePageDisplay: isVisible(state.linePageDisplay, customCondition: store.mode == .arabic)
-        #if QURAN_SYNC
         case .ayahIndicators: isVisible(state.ayahIndicators)
-        #endif
         case .orientation: isVisible(state.orientation, customCondition: store.mode == .arabic)
         case .twoPages: isVisible(state.twoPages)
         case .verticalScrolling: isVisible(state.verticalScrolling)

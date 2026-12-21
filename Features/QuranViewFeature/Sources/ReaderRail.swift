@@ -41,11 +41,7 @@ final class ReaderRail {
         self.onModeChange = onModeChange
         self.onPopoverDismiss = onPopoverDismiss
         moreItem = NavigationBarButton.secondary(image: .more, accessibilityLabel: l("button.more"), action: onMore)
-        #if QURAN_SYNC
         bookmarkItem = .readingBookmark(tap: onBookmark)
-        #else
-        bookmarkItem = NavigationBarButton.secondary(image: .bookmarkOutline, accessibilityLabel: l("bookmarks.page.add"), action: onBookmark)
-        #endif
         if #available(iOS 27.1, *) {
             for item in [moreItem, bookmarkItem] {
                 item.axisBehavior = .verticalPreferred
@@ -153,7 +149,6 @@ final class ReaderRail {
         viewController.navigationItem.title = isActive ? nil : viewController.title
     }
 
-    #if QURAN_SYNC
     func updateReadingBookmark(
         _ button: ReaderReadingBookmarkButton,
         tap: @escaping @MainActor () -> Void,
@@ -161,11 +156,6 @@ final class ReaderRail {
     ) {
         bookmarkItem.configureReadingBookmark(button, tap: tap, showAll: showAll)
     }
-    #else
-    func updatePageBookmark(isBookmarked: Bool) {
-        bookmarkItem.configurePageBookmark(isBookmarked: isBookmarked, defaultTintColor: .label)
-    }
-    #endif
 
     /// Presents a popover from the rail's control while it's active, otherwise from `ownBarItem`.
     ///
@@ -203,12 +193,10 @@ final class ReaderRail {
         )
     }
 
-    #if QURAN_SYNC
     /// The rail's reading bookmark ribbon, which takes taps while its popover shows.
     var bookmarkView: UIView? {
         bookmarkItem.customView
     }
-    #endif
 
     /// Folding, unfolding and rotating move the rail, so its popover would point at nothing.
     func viewWillTransition() {

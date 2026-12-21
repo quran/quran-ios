@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountSyncView.swift
 //
@@ -211,4 +210,3 @@ private struct AccountSyncViewUI: View {
         signOut: {}
     )
 }
-#endif

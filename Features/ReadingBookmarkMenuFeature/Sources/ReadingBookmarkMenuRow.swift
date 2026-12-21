@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import FeaturesSupport
 import Localization
 import NoorUI
@@ -225,5 +224,3 @@ struct ReadingBookmarkMenuRow: View {
         select: {}
     )
 }
-
-#endif

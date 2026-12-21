@@ -7,10 +7,8 @@
 
 import Analytics
 import AnalyticsFake
-#if QURAN_SYNC
 import AuthenticationClientFake
 import MobileCore
-#endif
 import QueuePlayer
 import QuranAudio
 import QuranAudioKit
@@ -37,9 +35,7 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
     var time: SystemTimeFake!
     var notificationCenter: NotificationCenter!
     var sut: AnalyticsSettingsReporter!
-    #if QURAN_SYNC
     var authenticationClient: AuthenticationClientFake!
-    #endif
 
     var changeEvents: [[String: AnalyticsValue]] {
         analytics.parameterizedEvents(named: "setting_changed")
@@ -57,18 +53,14 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         time.now = try XCTUnwrap(Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 17, hour: 9)))
         notificationCenter = NotificationCenter()
         iconAccess = AlternateIconAccessFake(alternateIconName: "AppIcon-Blue")
-        #if QURAN_SYNC
         authenticationClient = AuthenticationClientFake()
         authenticationClient.authenticationStateValue = .authenticated
-        #endif
         AnalyticsSettingsPreferences.shared.lastSnapshotDate = nil
         setKnownPreferences()
     }
 
     override func tearDown() async throws {
-        #if QURAN_SYNC
         sut?.userIDObservation?.cancel()
-        #endif
         sut = nil
         saved.restore()
         AppIconAccent.setCurrent(nil)
@@ -130,7 +122,6 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         XCTAssertEqual(snapshotEvents, expectedSnapshot + expectedSnapshot)
     }
 
-    #if QURAN_SYNC
     func test_sessionEndedOutsideTheClient_isInTheNextSnapshot() async throws {
         await start()
 
@@ -152,7 +143,6 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         let app = snapshotEvents.first { $0.name == "settings_app" }
         XCTAssertEqual(app?.parameters["sync_signed_in"], .string("yes"))
     }
-    #endif
 
     // MARK: Changes
 
@@ -187,7 +177,6 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         XCTAssertEqual(changeEvents, [])
     }
 
-    #if QURAN_SYNC
     func test_signingInAndOut_isNotLogged() async throws {
         authenticationClient.authenticationStateValue = .notAuthenticated
         authenticationClient.authenticationStateAfterLogin = .authenticated
@@ -200,7 +189,6 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
 
         XCTAssertEqual(changeEvents, [])
     }
-    #endif
 
     // MARK: Legacy user properties
 
@@ -220,15 +208,12 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
     }
 
     func start() async {
-        #if QURAN_SYNC
         sut?.userIDObservation?.cancel()
-        #endif
         sut = makeSUT()
         sut.start()
         await settle()
     }
 
-    #if QURAN_SYNC
     /// Starts while MobileSync reads the stored session, reporting signed out meanwhile. It can't settle, since
     /// the sign-in lookup waits for the session, so it waits for the reciter lookup instead.
     func startWhileReadingTheStoredSession() async {
@@ -238,16 +223,13 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         sut.start()
         await sut.reciterUpdate?.value
     }
-    #endif
 
     func settle() async {
         await withCheckedContinuation { continuation in
             DispatchQueue.main.async { continuation.resume() }
         }
         await sut.reciterUpdate?.value
-        #if QURAN_SYNC
         await sut.syncSignedInUpdate?.value
-        #endif
         await sut.snapshotUpdate?.value
     }
 
@@ -326,13 +308,9 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
             "app_icon": "blue",
             "app_language": "en",
         ]
-        #if QURAN_SYNC
         reading["ayah_indicators"] = "all"
         app["build_flavor"] = "sync"
         app["sync_signed_in"] = "yes"
-        #else
-        app["build_flavor"] = "standard"
-        #endif
         return [("settings_audio", audio), ("settings_reading", reading), ("settings_app", app)].map { name, values in
             .init(name: name, parameters: values.mapValues(AnalyticsValue.string))
         }
@@ -361,9 +339,7 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
         content.showArabicInTranslation = true
         content.showFootnotesInTranslation = true
         content.dimsOtherAyahs = true
-        #if QURAN_SYNC
         content.ayahIndicatorVisibility = .all
-        #endif
         SelectedTranslationsPreferences.shared.selectedTranslationIds = [1, 2]
         FontSizePreferences.shared.arabicFontSize = .xLarge
         FontSizePreferences.shared.translationFontSize = .small
@@ -384,7 +360,6 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
             .init(id: "all", title: "All", previewSize: .large, options: [primaryIcon, blueIcon]),
         ])
         appIconService = AppIconService(catalog: catalog, iconAccess: iconAccess, bundle: SystemBundleFake())
-        #if QURAN_SYNC
         return AnalyticsSettingsReporter(
             analytics: analytics,
             appIconService: appIconService,
@@ -394,15 +369,5 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
             authenticationClient: authenticationClient,
             notificationCenter: notificationCenter
         )
-        #else
-        return AnalyticsSettingsReporter(
-            analytics: analytics,
-            appIconService: appIconService,
-            reciterRetriever: makeReciterRetriever(),
-            appLanguage: "en",
-            time: time,
-            notificationCenter: notificationCenter
-        )
-        #endif
     }
 }

@@ -23,6 +23,23 @@ export function resolvePreviewFile(description, input, root) {
   return realpathSync(matches[0]);
 }
 
+// Only brings the device window forward; the launcher boots the device itself.
+// Xcode 27 replaced Simulator.app with DeviceHub.app.
+export function showDevice(udid, run = execFileSync) {
+  const attempts = [
+    ['-a', 'Simulator', '--args', '-CurrentDeviceUDID', udid],
+    ['-b', 'com.apple.dt.Devices'],
+  ];
+  for (const args of attempts) {
+    try {
+      run('open', args, { stdio: 'ignore' });
+      return args;
+    } catch {}
+  }
+  console.warn('Could not open Simulator or DeviceHub; the preview still renders on the device.');
+  return null;
+}
+
 export function findTarget(description, file, root) {
   const matches = description.targets.filter(target =>
     target.type === 'library' && (target.sources ?? []).some(source =>
@@ -120,7 +137,7 @@ export async function main() {
   try {
     console.log(`Previewing ${fileID} on ${device.name} (iOS ${device.version}).`);
     console.log('All #Preview variants in this file are included. Keep this terminal open; Ctrl-C stops watching.');
-    execFileSync('open', ['-a', 'Simulator', '--args', '-CurrentDeviceUDID', device.udid]);
+    showDevice(device.udid);
     // The filter also gives each file its own upstream build cache. File selection
     // happens above; this match-all suffix lets every variant through name filtering.
     const child = spawn(process.execPath, [join(scratch, launcherName), join(packageRoot, 'Package.swift'),

@@ -291,7 +291,7 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
             "dim_other_ayahs": "on",
             "reciter": "afasy_gapless",
         ]
-        var reading: [String: String] = [
+        let reading: [String: String] = [
             "mushaf": "tajweed",
             "quran_mode": "translation",
             "translations_count": "2",
@@ -303,14 +303,13 @@ final class AnalyticsSettingsReporterTests: XCTestCase {
             "two_pages": "off",
             "arabic_in_trans": "on",
             "footnotes": "on",
+            "ayah_indicators": "all",
         ]
-        var app: [String: String] = [
+        let app: [String: String] = [
             "app_icon": "blue",
             "app_language": "en",
+            "sync_signed_in": "yes",
         ]
-        reading["ayah_indicators"] = "all"
-        app["build_flavor"] = "sync"
-        app["sync_signed_in"] = "yes"
         return [("settings_audio", audio), ("settings_reading", reading), ("settings_app", app)].map { name, values in
             .init(name: name, parameters: values.mapValues(AnalyticsValue.string))
         }

@@ -11,7 +11,7 @@ import Combine
 import AuthenticationClient
 import Combine
 import LegacyDataMigration
-import MobileSync
+import MobileCore
 #endif
 import AnnotationsService
 import Crashing

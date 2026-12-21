@@ -5,7 +5,7 @@ import Utilities
 import XCTest
 @testable import AppStructureFeature
 #if QURAN_SYNC
-import MobileSync
+import MobileCore
 #endif
 
 final class LaunchStoresTests: XCTestCase {

@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 
 /// The local items that held items refer to by id, to name them.
 struct HeldItemLookup: Equatable {

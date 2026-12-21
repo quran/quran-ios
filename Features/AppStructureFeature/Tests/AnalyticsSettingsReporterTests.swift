@@ -9,7 +9,7 @@ import Analytics
 import AnalyticsFake
 #if QURAN_SYNC
 import AuthenticationClientFake
-import MobileSync
+import MobileCore
 #endif
 import QueuePlayer
 import QuranAudio

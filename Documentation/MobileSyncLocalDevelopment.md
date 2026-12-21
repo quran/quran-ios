@@ -50,42 +50,40 @@ QURAN_SYNC=1 xcrun xcodebuild \
   'OTHER_SWIFT_FLAGS=$(inherited) -D QURAN_SYNC'
 ```
 
-## Build against local mobile-sync repositories
+## Build against a local mobile-core checkout
 
-To change `mobile-sync` and QuranEngine together, keep the three repositories under the same workspace:
+To change `mobile-core` and QuranEngine together, keep both repositories under the same workspace. `mobile-core` holds the Kotlin code and the Swift package, whose `Package.swift` is at its root:
 
 ```text
 Quran/
-├── mobile-sync/
-├── mobile-sync-spm/
+├── mobile-core/
 └── quran-ios/
 ```
 
 The Makefile derives the workspace from Git's common directory. This works from both the primary `quran-ios` checkout and Git worktrees, whose immediate parent does not contain the sibling repositories.
 
 ```sh
-# Build the KMP debug XCFramework, then build mobile-sync-spm against it
-make build-mobile-sync-spm
+# Build the KMP debug XCFramework, then build the MobileCore Swift package against it
+make build-mobile-core
 
-# Build or test QuranEngine against both local dependencies
+# Build or test QuranEngine against the local mobile-core
 make build-sync-local-debug
 make test-sync-local-debug
 
-# Build or launch the example app against both local dependencies
+# Build or launch the example app against the local mobile-core
 make build-example-sync-local-debug
 make run-example-sync-local-debug QURAN_OAUTH_CLIENT_ID=<client-id>
 ```
 
-`MOBILE_SYNC_SPM_PATH` selects the local `mobile-sync-spm` package, while `MOBILE_SYNC_XCFRAMEWORK_PATH` selects the local KMP binary. The Makefile provides and validates defaults for the sibling-repository layout. Override the paths when using another layout:
+`MOBILE_CORE_PATH` selects the local `mobile-core` package, while `MOBILE_CORE_XCFRAMEWORK_PATH` selects the local KMP binary. The Makefile sets both from `MOBILE_CORE_DIR`, which defaults to the sibling checkout. Override it when using another layout:
 
 ```sh
 make build-sync-local-debug \
-  MOBILE_SYNC_DIR=/path/to/mobile-sync \
-  MOBILE_SYNC_SPM_PATH=/path/to/mobile-sync-spm \
-  MOBILE_SYNC_XCFRAMEWORK_PATH=../relative/path/to/Shared.xcframework
+  MOBILE_CORE_DIR=/path/to/mobile-core \
+  MOBILE_CORE_XCFRAMEWORK_PATH=relative/path/to/Shared.xcframework
 ```
 
-`MOBILE_SYNC_XCFRAMEWORK_PATH` is relative to the `mobile-sync-spm` package root, as required by Swift Package Manager binary targets.
+`MOBILE_CORE_XCFRAMEWORK_PATH` is relative to the `mobile-core` root, as required by Swift Package Manager binary targets. Swift Package Manager names a local package after its folder, so the checkout's folder must be named `mobile-core`.
 
 ## Logs
 
@@ -119,7 +117,7 @@ When `QURAN_SYNC` is enabled:
 
 - Settings shows the Quran.com login/logout action.
 - Saving a new note or creating a collection while signed out shows a sign-in toast, at most twice and a week apart.
-- Page bookmarks are stored through `mobile-sync-spm` instead of Core Data.
+- Page bookmarks are stored through `mobile-core` instead of Core Data.
 
 When the flag is disabled:
 

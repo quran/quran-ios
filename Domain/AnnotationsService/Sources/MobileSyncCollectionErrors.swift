@@ -5,7 +5,7 @@
 //  Created by Mohamed Afifi on 2026-10-14.
 //
 
-import MobileSync
+import MobileCore
 import QuranAnnotations
 
 /// Rethrows MobileSync's collection and text length errors as their QuranAnnotations errors.

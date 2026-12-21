@@ -1,5 +1,5 @@
 #if QURAN_SYNC
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import UIKit
 import XCTest
 @testable import AppStructureFeature

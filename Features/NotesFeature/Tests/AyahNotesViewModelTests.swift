@@ -1,7 +1,7 @@
 #if QURAN_SYNC
 import AnnotationsService
 import Combine
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest

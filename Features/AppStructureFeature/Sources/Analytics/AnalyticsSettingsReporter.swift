@@ -8,7 +8,7 @@
 import Analytics
 #if QURAN_SYNC
 import AuthenticationClient
-import MobileSync
+import MobileCore
 #endif
 import Combine
 import Foundation

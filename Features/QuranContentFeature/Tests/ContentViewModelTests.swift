@@ -12,7 +12,7 @@ import XCTest
 @testable import QuranContentFeature
 @testable import QuranTranslationFeature
 #if QURAN_SYNC
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 #endif
 
 @MainActor

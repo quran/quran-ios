@@ -14,7 +14,7 @@ import Foundation
 import LastPagePersistence
 #if QURAN_SYNC
 import LegacyDataMigration
-import MobileSync
+import MobileCore
 #endif
 import NoorUI
 import NotePersistence

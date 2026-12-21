@@ -11,7 +11,7 @@ import AppMigrator
 #if QURAN_SYNC
 import AuthenticationClient
 import AuthenticationClientFake
-import MobileSync
+import MobileCore
 #endif
 import UIKit
 import XCTest

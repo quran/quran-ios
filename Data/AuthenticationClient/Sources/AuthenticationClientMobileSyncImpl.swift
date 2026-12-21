@@ -3,7 +3,7 @@
 import Combine
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import UIKit
 import Utilities
 import VLogging

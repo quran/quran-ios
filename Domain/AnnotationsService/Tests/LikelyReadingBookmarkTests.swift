@@ -1,6 +1,6 @@
 #if QURAN_SYNC
 import Foundation
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest

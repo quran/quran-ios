@@ -4,7 +4,7 @@ import AnalyticsFake
 import AuthenticationClientFake
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import SystemDependenciesFake
 #endif
 import QuranAnnotations

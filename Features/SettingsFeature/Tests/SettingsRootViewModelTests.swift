@@ -14,8 +14,8 @@ import CoreDataPersistenceTestSupport
 import FeaturesSupport
 import Foundation
 import LegacyDataPersistence
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import ReadingSelectorFeature
 import SettingsService
 import TranslationsFeature

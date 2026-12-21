@@ -4,7 +4,7 @@ import AuthenticationClient
 import AuthenticationClientFake
 import Combine
 import Localization
-import MobileSync
+import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit

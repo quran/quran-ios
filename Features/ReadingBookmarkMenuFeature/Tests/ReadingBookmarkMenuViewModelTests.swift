@@ -3,7 +3,7 @@ import AnnotationsService
 import Combine
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit

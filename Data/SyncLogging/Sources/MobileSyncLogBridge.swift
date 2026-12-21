@@ -7,7 +7,7 @@
 //
 
 import Logging
-import MobileSync
+import MobileCore
 
 /// Sends Mobile Sync's logs, including its HTTP calls, to swift-log.
 public enum MobileSyncLogBridge {

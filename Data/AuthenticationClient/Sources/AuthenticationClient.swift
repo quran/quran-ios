@@ -9,7 +9,7 @@
 
 import Combine
 import Foundation
-import MobileSync
+import MobileCore
 import UIKit
 import Utilities
 

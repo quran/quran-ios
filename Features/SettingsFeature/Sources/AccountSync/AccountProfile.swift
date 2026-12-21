@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 
 /// The signed-in user, as the account card and screen show them.
 struct AccountProfile: Equatable {

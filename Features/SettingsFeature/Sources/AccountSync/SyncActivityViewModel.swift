@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import VLogging
 
 @MainActor

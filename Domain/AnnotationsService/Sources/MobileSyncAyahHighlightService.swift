@@ -4,7 +4,7 @@
 //
 
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities

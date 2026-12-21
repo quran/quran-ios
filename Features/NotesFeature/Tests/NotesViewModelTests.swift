@@ -3,8 +3,8 @@ import AnnotationsService
 import AuthenticationClient
 import AuthenticationClientFake
 import Combine
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import QuranLocalization

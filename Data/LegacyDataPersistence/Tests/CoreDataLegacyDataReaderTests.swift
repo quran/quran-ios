@@ -11,7 +11,7 @@ import CoreDataModel
 import CoreDataPersistence
 import CoreDataPersistenceTestSupport
 import LegacyDataPersistence
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import XCTest
 

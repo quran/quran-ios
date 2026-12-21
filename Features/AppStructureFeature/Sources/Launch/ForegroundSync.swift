@@ -7,7 +7,7 @@
 
 #if QURAN_SYNC
 import Combine
-import MobileSync
+import MobileCore
 import UIKit
 import VLogging
 

@@ -381,13 +381,6 @@
     {
       "target" : {
         "containerPath" : "container:",
-        "identifier" : "SyncedPageBookmarkPersistenceTests",
-        "name" : "SyncedPageBookmarkPersistenceTests"
-      }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:",
         "identifier" : "SyncLoggingTests",
         "name" : "SyncLoggingTests"
       }

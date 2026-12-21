@@ -18,7 +18,6 @@ import LegacyDataMigration
 import LegacyDataPersistence
 import MobileCore
 import NoorUI
-import PageBookmarkPersistence
 import ReadingService
 import UIKit
 

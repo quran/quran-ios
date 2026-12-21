@@ -224,20 +224,6 @@ private func dataTargets() -> [[Target]] {
             mobileCore,
         ]),
 
-        // MARK: - Page Bookmarks
-
-        target(type, name: "PageBookmarkPersistence", hasTests: false, dependencies: [
-            "CoreDataModel",
-            "CoreDataPersistence",
-        ]),
-
-        target(type, name: "SyncedPageBookmarkPersistence", dependencies: [
-            "SQLitePersistence",
-            .product(name: "GRDB", package: "GRDB.swift"),
-        ], testDependencies: [
-            "AsyncUtilitiesForTesting",
-        ]),
-
         // MARK: - Core Data
 
         target(type, name: "LastPagePersistence", dependencies: [
@@ -1073,8 +1059,7 @@ private func featuresTargets() -> [[Target]] {
             "WhatsNewFeature",
             "AudioUpdater",
             "AppMigrationFeature",
-            // Not imported here: the apps import PageBookmarkPersistence and SyncLogging through this target, their only product.
-            "PageBookmarkPersistence",
+            // Not imported here: the apps import SyncLogging through this target, their only product.
             "SyncLogging",
             "Utilities",
             mobileCore,

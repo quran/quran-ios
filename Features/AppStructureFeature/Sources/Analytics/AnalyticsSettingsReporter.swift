@@ -90,7 +90,6 @@ final class AnalyticsSettingsReporter {
     // MARK: App
 
     private func reportApp() {
-        set("sync", for: .buildFlavor)
         set(appLanguage.map(AnalyticsSettingValue.limited), for: .appLanguage)
 
         appIconService.currentOptionPublisher

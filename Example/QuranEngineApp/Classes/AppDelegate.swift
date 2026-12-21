@@ -9,9 +9,7 @@ import AppStructureFeature
 import Logging
 import NoorFont
 import NoorUI
-#if QURAN_SYNC
 import SyncLogging
-#endif
 import UIKit
 
 @main
@@ -27,9 +25,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             handler.logLevel = .debug
             return handler
         }
-        #if QURAN_SYNC
         MobileSyncLogBridge.install(level: .debug, fullDetail: true)
-        #endif
 
         Task {
             // Eagerly load download manager to handle any background downloads.

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LikelyReadingBookmark.swift
 //
@@ -52,4 +51,3 @@ public final class LikelyReadingBookmark: ObservableObject {
         return chosenSlot ?? PlacedReadingBookmark.sortedByDate(bookmarks).first?.slot ?? .teal
     }
 }
-#endif

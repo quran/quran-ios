@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncLogBridge.swift
 //
@@ -71,4 +70,3 @@ struct MobileSyncSwiftLogSink: MobileSyncLogSink {
 
     private let logger: Logger
 }
-#endif

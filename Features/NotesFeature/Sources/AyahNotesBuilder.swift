@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahNotesBuilder.swift
 //
@@ -52,4 +51,3 @@ public struct AyahNotesBuilder {
 private final class AyahNotesViewControllerReference {
     weak var value: AyahNotesViewController?
 }
-#endif

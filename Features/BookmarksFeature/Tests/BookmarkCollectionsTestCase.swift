@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClient
 import AuthenticationClientFake
@@ -120,4 +119,3 @@ class BookmarkCollectionsTestCase: XCTestCase {
 }
 
 private struct CollectionNotFound: Error {}
-#endif

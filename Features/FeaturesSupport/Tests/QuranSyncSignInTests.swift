@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Analytics
 import AnalyticsFake
 import AuthenticationClient
@@ -125,4 +124,3 @@ final class QuranSyncSignInTests: XCTestCase {
         return parameters
     }
 }
-#endif

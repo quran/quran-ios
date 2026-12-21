@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataImportCoordinatorTests.swift
 //
@@ -256,4 +255,3 @@ private extension NSManagedObjectContext {
         }
     }
 }
-#endif

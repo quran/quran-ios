@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkCollectionsViewController.swift
 //
@@ -46,4 +45,3 @@ final class BookmarkCollectionsViewController: UIHostingController<BookmarkColle
         )
     }
 }
-#endif

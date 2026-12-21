@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import MobileCore
 import MobileCoreTestSupport
 import QuranAnnotations
@@ -198,4 +197,3 @@ final class AyahSetSortTests: XCTestCase {
 private enum AyahSetSortTestError: Error {
     case expectedDatabaseStateNotObserved
 }
-#endif

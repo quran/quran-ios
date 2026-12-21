@@ -51,12 +51,8 @@ final class DiagnosticsViewModel: ObservableObject {
         let state = isDebugLoggingAlwaysEnabled
             ? l("diagnostics.enable_debug_logs.always_on")
             : l("diagnostics.enable_debug_logs.details")
-        #if QURAN_SYNC
         // Debug logging records sync payloads, so say what a shared log holds.
         return "\(state)\n\(l("diagnostics.enable_debug_logs.contents"))"
-        #else
-        return state
-        #endif
     }
 
     var enableDebugLogging: Bool {

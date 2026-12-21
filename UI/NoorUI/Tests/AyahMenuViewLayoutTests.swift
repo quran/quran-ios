@@ -72,7 +72,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         XCTAssertEqual(NoteCircles.rows(of: items, perRow: 0).count, items.count)
     }
 
-    #if QURAN_SYNC
     /// At accessibility sizes, a location like "at Al-Baqarah 2:255" was wider than the button's text, so the button
     /// widened the menu past the popover.
     func test_readingBookmarkButton_fitsThePopoverWidthAtAccessibilityTextSizes() {
@@ -90,7 +89,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             }
         }
     }
-    #endif
 
     // MARK: Tiles
 
@@ -182,27 +180,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         XCTAssertLessThanOrEqual(english.width, tilesWidth)
     }
 
-    #if !QURAN_SYNC
-    /// At Accessibility XL the five highlight colors needed about 446 points in one row, wider than the screen.
-    func test_highlightColors_fitThePopoverWidthAtLargerTextSizes() {
-        guard #available(iOS 17.0, *) else { return }
-        for size in [DynamicTypeSize.xxxLarge, .accessibility3, .accessibility5] {
-            XCTAssertLessThanOrEqual(highlightColorsSize(at: size, width: popoverWidth).width, popoverWidth, "at \(size)")
-        }
-    }
-
-    /// The colors replace a menu that can be narrower than them, so at the default text size they keep one row
-    /// and the popover widens to fit them.
-    func test_highlightColors_stayOnOneRowAtTheDefaultTextSize() {
-        guard #available(iOS 17.0, *) else { return }
-        let oneRow = highlightColorsSize(at: .large, width: .greatestFiniteMagnitude)
-        let inNarrowerMenu = highlightColorsSize(at: .large, width: oneRow.width - 40)
-
-        XCTAssertEqual(inNarrowerMenu.width, oneRow.width, accuracy: 0.5)
-        XCTAssertEqual(inNarrowerMenu.height, oneRow.height, accuracy: 0.5)
-    }
-    #endif
-
     // MARK: Private
 
     private let popoverWidth = 320.0
@@ -260,24 +237,10 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         return (asked, menu.preferredContentSize)
     }
 
-    #if !QURAN_SYNC
-    @available(iOS 17.0, *)
-    private func highlightColorsSize(at size: DynamicTypeSize, width: CGFloat) -> CGSize {
-        UIHostingController(
-            rootView: NoteCircles(selectedColor: .green, tapped: { _ in })
-                .padding()
-                .environment(\.locale, Locale(identifier: "en-CA"))
-                .typesettingLanguage(Locale.Language(identifier: "en"))
-                .dynamicTypeSize(size)
-        )
-        .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
-    }
-    #endif
-
     @available(iOS 17.0, *)
     private func menuRowSize(at size: DynamicTypeSize, width: CGFloat, padded: Bool = true, ideal: Bool = false) -> CGSize {
         UIHostingController(
-            rootView: NoteCircles(selectedColor: .green, style: .menuRow, tapped: { _ in }, remove: {})
+            rootView: NoteCircles(selectedColor: .green, tapped: { _ in }, remove: {})
                 .fixedSize(horizontal: ideal, vertical: false)
                 .padding(.horizontal, padded ? 12 : 0)
                 .environment(\.locale, Locale(identifier: "en-CA"))
@@ -306,7 +269,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
         .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
     }
 
-    #if QURAN_SYNC
     private let readingBookmarkRow = AyahMenuUI.ReadingBookmarkRow(
         slot: .teal,
         title: "Set here",
@@ -323,10 +285,8 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             width: popoverWidth
         )
     }
-    #endif
 
     private func dataObject(isTranslationView: Bool = false) -> AyahMenuUI.DataObject {
-        #if QURAN_SYNC
         let actions = AyahMenuUI.Actions(
             play: {},
             repeatVerses: {},
@@ -334,7 +294,6 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             removeHighlight: {},
             bookmark: {},
             addNote: {},
-            deleteNote: {},
             showTranslation: {},
             share: {},
             toggleReadingBookmark: {},
@@ -352,24 +311,5 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             isTranslationView: isTranslationView,
             readingBookmarkState: .available(readingBookmarkRow)
         )
-        #else
-        let actions = AyahMenuUI.Actions(
-            play: {},
-            repeatVerses: {},
-            highlight: { _ in },
-            addNote: {},
-            deleteNote: {},
-            showTranslation: {},
-            share: {}
-        )
-        return AyahMenuUI.DataObject(
-            highlightingColor: .green,
-            state: .highlighted,
-            playSubtitle: "to the end of Juz'",
-            repeatSubtitle: "selected verse",
-            actions: actions,
-            isTranslationView: isTranslationView
-        )
-        #endif
     }
 }

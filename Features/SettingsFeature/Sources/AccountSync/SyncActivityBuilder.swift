@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivityBuilder.swift
 //
@@ -42,4 +41,3 @@ struct SyncActivityBuilder {
         )
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AppDependenciesFake
 import Combine
@@ -68,5 +67,3 @@ final class SyncActivityViewModelTests: XCTestCase {
         )
     }
 }
-
-#endif

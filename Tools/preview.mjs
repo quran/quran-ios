@@ -81,9 +81,7 @@ export function fileSelectionTemplate(template, fileID) {
 }
 
 function runJSON(command, args) {
-  return JSON.parse(execFileSync(command, args, {
-    encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, env: { ...process.env, QURAN_SYNC: '' },
-  }));
+  return JSON.parse(execFileSync(command, args, { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }));
 }
 
 export function prepareLauncher(launcher, fileID) {
@@ -127,9 +125,7 @@ export async function main() {
     // happens above; this match-all suffix lets every variant through name filtering.
     const child = spawn(process.execPath, [join(scratch, launcherName), join(packageRoot, 'Package.swift'),
       '--package-target', target.name, '--device', device.udid,
-      '--preview-filter', `(?:${Buffer.from(fileID).toString('hex')})|.*`], {
-      stdio: 'inherit', env: { ...process.env, QURAN_SYNC: '' },
-    });
+      '--preview-filter', `(?:${Buffer.from(fileID).toString('hex')})|.*`], { stdio: 'inherit' });
     const interrupt = () => child.kill('SIGINT');
     const terminate = () => child.kill('SIGTERM');
     process.on('SIGINT', interrupt);

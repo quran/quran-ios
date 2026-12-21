@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -121,4 +120,3 @@ private struct ReadingBookmarkBarButtonContent: View {
     ReadingBookmarkBarButtonContent(state: .loading, toggle: {}, showAll: {})
         .frame(width: 320)
 }
-#endif

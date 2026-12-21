@@ -8,13 +8,11 @@
 import Analytics
 import AppIconFeature
 import AudioDownloadsFeature
+import AuthenticationClient
 import Combine
 import FeaturesSupport
-#if QURAN_SYNC
-import AuthenticationClient
 import LegacyDataMigration
 import MobileCore
-#endif
 import NoorUI
 import ReadingSelectorFeature
 import SafariServices
@@ -28,7 +26,6 @@ import VLogging
 final class SettingsRootViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         analytics: AnalyticsLibrary,
         reviewService: ReviewService,
@@ -65,36 +62,6 @@ final class SettingsRootViewModel: ObservableObject {
         themeService.appearanceModePublisher.assign(to: &$appearanceMode)
         appIconService.currentOptionPublisher.assign(to: &$appIconOption)
     }
-    #else
-    init(
-        analytics: AnalyticsLibrary,
-        reviewService: ReviewService,
-        audioPlaybackBuilder: AudioPlaybackBuilder,
-        audioDownloadsBuilder: AudioDownloadsBuilder,
-        translationsListBuilder: TranslationsListBuilder,
-        readingSelectorBuilder: ReadingSelectorBuilder,
-        diagnosticsBuilder: DiagnosticsBuilder,
-        appIconService: AppIconService,
-        appIconBuilder: AppIconBuilder,
-        navigationController: UINavigationController
-    ) {
-        appearanceMode = themeService.appearanceMode
-        isAppIconAvailable = appIconService.isAvailable
-        appIconOption = appIconService.currentOption
-        self.analytics = analytics
-        self.reviewService = reviewService
-        self.audioPlaybackBuilder = audioPlaybackBuilder
-        self.audioDownloadsBuilder = audioDownloadsBuilder
-        self.translationsListBuilder = translationsListBuilder
-        self.readingSelectorBuilder = readingSelectorBuilder
-        self.diagnosticsBuilder = diagnosticsBuilder
-        self.appIconBuilder = appIconBuilder
-        self.navigationController = navigationController
-
-        themeService.appearanceModePublisher.assign(to: &$appearanceMode)
-        appIconService.currentOptionPublisher.assign(to: &$appIconOption)
-    }
-    #endif
 
     // MARK: Internal
 
@@ -116,10 +83,8 @@ final class SettingsRootViewModel: ObservableObject {
     weak var navigationController: UINavigationController?
 
     @Published var error: Error? = nil
-    #if QURAN_SYNC
     @Published var accountState: QuranComAccountState = .unknown
     @Published private(set) var syncActivity = SyncActivity()
-    #endif
 
     @Published var appearanceMode: AppearanceMode {
         didSet {
@@ -197,7 +162,6 @@ final class SettingsRootViewModel: ObservableObject {
         presentWebPage(URL(validURL: "https://quran.com/privacy"))
     }
 
-    #if QURAN_SYNC
     var loggedInUser: MobileSyncUser? {
         if case .signedIn(let user) = accountState {
             user
@@ -219,7 +183,6 @@ final class SettingsRootViewModel: ObservableObject {
         )
         navigationController?.pushViewController(viewController, animated: true)
     }
-    #endif
 
     func navigateToDiagnotics() {
         logger.info("Settings: navigateToDiagnotics")
@@ -227,7 +190,6 @@ final class SettingsRootViewModel: ObservableObject {
         navigationController?.pushViewController(viewController, animated: true)
     }
 
-    #if QURAN_SYNC
     /// Keeps the account card on the signed-in user until the task is cancelled, such as after signing in or
     /// when a background token refresh updates the profile, and restores the session alongside.
     ///
@@ -296,11 +258,9 @@ final class SettingsRootViewModel: ObservableObject {
             throw error
         }
     }
-    #endif
 
     // MARK: Private
 
-    #if QURAN_SYNC
     private let accountSyncBuilder: AccountSyncBuilder
     private let quranDataService: MobileSyncDataService
     private var authenticationClient: any AuthenticationClient
@@ -349,7 +309,6 @@ final class SettingsRootViewModel: ObservableObject {
             accountState = .signedIn(nil)
         }
     }
-    #endif
 
     private func presentWebPage(_ url: URL) {
         let viewController = SFSafariViewController(url: url)
@@ -357,7 +316,6 @@ final class SettingsRootViewModel: ObservableObject {
     }
 }
 
-#if QURAN_SYNC
 /// What the Quran.com account card shows.
 enum QuranComAccountState: Equatable {
     /// Not known yet: MobileSync hasn't read the stored session.
@@ -366,4 +324,3 @@ enum QuranComAccountState: Equatable {
     /// The user is nil for a signed-in session whose profile isn't known yet.
     case signedIn(MobileSyncUser?)
 }
-#endif

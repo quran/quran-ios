@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Menambah penanda buku...";
 "bookmarks.no-data.text" = "Ketika anda membaca Al-Quran, tekan butang penanda buku untuk menandakan halaman semasa.";
 "bookmarks.delete-all" = "Padam semua";
-"bookmarks.delete-all.confirmation" = "Adakah anda pasti mahu memadam semua penanda halaman?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Tanda halaman ini";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Alih keluar penanda halaman";
 "bookmarks.collections" = "Koleksi";
 "bookmarks.collections.add" = "Tambah koleksi";
 "bookmarks.highlights" = "Sorotan";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Simpan ayat dalam Kegemaran atau koleksi anda sendiri, seperti Doa atau Ulangan Hafazan.";
 "notes.sync.no-data.title" = "Belum ada nota";
 "notes.sync.no-data.text" = "Tekan dan tahan pada Ayah semasa membaca, kemudian tekan “Tambah nota” untuk menulis nota pertama anda.";
-"notes.no-data.title" = "Menambah penekanan Ayah...";
-"notes.no-data.text" = "Tekan dan tahan pada Ayah. Anda boleh meluaskan pilihan untuk merangkumi beberapa Ayat, kemudian tekan butang penanda buku.";
 "notes.new" = "Nota baharu";
-"notes.delete.alert.title" = "Padamkan penonjolan";
-"notes.delete.alert.body" = "Nota yang berkaitan juga akan dipadamkan.";
 "notes.delete-note.alert.title" = "Padam nota";
 "notes.delete-note.alert.body" = "Nota ini akan dipadamkan.";
 "notes.editor.edited" = "Disunting %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Buang";
 "notes.editor.discard.keep-editing" = "Teruskan mengedit";
 "notes.editor.note-divider" = "NOTA ANDA";
-"notes.icloud.alert.title" = "Penyegerakan iCloud";
-"notes.icloud.alert.body" = "Aplikasi ini menggunakan iCloud untuk menyelaraskan penanda buku & nota di seluruh peranti anda. Anda boleh mematikannya dari tetapan iCloud peranti anda.";
 "notes.search.placeholder.text" = "Cari nota anda";
 "notes.search.no-results.title" = "Tiada nota yang sepadan dengan \"%@\"";
 "notes.search.no-results.text" = "Cuba perkataan lain daripada nota yang anda simpan atau nama surah.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "ayat yang dipilih";
 "ayah.menu.selected-verses" = "ayat-ayat yang dipilih";
 "ayah.menu.highlight" = "Sorot";
-"ayah.menu.highlight-select-color" = "pilih warna";
 "ayah.menu.add-note" = "Tambah nota";
 "ayah.menu.edit-note" = "Edit nota";
 "ayah.menu.notes-count" = "Nota (%d)";
-"ayah.menu.delete-note" = "Padam nota";
 "ayah.menu.delete-highlight" = "Padam sorotan";
 "ayah.menu.reading-bookmark.title" = "Penanda bacaan";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Pilih satu ayat sahaja";

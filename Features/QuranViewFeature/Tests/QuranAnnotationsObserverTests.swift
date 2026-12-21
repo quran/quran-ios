@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import MobileCoreTestSupport
@@ -307,4 +306,3 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: number)!
     }
 }
-#endif

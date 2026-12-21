@@ -17,7 +17,6 @@ struct NoteCard: View {
     let quranText: MultipartText?
     let noteText: MultipartText?
     let modifiedDate: String
-    let noteColor: Color?
     let editAccessibilityHint: String
     let selectAction: @MainActor @Sendable () -> Void
     let editAction: @MainActor @Sendable () -> Void
@@ -27,8 +26,6 @@ struct NoteCard: View {
     @ScaledMetric private var contentSpacing = 16.0
     @ScaledMetric private var metadataSpacing = 2.0
     @ScaledMetric private var footerSpacing = 8.0
-    @ScaledMetric private var colorIndicatorWidth = 4.0
-    @ScaledMetric private var colorIndicatorInset = 12.0
 
     var body: some View {
         VStack(spacing: 0) {
@@ -81,18 +78,6 @@ struct NoteCard: View {
         }
         .background(Color.secondarySystemGroupedBackground)
         .clipShape(RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous))
-        #if !QURAN_SYNC
-            .overlay(alignment: .leading) {
-                if let noteColor {
-                    Capsule()
-                        .fill(noteColor)
-                        .frame(width: colorIndicatorWidth)
-                        .padding(.vertical, colorIndicatorInset)
-                        .accessibilityHidden(true)
-                        .allowsHitTesting(false)
-                }
-            }
-        #endif
     }
 
     // MARK: Private
@@ -142,7 +127,6 @@ private struct NoteCardPreview: View {
             quranText: quranText,
             noteText: .text("“Where are My partners?” — the question itself is the humiliation."),
             modifiedDate: "Yesterday",
-            noteColor: .green,
             editAccessibilityHint: "Edit note",
             selectAction: {},
             editAction: {}

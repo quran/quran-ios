@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  BookmarkCollectionsViewModel.swift
 //
@@ -483,4 +482,3 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
     }
 }
-#endif

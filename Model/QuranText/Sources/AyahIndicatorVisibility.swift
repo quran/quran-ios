@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahIndicatorVisibility.swift
 //
@@ -9,5 +8,3 @@ public enum AyahIndicatorVisibility: String, CaseIterable, Sendable {
     case readingBookmark
     case none
 }
-
-#endif

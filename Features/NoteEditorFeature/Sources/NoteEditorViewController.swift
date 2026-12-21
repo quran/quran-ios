@@ -85,7 +85,6 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         let delete: @MainActor @Sendable () async -> Void = { [weak self] in await self?.delete() }
         let noteEditor = NoteEditorView(
             note: note,
-            showsColors: viewModel.showsColors,
             done: { [weak self] in self?.done() },
             delete: viewModel.canDeleteNote ? delete : nil
         )
@@ -155,7 +154,6 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
             logger.info("NoteEditor: confirm note deletion")
             confirmDeleteNote()
         } else {
-            // delete highlight
             await viewModel.forceDelete()
         }
     }
@@ -164,12 +162,7 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         let delete = {
             await self.viewModel.forceDelete()
         }
-        switch viewModel.deleteConfirmationStyle {
-        case .note:
-            confirmNoteDelete(delete: delete, cancel: { })
-        case .syncedNote:
-            confirmSyncedNoteDelete(delete: delete, cancel: { })
-        }
+        confirmSyncedNoteDelete(delete: delete, cancel: { })
     }
 
     private func showMinimumLengthAlert() {

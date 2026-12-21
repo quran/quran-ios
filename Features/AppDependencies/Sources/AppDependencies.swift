@@ -12,13 +12,9 @@ import BatchDownloader
 import CoreDataPersistence
 import Foundation
 import LastPagePersistence
-#if QURAN_SYNC
 import LegacyDataMigration
 import MobileCore
-#endif
 import NoorUI
-import NotePersistence
-import PageBookmarkPersistence
 import QuranResources
 import QuranTextKit
 import ReadingService
@@ -46,20 +42,16 @@ public protocol AppDependencies {
     /// building the app, so a device that's out of storage can recover instead of crashing.
     var coreDataStack: CoreDataStack { get }
     var lastPagePersistence: LastPagePersistence { get }
-    var notePersistence: NotePersistence { get }
-    var pageBookmarkPersistence: PageBookmarkPersistence { get }
 
     /// The Home Screen icons the app offers.
     var appIconCatalog: AppIconCatalog { get }
 
-    #if QURAN_SYNC
     var authenticationClient: any AuthenticationClient { get }
     var quranDataService: MobileSyncDataService { get }
     /// Imports the legacy Core Data store. Share one instance so scans never overlap.
     var legacyDataImportCoordinator: LegacyDataImportCoordinator { get }
     /// The reading bookmark the reader offers first. Share one instance so it outlives each reader.
     var likelyReadingBookmark: LikelyReadingBookmark { get }
-    #endif
 }
 
 extension AppDependencies {
@@ -67,24 +59,13 @@ extension AppDependencies {
 
     @MainActor
     public func lastPageService() -> any LastPageService {
-        #if QURAN_SYNC
         return MobileSyncLastPageService(quranDataService: quranDataService)
-        #else
-        return PersistenceLastPageService(persistence: lastPagePersistence)
-        #endif
     }
 
     public func textDataService() -> QuranTextDataService {
         QuranTextDataService(
             databasesURL: databasesURL,
             quranFileURL: quranUthmaniV2Database
-        )
-    }
-
-    public func noteService() -> NoteService {
-        NoteService(
-            persistence: notePersistence,
-            analytics: analytics
         )
     }
 
@@ -97,7 +78,6 @@ extension AppDependencies {
         )
     }
 
-    #if QURAN_SYNC
     public func readingBookmarkService() -> MobileSyncReadingBookmarkService {
         MobileSyncReadingBookmarkService(quranDataService: quranDataService)
     }
@@ -113,5 +93,4 @@ extension AppDependencies {
     public func ayahHighlightService() -> MobileSyncAyahHighlightService {
         MobileSyncAyahHighlightService(quranDataService: quranDataService)
     }
-    #endif
 }

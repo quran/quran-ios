@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import FeaturesSupport
 import Localization
 import QuranKit
@@ -53,4 +52,3 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
         return ReaderReadingBookmarkButton(likelySlot: .teal, bookmarks: [], target: .pages(page, [page]))
     }
 }
-#endif

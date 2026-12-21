@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 
@@ -38,4 +37,3 @@ extension [ReadingBookmarkIndicator] {
             .joined(separator: l("list.separator"))
     }
 }
-#endif

@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Bladwijzers toevoegen...";
 "bookmarks.no-data.text" = "Tik tijdens het lezen van de Koran op de knop Bladwijzer om de huidige pagina te markeren.";
 "bookmarks.delete-all" = "Alles verwijderen";
-"bookmarks.delete-all.confirmation" = "Weet je zeker dat je alle bladwijzers wilt verwijderen?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Bladwijzer voor deze pagina toevoegen";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Paginabladwijzer verwijderen";
 "bookmarks.collections" = "Verzamelingen";
 "bookmarks.collections.add" = "Verzameling toevoegen";
 "bookmarks.highlights" = "Markeringen";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Bewaar ayahs in Favorieten of in je eigen verzamelingen, zoals Dua's of Hifz-herhaling.";
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
-"notes.no-data.title" = "Ayah-hoogtepunten toevoegen...";
-"notes.no-data.text" = "Tik op een Ayah en houd deze vast. U kunt de selectie uitbreiden om meerdere Ayat op te nemen en tik vervolgens op de bladwijzerknop.";
 "notes.new" = "Nieuwe notitie";
-"notes.delete.alert.title" = "Hoogtepunt verwijderen";
-"notes.delete.alert.body" = "De bijbehorende notitie zal ook worden verwijderd.";
 "notes.delete-note.alert.title" = "Notitie verwijderen";
 "notes.delete-note.alert.body" = "Deze notitie wordt verwijderd.";
 "notes.editor.edited" = "Bewerkt %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Weggooien";
 "notes.editor.discard.keep-editing" = "Doorgaan met wijzigen";
 "notes.editor.note-divider" = "JOUW NOTITIE";
-"notes.icloud.alert.title" = "iCloud-synchronisatie";
-"notes.icloud.alert.body" = "De app gebruikt iCloud om bladwijzers en notities op al je apparaten te synchroniseren. U kunt het uitschakelen via de iCloud-instellingen van uw apparaat.";
 "notes.search.placeholder.text" = "Doorzoek je notities";
 "notes.search.no-results.title" = "Geen notities komen overeen met \"%@\"";
 "notes.search.no-results.text" = "Probeer een ander woord uit een opgeslagen notitie of een soeranaam.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "geselecteerd vers";
 "ayah.menu.selected-verses" = "geselecteerde verzen";
 "ayah.menu.highlight" = "Markeer";
-"ayah.menu.highlight-select-color" = "selecteer kleur";
 "ayah.menu.add-note" = "Voeg Notitie Toe";
 "ayah.menu.edit-note" = "Bewerk Notitie";
 "ayah.menu.notes-count" = "Notities (%d)";
-"ayah.menu.delete-note" = "Verwijder Notitie";
 "ayah.menu.delete-highlight" = "Verwijder Hoogtepunt";
 "ayah.menu.reading-bookmark.title" = "Leesbladwijzer";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Selecteer één ayah";

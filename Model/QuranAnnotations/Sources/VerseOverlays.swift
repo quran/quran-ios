@@ -23,10 +23,8 @@ public struct VerseOverlays: Equatable {
     public var colorHighlights: [AyahNumber: HighlightColor] = [:]
     public var notedVerses: Set<AyahNumber> = []
     public var dimsOtherAyahs = false
-    #if QURAN_SYNC
     public var collectionVerses: Set<AyahNumber> = []
     public var readingBookmarks: [PlacedReadingBookmark] = []
-    #endif
 
     public var pointedWord: Word?
 
@@ -64,7 +62,6 @@ extension VerseOverlays {
         overlays.colorHighlights = colorHighlights.filter { $0.key.page == page }
         overlays.notedVerses = notedVerses.filter { $0.page == page }
         overlays.pointedWord = pointedWord.flatMap { $0.verse.page == page ? $0 : nil }
-        #if QURAN_SYNC
         overlays.collectionVerses = collectionVerses.filter { $0.page == page }
         overlays.readingBookmarks = readingBookmarks.filter { bookmark in
             switch bookmark.placement {
@@ -72,11 +69,9 @@ extension VerseOverlays {
             case .page(let bookmarkedPage): bookmarkedPage == page
             }
         }
-        #endif
         return overlays
     }
 
-    #if QURAN_SYNC
     /// Every indicator on `verse`, which the translation view shows.
     public func indicators(for verse: AyahNumber) -> Set<AyahIndicator> {
         var indicators: Set<AyahIndicator> = []
@@ -114,7 +109,6 @@ extension VerseOverlays {
             bookmarks.first { $0.slot == slot }.map { ReadingBookmarkIndicator($0) }
         }
     }
-    #endif
 
     public func needsScrolling(comparingTo oldValue: Self) -> Bool {
         if oldValue.playingVerses != playingVerses {

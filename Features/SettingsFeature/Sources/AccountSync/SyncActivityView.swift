@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivityView.swift
 //
@@ -101,4 +100,3 @@ private struct SyncActivityViewUI: View {
         edit: { _ in }
     )
 }
-#endif

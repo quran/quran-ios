@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClientFake
 import Localization
@@ -153,4 +152,3 @@ final class SyncSignInNudgeTests: XCTestCase {
         return viewController
     }
 }
-#endif

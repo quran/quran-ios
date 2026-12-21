@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -170,4 +169,3 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         storedBookmarks.first { $0.slot == slot }
     }
 }
-#endif

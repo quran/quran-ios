@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HighlightedAyah.swift
 //
@@ -23,4 +22,3 @@ public struct HighlightedAyah: Hashable, Sendable {
     /// When the ayah was last highlighted or recolored. Highlights imported from older apps keep their original date.
     public let lastUpdated: Date
 }
-#endif

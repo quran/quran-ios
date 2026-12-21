@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncCollectionErrors.swift
 //
@@ -20,4 +19,3 @@ func mapCollectionErrors<T>(_ operation: () async throws -> T) async throws -> T
         throw ReservedCollectionNameError(name: error.name)
     }
 }
-#endif

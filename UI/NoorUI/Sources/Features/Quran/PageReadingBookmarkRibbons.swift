@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  PageReadingBookmarkRibbons.swift
 //
@@ -141,4 +140,3 @@ private struct PageReadingBookmarkRibbonsPreview: View {
         PageReadingBookmarkRibbonsPreview(slots: ReadingBookmarkSlot.allCases)
     }
 }
-#endif

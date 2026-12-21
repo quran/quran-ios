@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import Combine
 import Foundation
@@ -112,5 +111,3 @@ private extension AuthenticationClientError {
         }
     }
 }
-
-#endif

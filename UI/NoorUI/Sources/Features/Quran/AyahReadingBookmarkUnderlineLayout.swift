@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahReadingBookmarkUnderlineLayout.swift
 //
@@ -54,4 +53,3 @@ struct AyahReadingBookmarkUnderlineLayout {
     /// The line's top, from the marker's top; leaves a thin gap so it hugs the marker.
     private static let topRatio: CGFloat = 1.15
 }
-#endif

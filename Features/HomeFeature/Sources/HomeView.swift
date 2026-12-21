@@ -5,7 +5,6 @@
 //  Created by Mohamed Afifi on 2023-07-16.
 //
 
-import FeaturesSupport
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -19,7 +18,6 @@ struct HomeView: View {
     @StateObject var viewModel: HomeViewModel
 
     var body: some View {
-        #if QURAN_SYNC
         HomeViewUI(
             type: viewModel.type,
             readingBookmarks: viewModel.readingBookmarks,
@@ -36,30 +34,12 @@ struct HomeView: View {
             isJuzExpanded: { viewModel.isJuzExpanded($0) },
             setJuzExpanded: { viewModel.setJuz($0, expanded: $1) }
         )
-        #else
-        HomeViewUI(
-            type: viewModel.type,
-            lastPages: viewModel.lastPages,
-            suras: viewModel.suras,
-            quarters: viewModel.quarters,
-            quranFont: viewModel.reading.quranFont,
-            start: { await viewModel.start() },
-            selectLastPage: { viewModel.navigateTo($0) },
-            selectSura: { viewModel.navigateTo($0) },
-            selectQuarter: { viewModel.navigateTo($0) },
-            surahSortOrder: viewModel.surahSortOrder,
-            isJuzExpanded: { viewModel.isJuzExpanded($0) },
-            setJuzExpanded: { viewModel.setJuz($0, expanded: $1) }
-        )
-        #endif
     }
 }
 
 private struct HomeViewUI: View {
     let type: HomeViewType
-    #if QURAN_SYNC
     let readingBookmarks: [PlacedReadingBookmark]
-    #endif
     let lastPages: [LastPage]
     let suras: [Sura]
     let quarters: [QuarterItem]
@@ -67,9 +47,7 @@ private struct HomeViewUI: View {
 
     let start: AsyncAction
 
-    #if QURAN_SYNC
     let selectReadingBookmark: ItemAction<PlacedReadingBookmark>
-    #endif
     let selectLastPage: ItemAction<LastPage>
     let selectSura: ItemAction<Sura>
     let selectQuarter: ItemAction<QuarterItem>
@@ -80,7 +58,6 @@ private struct HomeViewUI: View {
     var body: some View {
         ZStack {
             NoorList {
-                #if QURAN_SYNC
                 ContinueReadingSection(
                     title: l("home.continue-reading.title"),
                     readingBookmarks: readingBookmarks,
@@ -88,9 +65,6 @@ private struct HomeViewUI: View {
                     selectReadingBookmark: selectReadingBookmark,
                     selectLastPage: selectLastPage
                 )
-                #else
-                ContinueReadingSection(title: l("home.continue-reading.title"), lastPages: lastPages, selectLastPage: selectLastPage)
-                #endif
 
                 switch type {
                 case .suras:
@@ -182,26 +156,17 @@ private struct HomePreview: View {
         let pages = [0, 4, 49, 76, 105, 127, 150, 176, 200, 221].map { Quran.hafsMadani1405.pages[$0] }
         return (0 ..< pages.count).map { i -> LastPage in
             let timestamp = Date(timeIntervalSinceNow: -Double(i * 31 + 1) * 60)
-            #if QURAN_SYNC
             return LastPage(
                 id: "preview-\(i)",
                 page: pages[i],
                 modifiedOn: timestamp
             )
-            #else
-            return LastPage(
-                page: pages[i],
-                createdOn: timestamp,
-                modifiedOn: timestamp
-            )
-            #endif
         }
     }
 
     let quran = Quran.hafsMadani1405
 
     @State var lastPages: [LastPage] = staticLastPages
-    #if QURAN_SYNC
     @State var readingBookmarks: [PlacedReadingBookmark] = [
         PlacedReadingBookmark(
             id: "preview-orange", slot: .orange,
@@ -219,14 +184,12 @@ private struct HomePreview: View {
             modifiedOn: Date(timeIntervalSinceNow: -259_200)
         ),
     ]
-    #endif
     @State var type: HomeViewType = .suras
     @State var collapsedJuzs: Set<Juz> = []
 
     var body: some View {
         NavigationView {
             Group {
-                #if QURAN_SYNC
                 HomeViewUI(
                     type: type,
                     readingBookmarks: readingBookmarks,
@@ -245,24 +208,6 @@ private struct HomePreview: View {
                         if expanded { collapsedJuzs.remove(juz) } else { collapsedJuzs.insert(juz) }
                     }
                 )
-                #else
-                HomeViewUI(
-                    type: type,
-                    lastPages: lastPages,
-                    suras: quran.suras,
-                    quarters: quran.quarters.map { QuarterItem(quarter: $0, ayahText: Self.ayahText) },
-                    quranFont: .uthmanicHafs,
-                    start: {},
-                    selectLastPage: { _ in },
-                    selectSura: { _ in },
-                    selectQuarter: { _ in },
-                    surahSortOrder: .ascending,
-                    isJuzExpanded: { !collapsedJuzs.contains($0) },
-                    setJuzExpanded: { juz, expanded in
-                        if expanded { collapsedJuzs.remove(juz) } else { collapsedJuzs.insert(juz) }
-                    }
-                )
-                #endif
             }
             .navigationTitle("Home")
             .toolbar {

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncNoteService.swift
 //
@@ -86,4 +85,3 @@ public struct MobileSyncNoteService {
 
     private let quranDataService: MobileSyncDataService
 }
-#endif

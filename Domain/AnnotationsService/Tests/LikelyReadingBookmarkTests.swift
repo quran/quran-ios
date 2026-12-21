@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Foundation
 import MobileCoreTestSupport
 import QuranAnnotations
@@ -145,4 +144,3 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 }
-#endif

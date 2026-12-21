@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncSwiftLogSinkTests.swift
 //
@@ -59,4 +58,3 @@ private final class LogHandlerSpy: LogHandler {
         entries.append(Entry(level: level, message: message.description, source: source))
     }
 }
-#endif

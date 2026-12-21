@@ -7,7 +7,6 @@ import UIx
 
 @MainActor
 public struct ContinueReadingSection: View {
-    #if QURAN_SYNC
     public init(
         title: String,
         readingBookmarks: [PlacedReadingBookmark],
@@ -25,25 +24,14 @@ public struct ContinueReadingSection: View {
         self.deleteReadingBookmark = deleteReadingBookmark
         self.renameReadingBookmark = renameReadingBookmark
     }
-    #else
-    public init(title: String, lastPages: [LastPage], selectLastPage: @escaping (LastPage) -> Void) {
-        self.title = title
-        self.lastPages = lastPages
-        self.selectLastPage = selectLastPage
-    }
-    #endif
 
     private let title: String
-    #if QURAN_SYNC
     private let readingBookmarks: [PlacedReadingBookmark]
-    #endif
     private let lastPages: [LastPage]
-    #if QURAN_SYNC
     private let selectReadingBookmark: (PlacedReadingBookmark) -> Void
     private let deleteReadingBookmark: ItemDeletionAction<PlacedReadingBookmark>?
     private let renameReadingBookmark: ((PlacedReadingBookmark) -> Void)?
     @Environment(\.editMode) private var editMode
-    #endif
     private let selectLastPage: (LastPage) -> Void
 
     @State private var bookmarksExpanded = false
@@ -55,17 +43,13 @@ public struct ContinueReadingSection: View {
     public var body: some View {
         if hasContent {
             Section {
-                #if QURAN_SYNC
                 bookmarks
-                #endif
                 if !lastPages.isEmpty {
                     recentPages
                         .overlay(alignment: .top) {
-                            #if QURAN_SYNC
                             if !readingBookmarks.isEmpty {
                                 Divider().padding(.horizontal)
                             }
-                            #endif
                         }
                         .listRowInsets(EdgeInsets())
                         .listRowSeparator(.hidden)
@@ -81,14 +65,9 @@ public struct ContinueReadingSection: View {
     }
 
     private var hasContent: Bool {
-        #if QURAN_SYNC
         !readingBookmarks.isEmpty || !lastPages.isEmpty
-        #else
-        !lastPages.isEmpty
-        #endif
     }
 
-    #if QURAN_SYNC
     /// Editing shows every bookmark, so each one can be deleted.
     private var isEditingBookmarks: Bool {
         deleteReadingBookmark != nil && editMode?.wrappedValue.isEditing == true
@@ -158,7 +137,6 @@ public struct ContinueReadingSection: View {
             .accessibilityValue(l(bookmarksExpanded ? "accessibility.expanded" : "accessibility.collapsed"))
         }
     }
-    #endif
 
     private var recentPages: some View {
         VStack(alignment: .leading) {
@@ -187,14 +165,12 @@ public struct ContinueReadingSection: View {
     }
 }
 
-#if QURAN_SYNC
 /// Keeps each row's identity tied to its slot, so moving a bookmark doesn't recreate its row.
 private struct SlotIdentifiedBookmark: Identifiable {
     let bookmark: PlacedReadingBookmark
 
     var id: ReadingBookmarkSlot { bookmark.slot }
 }
-#endif
 
 // MARK: - Previews
 
@@ -205,7 +181,6 @@ private struct ContinueReadingSectionPreview: View {
     var showsRecentPages = true
 
     var body: some View {
-        #if QURAN_SYNC
         ContinueReadingSection(
             title: title,
             readingBookmarks: Array(Self.bookmarks.prefix(bookmarkCount)),
@@ -213,27 +188,15 @@ private struct ContinueReadingSectionPreview: View {
             selectReadingBookmark: { _ in },
             selectLastPage: { _ in }
         )
-        #else
-        ContinueReadingSection(
-            title: title,
-            lastPages: showsRecentPages ? Self.lastPages : [],
-            selectLastPage: { _ in }
-        )
-        #endif
     }
 
     private static let referenceDate = Date()
     private static let lastPages: [LastPage] = [0, 4, 49].enumerated().map { index, pageIndex in
         let page = Quran.hafsMadani1405.pages[pageIndex]
         let timestamp = referenceDate.addingTimeInterval(-Double(index * 31 + 1) * 60)
-        #if QURAN_SYNC
         return LastPage(id: "preview-\(pageIndex)", page: page, modifiedOn: timestamp)
-        #else
-        return LastPage(page: page, createdOn: timestamp, modifiedOn: timestamp)
-        #endif
     }
 
-    #if QURAN_SYNC
     private static let bookmarks: [PlacedReadingBookmark] = [
         PlacedReadingBookmark(
             id: "preview-orange", slot: .orange,
@@ -251,18 +214,15 @@ private struct ContinueReadingSectionPreview: View {
             modifiedOn: referenceDate.addingTimeInterval(-259_200)
         ),
     ]
-    #endif
 }
 
 #Preview {
     List {
-        #if QURAN_SYNC
         ContinueReadingSectionPreview(title: "Multiple reading bookmarks")
 
         ContinueReadingSectionPreview(title: "Single reading bookmark", bookmarkCount: 1)
 
         ContinueReadingSectionPreview(title: "No recent pages", showsRecentPages: false)
-        #endif
 
         ContinueReadingSectionPreview(title: "No reading bookmarks", bookmarkCount: 0)
     }

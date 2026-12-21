@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AyahNotesView.swift
 //
@@ -140,4 +139,3 @@ private struct AyahNotesPreview: View {
 #Preview {
     AyahNotesPreview()
 }
-#endif

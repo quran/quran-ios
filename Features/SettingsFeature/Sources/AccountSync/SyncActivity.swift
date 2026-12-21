@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  SyncActivity.swift
 //
@@ -152,4 +151,3 @@ func forward<Element, Value>(
         }
     }
 }
-#endif

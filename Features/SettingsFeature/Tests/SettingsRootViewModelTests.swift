@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import Analytics
 import AnalyticsFake
@@ -549,5 +548,3 @@ private func makeUser(email: String?) -> MobileSyncUser {
         email: email
     )
 }
-
-#endif

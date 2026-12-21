@@ -6,25 +6,21 @@
 //
 
 import Analytics
+import AnnotationsService
 import AppDependencies
+import AuthenticationClient
 import BatchDownloader
 import CoreDataModel
 import CoreDataPersistence
 import Foundation
 import LastPagePersistence
-#if QURAN_SYNC
-import AnnotationsService
-import AuthenticationClient
 import LegacyDataMigration
 import LegacyDataPersistence
 import MobileCore
-#endif
 import NoorUI
-import NotePersistence
 import PageBookmarkPersistence
 import ReadingService
 import UIKit
-import VLogging
 
 /// Hosts singleton dependencies
 class Container: AppDependencies {
@@ -51,13 +47,9 @@ class Container: AppDependencies {
     }()
 
     private(set) lazy var lastPagePersistence: LastPagePersistence = CoreDataLastPagePersistence(stack: coreDataStack)
-    private(set) lazy var pageBookmarkPersistence: PageBookmarkPersistence = CoreDataPageBookmarkPersistence(stack: coreDataStack)
-
-    private(set) lazy var notePersistence: NotePersistence = CoreDataNotePersistence(stack: coreDataStack)
 
     let appIconCatalog = AppIconCatalog.example
 
-    #if QURAN_SYNC
     private(set) lazy var quranDataService: MobileSyncDataService = syncGraph.dataService
 
     private(set) lazy var authenticationClient: any AuthenticationClient = AuthenticationClientMobileSyncImpl(
@@ -70,7 +62,6 @@ class Container: AppDependencies {
     )
 
     let likelyReadingBookmark = LikelyReadingBookmark()
-    #endif
 
     private(set) lazy var downloadManager: DownloadManager = {
         let configuration = URLSessionConfiguration.background(withIdentifier: "DownloadsBackgroundIdentifier")
@@ -95,14 +86,12 @@ class Container: AppDependencies {
 
     // MARK: Private
 
-    #if QURAN_SYNC
     /// Without `QURAN_OAUTH_CLIENT_ID`, sign-in is unavailable and data stays local.
     private lazy var syncGraph = MobileSyncGraph.shared(
         environment: Self.usePreProductionSyncEnvironment() ? .prelive : .production,
         clientID: Self.nonEmptyEnvironmentValue("QURAN_OAUTH_CLIENT_ID") ?? "",
         clientSecret: Self.nonEmptyEnvironmentValue("QURAN_OAUTH_CLIENT_SECRET")
     )
-    #endif
 
     private static func nonEmptyEnvironmentValue(_ key: String) -> String? {
         guard let value = ProcessInfo.processInfo.environment[key]?.trimmingCharacters(in: .whitespacesAndNewlines), !value.isEmpty else {

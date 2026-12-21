@@ -10,9 +10,7 @@ import Analytics
 import AnnotationsService
 import Combine
 import Crashing
-#if QURAN_SYNC
 import FeaturesSupport
-#endif
 import Foundation
 import NoorUI
 import QuranAnnotations
@@ -31,7 +29,6 @@ public protocol NoteEditorListener: AnyObject {
 final class NoteEditorViewModel {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         noteService: MobileSyncNoteService,
         analytics: AnalyticsLibrary,
@@ -49,26 +46,8 @@ final class NoteEditorViewModel {
         reading = ReadingPreferences.shared.reading
         observeReadingChanges()
     }
-    #else
-    init(
-        noteService: NoteEditorLegacyServicing,
-        note: Note,
-        textService: QuranTextDataService
-    ) {
-        self.note = note
-        self.noteService = noteService
-        self.textService = textService
-        reading = ReadingPreferences.shared.reading
-        observeReadingChanges()
-    }
-    #endif
 
     // MARK: Internal
-
-    enum DeleteConfirmationStyle: Equatable {
-        case note
-        case syncedNote
-    }
 
     static let minimumNoteBodyLength = 6
 
@@ -79,22 +58,6 @@ final class NoteEditorViewModel {
     @Published private(set) var isSaving = false
 
     var minimumNoteBodyLength: Int { Self.minimumNoteBodyLength }
-
-    var showsColors: Bool {
-        #if QURAN_SYNC
-        return false
-        #else
-        return true
-        #endif
-    }
-
-    var deleteConfirmationStyle: DeleteConfirmationStyle {
-        #if QURAN_SYNC
-        return .syncedNote
-        #else
-        return .note
-        #endif
-    }
 
     var hasNoteText: Bool {
         !trimmedNoteText.isEmpty
@@ -110,13 +73,8 @@ final class NoteEditorViewModel {
     }
 
     /// Text differs from the stored note, or a new note has text that isn't just whitespace.
-    /// Legacy notes count a new color too.
     var hasChanges: Bool {
-        #if QURAN_SYNC
         return hasTextChanges
-        #else
-        return hasTextChanges || (editableNote?.selectedColor ?? note.color) != note.color
-        #endif
     }
 
     /// Unsaved changes block swipe-to-dismiss so the swipe asks to discard them, like Cancel.
@@ -124,17 +82,12 @@ final class NoteEditorViewModel {
         !hasChanges
     }
 
-    /// A new synced note is backed out of with Cancel. Legacy notes keep Delete, which also removes the
-    /// highlight that opening the editor added.
+    /// A new note is backed out of with Cancel, so only a saved note offers Delete.
     var canDeleteNote: Bool {
-        #if QURAN_SYNC
         if case .edit = mode {
             return true
         }
         return false
-        #else
-        return true
-        #endif
     }
 
     func fetchNote() async throws -> EditableNote {
@@ -150,7 +103,6 @@ final class NoteEditorViewModel {
                 ayahText: versesText,
                 reading: reading,
                 editedSince: editedSince,
-                selectedColor: selectedColor,
                 note: body
             )
             self.editableNote = editableNote
@@ -164,18 +116,12 @@ final class NoteEditorViewModel {
     @discardableResult
     func commitEditsAndExit(dismissOnSave: Bool) async -> Bool {
         logger.info("NoteEditor: done tapped")
-        #if QURAN_SYNC
         guard hasNoteText else {
             if dismissOnSave {
                 listener?.dismissNoteEditor()
             }
             return dismissOnSave
         }
-        #else
-        guard hasNoteText || dismissOnSave else {
-            return false
-        }
-        #endif
 
         guard hasChanges else {
             if dismissOnSave {
@@ -191,7 +137,6 @@ final class NoteEditorViewModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            #if QURAN_SYNC
             analytics.logEvent("UpdateNoteVersesNum", value: Set(verses).count.description)
             switch mode {
             case .create(let verses):
@@ -202,19 +147,10 @@ final class NoteEditorViewModel {
             case .edit(let note):
                 try await noteService.updateNote(note, body: noteText)
             }
-            #else
-            try await noteService.setNote(
-                noteText,
-                verses: note.verses,
-                color: editableNote?.selectedColor ?? note.color
-            )
-            #endif
             logger.info("NoteEditor: note saved")
-            #if QURAN_SYNC
             if case .create = mode, let toast = await signInNudge.toast(after: .note) {
                 showToast(toast)
             }
-            #endif
             if dismissOnSave {
                 listener?.dismissNoteEditor()
             }
@@ -248,19 +184,13 @@ final class NoteEditorViewModel {
 
     func forceDelete() async {
         logger.info("NoteEditor: force delete note")
-        #if QURAN_SYNC
         // Delete shows only for a saved note.
         guard case .edit(let note) = mode else {
             return
         }
-        #endif
 
         do {
-            #if QURAN_SYNC
             try await noteService.removeNote(note)
-            #else
-            try await noteService.removeNotes(with: Array(note.verses))
-            #endif
             logger.info("NoteEditor: notes removed")
             listener?.dismissNoteEditor()
         } catch {
@@ -270,17 +200,12 @@ final class NoteEditorViewModel {
 
     // MARK: Private
 
-    #if QURAN_SYNC
     private let noteService: MobileSyncNoteService
     private let analytics: AnalyticsLibrary
     private let mode: NoteEditorMode
     private let signInNudge: SyncSignInNudge
     /// Shows the sign-in reminder after a new note saves, before the editor closes.
     private let showToast: (Toast) -> Void
-    #else
-    private let noteService: NoteEditorLegacyServicing
-    private let note: Note
-    #endif
     private let textService: QuranTextDataService
     private let readingPreferences = ReadingPreferences.shared
 
@@ -313,66 +238,37 @@ final class NoteEditorViewModel {
         return noteText != body
     }
 
-    private var selectedColor: HighlightColor {
-        #if QURAN_SYNC
-        return .pink
-        #else
-        return note.color
-        #endif
-    }
-
     private var verses: [AyahNumber] {
-        #if QURAN_SYNC
         switch mode {
         case .create(let verses):
             return verses
         case .edit(let note):
             return note.verses
         }
-        #else
-        return Array(note.verses)
-        #endif
     }
 
     private var body: String {
-        #if QURAN_SYNC
         switch mode {
         case .create:
             return ""
         case .edit(let note):
             return note.text
         }
-        #else
-        return note.text ?? ""
-        #endif
     }
 
     private var editedSince: String {
-        #if QURAN_SYNC
         switch mode {
         case .create:
             return ""
         case .edit(let note):
             return note.modifiedDate.timeAgo()
         }
-        #else
-        return note.modifiedDate.timeAgo()
-        #endif
     }
 
     private func getTextForVerses(_ verses: [AyahNumber]) async throws -> QuranText {
         try await textService.numberedArabicText(for: verses)
     }
 }
-
-#if !QURAN_SYNC
-protocol NoteEditorLegacyServicing {
-    func setNote(_ note: String, verses: [AyahNumber], color: HighlightColor) async throws
-    func removeNotes(with verses: [AyahNumber]) async throws
-}
-
-extension NoteService: NoteEditorLegacyServicing {}
-#endif
 
 private enum NoteEditorError: Error {
     case noVerses

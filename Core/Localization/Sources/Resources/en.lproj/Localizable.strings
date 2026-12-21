@@ -233,11 +233,6 @@
 "bookmarks.no-data.title" = "Adding Bookmarks...";
 "bookmarks.no-data.text" = "When you're reading the Quran, tap the Bookmark button to mark the current page.";
 "bookmarks.delete-all" = "Delete All";
-"bookmarks.delete-all.confirmation" = "Are you sure you want to delete all bookmarks?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Bookmark page";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Remove page bookmark";
 "bookmarks.collections" = "Collections";
 "bookmarks.collections.add" = "Add Collection";
 "bookmarks.highlights" = "Highlights";
@@ -274,11 +269,7 @@
 "bookmarks.editor.intro" = "Save ayahs to Favorites or your own collections, like Duas or Hifz review.";
 "notes.sync.no-data.title" = "No notes yet";
 "notes.sync.no-data.text" = "Tap and hold an ayah while reading, then tap Add Note to write your first note.";
-"notes.no-data.title" = "Adding Ayah Highlights...";
-"notes.no-data.text" = "Tap and hold on an Ayah. You can extend the selection to include multiple Ayat, then tap the Bookmark button.";
 "notes.new" = "New Note";
-"notes.delete.alert.title" = "Delete Highlight";
-"notes.delete.alert.body" = "The associated note will also be deleted.";
 "notes.delete-note.alert.title" = "Delete Note";
 "notes.delete-note.alert.body" = "This note will be deleted.";
 "notes.editor.edited" = "Edited %@";
@@ -287,8 +278,6 @@
 "notes.editor.discard.confirm" = "Discard";
 "notes.editor.discard.keep-editing" = "Keep Editing";
 "notes.editor.note-divider" = "YOUR NOTE";
-"notes.icloud.alert.title" = "iCloud Sync";
-"notes.icloud.alert.body" = "The app uses iCloud to sync bookmarks & notes across your devices. You can disable it from your device's iCloud settings.";
 "notes.search.placeholder.text" = "Search your notes";
 "notes.search.no-results.title" = "No notes match \"%@\"";
 "notes.search.no-results.text" = "Try a different word from a note you saved or a sura name.";
@@ -317,11 +306,9 @@
 "ayah.menu.selected-verse" = "selected verse";
 "ayah.menu.selected-verses" = "selected verses";
 "ayah.menu.highlight" = "Highlight";
-"ayah.menu.highlight-select-color" = "select color";
 "ayah.menu.add-note" = "Add Note";
 "ayah.menu.edit-note" = "Edit Note";
 "ayah.menu.notes-count" = "Notes (%d)";
-"ayah.menu.delete-note" = "Delete Note";
 "ayah.menu.delete-highlight" = "Delete Highlight";
 "ayah.menu.reading-bookmark.title" = "Reading Bookmark";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Select a single Ayah";

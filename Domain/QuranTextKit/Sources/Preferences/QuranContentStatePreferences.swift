@@ -43,10 +43,8 @@ public struct QuranContentStatePreferences {
     @Preference(showFootnotesInTranslation)
     public var showFootnotesInTranslation: Bool
 
-    #if QURAN_SYNC
     @TransformedPreference(ayahIndicatorVisibility, transformer: .rawRepresentable(defaultValue: .readingBookmark))
     public var ayahIndicatorVisibility: AyahIndicatorVisibility
-    #endif
 
     // MARK: Private
 
@@ -58,9 +56,7 @@ public struct QuranContentStatePreferences {
     private static let showLinePageSidelines = PreferenceKey<Bool>(key: "showLinePageSidelines", defaultValue: true)
     private static let showArabicInTranslation = PreferenceKey<Bool>(key: "showArabicInTranslation", defaultValue: true)
     private static let showFootnotesInTranslation = PreferenceKey<Bool>(key: "showFootnotesInTranslation", defaultValue: false)
-    #if QURAN_SYNC
     private static let ayahIndicatorVisibility = PreferenceKey<String>(key: "ayahIndicators", defaultValue: AyahIndicatorVisibility.readingBookmark.rawValue)
-    #endif
 
     private static let quranModeTransfomer = PreferenceTransformer<Bool, QuranMode>(
         rawToValue: { $0 ? .translation : .arabic },

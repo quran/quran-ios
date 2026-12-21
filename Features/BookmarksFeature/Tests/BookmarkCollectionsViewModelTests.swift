@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClient
 import AuthenticationClientFake
@@ -948,5 +947,3 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 private final class LatestReadingBookmarks {
     var value: [PlacedReadingBookmark]?
 }
-
-#endif

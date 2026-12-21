@@ -8,13 +8,9 @@
 
 import AnnotationsService
 import AppDependencies
-#if QURAN_SYNC
 import FeaturesSupport
-#endif
 import Foundation
 import NoorUI
-import QuranAnnotations
-import QuranKit
 import QuranTextKit
 import UIKit
 
@@ -28,7 +24,6 @@ public struct NoteEditorBuilder {
 
     // MARK: Public
 
-    #if QURAN_SYNC
     public func build(withListener listener: NoteEditorListener, mode: NoteEditorMode) -> UIViewController {
         weak var editor: UIViewController?
         let signInNudge = SyncSignInNudge(
@@ -57,18 +52,6 @@ public struct NoteEditorBuilder {
         viewModel.listener = listener
         return viewController
     }
-    #else
-    public func build(withListener listener: NoteEditorListener, note: Note) -> UIViewController {
-        let viewModel = NoteEditorViewModel(
-            noteService: container.noteService(),
-            note: note,
-            textService: container.textDataService()
-        )
-        let viewController = NoteEditorViewController(viewModel: viewModel)
-        viewModel.listener = listener
-        return viewController
-    }
-    #endif
 
     // MARK: Internal
 

@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Ayraçlar ekleniyor...";
 "bookmarks.no-data.text" = "Kur'an okurken, bulunduğunuz sayfayı işaretlemek için Ayraç butonuna basın.";
 "bookmarks.delete-all" = "Tümünü sil";
-"bookmarks.delete-all.confirmation" = "Tüm yer imlerini silmek istediğinizden emin misiniz?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Sayfayı işaretle";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Sayfa işaretini kaldır";
 "bookmarks.collections" = "Koleksiyonlar";
 "bookmarks.collections.add" = "Koleksiyon ekle";
 "bookmarks.highlights" = "Vurgular";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Ayetleri Favorilere ya da Dualar, Hıfz tekrarı gibi kendi koleksiyonlarınıza kaydedin.";
 "notes.sync.no-data.title" = "Henüz not yok";
 "notes.sync.no-data.text" = "Okurken bir ayete basılı tutun, ardından ilk notunuzu yazmak için “Not Ekle”ye dokunun.";
-"notes.no-data.title" = "Vurgulanan ayetler kaydediliyor...";
-"notes.no-data.text" = "Ayete dokunup basılı tutun. Birden fazla ayet seçmek için parmağınızı sürükleyebilirsiniz, sonrasında tekrar Ayraç butonuna basın.";
 "notes.new" = "Yeni not";
-"notes.delete.alert.title" = "Vurguyu silin";
-"notes.delete.alert.body" = "İlgili not silinecek.";
 "notes.delete-note.alert.title" = "Notu sil";
 "notes.delete-note.alert.body" = "Bu not silinecek.";
 "notes.editor.edited" = "%@ düzenlendi";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Değişiklikleri at";
 "notes.editor.discard.keep-editing" = "Düzenlemeye devam et";
 "notes.editor.note-divider" = "NOTUNUZ";
-"notes.icloud.alert.title" = "iCloud Senkronizasyonu";
-"notes.icloud.alert.body" = "Uygulama ayraçları ve notlarınızı farklı cihazlarınız arasında kullanabilmeniz için iCloud senkronizasyonunu kullanmaktadır. Bu özelliği cihazınızın iCloud ayarlarından kapatabilirsiniz.";
 "notes.search.placeholder.text" = "Notlarınızda arayın";
 "notes.search.no-results.title" = "\"%@\" ile eşleşen not yok";
 "notes.search.no-results.text" = "Kaydettiğiniz bir nottan başka bir kelime veya sure adı deneyin.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "seçilen ayet";
 "ayah.menu.selected-verses" = "seçilen ayetler";
 "ayah.menu.highlight" = "Vurgula";
-"ayah.menu.highlight-select-color" = "renk seç";
 "ayah.menu.add-note" = "Not Ekle";
 "ayah.menu.edit-note" = "Notu Düzenle";
 "ayah.menu.notes-count" = "Notlar (%d)";
-"ayah.menu.delete-note" = "Notu Sil";
 "ayah.menu.delete-highlight" = "Vurgulanan Yeri Sil";
 "ayah.menu.reading-bookmark.title" = "Okuma yer imi";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Tek bir ayet seçin";

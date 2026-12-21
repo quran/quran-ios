@@ -140,7 +140,6 @@ final class SettingsRootViewModelAppearanceTests: XCTestCase {
         let navigationController = navigationController ?? UINavigationController()
         let container = AppDependenciesFake(appIconCatalog: catalog)
         let appIconService = appIconService ?? makeService()
-        #if QURAN_SYNC
         return SettingsRootViewModel(
             analytics: AnalyticsLibrarySpy(),
             reviewService: ReviewService(analytics: AnalyticsLibrarySpy()),
@@ -157,19 +156,5 @@ final class SettingsRootViewModelAppearanceTests: XCTestCase {
             accountSyncBuilder: AccountSyncBuilder(container: container),
             navigationController: navigationController
         )
-        #else
-        return SettingsRootViewModel(
-            analytics: AnalyticsLibrarySpy(),
-            reviewService: ReviewService(analytics: AnalyticsLibrarySpy()),
-            audioPlaybackBuilder: AudioPlaybackBuilder(),
-            audioDownloadsBuilder: AudioDownloadsBuilder(container: container),
-            translationsListBuilder: TranslationsListBuilder(container: container),
-            readingSelectorBuilder: ReadingSelectorBuilder(container: container),
-            diagnosticsBuilder: DiagnosticsBuilder(container: container),
-            appIconService: appIconService,
-            appIconBuilder: AppIconBuilder(container: container),
-            navigationController: navigationController
-        )
-        #endif
     }
 }

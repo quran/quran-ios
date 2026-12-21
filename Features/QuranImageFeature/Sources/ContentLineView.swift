@@ -5,7 +5,6 @@
 //  Created by Mohamed Afifi on 2026-03-29.
 //
 
-import ImageService
 import NoorUI
 import QuranAnnotations
 import QuranGeometry
@@ -18,13 +17,10 @@ import UIx
 
 struct ContentLineView: View {
     @StateObject var viewModel: ContentLineViewModel
-    #if QURAN_SYNC
     let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
-    #endif
 
     var body: some View {
-        #if QURAN_SYNC
         let content = ContentLineViewBody(
             page: viewModel.page,
             layoutForSize: { viewModel.layout(for: $0, showHeaderFooter: false) },
@@ -43,22 +39,6 @@ struct ContentLineView: View {
             onPageReadingBookmarkTap: onPageReadingBookmarkTap,
             onGlobalFrameChange: viewModel.updateContentFrame
         )
-        #else
-        let content = ContentLineViewBody(
-            page: viewModel.page,
-            layoutForSize: { viewModel.layout(for: $0, showHeaderFooter: false) },
-            scrollToVerse: viewModel.scrollToVerse,
-            onReaderScroll: { viewModel.onReaderScroll() },
-            wordFrames: viewModel.wordFrames,
-            highlightColorsByVerse: viewModel.highlightColorsByVerse,
-            undimmedVerses: viewModel.undimmedVerses,
-            drawsAyahNumbersAndSuraHeaders: viewModel.drawsAyahNumbersAndSuraHeaders,
-            chromeStyle: viewModel.chromeStyle,
-            imageForLine: viewModel.lineImage(for:),
-            imageForSideline: viewModel.sidelineImage(for:),
-            onGlobalFrameChange: viewModel.updateContentFrame
-        )
-        #endif
         return content
             .geometryActions(
                 PageGeometryActions(
@@ -85,18 +65,14 @@ private struct ContentLineViewBody: View {
     let wordFrames: WordFrameCollection
     let highlightColorsByVerse: [AyahNumber: Color]
     let undimmedVerses: Set<AyahNumber>?
-    #if QURAN_SYNC
     let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     let pageReadingBookmarks: [ReadingBookmarkIndicator]
-    #endif
     let drawsAyahNumbersAndSuraHeaders: Bool
     let chromeStyle: QuranPageChromeStyle
     let imageForLine: (Int) -> UIImage?
     let imageForSideline: (String) -> UIImage?
-    #if QURAN_SYNC
     let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
-    #endif
     let onGlobalFrameChange: (CGRect) -> Void
 
     var body: some View {
@@ -105,9 +81,7 @@ private struct ContentLineViewBody: View {
                 quarterName: page.localizedQuarterName,
                 suras: page.suras
             )
-            #if QURAN_SYNC
             .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
-            #endif
         } footer: {
             QuranPageFooter(page: page.localizedNumber)
         } content: { availableContentSize in
@@ -124,9 +98,7 @@ private struct ContentLineViewBody: View {
     @Environment(\.quranPageColorScheme) private var quranPageColorScheme
     @Environment(\.themeColors) private var themeColors
     @Environment(\.displayScale) private var displayScale
-    #if QURAN_SYNC
     @State private var pressedReadingBookmarkAyah: AyahNumber?
-    #endif
 
     private var chromePalette: QuranPageChromePalette {
         chromeStyle.palette(for: quranPageColorScheme, text: themeColors.text)
@@ -143,14 +115,12 @@ private struct ContentLineViewBody: View {
             if let layout {
                 AyahScrollAnchorsView(wordFrames: wordFrames, layout: layout)
 
-                #if QURAN_SYNC
                 // Behind the line images, so underlines never cover Quran text.
                 AyahReadingBookmarkUnderlines(
                     markers: markerPlacements(layout),
                     bookmarks: ayahReadingBookmarks,
                     pressedAyah: pressedReadingBookmarkAyah
                 )
-                #endif
 
                 lineImages(layout)
                 lineDividers(layout)
@@ -168,29 +138,25 @@ private struct ContentLineViewBody: View {
             alignment: .topLeading
         )
         .allowsHitTesting(false)
-        #if QURAN_SYNC
-            .overlay {
-                if let layout {
-                    AyahReadingBookmarkTargets(
-                        markers: markerPlacements(layout),
-                        bookmarks: ayahReadingBookmarks,
-                        pressedAyah: $pressedReadingBookmarkAyah,
-                        onTap: onAyahReadingBookmarkTap
-                    )
-                }
+        .overlay {
+            if let layout {
+                AyahReadingBookmarkTargets(
+                    markers: markerPlacements(layout),
+                    bookmarks: ayahReadingBookmarks,
+                    pressedAyah: $pressedReadingBookmarkAyah,
+                    onTap: onAyahReadingBookmarkTap
+                )
             }
-        #endif
-            .environment(\.layoutDirection, .leftToRight)
-            .onGlobalFrameChanged(onGlobalFrameChange)
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .onGlobalFrameChanged(onGlobalFrameChange)
     }
 
-    #if QURAN_SYNC
     private func markerPlacements(_ layout: LinePageLayout) -> [AyahMarkerPlacement] {
         layout.ayahMarkerPlacements.map {
             AyahMarkerPlacement(ayah: $0.marker.ayah, frame: $0.frame)
         }
     }
-    #endif
 
     @ViewBuilder
     private func sidelines(_ layout: LinePageLayout) -> some View {

@@ -5,18 +5,14 @@
 //  Created by Mohamed Afifi on 2023-07-16.
 //
 
-#if !QURAN_SYNC
-import Combine
-#else
+import AnnotationsService
 import AuthenticationClient
 import Combine
-import LegacyDataMigration
-import MobileCore
-#endif
-import AnnotationsService
 import Crashing
 import Foundation
+import LegacyDataMigration
 import Localization
+import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -32,7 +28,6 @@ import VLogging
 final class NotesViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         authenticationClient: any AuthenticationClient,
         quranDataService: MobileSyncDataService,
@@ -68,40 +63,19 @@ final class NotesViewModel: ObservableObject {
             .receive(on: DispatchQueue.main)
             .assign(to: &$hadLegacyHighlights)
     }
-    #else
-    init(
-        noteService: NoteService,
-        textRetriever: ShareableVerseTextRetriever,
-        textService: QuranTextDataService,
-        navigateTo: @escaping (AyahNumber) -> Void,
-        editNote: @escaping (Note) -> Void
-    ) {
-        self.noteService = noteService
-        self.textRetriever = textRetriever
-        self.textService = textService
-        reading = ReadingPreferences.shared.reading
-        self.navigateTo = navigateTo
-        editNoteAction = editNote
-        readingPreferences.$reading
-            .assign(to: &$reading)
-    }
-    #endif
 
     // MARK: Internal
 
     @Published var editMode: EditMode = .inactive
     @Published var error: Error? = nil
-    #if QURAN_SYNC
     @Published var isAuthenticated = false
     @Published private(set) var highlights: [AyahNumber: HighlightColor] = [:]
     @Published private(set) var hadLegacyHighlights: Bool
     @Published private(set) var isHighlightsTipDismissed: Bool
-    #endif
     @Published var notes: [NoteItem] = []
     @Published var searchTerm: String = ""
     @Published var reading: Reading
 
-    #if QURAN_SYNC
     /// Pull-to-refresh, when signed in. Not tied to edit mode: toggling it rebuilds the list.
     var canRefresh: Bool {
         isAuthenticated
@@ -123,7 +97,6 @@ final class NotesViewModel: ObservableObject {
             colors: Array(HighlightColor.sortedByUsage(in: highlights.values).filter(colors.contains).prefix(4))
         )
     }
-    #endif
 
     var filteredNotes: [NoteItem] {
         let term = searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -140,29 +113,13 @@ final class NotesViewModel: ObservableObject {
     }
 
     func start() async {
-        #if QURAN_SYNC
         isAuthenticated = await authenticationClient.safelyRestoreState() == .authenticated
         logger.info("Quran Sync: restored authentication from Notes. Authenticated: \(isAuthenticated)")
         async let observingNotes: Void = observeNotes()
         async let observingHighlights: Void = observeHighlights()
         _ = await (observingNotes, observingHighlights)
-        #else
-        let notesSequence = $reading
-            .map { [noteService] reading in
-                noteService.notes(quran: reading.quran)
-            }
-            .switchToLatest()
-            .values()
-
-        for await notes in notesSequence {
-            self.notes = await noteItems(with: notes)
-                .filter { !pendingDeletionIDs.contains($0.id) }
-                .sorted { $0.note.modifiedDate > $1.note.modifiedDate }
-        }
-        #endif
     }
 
-    #if QURAN_SYNC
     /// Waits for a sync; failures are only logged, as Settings › Sync shows them.
     /// - Returns: `nil` when signed out or it stopped waiting.
     @discardableResult
@@ -194,7 +151,6 @@ final class NotesViewModel: ObservableObject {
         notesPreferences.isHighlightsTipDismissed = true
         isHighlightsTipDismissed = true
     }
-    #endif
 
     func navigateTo(_ item: NoteItem) {
         logger.info("Notes: select note at \(item.note.startAyah.nonLocalizedDescription)")
@@ -219,7 +175,6 @@ final class NotesViewModel: ObservableObject {
 
         return { [weak self] in
             guard let self else { return }
-            #if QURAN_SYNC
             logger.info("Quran Sync: deleting note spanning \(item.note.verses.count) ayah(s)")
             do {
                 try await noteService.removeNote(item.note)
@@ -228,40 +183,17 @@ final class NotesViewModel: ObservableObject {
                 restore(item, at: index)
                 self.error = error
             }
-            #else
-            logger.info("Notes: delete note at \(item.note.startAyah.nonLocalizedDescription)")
-            do {
-                try await noteService.removeNotes(with: Array(item.note.verses))
-            } catch {
-                restore(item, at: index)
-                self.error = error
-            }
-            #endif
             pendingDeletionIDs.remove(item.id)
         }
     }
 
     func prepareNotesForSharing() async throws -> String {
-        #if QURAN_SYNC
         let errorReason = "Failed to share synced notes"
-        #else
-        let errorReason = "Failed to share notes"
-        #endif
         return try await crasher.recordError(errorReason) {
             var notesText = [String]()
             let notes: [NoteItem] = await self.notes
             for (index, note) in notes.enumerated() {
-                #if QURAN_SYNC
                 let title = [note.noteText.trimmingCharacters(in: .newlines), ""]
-                #else
-                let title: [String] = if !note.noteText.isEmpty {
-                    [
-                        "\(note.noteText.trimmingCharacters(in: .newlines))", "",
-                    ]
-                } else {
-                    []
-                }
-                #endif
                 let verses = try await textRetriever.textForVerses(note.note.verses)
 
                 notesText.append(contentsOf: title + verses)
@@ -275,7 +207,6 @@ final class NotesViewModel: ObservableObject {
 
     // MARK: Private
 
-    #if QURAN_SYNC
     private let authenticationClient: any AuthenticationClient
     private let quranDataService: MobileSyncDataService
     private let noteService: MobileSyncNoteService
@@ -283,9 +214,6 @@ final class NotesViewModel: ObservableObject {
     private let showHighlightsAction: () -> Void
     private let legacyImportPreferences = LegacyImportPreferences.shared
     private let notesPreferences = NotesPreferences.shared
-    #else
-    private let noteService: NoteService
-    #endif
     private let textService: QuranTextDataService
     private let textRetriever: ShareableVerseTextRetriever
     private let navigateTo: (AyahNumber) -> Void
@@ -293,7 +221,6 @@ final class NotesViewModel: ObservableObject {
     private let readingPreferences = ReadingPreferences.shared
     private var pendingDeletionIDs: Set<NoteItem.ID> = []
 
-    #if QURAN_SYNC
     private func observeNotes() async {
         let notesSequence = readingPreferences.readings().flatMapLatest { [noteService] reading in
             noteService.notesSequence(quran: reading.quran)
@@ -323,7 +250,6 @@ final class NotesViewModel: ObservableObject {
             logger.error("Quran Sync: failed to observe highlights in Notes: \(error)")
         }
     }
-    #endif
 
     private func restore(_ item: NoteItem, at index: Int) {
         notes.removeAll { $0.id == item.id }
@@ -331,7 +257,6 @@ final class NotesViewModel: ObservableObject {
     }
 
     private nonisolated func noteItems(with notes: [Note]) async -> [NoteItem] {
-        #if QURAN_SYNC
         await withTaskGroup(of: (Int, NoteItem).self) { group in
             for (index, note) in notes.enumerated() {
                 group.addTask {
@@ -343,17 +268,6 @@ final class NotesViewModel: ObservableObject {
                 .sorted { $0.0 < $1.0 }
                 .map(\.1)
         }
-        #else
-        await withTaskGroup(of: NoteItem.self) { group in
-            for note in notes {
-                group.addTask {
-                    await self.noteItem(with: note)
-                }
-            }
-
-            return await group.collect()
-        }
-        #endif
     }
 
     private nonisolated func noteItem(with note: Note) async -> NoteItem {

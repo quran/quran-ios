@@ -10,7 +10,6 @@ import Combine
 import Crashing
 import Foundation
 import NoorUI
-import Preferences
 import QuranAnnotations
 import QuranKit
 import QuranText
@@ -32,7 +31,6 @@ enum HomeViewType: Int {
 final class HomeViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     init(
         lastPageService: any LastPageService,
         textRetriever: QuranTextDataService,
@@ -54,25 +52,6 @@ final class HomeViewModel: ObservableObject {
         readingPreferences.$reading
             .assign(to: &$reading)
     }
-    #else
-    init(
-        lastPageService: any LastPageService,
-        textRetriever: QuranTextDataService,
-        navigateToPage: @escaping (Page, LastPage?) -> Void,
-        navigateToAyah: @escaping (AyahNumber) -> Void
-    ) {
-        self.lastPageService = lastPageService
-        self.textRetriever = textRetriever
-        reading = ReadingPreferences.shared.reading
-        self.navigateToPage = navigateToPage
-        self.navigateToAyah = navigateToAyah
-
-        HomePreferences.shared.$surahSortOrder
-            .assign(to: &$surahSortOrder)
-        readingPreferences.$reading
-            .assign(to: &$reading)
-    }
-    #endif
 
     // MARK: Internal
 
@@ -88,11 +67,9 @@ final class HomeViewModel: ObservableObject {
         didSet { recordListUpdate(reason: "last_pages_changed") }
     }
 
-    #if QURAN_SYNC
     @Published var readingBookmarks: [PlacedReadingBookmark] = [] {
         didSet { recordListUpdate(reason: "reading_bookmarks_changed") }
     }
-    #endif
 
     @Published var surahSortOrder: SurahSortOrder = HomePreferences.shared.surahSortOrder {
         didSet { recordListUpdate(reason: "sort_order_changed") }
@@ -137,23 +114,17 @@ final class HomeViewModel: ObservableObject {
         async let lastPages: () = loadLastPages()
         async let suras: () = loadSuras()
         async let quarters: () = loadQuarters()
-        #if QURAN_SYNC
         async let readingBookmarks: () = loadReadingBookmarks()
         _ = await [lastPages, suras, quarters, readingBookmarks]
-        #else
-        _ = await [lastPages, suras, quarters]
-        #endif
     }
 
     func navigateTo(_ lastPage: LastPage) {
         navigateToPage(lastPage.page, lastPage)
     }
 
-    #if QURAN_SYNC
     func navigateTo(_ readingBookmark: PlacedReadingBookmark) {
         navigateToReadingBookmark(readingBookmark)
     }
-    #endif
 
     func navigateTo(_ sura: Sura) {
         navigateToAyah(sura.firstVerse)
@@ -171,10 +142,8 @@ final class HomeViewModel: ObservableObject {
 
     private let lastPageService: any LastPageService
     private let textRetriever: QuranTextDataService
-    #if QURAN_SYNC
     private let readingBookmarkService: MobileSyncReadingBookmarkService
     private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
-    #endif
     private let navigateToPage: (Page, LastPage?) -> Void
     private let navigateToAyah: (AyahNumber) -> Void
     private let readingPreferences = ReadingPreferences.shared
@@ -205,7 +174,6 @@ final class HomeViewModel: ObservableObject {
         }
     }
 
-    #if QURAN_SYNC
     private func loadReadingBookmarks() async {
         let readings = readingPreferences.$reading
             .prepend(readingPreferences.reading)
@@ -231,7 +199,6 @@ final class HomeViewModel: ObservableObject {
             }
         }
     }
-    #endif
 
     private func loadSuras() async {
         let readings = readingPreferences.$reading
@@ -293,18 +260,12 @@ final class HomeViewModel: ObservableObject {
     }
 
     private var hasContinueReadingSection: Bool {
-        #if QURAN_SYNC
         !lastPages.isEmpty || !readingBookmarks.isEmpty
-        #else
-        !lastPages.isEmpty
-        #endif
     }
 
     private var listRowCount: Int {
         var count = lastPages.isEmpty ? 0 : 1
-        #if QURAN_SYNC
         count += readingBookmarks.count + (readingBookmarks.count > 1 ? 1 : 0)
-        #endif
         switch type {
         case .suras:
             count += suras.count

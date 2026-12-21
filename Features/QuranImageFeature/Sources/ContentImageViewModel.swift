@@ -75,7 +75,6 @@ class ContentImageViewModel: ObservableObject {
         )
     }
 
-    #if QURAN_SYNC
     var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] {
         overlays.readingBookmarksByVerse
     }
@@ -83,7 +82,6 @@ class ContentImageViewModel: ObservableObject {
     var pageReadingBookmarks: [ReadingBookmarkIndicator] {
         overlays.pageReadingBookmarks(on: page)
     }
-    #endif
 
     func loadImagePage() async {
         guard ReadingPreferences.shared.reading == reading else {

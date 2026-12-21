@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountSyncBuilder.swift
 //
@@ -39,4 +38,3 @@ struct AccountSyncBuilder {
         return viewController
     }
 }
-#endif

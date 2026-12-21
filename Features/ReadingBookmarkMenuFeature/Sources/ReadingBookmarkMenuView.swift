@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import NoorUI
 import QuranAnnotations
@@ -198,5 +197,3 @@ struct ReadingBookmarkMenuContent: View {
         select: { _ in }
     )
 }
-
-#endif

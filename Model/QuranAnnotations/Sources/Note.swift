@@ -11,7 +11,6 @@ import QuranKit
 public struct Note: Equatable {
     // MARK: Lifecycle
 
-    #if QURAN_SYNC
     /// A note on Quran.com can cover several ranges, so `verses` need not be consecutive.
     ///
     /// - Precondition: `verses` isn't empty. Every note covers at least one verse, and `startAyah` and `endAyah`
@@ -24,16 +23,6 @@ public struct Note: Equatable {
         verseSet = verses
         self.modifiedDate = modifiedDate
     }
-    #else
-    public init(verses: Set<AyahNumber>, modifiedDate: Date, text: String?, color: HighlightColor) {
-        let sortedVerses = verses.sorted()
-        self.verses = sortedVerses[0].array(to: sortedVerses[sortedVerses.count - 1])
-        verseSet = Set(self.verses)
-        self.modifiedDate = modifiedDate
-        self.color = color
-        self.text = text
-    }
-    #endif
 
     // MARK: Public
 
@@ -53,19 +42,12 @@ public struct Note: Equatable {
         verses.contains { verseSet.contains($0) }
     }
 
-    #if QURAN_SYNC
     public let id: String
     public let text: String
-    #else
-    public let color: HighlightColor
-    public let text: String?
-    #endif
 
     // MARK: Private
 
     private let verseSet: Set<AyahNumber>
 }
 
-#if QURAN_SYNC
 extension Note: Identifiable, Sendable {}
-#endif

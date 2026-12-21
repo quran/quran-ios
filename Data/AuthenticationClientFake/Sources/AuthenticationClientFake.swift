@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AuthenticationClient
 import Combine
@@ -171,5 +170,3 @@ public final class UnavailableAuthenticationClient: AuthenticationClient {
         throw .notAuthenticated(underlying: nil)
     }
 }
-
-#endif

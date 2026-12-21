@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Preferences
 
 /// Whether the reading bookmark toasts have already explained saving and moving on this device.
@@ -29,4 +28,3 @@ public struct ReadingBookmarkExplanationPreferences {
         defaultValue: false
     )
 }
-#endif

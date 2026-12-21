@@ -29,7 +29,6 @@ public struct ContentImageBuilder {
 
     // MARK: Public
 
-    #if QURAN_SYNC
     @ViewBuilder
     public func build(
         at page: Page,
@@ -65,33 +64,6 @@ public struct ContentImageBuilder {
             )
         }
     }
-
-    #else
-    @ViewBuilder
-    public func build(at page: Page) -> some View {
-        let reading = ReadingPreferences.shared.reading
-        if reading.usesLinePages {
-            let linePageAssetService = Self.buildLinePageAssetService(reading: reading, container: container)
-            let viewModel = ContentLineViewModel(
-                reading: reading,
-                page: page,
-                linePageAssetService: linePageAssetService,
-                overlayService: overlayService
-            )
-            ContentLineView(viewModel: viewModel)
-        } else {
-            let imageService = Self.buildImageDataService(reading: reading, container: container)
-            let viewModel = ContentImageViewModel(
-                reading: reading,
-                page: page,
-                imageDataService: imageService,
-                overlayService: overlayService
-            )
-            ContentImageView(viewModel: viewModel)
-        }
-    }
-
-    #endif
 
     // MARK: Internal
 

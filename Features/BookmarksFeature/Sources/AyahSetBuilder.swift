@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import QuranAnnotations
 import QuranKit
@@ -61,4 +60,3 @@ struct AyahSetBuilder {
         return AyahSetViewController(viewModel: viewModel)
     }
 }
-#endif

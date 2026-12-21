@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import MobileCoreTestSupport
 import UIKit
 import XCTest
@@ -65,4 +64,3 @@ final class ForegroundSyncTests: XCTestCase {
     private var notificationCenter: NotificationCenter!
     private var sut: ForegroundSync!
 }
-#endif

@@ -112,13 +112,9 @@ final class DiagnosticsViewModelTests: XCTestCase {
     private var originalEnableDebugLogging = false
     private let bundle = SystemBundleFake()
 
-    /// Sync builds also say what debug logs record.
+    /// The footer also says what debug logs record.
     private func footer(_ state: String) -> String {
-        #if QURAN_SYNC
         "\(state)\n\(l("diagnostics.enable_debug_logs.contents"))"
-        #else
-        state
-        #endif
     }
 
     private func makeSUT(isDebugLoggingAlwaysEnabled: Bool) -> DiagnosticsViewModel {

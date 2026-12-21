@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncTextLengthLimit.swift
 //
@@ -39,4 +38,3 @@ private extension TextLengthLimitError.Bound {
         }
     }
 }
-#endif

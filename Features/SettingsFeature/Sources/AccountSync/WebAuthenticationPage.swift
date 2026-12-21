@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  WebAuthenticationPage.swift
 //
@@ -90,4 +89,3 @@ private final class WindowPresentationContext: NSObject, ASWebAuthenticationPres
 
     private let window: UIWindow
 }
-#endif

@@ -14,8 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # CI checks only the sync build of the packages and the Example app; the no-sync builds aren't checked here.
-  PackageSync:
+  Package:
     runs-on: xcode-27
     # Covers setup, both make calls' TEST_TIMEOUTs, the simulator boot and saving the cache.
     timeout-minutes: 70
@@ -42,7 +41,7 @@ jobs:
       id: build-cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .build/DerivedData/sync
+        path: .build/DerivedData/default
         key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-${{ github.sha }}
         restore-keys: |
           ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
@@ -54,7 +53,7 @@ jobs:
 
     # The restored cache can hold an earlier run's result bundles; upload only this run's.
     - name: Remove cached test results
-      run: rm -rf .build/DerivedData/sync/Logs/Test
+      run: rm -rf .build/DerivedData/default/Logs/Test
 
     # Before booting, the script disables the launchd jobs in Tools/simulator-disabled-jobs.txt: their
     # services kept the small runner's load at 250-480 through the tests and made tests time out. That
@@ -72,7 +71,7 @@ jobs:
     - name: Build for testing
       env:
         NSUnbufferedIO: "YES"
-      run: make test-sync TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/build-for-testing.log"
+      run: make test TEST_ACTION=build-for-testing TEST_TIMEOUT=25 BUILD_TIMING_LOG="$RUNNER_TEMP/build-for-testing.log"
 
     # xcbeautify drops xcodebuild's build timing summary, and GitHub timestamps lines when xcbeautify flushes
     # them, not when xcodebuild wrote them, so print the summary and the long gaps from the timestamped raw log.
@@ -87,7 +86,7 @@ jobs:
       continue-on-error: true
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: PackageSync-build-log
+        name: Package-build-log
         path: ${{ runner.temp }}/build-for-testing.log
         retention-days: 7
         if-no-files-found: ignore
@@ -98,33 +97,33 @@ jobs:
       run: xcrun simctl bootstatus "$TEST_SIMULATOR" -b
 
     - name: Run tests
-      run: make test-sync PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25
+      run: make test PACKAGE_DESTINATION="id=$TEST_SIMULATOR" TEST_ACTION=test-without-building TEST_TIMEOUT=25
 
     - name: Print test failures
       if: failure()
-      run: Tools/print-xcresult-failures.sh .build/DerivedData/sync
+      run: Tools/print-xcresult-failures.sh .build/DerivedData/default
 
     - name: Upload test results
       if: failure()
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: PackageSync-xcresult
-        path: .build/DerivedData/sync/Logs/Test/*.xcresult
+        name: Package-xcresult
+        path: .build/DerivedData/default/Logs/Test/*.xcresult
         if-no-files-found: ignore
 
     # Keeps this run's logs and result bundles out of the saved cache.
     - name: Remove logs before saving the build cache
       if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-      run: rm -rf .build/DerivedData/sync/Logs
+      run: rm -rf .build/DerivedData/default/Logs
 
     - name: Save Xcode build cache
       if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .build/DerivedData/sync
+        path: .build/DerivedData/default
         key: ${{ steps.build-cache.outputs.cache-primary-key }}
 
-  ExampleAppSync:
+  ExampleApp:
     runs-on: xcode-27
     timeout-minutes: 30
 
@@ -142,12 +141,12 @@ jobs:
       - name: Setting up Xcode
         run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
-      # As in PackageSync, pull requests only restore, and only they fall back to other packages' caches.
+      # As in Package, pull requests only restore, and only they fall back to other packages' caches.
       - name: Restore Xcode build cache
         id: build-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/DerivedData/sync
+          path: .build/DerivedData/default
           key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-
@@ -158,18 +157,18 @@ jobs:
         run: command -v xcbeautify >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcbeautify
 
       - name: Build
-        run: make build-example-sync
+        run: make build-example
 
       # Keeps this run's logs out of the saved cache.
       - name: Remove logs before saving the build cache
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: rm -rf .build/DerivedData/sync/Logs
+        run: rm -rf .build/DerivedData/default/Logs
 
       - name: Save Xcode build cache
         if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .build/DerivedData/sync
+          path: .build/DerivedData/default
           key: ${{ steps.build-cache.outputs.cache-primary-key }}
 
   SwiftFormat:

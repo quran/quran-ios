@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyDataImportCoordinator.swift
 //
@@ -198,4 +197,3 @@ public struct LegacyImportPreferences {
         defaultValue: false
     )
 }
-#endif

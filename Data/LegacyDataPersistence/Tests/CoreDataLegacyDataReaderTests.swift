@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  CoreDataLegacyDataReaderTests.swift
 //
@@ -362,4 +361,3 @@ private extension NSManagedObjectContext {
         }
     }
 }
-#endif

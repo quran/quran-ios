@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 import QuranKit
@@ -47,4 +46,3 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
         PlacedReadingBookmark(id: "bookmark", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast)
     }
 }
-#endif

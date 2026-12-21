@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import UIKit
 import XCTest
 @testable import NotesFeature
@@ -15,4 +14,3 @@ final class AyahNotesNavigationControllerTests: XCTestCase {
         XCTAssertNil(navigationController.childForPreferredVerticalBarBehavior)
     }
 }
-#endif

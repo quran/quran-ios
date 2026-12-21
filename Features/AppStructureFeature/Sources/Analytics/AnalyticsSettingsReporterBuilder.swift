@@ -19,7 +19,6 @@ struct AnalyticsSettingsReporterBuilder {
 
     func build(appIconService: AppIconService) -> AnalyticsSettingsReporter {
         let appLanguage = Bundle.main.preferredLocalizations.first
-        #if QURAN_SYNC
         return AnalyticsSettingsReporter(
             analytics: container.analytics,
             appIconService: appIconService,
@@ -28,14 +27,5 @@ struct AnalyticsSettingsReporterBuilder {
             time: DefaultSystemTime(),
             authenticationClient: container.authenticationClient
         )
-        #else
-        return AnalyticsSettingsReporter(
-            analytics: container.analytics,
-            appIconService: appIconService,
-            reciterRetriever: ReciterDataRetriever(),
-            appLanguage: appLanguage,
-            time: DefaultSystemTime()
-        )
-        #endif
     }
 }

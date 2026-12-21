@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  LegacyImportScanRunner.swift
 //
@@ -69,4 +68,3 @@ actor LegacyImportScanRunner {
         scanLoop = nil
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  ReadingBookmark.swift
 //
@@ -53,4 +52,3 @@ public struct ReadingBookmark: Equatable {
     public let modifiedOn: Date
     public let name: String?
 }
-#endif

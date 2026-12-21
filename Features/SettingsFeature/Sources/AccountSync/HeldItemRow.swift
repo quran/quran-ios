@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HeldItemRow.swift
 //
@@ -248,4 +247,3 @@ private extension ReadingBookmarkSlot {
         }
     }
 }
-#endif

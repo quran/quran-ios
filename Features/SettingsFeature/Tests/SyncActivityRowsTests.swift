@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import Foundation
 import Localization
@@ -175,5 +174,3 @@ final class SyncActivityRowsTests: XCTestCase {
         )
     }
 }
-
-#endif

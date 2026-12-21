@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "正在添加书签...";
 "bookmarks.no-data.text" = "阅读古兰经时，点击书签按钮以标记当前页面。";
 "bookmarks.delete-all" = "全部删除";
-"bookmarks.delete-all.confirmation" = "确定要删除所有书签吗？";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "收藏此页";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "取消收藏此页";
 "bookmarks.collections" = "收藏集";
 "bookmarks.collections.add" = "添加收藏集";
 "bookmarks.highlights" = "高亮";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "将经文保存到收藏或你自己的收藏集，例如杜阿或背诵复习。";
 "notes.sync.no-data.title" = "还没有笔记";
 "notes.sync.no-data.text" = "阅读时长按一节经文，然后轻点“添加笔记”来写下您的第一条笔记。";
-"notes.no-data.title" = "添加经文高亮...";
-"notes.no-data.text" = "长按一节经文。您可以扩展选择以包含多个经文，然后点击书签按钮。";
 "notes.new" = "新建笔记";
-"notes.delete.alert.title" = "删除高亮";
-"notes.delete.alert.body" = "关联的笔记也将被删除。";
 "notes.delete-note.alert.title" = "删除笔记";
 "notes.delete-note.alert.body" = "此笔记将被删除。";
 "notes.editor.edited" = "编辑于 %@";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "放弃";
 "notes.editor.discard.keep-editing" = "继续编辑";
 "notes.editor.note-divider" = "你的笔记";
-"notes.icloud.alert.title" = "iCloud 同步";
-"notes.icloud.alert.body" = "该应用使用iCloud同步您设备上的书签和笔记。您可以在设备的iCloud设置中禁用它。";
 "notes.search.placeholder.text" = "搜索您的笔记";
 "notes.search.no-results.title" = "没有笔记与 \"%@\" 匹配";
 "notes.search.no-results.text" = "请尝试您保存的笔记中的其他词或章节名称。";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "选定的经文";
 "ayah.menu.selected-verses" = "选定的经文";
 "ayah.menu.highlight" = "高亮";
-"ayah.menu.highlight-select-color" = "选择颜色";
 "ayah.menu.add-note" = "添加笔记";
 "ayah.menu.edit-note" = "编辑笔记";
 "ayah.menu.notes-count" = "笔记（%d）";
-"ayah.menu.delete-note" = "删除笔记";
 "ayah.menu.delete-highlight" = "删除高亮";
 "ayah.menu.reading-bookmark.title" = "阅读书签";
 "ayah.menu.reading-bookmark.single-ayah-only" = "请选择一节经文";

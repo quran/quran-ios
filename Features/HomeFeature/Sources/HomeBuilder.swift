@@ -28,7 +28,6 @@ public struct HomeBuilder {
             databasesURL: container.databasesURL,
             quranFileURL: container.quranUthmaniV2Database
         )
-        #if QURAN_SYNC
         let viewModel = HomeViewModel(
             lastPageService: container.lastPageService(),
             textRetriever: textRetriever,
@@ -43,18 +42,6 @@ public struct HomeBuilder {
                 listener?.navigateTo(readingBookmark: readingBookmark)
             }
         )
-        #else
-        let viewModel = HomeViewModel(
-            lastPageService: container.lastPageService(),
-            textRetriever: textRetriever,
-            navigateToPage: { [weak listener] page, lastPage in
-                listener?.navigateTo(page: page, lastPage: lastPage)
-            },
-            navigateToAyah: { [weak listener] ayah in
-                listener?.navigateTo(ayah: ayah, lastPage: nil)
-            }
-        )
-        #endif
         let viewController = HomeViewController(
             viewModel: viewModel,
             readingSelectorBuilder: ReadingSelectorBuilder(container: container)

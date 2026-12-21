@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 
 import AnalyticsFake
 import AppDependencies
@@ -85,5 +84,3 @@ final class SettingsRootViewModelSyncActivityTests: XCTestCase {
         )
     }
 }
-
-#endif

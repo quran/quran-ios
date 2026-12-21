@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  MobileSyncAyahHighlightService.swift
 //
@@ -91,4 +90,3 @@ private extension HighlightColor {
         }
     }
 }
-#endif

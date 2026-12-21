@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  HeldItemEditing.swift
 //
@@ -56,4 +55,3 @@ private struct HeldItemEditingModifier: ViewModifier {
             .errorAlert(error: $editor.error)
     }
 }
-#endif

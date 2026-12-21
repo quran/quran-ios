@@ -41,7 +41,6 @@ final class EditableNoteTests: XCTestCase {
             ayahText: "بِسْمِ اللَّهِ",
             reading: .hafs_1405,
             editedSince: editedSince,
-            selectedColor: .blue,
             note: note
         )
     }

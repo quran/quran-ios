@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 import QuranKit
@@ -125,4 +124,3 @@ final class OldPageBookmarksTipTests: BookmarkCollectionsTestCase {
         try await service.addAyahBookmarkToCollection(collectionId: collection.collection.id, ayah: ayah)
     }
 }
-#endif

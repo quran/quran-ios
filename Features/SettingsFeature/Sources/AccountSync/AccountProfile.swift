@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 //
 //  AccountProfile.swift
 //
@@ -51,4 +50,3 @@ private extension String {
         isEmpty ? nil : self
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import MobileCore
 import SwiftUI
@@ -83,4 +82,3 @@ extension View {
         }
     }
 }
-#endif

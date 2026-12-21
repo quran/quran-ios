@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
@@ -206,4 +205,3 @@ final class AyahMenuViewModelTests: XCTestCase {
         )
     }
 }
-#endif

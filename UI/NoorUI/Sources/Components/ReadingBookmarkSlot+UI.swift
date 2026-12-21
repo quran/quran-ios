@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 import SwiftUI
@@ -44,4 +43,3 @@ public extension ReadingBookmarkSlot {
         }
     }
 }
-#endif

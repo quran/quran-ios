@@ -99,7 +99,6 @@ public enum NoorSystemImage: String {
 
     // MARK: Account and sync
 
-    case cloudSyncInfo = "link.icloud"
     case syncSucceeded = "checkmark.circle"
     case syncStatusFailed = "exclamationmark.circle"
     case syncStatusHeld = "exclamationmark.triangle"

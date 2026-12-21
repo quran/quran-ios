@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
@@ -270,4 +269,3 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: number)!
     }
 }
-#endif

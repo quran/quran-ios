@@ -13,8 +13,7 @@ EXAMPLE_BUNDLE_IDENTIFIER ?= com.quran.QuranEngineApp
 EXAMPLE_RESOURCES_DIR ?= Example/QuranEngineApp/Resources
 # simctl needs a concrete runtime version when locating the device to launch.
 LATEST_IOS_SIMULATOR_OS = $(shell xcrun simctl list runtimes | sed -nE 's/^iOS ([0-9.]+) .* - com\.apple\.CoreSimulator\.SimRuntime\.iOS-[0-9-]+$$/\1/p' | sort -V | tail -n 1)
-EXAMPLE_NO_SYNC_SIMULATOR ?= iPhone 17e,$(LATEST_IOS_SIMULATOR_OS)
-EXAMPLE_SYNC_SIMULATOR ?= iPhone 17 Pro Max,$(LATEST_IOS_SIMULATOR_OS)
+EXAMPLE_SIMULATOR ?= iPhone 17 Pro Max,$(LATEST_IOS_SIMULATOR_OS)
 DERIVED_DATA_DIR ?= .build/DerivedData
 GIT_COMMON_DIR := $(shell git rev-parse --path-format=absolute --git-common-dir)
 QURAN_WORKSPACE_DIR := $(abspath $(GIT_COMMON_DIR)/../..)
@@ -64,22 +63,19 @@ TEST_PARALLEL_FLAGS=$(if $(TEST_WORKERS),-parallel-testing-enabled YES -parallel
 WITH_TEST_TIMEOUT=perl Tools/run-with-timeout.pl $(TEST_TIMEOUT)
 # Xcode mounts the Metal toolchain at a path that changes on every boot and puts it in every link's
 # environment, so package tests reach it through a link at this fixed path instead and don't relink every
-# test bundle; see Tools/link-metal-toolchain.sh. Only the test-* targets use it. The build-* targets use
+# test bundle; see Tools/link-metal-toolchain.sh. Only test and test-local-debug use it. The build targets use
 # Xcode's own lookup: they link little, and the example app's device build intermittently failed with
 # "missing Metal Toolchain" while it used the link.
 STABLE_TOOLCHAINS_DIR ?= $(abspath .build/Toolchains)
 LINK_STABLE_TOOLCHAINS=Tools/link-metal-toolchain.sh "$(STABLE_TOOLCHAINS_DIR)"
 WITH_STABLE_TOOLCHAINS=env EXTERNAL_TOOLCHAINS_DIR="$(STABLE_TOOLCHAINS_DIR)"
-WITHOUT_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=
-WITH_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC
+WITH_PIPEFAIL=set -o pipefail;
 WITH_LOCAL_MOBILE_CORE=set -o pipefail; env MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
-WITH_LOCAL_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC MOBILE_CORE_PATH="$(MOBILE_CORE_DIR)" MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
-WITHOUT_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/no-sync
-WITH_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync
-WITH_LOCAL_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync-local-$(MOBILE_CORE_CONFIGURATION)
-WITH_QURAN_SYNC_APP_SWIFT_FLAGS='OTHER_SWIFT_FLAGS=$$(inherited) -D QURAN_SYNC'
+WITH_LOCAL_MOBILE_CORE_PACKAGE=set -o pipefail; env MOBILE_CORE_PATH="$(MOBILE_CORE_DIR)" MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
+PACKAGE_DERIVED_DATA=$(DERIVED_DATA_DIR)/default
+LOCAL_MOBILE_CORE_DERIVED_DATA=$(DERIVED_DATA_DIR)/local-$(MOBILE_CORE_CONFIGURATION)
 WHATS_NEW_LAUNCH_ARGUMENTS=-whats-new.seen-version 0
-LOCAL_SYNC_SIMULATOR_ENV=env $(if $(QURAN_OAUTH_CLIENT_ID),SIMCTL_CHILD_QURAN_OAUTH_CLIENT_ID="$(QURAN_OAUTH_CLIENT_ID)")
+LOCAL_SIMULATOR_ENV=env $(if $(QURAN_OAUTH_CLIENT_ID),SIMCTL_CHILD_QURAN_OAUTH_CLIENT_ID="$(QURAN_OAUTH_CLIENT_ID)")
 comma := ,
 simulator-os = $(lastword $(subst $(comma), ,$(1)))
 simulator-name = $(subst $(comma)$(call simulator-os,$(1)),,$(1))
@@ -103,31 +99,21 @@ define run-example-app
 	$(4) xcrun simctl launch "$$simulator" "$(EXAMPLE_BUNDLE_IDENTIFIER)" $(3)
 endef
 
-.PHONY: test-no-sync test-sync
-.PHONY: build-no-sync build-sync
-.PHONY: build-example-no-sync build-example-sync
-.PHONY: run-example-no-sync run-example-sync run-example-no-sync-whats-new run-example-sync-whats-new
-.PHONY: build-mobile-core build-sync-local-debug test-sync-local-debug
-.PHONY: build-example-sync-local-debug run-example-sync-local-debug
+.PHONY: test build build-example run-example run-example-whats-new
+.PHONY: build-mobile-core build-local-debug test-local-debug
+.PHONY: build-example-local-debug run-example-local-debug
 .PHONY: clone-swiftformat build-swiftformat force-build-swiftformat clean-swiftformat format-lint format-autocorrect lint-no-kotlin-interop lint-system-symbols
 .PHONY: install-swiftlint build-for-analyzer swiftlint-analyzer
 .PHONY: preview test-preview-tools
 .PHONY: lokalise-pull lokalise-push test-lokalise-tools
 .PHONY: export-example-app-icon-images
 
-test-no-sync:
+test:
 	$(LINK_STABLE_TOOLCHAINS)
-	$(WITHOUT_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(WITH_PIPEFAIL) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(PACKAGE_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
-test-sync:
-	$(LINK_STABLE_TOOLCHAINS)
-	$(WITH_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
-
-build-no-sync:
-	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
-
-build-sync:
-	$(WITH_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
+build:
+	$(WITH_PIPEFAIL) xcrun xcodebuild -derivedDataPath "$(PACKAGE_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
 build-mobile-core:
 	@test -d "$(MOBILE_CORE_DIR)" || { echo "mobile-core not found at $(MOBILE_CORE_DIR)" >&2; exit 1; }
@@ -137,46 +123,35 @@ build-mobile-core:
 	@test -d "$(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" || { echo "XCFramework not found at $(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" >&2; exit 1; }
 	cd "$(MOBILE_CORE_DIR)" && ( $(WITH_LOCAL_MOBILE_CORE) xcrun xcodebuild -derivedDataPath "$(MOBILE_CORE_DERIVED_DATA)" build -scheme "$(MOBILE_CORE_SCHEME)" -sdk "$(MOBILE_CORE_SDK)" -destination "$(MOBILE_CORE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions )
 
-build-sync-local-debug: build-mobile-core
-	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
+build-local-debug: build-mobile-core
+	$(WITH_LOCAL_MOBILE_CORE_PACKAGE) xcrun xcodebuild -derivedDataPath "$(LOCAL_MOBILE_CORE_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
-test-sync-local-debug: build-mobile-core
+test-local-debug: build-mobile-core
 	$(LINK_STABLE_TOOLCHAINS)
-	$(WITH_LOCAL_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
+	$(WITH_LOCAL_MOBILE_CORE_PACKAGE) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(LOCAL_MOBILE_CORE_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
-build-example-no-sync:
-	$(WITHOUT_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITHOUT_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions
+build-example:
+	$(WITH_PIPEFAIL) xcrun xcodebuild -derivedDataPath "$(PACKAGE_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions
 
-build-example-sync:
-	$(WITH_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO $(WITH_QURAN_SYNC_APP_SWIFT_FLAGS) 2>&1 | xcbeautify --renderer github-actions
+build-example-local-debug: build-mobile-core
+	$(WITH_LOCAL_MOBILE_CORE_PACKAGE) xcrun xcodebuild -derivedDataPath "$(LOCAL_MOBILE_CORE_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions
 
-build-example-sync-local-debug: build-mobile-core
-	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO $(WITH_QURAN_SYNC_APP_SWIFT_FLAGS) 2>&1 | xcbeautify --renderer github-actions
+run-example: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SIMULATOR))
+run-example-whats-new: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SIMULATOR))
+run-example-local-debug: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SIMULATOR))
 
-run-example-no-sync: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_NO_SYNC_SIMULATOR))
-run-example-sync: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SYNC_SIMULATOR))
-run-example-no-sync-whats-new: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_NO_SYNC_SIMULATOR))
-run-example-sync-whats-new: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SYNC_SIMULATOR))
-run-example-sync-local-debug: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_SYNC_SIMULATOR))
+run-example: build-example
+	$(call run-example-app,$(EXAMPLE_SIMULATOR),$(PACKAGE_DERIVED_DATA))
 
-run-example-no-sync: build-example-no-sync
-	$(call run-example-app,$(EXAMPLE_NO_SYNC_SIMULATOR),$(WITHOUT_QURAN_SYNC_DERIVED_DATA))
+run-example-local-debug: build-example-local-debug
+	$(call run-example-app,$(EXAMPLE_SIMULATOR),$(LOCAL_MOBILE_CORE_DERIVED_DATA),,$(LOCAL_SIMULATOR_ENV))
 
-run-example-sync: build-example-sync
-	$(call run-example-app,$(EXAMPLE_SYNC_SIMULATOR),$(WITH_QURAN_SYNC_DERIVED_DATA))
-
-run-example-sync-local-debug: build-example-sync-local-debug
-	$(call run-example-app,$(EXAMPLE_SYNC_SIMULATOR),$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA),,$(LOCAL_SYNC_SIMULATOR_ENV))
-
-run-example-no-sync-whats-new: build-example-no-sync
-	$(call run-example-app,$(EXAMPLE_NO_SYNC_SIMULATOR),$(WITHOUT_QURAN_SYNC_DERIVED_DATA),$(WHATS_NEW_LAUNCH_ARGUMENTS))
-
-run-example-sync-whats-new: build-example-sync
-	$(call run-example-app,$(EXAMPLE_SYNC_SIMULATOR),$(WITH_QURAN_SYNC_DERIVED_DATA),$(WHATS_NEW_LAUNCH_ARGUMENTS))
+run-example-whats-new: build-example
+	$(call run-example-app,$(EXAMPLE_SIMULATOR),$(PACKAGE_DERIVED_DATA),$(WHATS_NEW_LAUNCH_ARGUMENTS))
 
 preview: export PREVIEW_FILE = $(f)
 preview:
-	@env QURAN_SYNC= node Tools/preview.mjs
+	@node Tools/preview.mjs
 
 test-preview-tools:
 	node --test Tools/preview.test.mjs

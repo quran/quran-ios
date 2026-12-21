@@ -37,27 +37,26 @@ To pin a release, use the commit of its tag with `.package(url: "https://github.
 ## Run the Example App
 
 ```sh
-make run-example-no-sync
+make run-example
 ```
 
-This builds QuranEngineApp, boots an iPhone simulator on the latest installed iOS, installs the app, and launches it. Use `make run-example-sync` for the sync-enabled build.
+This builds QuranEngineApp, boots an iPhone simulator on the latest installed iOS, installs the app, and launches it.
 
 ## Building and Testing
 
-Every build and test command names its sync mode. `QURAN_SYNC` turns on Quran.com account sync, which adds the [mobile-core](https://github.com/quran/mobile-core) package. The `-no-sync` and `-sync` targets set it explicitly, so a value left in your shell never changes the build. Code behind `#if QURAN_SYNC` must compile in both modes.
+Quran.com account sync comes from the [mobile-core](https://github.com/quran/mobile-core) package, which every build includes.
 
 ```sh
 # Build the package, or one scheme
-make build-no-sync
-make build-sync TARGET=NoorUI
+make build
+make build TARGET=NoorUI
 
 # Run the complete package test plan
-make test-no-sync
-make test-sync
+make test
 
 # Run one test target through the package test scheme
-make test-no-sync TARGET=AyahMenuFeature
-make test-sync TARGET=AyahMenuFeatureTests
+make test TARGET=AyahMenuFeature
+make test TARGET=AyahMenuFeatureTests
 
 # Check formatting
 make format-lint
@@ -90,9 +89,9 @@ flowchart TD
     Data --> Model
     UI --> Model
     Model --> Core
-    Data -.-> Sync["mobile-core<br>QURAN_SYNC builds only"]
-    Domain -.-> Sync
-    Features -.-> Sync
+    Data --> Sync["mobile-core<br>Quran.com sync"]
+    Domain --> Sync
+    Features --> Sync
 ```
 
 A layer may import any layer it can reach by following the arrows, plus other targets in its own layer. [Package.swift](Package.swift) enforces this: `TargetType.validDependencies` lists what each layer may import, and `validateDependenciesStructure` stops the manifest from loading when a target breaks the rule.
@@ -107,7 +106,7 @@ The other top-level directories are:
 ## More Documentation
 
 * [SwiftUI previews from the terminal](Documentation/Previews.md): run a file's `#Preview`s on a simulator with `make preview`.
-* [Mobile sync local development](Documentation/MobileSyncLocalDevelopment.md): the `QURAN_SYNC` flag, OAuth settings, and building against a local `mobile-core` checkout.
+* [Mobile sync local development](Documentation/MobileSyncLocalDevelopment.md): OAuth settings, and building against a local `mobile-core` checkout.
 
 ## Contributions
 

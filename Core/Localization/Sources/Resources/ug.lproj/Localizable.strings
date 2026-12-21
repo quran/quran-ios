@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "خەتكۈچ قوشۇلۋاتىدۇ...";
 "bookmarks.no-data.text" = "قۇرئاننى ئوقۇغاندا، نۆۋەتتىكى بەتنى بەلگىلەش ئۈچۈن خەتكۈچ توپچىسىنى بېسىڭ.";
 "bookmarks.delete-all" = "ھەممىسىنى ئۆچۈرۈش";
-"bookmarks.delete-all.confirmation" = "بارلىق خەتكۈچلەرنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "بۇ بەتنى خەتكۈچلە";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "بەت خەتكۈچىنى ئۆچۈرۈش";
 "bookmarks.collections" = "توپلاملار";
 "bookmarks.collections.add" = "توپلام قوشۇش";
 "bookmarks.highlights" = "يورۇتۇشلار";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "ئايەتلەرنى ياقتۇرىدىغانلارغا ياكى دۇئالار، يادلاش تەكرارى قاتارلىق ئۆز توپلاملىرىڭىزغا ساقلاڭ.";
 "notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
 "notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
-"notes.no-data.title" = "ئايەتلەرنىڭ ئەڭ ياخشىلىرىنى قوشۇش...";
-"notes.no-data.text" = "بىر ئايەتكە بېسىپ تۇتۇڭ. بىرنەچچە ئايەتنى ئۆز ئىچىگە ئالىدىغان قىلىپ تاللاشنى كېڭەيتەلەيسىز، ئاندىن خەتكۈچ توپچىسىنى بېسىڭ.";
 "notes.new" = "يېڭى خاتىرە";
-"notes.delete.alert.title" = "ئەڭ ياخشىسىنى ئۆچۈرۈش";
-"notes.delete.alert.body" = "مۇناسىۋەتلىك ئىزاھاتمۇ ئۆچۈرۈلىدۇ.";
 "notes.delete-note.alert.title" = "خاتىرىنى ئۆچۈرۈش";
 "notes.delete-note.alert.body" = "بۇ خاتىرە ئۆچۈرۈلىدۇ.";
 "notes.editor.edited" = "%@ تەھرىرلەندى";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "تاشلاش";
 "notes.editor.discard.keep-editing" = "تەھرىرلەشنى داۋاملاشتۇرۇش";
 "notes.editor.note-divider" = "خاتىرىڭىز";
-"notes.icloud.alert.title" = "iCloud مۇۋاپىقىيەتلىشىش";
-"notes.icloud.alert.body" = "بۇ ئەپ iCloudنى ئىشلىتىپ، قۇرۇلمىلار ئارا بەلگە ۋە يازمىلارنى ماسلاشتۇرىدۇ. سىز ئۇنى قۇرۇلمىڭىزنىڭ iCloud تەڭشەكلىرىدىن ئۆچۈرەلەيسىز.";
 "notes.search.placeholder.text" = "خاتىرىلىرىڭىزدىن ئىزدەش";
 "notes.search.no-results.title" = "\"%@\" گە ماس كېلىدىغان خاتىرە يوق";
 "notes.search.no-results.text" = "ساقلىغان خاتىرىڭىزدىكى باشقا سۆزنى ياكى سۈرە نامىنى سىناپ كۆرۈڭ.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "تاللانغان ئايەت";
 "ayah.menu.selected-verses" = "تاللانغان ئايەتلەر";
 "ayah.menu.highlight" = "يورۇتۇش";
-"ayah.menu.highlight-select-color" = "رەڭ تاللاش";
 "ayah.menu.add-note" = "قەيتىملىك قوشۇش";
 "ayah.menu.edit-note" = "قەيتىملىكنى تەھرىرلەش";
 "ayah.menu.notes-count" = "خاتىرىلەر (%d)";
-"ayah.menu.delete-note" = "قەيتىملىكنى ئۆچۈرۈش";
 "ayah.menu.delete-highlight" = "يورۇتۇشنى ئۆچۈرۈش";
 "ayah.menu.reading-bookmark.title" = "ئوقۇش خەتكۈچى";
 "ayah.menu.reading-bookmark.single-ayah-only" = "بىر ئايەتنى تاللاڭ";

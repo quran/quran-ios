@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AppDependenciesFake
 import FeaturesSupport
@@ -195,4 +194,3 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 }
-#endif

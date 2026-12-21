@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import Localization
 import QuranAnnotations
 
@@ -23,5 +22,3 @@ extension ReadingBookmarkDisplayable {
 extension ReadingBookmark: ReadingBookmarkDisplayable { }
 extension PlacedReadingBookmark: ReadingBookmarkDisplayable { }
 extension ReadingBookmarkIndicator: ReadingBookmarkDisplayable { }
-
-#endif

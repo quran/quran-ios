@@ -222,11 +222,6 @@
 "bookmarks.no-data.title" = "Бетбелгілерді қосу...";
 "bookmarks.no-data.text" = "Құранды оқыған кезде, ағымдағы бетті белгілеу үшін бетбелгі түймесін басыңыз.";
 "bookmarks.delete-all" = "Барлығын жою";
-"bookmarks.delete-all.confirmation" = "Барлық бетбелгілерді жойғыңыз келетініне сенімдісіз бе?";
-/* VoiceOver label for the reader's button that bookmarks the current page. */
-"bookmarks.page.add" = "Бетке бетбелгі қою";
-/* VoiceOver label for the reader's button that removes the current page bookmark. */
-"bookmarks.page.remove" = "Бет бетбелгісін алып тастау";
 "bookmarks.collections" = "Жинақтар";
 "bookmarks.collections.add" = "Жинақ қосу";
 "bookmarks.highlights" = "Бөлектеулер";
@@ -261,11 +256,7 @@
 "bookmarks.editor.intro" = "Аяттарды Таңдаулыларға немесе Дұғалар, Хифз қайталау сияқты өз жинақтарыңызға сақтаңыз.";
 "notes.sync.no-data.title" = "Әзірге ескертпелер жоқ";
 "notes.sync.no-data.text" = "Оқу кезінде аятты басып тұрыңыз, содан кейін алғашқы ескертпеңізді жазу үшін «Ескертпе қосу» түймесін түртіңіз.";
-"notes.no-data.title" = "Аяттың ерекше түсірілімдерін қосу...";
-"notes.no-data.text" = "Аятқа басып ұстаңыз. Бірнеше аятты қосу үшін таңдауды кеңейте аласыз, содан кейін бетбелгі түймесін басыңыз.";
 "notes.new" = "Жаңа жазба";
-"notes.delete.alert.title" = "Ерекшеленгенді жою";
-"notes.delete.alert.body" = "Тиісті ескертпе де жойылады.";
 "notes.delete-note.alert.title" = "Жазбаны жою";
 "notes.delete-note.alert.body" = "Бұл жазба жойылады.";
 "notes.editor.edited" = "%@ өңделді";
@@ -274,8 +265,6 @@
 "notes.editor.discard.confirm" = "Тастау";
 "notes.editor.discard.keep-editing" = "Өңдеуді жалғастыру";
 "notes.editor.note-divider" = "СІЗДІҢ ЖАЗБАҢЫЗ";
-"notes.icloud.alert.title" = "iCloud синхрондауы";
-"notes.icloud.alert.body" = "Бағдарлама сіздің құрылғыларыңызда бетбелгілер мен жазбаларды синхрондау үшін iCloud қолданады. Сіз оны құрылғыңыздың iCloud параметрлерінен өшіре аласыз.";
 "notes.search.placeholder.text" = "Жазбаларыңыздан іздеу";
 "notes.search.no-results.title" = "\"%@\" сәйкес келетін жазба жоқ";
 "notes.search.no-results.text" = "Сақтаған жазбадан басқа сөзді немесе сүре атауын қолданып көріңіз.";
@@ -304,11 +293,9 @@
 "ayah.menu.selected-verse" = "таңдалған аят";
 "ayah.menu.selected-verses" = "таңдалған аяттар";
 "ayah.menu.highlight" = "Бөлектеу";
-"ayah.menu.highlight-select-color" = "түс таңдау";
 "ayah.menu.add-note" = "Ескертпе қосу";
 "ayah.menu.edit-note" = "Ескертпені өңдеу";
 "ayah.menu.notes-count" = "Жазбалар (%d)";
-"ayah.menu.delete-note" = "Ескертпені жою";
 "ayah.menu.delete-highlight" = "Бөлектеуді жою";
 "ayah.menu.reading-bookmark.title" = "Оқу бетбелгісі";
 "ayah.menu.reading-bookmark.single-ayah-only" = "Бір аятты таңдаңыз";

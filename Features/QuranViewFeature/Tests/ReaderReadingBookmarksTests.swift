@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import AppDependenciesFake
 import Combine
@@ -271,4 +270,3 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         Page(quran: .hafsMadani1405, pageNumber: number)!
     }
 }
-#endif

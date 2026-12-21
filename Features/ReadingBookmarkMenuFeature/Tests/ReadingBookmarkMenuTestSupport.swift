@@ -1,4 +1,3 @@
-#if QURAN_SYNC
 import AnnotationsService
 import QuranAnnotations
 import QuranKit
@@ -33,4 +32,3 @@ extension XCTestCase {
         return try await iterator.next()?.first { $0.slot == slot }
     }
 }
-#endif

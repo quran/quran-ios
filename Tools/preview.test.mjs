@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, realpathSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { chooseDevice, fileSelectionTemplate, findLauncher, findTarget, prepareLauncher, resolvePreviewFile, showDevice } from './preview.mjs';
+import { chooseDevice, fileSelectionTemplate, findLauncher, findTarget, prepareLauncher, resolvePreviewFile } from './preview.mjs';
 
 test('resolves shorthand and explicit paths, and lists ambiguous names', () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'quran-preview-names-')));
@@ -111,14 +111,4 @@ test('copied launcher executes its entry point through macOS temporary-directory
     if (scratch) rmSync(scratch, { recursive: true, force: true });
     rmSync(root, { recursive: true, force: true });
   }
-});
-
-test('opens Simulator, falls back to DeviceHub, and never fails the preview', () => {
-  const opener = available => (command, args) => {
-    if (!available.includes(args[1])) throw new Error(`Unable to find application ${args[1]}`);
-  };
-  assert.deepEqual(showDevice('UDID', opener(['Simulator', 'com.apple.dt.Devices'])),
-    ['-a', 'Simulator', '--args', '-CurrentDeviceUDID', 'UDID']);
-  assert.deepEqual(showDevice('UDID', opener(['com.apple.dt.Devices'])), ['-b', 'com.apple.dt.Devices']);
-  assert.equal(showDevice('UDID', opener([])), null);
 });

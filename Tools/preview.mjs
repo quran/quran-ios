@@ -120,7 +120,7 @@ export async function main() {
   try {
     console.log(`Previewing ${fileID} on ${device.name} (iOS ${device.version}).`);
     console.log('All #Preview variants in this file are included. Keep this terminal open; Ctrl-C stops watching.');
-    execFileSync('open', ['-a', 'Simulator', '--args', '-CurrentDeviceUDID', device.udid]);
+    execFileSync('open', ['-b', 'com.apple.dt.Devices']); // DeviceHub
     // The filter also gives each file its own upstream build cache. File selection
     // happens above; this match-all suffix lets every variant through name filtering.
     const child = spawn(process.execPath, [join(scratch, launcherName), join(packageRoot, 'Package.swift'),

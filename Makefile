@@ -18,15 +18,16 @@ EXAMPLE_SYNC_SIMULATOR ?= iPhone 17 Pro Max,$(LATEST_IOS_SIMULATOR_OS)
 DERIVED_DATA_DIR ?= .build/DerivedData
 GIT_COMMON_DIR := $(shell git rev-parse --path-format=absolute --git-common-dir)
 QURAN_WORKSPACE_DIR := $(abspath $(GIT_COMMON_DIR)/../..)
-MOBILE_SYNC_DIR ?= $(QURAN_WORKSPACE_DIR)/mobile-sync
-MOBILE_SYNC_SPM_PATH ?= $(QURAN_WORKSPACE_DIR)/mobile-sync-spm
-MOBILE_SYNC_CONFIGURATION ?= debug
-MOBILE_SYNC_XCFRAMEWORK_PATH ?= ../mobile-sync/umbrella/build/XCFrameworks/$(MOBILE_SYNC_CONFIGURATION)/Shared.xcframework
-MOBILE_SYNC_XCFRAMEWORK_OUTPUT ?= $(MOBILE_SYNC_DIR)/umbrella/build/XCFrameworks/$(MOBILE_SYNC_CONFIGURATION)/Shared.xcframework
-MOBILE_SYNC_SPM_SCHEME ?= MobileSync
-MOBILE_SYNC_SPM_SDK ?= iphonesimulator
-MOBILE_SYNC_SPM_DESTINATION ?= generic/platform=iOS Simulator
-MOBILE_SYNC_SPM_DERIVED_DATA ?= .build/DerivedData/local-$(MOBILE_SYNC_CONFIGURATION)
+# The mobile-core checkout holds both the Kotlin code and the Swift package (Package.swift at its root).
+# SwiftPM names a local package after its folder, so the folder must be named mobile-core.
+MOBILE_CORE_DIR ?= $(QURAN_WORKSPACE_DIR)/mobile-core
+MOBILE_CORE_CONFIGURATION ?= debug
+# Relative to MOBILE_CORE_DIR, because SwiftPM binary target paths must be relative to the package root.
+MOBILE_CORE_XCFRAMEWORK_PATH ?= umbrella/build/XCFrameworks/$(MOBILE_CORE_CONFIGURATION)/Shared.xcframework
+MOBILE_CORE_SCHEME ?= MobileCore
+MOBILE_CORE_SDK ?= iphonesimulator
+MOBILE_CORE_DESTINATION ?= generic/platform=iOS Simulator
+MOBILE_CORE_DERIVED_DATA ?= .build/DerivedData/local-$(MOBILE_CORE_CONFIGURATION)
 QURAN_OAUTH_CLIENT_ID ?=
 # Minutes a package test command, its build included, may run before its process group is killed.
 TEST_TIMEOUT ?= 40
@@ -71,11 +72,11 @@ LINK_STABLE_TOOLCHAINS=Tools/link-metal-toolchain.sh "$(STABLE_TOOLCHAINS_DIR)"
 WITH_STABLE_TOOLCHAINS=env EXTERNAL_TOOLCHAINS_DIR="$(STABLE_TOOLCHAINS_DIR)"
 WITHOUT_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=
 WITH_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC
-WITH_LOCAL_MOBILE_SYNC=set -o pipefail; env MOBILE_SYNC_XCFRAMEWORK_PATH="$(MOBILE_SYNC_XCFRAMEWORK_PATH)"
-WITH_LOCAL_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC MOBILE_SYNC_SPM_PATH="$(MOBILE_SYNC_SPM_PATH)" MOBILE_SYNC_XCFRAMEWORK_PATH="$(MOBILE_SYNC_XCFRAMEWORK_PATH)"
+WITH_LOCAL_MOBILE_CORE=set -o pipefail; env MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
+WITH_LOCAL_QURAN_SYNC=set -o pipefail; env QURAN_SYNC=QURAN_SYNC MOBILE_CORE_PATH="$(MOBILE_CORE_DIR)" MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
 WITHOUT_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/no-sync
 WITH_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync
-WITH_LOCAL_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync-local-$(MOBILE_SYNC_CONFIGURATION)
+WITH_LOCAL_QURAN_SYNC_DERIVED_DATA=$(DERIVED_DATA_DIR)/sync-local-$(MOBILE_CORE_CONFIGURATION)
 WITH_QURAN_SYNC_APP_SWIFT_FLAGS='OTHER_SWIFT_FLAGS=$$(inherited) -D QURAN_SYNC'
 WHATS_NEW_LAUNCH_ARGUMENTS=-whats-new.seen-version 0
 LOCAL_SYNC_SIMULATOR_ENV=env $(if $(QURAN_OAUTH_CLIENT_ID),SIMCTL_CHILD_QURAN_OAUTH_CLIENT_ID="$(QURAN_OAUTH_CLIENT_ID)")
@@ -106,7 +107,7 @@ endef
 .PHONY: build-no-sync build-sync
 .PHONY: build-example-no-sync build-example-sync
 .PHONY: run-example-no-sync run-example-sync run-example-no-sync-whats-new run-example-sync-whats-new
-.PHONY: build-mobile-sync-spm build-sync-local-debug test-sync-local-debug
+.PHONY: build-mobile-core build-sync-local-debug test-sync-local-debug
 .PHONY: build-example-sync-local-debug run-example-sync-local-debug
 .PHONY: clone-swiftformat build-swiftformat force-build-swiftformat clean-swiftformat format-lint format-autocorrect lint-no-kotlin-interop lint-system-symbols
 .PHONY: install-swiftlint build-for-analyzer swiftlint-analyzer
@@ -128,19 +129,18 @@ build-no-sync:
 build-sync:
 	$(WITH_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
-build-mobile-sync-spm:
-	@test -d "$(MOBILE_SYNC_DIR)" || { echo "mobile-sync not found at $(MOBILE_SYNC_DIR)" >&2; exit 1; }
-	@test -n "$(MOBILE_SYNC_SPM_PATH)" || { echo "MOBILE_SYNC_SPM_PATH is required" >&2; exit 1; }
-	@test -d "$(MOBILE_SYNC_SPM_PATH)" || { echo "mobile-sync-spm not found at $(MOBILE_SYNC_SPM_PATH)" >&2; exit 1; }
-	@test -n "$(MOBILE_SYNC_XCFRAMEWORK_PATH)" || { echo "MOBILE_SYNC_XCFRAMEWORK_PATH is required" >&2; exit 1; }
-	cd "$(MOBILE_SYNC_DIR)" && ./gradlew :umbrella:assembleSharedDebugXCFramework
-	@test -d "$(MOBILE_SYNC_XCFRAMEWORK_OUTPUT)" || { echo "XCFramework not found at $(MOBILE_SYNC_XCFRAMEWORK_OUTPUT)" >&2; exit 1; }
-	cd "$(MOBILE_SYNC_SPM_PATH)" && ( $(WITH_LOCAL_MOBILE_SYNC) xcrun xcodebuild -derivedDataPath "$(MOBILE_SYNC_SPM_DERIVED_DATA)" build -scheme "$(MOBILE_SYNC_SPM_SCHEME)" -sdk "$(MOBILE_SYNC_SPM_SDK)" -destination "$(MOBILE_SYNC_SPM_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions )
+build-mobile-core:
+	@test -d "$(MOBILE_CORE_DIR)" || { echo "mobile-core not found at $(MOBILE_CORE_DIR)" >&2; exit 1; }
+	@test -f "$(MOBILE_CORE_DIR)/Package.swift" || { echo "$(MOBILE_CORE_DIR) has no Package.swift; check out mobile-core 0.2.0 or later" >&2; exit 1; }
+	@test -n "$(MOBILE_CORE_XCFRAMEWORK_PATH)" || { echo "MOBILE_CORE_XCFRAMEWORK_PATH is required" >&2; exit 1; }
+	cd "$(MOBILE_CORE_DIR)" && ./gradlew :umbrella:assembleSharedDebugXCFramework
+	@test -d "$(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" || { echo "XCFramework not found at $(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" >&2; exit 1; }
+	cd "$(MOBILE_CORE_DIR)" && ( $(WITH_LOCAL_MOBILE_CORE) xcrun xcodebuild -derivedDataPath "$(MOBILE_CORE_DERIVED_DATA)" build -scheme "$(MOBILE_CORE_SCHEME)" -sdk "$(MOBILE_CORE_SDK)" -destination "$(MOBILE_CORE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | xcbeautify --renderer github-actions )
 
-build-sync-local-debug: build-mobile-sync-spm
+build-sync-local-debug: build-mobile-core
 	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -scheme "$(BUILD_SCHEME)" -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" 2>&1 | xcbeautify --renderer github-actions
 
-test-sync-local-debug: build-mobile-sync-spm
+test-sync-local-debug: build-mobile-core
 	$(LINK_STABLE_TOOLCHAINS)
 	$(WITH_LOCAL_QURAN_SYNC) $(WITH_STABLE_TOOLCHAINS) $(WITH_TEST_TIMEOUT) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" $(TEST_ACTION) -scheme "$(PACKAGE_SCHEME)" $(TEST_FILTER) $(PACKAGE_TEST_FLAGS) $(PACKAGE_TEST_SETTINGS) -sdk "$(PACKAGE_SDK)" -destination "$(PACKAGE_DESTINATION)" $(TEST_PARALLEL_FLAGS) $(BUILD_TIMING_FLAGS) 2>&1 $(BUILD_TIMING_TEE) | xcbeautify --renderer github-actions
 
@@ -150,7 +150,7 @@ build-example-no-sync:
 build-example-sync:
 	$(WITH_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO $(WITH_QURAN_SYNC_APP_SWIFT_FLAGS) 2>&1 | xcbeautify --renderer github-actions
 
-build-example-sync-local-debug: build-mobile-sync-spm
+build-example-sync-local-debug: build-mobile-core
 	$(WITH_LOCAL_QURAN_SYNC) xcrun xcodebuild -derivedDataPath "$(WITH_LOCAL_QURAN_SYNC_DERIVED_DATA)" build -project $(EXAMPLE_PROJECT) -scheme $(EXAMPLE_SCHEME) -sdk "$(EXAMPLE_SDK)" -destination "$(EXAMPLE_DESTINATION)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO $(WITH_QURAN_SYNC_APP_SWIFT_FLAGS) 2>&1 | xcbeautify --renderer github-actions
 
 run-example-no-sync: EXAMPLE_DESTINATION = $(call simulator-destination,$(EXAMPLE_NO_SYNC_SIMULATOR))
@@ -218,7 +218,7 @@ force-build-swiftformat: clone-swiftformat
 clean-swiftformat:
 	@rm -rf $(SWIFT_FORMAT_DIR)/.build
 
-# MobileSync's Kotlin binary is the `Shared` module. Importing it reaches every Kotlin type, so the
+# MobileCore's Kotlin binary is the `Shared` module. Importing it reaches every Kotlin type, so the
 # import is forbidden; the names catch Kotlin types that leak in any other way. Kotlin names that
 # quran-ios also uses for its own types, such as Note and ReadingBookmark, can't be listed.
 SHARED_IMPORT_PATTERN = (^|[[:space:]])import([[:space:]]+(class|struct|enum|protocol|typealias|func|var|let))?[[:space:]]+Shared([^[:alnum:]_]|$$)
@@ -230,14 +230,14 @@ lint-no-kotlin-interop:
 	if [ -n "$$matches" ]; then \
 		echo "$$matches"; \
 		echo "error: Direct Kotlin coroutine interop is forbidden in QuranEngine Swift sources." >&2; \
-		echo "Use the Swift-native async APIs exposed by MobileSync; add missing wrappers upstream." >&2; \
+		echo "Use the Swift-native async APIs exposed by MobileCore; add missing wrappers upstream." >&2; \
 		exit 1; \
 	fi
 	@matches="$$(git grep --untracked --line-number --extended-regexp -e '$(SHARED_IMPORT_PATTERN)' -e '$(KOTLIN_TYPE_PATTERN)' -- '*.swift' || true)"; \
 	if [ -n "$$matches" ]; then \
 		echo "$$matches"; \
 		echo "error: Kotlin types are forbidden in QuranEngine Swift sources." >&2; \
-		echo "Use MobileSync's Swift API instead of importing Shared; add missing wrappers to mobile-sync-spm." >&2; \
+		echo "Use MobileCore's Swift API instead of importing Shared; add missing wrappers to mobile-core." >&2; \
 		exit 1; \
 	fi
 

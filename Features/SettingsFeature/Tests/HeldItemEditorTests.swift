@@ -3,8 +3,8 @@
 import AnnotationsService
 import AppDependenciesFake
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import NoorUI
 import NoteEditorFeature
 import UIKit

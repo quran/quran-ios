@@ -2,7 +2,7 @@
 import AnnotationsService
 import FeaturesSupport
 import Localization
-import MobileSyncTestSupport
+import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest

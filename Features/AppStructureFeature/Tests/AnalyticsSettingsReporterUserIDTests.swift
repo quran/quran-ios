@@ -8,7 +8,7 @@
 #if QURAN_SYNC
 import AnalyticsFake
 import AuthenticationClientFake
-import MobileSync
+import MobileCore
 import UIKit
 import XCTest
 

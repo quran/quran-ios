@@ -1,8 +1,8 @@
 #if QURAN_SYNC
 import Combine
 import Localization
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
 import QuranKit

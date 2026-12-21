@@ -10,7 +10,7 @@ import CoreData
 import CoreDataModel
 import CoreDataPersistence
 import Foundation
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 

@@ -7,7 +7,7 @@
 //
 
 import Logging
-import MobileSync
+import MobileCore
 import XCTest
 @testable import SyncLogging
 

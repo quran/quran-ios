@@ -23,8 +23,8 @@ import AuthenticationClient
 import AuthenticationClientFake
 import LegacyDataMigration
 import LegacyDataPersistence
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 #endif
 
 /// The dependencies feature builders read in tests, backed by real temporary stores; the rest are unused.

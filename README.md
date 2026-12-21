@@ -44,7 +44,7 @@ This builds QuranEngineApp, boots an iPhone simulator on the latest installed iO
 
 ## Building and Testing
 
-Every build and test command names its sync mode. `QURAN_SYNC` turns on Quran.com account sync, which adds the [mobile-sync-spm](https://github.com/quran/mobile-sync-spm) package. The `-no-sync` and `-sync` targets set it explicitly, so a value left in your shell never changes the build. Code behind `#if QURAN_SYNC` must compile in both modes.
+Every build and test command names its sync mode. `QURAN_SYNC` turns on Quran.com account sync, which adds the [mobile-core](https://github.com/quran/mobile-core) package. The `-no-sync` and `-sync` targets set it explicitly, so a value left in your shell never changes the build. Code behind `#if QURAN_SYNC` must compile in both modes.
 
 ```sh
 # Build the package, or one scheme
@@ -90,7 +90,7 @@ flowchart TD
     Data --> Model
     UI --> Model
     Model --> Core
-    Data -.-> Sync["mobile-sync-spm<br>QURAN_SYNC builds only"]
+    Data -.-> Sync["mobile-core<br>QURAN_SYNC builds only"]
     Domain -.-> Sync
     Features -.-> Sync
 ```
@@ -107,7 +107,7 @@ The other top-level directories are:
 ## More Documentation
 
 * [SwiftUI previews from the terminal](Documentation/Previews.md): run a file's `#Preview`s on a simulator with `make preview`.
-* [Mobile sync local development](Documentation/MobileSyncLocalDevelopment.md): the `QURAN_SYNC` flag, OAuth settings, and building against local `mobile-sync` checkouts.
+* [Mobile sync local development](Documentation/MobileSyncLocalDevelopment.md): the `QURAN_SYNC` flag, OAuth settings, and building against a local `mobile-core` checkout.
 
 ## Contributions
 

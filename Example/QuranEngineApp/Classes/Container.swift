@@ -17,7 +17,7 @@ import AnnotationsService
 import AuthenticationClient
 import LegacyDataMigration
 import LegacyDataPersistence
-import MobileSync
+import MobileCore
 #endif
 import NoorUI
 import NotePersistence

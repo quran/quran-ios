@@ -10,7 +10,7 @@ import CoreDataPersistence
 import Crashing
 import Foundation
 #if QURAN_SYNC
-import MobileSync
+import MobileCore
 #endif
 import Utilities
 import VLogging

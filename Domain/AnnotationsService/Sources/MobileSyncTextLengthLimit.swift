@@ -5,7 +5,7 @@
 //  Created by Mohamed Afifi on 2026-10-13.
 //
 
-import MobileSync
+import MobileCore
 import QuranAnnotations
 
 extension TextLengthLimitError {

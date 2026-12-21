@@ -8,7 +8,7 @@
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 
 /// A sync run, as the sync logs show it.
 struct SyncRunRow: Identifiable, Equatable {

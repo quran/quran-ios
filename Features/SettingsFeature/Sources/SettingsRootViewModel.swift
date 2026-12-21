@@ -13,7 +13,7 @@ import FeaturesSupport
 #if QURAN_SYNC
 import AuthenticationClient
 import LegacyDataMigration
-import MobileSync
+import MobileCore
 #endif
 import NoorUI
 import ReadingSelectorFeature

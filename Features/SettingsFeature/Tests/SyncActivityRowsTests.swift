@@ -2,7 +2,7 @@
 
 import Foundation
 import Localization
-import MobileSync
+import MobileCore
 import QuranKit
 import QuranLocalization
 import XCTest

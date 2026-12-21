@@ -3,8 +3,8 @@
 import AppDependenciesFake
 import Combine
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import XCTest
 @testable import SettingsFeature
 

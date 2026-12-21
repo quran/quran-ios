@@ -9,8 +9,8 @@ import AuthenticationClient
 import AuthenticationClientFake
 import Combine
 import Foundation
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import ReadingSelectorFeature
 import SettingsService
 import TranslationsFeature

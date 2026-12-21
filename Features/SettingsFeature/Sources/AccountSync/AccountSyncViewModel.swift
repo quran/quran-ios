@@ -8,7 +8,7 @@
 
 import AuthenticationClient
 import Foundation
-import MobileSync
+import MobileCore
 import UIKit
 import VLogging
 

@@ -6,7 +6,7 @@ The Makefile exposes explicit targets for each sync mode:
 
 - no sync: `make build-no-sync`, `make test-no-sync`, `make build-example-no-sync`, `make run-example-no-sync`
 - sync enabled: `make build-sync`, `make test-sync`, `make build-example-sync`, `make run-example-sync`
-- local sync: `make build-mobile-sync-spm`, `make build-sync-local-debug`, `make test-sync-local-debug`, `make build-example-sync-local-debug`, `make run-example-sync-local-debug`
+- local sync: `make build-mobile-core`, `make build-sync-local-debug`, `make test-sync-local-debug`, `make build-example-sync-local-debug`, `make run-example-sync-local-debug`
 - SwiftFormat: `make format-lint`
 
 Package build targets honor `TARGET` as a scheme override, such as `make build-no-sync TARGET=NoorUI`. Package test targets always use the `QuranEngine-Package` scheme. Omit `TARGET` to run its full test plan, or set a production or test target to filter the run, such as `make test-sync TARGET=AyahMenuFeature` or `make test-sync TARGET=AyahMenuFeatureTests`. Keep every package test target in `QuranEngine-Package.xctestplan`. Ambient `QURAN_SYNC` may be set or unset through `launchctl`, so always use an explicit sync-mode target.
@@ -15,7 +15,7 @@ Hangs fail fast: the test plan gives each test 60 s (a test may raise its `execu
 
 Never overlap two package test runs on one simulator. Their test processes share its UserDefaults and Documents, so one run's resets break the other's preference tests. Give each concurrent run its own simulator through `PACKAGE_DESTINATION`, or run no-sync and sync one after the other. `TEST_WORKERS=<n>` runs test bundles in parallel, such as `make test-sync TEST_WORKERS=2`; each worker runs on its own clone of the destination simulator.
 
-Local sync targets expect `quran-ios`, `mobile-sync`, and `mobile-sync-spm` under one workspace. The Makefile finds that workspace through `git rev-parse --git-common-dir`, so the defaults work from both the primary checkout and Git worktrees. Do not derive sibling repositories from `../` relative to a worktree. `MOBILE_SYNC_DIR` locates the Gradle repository, `MOBILE_SYNC_SPM_PATH` selects the local Swift package, and `MOBILE_SYNC_XCFRAMEWORK_PATH` selects its local binary; path presence is the local/remote switch. The Makefile must supply and validate these paths. Keep the XCFramework path relative to the `mobile-sync-spm` package root because SwiftPM binary target paths must be relative.
+Local sync targets expect `quran-ios` and `mobile-core` under one workspace. The Makefile finds that workspace through `git rev-parse --git-common-dir`, so the defaults work from both the primary checkout and Git worktrees. Do not derive sibling repositories from `../` relative to a worktree. `MOBILE_CORE_DIR` locates the mobile-core checkout, which holds both the Gradle build and the Swift package; the Makefile passes it as `MOBILE_CORE_PATH` to select the local package and passes `MOBILE_CORE_XCFRAMEWORK_PATH` to select its local binary; path presence is the local/remote switch. The Makefile must supply and validate these paths. Keep the XCFramework path relative to the `mobile-core` root because SwiftPM binary target paths must be relative.
 
 Keeping these commands green locally should keep the CI workflow green as well.
 
@@ -82,7 +82,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Code behind `QURAN_SYNC` must compile both with and without the flag.
 - Any sync change should be checked with explicit sync and no-sync Make targets.
 - Do not rely on ambient shell/launchctl `QURAN_SYNC`.
-- Use only MobileSync's Swift API. Never `import Shared` or name its Kotlin types; add missing wrappers to `mobile-sync-spm`. `make format-lint` enforces this.
+- Use only MobileCore's Swift API. Never `import Shared` or name its Kotlin types; add missing wrappers to `mobile-core`. `make format-lint` enforces this.
 
 ## Style
 
@@ -108,7 +108,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Keep tests in their owning module's `Tests` target. `AllTargetsTests` exists only to link otherwise-untested targets for coverage; do not add behavioral tests there without explicit confirmation.
 - Prefer real objects whenever practical. Use real model types, services, persistence stacks, parsers, mappers, builders, and value objects instead of test doubles.
 - Use fakes only at process or platform boundaries: filesystem, network/session, clock/time, bundle/resources, keychain, OAuth/auth SDK, external SDKs, UIKit navigation/presentation seams.
-- For `QURAN_SYNC` persistence behavior, always use the real MobileSync database through `MobileSyncTestDatabase` from mobile-sync-spm's `MobileSyncTestSupport` product; never fake `MobileSyncDataService`, `MobileSyncNoteService`, or another sync persistence service.
+- For `QURAN_SYNC` persistence behavior, always use the real MobileSync database through `MobileSyncTestDatabase` from mobile-core's `MobileCoreTestSupport` product; never fake `MobileSyncDataService`, `MobileSyncNoteService`, or another sync persistence service.
 - Use `Domain/AnnotationsService/Tests/MobileSyncNoteServiceTests.swift` as the reference pattern: `override func setUp() async throws { try await database.reset() }` (and the same reset in `tearDown`), then exercise the production service and assert database-observable state.
 - Do not add mocks or a mocking framework. Avoid generated mocks.
 - Do not introduce protocols only to make something mockable. Protocols should represent real architectural boundaries already useful in production.

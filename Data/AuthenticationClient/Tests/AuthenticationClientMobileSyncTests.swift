@@ -1,7 +1,7 @@
 #if QURAN_SYNC
 import Combine
-import MobileSync
-import MobileSyncTestSupport
+import MobileCore
+import MobileCoreTestSupport
 import XCTest
 @testable import AuthenticationClient
 

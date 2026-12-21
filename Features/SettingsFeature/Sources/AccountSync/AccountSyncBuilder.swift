@@ -8,7 +8,7 @@
 
 import AppDependencies
 import Localization
-import MobileSync
+import MobileCore
 import SwiftUI
 import UIKit
 

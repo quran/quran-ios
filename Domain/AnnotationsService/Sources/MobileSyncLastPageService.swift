@@ -7,7 +7,7 @@
 //
 
 #if QURAN_SYNC
-import MobileSync
+import MobileCore
 import QuranAnnotations
 import QuranKit
 import Utilities

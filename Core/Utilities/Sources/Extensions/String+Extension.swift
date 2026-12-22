@@ -50,7 +50,11 @@ extension String {
     }
 
     public func byteOffsetToStringIndex(_ byteOffset: Int) -> String.Index? {
-        let index = utf8.index(utf8.startIndex, offsetBy: byteOffset)
+        guard byteOffset >= 0,
+              let index = utf8.index(utf8.startIndex, offsetBy: byteOffset, limitedBy: utf8.endIndex)
+        else {
+            return nil
+        }
         return index.samePosition(in: self)
     }
 }

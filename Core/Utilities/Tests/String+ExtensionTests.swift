@@ -64,4 +64,13 @@ class StringExtensionTests: XCTestCase {
     func assertRanges(text: String, ranges: [Range<String.Index>], values: [String], file: StaticString = #file, line: UInt = #line) {
         XCTAssertEqual(ranges.map { String(text[$0]) }, values, file: file, line: line)
     }
+
+    func test_byteOffsetToStringIndex_validAndInvalidOffsets() {
+        let text = "بسم الله"
+        XCTAssertEqual(text.byteOffsetToStringIndex(0), text.startIndex)
+        XCTAssertEqual(text.byteOffsetToStringIndex(text.utf8.count), text.endIndex)
+        XCTAssertNil(text.byteOffsetToStringIndex(1))
+        XCTAssertNil(text.byteOffsetToStringIndex(-1))
+        XCTAssertNil(text.byteOffsetToStringIndex(text.utf8.count + 1))
+    }
 }

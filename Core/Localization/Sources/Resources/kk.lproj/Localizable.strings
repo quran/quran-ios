@@ -308,16 +308,13 @@
 "ayah.menu.reading-bookmark.removed" = "%@ жеріндегі оқу бетбелгісі жойылды";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Жаңа";
-/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's custom name */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-"highlight.color.red" = "Қызыл";
 "highlight.color.green" = "Жасыл";
 "highlight.color.blue" = "Көк";
 "highlight.color.yellow" = "Сары";
 "highlight.color.purple" = "Күлгін";
 "highlight.color.pink" = "Қызғылт";
-"highlight.color.teal" = "Көкшіл жасыл";
-"highlight.color.orange" = "Қызғылт сары";
 /* Selector UI */
 "reading.selector.selectMushaf.short" = "Таңдау";
 "reading.selector.selectMushaf.long" = "Ағымдағы Мусхаф ретінде орнату";
@@ -412,6 +409,8 @@
 "home.continue-reading.title" = "Оқуды жалғастыру";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Оқу бетбелгілері";
+/* Default name for an unnamed reading bookmark. %@ is the localized slot number (1, 2, or 3). */
+"bookmarks.reading.numbered-name" = "Оқу бетбелгісі %@";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Азырақ көрсету";
 /* Reading bookmarks menu explanation below its title. */
@@ -430,21 +429,21 @@
 "bookmarks.reading.move-here" = "Осында жылжыту";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Осында қою";
-/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
-"bookmarks.reading.name.accessibility-label" = "%@ бетбелгісінің атауы";
+/* Placeholder and VoiceOver label for the rename field. %@ is the default bookmark name. */
+"bookmarks.reading.name.accessibility-label" = "«%@» атауы";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Ашу";
-/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.set-named-here" = "Осында қою: %@";
-/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.move-named-here" = "Осында жылжыту: %@";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.remove-named" = "Жою: %@";
-/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+/* Toast after saving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "«%1$@» бетбелгісі %2$@ жерінде сақталды";
-/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+/* Toast after moving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "«%1$@» бетбелгісі %2$@ жеріне жылжытылды";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+/* Toast after removing a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%2$@ жеріндегі «%1$@» бетбелгісі жойылды";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Жайылған";
@@ -506,7 +505,7 @@
 "sync.held.collection" = "«%@» жинағы";
 /* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "%@ бетбелгісі";
-/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
+/* An item that doesn't sync: a reading bookmark, where %@ is its custom name. */
 "sync.held.reading-bookmark" = "«%@» оқу бетбелгісі";
 /* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Оқу барысы";

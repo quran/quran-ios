@@ -60,7 +60,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertFalse(button.isEnabled)
     }
 
-    func test_button_unnamedLikelyReadingElsewhere_offersMovingItAndTellsVoiceOverItsColorAndWhereItIs() async throws {
+    func test_button_unnamedLikelyReadingElsewhere_offersMovingItAndTellsVoiceOverItsDefaultNameAndWhereItIs() async throws {
         try await place(.teal, at: page(10))
         await observe { $0.count == 1 }
 
@@ -71,7 +71,8 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertFalse(button.isHere)
         XCTAssertEqual(button.action, .moveHere)
         let location = MultipartText.localizedFormat("bookmarks.reading.location", "\(page: page(10))").accessibilityText
-        XCTAssertEqual(button.accessibilityValue, l("highlight.color.teal") + l("list.separator.comma") + location)
+        XCTAssertEqual(button.accessibilityLabel, ReadingBookmarkSlot.teal.displayName)
+        XCTAssertEqual(button.accessibilityValue, location)
     }
 
     func test_button_likelyReadingOnTheSpreadsOtherPage_isHere() async throws {

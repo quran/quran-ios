@@ -39,7 +39,7 @@ struct ReadingBookmarkMenuRow: View {
         Action(item.placement, currentPlacements: currentPlacements)
     }
 
-    /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
+    /// VoiceOver's name for the action, naming the bookmark, like "Remove Reading Bookmark 1".
     var actionAccessibilityLabel: String {
         action.title(for: item)
     }

@@ -54,7 +54,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         XCTAssertEqual(storedBookmark?.placement, .unplaced)
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            lFormat("bookmarks.reading.named.removed", l("highlight.color.orange"), "Al-Kahf, Page 300")
+            lFormat("bookmarks.reading.named.removed", "Reading Bookmark 2", "Al-Kahf, Page 300")
         )
     }
 
@@ -82,7 +82,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
 
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            lFormat("bookmarks.reading.named.saved", l("highlight.color.orange"), "At-Tawbah, Page 200")
+            lFormat("bookmarks.reading.named.saved", "Reading Bookmark 2", "At-Tawbah, Page 200")
         )
     }
 

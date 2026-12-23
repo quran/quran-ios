@@ -17,7 +17,9 @@ struct ReaderReadingBookmarkButton: Equatable {
         isEnabled = true
         isHere = action == .remove
         self.action = action
-        accessibilityValue = AyahMenuUI.ReadingBookmarkRow(likely, target: target).nameAndLocationAccessibilityText
+        let row = AyahMenuUI.ReadingBookmarkRow(likely, target: target)
+        accessibilityLabel = row.readerAccessibilityLabel
+        accessibilityValue = row.nameAndLocationAccessibilityText
     }
 
     /// A disabled button while the bookmarks load, since its popover can't tell yet whether it moves a bookmark.
@@ -26,6 +28,7 @@ struct ReaderReadingBookmarkButton: Equatable {
         isEnabled = false
         isHere = false
         action = nil
+        accessibilityLabel = nil
         accessibilityValue = nil
     }
 
@@ -39,6 +42,7 @@ struct ReaderReadingBookmarkButton: Equatable {
     let isHere: Bool
     /// What the popover's button does to the likely reading.
     let action: ReadingBookmarkTargetAction?
-    /// Which reading and where, like "Teal, at Page 21", for VoiceOver.
+    /// The reader supplies a generic label while loading.
+    let accessibilityLabel: String?
     let accessibilityValue: String?
 }

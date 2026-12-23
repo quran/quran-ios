@@ -141,7 +141,7 @@ extension AyahMenuUI.ReadingBookmarkRow {
     /// Like "Khatmah · at Al-Fātihah, Ayah 5" or "Saved here". Every location has one, so the button keeps its height
     /// when the reading moves here or away.
     var subtitle: MultipartText {
-        guard let name else {
+        guard let name = customName else {
             return locationText
         }
         return "\(name)\(l("sync.separator"))\(locationText)"
@@ -149,23 +149,27 @@ extension AyahMenuUI.ReadingBookmarkRow {
 
     /// The name over where it is, for where the subtitle doesn't fit one line, so no line starts or ends with the dot.
     var subtitleLines: [MultipartText] {
-        guard let name else {
+        guard let name = customName else {
             return []
         }
         return [.text(name), locationText]
     }
 
-    /// What the icon and subtitle show, then the New badge, like "Reading Bookmark: Teal, at Al-Fātihah, Ayah 5".
+    /// What the icon and subtitle show, then the New badge, like "Reading Bookmark 1, at Al-Fātihah, Ayah 5".
     var accessibilityValue: String {
         let parts = [accessibilityDescription, locationText.accessibilityText]
             + (showsNewBadge ? [l("ayah.menu.reading-bookmark.new")] : [])
         return parts.joined(separator: l("list.separator.comma"))
     }
 
-    /// Which reading and where, like "Teal, at Al-Fātihah, Ayah 5", for a control whose label already says it's a
-    /// reading bookmark.
+    /// The reader button uses the default name as its label unless the user has named the bookmark.
+    public var readerAccessibilityLabel: String {
+        customName == nil ? slot.displayName : l("ayah.menu.reading-bookmark.title")
+    }
+
+    /// VoiceOver reads the custom name, if any, and the location after the reader button's label.
     public var nameAndLocationAccessibilityText: String {
-        [displayName, locationText.accessibilityText].joined(separator: l("list.separator.comma"))
+        [customName, locationText.accessibilityText].compactMap { $0 }.joined(separator: l("list.separator.comma"))
     }
 
     private var locationText: MultipartText {

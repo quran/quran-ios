@@ -91,6 +91,25 @@ final class LocalizationCatalogTests: XCTestCase {
         }
     }
 
+    func testArabicReadingBookmarkDefaultsFollowTheNumberingSystem() {
+        for (identifier, language, digits) in [
+            ("ar_SA", "ar-SA", ["١", "٢", "٣"]),
+            ("ar_MA", "ar-MA", ["1", "2", "3"]),
+            ("ar_AE", "ar-AE", ["1", "2", "3"]),
+            ("ar_SA@numbers=latn", "ar-SA", ["1", "2", "3"]),
+        ] {
+            let formatter = NumberFormatter()
+            formatter.locale = Locale(identifier: identifier).fixedLocaleNumbers(systemLanguages: [language], appLanguages: [language])
+            // Foundation can wrap %@ in directional isolates in a right-to-left format.
+            let names = (1 ... 3).map {
+                lFormat("bookmarks.reading.numbered-name", language: .arabic, formatter.format($0))
+                    .replacingOccurrences(of: "\u{2068}", with: "")
+                    .replacingOccurrences(of: "\u{2069}", with: "")
+            }
+            XCTAssertEqual(names, digits.map { "إشارة القراءة المرجعية \($0)" }, identifier)
+        }
+    }
+
     func testReferenceFormatsUseEachLocalizationsComma() throws {
         let commas = [
             "ar": "، ",

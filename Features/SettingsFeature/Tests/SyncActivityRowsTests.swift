@@ -52,7 +52,7 @@ final class SyncActivityRowsTests: XCTestCase {
         XCTAssertEqual(row.reason, l("sync.held.reason.not-linked"))
     }
 
-    func test_heldReadingBookmark_withoutAName_usesItsColor() throws {
+    func test_heldReadingBookmark_withoutAName_usesItsDefaultNameOnce() throws {
         let lookup = HeldItemLookup(readingBookmarks: [
             MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: nil, lastUpdated: date(1)),
         ])
@@ -60,7 +60,17 @@ final class SyncActivityRowsTests: XCTestCase {
         let row = try XCTUnwrap(HeldItemRow.rows(for: [heldItem(.readingBookmark, id: "rb", reason: .tooLong)], lookup: lookup).first)
 
         XCTAssertEqual(row.kind, .bookmark)
-        XCTAssertEqual(row.title.accessibilityText, lFormat("sync.held.reading-bookmark", l("highlight.color.orange")))
+        XCTAssertEqual(row.title.accessibilityText, "Reading Bookmark 2")
+    }
+
+    func test_heldReadingBookmark_withACustomName_keepsTheReadingBookmarkTitle() throws {
+        let lookup = HeldItemLookup(readingBookmarks: [
+            MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: "Khatmah", lastUpdated: date(1)),
+        ])
+
+        let row = try XCTUnwrap(HeldItemRow.rows(for: [heldItem(.readingBookmark, id: "rb", reason: .tooLong)], lookup: lookup).first)
+
+        XCTAssertEqual(row.title.accessibilityText, lFormat("sync.held.reading-bookmark", "Khatmah"))
     }
 
     /// A note on this device whose verses don't exist isn't deleted: it shows the verse numbers it has.

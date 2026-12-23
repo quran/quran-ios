@@ -39,6 +39,7 @@ extension UIBarButtonItem {
         view.isEnabled = button.isEnabled
         isEnabled = button.isEnabled
         view.longPress = showAll
+        view.accessibilityLabel = button.accessibilityLabel ?? l("ayah.menu.reading-bookmark.title")
         view.accessibilityValue = button.accessibilityValue
         view.accessibilityCustomActions = button.isEnabled
             ? [UIAccessibilityCustomAction(name: l("bookmarks.reading.title")) { _ in

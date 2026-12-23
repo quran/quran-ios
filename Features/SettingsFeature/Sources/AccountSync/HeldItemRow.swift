@@ -88,7 +88,9 @@ struct HeldItemRow: Identifiable {
             guard let bookmark = lookup.readingBookmarksByID[item.id] else {
                 return .text(l("sync.held.deleted-bookmark"))
             }
-            let name = bookmark.name.flatMap { $0.isEmpty ? nil : $0 } ?? ReadingBookmarkSlot(bookmark.slot).displayName
+            guard let name = bookmark.name, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                return .text(ReadingBookmarkSlot(bookmark.slot).displayName)
+            }
             return .localizedFormat("sync.held.reading-bookmark", .text(name))
         case .readingSession:
             return .text(l("sync.held.reading-progress"))

@@ -39,7 +39,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
 
         XCTAssertEqual(row.action, .remove)
         XCTAssertEqual(row.actionStyle, .destructive)
-        XCTAssertEqual(row.actionAccessibilityLabel, lFormat("bookmarks.reading.remove-named", l("highlight.color.orange")))
+        XCTAssertEqual(row.actionAccessibilityLabel, lFormat("bookmarks.reading.remove-named", "Reading Bookmark 2"))
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
     }
 

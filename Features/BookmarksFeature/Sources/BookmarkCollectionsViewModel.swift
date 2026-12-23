@@ -368,7 +368,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         renamingReadingBookmark = bookmark.slot
     }
 
-    /// Renames the reading bookmark in `slot`; an empty name clears it, so the bookmark goes by its color.
+    /// Renames the reading bookmark in `slot`. An empty name restores the slot's default.
     func renameReadingBookmark(in slot: ReadingBookmarkSlot) async {
         let name = readingBookmarkName.trimmingCharacters(in: .whitespacesAndNewlines)
         // The bookmark can be cleared while the alert is open.

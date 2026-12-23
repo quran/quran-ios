@@ -85,7 +85,7 @@ final class HeldItemEditor: ObservableObject, NoteEditorListener {
         }
     }
 
-    /// Renames the reading bookmark in `slot`; an empty name clears it, so the bookmark goes by its color.
+    /// Renames the reading bookmark in `slot`. An empty name restores the slot's default.
     func renameReadingBookmark(in slot: ReadingBookmarkSlot) async {
         let name = pendingName.trimmingCharacters(in: .whitespacesAndNewlines)
         do {

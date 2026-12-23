@@ -38,8 +38,8 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
         item.configureReadingBookmark(button, tap: {}, showAll: {})
 
         let view = try XCTUnwrap(item.customView)
-        XCTAssertEqual(view.accessibilityLabel, l("ayah.menu.reading-bookmark.title"))
-        XCTAssertEqual(view.accessibilityValue, l("highlight.color.teal") + l("list.separator.comma") + l("bookmarks.reading.not-placed"))
+        XCTAssertEqual(view.accessibilityLabel, "Reading Bookmark 1")
+        XCTAssertEqual(view.accessibilityValue, l("bookmarks.reading.not-placed"))
     }
 
     // MARK: Private

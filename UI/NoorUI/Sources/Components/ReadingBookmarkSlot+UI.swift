@@ -4,16 +4,14 @@ import SwiftUI
 import UIKit
 
 public extension ReadingBookmarkSlot {
-    /// Slots share the highlight color names.
+    /// The localized default for this slot, numbered like Quran.com's. Only a custom name is stored and synced.
     var displayName: String {
-        switch self {
-        case .teal:
-            l("highlight.color.teal")
-        case .orange:
-            l("highlight.color.orange")
-        case .red:
-            l("highlight.color.red")
+        let number = switch self {
+        case .teal: 1
+        case .orange: 2
+        case .red: 3
         }
+        return lFormat("bookmarks.reading.numbered-name", NumberFormatter.shared.format(number))
     }
 
     var color: UIColor {

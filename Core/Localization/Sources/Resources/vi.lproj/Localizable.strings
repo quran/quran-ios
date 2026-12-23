@@ -308,16 +308,13 @@
 "ayah.menu.reading-bookmark.removed" = "Dấu trang đọc tại %@ đã được xóa";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Mới";
-/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's custom name */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-"highlight.color.red" = "Đỏ";
 "highlight.color.green" = "Xanh lá";
 "highlight.color.blue" = "Xanh dương";
 "highlight.color.yellow" = "Vàng";
 "highlight.color.purple" = "Tím";
 "highlight.color.pink" = "Hồng";
-"highlight.color.teal" = "Xanh mòng két";
-"highlight.color.orange" = "Cam";
 /* Selector UI */
 "reading.selector.selectMushaf.short" = "Chọn";
 "reading.selector.selectMushaf.long" = "Đặt làm Mushaf hiện tại";
@@ -412,6 +409,8 @@
 "home.continue-reading.title" = "Đọc tiếp";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Dấu trang đọc";
+/* Default name for an unnamed reading bookmark. %@ is the localized slot number (1, 2, or 3). */
+"bookmarks.reading.numbered-name" = "Dấu trang đọc %@";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Hiển thị ít hơn";
 /* Reading bookmarks menu explanation below its title. */
@@ -430,21 +429,21 @@
 "bookmarks.reading.move-here" = "Chuyển đến đây";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Đặt tại đây";
-/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
-"bookmarks.reading.name.accessibility-label" = "Tên dấu trang %@";
+/* Placeholder and VoiceOver label for the rename field. %@ is the default bookmark name. */
+"bookmarks.reading.name.accessibility-label" = "Tên cho %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Mở";
-/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.set-named-here" = "Đặt %@ tại đây";
-/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.move-named-here" = "Chuyển %@ đến đây";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.remove-named" = "Xóa %@";
-/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+/* Toast after saving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ đã được lưu tại %2$@";
-/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+/* Toast after moving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ đã được chuyển đến %2$@";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+/* Toast after removing a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ tại %2$@ đã được xóa";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Đã mở rộng";
@@ -506,7 +505,7 @@
 "sync.held.collection" = "Bộ sưu tập “%@”";
 /* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Dấu trang tại %@";
-/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
+/* An item that doesn't sync: a reading bookmark, where %@ is its custom name. */
 "sync.held.reading-bookmark" = "Dấu trang đọc “%@”";
 /* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Tiến độ đọc";

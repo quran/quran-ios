@@ -17,7 +17,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
 
         XCTAssertEqual(
             button.accessibilityLabel,
-            "Al-Baqarah, Ayah 255; Reading Bookmark: Teal; Reading Bookmark: Orange"
+            "Al-Baqarah, Ayah 255; Reading Bookmark 1; Reading Bookmark 2"
         )
     }
 
@@ -32,7 +32,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
 
         XCTAssertEqual(
             button.accessibilityLabel,
-            "Al-Baqarah, Ayah 78; Reading Bookmark: Teal; Reading Bookmark: Khatmah"
+            "Al-Baqarah, Ayah 78; Reading Bookmark 1; Reading Bookmark: Khatmah"
         )
     }
 
@@ -144,7 +144,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
             onTap: { _ in }
         )
 
-        XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Teal; Reading Bookmark: Red")
+        XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark 1; Reading Bookmark 3")
     }
 
     func test_pageRibbons_accessibilityLabelUsesCustomReadingBookmarkNames() {
@@ -155,7 +155,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
             onTap: { _ in }
         )
 
-        XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Hifz; Reading Bookmark: Red")
+        XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Hifz; Reading Bookmark 3")
     }
 
     func test_pageRibbons_stepByAFractionOfTheirWidth() {
@@ -182,7 +182,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let indicators: Set<AyahIndicator> = [orange, .note, teal]
 
         XCTAssertEqual(indicators.ordered, [teal, orange, .note])
-        XCTAssertEqual(teal.accessibilityLabel, "Reading Bookmark: Teal")
+        XCTAssertEqual(teal.accessibilityLabel, "Reading Bookmark 1")
     }
 
     func test_readingPins_useCustomReadingBookmarkNames() {

@@ -308,16 +308,13 @@
 "ayah.menu.reading-bookmark.removed" = "Leseposition bei %@ entfernt";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Neu";
-/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
+/* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's custom name */
 "ayah.indicator.reading-bookmark" = "%1$@: %2$@";
-"highlight.color.red" = "Rot";
 "highlight.color.green" = "Grün";
 "highlight.color.blue" = "Blau";
 "highlight.color.yellow" = "Gelb";
 "highlight.color.purple" = "Lila";
 "highlight.color.pink" = "Rosa";
-"highlight.color.teal" = "Petrol";
-"highlight.color.orange" = "Orange";
 /* Selector UI */
 "reading.selector.selectMushaf.short" = "Auswählen";
 "reading.selector.selectMushaf.long" = "Als aktuellen Mushaf festlegen";
@@ -412,6 +409,8 @@
 "home.continue-reading.title" = "Weiterlesen";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Lesepositionen";
+/* Default name for an unnamed reading bookmark. %@ is the localized slot number (1, 2, or 3). */
+"bookmarks.reading.numbered-name" = "Lesezeichen %@";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Weniger anzeigen";
 /* Reading bookmarks menu explanation below its title. */
@@ -430,21 +429,21 @@
 "bookmarks.reading.move-here" = "Hierher verschieben";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Hier setzen";
-/* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
-"bookmarks.reading.name.accessibility-label" = "Name des Lesezeichens %@";
+/* Placeholder and VoiceOver label for the rename field. %@ is the default bookmark name. */
+"bookmarks.reading.name.accessibility-label" = "Name für %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
 "bookmarks.reading.open" = "Öffnen";
-/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that places an unplaced reading bookmark at the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.set-named-here" = "%@ hier setzen";
-/* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that moves a reading bookmark to the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.move-named-here" = "%@ hierher verschieben";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
+/* Action that removes a reading bookmark from the current ayah or page. %@ is the custom or default bookmark name. */
 "bookmarks.reading.remove-named" = "%@ entfernen";
-/* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
+/* Toast after saving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ bei %2$@ gespeichert";
-/* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
+/* Toast after moving a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ nach %2$@ verschoben";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
+/* Toast after removing a reading bookmark the action named. %1$@ is the custom or default bookmark name and %2$@ is the ayah or page it was on. */
 "bookmarks.reading.named.removed" = "%1$@ bei %2$@ entfernt";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Ausgeklappt";
@@ -506,7 +505,7 @@
 "sync.held.collection" = "Sammlung „%@“";
 /* An item that doesn't sync: a verse bookmark, where %@ is the verse, such as "Al-Kahf 18:10". */
 "sync.held.bookmark" = "Lesezeichen bei %@";
-/* An item that doesn't sync: a reading bookmark, where %@ is its name or color. */
+/* An item that doesn't sync: a reading bookmark, where %@ is its custom name. */
 "sync.held.reading-bookmark" = "Leseposition „%@“";
 /* An item that doesn't sync: the user's reading progress. */
 "sync.held.reading-progress" = "Lesefortschritt";

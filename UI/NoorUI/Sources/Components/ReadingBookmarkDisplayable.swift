@@ -1,3 +1,4 @@
+import Foundation
 import Localization
 import QuranAnnotations
 
@@ -8,14 +9,21 @@ public protocol ReadingBookmarkDisplayable {
 
 public extension ReadingBookmarkDisplayable {
     var displayName: String {
-        name ?? slot.displayName
+        customName ?? slot.displayName
     }
 }
 
 extension ReadingBookmarkDisplayable {
-    /// Which reading bookmark, for VoiceOver, like "Reading Bookmark: Teal".
+    var customName: String? {
+        guard let name, !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+        return name
+    }
+
     var accessibilityDescription: String {
-        lFormat("ayah.indicator.reading-bookmark", l("ayah.menu.reading-bookmark.title"), displayName)
+        guard let customName else { return slot.displayName }
+        return lFormat("ayah.indicator.reading-bookmark", l("ayah.menu.reading-bookmark.title"), customName)
     }
 }
 

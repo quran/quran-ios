@@ -65,7 +65,7 @@ public enum ReadingBookmarkTargetAction: Equatable {
 
     // MARK: Public
 
-    /// The action naming the reading, by its color when it has no name, like "Move Teal Here".
+    /// The action with the custom or default name, like "Move Reading Bookmark 1 Here".
     public func title(for bookmark: some ReadingBookmarkDisplayable) -> String {
         let name = bookmark.displayName
         return switch self {
@@ -102,7 +102,7 @@ public extension [ReadingBookmark] {
 public enum ReadingBookmarkNaming {
     /// The likely reading, offered on its own: its name, or "Reading bookmark" when it has none.
     case likely
-    /// A reading offered beside the others: its name, or its color when it has none.
+    /// A reading offered beside the others uses its custom or default name.
     case distinct
 
     // MARK: Public

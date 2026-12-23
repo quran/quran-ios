@@ -296,7 +296,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertEqual(stored?.placement, .ayah(ayah(2)))
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            MultipartText.localizedFormat("bookmarks.reading.named.saved", .text(l("highlight.color.teal")), "\(ayah: ayah(2))")
+            MultipartText.localizedFormat("bookmarks.reading.named.saved", .text("Reading Bookmark 1"), "\(ayah: ayah(2))")
                 .accessibilityText
         )
     }

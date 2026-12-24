@@ -47,6 +47,23 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.overlays, service.overlays)
     }
 
+    func testPressingAnAyahThatStartsOnThePageBeforeKeepsThePage() {
+        let sut = makeSUT(initialPage: page(4))
+        let pressed = page(3).verses[0]
+
+        sut.onViewLongPressStarted(at: .zero, sourceView: UIView(), verse: pressed)
+        scheduler.advance()
+
+        XCTAssertEqual(service.overlays.selectedVerses, [pressed])
+        XCTAssertEqual(sut.visiblePages, [page(4)])
+
+        // Moving to another ayah in the menu shows its page.
+        sut.highlightTranslationVerse(page(3).verses[1])
+        scheduler.advance()
+
+        XCTAssertEqual(sut.visiblePages, [page(3)])
+    }
+
     func testPlaybackOnAnotherPageCanStopAfterNavigating() {
         let playing = Quran.hafsMadani1405.pages[2].firstVerse
         let sut = makeSUT()

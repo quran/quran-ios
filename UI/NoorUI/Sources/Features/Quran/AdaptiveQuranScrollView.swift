@@ -39,14 +39,13 @@ public struct AdaptiveQuranScrollView<Header: View, Footer: View, Content: View>
                 }
             }
         }
-        .onReadableInsetsChange { readableInsets = $0 }
     }
 
     // MARK: Private
 
+    @Environment(\.readableInsets) private var readableInsets
     @State private var headerSize: CGSize = .zero
     @State private var footerSize: CGSize = .zero
-    @State private var readableInsets: EdgeInsets = .zero
 
     private let header: Header
     private let footer: Footer

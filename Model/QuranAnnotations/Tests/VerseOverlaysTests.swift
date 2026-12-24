@@ -44,6 +44,30 @@ final class VerseOverlaysTests: XCTestCase {
         XCTAssertNil(restricted.pointedWord)
     }
 
+    func test_restricted_keepsAnAyahThatEndsOnThePage() throws {
+        // Regression: 6:73 starts on IndoPak's page 137, so nothing marked the rest of it on page 138.
+        let quran = Reading.indoPak.quran
+        let ayah = try XCTUnwrap(AyahNumber(quran: quran, sura: 6, ayah: 73))
+        let end = try XCTUnwrap(quran.pages.first { $0.pageNumber == 138 })
+        var overlays = VerseOverlays()
+        overlays.dimsOtherAyahs = true
+        overlays.playingVerses = [ayah]
+        overlays.selectedVerses = [try XCTUnwrap(ayah.previous), ayah]
+        overlays.readingBookmarks = [
+            PlacedReadingBookmark(id: "1", slot: .red, placement: .ayah(ayah), modifiedOn: .distantPast),
+        ]
+
+        for page in [ayah.page, end] {
+            let restricted = overlays.restricted(to: page)
+            XCTAssertEqual(restricted.playingVerses, [ayah])
+            XCTAssertEqual(restricted.selectedVerses.last, ayah)
+            XCTAssertEqual(restricted.readingBookmarksByVerse.keys.map { $0 }, [ayah])
+            XCTAssertEqual(overlays.undimmedVerses(on: page)?.contains(ayah), true)
+        }
+        XCTAssertEqual(overlays.restricted(to: end).selectedVerses, [ayah])
+        XCTAssertEqual(overlays.restricted(to: try XCTUnwrap(end.next)).playingVerses, [])
+    }
+
     func test_scrollingTarget_prefersPlayingVerseOverNavigation() {
         let verses = Quran.hafsMadani1405.pages[0].verses
         var overlays = VerseOverlays()

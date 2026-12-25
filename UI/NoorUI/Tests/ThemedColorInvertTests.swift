@@ -81,45 +81,15 @@ final class ThemedColorInvertTests: XCTestCase {
         }
     }
 
-    func test_frozenPage_colorsInkLikeTheShader() throws {
+    /// Audio turns the page behind Control Center, and the page that shows up missed `willResignActive`. Core Graphics
+    /// draws the layers here, like the app once it has no GPU: it skips the ink shader.
+    func test_pageShownWhileTheAppIsInactive_keepsItsInkWithoutTheGPU() throws {
         guard #available(iOS 17.0, *) else { throw XCTSkip("The ink shader needs iOS 17") }
-        // Black, dark gray and mid gray ink, colored art, a bright color, white and see-through ink.
-        let colors = [0x000000, 0x1C2127, 0x808080, 0x04943C, 0x5A4A42, 0xE01020, 0xFFFFFF].map { UIColor(sRGB: $0) }
-            + [UIColor(white: 0, alpha: 0.5), UIColor(sRGB: 0x04943C).withAlphaComponent(0.5)]
-        for style in ThemeStyle.styles {
-            for scheme in [ColorScheme.light, .dark] {
-                for color in colors {
-                    let live = try rendered(color, style, colorScheme: scheme)
-                    let frozen = try frozen(color, style, colorScheme: scheme)
-                    assertEqual(frozen, live, "\(style) \(scheme) \(color)")
-                }
-            }
-        }
-    }
-
-    /// Audio turns the page behind Control Center or on a locked phone, and the page that shows up missed
-    /// `willResignActive`. Core Graphics draws the layers here, like the app without a GPU: it skips the ink shader.
-    func test_pageShownWhileTheAppIsNotActive_drawsInkWithoutTheGPU() throws {
-        guard #available(iOS 17.0, *) else { throw XCTSkip("The ink shader needs iOS 17") }
-        let ink = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppActive: false))
+        let ink = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppInactive: true))
         assertEqual(ink, pixel(of: textColor(.calm, .light)))
 
-        let liveInk = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppActive: true))
+        let liveInk = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppInactive: false))
         XCTAssertNotEqual(liveInk, ink, "The live page draws without the GPU, so this test proves nothing")
-    }
-
-    func test_frozenPage_keepsTheImageUpright() throws {
-        let image = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { context in
-            UIColor.black.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 4, height: 2))
-        }
-        let frozen = try XCTUnwrap(QuranThemedImage.render(
-            image, size: CGSize(width: 4, height: 4), scale: 2, themeStyle: .original, colorScheme: .light
-        ))
-        XCTAssertEqual(frozen.size, CGSize(width: 4, height: 4))
-        let cgImage = try XCTUnwrap(frozen.cgImage)
-        XCTAssertEqual(alpha(of: cgImage.cropping(to: CGRect(x: 2, y: 1, width: 1, height: 1))), 255)
-        XCTAssertEqual(alpha(of: cgImage.cropping(to: CGRect(x: 2, y: 6, width: 1, height: 1))), 0)
     }
 
     // MARK: Private
@@ -149,28 +119,6 @@ final class ThemedColorInvertTests: XCTestCase {
         }
     }
 
-    private func frozen(_ color: UIColor, _ style: ThemeStyle, colorScheme: ColorScheme) throws -> [Int] {
-        let image = try XCTUnwrap(QuranThemedImage.render(
-            solidImage(color), size: CGSize(width: 4, height: 4), scale: 1, themeStyle: style, colorScheme: colorScheme
-        ))
-        let cgImage = try XCTUnwrap(image.cgImage)
-        return pixel { $0.draw(cgImage, in: CGRect(x: 0, y: 0, width: 1, height: 1)) }
-    }
-
-    private func alpha(of image: CGImage?) -> Int {
-        guard let image else { return -1 }
-        var data = [UInt8](repeating: 0, count: 4)
-        data.withUnsafeMutableBytes { bytes in
-            let context = CGContext(
-                data: bytes.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
-                space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            )!
-            context.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-        }
-        return Int(data[3])
-    }
-
     private func solidImage(_ color: UIColor) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { context in
             color.setFill()
@@ -185,7 +133,7 @@ final class ThemedColorInvertTests: XCTestCase {
         colorScheme: ColorScheme,
         themeColorScheme: ColorScheme? = nil
     ) throws -> [Int] {
-        let renderer = ImageRenderer(content: QuranThemedImage(image: solidImage(color), isAppActive: true)
+        let renderer = ImageRenderer(content: QuranThemedImage(image: solidImage(color), isAppInactive: false)
             .frame(width: 4, height: 4)
             .environment(\.themeStyle, style)
             .environment(\.colorScheme, colorScheme)

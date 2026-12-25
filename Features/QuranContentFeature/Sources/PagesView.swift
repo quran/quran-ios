@@ -18,7 +18,7 @@ struct PagesView: View {
             let strategy = pagingStrategy(with: geometry)
             QuranPaginationView(
                 pagingStrategy: strategy,
-                selection: $viewModel.visiblePages,
+                selection: Binding(get: { viewModel.pagesOnScreen }, set: { viewModel.visiblePages = $0 }),
                 pages: viewModel.deps.quran.pages,
                 onVisiblePageChanged: viewModel.onVisiblePageChanged
             ) { page in

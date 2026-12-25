@@ -227,6 +227,32 @@ final class ContentViewModelTests: XCTestCase {
         XCTAssertEqual(sut.visiblePages, [page(6)])
     }
 
+    func testPlaybackInTheBackgroundKeepsTheDrawnPageUntilTheAppIsBack() {
+        let sut = makeSUT(initialPage: page(4))
+        notificationCenter.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
+
+        sut.highlightReadingAyah(page(5).firstVerse)
+        scheduler.advance()
+        sut.highlightReadingAyah(page(6).firstVerse)
+        scheduler.advance()
+
+        XCTAssertEqual(sut.visiblePages, [page(6)])
+        XCTAssertEqual(sut.pagesOnScreen, [page(4)])
+
+        notificationCenter.post(name: UIApplication.willEnterForegroundNotification, object: nil)
+
+        XCTAssertEqual(sut.pagesOnScreen, [page(6)])
+    }
+
+    func testPagesOnScreenFollowTheVisiblePages() {
+        let sut = makeSUT(initialPage: page(4))
+
+        sut.highlightReadingAyah(page(5).firstVerse)
+        scheduler.advance()
+
+        XCTAssertEqual(sut.pagesOnScreen, [page(5)])
+    }
+
     // MARK: Dim Other Ayahs
 
     func testOverlaysStartWithTheDimOtherAyahsPreference() {
@@ -252,6 +278,7 @@ final class ContentViewModelTests: XCTestCase {
 
     private let service = VerseOverlayService()
     private let scheduler = DispatchQueue.test
+    private let notificationCenter = NotificationCenter()
     private let container = AppDependenciesFake()
     private var previousQuranMode = QuranMode.arabic
     private var previousDimsOtherAyahs = false
@@ -303,6 +330,11 @@ final class ContentViewModelTests: XCTestCase {
         )
         let input = initialPage.map { QuranInput(initialPage: $0, lastPage: nil, navigationAyah: navigationAyah) }
             ?? QuranInput(initialPage: verse(1).page, lastPage: nil, navigationAyah: verse(1))
-        return ContentViewModel(deps: deps, input: input, scheduler: scheduler.eraseToAnyScheduler())
+        return ContentViewModel(
+            deps: deps,
+            input: input,
+            scheduler: scheduler.eraseToAnyScheduler(),
+            notificationCenter: notificationCenter
+        )
     }
 }

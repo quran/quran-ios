@@ -64,12 +64,18 @@ public final class ContentViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
-    init(deps: Deps, input: QuranInput, scheduler: AnySchedulerOf<DispatchQueue> = .main) {
+    init(
+        deps: Deps,
+        input: QuranInput,
+        scheduler: AnySchedulerOf<DispatchQueue> = .main,
+        notificationCenter: NotificationCenter = .default
+    ) {
         self.deps = deps
         self.input = input
 
         anchorPage = input.initialPage
         visiblePages = [input.initialPage]
+        pagesOnScreen = [input.initialPage]
 
         let overlayService = deps.overlayService
         navigationHighlighter = NavigationHighlighter(overlayService: overlayService, scheduler: scheduler)
@@ -112,6 +118,13 @@ public final class ContentViewModel: ObservableObject {
             .sink { [weak self] _ in self?.updateQuranModeCrashContext() }
             .store(in: &cancellables)
 
+        notificationCenter.publisher(for: UIApplication.didEnterBackgroundNotification)
+            .sink { [weak self] _ in self?.isInBackground = true }
+            .store(in: &cancellables)
+        notificationCenter.publisher(for: UIApplication.willEnterForegroundNotification)
+            .sink { [weak self] _ in self?.isInBackground = false }
+            .store(in: &cancellables)
+
         updateQuranModeCrashContext()
 
         configureInitialPage()
@@ -119,6 +132,12 @@ public final class ContentViewModel: ObservableObject {
 
     // MARK: Public
 
+    /// The pages the reader shows. Audio keeps moving `visiblePages` in the background, where iOS denies the app the
+    /// GPU that draws a new page's ink but still redraws the app for the app switcher. So the pages already drawn stay
+    /// until the app is back.
+    @Published public private(set) var pagesOnScreen: [Page]
+
+    /// The pages the reader is on.
     @Published public var visiblePages: [Page] {
         didSet {
             // A swipe moves off the anchor; re-anchor at the first visible page.
@@ -126,6 +145,7 @@ public final class ContentViewModel: ObservableObject {
                 anchorPage = firstPage
             }
             visiblePagesUpdated()
+            updatePagesOnScreen()
         }
     }
 
@@ -257,6 +277,10 @@ public final class ContentViewModel: ObservableObject {
     /// The page the reader is on, always one of the visible pages. Single pages show it after a spread.
     private var anchorPage: Page
 
+    private var isInBackground = false {
+        didSet { updatePagesOnScreen() }
+    }
+
     private var longPressData: LongPressData? {
         didSet {
             overlays.selectedVerses = selectedVerses ?? []
@@ -280,6 +304,12 @@ public final class ContentViewModel: ObservableObject {
         let pages = pagingStrategy.visiblePages(containing: page, in: deps.quran.pages)
         if pages != visiblePages {
             visiblePages = pages
+        }
+    }
+
+    private func updatePagesOnScreen() {
+        if !isInBackground, pagesOnScreen != visiblePages {
+            pagesOnScreen = visiblePages
         }
     }
 

@@ -45,7 +45,7 @@ extension EnvironmentValues {
     /// Quran pages are dark in the quiet theme whatever the appearance mode, so their images and
     /// chrome follow this instead of `themeColorScheme`.
     public var quranPageColorScheme: ColorScheme {
-        themeStyle.quranPageColorScheme(themeColorScheme)
+        themeStyle == .quiet ? .dark : themeColorScheme
     }
 
     public var themeColors: ThemeColors {
@@ -55,13 +55,6 @@ extension EnvironmentValues {
     var themeColorSchemeOverride: ColorScheme? {
         get { self[ThemeColorSchemeOverrideKey.self] }
         set { self[ThemeColorSchemeOverrideKey.self] = newValue }
-    }
-}
-
-extension ThemeStyle {
-    /// See `EnvironmentValues.quranPageColorScheme`.
-    func quranPageColorScheme(_ colorScheme: ColorScheme) -> ColorScheme {
-        self == .quiet ? .dark : colorScheme
     }
 }
 

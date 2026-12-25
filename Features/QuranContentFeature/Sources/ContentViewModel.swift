@@ -132,12 +132,9 @@ public final class ContentViewModel: ObservableObject {
 
     // MARK: Public
 
-    /// The pages the reader shows. Audio keeps moving `visiblePages` in the background, where iOS denies the app the
-    /// GPU that draws a new page's ink but still redraws the app for the app switcher. So the pages already drawn stay
-    /// until the app is back.
+    /// Follows `visiblePages`, except in the background, where iOS denies the GPU a new page needs.
     @Published public private(set) var pagesOnScreen: [Page]
 
-    /// The pages the reader is on.
     @Published public var visiblePages: [Page] {
         didSet {
             // A swipe moves off the anchor; re-anchor at the first visible page.

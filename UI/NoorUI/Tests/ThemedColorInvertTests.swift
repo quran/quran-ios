@@ -81,8 +81,7 @@ final class ThemedColorInvertTests: XCTestCase {
         }
     }
 
-    /// Audio turns the page behind Control Center, and the page that shows up missed `willResignActive`. Core Graphics
-    /// draws the layers here, like the app once it has no GPU: it skips the ink shader.
+    /// Core Graphics skips the ink shader, like an app without the GPU.
     func test_pageShownWhileTheAppIsInactive_keepsItsInkWithoutTheGPU() throws {
         guard #available(iOS 17.0, *) else { throw XCTSkip("The ink shader needs iOS 17") }
         let ink = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppInactive: true))
@@ -105,7 +104,7 @@ final class ThemedColorInvertTests: XCTestCase {
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
-        // Gives the measured size time to settle.
+        // Waits for the size to be measured.
         let deadline = Date(timeIntervalSinceNow: 0.3)
         while Date() < deadline {
             window.layoutIfNeeded()

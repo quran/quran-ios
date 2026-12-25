@@ -16,7 +16,7 @@ public struct QuranThemedImage: View {
         self.init(image: image, isAppInactive: nil)
     }
 
-    /// Tests pass `isAppInactive` to stand in for the application's state.
+    /// `isAppInactive` is for tests.
     init(image: UIImage, isAppInactive: Bool?) {
         self.image = image
         isAppInactiveOverride = isAppInactive
@@ -27,11 +27,10 @@ public struct QuranThemedImage: View {
     public var body: some View {
         content
             .onSizeChange { newSize in
-                // The size arrives again when the frozen image takes over, with nothing new to draw.
+                // Freezing reports the same size again.
                 let isFrozen = frozen != nil && newSize == size
                 size = newSize
-                // A page that audio turns to behind Control Center missed `willResignActive`. The GPU is still
-                // available until the app is in the background.
+                // A page shown while inactive missed `willResignActive`, but can still use the GPU.
                 if !isFrozen, isAppInactive {
                     freeze()
                 }

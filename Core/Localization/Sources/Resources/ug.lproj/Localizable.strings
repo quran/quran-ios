@@ -75,6 +75,10 @@
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "بەت ئاستى ئىزاھى #%d";
+/* Toast shown when a footnote's verse reference takes the reader to that verse: %@ is the verse, such as "Al-Baqarah, Ayah 255". */
+"translation.text.verse-reference.toast" = "%@ كۆرسىتىلىۋاتىدۇ";
+/* Button on the toast shown when a footnote's verse reference takes the reader to that verse. It goes back to the footnote's verse. */
+"translation.text.verse-reference.back" = "قايتىش";
 "error.translation.text-retrieval" = "ھەي! بىرەر نەرسە خاتا بولدى. تەرجىمىنى قايتۇرالمىدۇق.";
 "error.translation.text-not-available" = "بۇ ئايەت ئۈچۈن تەرجىمە يوق.";
 "search.recents.title" = "يېقىندا ئىزدەش";

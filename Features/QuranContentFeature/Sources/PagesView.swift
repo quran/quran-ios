@@ -5,6 +5,8 @@
 //  Created by Mohamed Afifi on 2024-10-06.
 //
 
+import Combine
+import NoorUI
 import QuranPagesFeature
 import SwiftUI
 import UIx
@@ -12,6 +14,7 @@ import UIx
 struct PagesView: View {
     @StateObject var viewModel: ContentViewModel
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.showToast) private var showToast
 
     var body: some View {
         GeometryReader { geometry in
@@ -33,6 +36,8 @@ struct PagesView: View {
                     case .translation:
                         viewModel.deps.translationDataSourceBuilder.build(at: page) {
                             viewModel.onAyahNumberTapped($0, at: $1)
+                        } onVerseReferenceTapped: {
+                            viewModel.followVerseReference(from: $0, to: $1)
                         }
                     }
                 }
@@ -46,6 +51,10 @@ struct PagesView: View {
         // would make portrait look landscape and flip the reader to double pages.
         .ignoresSafeArea(.keyboard)
         .collectGeometryActions($viewModel.geometryActions)
+        .onReceive(viewModel.$toast.compactMap { $0 }) { toast in
+            viewModel.toast = nil
+            showToast?(toast)
+        }
     }
 
     private func pagingStrategy(with geometry: GeometryProxy) -> PagingStrategy {

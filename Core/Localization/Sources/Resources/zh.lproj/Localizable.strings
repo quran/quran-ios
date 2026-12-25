@@ -75,6 +75,10 @@
 "translation.text.ayah-number" = "%d:%d";
 "translation.text.footnote-number" = "[%d]";
 "translation.text.footnote-title" = "脚注 #%d";
+/* Toast shown when a footnote's verse reference takes the reader to that verse: %@ is the verse, such as "Al-Baqarah, Ayah 255". */
+"translation.text.verse-reference.toast" = "正在显示 %@";
+/* Button on the toast shown when a footnote's verse reference takes the reader to that verse. It goes back to the footnote's verse. */
+"translation.text.verse-reference.back" = "返回";
 "error.translation.text-retrieval" = "哎呀！出错了。我们无法检索翻译。";
 "error.translation.text-not-available" = "这个经文没有可用的翻译。";
 "search.recents.title" = "最近搜索";

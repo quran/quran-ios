@@ -45,7 +45,7 @@ public struct VerseOverlays: Equatable {
 
     /// `undimmedVerses` on `page`; an empty set dims the whole page.
     public func undimmedVerses(on page: Page) -> Set<AyahNumber>? {
-        undimmedVerses?.filter { $0.isOn(page) }
+        undimmedVerses?.filter { $0.mayBeOn(page) }
     }
 }
 
@@ -54,18 +54,18 @@ extension VerseOverlays {
     /// whether audio plays on another page; use `undimmedVerses(on:)` on the full overlays.
     public func restricted(to page: Page) -> Self {
         var overlays = self
-        overlays.playingVerses = playingVerses.filter { $0.isOn(page) }
+        overlays.playingVerses = playingVerses.filter { $0.mayBeOn(page) }
         overlays.dimsOtherAyahs = false
-        overlays.selectedVerses = selectedVerses.filter { $0.isOn(page) }
-        overlays.navigationTarget = navigationTarget.flatMap { $0.isOn(page) ? $0 : nil }
-        overlays.navigationHighlight = navigationHighlight.flatMap { $0.isOn(page) ? $0 : nil }
-        overlays.colorHighlights = colorHighlights.filter { $0.key.isOn(page) }
-        overlays.notedVerses = notedVerses.filter { $0.isOn(page) }
-        overlays.pointedWord = pointedWord.flatMap { $0.verse.isOn(page) ? $0 : nil }
-        overlays.collectionVerses = collectionVerses.filter { $0.isOn(page) }
+        overlays.selectedVerses = selectedVerses.filter { $0.mayBeOn(page) }
+        overlays.navigationTarget = navigationTarget.flatMap { $0.mayBeOn(page) ? $0 : nil }
+        overlays.navigationHighlight = navigationHighlight.flatMap { $0.mayBeOn(page) ? $0 : nil }
+        overlays.colorHighlights = colorHighlights.filter { $0.key.mayBeOn(page) }
+        overlays.notedVerses = notedVerses.filter { $0.mayBeOn(page) }
+        overlays.pointedWord = pointedWord.flatMap { $0.verse.mayBeOn(page) ? $0 : nil }
+        overlays.collectionVerses = collectionVerses.filter { $0.mayBeOn(page) }
         overlays.readingBookmarks = readingBookmarks.filter { bookmark in
             switch bookmark.placement {
-            case .ayah(let ayah): ayah.isOn(page)
+            case .ayah(let ayah): ayah.mayBeOn(page)
             case .page(let bookmarkedPage): bookmarkedPage == page
             }
         }
@@ -146,7 +146,7 @@ extension VerseOverlays {
 private extension AyahNumber {
     /// Whether the ayah may have words on `page`. In IndoPak, 6:73 starts on one page and ends on the next.
     /// A page doesn't know that, so this includes the last ayah of the page before. Nothing draws it on a page without it.
-    func isOn(_ page: Page) -> Bool {
+    func mayBeOn(_ page: Page) -> Bool {
         self.page == page || self == page.previous?.lastVerse
     }
 }

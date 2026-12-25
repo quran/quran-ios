@@ -48,14 +48,14 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>,
     }
 
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-        // Debug only: search text must not reach Crashlytics, which receives info and above.
+        // Debug only, so search text does not reach Crashlytics.
         logger.debug("[Bookmark Ayahs] search textDidChange to \(searchText)")
         viewModel.searchTerm = searchText
     }
 
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         logger.info("[Bookmark Ayahs] search cancel")
-        // UIKit closes the search after this. If it were closed here too, UIKit would close the sheet before iOS 27.
+        // UIKit closes the search next. Closing it here too would close the whole sheet before iOS 27.
         viewModel.searchTerm = ""
     }
 
@@ -83,8 +83,7 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>,
 
     private func configureTrailingItems() {
         let done = NavigationBarButton.done { [weak self] in
-            // Dismissing from the sheet's presenter also closes an active search, which this controller presents:
-            // `self.dismiss` would close only the search.
+            // While searching, `self.dismiss` would close only the search.
             self?.presentingViewController?.dismiss(animated: true)
         }
         navigationItem.rightBarButtonItems = [done, search.barButtonItem].compactMap { $0 }

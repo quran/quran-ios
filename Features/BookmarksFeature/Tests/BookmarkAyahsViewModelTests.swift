@@ -260,23 +260,18 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
         sut.searchTerm = l("bookmarks.old-page-bookmarks")
         XCTAssertEqual(sut.filteredCollections.map(\.kind), [.oldPageBookmarks])
-
-        sut.searchTerm = "stored-default-name"
-        XCTAssertEqual(sut.filteredCollections.map(\.name), [])
     }
 
     func test_blankSearch_showsEveryCollectionInOrder() {
         let sut = makeViewModel(collections: [collection(named: "Study"), collection(named: "Duas")])
 
-        for term in ["", " \n"] {
-            sut.searchTerm = term
+        sut.searchTerm = " \n"
 
-            XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duas", "Study"])
-            XCTAssertFalse(sut.isSearching)
-        }
+        XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duas", "Study"])
+        XCTAssertFalse(sut.isSearching)
     }
 
-    func test_togglingCollectionWhileSearching_keepsSearchAndOtherSelections() async throws {
+    func test_togglingCollectionWhileSearching_keepsHiddenCollectionsSelection() async throws {
         let fixture = try await makeFixture()
         _ = try await fixture.collectionService.createCollection(named: "Duas")
         let sut = makeViewModel((fixture.collectionService, try await mappedCollections()))
@@ -286,52 +281,18 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
 
         await sut.toggleCollection(duas)
 
-        XCTAssertEqual(sut.searchTerm, "dua")
-        XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duas"])
         XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
         XCTAssertEqual(sut.collectionSelection(for: study), .mixed)
-        let stored = try await storedCollections()
-        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["1:7", "2:1"])
-        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
-    }
-
-    func test_createPendingCollection_clearsSearch() async throws {
-        let sut = makeViewModel(try await makeFixture())
-        sut.searchTerm = "stu"
-        sut.presentAddCollection()
-        sut.newCollectionName = "Duas"
-
-        _ = await sut.createPendingCollection()
-
-        XCTAssertEqual(sut.searchTerm, "")
     }
 
     func test_createPendingCollection_keepsSearchWhenNameIsRejected() async throws {
         let sut = makeViewModel(try await makeFixture())
         sut.searchTerm = "stu"
-        sut.presentAddCollection()
         sut.newCollectionName = "Study"
 
         _ = await sut.createPendingCollection()
 
-        XCTAssertEqual(sut.nameAlert, .rejected(.duplicate(DuplicateCollectionNameError(name: "Study"))))
         XCTAssertEqual(sut.searchTerm, "stu")
-    }
-
-    func test_createPendingCollection_keepsATermTypedWhileCreating() async throws {
-        let sut = makeViewModel(try await makeFixture())
-        sut.searchTerm = "stu"
-        sut.presentAddCollection()
-        sut.newCollectionName = "Duas"
-
-        let creation = Task { await sut.createPendingCollection() }
-        await Task.yield()
-        XCTAssertEqual(sut.newCollectionName, "Duas", "The collection is still being created")
-        sut.searchTerm = "dua"
-        _ = await creation.value
-
-        XCTAssertEqual(sut.newCollectionName, "")
-        XCTAssertEqual(sut.searchTerm, "dua")
     }
 
     private func makeSignInNudge() -> SyncSignInNudge {

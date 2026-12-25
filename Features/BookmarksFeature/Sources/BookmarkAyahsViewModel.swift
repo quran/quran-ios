@@ -45,7 +45,6 @@ final class BookmarkAyahsViewModel: ObservableObject {
     @Published var newCollectionName = ""
     @Published var searchTerm = ""
 
-    /// Clears and closes the search field.
     var endSearch: () -> Void = {}
 
     let verses: [AyahNumber]
@@ -54,7 +53,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
         BookmarkCollectionsViewModel.displayedCollections(from: collections)
     }
 
-    /// The search term without surrounding whitespace, as a keyboard suggestion adds a trailing space.
+    /// Keyboard suggestions add a trailing space.
     var trimmedSearchTerm: String {
         searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -63,7 +62,6 @@ final class BookmarkAyahsViewModel: ObservableObject {
         !trimmedSearchTerm.isEmpty
     }
 
-    /// The displayed collections that match the search, or all of them when there is none.
     var filteredCollections: [AyahBookmarkCollection] {
         let term = trimmedSearchTerm
         guard !term.isEmpty else {
@@ -135,7 +133,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
 
         newCollectionName = ""
         nameAlert = .hidden
-        // The new collection may not match the search, unless it's one typed since.
+        // The search could hide the new collection. Keep a term typed since.
         if searchTerm == initialSearchTerm {
             searchTerm = ""
             endSearch()

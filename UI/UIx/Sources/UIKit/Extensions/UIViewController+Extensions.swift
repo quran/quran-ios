@@ -112,21 +112,3 @@ private extension UIInterfaceOrientationMask {
         }
     }
 }
-
-public extension UIPageViewController {
-    /// Returns the displayed view controller with the largest visible area.
-    var mostVisibleViewController: UIViewController? {
-        viewControllers?
-            .compactMap { viewController -> (viewController: UIViewController, visibleArea: CGFloat)? in
-                guard let displayedView = viewController.viewIfLoaded,
-                      !displayedView.isHidden,
-                      displayedView.alpha > 0
-                else {
-                    return nil
-                }
-                return (viewController, displayedView.visibleArea(in: view))
-            }
-            .max { lhs, rhs in lhs.visibleArea < rhs.visibleArea }?
-            .viewController
-    }
-}

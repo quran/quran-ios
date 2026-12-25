@@ -536,6 +536,47 @@ final class ReadingResourcesServiceTests: XCTestCase {
         XCTAssertEqual(available, Set(Reading.allReadings))
     }
 
+    func test_switchingToABundledReadingDuringADownload_cancelsItAndStaysReady() async throws {
+        ReadingPreferences.shared.reading = .hafs_1405
+        let service = makeService(remoteResources: remoteResources, bundledReadings: [.hafs_1405])
+        let collector = PublisherCollector(service.publisher)
+        await service.startLoadingResources()
+        await finishLoadingNoDownload()
+
+        ReadingPreferences.shared.reading = .hafs_1441
+        let download = try await runningDownload(initial: false)
+        collector.items = []
+        ReadingPreferences.shared.reading = .hafs_1405
+        await finishLoadingNoDownload(initial: false)
+
+        XCTAssertTrue(download.isCancelled)
+        XCTAssertEqual(collector.items.filter { !$0.isDownloading }, [.ready])
+        XCTAssertEqual(zipper.unzippedFiles, [])
+
+        // Back again: it starts another download instead of joining the cancelled one.
+        ReadingPreferences.shared.reading = .hafs_1441
+        try await completeRunningDownload(initial: false)
+        XCTAssertEqual(collector.items.filter { !$0.isDownloading }, [.ready, .ready])
+        XCTAssertEqual(zipper.unzippedFiles.count, 1)
+    }
+
+    func test_switchingAwayAndBackAtOnceDuringADownload_startsAnotherDownload() async throws {
+        ReadingPreferences.shared.reading = .hafs_1441
+        let service = makeService(remoteResources: remoteResources, bundledReadings: [.hafs_1405])
+        let collector = PublisherCollector(service.publisher)
+        await service.startLoadingResources()
+        let download = try await runningDownload()
+
+        ReadingPreferences.shared.reading = .hafs_1405
+        await waitForCancelled(download)
+        ReadingPreferences.shared.reading = .hafs_1441
+        try await completeRunningDownload(initial: false)
+
+        XCTAssertEqual(collector.items.last, .ready)
+        XCTAssertFalse(collector.items.contains { if case .error = $0 { return true } else { return false } })
+        XCTAssertEqual(zipper.unzippedFiles.count, 1)
+    }
+
     func test_availableReadings_withoutRemoteResources_areTheBundledReadings() {
         let service = makeService(remoteResources: nil, bundledReadings: [.hafs_1405])
 
@@ -676,5 +717,15 @@ final class ReadingResourcesServiceTests: XCTestCase {
             await Task.megaYield()
         }
         XCTAssertTrue(download.isCancelled, file: file, line: line)
+    }
+}
+
+private extension ReadingResourcesService.ResourceStatus {
+    var isDownloading: Bool {
+        if case .downloading = self {
+            true
+        } else {
+            false
+        }
     }
 }

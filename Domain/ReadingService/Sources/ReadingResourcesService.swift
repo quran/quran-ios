@@ -108,6 +108,8 @@ public actor ReadingResourcesService {
 
     private nonisolated let preferences = ReadingPreferences.shared
 
+    private var load: Task<Void, Never>?
+    /// Cancels `load` when another replaces it.
     private var readingTask: CancellableTask?
     private var readingsTask: CancellableTask?
 
@@ -140,13 +142,18 @@ public actor ReadingResourcesService {
     }
 
     private func loadResourceInAsyncTask(_ reading: Reading) {
-        readingTask = Task {
+        let replacedLoad = load
+        let load = Task {
+            // The load this one replaces is cancelled, but may still start a download or change files until it ends.
+            await replacedLoad?.value
             guard !Task.isCancelled else { return }
             let status = await self.loadResource(of: reading)
+            guard !Task.isCancelled else { return }
             self.send(status, from: reading)
             await self.preferenceLoadingCompleted?()
         }
-        .asCancellableTask()
+        self.load = load
+        readingTask = load.asCancellableTask()
     }
 
     private func loadResource(of reading: Reading) async -> ResourceStatus {
@@ -245,7 +252,8 @@ public actor ReadingResourcesService {
     }
 
     private nonisolated func send(_ status: ResourceStatus, from reading: Reading) {
-        if preferences.reading != reading {
+        // A load that was replaced has no say, even when the one that replaced it is of the same reading.
+        if Task.isCancelled || preferences.reading != reading {
             return
         }
         subject.send(status)

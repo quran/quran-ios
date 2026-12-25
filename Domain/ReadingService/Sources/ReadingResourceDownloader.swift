@@ -53,13 +53,9 @@ struct ReadingResourceDownloader {
 
     func cancelDownload(exclude reading: Reading) async {
         let execludedResource = remoteResources?.resource(for: reading)
-        let runningReadings = await runningReadings()
-        for runningReading in runningReadings {
-            if let execludedResource, execludedResource.matches(runningReading) {
-                continue
-            }
-            await runningReading.cancel()
-        }
+        let cancelled = await runningReadings().filter { execludedResource?.matches($0) != true }
+        // Unlike cancelling the downloads themselves, it returns after they're gone, so the next load can't join one.
+        await downloader.cancel(downloads: cancelled)
     }
 
     // MARK: Private

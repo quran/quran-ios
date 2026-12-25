@@ -235,6 +235,89 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertNotNil(nextToast)
     }
 
+    func test_search_matchesNamesIgnoringCaseDiacriticsAndSurroundingWhitespace() {
+        let sut = makeViewModel(collections: [
+            collection(named: "Hifz review"),
+            collection(named: "Duās"),
+            collection(named: "Morning duas"),
+        ])
+
+        sut.searchTerm = " DUAS "
+
+        XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duās", "Morning duas"])
+        XCTAssertTrue(sut.isSearching)
+    }
+
+    func test_search_matchesDisplayedNamesOfBuiltInCollections() {
+        let sut = makeViewModel(collections: [
+            collection(named: "stored-default-name", isDefault: true),
+            collection(named: AyahBookmarkCollection.oldPageBookmarksName),
+            collection(named: "Study"),
+        ])
+
+        sut.searchTerm = l("bookmarks.collections.favorites")
+        XCTAssertEqual(sut.filteredCollections.map(\.kind), [.defaultBookmarks])
+
+        sut.searchTerm = l("bookmarks.old-page-bookmarks")
+        XCTAssertEqual(sut.filteredCollections.map(\.kind), [.oldPageBookmarks])
+
+        sut.searchTerm = "stored-default-name"
+        XCTAssertEqual(sut.filteredCollections.map(\.name), [])
+    }
+
+    func test_blankSearch_showsEveryCollectionInOrder() {
+        let sut = makeViewModel(collections: [collection(named: "Study"), collection(named: "Duas")])
+
+        for term in ["", " \n"] {
+            sut.searchTerm = term
+
+            XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duas", "Study"])
+            XCTAssertFalse(sut.isSearching)
+        }
+    }
+
+    func test_togglingCollectionWhileSearching_keepsSearchAndOtherSelections() async throws {
+        let fixture = try await makeFixture()
+        _ = try await fixture.collectionService.createCollection(named: "Duas")
+        let sut = makeViewModel((fixture.collectionService, try await mappedCollections()))
+        let study = try XCTUnwrap(sut.displayedCollections.first { $0.name == "Study" })
+        sut.searchTerm = "dua"
+        let duas = try XCTUnwrap(sut.filteredCollections.first)
+
+        await sut.toggleCollection(duas)
+
+        XCTAssertEqual(sut.searchTerm, "dua")
+        XCTAssertEqual(sut.filteredCollections.map(\.name), ["Duas"])
+        XCTAssertEqual(sut.collectionSelection(for: duas), .selected)
+        XCTAssertEqual(sut.collectionSelection(for: study), .mixed)
+        let stored = try await storedCollections()
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Duas"), ["1:7", "2:1"])
+        XCTAssertEqual(bookmarkedAyahs(in: stored, named: "Study"), ["1:7"])
+    }
+
+    func test_createPendingCollection_clearsSearch() async throws {
+        let sut = makeViewModel(try await makeFixture())
+        sut.searchTerm = "stu"
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        _ = await sut.createPendingCollection()
+
+        XCTAssertEqual(sut.searchTerm, "")
+    }
+
+    func test_createPendingCollection_keepsSearchWhenNameIsRejected() async throws {
+        let sut = makeViewModel(try await makeFixture())
+        sut.searchTerm = "stu"
+        sut.presentAddCollection()
+        sut.newCollectionName = "Study"
+
+        _ = await sut.createPendingCollection()
+
+        XCTAssertEqual(sut.nameAlert, .rejected(.duplicate(DuplicateCollectionNameError(name: "Study"))))
+        XCTAssertEqual(sut.searchTerm, "stu")
+    }
+
     private func makeSignInNudge() -> SyncSignInNudge {
         SyncSignInNudge(
             authenticationClient: UnavailableAuthenticationClient(),
@@ -262,6 +345,14 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
             ayahBookmarkCollectionService: fixture.collectionService,
             signInNudge: makeSignInNudge()
         )
+    }
+
+    private func makeViewModel(collections: [AyahBookmarkCollection]) -> BookmarkAyahsViewModel {
+        makeViewModel((makeCollectionService(), collections))
+    }
+
+    private func collection(named name: String, isDefault: Bool = false) -> AyahBookmarkCollection {
+        AyahBookmarkCollection(id: name, name: name, isDefault: isDefault, isReadOnly: isDefault, bookmarks: [])
     }
 
     private func mappedCollections() async throws -> [AyahBookmarkCollection] {

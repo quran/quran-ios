@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "此收藏集包含书签。确定要删除吗？";
 "bookmarks.collections.no-data.title" = "暂无收藏集";
 "bookmarks.collections.no-data.text" = "创建收藏集，按主题、杜阿或背诵计划整理经文。";
+"bookmarks.collections.search.placeholder.text" = "搜索您的收藏集";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "没有收藏集与 \"%@\" 匹配";
+"bookmarks.collections.search.no-results.text" = "请尝试其他名称，或新建收藏集。";
 "bookmarks.collections.ayahs.delete-hint" = "向左轻扫书签即可删除。";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "确定要从“%@”中移除所有经文吗？";

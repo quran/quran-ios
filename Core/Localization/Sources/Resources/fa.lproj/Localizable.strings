@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "این مجموعه شامل نشانک است. آیا از حذف آن مطمئن هستید؟";
 "bookmarks.collections.no-data.title" = "هنوز مجموعه‌ای وجود ندارد";
 "bookmarks.collections.no-data.text" = "برای سازمان‌دهی آیات بر اساس موضوع، دعا یا برنامهٔ حفظ، یک مجموعه بسازید.";
+"bookmarks.collections.search.placeholder.text" = "در مجموعه‌های خود جستجو کنید";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "هیچ مجموعه‌ای با \"%@\" مطابقت ندارد";
+"bookmarks.collections.search.no-results.text" = "نام دیگری را امتحان کنید یا مجموعهٔ جدیدی بسازید.";
 "bookmarks.collections.ayahs.delete-hint" = "برای حذف نشانک، آن را بکشید.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "آیا از حذف همهٔ آیات از «%@» مطمئن هستید؟";

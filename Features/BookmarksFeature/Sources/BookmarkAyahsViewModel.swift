@@ -43,11 +43,30 @@ final class BookmarkAyahsViewModel: ObservableObject {
     @Published var error: Error?
     @Published var nameAlert: CollectionNameAlert = .hidden
     @Published var newCollectionName = ""
+    @Published var searchTerm = ""
 
     let verses: [AyahNumber]
 
     var displayedCollections: [AyahBookmarkCollection] {
         BookmarkCollectionsViewModel.displayedCollections(from: collections)
+    }
+
+    /// The search term without surrounding whitespace, as a keyboard suggestion adds a trailing space.
+    var trimmedSearchTerm: String {
+        searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var isSearching: Bool {
+        !trimmedSearchTerm.isEmpty
+    }
+
+    /// The displayed collections that match the search, or all of them when there is none.
+    var filteredCollections: [AyahBookmarkCollection] {
+        let term = trimmedSearchTerm
+        guard !term.isEmpty else {
+            return displayedCollections
+        }
+        return displayedCollections.filter { $0.displayName.localizedStandardContains(term) }
     }
 
     func start() async {
@@ -112,6 +131,8 @@ final class BookmarkAyahsViewModel: ObservableObject {
 
         newCollectionName = ""
         nameAlert = .hidden
+        // The new collection may not match the search.
+        searchTerm = ""
         retireCollectionsIntro()
         guard await addVerses(toNewCollectionWithID: id) else {
             return nil

@@ -2,20 +2,24 @@
 //  BookmarkAyahsViewController.swift
 //
 
+import Combine
+import Localization
 import NoorUI
 import QuranKit
 import SwiftUI
 import UIKit
+import VLogging
 
 @MainActor
-final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> {
+final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>, UISearchBarDelegate {
     // MARK: Lifecycle
 
     init(viewModel: BookmarkAyahsViewModel) {
+        self.viewModel = viewModel
         super.init(rootView: BookmarkAyahsView(viewModel: viewModel))
         configureTitle(for: viewModel.verses)
         navigationItem.largeTitleDisplayMode = .never
-        configureDoneButton()
+        configureTrailingItems()
     }
 
     @available(*, unavailable)
@@ -32,7 +36,44 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         return "\(ayahRange: start ... end)"
     }
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
+        definesPresentationContext = true
+
+        // Received synchronously, so a term never arrives after newer text was typed and ends that search.
+        viewModel.$searchTerm
+            .sink { [weak self] term in
+                guard let search = self?.search, search.searchBar.text != term else { return }
+                search.searchBar.text = term
+                if term.isEmpty {
+                    search.deactivate()
+                }
+            }
+            .store(in: &cancellables)
+    }
+
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        // Debug only: search text must not reach Crashlytics, which receives info and above.
+        logger.debug("[Bookmark Ayahs] search textDidChange to \(searchText)")
+        viewModel.searchTerm = searchText
+    }
+
+    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
+        logger.info("[Bookmark Ayahs] search cancel")
+        viewModel.searchTerm = ""
+    }
+
     // MARK: Private
+
+    private let viewModel: BookmarkAyahsViewModel
+    private lazy var search = NavigationSearch(
+        placeholder: l("bookmarks.collections.search.placeholder.text"),
+        delegate: self,
+        hidesNavigationBarDuringPresentation: false
+    )
+    private var cancellables: Set<AnyCancellable> = []
 
     private func configureTitle(for verses: [AyahNumber]) {
         guard let title = Self.title(for: verses) else {
@@ -47,9 +88,12 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         navigationItem.titleView = label
     }
 
-    private func configureDoneButton() {
-        navigationItem.rightBarButtonItem = NavigationBarButton.done { [weak self] in
-            self?.dismiss(animated: true)
+    private func configureTrailingItems() {
+        let done = NavigationBarButton.done { [weak self] in
+            // Dismissing from the sheet's presenter also closes an active search, which this controller presents:
+            // `self.dismiss` would close only the search.
+            self?.presentingViewController?.dismiss(animated: true)
         }
+        navigationItem.rightBarButtonItems = [done, search.barButtonItem].compactMap { $0 }
     }
 }

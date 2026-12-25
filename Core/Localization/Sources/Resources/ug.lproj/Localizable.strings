@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "بۇ توپلامدا خەتكۈچلەر بار. ئۇنى ئۆچۈرمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";
 "bookmarks.collections.no-data.title" = "تېخى توپلام يوق";
 "bookmarks.collections.no-data.text" = "ئايەتلەرنى تېما، دۇئا ياكى يادلاش پىلانى بويىچە رەتلەش ئۈچۈن توپلام قۇرۇڭ.";
+"bookmarks.collections.search.placeholder.text" = "توپلاملىرىڭىزدىن ئىزدەش";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "\"%@\" گە ماس كېلىدىغان توپلام يوق";
+"bookmarks.collections.search.no-results.text" = "باشقا نامنى سىناپ كۆرۈڭ ياكى يېڭى توپلام قۇرۇڭ.";
 "bookmarks.collections.ayahs.delete-hint" = "خەتكۈچنى ئۆچۈرۈش ئۈچۈن سىيرىڭ.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "«%@» دىكى بارلىق ئايەتلەرنى چىقىرىۋەتمەكچى بولغىنىڭىزغا ئىشىنەمسىز؟";

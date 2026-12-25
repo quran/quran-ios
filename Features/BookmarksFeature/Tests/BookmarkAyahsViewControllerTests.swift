@@ -46,17 +46,28 @@ final class BookmarkAyahsViewControllerTests: XCTestCase {
         XCTAssertEqual(searchBar.text, "dua")
     }
 
-    func test_clearingTheTermInTheViewModel_clearsTheSearchField() throws {
+    // Regression: closing the search here as well made UIKit's own dismissal close the sheet.
+    func test_cancellingSearch_clearsTheTermAndLeavesClosingTheSearchToUIKit() throws {
         let viewModel = makeViewModel()
-        let sut = BookmarkAyahsViewController(viewModel: viewModel)
-        sut.loadViewIfNeeded()
-        let searchBar = try XCTUnwrap(sut.navigationItem.searchController?.searchBar)
-        searchBar.text = "dua"
-        searchBar.delegate?.searchBar?(searchBar, textDidChange: "dua")
+        let searchController = try showSearching(for: "dua", viewModel: viewModel)
+        let searchBar = searchController.searchBar
 
-        viewModel.searchTerm = ""
+        searchBar.delegate?.searchBarCancelButtonClicked?(searchBar)
 
-        XCTAssertEqual(searchBar.text, "")
+        XCTAssertEqual(viewModel.searchTerm, "")
+        XCTAssertTrue(searchController.isActive)
+    }
+
+    func test_creatingCollection_closesTheSearch() async throws {
+        let viewModel = makeViewModel()
+        let searchController = try showSearching(for: "dua", viewModel: viewModel)
+        viewModel.newCollectionName = "Study"
+
+        _ = await viewModel.createPendingCollection()
+
+        XCTAssertEqual(viewModel.searchTerm, "")
+        XCTAssertEqual(searchController.searchBar.text, "")
+        XCTAssertFalse(searchController.isActive)
     }
 
     // While searching, `dismiss` on the sheet's own screen would close only the search it presents.
@@ -74,6 +85,27 @@ final class BookmarkAyahsViewControllerTests: XCTestCase {
         done.performWithSender(nil, target: nil)
 
         XCTAssertEqual(presenter.dismissCount, 1)
+    }
+
+    /// Shows the screen in a window, hidden when the test ends, with an active search for `term`.
+    private func showSearching(for term: String, viewModel: BookmarkAyahsViewModel) throws -> UISearchController {
+        let sut = BookmarkAyahsViewController(viewModel: viewModel)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UINavigationController(rootViewController: sut)
+        window.makeKeyAndVisible()
+        addTeardownBlock { @MainActor in
+            window.isHidden = true
+        }
+        window.layoutIfNeeded()
+
+        let searchController = try XCTUnwrap(sut.navigationItem.searchController)
+        searchController.isActive = true
+        XCTAssertTrue(searchController.isActive)
+        let searchBar = searchController.searchBar
+        searchBar.text = term
+        searchBar.delegate?.searchBar?(searchBar, textDidChange: term)
+        XCTAssertEqual(viewModel.searchTerm, term)
+        return searchController
     }
 
     private func makeViewModel() -> BookmarkAyahsViewModel {

@@ -45,6 +45,9 @@ final class BookmarkAyahsViewModel: ObservableObject {
     @Published var newCollectionName = ""
     @Published var searchTerm = ""
 
+    /// Clears and closes the search field.
+    var endSearch: () -> Void = {}
+
     let verses: [AyahNumber]
 
     var displayedCollections: [AyahBookmarkCollection] {
@@ -115,6 +118,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
             return nil
         }
 
+        let initialSearchTerm = searchTerm
         let id: String
         do {
             id = try await ayahBookmarkCollectionService.createCollection(named: name)
@@ -131,8 +135,11 @@ final class BookmarkAyahsViewModel: ObservableObject {
 
         newCollectionName = ""
         nameAlert = .hidden
-        // The new collection may not match the search.
-        searchTerm = ""
+        // The new collection may not match the search, unless it's one typed since.
+        if searchTerm == initialSearchTerm {
+            searchTerm = ""
+            endSearch()
+        }
         retireCollectionsIntro()
         guard await addVerses(toNewCollectionWithID: id) else {
             return nil

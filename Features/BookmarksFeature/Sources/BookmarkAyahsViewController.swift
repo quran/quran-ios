@@ -2,7 +2,6 @@
 //  BookmarkAyahsViewController.swift
 //
 
-import Combine
 import Localization
 import NoorUI
 import QuranKit
@@ -42,16 +41,10 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>,
         search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
         definesPresentationContext = true
 
-        // Received synchronously, so a term never arrives after newer text was typed and ends that search.
-        viewModel.$searchTerm
-            .sink { [weak self] term in
-                guard let search = self?.search, search.searchBar.text != term else { return }
-                search.searchBar.text = term
-                if term.isEmpty {
-                    search.deactivate()
-                }
-            }
-            .store(in: &cancellables)
+        viewModel.endSearch = { [weak self] in
+            self?.search.searchBar.text = ""
+            self?.search.deactivate()
+        }
     }
 
     func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
@@ -62,6 +55,7 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>,
 
     func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
         logger.info("[Bookmark Ayahs] search cancel")
+        // UIKit closes the search after this. If it were closed here too, UIKit would close the sheet before iOS 27.
         viewModel.searchTerm = ""
     }
 
@@ -73,7 +67,6 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>,
         delegate: self,
         hidesNavigationBarDuringPresentation: false
     )
-    private var cancellables: Set<AnyCancellable> = []
 
     private func configureTitle(for verses: [AyahNumber]) {
         guard let title = Self.title(for: verses) else {

@@ -318,6 +318,22 @@ final class BookmarkAyahsViewModelTests: XCTestCase {
         XCTAssertEqual(sut.searchTerm, "stu")
     }
 
+    func test_createPendingCollection_keepsATermTypedWhileCreating() async throws {
+        let sut = makeViewModel(try await makeFixture())
+        sut.searchTerm = "stu"
+        sut.presentAddCollection()
+        sut.newCollectionName = "Duas"
+
+        let creation = Task { await sut.createPendingCollection() }
+        await Task.yield()
+        XCTAssertEqual(sut.newCollectionName, "Duas", "The collection is still being created")
+        sut.searchTerm = "dua"
+        _ = await creation.value
+
+        XCTAssertEqual(sut.newCollectionName, "")
+        XCTAssertEqual(sut.searchTerm, "dua")
+    }
+
     private func makeSignInNudge() -> SyncSignInNudge {
         SyncSignInNudge(
             authenticationClient: UnavailableAuthenticationClient(),

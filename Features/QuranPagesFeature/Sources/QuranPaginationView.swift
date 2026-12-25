@@ -151,6 +151,7 @@ private struct QuranDoublePaginationView<Content: View>: View {
                         .pageInnerSide(.right)
                     QuranSeparators.PageSideSeparator(leading: false)
                 }
+                .pageBackground()
             }
         }
     }
@@ -215,6 +216,7 @@ private struct QuranSinglePaginationView<Content: View>: View {
                         }
                     }
                 }
+                .pageBackground()
             }
         }
     }
@@ -227,6 +229,14 @@ private struct QuranSinglePaginationView<Content: View>: View {
 
     private func isRightSide(_ page: Page) -> Bool {
         page.isRightSide
+    }
+}
+
+private extension View {
+    /// iOS switches the app between light and dark for its app switcher snapshots, and the pager's background
+    /// can keep the other one. A page that shows up later needs a background that matches its ink.
+    func pageBackground() -> some View {
+        themedBackground()
     }
 }
 

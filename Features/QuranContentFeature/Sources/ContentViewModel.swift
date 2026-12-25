@@ -60,8 +60,8 @@ public final class ContentViewModel: ObservableObject {
         var endPosition: CGPoint
         var startVerse: AyahNumber
         var endVerse: AyahNumber
-        /// Whether the verses are the ones pressed, rather than chosen in the menu afterwards.
-        var isPressed = true
+        /// Whether the press selected the verses, rather than the menu afterwards.
+        var isSelectedByPress = true
     }
 
     // MARK: Lifecycle
@@ -108,8 +108,9 @@ public final class ContentViewModel: ObservableObject {
                     return
                 }
                 // An ayah can start on the page before the one it was pressed on, as IndoPak's 6:73 does.
-                let isPressed = newValue.selectedVerses != oldValue.selectedVerses && longPressData?.isPressed == true
-                if !isPressed || visiblePages.contains(ayah.page) {
+                let pressChangedSelection = newValue.selectedVerses != oldValue.selectedVerses
+                    && longPressData?.isSelectedByPress == true
+                if !pressChangedSelection || visiblePages.contains(ayah.page) {
                     showPages(anchoredAt: ayah.page)
                 }
             }
@@ -141,7 +142,7 @@ public final class ContentViewModel: ObservableObject {
     }
 
     public func highlightTranslationVerse(_ verse: AyahNumber) {
-        longPressData?.isPressed = false
+        longPressData?.isSelectedByPress = false
         longPressData?.startVerse = verse
         longPressData?.endVerse = verse
     }

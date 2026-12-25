@@ -378,7 +378,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
 
     private var contentViewModel: ContentViewModel? {
         didSet {
-            visiblePageCancellable = contentViewModel?.$visiblePages
+            visiblePageCancellable = contentViewModel?.$pagesOnScreen
                 .sink { [weak self] in self?.setVisiblePages($0) }
         }
     }

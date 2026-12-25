@@ -13,14 +13,28 @@ public struct QuranThemedImage: View {
     // MARK: Lifecycle
 
     public init(image: UIImage) {
+        self.init(image: image, isAppInactive: nil)
+    }
+
+    /// `isAppInactive` is for tests.
+    init(image: UIImage, isAppInactive: Bool?) {
         self.image = image
+        isAppInactiveOverride = isAppInactive
     }
 
     // MARK: Public
 
     public var body: some View {
         content
-            .onSizeChange { size = $0 }
+            .onSizeChange { newSize in
+                // Freezing reports the same size again.
+                let isFrozen = frozen != nil && newSize == size
+                size = newSize
+                // A page shown while inactive missed `willResignActive`, but can still use the GPU.
+                if !isFrozen, isAppInactive {
+                    freeze()
+                }
+            }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
                 freeze()
             }
@@ -64,11 +78,16 @@ public struct QuranThemedImage: View {
         }
     }
 
+    private let isAppInactiveOverride: Bool?
     @State private var size: CGSize = .zero
     @State private var frozen: FrozenImages?
     @Environment(\.themeStyle) private var themeStyle
     @Environment(\.themeColorScheme) private var themeColorScheme
     @Environment(\.displayScale) private var displayScale
+
+    private var isAppInactive: Bool {
+        isAppInactiveOverride ?? (UIApplication.shared.applicationState == .inactive)
+    }
 
     @ViewBuilder private var content: some View {
         if let frozen {

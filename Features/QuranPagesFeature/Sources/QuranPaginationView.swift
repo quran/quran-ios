@@ -151,6 +151,8 @@ private struct QuranDoublePaginationView<Content: View>: View {
                         .pageInnerSide(.right)
                     QuranSeparators.PageSideSeparator(leading: false)
                 }
+                // The pager's background can keep the other color scheme in app switcher snapshots.
+                .themedBackground()
             }
         }
     }
@@ -215,6 +217,8 @@ private struct QuranSinglePaginationView<Content: View>: View {
                         }
                     }
                 }
+                // The pager's background can keep the other color scheme in app switcher snapshots.
+                .themedBackground()
             }
         }
     }

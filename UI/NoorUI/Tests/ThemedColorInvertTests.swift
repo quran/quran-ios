@@ -81,7 +81,42 @@ final class ThemedColorInvertTests: XCTestCase {
         }
     }
 
+    /// Core Graphics skips the ink shader, like an app without the GPU.
+    func test_pageShownWhileTheAppIsInactive_keepsItsInkWithoutTheGPU() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("The ink shader needs iOS 17") }
+        let ink = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppInactive: true))
+        assertEqual(ink, pixel(of: textColor(.calm, .light)))
+
+        let liveInk = try drawnWithoutGPU(QuranThemedImage(image: solidImage(.black), isAppInactive: false))
+        XCTAssertNotEqual(liveInk, ink, "The live page draws without the GPU, so this test proves nothing")
+    }
+
     // MARK: Private
+
+    private func drawnWithoutGPU(_ image: QuranThemedImage) throws -> [Int] {
+        let view = image
+            .frame(width: 40, height: 40)
+            .environment(\.themeStyle, .calm)
+            .environment(\.colorScheme, .light)
+            .environment(\.themeColorSchemeOverride, .light)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
+        window.rootViewController = UIHostingController(rootView: view.ignoresSafeArea())
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+
+        // Waits for the size to be measured.
+        let deadline = Date(timeIntervalSinceNow: 0.3)
+        while Date() < deadline {
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+        }
+        return pixel { context in
+            context.setFillColor(UIColor.white.cgColor)
+            context.fill(CGRect(x: 0, y: 0, width: 1, height: 1))
+            context.translateBy(x: -20, y: -20)
+            window.layer.render(in: context)
+        }
+    }
 
     private func solidImage(_ color: UIColor) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).image { context in
@@ -97,7 +132,7 @@ final class ThemedColorInvertTests: XCTestCase {
         colorScheme: ColorScheme,
         themeColorScheme: ColorScheme? = nil
     ) throws -> [Int] {
-        let renderer = ImageRenderer(content: QuranThemedImage(image: solidImage(color))
+        let renderer = ImageRenderer(content: QuranThemedImage(image: solidImage(color), isAppInactive: false)
             .frame(width: 4, height: 4)
             .environment(\.themeStyle, style)
             .environment(\.colorScheme, colorScheme)

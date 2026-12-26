@@ -41,6 +41,21 @@ final class ReadingBookmarkMenuItemsTests: XCTestCase {
         ])
     }
 
+    func test_syncWhileTypingAName_keepsTheBookmarkBeingNamedListed() async throws {
+        let sut = await startedSUT(at: page(7))
+        sut.beginEditing()
+        sut.draftNames[.teal] = "Khatmah"
+
+        // Another device's bookmark ends the empty Teal's stand-in.
+        try await service.addReadingBookmark(in: .orange, name: "Theirs", at: .page(page(7)), quran: quran)
+        await waitUntil { sut.items.contains { $0.name == "Theirs" } }
+
+        XCTAssertEqual(sut.items.map(\.slot), [.teal, .orange])
+        await sut.finishEditing()
+        await waitUntil { sut.items.contains { $0.name == "Khatmah" } }
+        XCTAssertEqual(sut.items.map(\.name), ["Khatmah", "Theirs"])
+    }
+
     func test_add_passesTheListedBookmarksAndTheTarget() async throws {
         try await service.setReadingBookmark(at: .page(page(5)), slot: .teal)
         let sut = await startedSUT(at: page(7))
@@ -69,6 +84,21 @@ final class ReadingBookmarkMenuItemsTests: XCTestCase {
     }
 
     // MARK: Private
+
+    private func waitUntil(
+        file: StaticString = #filePath,
+        line: UInt = #line,
+        _ condition: @escaping @MainActor () -> Bool
+    ) async {
+        let deadline = Date().addingTimeInterval(5)
+        while Date() < deadline {
+            if condition() {
+                return
+            }
+            try? await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTFail("Condition was not met in time", file: file, line: line)
+    }
 
     private func startedSUT(at page: Page) async -> ReadingBookmarkMenuViewModel {
         let sut = ReadingBookmarkMenuViewModel(

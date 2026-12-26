@@ -53,11 +53,12 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     @Published private(set) var editMode: EditMode = .inactive
 
     /// The bookmarks in use, and the likely one, such as one just cleared, which the reader's ribbon still offers.
+    /// Also those with a name typed and not saved yet, which a sync could otherwise take from under the keyboard.
     var items: [Item] {
         guard let storedBookmarks, let likelyBookmark else {
             return []
         }
-        let listed = Set(storedBookmarks.enabled.map(\.slot) + [likelyBookmark.slot])
+        let listed = Set(storedBookmarks.enabled.map(\.slot) + [likelyBookmark.slot] + draftNames.keys)
         return storedBookmarks.all.filter { listed.contains($0.slot) }.map { bookmark in
             Item(slot: bookmark.slot, name: bookmark.name, place: bookmark.place)
         }

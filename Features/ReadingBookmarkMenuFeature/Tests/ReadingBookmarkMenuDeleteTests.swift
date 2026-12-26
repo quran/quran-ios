@@ -36,7 +36,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: page(300), quran: quran)
         await startEditing()
         sut.draftNames[.orange] = "Not saved"
-        sut.draftNames[.red] = "Review"
+        sut.draftNames[.teal] = "Review"
 
         let toast = await sut.delete(.orange)
         let stored = try await storedBookmark(in: .orange)
@@ -44,7 +44,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         XCTAssertNil(stored.name)
         XCTAssertNil(stored.place)
         XCTAssertEqual(sut.items, [.init(slot: .teal, name: nil, place: nil)])
-        XCTAssertEqual(sut.draftNames, [.red: "Review"])
+        XCTAssertEqual(sut.draftNames, [.teal: "Review"])
         XCTAssertTrue(sut.editMode.isEditing)
         XCTAssertEqual(toast?.message.accessibilityText, "Khatmah deleted")
     }

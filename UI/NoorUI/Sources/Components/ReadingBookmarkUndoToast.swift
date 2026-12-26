@@ -78,7 +78,7 @@ public enum ReadingBookmarkUndoToast {
     }
 
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {
-        let location = locationTitle(bookmark.place)
+        let location = bookmark.place.title
         guard let name else {
             return MultipartText.localizedFormat(key, location)
         }
@@ -90,25 +90,16 @@ public enum ReadingBookmarkUndoToast {
     }
 
     private static func previousLocation(_ place: ReadingBookmarkPlace) -> MultipartText {
-        .localizedFormat("bookmarks.reading.toast.was-at", locationTitle(place))
+        .localizedFormat("bookmarks.reading.toast.was-at", place.title)
     }
 
     /// A page without its sura, which the toast's message usually names already.
     private static func shortLocationTitle(_ place: ReadingBookmarkPlace) -> MultipartText {
         switch place {
         case .ayah:
-            locationTitle(place)
+            place.title
         case .page(let page):
             .text(page.localizedName)
-        }
-    }
-
-    private static func locationTitle(_ place: ReadingBookmarkPlace) -> MultipartText {
-        switch place {
-        case .ayah(let ayah):
-            return "\(ayah: ayah)"
-        case .page(let page):
-            return "\(page: page)"
         }
     }
 }

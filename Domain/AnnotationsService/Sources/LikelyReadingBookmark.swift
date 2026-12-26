@@ -72,6 +72,13 @@ public final class LikelyReadingBookmark: ObservableObject {
         updateLastUsed(bookmark.slot)
     }
 
+    /// Records `bookmark` as the person deleted it, which stops it being the last used.
+    public func deleted(_ bookmark: ReadingBookmark) {
+        recordSave(of: bookmark)
+        clearedHere.remove(bookmark.slot)
+        updateLastUsed(lastUsed == bookmark.slot ? nil : lastUsed)
+    }
+
     /// Records `bookmark` as Undo saved it, and puts back the last used from before the change, unless the Quran opened
     /// again or the person signed out since: a toast can outlive the reader that showed it.
     public func undone(_ bookmark: ReadingBookmark, to point: UndoPoint) {
@@ -126,10 +133,14 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     private func record(_ bookmark: ReadingBookmark) {
         isGuess = false
-        pendingSaves[bookmark.slot] = Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
+        recordSave(of: bookmark)
         if bookmark.place == nil {
             clearedHere.insert(bookmark.slot)
         }
+    }
+
+    private func recordSave(of bookmark: ReadingBookmark) {
+        pendingSaves[bookmark.slot] = Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
     }
 
     private func updateLastUsed(_ slot: ReadingBookmarkSlot?) {

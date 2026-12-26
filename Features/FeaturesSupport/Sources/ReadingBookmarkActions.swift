@@ -1,4 +1,5 @@
 import AnnotationsService
+import Combine
 import Crashing
 import NoorUI
 import QuranAnnotations
@@ -10,8 +11,8 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Sets, moves, clears, and deletes reading bookmarks from the reader. The reading set, moved, or cleared becomes the
-/// likely one.
+/// Adds, sets, moves, clears, and deletes reading bookmarks from the reader. The reading set, moved, or cleared, or
+/// added at a place, becomes the likely one.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -22,6 +23,11 @@ public struct ReadingBookmarkActions {
     }
 
     // MARK: Public
+
+    /// Fires before the bookmark `suggested(in:at:)` returns may change with the same bookmarks.
+    public var suggestionChanges: AnyPublisher<Void, Never> {
+        likely.$lastUsed.dropFirst().map { _ in }.eraseToAnyPublisher()
+    }
 
     /// The bookmark a button at `target` acts on.
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
@@ -69,11 +75,39 @@ public struct ReadingBookmarkActions {
             )
         } else {
             action = .setHere
-            let showsExplanation = !explanationPreferences.hasExplainedSave
-            explanationPreferences.hasExplainedSave = true
-            toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
+            toast = savedToast(placed, name: name, undo: undo)
         }
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
+    }
+
+    /// Adds a bookmark in `slot`, one of `ReadingBookmarks.slotsToAdd`. Undo deletes it, and puts back the last used one.
+    ///
+    /// - Returns: The bookmark, with the saved toast when it has a `place`.
+    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, and `TextLengthLimitError` when `name`
+    ///   is blank or too long.
+    public func add(
+        named name: String,
+        in slot: ReadingBookmarkSlot,
+        at place: ReadingBookmarkPlace?,
+        quran: Quran
+    ) async throws -> (bookmark: ReadingBookmark, toast: Toast?) {
+        let undoPoint = likely.undoPoint
+        let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
+        guard let placed = PlacedReadingBookmark(added) else {
+            return (added, nil)
+        }
+        likely.saved(added)
+        let toast = savedToast(placed, name: placed.name) { [service, likely] in
+            Task {
+                do {
+                    let deleted = try await service.deleteReadingBookmark(in: slot, quran: quran)
+                    likely.undone(deleted, to: undoPoint)
+                } catch {
+                    crasher.recordError(error, reason: "Failed to undo adding a reading bookmark")
+                }
+            }
+        }
+        return (added, toast)
     }
 
     /// Empties the name and the place of `bookmark`. Undo brings back both as the caller last saw them, and puts back
@@ -87,8 +121,8 @@ public struct ReadingBookmarkActions {
         undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
         let undoPoint = likely.undoPoint
-        // `likely` isn't told: it drops a deleted bookmark once it observes it, and would keep offering a saved one.
         let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
+        likely.deleted(deleted)
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {
                 do {
@@ -107,6 +141,12 @@ public struct ReadingBookmarkActions {
     private let service: MobileSyncReadingBookmarkService
     private let likely: LikelyReadingBookmark
     private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
+
+    private func savedToast(_ bookmark: PlacedReadingBookmark, name: String?, undo: @escaping () -> Void) -> Toast {
+        let showsExplanation = !explanationPreferences.hasExplainedSave
+        explanationPreferences.hasExplainedSave = true
+        return ReadingBookmarkUndoToast.saved(bookmark, name: name, showsExplanation: showsExplanation, undo: undo)
+    }
 
     private func undo(
         _ slot: ReadingBookmarkSlot,

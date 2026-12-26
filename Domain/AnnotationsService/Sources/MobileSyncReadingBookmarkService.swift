@@ -28,7 +28,6 @@ public struct MobileSyncReadingBookmarkService {
         return .init(sequence)
     }
 
-    /// Sets `slot`'s bookmark, or moves it there.
     @discardableResult
     public func setReadingBookmark(
         at place: ReadingBookmarkPlace,
@@ -76,8 +75,7 @@ public struct MobileSyncReadingBookmarkService {
         )
     }
 
-    /// Without a `name`, the bookmark goes by its color. One that also has no place keeps its old name, since it would
-    /// otherwise disappear with no Undo.
+    /// A nil `name` leaves a bookmark with no place as it is, since it would otherwise disappear with no Undo.
     @discardableResult
     public func renameReadingBookmark(
         in slot: ReadingBookmarkSlot,
@@ -98,10 +96,7 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(bookmark, quran: quran)
     }
 
-    /// Gives `slot`, one of `ReadingBookmarks.slotsToAdd`, a name and a place, or no place yet, in one save.
-    ///
-    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, and `TextLengthLimitError` when `name`
-    ///   is blank or too long.
+    /// - Throws: `ReadingBookmarkInUseError`, or `TextLengthLimitError` when `name` is blank or too long.
     @discardableResult
     public func addReadingBookmark(
         in slot: ReadingBookmarkSlot,
@@ -123,29 +118,35 @@ public struct MobileSyncReadingBookmarkService {
         }
     }
 
-    /// Empties `slot`'s name and place in one save. Deleting an empty one changes nothing.
+    /// Empties the name too, unlike `clearReadingBookmark(in:)`.
     @discardableResult
     public func deleteReadingBookmark(in slot: ReadingBookmarkSlot, quran: Quran) async throws -> ReadingBookmark {
         let bookmark = try await quranDataService.deleteReadingBookmark(slot: slot.mobileSyncSlot)
         return ReadingBookmark(bookmark, quran: quran)
     }
 
-    /// Brings back the name and the place `bookmark` had before `deleteReadingBookmark`.
-    ///
     /// - Throws: `ReadingBookmarkInUseError` when its color got a name or a place since, such as on another device.
     @discardableResult
     public func restoreDeletedReadingBookmark(_ bookmark: ReadingBookmark, quran: Quran) async throws -> ReadingBookmark {
         if let name = bookmark.name {
-            return try await addReadingBookmark(in: bookmark.slot, name: name, at: bookmark.place, quran: quran)
+            do {
+                return try await addReadingBookmark(in: bookmark.slot, name: name, at: bookmark.place, quran: quran)
+            } catch is TextLengthLimitError {
+                // Renaming, below, accepts longer names.
+            }
         }
-        guard let place = bookmark.place else {
-            return bookmark
-        }
-        // MobileCore only adds a bookmark with a name, so this one can't check and save in one step.
+        // Only adding checks and saves in one step, and it needs a name it accepts.
         guard try await currentReadingBookmarks(quran: quran).slotsToAdd.contains(bookmark.slot) else {
             throw ReadingBookmarkInUseError(slot: bookmark.slot)
         }
-        return try await ReadingBookmark(setReadingBookmark(at: place, slot: bookmark.slot))
+        var restored = bookmark
+        if let place = bookmark.place {
+            restored = try await ReadingBookmark(setReadingBookmark(at: place, slot: bookmark.slot))
+        }
+        if let name = bookmark.name {
+            restored = try await renameReadingBookmark(in: bookmark.slot, name: name, quran: quran)
+        }
+        return restored
     }
 
     // MARK: Private

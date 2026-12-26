@@ -53,7 +53,7 @@ extension QuranInteractor {
         }
     }
 
-    /// Shows why undoing a reading bookmark's delete changed nothing, closing the list if it's still open.
+    /// Closes the list if it's still open, to show the error.
     var readingBookmarkUndoFailed: @MainActor (Error) -> Void {
         { [weak self] error in
             logger.info("Quran: reading bookmark delete couldn't be undone: \(error)")

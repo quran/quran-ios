@@ -119,8 +119,7 @@ final class AyahMenuViewModel {
     /// Built on first read, when the menu is presented, so each presentation counts one view of the New badge.
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
 
-    /// The bookmark the row acts on, decided once so the row's title and its action agree. Nil while they load, or for
-    /// several ayahs.
+    /// Decided once so the row's title and its action agree.
     private lazy var suggestedReadingBookmark: ReadingBookmark? = {
         guard let ayah = selectedAyah, let bookmarks = deps.readingBookmarks else {
             return nil

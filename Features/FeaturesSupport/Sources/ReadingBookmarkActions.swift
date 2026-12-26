@@ -11,8 +11,8 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Adds, sets, moves, clears, and deletes reading bookmarks from the reader. The reading set, moved, or cleared, or
-/// added at a place, becomes the likely one.
+/// Adds, sets, moves, clears, and deletes reading bookmarks from the reader. All but deleting, and adding without a
+/// place, make the reading the likely one.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -29,7 +29,6 @@ public struct ReadingBookmarkActions {
         likely.$lastUsed.dropFirst().map { _ in }.eraseToAnyPublisher()
     }
 
-    /// The bookmark a button at `target` acts on.
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
         switch target {
         case .pages(_, let pages):
@@ -39,8 +38,7 @@ public struct ReadingBookmarkActions {
         }
     }
 
-    /// Clears `bookmark` when it's at `target`, and otherwise sets it or moves it there, deciding from `bookmark` as
-    /// the caller last saw it. Undo also puts back the last used bookmark.
+    /// Decides whether to clear, move or set from `bookmark` as the caller last saw it.
     public func toggle(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,
@@ -110,11 +108,7 @@ public struct ReadingBookmarkActions {
         return (added, toast)
     }
 
-    /// Empties the name and the place of `bookmark`. Undo brings back both as the caller last saw them, and puts back
-    /// the last used bookmark.
-    ///
-    /// - Parameter undoFailed: Tells the user why Undo changed nothing, such as `ReadingBookmarkInUseError`. The toast
-    ///   can outlive the screen that deleted the bookmark.
+    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
     public func delete(
         _ bookmark: ReadingBookmark,
         quran: Quran,

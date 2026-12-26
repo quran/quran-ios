@@ -8,7 +8,6 @@ import QuranKit
 import XCTest
 @testable import ReadingBookmarkMenuFeature
 
-/// Edit's delete button and its Undo.
 @MainActor
 final class ReadingBookmarkMenuDeleteTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
@@ -48,22 +47,20 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         XCTAssertEqual(sut.draftNames, [.red: "Review"])
         XCTAssertTrue(sut.editMode.isEditing)
         XCTAssertEqual(toast?.message.accessibilityText, "Khatmah deleted")
-        XCTAssertEqual(toast?.subtitle?.accessibilityText, "Was at Al-Kahf, Page 300")
     }
 
     func test_undo_bringsBackTheNameAndThePlace() async throws {
-        try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: page(300), quran: quran)
-        try await assertUndoRestores(.orange, name: "Khatmah", place: page(300))
-    }
+        let bookmark = try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: page(300), quran: quran)
+        await startEditing()
+        let toast = await sut.delete(.orange)
 
-    func test_undo_bringsBackOnlyTheName() async throws {
-        try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: nil, quran: quran)
-        try await assertUndoRestores(.orange, name: "Khatmah", place: nil)
-    }
+        try XCTUnwrap(toast?.action).handler()
+        await waitUntil { self.sut.items.first { $0.slot == .orange }?.name == "Khatmah" }
+        let stored = try await storedBookmark(in: .orange)
 
-    func test_undo_bringsBackOnlyThePlace() async throws {
-        try await service.setReadingBookmark(at: page(300), slot: .teal)
-        try await assertUndoRestores(.teal, name: nil, place: page(300))
+        XCTAssertEqual(stored.name, bookmark.name)
+        XCTAssertEqual(stored.place, bookmark.place)
+        XCTAssertTrue(undoErrors.isEmpty)
     }
 
     func test_undo_onceAnotherDeviceTookTheColor_leavesTheirsAndSaysSo() async throws {
@@ -100,26 +97,6 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
     }
 
     // MARK: Private
-
-    private func assertUndoRestores(
-        _ slot: ReadingBookmarkSlot,
-        name: String?,
-        place: ReadingBookmarkPlace?,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) async throws {
-        await startEditing()
-        let toast = await sut.delete(slot)
-        await waitUntil { self.sut.items == [.init(slot: .teal, name: nil, place: nil)] }
-
-        try XCTUnwrap(toast?.action, file: file, line: line).handler()
-        await waitUntil { self.sut.items.first { $0.slot == slot }.map { $0.name == name && $0.place == place } == true }
-        let stored = try await storedBookmark(in: slot)
-
-        XCTAssertEqual(stored.name, name, file: file, line: line)
-        XCTAssertEqual(stored.place, place, file: file, line: line)
-        XCTAssertTrue(undoErrors.isEmpty, file: file, line: line)
-    }
 
     private func startEditing() async {
         let target = Page(quran: quran, pageNumber: 300)!

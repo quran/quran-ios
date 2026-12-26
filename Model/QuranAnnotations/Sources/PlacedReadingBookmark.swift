@@ -1,7 +1,6 @@
 import Foundation
 import QuranKit
 
-/// A reading bookmark that has a place.
 public struct PlacedReadingBookmark: Hashable, Sendable {
     // MARK: Lifecycle
 

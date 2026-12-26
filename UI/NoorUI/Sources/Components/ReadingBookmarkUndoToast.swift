@@ -51,7 +51,6 @@ public enum ReadingBookmarkUndoToast {
         )
     }
 
-    /// Names the bookmark by its color when it had no name.
     public static func deleted(_ bookmark: ReadingBookmark, undo: @escaping () -> Void) -> Toast {
         makeToast(
             .text(lFormat("bookmarks.reading.named.deleted", bookmark.displayName)),

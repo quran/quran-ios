@@ -52,7 +52,6 @@ struct ReadingBookmarkMenuRow: View {
         }
     }
 
-    /// Whether Edit offers to delete the bookmark: it has a name or a place to lose.
     var canDelete: Bool {
         item.name != nil || item.place != nil
     }
@@ -126,7 +125,7 @@ struct ReadingBookmarkMenuRow: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        // The taller target doesn't make the row taller, and the symbol lines up with the row's leading edge.
+        // Keeps the larger target from growing the row or indenting the symbol.
         .padding(.vertical, -verticalPadding)
         .padding(.horizontal, -verticalPadding)
         .accessibilityLabel(deleteAccessibilityLabel)

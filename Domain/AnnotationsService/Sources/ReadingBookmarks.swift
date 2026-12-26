@@ -45,20 +45,17 @@ public struct ReadingBookmarks: Equatable, Sendable {
         return bookmark
     }
 
-    /// The bookmark a button on `pages`, the pages on screen, acts on: one already there, or else `lastUsed`'s, even
-    /// when it's empty, or else a guess measured from the first page.
+    /// One already on `pages`, or else `lastUsed`'s, even when it's empty, or else a guess from the first page.
     public func suggested(pages: [Page], lastUsed: ReadingBookmarkSlot?) -> ReadingBookmark {
         let suggested = shared.suggested(pages: pages.map(\.pageNumber), lastUsed: lastUsed?.mobileSyncSlot)
         return self[ReadingBookmarkSlot(suggested.slot)]
     }
 
-    /// The bookmark a button on `ayah` acts on, chosen as for pages.
     public func suggested(ayah: AyahNumber, lastUsed: ReadingBookmarkSlot?) -> ReadingBookmark {
         let suggested = shared.suggested(sura: ayah.sura.suraNumber, ayah: ayah.ayah, lastUsed: lastUsed?.mobileSyncSlot)
         return self[ReadingBookmarkSlot(suggested.slot)]
     }
 
-    /// A copy with one bookmark changed, to draw a change before it's saved.
     public func replacing(_ bookmark: ReadingBookmark) -> Self {
         Self(all.map { $0.slot == bookmark.slot ? bookmark : $0 }, quran: quran)
     }

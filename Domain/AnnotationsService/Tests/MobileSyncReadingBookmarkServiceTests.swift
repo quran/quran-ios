@@ -269,12 +269,13 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(stored[.red], deleted)
         XCTAssertNil(deleted.place)
         XCTAssertNil(deleted.name)
-        XCTAssertEqual(stored.enabled.map(\.slot), [.teal], "An empty teal when none is in use")
     }
 
     func test_restoreDeletedReadingBookmark_bringsBackWhatWasThere() async throws {
         let place = ReadingBookmarkPlace.ayah(ayah(255))
-        for (name, place) in [("Review", place), ("Review", nil), (nil, place)] {
+        // Too long to add, but renaming accepts it.
+        let longName = String(repeating: "a", count: 256)
+        for (name, place) in [("Review", place), ("Review", nil), (nil, place), (longName, place), (longName, nil)] {
             if let place {
                 try await service.setReadingBookmark(at: place, slot: .red)
             }

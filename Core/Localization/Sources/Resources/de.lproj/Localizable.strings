@@ -4,7 +4,6 @@
 "button.more" = "Mehr";
 "button.cancel" = "Abbrechen";
 "button.ok" = "Ok";
-"button.remove" = "Entfernen";
 "button.retry" = "Nochmals versuchen";
 "button.undo" = "Rückgängig machen";
 /* VoiceOver label or value while something loads. */
@@ -309,7 +308,7 @@
 "ayah.menu.reading-bookmark.moved-to" = "Leseposition nach %@ verschoben";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Lesepositionen verschiebst du, statt neue hinzuzufügen. Um Ayahs aufzubewahren, speichere sie in einer Sammlung.";
-/* Toast after clearing a reading bookmark, which keeps its name. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
 "ayah.menu.reading-bookmark.cleared" = "Leseposition entfernt";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Neu";
@@ -419,7 +418,7 @@
 "bookmarks.reading.title" = "Lesepositionen";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Weniger anzeigen";
-/* Reading bookmarks menu explanation below its title. */
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
 "bookmarks.reading.description" = "Jede merkt sich eine Stelle, wie ein Lesezeichen in einem gedruckten Mushaf. Setze sie neu, und sie wandert dorthin.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Hier gespeichert";
@@ -431,7 +430,7 @@
 "bookmarks.reading.move-here" = "Hierher verschieben";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Hier setzen";
-/* Button that takes a reading bookmark off the current ayah or page. The bookmark keeps its name. Don't use the word for Delete ("button.delete"), a separate action that also removes the name. */
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
 "bookmarks.reading.clear" = "Entfernen";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Name des Lesezeichens %@";
@@ -447,7 +446,7 @@
 "bookmarks.reading.named.saved" = "%1$@ bei %2$@ gespeichert";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ nach %2$@ verschoben";
-/* Toast after clearing a reading bookmark, which keeps its name. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.named.cleared" = "%@ entfernt";
 /* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.named.deleted" = "%@ gelöscht";
@@ -455,7 +454,7 @@
 "bookmarks.reading.toast.was-at" = "War bei %@";
 /* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
 "bookmarks.reading.toast.moved-from" = "Von %@";
-/* Error when bringing back a deleted reading bookmark, whose color another reading bookmark took meanwhile, such as on another device. */
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
 "bookmarks.reading.in-use" = "Eine andere Leseposition verwendet diese Farbe bereits.";
 /* Row below the reading bookmarks in use that opens a sheet to add another one. */
 "bookmarks.reading.new" = "Neue Leseposition …";

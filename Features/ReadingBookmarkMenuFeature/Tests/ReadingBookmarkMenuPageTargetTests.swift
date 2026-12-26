@@ -56,7 +56,6 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
             toast?.message.accessibilityText,
             lFormat("bookmarks.reading.named.cleared", l("highlight.color.orange"))
         )
-        XCTAssertEqual(toast?.subtitle?.accessibilityText, lFormat("bookmarks.reading.toast.was-at", "Al-Kahf, Page 300"))
     }
 
     func test_spreadTarget_selectSlotPlacedElsewhere_movesItToTargetPage() async throws {

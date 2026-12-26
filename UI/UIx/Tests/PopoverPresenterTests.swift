@@ -14,9 +14,9 @@ final class PopoverPresenterTests: XCTestCase {
     }
 
     func test_coversTheSideWithMoreRoom_whenItFitsOnNeitherSide() {
-        XCTAssertEqual(popover(besideRowsFrom: 150, to: 600, height: 300), 492 ... 792)
-        let top = window.safeAreaInsets.top + 8
-        XCTAssertEqual(popover(besideRowsFrom: 250, to: 750, height: 300), top ... top + 300)
+        let available = window.bounds.inset(by: window.safeAreaInsets).insetBy(dx: 0, dy: 8)
+        XCTAssertEqual(popover(besideRowsFrom: 150, to: 600, height: 300), available.maxY - 300 ... available.maxY)
+        XCTAssertEqual(popover(besideRowsFrom: 250, to: 750, height: 300), available.minY ... available.minY + 300)
     }
 
     // MARK: Private

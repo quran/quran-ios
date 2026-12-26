@@ -92,7 +92,7 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
 
         await sut.add()
 
-        XCTAssertNotNil(sut.error)
+        XCTAssertEqual(sut.error?.localizedDescription, l("sync.held.reason.too-long"))
         XCTAssertTrue(added.isEmpty)
         XCTAssertTrue(sut.canAdd)
     }

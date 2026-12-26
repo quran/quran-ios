@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -44,6 +45,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .ayah(ayah(1)),
+            analytics: AnalyticsLibrarySpy(),
             bookmarks: ReadingBookmarks([placed], quran: .hafsMadani1405),
             add: { _, _ in },
             undoFailed: { _ in }
@@ -471,6 +473,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
             target: target,
+            analytics: AnalyticsLibrarySpy(),
             add: { _, _ in },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )

@@ -1,3 +1,4 @@
+import Analytics
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -30,6 +31,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
         target: Target,
+        analytics: AnalyticsLibrary,
         bookmarks: ReadingBookmarks? = nil,
         add: @escaping Add,
         undoFailed: @escaping @MainActor (Error) -> Void
@@ -37,6 +39,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         self.service = service
         self.actions = actions
         self.target = target
+        self.analytics = analytics
         addAction = add
         self.undoFailed = undoFailed
         storedBookmarks = bookmarks
@@ -53,11 +56,12 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     @Published private(set) var editMode: EditMode = .inactive
 
     /// The bookmarks in use, and the likely one, such as one just cleared, which the reader's ribbon still offers.
+    /// Also those with a name typed and not saved yet, which a sync could otherwise take from under the keyboard.
     var items: [Item] {
         guard let storedBookmarks, let likelyBookmark else {
             return []
         }
-        let listed = Set(storedBookmarks.enabled.map(\.slot) + [likelyBookmark.slot])
+        let listed = Set(storedBookmarks.enabled.map(\.slot) + [likelyBookmark.slot] + draftNames.keys)
         return storedBookmarks.all.filter { listed.contains($0.slot) }.map { bookmark in
             Item(slot: bookmark.slot, name: bookmark.name, place: bookmark.place)
         }
@@ -161,6 +165,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
         do {
             let (deleted, toast) = try await actions.delete(bookmark, quran: target.quran, undoFailed: undoFailed)
+            analytics.readingBookmarkDeleted(from: .reader)
             draftNames.removeValue(forKey: slot)
             storedBookmarks = storedBookmarks?.replacing(deleted)
             return toast
@@ -200,6 +205,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
+    private let analytics: AnalyticsLibrary
     private let addAction: Add
     private let undoFailed: @MainActor (Error) -> Void
     private var cancellables: Set<AnyCancellable> = []

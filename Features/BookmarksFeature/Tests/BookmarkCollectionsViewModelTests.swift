@@ -119,12 +119,12 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let arabicCount: (Int) -> String = {
             String(format: arabicFormat, locale: Locale(identifier: "ar"), arguments: [$0])
         }
-        XCTAssertEqual(arabicCount(0), "لا توجد إشارات مرجعية")
-        XCTAssertEqual(arabicCount(1), "إشارة مرجعية واحدة")
-        XCTAssertEqual(arabicCount(2), "إشارتان مرجعيتان")
-        XCTAssertEqual(arabicCount(3), "3 إشارات مرجعية")
-        XCTAssertEqual(arabicCount(11), "11 إشارة مرجعية")
-        XCTAssertEqual(arabicCount(100), "100 إشارة مرجعية")
+        XCTAssertEqual(arabicCount(0), "لا توجد مرجعيات")
+        XCTAssertEqual(arabicCount(1), "علامة مرجعية واحدة")
+        XCTAssertEqual(arabicCount(2), "علامتان مرجعيتان")
+        XCTAssertEqual(arabicCount(3), "3 مرجعيات")
+        XCTAssertEqual(arabicCount(11), "11 علامة مرجعية")
+        XCTAssertEqual(arabicCount(100), "100 علامة مرجعية")
     }
 
     func test_collectionDetailsMenu_showsAllActionsForUserCollection() {

@@ -20,7 +20,7 @@
 "error.message.general" = "عفوا. حدث خطأ، حاول مرة اخرى.";
 "error.message.no_disk_space" = "لا توجد مساحة كافيه في ذاكرة الهاتف لحفظ التنزيلات.";
 "error.storage-full.title" = "لا توجد مساحة تخزين كافية";
-"error.storage-full.message" = "لا يمكن لتطبيق قرآن فتح الإشارات المرجعية والملاحظات لأن مساحة التخزين في جهازك ممتلئة. أفرغ بعض المساحة، ثم أعد المحاولة.";
+"error.storage-full.message" = "لا يمكن لتطبيق قرآن فتح المرجعيات والملاحظات لأن مساحة التخزين في جهازك ممتلئة. أفرغ بعض المساحة، ثم أعد المحاولة.";
 "ayah" = "آية";
 "surah" = "السورة";
 /* Metadata: Translated by AI; human review required. */
@@ -100,8 +100,8 @@
 "setting.quran_account.profile" = "إدارة الحساب";
 "setting.quran_account.sign_out" = "تسجيل الخروج";
 "setting.quran_account.sign_out.confirmation.title" = "تسجيل الخروج من Quran.com؟";
-"setting.quran_account.sign_out.confirmation.message" = "تمت مزامنة كل شيء مع Quran.com. ستُزال علاماتك المرجعية ومجموعاتك وملاحظاتك من هذا الجهاز، وتعود عند تسجيل الدخول مرة أخرى.";
-"setting.quran_account.sync_devices" = "مزامنة العلامات عبر جميع الأجهزة";
+"setting.quran_account.sign_out.confirmation.message" = "تمت مزامنة كل شيء مع Quran.com. ستُزال مرجعياتك ومجموعاتك وملاحظاتك من هذا الجهاز، وتعود عند تسجيل الدخول مرة أخرى.";
+"setting.quran_account.sync_devices" = "مزامنة المرجعيات عبر جميع الأجهزة";
 "setting.quran_account.custom_collections" = "إبقاء مجموعاتك المخصصة متزامنة";
 "setting.quran_account.attach_notes" = "إبقاء ملاحظات الآيات متزامنة";
 "menu.arabic" = "عربي";
@@ -225,14 +225,14 @@
 "audio.repeat.verses-range" = "تشغيل مجموعة الآيات:";
 /* The repeat count that repeats until playback stops. */
 "audio.repeat.loop" = "لانهائي";
-"bookmarks.no-data.title" = "إضافة الإشارات المرجعية...";
-"bookmarks.no-data.text" = "عندما تقرأ القرآن، اضغط على زر الإشارة المرجعية لإضافة الصفحة.";
+"bookmarks.no-data.title" = "إضافة المرجعيات...";
+"bookmarks.no-data.text" = "عندما تقرأ القرآن، اضغط على زر العلامة المرجعية لإضافة الصفحة.";
 "bookmarks.delete-all" = "حذف الكل";
 "bookmarks.collections" = "المجموعات";
 "bookmarks.collections.add" = "إضافة مجموعة";
 "bookmarks.highlights" = "التحديدات";
 "bookmarks.collections.favorites" = "المفضلة";
-"bookmarks.collections.mine" = "مجموعاتي";
+"bookmarks.collections.mine" = "مجموعات المرجعيات";
 "bookmarks.collections.new" = "مجموعة جديدة...";
 "bookmarks.collections.new.placeholder" = "اسم المجموعة";
 "bookmarks.collections.name.empty" = "لا يمكن أن يكون اسم المجموعة فارغًا.";
@@ -242,14 +242,14 @@
 "bookmarks.collections.read-only" = "لا يمكن إعادة تسمية هذه المجموعة أو حذفها.";
 "bookmarks.collections.rename" = "إعادة التسمية";
 "bookmarks.collections.delete.confirmation.title" = "هل تريد حذف المجموعة؟";
-"bookmarks.collections.delete.confirmation.message" = "تحتوي هذه المجموعة على إشارات مرجعية. هل أنت متأكد من رغبتك في حذفها؟";
+"bookmarks.collections.delete.confirmation.message" = "تحتوي هذه المجموعة على مرجعيات. هل أنت متأكد من رغبتك في حذفها؟";
 "bookmarks.collections.no-data.title" = "لا توجد مجموعات حتى الآن";
 "bookmarks.collections.no-data.text" = "أنشئ مجموعة لتنظيم الآيات حسب الموضوع أو الدعاء أو خطة الحفظ.";
 "bookmarks.collections.search.placeholder.text" = "ابحث في مجموعاتك";
 /* No collection matches the search. %@ is the search text. */
 "bookmarks.collections.search.no-results.title" = "لا توجد مجموعات تطابق \"%@\"";
 "bookmarks.collections.search.no-results.text" = "جرب اسمًا مختلفًا أو أنشئ مجموعة جديدة.";
-"bookmarks.collections.ayahs.delete-hint" = "اسحب الإشارة المرجعية لحذفها.";
+"bookmarks.collections.ayahs.delete-hint" = "اسحب العلامة المرجعية لحذفها.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "هل أنت متأكد من رغبتك في إزالة جميع الآيات من “%@”؟";
 /* Delete All confirmation on a highlight color's page. %@ is the color's name as shown on the page, such as Green. */
@@ -260,7 +260,7 @@
 // Sort choice on a highlight color's or collection's page: ayahs in the order they appear in the Quran.
 "bookmarks.collections.ayahs.sort.quran-order" = "ترتيب المصحف";
 "bookmarks.collections.ayahs.no-data.title" = "لا توجد أي مرجعيات";
-"bookmarks.collections.ayahs.no-data.text" = "ستظهر هنا الآيات التي تضيف لها إشارة مرجعية أثناء القراءة.";
+"bookmarks.collections.ayahs.no-data.text" = "ستظهر هنا الآيات التي تضيف لها علامة مرجعية أثناء القراءة.";
 "bookmarks.collections.ayahs.no-data.colored.text" = "ستظهر هنا الآيات التي تميّزها باللون %@ أثناء القراءة.";
 "bookmarks.editor.collection.unselected" = "غير محددة";
 "bookmarks.editor.collection.mixed" = "محددة جزئيًا";
@@ -294,7 +294,7 @@
 "ayah.menu.share-tile" = "مشاركة";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "التفسير";
-"ayah.menu.save-to-collection" = "حفظ في مجموعة...";
+"ayah.menu.save-to-collection" = "حفظ في مجموعة مرجعيات...";
 "ayah.menu.play-end-juz" = "إلى نهاية الجزء";
 "ayah.menu.play-end-surah" = "إلى نهاية السورة";
 "ayah.menu.play-end-page" = "إلى نهاية الصفحة";
@@ -383,7 +383,7 @@
 "new.action" = "استمر";
 /* New app icon */
 "new.app_icon.title" = "أيقونتنا الجديدة هنا";
-"new.app_icon.body" = "يحمل تطبيق قرآن الآن العلامة المشتركة لعائلة من الأدوات المبنية حول كلام الله. علاماتك المرجعية وملاحظاتك وتقدّمك في مكانها كما تركتها تمامًا.";
+"new.app_icon.body" = "يحمل تطبيق قرآن الآن العلامة المشتركة لعائلة من الأدوات المبنية حول كلام الله. مرجعياتك وملاحظاتك وتقدّمك في مكانها كما تركتها تمامًا.";
 "new.app_icon.choose_another" = "اختر أيقونة أخرى";
 /* Reading layouts */
 "new.reading_layouts" = "مصاحف مدنية جديدة";
@@ -403,15 +403,15 @@
 /* Translation */
 "new.translation_update" = "تحديث الترجمة";
 "new.translation_update.details" = "* تم تصحيح الترجمة الروسية لكلمة «مصحف» - بفضل @pulatovpro.";
-"bookmarks.old-page-bookmarks" = "إشارات الصفحات المرجعية القديمة";
+"bookmarks.old-page-bookmarks" = "مرجعيات الصفحات القديمة";
 /* Header of the Old Page Bookmarks collection. */
-"bookmarks.old-page-bookmarks.explanation" = "حُفظت من إشارات الصفحات المرجعية. أصبحت كل صفحة الآن أول آية فيها.";
+"bookmarks.old-page-bookmarks.explanation" = "حُفظت من مرجعيات الصفحات. أصبحت كل صفحة الآن أول آية فيها.";
 /* Title of the Bookmarks card telling upgraders where their 3.0 page bookmarks went. */
-"bookmarks.old-page-bookmarks-tip.title" = "إشارات صفحاتك المرجعية هنا";
+"bookmarks.old-page-bookmarks-tip.title" = "مرجعيات صفحاتك هنا";
 /* Body of the Bookmarks card about 3.0 page bookmarks. %@ is the app version, such as 3.0. */
-"bookmarks.old-page-bookmarks-tip.text" = "أصبحت كل صفحة أضفت لها إشارة مرجعية في الإصدار %@ أولَ آية فيها، ضمن «إشارات الصفحات المرجعية القديمة». لتحتفظ بموضعك أثناء القراءة، استخدم علامات موضع القراءة.";
+"bookmarks.old-page-bookmarks-tip.text" = "أصبحت كل صفحة أضفت لها علامة مرجعية في الإصدار %@ أولَ آية فيها، ضمن «مرجعيات الصفحات القديمة». لتحتفظ بموضعك أثناء القراءة، استخدم علامات موضع القراءة.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
-"bookmarks.old-page-bookmarks.open" = "فتح إشارات الصفحات المرجعية القديمة";
+"bookmarks.old-page-bookmarks.open" = "فتح مرجعيات الصفحات القديمة";
 "notes.minimum-length.alert.title" = "الملاحظة قصيرة جدًا";
 "notes.minimum-length.alert.body" = "يجب أن تكون الملاحظة %d أحرف على الأقل.";
 "notes.maximum-length.alert.title" = "الملاحظة طويلة جدًا";
@@ -491,7 +491,7 @@
 /* Detail under "Couldn't sync" while the failed sync waits to retry on its own: %@ is why it failed, such as "No connection". */
 "sync.status.retrying" = "%@ · ستُعاد المحاولة قريبًا";
 /* Detail under the sync status: what syncs with Quran.com. */
-"sync.status.all-items" = "العلامات المرجعية والمجموعات والملاحظات وتقدّم القراءة";
+"sync.status.all-items" = "المرجعيات والمجموعات والملاحظات وتقدّم القراءة";
 /* Why a sync failed: the device couldn't reach Quran.com. */
 "sync.error.network" = "لا يوجد اتصال";
 /* Why a sync failed: Quran.com didn't accept the signed-in session. */
@@ -587,13 +587,13 @@
 /* Detail on the Settings account card when some items don't sync: %@ is a relative time, such as "2 minutes ago". */
 "sync.status.everything-else-synced" = "تمت مزامنة كل ما عداها %@";
 /* Detail under "Synced" on the Settings account card: %@ is a relative time, such as "2 minutes ago" or "just now". */
-"sync.status.synced.card" = "العلامات المرجعية والملاحظات والمزيد · %@";
+"sync.status.synced.card" = "المرجعيات والملاحظات والمزيد · %@";
 /* Detail under "Syncing…" on the Settings account card: what syncs, as under "Synced" without the time. */
-"sync.status.items.short" = "العلامات المرجعية والملاحظات والمزيد";
+"sync.status.items.short" = "المرجعيات والملاحظات والمزيد";
 /* Detail under "Couldn't sync": %@ is why it failed, such as "No connection" or "No connection · Retrying soon". */
-"sync.status.failed.kept" = "تبقى العلامات المرجعية والملاحظات على هذا الجهاز · %@";
+"sync.status.failed.kept" = "تبقى المرجعيات والملاحظات على هذا الجهاز · %@";
 /* Detail under "Couldn't sync" when the latest sync received changes but couldn't send this device's changes. */
-"sync.status.failed.kept.paused" = "تبقى العلامات المرجعية والملاحظات على هذا الجهاز";
+"sync.status.failed.kept.paused" = "تبقى المرجعيات والملاحظات على هذا الجهاز";
 /* Link on the Settings account card that opens the items that don't sync. */
 "sync.held.review" = "راجع ما لا تتم مزامنته";
 /* Title of the screen with every item that doesn't sync and the latest syncs. */
@@ -631,7 +631,7 @@
 /* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "موضع قراءتك على كل أجهزتك";
 /* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
-"new.sync_reveal.every_device.subtitle" = "اطّلع على علاماتك المرجعية وملاحظاتك وتقدّم قراءتك على آيفون وآيباد وQuran.com";
+"new.sync_reveal.every_device.subtitle" = "اطّلع على مرجعياتك وملاحظاتك وتقدّم قراءتك على آيفون وآيباد وQuran.com";
 /* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "من القراءة إلى الفهم";
 /* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */

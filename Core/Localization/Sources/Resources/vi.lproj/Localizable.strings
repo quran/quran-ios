@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "Thêm bộ sưu tập";
 "bookmarks.highlights" = "Tô sáng";
 "bookmarks.collections.favorites" = "Yêu thích";
-"bookmarks.collections.mine" = "Bộ sưu tập của tôi";
+"bookmarks.collections.mine" = "Bộ sưu tập dấu trang";
 "bookmarks.collections.new" = "Bộ sưu tập mới…";
 "bookmarks.collections.new.placeholder" = "Tên bộ sưu tập";
 "bookmarks.collections.name.empty" = "Tên bộ sưu tập không được để trống.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Chia sẻ";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Bản dịch";
-"ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập...";
+"ayah.menu.save-to-collection" = "Lưu vào bộ sưu tập dấu trang...";
 "ayah.menu.play-end-juz" = "đến cuối Juz'";
 "ayah.menu.play-end-surah" = "đến cuối Surah";
 "ayah.menu.play-end-page" = "đến cuối Trang";

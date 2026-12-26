@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "توپلام قوشۇش";
 "bookmarks.highlights" = "يورۇتۇشلار";
 "bookmarks.collections.favorites" = "ياقتۇرىدىغانلار";
-"bookmarks.collections.mine" = "توپلاملىرىم";
+"bookmarks.collections.mine" = "خەتكۈچ توپلاملىرى";
 "bookmarks.collections.new" = "يېڭى توپلام...";
 "bookmarks.collections.new.placeholder" = "توپلام نامى";
 "bookmarks.collections.name.empty" = "توپلام نامى بوش بولسا بولمايدۇ.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "ھەمبەھرلەش";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "تەرجىمە";
-"ayah.menu.save-to-collection" = "توپلامغا ساقلاش...";
+"ayah.menu.save-to-collection" = "خەتكۈچ توپلىمىغا ساقلاش...";
 "ayah.menu.play-end-juz" = "Juz' ئاخىرىغىچە";
 "ayah.menu.play-end-surah" = "سۈرە ئاخىرىغىچە";
 "ayah.menu.play-end-page" = "بەت ئاخىرىغىچە";

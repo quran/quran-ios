@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "Tambah koleksi";
 "bookmarks.highlights" = "Sorotan";
 "bookmarks.collections.favorites" = "Kegemaran";
-"bookmarks.collections.mine" = "Koleksi saya";
+"bookmarks.collections.mine" = "Koleksi penanda halaman";
 "bookmarks.collections.new" = "Koleksi baharu...";
 "bookmarks.collections.new.placeholder" = "Nama koleksi";
 "bookmarks.collections.name.empty" = "Nama koleksi tidak boleh kosong.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Kongsi";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Terjemahan";
-"ayah.menu.save-to-collection" = "Simpan ke koleksi...";
+"ayah.menu.save-to-collection" = "Simpan ke koleksi penanda halaman...";
 "ayah.menu.play-end-juz" = "hingga akhir Juz'";
 "ayah.menu.play-end-surah" = "hingga akhir Surah";
 "ayah.menu.play-end-page" = "hingga akhir halaman";

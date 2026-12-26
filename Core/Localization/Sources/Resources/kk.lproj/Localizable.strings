@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "Жинақ қосу";
 "bookmarks.highlights" = "Бөлектеулер";
 "bookmarks.collections.favorites" = "Таңдаулылар";
-"bookmarks.collections.mine" = "Менің жинақтарым";
+"bookmarks.collections.mine" = "Бетбелгі жинақтары";
 "bookmarks.collections.new" = "Жаңа жинақ...";
 "bookmarks.collections.new.placeholder" = "Жинақ атауы";
 "bookmarks.collections.name.empty" = "Жинақ атауы бос болмауы керек.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Бөлісу";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Аударма";
-"ayah.menu.save-to-collection" = "Жинаққа сақтау...";
+"ayah.menu.save-to-collection" = "Бетбелгі жинағына сақтау...";
 "ayah.menu.play-end-juz" = "Пара соңына дейін";
 "ayah.menu.play-end-surah" = "Сүре соңына дейін";
 "ayah.menu.play-end-page" = "Бет соңына дейін";

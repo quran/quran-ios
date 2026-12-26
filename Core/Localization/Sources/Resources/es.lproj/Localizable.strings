@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "Añadir colección";
 "bookmarks.highlights" = "Resaltados";
 "bookmarks.collections.favorites" = "Favoritos";
-"bookmarks.collections.mine" = "Mis colecciones";
+"bookmarks.collections.mine" = "Colecciones de marcadores";
 "bookmarks.collections.new" = "Nueva colección...";
 "bookmarks.collections.new.placeholder" = "Nombre de la colección";
 "bookmarks.collections.name.empty" = "El nombre de la colección no puede estar vacío.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Compartir";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Traducción";
-"ayah.menu.save-to-collection" = "Guardar en colección…";
+"ayah.menu.save-to-collection" = "Guardar en colección de marcadores…";
 "ayah.menu.play-end-juz" = "hasta el final del Juz'";
 "ayah.menu.play-end-surah" = "hasta el final de la Surah";
 "ayah.menu.play-end-page" = "hasta el final de la página";

@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "添加收藏集";
 "bookmarks.highlights" = "高亮";
 "bookmarks.collections.favorites" = "收藏";
-"bookmarks.collections.mine" = "我的收藏集";
+"bookmarks.collections.mine" = "书签收藏集";
 "bookmarks.collections.new" = "新建收藏集…";
 "bookmarks.collections.new.placeholder" = "收藏集名称";
 "bookmarks.collections.name.empty" = "收藏集名称不能为空。";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "共享";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "翻译";
-"ayah.menu.save-to-collection" = "保存到收藏集…";
+"ayah.menu.save-to-collection" = "保存到书签收藏集…";
 "ayah.menu.play-end-juz" = "直到Juz'结束";
 "ayah.menu.play-end-surah" = "直到苏拉结束";
 "ayah.menu.play-end-page" = "直到页面结束";

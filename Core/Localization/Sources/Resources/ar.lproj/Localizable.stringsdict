@@ -13,17 +13,17 @@
         <key>NSStringFormatValueTypeKey</key>
         <string>li</string>
         <key>zero</key>
-        <string>لا توجد إشارات مرجعية</string>
+        <string>لا توجد مرجعيات</string>
         <key>one</key>
-        <string>إشارة مرجعية واحدة</string>
+        <string>علامة مرجعية واحدة</string>
         <key>two</key>
-        <string>إشارتان مرجعيتان</string>
+        <string>علامتان مرجعيتان</string>
         <key>few</key>
-        <string>%li إشارات مرجعية</string>
+        <string>%li مرجعيات</string>
         <key>many</key>
-        <string>%li إشارة مرجعية</string>
+        <string>%li علامة مرجعية</string>
         <key>other</key>
-        <string>%li إشارة مرجعية</string>
+        <string>%li علامة مرجعية</string>
       </dict>
     </dict>
     <key>notes.editor.words-count</key>

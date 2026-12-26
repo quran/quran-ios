@@ -3,6 +3,7 @@
 //
 
 import Combine
+import Foundation
 import QuranAnnotations
 
 /// Remembers the reading bookmark last used, which `ReadingBookmarks` needs to suggest the one a tap acts on.
@@ -19,14 +20,23 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     // MARK: Public
 
+    /// The last used bookmark before a change, for its Undo.
+    public struct UndoPoint {
+        fileprivate let lastUsed: ReadingBookmarkSlot?
+        fileprivate let session: Int
+    }
+
     @Published public private(set) var lastUsed: ReadingBookmarkSlot?
+
+    /// Take it before the change saves.
+    public var undoPoint: UndoPoint {
+        UndoPoint(lastUsed: lastUsed, session: session)
+    }
 
     /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
     public func quranOpened(at place: ReadingBookmarkPlace, from slot: ReadingBookmarkSlot?) {
         openedAt = place
-        bookmarks = nil
-        savedHere = [:]
-        lastUsed = slot
+        startSession(lastUsed: slot)
     }
 
     /// Takes what the open reader observes, once loaded and after every change.
@@ -43,49 +53,79 @@ public final class LikelyReadingBookmark: ObservableObject {
     /// Records `bookmark` as the reader set, moved or cleared it. A cleared one stays the last used, so tapping again
     /// puts it back rather than moving another one.
     public func saved(_ bookmark: ReadingBookmark) {
-        savedHere[bookmark.slot] = bookmark
+        record(bookmark)
         updateLastUsed(bookmark.slot)
     }
 
-    /// Records `bookmark` as Undo saved it, and puts back the `lastUsed` from before the change.
-    public func undone(_ bookmark: ReadingBookmark, lastUsed: ReadingBookmarkSlot?) {
-        savedHere[bookmark.slot] = bookmark
-        updateLastUsed(lastUsed)
+    /// Records `bookmark` as Undo saved it, and puts back the last used from before the change, unless the Quran opened
+    /// again or the person signed out since: a toast can outlive the reader that showed it.
+    public func undone(_ bookmark: ReadingBookmark, to point: UndoPoint) {
+        guard point.session == session else {
+            return
+        }
+        record(bookmark)
+        updateLastUsed(point.lastUsed)
     }
 
     public func signedOut() {
-        bookmarks = nil
-        savedHere = [:]
-        lastUsed = nil
+        startSession(lastUsed: nil)
     }
 
     // MARK: Private
 
+    private struct Save {
+        let bookmark: ReadingBookmark
+        /// When the bookmark it replaced changed, as last observed.
+        let replacedModifiedOn: Date?
+
+        /// Whether `bookmarks` is from before the save. Another device's clock can be ahead, so the bookmark it replaced
+        /// can look newer.
+        func isPending(in bookmarks: ReadingBookmarks) -> Bool {
+            let observed = bookmarks[bookmark.slot].modifiedOn
+            return observed < bookmark.modifiedOn || (observed == replacedModifiedOn && observed != bookmark.modifiedOn)
+        }
+    }
+
+    /// Changes when the Quran opens or the person signs out.
+    private var session = 0
     private var openedAt: ReadingBookmarkPlace?
     /// The latest observed, or nil until they load.
     private var bookmarks: ReadingBookmarks?
-    /// The reader's own saves that `bookmarks` doesn't show yet, and its clears that left a slot unused.
-    private var savedHere: [ReadingBookmarkSlot: ReadingBookmark] = [:]
+    /// The reader's own saves that `bookmarks` doesn't show yet.
+    private var pendingSaves: [ReadingBookmarkSlot: Save] = [:]
+    /// The slots the reader cleared that are still unused.
+    private var clearedHere: Set<ReadingBookmarkSlot> = []
+
+    private func startSession(lastUsed slot: ReadingBookmarkSlot?) {
+        session += 1
+        bookmarks = nil
+        pendingSaves = [:]
+        clearedHere = []
+        lastUsed = slot
+    }
+
+    private func record(_ bookmark: ReadingBookmark) {
+        pendingSaves[bookmark.slot] = Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
+        if bookmark.place == nil {
+            clearedHere.insert(bookmark.slot)
+        }
+    }
 
     private func updateLastUsed(_ slot: ReadingBookmarkSlot?) {
         var slot = slot
         if let bookmarks {
-            savedHere = savedHere.filter { isPending($0.value, in: bookmarks) }
+            pendingSaves = pendingSaves.filter { $0.value.isPending(in: bookmarks) }
+            let current = pendingSaves.values.reduce(bookmarks) { $0.replacing($1.bookmark) }
+            clearedHere.formIntersection(current.slotsToAdd)
             // Deleted, or cleared or deleted on another device.
-            if let used = slot, bookmarks.slotsToAdd.contains(used), savedHere[used] == nil {
+            if let used = slot, current.slotsToAdd.contains(used), !clearedHere.contains(used) {
                 slot = nil
             }
-            slot = slot ?? firstSuggestion(in: bookmarks)
+            slot = slot ?? firstSuggestion(in: current)
         }
         if slot != lastUsed {
             lastUsed = slot
         }
-    }
-
-    private func isPending(_ saved: ReadingBookmark, in bookmarks: ReadingBookmarks) -> Bool {
-        let isObserved = bookmarks[saved.slot].modifiedOn >= saved.modifiedOn
-        let isStillUnused = saved.place == nil && bookmarks.slotsToAdd.contains(saved.slot)
-        return !isObserved || isStillUnused
     }
 
     /// Asked with where the Quran opened, not the page reached since.

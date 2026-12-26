@@ -7,21 +7,12 @@ import QuranAnnotations
 import QuranKit
 
 extension QuranAnnotations.ReadingBookmark {
-    /// A place `quran` can't show leaves the bookmark unplaced, with its name.
+    /// A place `quran` can't show leaves the bookmark without one, keeping its name.
     init(_ bookmark: MobileSyncReadingBookmark, quran: Quran) {
-        let placement: Placement? = switch bookmark.placement {
-        case let .ayah(sura, ayah):
-            AyahNumber(quran: quran, sura: sura, ayah: ayah).map { .ayah($0) }
-        case let .page(pageNumber, mushaf):
-            // MobileSync maps pages into the mushaf they were read in.
-            mushaf == quran.mobileSyncMushaf ? Page(quran: quran, pageNumber: pageNumber).map { .page($0) } : nil
-        case .unplaced:
-            nil
-        }
         self.init(
             id: bookmark.id,
             slot: ReadingBookmarkSlot(bookmark.slot),
-            placement: placement ?? .unplaced,
+            place: ReadingBookmarkPlace(bookmark.placement, quran: quran),
             modifiedOn: bookmark.lastUpdated,
             name: bookmark.name
         )
@@ -30,27 +21,52 @@ extension QuranAnnotations.ReadingBookmark {
 
 extension MobileSyncReadingBookmark {
     init(_ bookmark: QuranAnnotations.ReadingBookmark) {
-        let placement: Placement = switch bookmark.placement {
-        case .ayah(let ayah):
-            .ayah(sura: ayah.sura.suraNumber, ayah: ayah.ayah)
-        case .page(let page):
-            .page(page.pageNumber, mushaf: page.quran.mobileSyncMushaf)
-        case .unplaced:
-            .unplaced
-        }
         self.init(
             id: bookmark.id,
             slot: bookmark.slot.mobileSyncSlot,
-            placement: placement,
+            placement: Placement(bookmark.place),
             name: bookmark.name,
             lastUpdated: bookmark.modifiedOn
         )
     }
 }
 
+extension ReadingBookmarkPlace {
+    fileprivate init?(_ placement: MobileSyncReadingBookmark.Placement, quran: Quran) {
+        switch placement {
+        case let .ayah(sura, ayah):
+            guard let ayah = AyahNumber(quran: quran, sura: sura, ayah: ayah) else {
+                return nil
+            }
+            self = .ayah(ayah)
+        case let .page(pageNumber, mushaf):
+            // MobileSync maps pages into the mushaf they were read in.
+            guard mushaf == quran.mobileSyncMushaf, let page = Page(quran: quran, pageNumber: pageNumber) else {
+                return nil
+            }
+            self = .page(page)
+        case .unplaced:
+            return nil
+        }
+    }
+}
+
+extension MobileSyncReadingBookmark.Placement {
+    fileprivate init(_ place: ReadingBookmarkPlace?) {
+        self = switch place {
+        case .ayah(let ayah):
+            .ayah(sura: ayah.sura.suraNumber, ayah: ayah.ayah)
+        case .page(let page):
+            .page(page.pageNumber, mushaf: page.quran.mobileSyncMushaf)
+        case nil:
+            .unplaced
+        }
+    }
+}
+
 extension MobileSyncReadingBookmarkPlace {
-    init(_ placement: PlacedReadingBookmark.Placement) {
-        self = switch placement {
+    init(_ place: ReadingBookmarkPlace) {
+        self = switch place {
         case .ayah(let ayah):
             .ayah(sura: ayah.sura.suraNumber, ayah: ayah.ayah)
         case .page(let page):

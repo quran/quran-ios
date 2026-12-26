@@ -200,17 +200,17 @@ private struct ContinueReadingSectionPreview: View {
     private static let bookmarks: [PlacedReadingBookmark] = [
         PlacedReadingBookmark(
             id: "preview-orange", slot: .orange,
-            placement: .ayah(Quran.hafsMadani1405.suras[0].verses[5]),
+            place: .ayah(Quran.hafsMadani1405.suras[0].verses[5]),
             modifiedOn: referenceDate.addingTimeInterval(-36000)
         ),
         PlacedReadingBookmark(
             id: "preview-teal", slot: .teal,
-            placement: .page(Quran.hafsMadani1405.pages[22]),
+            place: .page(Quran.hafsMadani1405.pages[22]),
             modifiedOn: referenceDate.addingTimeInterval(-86400)
         ),
         PlacedReadingBookmark(
             id: "preview-red", slot: .red,
-            placement: .ayah(Quran.hafsMadani1405.suras[35].verses[57]),
+            place: .ayah(Quran.hafsMadani1405.suras[35].verses[57]),
             modifiedOn: referenceDate.addingTimeInterval(-259_200)
         ),
     ]

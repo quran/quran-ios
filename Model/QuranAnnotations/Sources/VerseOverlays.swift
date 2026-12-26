@@ -64,7 +64,7 @@ extension VerseOverlays {
         overlays.pointedWord = pointedWord.flatMap { $0.verse.mayBeOn(page) ? $0 : nil }
         overlays.collectionVerses = collectionVerses.filter { $0.mayBeOn(page) }
         overlays.readingBookmarks = readingBookmarks.filter { bookmark in
-            switch bookmark.placement {
+            switch bookmark.place {
             case .ayah(let ayah): ayah.mayBeOn(page)
             case .page(let bookmarkedPage): bookmarkedPage == page
             }
@@ -91,7 +91,7 @@ extension VerseOverlays {
     public var readingBookmarksByVerse: [AyahNumber: [ReadingBookmarkIndicator]] {
         var bookmarksByVerse: [AyahNumber: [PlacedReadingBookmark]] = [:]
         for bookmark in readingBookmarks {
-            if case .ayah(let ayah) = bookmark.placement {
+            if case .ayah(let ayah) = bookmark.place {
                 bookmarksByVerse[ayah, default: []].append(bookmark)
             }
         }
@@ -100,7 +100,7 @@ extension VerseOverlays {
 
     /// The reading bookmarks placed on `page` itself, in `ReadingBookmarkSlot.allCases` order.
     public func pageReadingBookmarks(on page: Page) -> [ReadingBookmarkIndicator] {
-        Self.ordered(readingBookmarks.filter { $0.placement == .page(page) })
+        Self.ordered(readingBookmarks.filter { $0.place == .page(page) })
     }
 
     /// One bookmark per slot, in `ReadingBookmarkSlot.allCases` order.

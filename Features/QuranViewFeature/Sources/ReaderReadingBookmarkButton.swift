@@ -11,7 +11,7 @@ struct ReaderReadingBookmarkButton: Equatable {
     // MARK: Lifecycle
 
     init(_ bookmark: ReadingBookmark, target: ReadingBookmarkTarget) {
-        let action = ReadingBookmarkTargetAction(bookmark.placement, target: target)
+        let action = ReadingBookmarkTargetAction(bookmark.place, target: target)
         slot = bookmark.slot
         isEnabled = true
         isHere = action == .remove

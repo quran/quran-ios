@@ -1,31 +1,26 @@
 import Foundation
 import QuranKit
 
+/// A reading bookmark that has a place.
 public struct PlacedReadingBookmark: Hashable, Sendable {
     // MARK: Lifecycle
 
-    public init(id: String, slot: ReadingBookmarkSlot, placement: Placement, modifiedOn: Date, name: String? = nil) {
+    public init(id: String, slot: ReadingBookmarkSlot, place: ReadingBookmarkPlace, modifiedOn: Date, name: String? = nil) {
         self.id = id
         self.slot = slot
-        self.placement = placement
+        self.place = place
         self.modifiedOn = modifiedOn
         self.name = name
     }
 
     public init?(_ bookmark: ReadingBookmark) {
-        let placement: Placement
-        switch bookmark.placement {
-        case .unplaced:
+        guard let place = bookmark.place else {
             return nil
-        case .ayah(let ayah):
-            placement = .ayah(ayah)
-        case .page(let page):
-            placement = .page(page)
         }
         self.init(
             id: bookmark.id,
             slot: bookmark.slot,
-            placement: placement,
+            place: place,
             modifiedOn: bookmark.modifiedOn,
             name: bookmark.name
         )
@@ -33,14 +28,9 @@ public struct PlacedReadingBookmark: Hashable, Sendable {
 
     // MARK: Public
 
-    public enum Placement: Hashable, Sendable {
-        case ayah(AyahNumber)
-        case page(Page)
-    }
-
     public let id: String
     public let slot: ReadingBookmarkSlot
-    public let placement: Placement
+    public let place: ReadingBookmarkPlace
     public let modifiedOn: Date
     public let name: String?
 
@@ -56,7 +46,7 @@ public struct PlacedReadingBookmark: Hashable, Sendable {
 
     /// The bookmarked ayah's sura, or every sura on the bookmarked page.
     public var suras: [Sura] {
-        switch placement {
+        switch place {
         case .ayah(let ayah):
             [ayah.sura]
         case .page(let page):
@@ -65,7 +55,7 @@ public struct PlacedReadingBookmark: Hashable, Sendable {
     }
 
     public func isAt(_ ayah: AyahNumber) -> Bool {
-        switch placement {
+        switch place {
         case .ayah(let bookmarkedAyah):
             return bookmarkedAyah == ayah
         case .page:

@@ -146,7 +146,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let change = try await sut.toggle(unplaced(.teal), at: pages([20]))
         let teal = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(teal?.placement, .page(page(20)))
+        XCTAssertEqual(teal?.place, .page(page(20)))
         XCTAssertEqual(change?.action, .setHere)
     }
 
@@ -158,7 +158,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let change = try await sut.toggle(stored(.red), at: pages([20]))
         let red = try await storedBookmark(in: .red)
 
-        XCTAssertEqual(red?.placement, .page(page(20)))
+        XCTAssertEqual(red?.place, .page(page(20)))
         XCTAssertEqual(change?.action, .moveHere)
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red, "The changed reading becomes likely")
     }
@@ -170,7 +170,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let change = try await sut.toggle(stored(.orange), at: pages([20, 21]))
         let orange = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(orange?.placement, .unplaced)
+        XCTAssertNil(orange?.place)
         XCTAssertEqual(change?.action, .remove)
         XCTAssertNotNil(change?.toast.action, "Removing offers an undo")
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20), page(21)])).slot, .orange, "A removed reading stays likely")
@@ -183,7 +183,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertEqual(change?.action, .moveHere)
-        XCTAssertEqual(teal?.placement, .page(page(20)))
+        XCTAssertEqual(teal?.place, .page(page(20)))
     }
 
     /// The second change comes before the observer sees the first one's bookmark.
@@ -197,7 +197,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
         XCTAssertTrue(afterFirstChange.isHere)
         XCTAssertEqual(second?.action, .remove)
-        XCTAssertEqual(teal?.placement, .unplaced)
+        XCTAssertNil(teal?.place)
     }
 
     // MARK: Undo
@@ -217,7 +217,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         await fulfillment(of: [restored], timeout: 2)
 
         let teal = try await storedBookmark(in: .teal)
-        XCTAssertEqual(teal?.placement, .page(page(30)))
+        XCTAssertEqual(teal?.place, .page(page(30)))
     }
 
     func test_undoingASave_clearsTheBookmark() async throws {
@@ -226,7 +226,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let change = try await sut.toggle(unplaced(.teal), at: pages([20]))
         try XCTUnwrap(change?.toast.action, "Saving offers an undo").handler()
 
-        try await waitForStoredBookmark(in: .teal) { $0?.placement == .unplaced }
+        try await waitForStoredBookmark(in: .teal) { $0?.place == nil }
     }
 
     // MARK: Toasts

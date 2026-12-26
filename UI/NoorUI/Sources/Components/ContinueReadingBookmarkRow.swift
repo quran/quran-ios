@@ -43,7 +43,7 @@ public struct ContinueReadingBookmarkRow: View {
     /// Every bookmark shows its page once: a page bookmark's location already names it.
     var subtitle: MultipartText {
         let timeAgo = bookmark.modifiedOn.timeAgo()
-        switch (bookmark.placement, bookmark.name) {
+        switch (bookmark.place, bookmark.name) {
         case (.page, nil):
             return .text(timeAgo)
         case (.page, _):
@@ -57,7 +57,7 @@ public struct ContinueReadingBookmarkRow: View {
 
     /// Names only the page's first sura, like the reader's page header and the Juz' list.
     private var placementText: MultipartText {
-        switch bookmark.placement {
+        switch bookmark.place {
         case .ayah(let ayah):
             "\(ayah: ayah)"
         case .page(let page):
@@ -70,9 +70,9 @@ public struct ContinueReadingBookmarkRow: View {
 
 @MainActor
 private struct ContinueReadingBookmarkRowPreview: View {
-    init(placement: PlacedReadingBookmark.Placement, slot: ReadingBookmarkSlot = .orange, name: String? = nil) {
+    init(place: ReadingBookmarkPlace, slot: ReadingBookmarkSlot = .orange, name: String? = nil) {
         bookmark = PlacedReadingBookmark(
-            id: "preview", slot: slot, placement: placement,
+            id: "preview", slot: slot, place: place,
             modifiedOn: Date(timeIntervalSinceNow: -36000), name: name
         )
         if UIFont(name: "icomoon", size: 20) == nil {
@@ -91,34 +91,34 @@ private struct ContinueReadingBookmarkRowPreview: View {
 
 #Preview {
     List {
-        ContinueReadingBookmarkRowPreview(placement: .ayah(Quran.hafsMadani1405.suras[0].verses[5]))
+        ContinueReadingBookmarkRowPreview(place: .ayah(Quran.hafsMadani1405.suras[0].verses[5]))
             .environment(\.locale, Locale(identifier: "en"))
 
-        ContinueReadingBookmarkRowPreview(placement: .page(Quran.hafsMadani1405.pages[22]), slot: .teal)
+        ContinueReadingBookmarkRowPreview(place: .page(Quran.hafsMadani1405.pages[22]), slot: .teal)
             .environment(\.locale, Locale(identifier: "en"))
 
-        ContinueReadingBookmarkRowPreview(placement: .page(Quran.hafsMadani1405.pages[574]), slot: .teal)
+        ContinueReadingBookmarkRowPreview(place: .page(Quran.hafsMadani1405.pages[574]), slot: .teal)
             .environment(\.locale, Locale(identifier: "en"))
 
-        ContinueReadingBookmarkRowPreview(placement: .page(Quran.hafsMadani1405.pages[2]), slot: .red, name: "Khatmah")
+        ContinueReadingBookmarkRowPreview(place: .page(Quran.hafsMadani1405.pages[2]), slot: .red, name: "Khatmah")
             .environment(\.locale, Locale(identifier: "en"))
 
-        ContinueReadingBookmarkRowPreview(placement: .ayah(Quran.hafsMadani1405.suras[17].verses[9]), name: "Hifz")
+        ContinueReadingBookmarkRowPreview(place: .ayah(Quran.hafsMadani1405.suras[17].verses[9]), name: "Hifz")
             .environment(\.locale, Locale(identifier: "en"))
 
-        ContinueReadingBookmarkRowPreview(placement: .ayah(Quran.hafsMadani1405.suras[35].verses[57]), slot: .red)
+        ContinueReadingBookmarkRowPreview(place: .ayah(Quran.hafsMadani1405.suras[35].verses[57]), slot: .red)
             .environment(\.locale, Locale(identifier: "ar"))
             .environment(\.layoutDirection, .rightToLeft)
 
-        ContinueReadingBookmarkRowPreview(placement: .page(Quran.hafsMadani1405.pages[22]), slot: .teal)
+        ContinueReadingBookmarkRowPreview(place: .page(Quran.hafsMadani1405.pages[22]), slot: .teal)
             .environment(\.locale, Locale(identifier: "ar"))
             .environment(\.layoutDirection, .rightToLeft)
 
-        ContinueReadingBookmarkRowPreview(placement: .ayah(Quran.hafsMadani1405.suras[62].verses[0]))
+        ContinueReadingBookmarkRowPreview(place: .ayah(Quran.hafsMadani1405.suras[62].verses[0]))
             .environment(\.locale, Locale(identifier: "en"))
             .environment(\.dynamicTypeSize, .accessibility3)
 
-        ContinueReadingBookmarkRowPreview(placement: .page(Quran.hafsMadani1405.pages[548]), slot: .teal)
+        ContinueReadingBookmarkRowPreview(place: .page(Quran.hafsMadani1405.pages[548]), slot: .teal)
             .environment(\.locale, Locale(identifier: "en"))
             .environment(\.dynamicTypeSize, .accessibility3)
     }

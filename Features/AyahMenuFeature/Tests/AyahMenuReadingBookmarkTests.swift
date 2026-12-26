@@ -116,7 +116,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         await sut.toggleReadingBookmark()
         let teal = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(teal?.placement, .ayah(ayah(2)))
+        XCTAssertEqual(teal?.place, .ayah(ayah(2)))
         XCTAssertTrue(listener.didDismiss)
         XCTAssertNotNil(toasts.first?.action, "Moving offers an undo")
     }
@@ -130,7 +130,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         await sut.toggleReadingBookmark()
         let teal = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(teal?.placement, .ayah(ayah(5)))
+        XCTAssertEqual(teal?.place, .ayah(ayah(5)))
         XCTAssertFalse(listener.didDismiss)
     }
 

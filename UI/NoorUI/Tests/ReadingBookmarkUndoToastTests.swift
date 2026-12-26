@@ -43,6 +43,6 @@ final class ReadingBookmarkUndoToastTests: XCTestCase {
     private let ayah = Quran.hafsMadani1405.suras[1].verses[254]
 
     private func bookmark(slot: ReadingBookmarkSlot) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(id: "bookmark", slot: slot, placement: .ayah(ayah), modifiedOn: .distantPast)
+        PlacedReadingBookmark(id: "bookmark", slot: slot, place: .ayah(ayah), modifiedOn: .distantPast)
     }
 }

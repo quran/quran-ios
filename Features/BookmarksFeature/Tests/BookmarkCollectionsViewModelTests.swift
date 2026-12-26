@@ -477,7 +477,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let task = Task { await sut.start() }
 
         try await service.setReadingBookmark(at: .page(page), slot: .orange)
-        await waitUntil { sut.readingBookmarks.first { $0.slot == .orange }?.placement == .page(page) }
+        await waitUntil { sut.readingBookmarks.first { $0.slot == .orange }?.place == .page(page) }
 
         XCTAssertEqual(sut.readingBookmarks.first { $0.slot == .orange }?.suras, page.suras)
         task.cancel()
@@ -554,7 +554,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         try XCTUnwrap(toast?.action).handler()
 
         let stored = await waitUntilStoredReadingBookmarks { $0.contains { $0.slot == .teal } }
-        XCTAssertEqual(stored.first { $0.slot == .teal }?.placement, .ayah(ayah))
+        XCTAssertEqual(stored.first { $0.slot == .teal }?.place, .ayah(ayah))
         await waitUntil { likely.lastUsed == .teal }
         XCTAssertNil(sut.error)
     }
@@ -574,13 +574,13 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let stored = await waitUntilStoredReadingBookmarks { $0.contains { $0.slot == .red } }
         let restored = try XCTUnwrap(stored.first { $0.slot == .red })
         XCTAssertEqual(restored.name, "Night reading")
-        XCTAssertEqual(restored.placement, .page(page))
+        XCTAssertEqual(restored.place, .page(page))
         XCTAssertNil(sut.error)
     }
 
     func test_presentRenameReadingBookmark_prefillsCustomName() throws {
         let ayah = try XCTUnwrap(AyahNumber(quran: ReadingPreferences.shared.reading.quran, sura: 2, ayah: 255))
-        let bookmark = PlacedReadingBookmark(id: "teal", slot: .teal, placement: .ayah(ayah), modifiedOn: .distantPast, name: "Hifz")
+        let bookmark = PlacedReadingBookmark(id: "teal", slot: .teal, place: .ayah(ayah), modifiedOn: .distantPast, name: "Hifz")
         let sut = makeSUT()
 
         sut.presentRenameReadingBookmark(bookmark)
@@ -591,7 +591,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_presentRenameReadingBookmark_startsEmptyForUnnamedBookmark() {
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        let bookmark = PlacedReadingBookmark(id: "red", slot: .red, placement: .page(page), modifiedOn: .distantPast)
+        let bookmark = PlacedReadingBookmark(id: "red", slot: .red, place: .page(page), modifiedOn: .distantPast)
         let sut = makeSUT()
         sut.readingBookmarkName = "Previous draft"
 
@@ -618,7 +618,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let stored = await waitUntilStoredReadingBookmarks { $0.first { $0.slot == .orange }?.name != nil }
         let renamed = try XCTUnwrap(stored.first { $0.slot == .orange })
         XCTAssertEqual(renamed.name, "Khatmah")
-        XCTAssertEqual(renamed.placement, .page(page))
+        XCTAssertEqual(renamed.place, .page(page))
         XCTAssertNil(sut.error)
     }
 
@@ -700,7 +700,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let bookmark = QuranAnnotations.PlacedReadingBookmark(
             id: "reading-bookmark",
             slot: .orange,
-            placement: .page(page),
+            place: .page(page),
             modifiedOn: .distantPast
         )
         var openedBookmark: QuranAnnotations.PlacedReadingBookmark?

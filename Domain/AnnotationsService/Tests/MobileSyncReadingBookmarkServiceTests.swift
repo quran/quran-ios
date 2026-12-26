@@ -23,14 +23,14 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
     func test_setReadingBookmark_persistsAyahLocation() async throws {
         let ayah = ayah(255)
-        let placement = PlacedReadingBookmark.Placement.ayah(ayah)
+        let place = ReadingBookmarkPlace.ayah(ayah)
 
-        let created: PlacedReadingBookmark = try await service.setReadingBookmark(at: placement, slot: .teal)
+        let created: PlacedReadingBookmark = try await service.setReadingBookmark(at: place, slot: .teal)
         let stored = try await storedBookmark()
 
-        XCTAssertEqual(created.placement, .ayah(ayah))
+        XCTAssertEqual(created.place, .ayah(ayah))
         XCTAssertEqual(created.slot, .teal)
-        XCTAssertEqual(stored?.placement, .ayah(ayah))
+        XCTAssertEqual(stored?.place, .ayah(ayah))
         XCTAssertEqual(stored, ReadingBookmark(created))
     }
 
@@ -42,7 +42,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         try await service.setReadingBookmark(at: .ayah(destination), slot: .orange)
         let stored = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(stored?.placement, .ayah(destination))
+        XCTAssertEqual(stored?.place, .ayah(destination))
     }
 
     func test_clearReadingBookmark_clearsLocationButPreservesPin() async throws {
@@ -54,7 +54,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(stored, cleared)
         XCTAssertEqual(stored?.id, placed.id)
         XCTAssertEqual(stored?.slot, .red)
-        XCTAssertEqual(stored?.placement, .unplaced)
+        XCTAssertNil(stored?.place)
     }
 
     func test_readingBookmarksSequence_mapsMadani1405PageIntoEachReadersQuran() async throws {
@@ -63,8 +63,8 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let madani1440 = try await storedBookmark(quran: .hafsMadani1440)
         let indoPak = try await storedBookmark(quran: .hafsIndoPak)
 
-        XCTAssertEqual(madani1440?.placement, .page(page(585, of: .hafsMadani1440)))
-        XCTAssertEqual(indoPak?.placement, .page(page(591, of: .hafsIndoPak)))
+        XCTAssertEqual(madani1440?.place, .page(page(585, of: .hafsMadani1440)))
+        XCTAssertEqual(indoPak?.place, .page(page(591, of: .hafsIndoPak)))
     }
 
     func test_readingBookmarksSequence_mapsIndoPakPageIntoMadaniAndBack() async throws {
@@ -77,9 +77,9 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let madani1440 = try await storedBookmarks(quran: .hafsMadani1440)
         let indoPak = try await storedBookmarks(quran: .hafsIndoPak)
 
-        XCTAssertEqual(created.placement, .page(indoPakPage))
-        XCTAssertEqual(madani1440.placed.map(\.placement), [.page(madaniPage), .page(madaniPage)])
-        XCTAssertEqual(indoPak.placed.map(\.placement), [.page(indoPakPage), .page(indoPakPage)])
+        XCTAssertEqual(created.place, .page(indoPakPage))
+        XCTAssertEqual(madani1440.placed.map(\.place), [.page(madaniPage), .page(madaniPage)])
+        XCTAssertEqual(indoPak.placed.map(\.place), [.page(indoPakPage), .page(indoPakPage)])
     }
 
     func test_readingBookmark_pageTheReadersQuranDoesNotHaveIsUnplaced() {
@@ -88,7 +88,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
             quran: .hafsIndoPak
         )
 
-        XCTAssertEqual(bookmark.placement, .unplaced)
+        XCTAssertNil(bookmark.place)
         XCTAssertEqual(bookmark.slot, .teal)
         XCTAssertEqual(bookmark.name, "Study")
     }
@@ -99,7 +99,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
             quran: .hafsMadani1405
         )
 
-        XCTAssertEqual(bookmark.placement, .unplaced)
+        XCTAssertNil(bookmark.place)
     }
 
     func test_setReadingBookmark_persistsPageLocation() async throws {
@@ -108,8 +108,8 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let created = try await service.setReadingBookmark(at: .page(storedPage), slot: .teal)
         let stored = try await storedBookmark()
 
-        XCTAssertEqual(created.placement, .page(storedPage))
-        XCTAssertEqual(stored?.placement, .page(storedPage))
+        XCTAssertEqual(created.place, .page(storedPage))
+        XCTAssertEqual(stored?.place, .page(storedPage))
     }
 
     func test_setReadingBookmarks_preservesEachSlot() async throws {
@@ -147,14 +147,14 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let placed = try await iterator.next()
         let all = try await storedBookmarks()
 
-        XCTAssertEqual(all[.orange].placement, .unplaced)
+        XCTAssertNil(all[.orange].place)
         XCTAssertEqual(placed, [
             PlacedReadingBookmark(
-                id: teal.id, slot: .teal, placement: .ayah(ayah(254)),
+                id: teal.id, slot: .teal, place: .ayah(ayah(254)),
                 modifiedOn: teal.modifiedOn, name: teal.name
             ),
             PlacedReadingBookmark(
-                id: red.id, slot: .red, placement: .ayah(ayah(256)),
+                id: red.id, slot: .red, place: .ayah(ayah(256)),
                 modifiedOn: red.modifiedOn, name: red.name
             ),
         ])
@@ -167,7 +167,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         var iterator = service.placedReadingBookmarksSequence(quran: .hafsIndoPak).makeAsyncIterator()
         let placed = try await iterator.next()
 
-        XCTAssertEqual(placed?.first?.placement, .page(expectedPage))
+        XCTAssertEqual(placed?.first?.place, .page(expectedPage))
         XCTAssertEqual(placed?.first?.suras, expectedPage.suras)
     }
 
@@ -179,7 +179,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         XCTAssertEqual(stored, renamed)
         XCTAssertEqual(stored?.id, original.id)
-        XCTAssertEqual(stored?.placement, .ayah(ayah(255)))
+        XCTAssertEqual(stored?.place, .ayah(ayah(255)))
         XCTAssertEqual(stored?.name, "Daily reading")
     }
 
@@ -189,7 +189,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let stored = try await storedBookmark(in: .orange)
         XCTAssertEqual(stored, renamed)
         XCTAssertEqual(stored?.slot, .orange)
-        XCTAssertEqual(stored?.placement, .unplaced)
+        XCTAssertNil(stored?.place)
         XCTAssertEqual(stored?.name, "Review")
     }
 
@@ -203,7 +203,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         XCTAssertEqual(stored, renamed)
         XCTAssertNil(stored?.name)
-        XCTAssertEqual(stored?.placement, .page(page))
+        XCTAssertEqual(stored?.place, .page(page))
     }
 
     func test_namedBookmark_preservesNameWhenMovedAndCleared() async throws {
@@ -214,7 +214,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         XCTAssertEqual(moved.name, "Daily reading")
         XCTAssertEqual(cleared.name, "Daily reading")
-        XCTAssertEqual(cleared.placement, .unplaced)
+        XCTAssertNil(cleared.place)
     }
 
     func test_renameReadingBookmark_returnsPageInRequestedQuran() async throws {
@@ -224,7 +224,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let stored = try await storedBookmark(quran: .hafsMadani1440)
 
         XCTAssertEqual(renamed, stored)
-        XCTAssertEqual(renamed.placement, .page(page(536, of: .hafsMadani1440)))
+        XCTAssertEqual(renamed.place, .page(page(536, of: .hafsMadani1440)))
         XCTAssertEqual(renamed.name, "Review")
     }
 
@@ -236,7 +236,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let unplaced = try await service.addReadingBookmark(in: .orange, name: "Tafsir", at: nil, quran: .hafsIndoPak)
         let stored = try await storedBookmarks(quran: .hafsIndoPak)
 
-        XCTAssertEqual(added.placement, .page(page))
+        XCTAssertEqual(added.place, .page(page))
         XCTAssertEqual(stored[.red], added)
         XCTAssertEqual(stored[.orange], unplaced)
         XCTAssertEqual(stored.enabled.map(\.slot), [.red, .orange])
@@ -257,7 +257,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let stored = try await storedBookmarks()
 
         XCTAssertEqual(stored[.red], deleted)
-        XCTAssertEqual(deleted.placement, .unplaced)
+        XCTAssertNil(deleted.place)
         XCTAssertNil(deleted.name)
         XCTAssertEqual(stored.enabled.map(\.slot), [.teal], "An empty teal when none is in use")
     }

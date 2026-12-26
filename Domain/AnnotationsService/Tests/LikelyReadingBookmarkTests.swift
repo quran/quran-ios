@@ -43,7 +43,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.quranOpened(at: .page(page(10)), from: .orange)
         sut.quranOpened(at: .page(page(100)), from: nil)
 
-        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, .unplaced, at: 1, name: "Khatmah")]))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, nil, at: 1, name: "Khatmah")]))
         XCTAssertNil(sut.lastUsed)
         sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 99, at: 2), bookmark(.red, page: 200, at: 3)]))
 
@@ -57,7 +57,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.quranOpened(at: .page(page(10)), from: .teal)
         sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
 
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 2), red]))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 2), red]))
 
         XCTAssertEqual(sut.lastUsed, .red)
     }
@@ -65,7 +65,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
     func test_clearedElsewhereButNamed_staysTheLastUsed() {
         sut.quranOpened(at: .page(page(10)), from: .teal)
 
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 2, name: "Hifz"), bookmark(.red, page: 200, at: 1)]))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 2, name: "Hifz"), bookmark(.red, page: 200, at: 1)]))
 
         XCTAssertEqual(sut.lastUsed, .teal)
     }
@@ -74,7 +74,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         let red = bookmark(.red, page: 200, at: 1)
         sut.quranOpened(at: .page(page(10)), from: .teal)
         sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
-        let cleared = bookmark(.teal, .unplaced, at: 2)
+        let cleared = bookmark(.teal, nil, at: 2)
 
         sut.saved(cleared)
         sut.bookmarksChanged(to: bookmarks([cleared, red]))
@@ -84,7 +84,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.bookmarksChanged(to: synced)
         XCTAssertEqual(synced.suggested(pages: [page(10)], lastUsed: sut.lastUsed), synced[.teal])
 
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 4), red]))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 4), red]))
         XCTAssertEqual(sut.lastUsed, .red)
     }
 
@@ -107,7 +107,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.bookmarksChanged(to: bookmarks([orange, red]))
         sut.saved(orange)
 
-        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, .unplaced, at: 3), red]))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, nil, at: 3), red]))
 
         XCTAssertEqual(sut.lastUsed, .red)
     }
@@ -116,7 +116,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
 
     func test_undoingASetElsewhere_keepsOfferingTheOneTheReaderHadCleared() {
         let red = bookmark(.red, page: 200, at: 1)
-        let cleared = bookmark(.teal, .unplaced, at: 2)
+        let cleared = bookmark(.teal, nil, at: 2)
         sut.quranOpened(at: .page(page(10)), from: .teal)
         sut.saved(cleared)
         sut.bookmarksChanged(to: bookmarks([cleared, red]))
@@ -124,7 +124,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.saved(orange)
         sut.bookmarksChanged(to: bookmarks([cleared, orange, red]))
 
-        let undone = bookmark(.orange, .unplaced, at: 4)
+        let undone = bookmark(.orange, nil, at: 4)
         sut.undone(undone, lastUsed: .teal)
         sut.bookmarksChanged(to: bookmarks([cleared, undone, red]))
 
@@ -135,7 +135,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
 
     func test_signingOut_offersTheEmptyTeal() {
         sut.quranOpened(at: .page(page(10)), from: .orange)
-        sut.saved(bookmark(.orange, .unplaced, at: 1))
+        sut.saved(bookmark(.orange, nil, at: 1))
 
         sut.signedOut()
         let empty = bookmarks([])
@@ -159,11 +159,11 @@ final class LikelyReadingBookmarkTests: XCTestCase {
 
     private func bookmark(
         _ slot: ReadingBookmarkSlot,
-        _ placement: ReadingBookmark.Placement,
+        _ place: ReadingBookmarkPlace?,
         at time: TimeInterval,
         name: String? = nil
     ) -> ReadingBookmark {
-        ReadingBookmark(id: "\(slot)", slot: slot, placement: placement, modifiedOn: Date(timeIntervalSince1970: time), name: name)
+        ReadingBookmark(id: "\(slot)", slot: slot, place: place, modifiedOn: Date(timeIntervalSince1970: time), name: name)
     }
 
     private func page(_ number: Int) -> Page {

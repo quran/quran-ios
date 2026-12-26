@@ -34,7 +34,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         defer { startTask.cancel() }
 
         XCTAssertEqual(sut.items.map(\.slot), ReadingBookmarkSlot.allCases)
-        XCTAssertTrue(sut.items.allSatisfy { $0.placement == .unplaced && $0.name == nil })
+        XCTAssertTrue(sut.items.allSatisfy { $0.place == nil && $0.name == nil })
         XCTAssertFalse(sut.isMutating)
     }
 
@@ -68,7 +68,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
-        XCTAssertEqual(sut.items.first { $0.slot == .teal }?.placement, .unplaced)
+        XCTAssertNil(sut.items.first { $0.slot == .teal }?.place)
         XCTAssertFalse(sut.isFirstRun)
     }
 
@@ -91,11 +91,11 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         defer { startTask.cancel() }
 
         let current = sut.items.first { $0.slot == .teal }
-        XCTAssertEqual(current?.placement, .ayah(selectedAyah))
-        XCTAssertEqual(sut.target.placement, .ayah(selectedAyah))
+        XCTAssertEqual(current?.place, .ayah(selectedAyah))
+        XCTAssertEqual(sut.target.place, .ayah(selectedAyah))
 
         let elsewhere = sut.items.first { $0.slot == .orange }
-        XCTAssertEqual(elsewhere?.placement, .ayah(ayah(3)))
+        XCTAssertEqual(elsewhere?.place, .ayah(ayah(3)))
     }
 
     func test_selectUnsetSlot_persistsBookmarkAtTarget() async throws {
@@ -107,7 +107,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .ayah(selectedAyah))
+        XCTAssertEqual(storedBookmark?.place, .ayah(selectedAyah))
         XCTAssertNotNil(toast?.action, "Setting offers an undo that clears the slot")
     }
 
@@ -123,8 +123,8 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let movedBookmark = try await storedBookmark(in: .red)
         let unchangedBookmark = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(movedBookmark?.placement, .ayah(destination))
-        XCTAssertEqual(unchangedBookmark?.placement, .ayah(ayah(1)))
+        XCTAssertEqual(movedBookmark?.place, .ayah(destination))
+        XCTAssertEqual(unchangedBookmark?.place, .ayah(ayah(1)))
         XCTAssertNotNil(toast?.action)
     }
 
@@ -139,7 +139,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let storedBookmark = try await storedBookmark(in: .teal)
 
         XCTAssertNotNil(storedBookmark)
-        XCTAssertEqual(storedBookmark?.placement, .unplaced)
+        XCTAssertNil(storedBookmark?.place)
         XCTAssertNotNil(toast?.action)
     }
 
@@ -192,7 +192,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let restored = bookmarkExpectation(
             description: "Restores removed reading bookmark",
             slot: .teal,
-            placement: .ayah(selectedAyah)
+            place: .ayah(selectedAyah)
         )
 
         toast?.action?.handler()
@@ -211,7 +211,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let restored = bookmarkExpectation(
             description: "Restores moved reading bookmark",
             slot: .red,
-            placement: .ayah(previousAyah)
+            place: .ayah(previousAyah)
         )
 
         toast?.action?.handler()
@@ -229,9 +229,9 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.teal)
         try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .teal)
         let restored = bookmarkExpectation(
-            description: "Restores removed bookmark over a later placement",
+            description: "Restores removed bookmark over a later place",
             slot: .teal,
-            placement: .ayah(previousAyah)
+            place: .ayah(previousAyah)
         )
         defer { restored.task.cancel() }
 
@@ -248,9 +248,9 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.red)
         try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
         let restored = bookmarkExpectation(
-            description: "Restores moved bookmark over a later placement",
+            description: "Restores moved bookmark over a later place",
             slot: .red,
-            placement: .page(previousPage)
+            place: .page(previousPage)
         )
         defer { restored.task.cancel() }
 
@@ -268,7 +268,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let observation = sut.objectWillChange.receive(on: RunLoop.main).sink {
             let bookmarks = sut.items
             guard !didFulfill,
-                  bookmarks.first(where: { $0.slot == .red })?.placement == .ayah(selectedAyah)
+                  bookmarks.first(where: { $0.slot == .red })?.place == .ayah(selectedAyah)
             else {
                 return
             }
@@ -289,11 +289,11 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
-        XCTAssertEqual(sut.items.first?.placement, .unplaced)
+        XCTAssertNil(sut.items.first?.place)
 
         let toast = await sut.select(.teal)
         let stored = try await storedBookmark(in: .teal)
-        XCTAssertEqual(stored?.placement, .ayah(ayah(2)))
+        XCTAssertEqual(stored?.place, .ayah(ayah(2)))
         XCTAssertEqual(
             toast?.message.accessibilityText,
             MultipartText.localizedFormat("bookmarks.reading.named.saved", .text(l("highlight.color.teal")), "\(ayah: ayah(2))")
@@ -330,7 +330,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
         XCTAssertTrue(saved)
         XCTAssertEqual(teal?.name, "Daily reading")
-        XCTAssertEqual(teal?.placement, .unplaced)
+        XCTAssertNil(teal?.place)
         XCTAssertEqual(orange?.id, "", "Never saved")
         XCTAssertNil(sut.draftNames[.teal])
         XCTAssertEqual(sut.draftNames[.orange], "Review")
@@ -509,14 +509,14 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     private func bookmarkExpectation(
         description: String,
         slot: ReadingBookmarkSlot,
-        placement: ReadingBookmark.Placement
+        place: ReadingBookmarkPlace?
     ) -> (expectation: XCTestExpectation, task: Task<Void, Never>) {
         let expectation = expectation(description: description)
         let service = service!
         let task = Task {
             do {
                 for try await bookmarks in service.readingBookmarksSequence(quran: .hafsMadani1405) {
-                    if bookmarks[slot].placement == placement {
+                    if bookmarks[slot].place == place {
                         expectation.fulfill()
                         return
                     }

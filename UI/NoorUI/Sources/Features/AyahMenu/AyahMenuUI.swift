@@ -128,7 +128,7 @@ public enum AyahMenuUI {
         public enum Location: Equatable {
             /// At this ayah, so the button removes it.
             case here
-            case elsewhere(PlacedReadingBookmark.Placement)
+            case elsewhere(ReadingBookmarkPlace)
             case unplaced
         }
 

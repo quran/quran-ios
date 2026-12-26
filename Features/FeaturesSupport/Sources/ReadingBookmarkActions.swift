@@ -42,14 +42,14 @@ public struct ReadingBookmarkActions {
         let previous = PlacedReadingBookmark(bookmark)
         let undo = undo(slot, restoring: previous, lastUsed: likely.lastUsed)
 
-        if let previous, target.currentPlacements.contains(previous.placement) {
+        if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
             likely.saved(cleared)
             let toast = ReadingBookmarkUndoToast.removed(previous, name: naming.toastName(of: previous), undo: undo)
             return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .remove)
         }
 
-        let placed = try await service.setReadingBookmark(at: target.placement, slot: slot)
+        let placed = try await service.setReadingBookmark(at: target.place, slot: slot)
         likely.saved(ReadingBookmark(placed))
         let name = naming.toastName(of: placed)
         let toast: Toast
@@ -83,7 +83,7 @@ public struct ReadingBookmarkActions {
             Task {
                 do {
                     let restored = if let previous {
-                        try await ReadingBookmark(service.setReadingBookmark(at: previous.placement, slot: slot))
+                        try await ReadingBookmark(service.setReadingBookmark(at: previous.place, slot: slot))
                     } else {
                         try await service.clearReadingBookmark(in: slot)
                     }

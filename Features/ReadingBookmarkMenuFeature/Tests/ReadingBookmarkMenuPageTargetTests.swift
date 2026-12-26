@@ -37,7 +37,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         _ = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(storedBookmark?.place, .page(firstPage))
     }
 
     func test_spreadTarget_selectSlotOnOtherVisiblePage_removesItInsteadOfMoving() async throws {
@@ -51,7 +51,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         let toast = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .unplaced)
+        XCTAssertNil(storedBookmark?.place)
         XCTAssertEqual(
             toast?.message.accessibilityText,
             lFormat("bookmarks.reading.named.removed", l("highlight.color.orange"), "Al-Kahf, Page 300")
@@ -69,7 +69,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         _ = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(storedBookmark?.place, .page(firstPage))
     }
 
     func test_selectUnsetSlotAtPageTarget_toastNamesTheSlotAndPageWithItsFirstSura() async {
@@ -94,8 +94,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         defer { startTask.cancel() }
 
         let current = sut.items.first { $0.slot == .teal }
-        XCTAssertEqual(current?.placement, .page(page))
-        XCTAssertEqual(sut.target.placement, .page(page))
+        XCTAssertEqual(current?.place, .page(page))
+        XCTAssertEqual(sut.target.place, .page(page))
     }
 
     func test_singlePageTarget_selectSlotOnOtherPageOfSpread_movesItHere() async throws {
@@ -112,8 +112,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         let movedBookmark = try await storedBookmark(in: .orange)
         let unchangedBookmark = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(movedBookmark?.placement, .page(firstPage))
-        XCTAssertEqual(unchangedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(movedBookmark?.place, .page(firstPage))
+        XCTAssertEqual(unchangedBookmark?.place, .page(firstPage))
         XCTAssertNotNil(toast?.action)
     }
 

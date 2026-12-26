@@ -8,7 +8,7 @@ final class ReadingBookmarkDisplayNameTests: XCTestCase {
         let ayah = Quran.hafsMadani1405.suras[1].verses[4]
         for name in ["Hifz", nil] as [String?] {
             let bookmark = PlacedReadingBookmark(
-                id: "teal", slot: .teal, placement: .ayah(ayah), modifiedOn: .distantPast, name: name
+                id: "teal", slot: .teal, place: .ayah(ayah), modifiedOn: .distantPast, name: name
             )
 
             XCTAssertEqual(bookmark.displayName, name ?? ReadingBookmarkSlot.teal.displayName)

@@ -30,7 +30,7 @@ final class ReaderReadingBookmarks {
         self.likely = likely
         self.annotationsObserver = annotationsObserver
         self.menuBuilder = menuBuilder
-        likely.quranOpened(at: input.openedPlacement, from: input.openedReadingBookmark)
+        likely.quranOpened(at: input.openedPlace, from: input.openedReadingBookmark)
         annotationsObserver.$readingBookmarks
             .compactMap { $0 }
             .sink { [weak self] bookmarks in
@@ -89,9 +89,9 @@ final class ReaderReadingBookmarks {
         return change
     }
 
-    /// Makes the newest reading bookmark at `placement` the last used, as when its ribbon or underline is tapped.
-    func focus(on placement: PlacedReadingBookmark.Placement) {
-        if let bookmark = annotationsObserver.latestReadingBookmark(at: [placement]) {
+    /// Makes the newest reading bookmark at `place` the last used, as when its ribbon or underline is tapped.
+    func focus(on place: ReadingBookmarkPlace) {
+        if let bookmark = annotationsObserver.latestReadingBookmark(at: [place]) {
             likely.use(bookmark.slot)
         }
     }

@@ -16,7 +16,7 @@ final class PlacedReadingBookmarkSurasTests: XCTestCase {
         XCTAssertEqual(bookmark(at: .ayah(ayah)).suras.map(\.suraNumber), [18])
     }
 
-    private func bookmark(at placement: PlacedReadingBookmark.Placement) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(id: "bookmark", slot: .orange, placement: placement, modifiedOn: Date(timeIntervalSince1970: 0))
+    private func bookmark(at place: ReadingBookmarkPlace) -> PlacedReadingBookmark {
+        PlacedReadingBookmark(id: "bookmark", slot: .orange, place: place, modifiedOn: Date(timeIntervalSince1970: 0))
     }
 }

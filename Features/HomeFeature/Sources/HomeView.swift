@@ -170,17 +170,17 @@ private struct HomePreview: View {
     @State var readingBookmarks: [PlacedReadingBookmark] = [
         PlacedReadingBookmark(
             id: "preview-orange", slot: .orange,
-            placement: .ayah(Quran.hafsMadani1405.suras[0].verses[5]),
+            place: .ayah(Quran.hafsMadani1405.suras[0].verses[5]),
             modifiedOn: Date(timeIntervalSinceNow: -36000)
         ),
         PlacedReadingBookmark(
             id: "preview-teal", slot: .teal,
-            placement: .page(Quran.hafsMadani1405.pages[22]),
+            place: .page(Quran.hafsMadani1405.pages[22]),
             modifiedOn: Date(timeIntervalSinceNow: -86400)
         ),
         PlacedReadingBookmark(
             id: "preview-red", slot: .red,
-            placement: .ayah(Quran.hafsMadani1405.suras[35].verses[57]),
+            place: .ayah(Quran.hafsMadani1405.suras[35].verses[57]),
             modifiedOn: Date(timeIntervalSinceNow: -259_200)
         ),
     ]

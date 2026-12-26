@@ -85,9 +85,9 @@ final class QuranAnnotationsObserver {
         notes.filter { $0.intersects(verses: verses) }
     }
 
-    func latestReadingBookmark(at placements: [PlacedReadingBookmark.Placement]) -> PlacedReadingBookmark? {
+    func latestReadingBookmark(at places: [ReadingBookmarkPlace]) -> PlacedReadingBookmark? {
         (readingBookmarks?.placed ?? [])
-            .filter { placements.contains($0.placement) }
+            .filter { places.contains($0.place) }
             .max { $0.modifiedOn < $1.modifiedOn }
     }
 

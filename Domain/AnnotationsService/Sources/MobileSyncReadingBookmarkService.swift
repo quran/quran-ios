@@ -31,10 +31,10 @@ public struct MobileSyncReadingBookmarkService {
     /// Sets `slot`'s bookmark, or moves it there.
     @discardableResult
     public func setReadingBookmark(
-        at placement: PlacedReadingBookmark.Placement,
+        at place: ReadingBookmarkPlace,
         slot: ReadingBookmarkSlot
     ) async throws -> PlacedReadingBookmark {
-        switch placement {
+        switch place {
         case .ayah(let ayah):
             let bookmark = try await quranDataService.setAyahReadingBookmark(
                 slot: slot.mobileSyncSlot,
@@ -44,7 +44,7 @@ public struct MobileSyncReadingBookmarkService {
             return PlacedReadingBookmark(
                 id: bookmark.id,
                 slot: slot,
-                placement: .ayah(ayah),
+                place: .ayah(ayah),
                 modifiedOn: bookmark.lastUpdated,
                 name: bookmark.name
             )
@@ -57,7 +57,7 @@ public struct MobileSyncReadingBookmarkService {
             return PlacedReadingBookmark(
                 id: bookmark.id,
                 slot: slot,
-                placement: .page(page),
+                place: .page(page),
                 modifiedOn: bookmark.lastUpdated,
                 name: bookmark.name
             )
@@ -70,7 +70,7 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(
             id: bookmark.id,
             slot: slot,
-            placement: .unplaced,
+            place: nil,
             modifiedOn: bookmark.lastUpdated,
             name: bookmark.name
         )
@@ -98,7 +98,7 @@ public struct MobileSyncReadingBookmarkService {
     public func addReadingBookmark(
         in slot: ReadingBookmarkSlot,
         name: String,
-        at placement: PlacedReadingBookmark.Placement?,
+        at place: ReadingBookmarkPlace?,
         quran: Quran
     ) async throws -> ReadingBookmark {
         do {
@@ -106,7 +106,7 @@ public struct MobileSyncReadingBookmarkService {
                 try await quranDataService.addReadingBookmark(
                     slot: slot.mobileSyncSlot,
                     name: name,
-                    place: placement.map(MobileSyncReadingBookmarkPlace.init)
+                    place: place.map(MobileSyncReadingBookmarkPlace.init)
                 )
             }
             return ReadingBookmark(bookmark, quran: quran)

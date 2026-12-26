@@ -11,7 +11,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     struct Item: Identifiable, ReadingBookmarkDisplayable {
         let slot: ReadingBookmarkSlot
         let name: String?
-        let placement: ReadingBookmark.Placement
+        let place: ReadingBookmarkPlace?
 
         var id: ReadingBookmarkSlot { slot }
     }
@@ -39,7 +39,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
         return ReadingBookmarkSlot.allCases.map { slot in
             let bookmark = storedBookmarks[slot]
-            return Item(slot: slot, name: bookmark.name, placement: bookmark.placement)
+            return Item(slot: slot, name: bookmark.name, place: bookmark.place)
         }
     }
 
@@ -52,7 +52,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         // Not while editing, so a slot cleared elsewhere can't hide the Done button mid-edit.
         // A named slot means the user has set these up before, so they keep the Edit button.
         let items = items
-        return !editMode.isEditing && !items.isEmpty && items.allSatisfy { $0.placement == .unplaced && $0.name == nil }
+        return !editMode.isEditing && !items.isEmpty && items.allSatisfy { $0.place == nil && $0.name == nil }
     }
 
     var editModeBinding: Binding<EditMode> {

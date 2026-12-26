@@ -54,7 +54,7 @@ final class VerseOverlaysTests: XCTestCase {
         overlays.playingVerses = [ayah]
         overlays.selectedVerses = [try XCTUnwrap(ayah.previous), ayah]
         overlays.readingBookmarks = [
-            PlacedReadingBookmark(id: "1", slot: .red, placement: .ayah(ayah), modifiedOn: .distantPast),
+            PlacedReadingBookmark(id: "1", slot: .red, place: .ayah(ayah), modifiedOn: .distantPast),
         ]
 
         for page in [ayah.page, end] {

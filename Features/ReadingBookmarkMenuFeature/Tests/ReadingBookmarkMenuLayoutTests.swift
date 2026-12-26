@@ -12,8 +12,8 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
     func test_moveHereRow_fitsThePopoverWidth() {
         guard #available(iOS 17.0, *) else { return }
         let row = ReadingBookmarkMenuRow(
-            item: .init(slot: .orange, name: nil, placement: .ayah(Quran.hafsMadani1405.suras[59].verses[12])),
-            currentPlacements: [.page(Quran.hafsMadani1405.pages[1])],
+            item: .init(slot: .orange, name: nil, place: .ayah(Quran.hafsMadani1405.suras[59].verses[12])),
+            currentPlaces: [.page(Quran.hafsMadani1405.pages[1])],
             isFirstRun: false,
             name: .constant(""),
             isEnabled: true,
@@ -84,18 +84,18 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
     private func menuContent(isFirstRun: Bool) -> some View {
         let page = Quran.hafsMadani1405.pages[1]
         let items: [ReadingBookmarkMenuViewModel.Item] = isFirstRun
-            ? ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, placement: .unplaced) }
+            ? ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, place: nil) }
             : [
-                .init(slot: .teal, name: nil, placement: .page(page)),
-                .init(slot: .orange, name: nil, placement: .ayah(Quran.hafsMadani1405.suras[17].verses[9])),
-                .init(slot: .red, name: nil, placement: .unplaced),
+                .init(slot: .teal, name: nil, place: .page(page)),
+                .init(slot: .orange, name: nil, place: .ayah(Quran.hafsMadani1405.suras[17].verses[9])),
+                .init(slot: .red, name: nil, place: nil),
             ]
         return ReadingBookmarkMenuContent(
             error: .constant(nil),
             draftNames: .constant([:]),
             editMode: .constant(.inactive),
             items: items,
-            currentPlacements: [.page(page)],
+            currentPlaces: [.page(page)],
             isFirstRun: isFirstRun,
             isEnabled: true,
             start: {},

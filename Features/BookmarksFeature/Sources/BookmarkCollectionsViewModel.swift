@@ -432,7 +432,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     /// - Parameter lastUsed: The last used bookmark before the delete, which a reader in another tab still offers.
     private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark, lastUsed: ReadingBookmarkSlot?) async {
         do {
-            let restored = try await readingBookmarkService.setReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
+            let restored = try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
             likelyReadingBookmark.undone(ReadingBookmark(restored), lastUsed: lastUsed)
         } catch {
             logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")

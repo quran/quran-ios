@@ -22,8 +22,8 @@ public final class LikelyReadingBookmark: ObservableObject {
     @Published public private(set) var lastUsed: ReadingBookmarkSlot?
 
     /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
-    public func quranOpened(at placement: PlacedReadingBookmark.Placement, from slot: ReadingBookmarkSlot?) {
-        openedAt = placement
+    public func quranOpened(at place: ReadingBookmarkPlace, from slot: ReadingBookmarkSlot?) {
+        openedAt = place
         bookmarks = nil
         savedHere = [:]
         lastUsed = slot
@@ -61,7 +61,7 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     // MARK: Private
 
-    private var openedAt: PlacedReadingBookmark.Placement?
+    private var openedAt: ReadingBookmarkPlace?
     /// The latest observed, or nil until they load.
     private var bookmarks: ReadingBookmarks?
     /// The reader's own saves that `bookmarks` doesn't show yet, and its clears that left a slot unused.
@@ -84,7 +84,7 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     private func isPending(_ saved: ReadingBookmark, in bookmarks: ReadingBookmarks) -> Bool {
         let isObserved = bookmarks[saved.slot].modifiedOn >= saved.modifiedOn
-        let isStillUnused = saved.placement == .unplaced && bookmarks.slotsToAdd.contains(saved.slot)
+        let isStillUnused = saved.place == nil && bookmarks.slotsToAdd.contains(saved.slot)
         return !isObserved || isStillUnused
     }
 
@@ -100,6 +100,6 @@ public final class LikelyReadingBookmark: ObservableObject {
             // Nothing opened yet, or a reader still open in another mushaf.
             return nil
         }
-        return suggested.placement == .unplaced ? nil : suggested.slot
+        return suggested.place == nil ? nil : suggested.slot
     }
 }

@@ -11,28 +11,27 @@ public enum ReadingBookmarkSlot: CaseIterable, Sendable {
     case red
 }
 
+public enum ReadingBookmarkPlace: Hashable, Sendable {
+    case ayah(AyahNumber)
+    case page(Page)
+}
+
 public struct ReadingBookmark: Equatable, Sendable {
     // MARK: Lifecycle
 
-    public init(id: String, slot: ReadingBookmarkSlot, placement: Placement, modifiedOn: Date, name: String? = nil) {
+    public init(id: String, slot: ReadingBookmarkSlot, place: ReadingBookmarkPlace?, modifiedOn: Date, name: String? = nil) {
         self.id = id
         self.slot = slot
-        self.placement = placement
+        self.place = place
         self.modifiedOn = modifiedOn
         self.name = name
     }
 
     public init(_ bookmark: PlacedReadingBookmark) {
-        let placement: Placement = switch bookmark.placement {
-        case .ayah(let ayah):
-            .ayah(ayah)
-        case .page(let page):
-            .page(page)
-        }
         self.init(
             id: bookmark.id,
             slot: bookmark.slot,
-            placement: placement,
+            place: bookmark.place,
             modifiedOn: bookmark.modifiedOn,
             name: bookmark.name
         )
@@ -40,15 +39,10 @@ public struct ReadingBookmark: Equatable, Sendable {
 
     // MARK: Public
 
-    public enum Placement: Equatable, Sendable {
-        case unplaced
-        case ayah(AyahNumber)
-        case page(Page)
-    }
-
     public let id: String
     public let slot: ReadingBookmarkSlot
-    public let placement: Placement
+    /// Nil when it isn't set anywhere.
+    public let place: ReadingBookmarkPlace?
     public let modifiedOn: Date
     public let name: String?
 }

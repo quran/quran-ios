@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "Koleksiyon ekle";
 "bookmarks.highlights" = "Vurgular";
 "bookmarks.collections.favorites" = "Favoriler";
-"bookmarks.collections.mine" = "Koleksiyonlarım";
+"bookmarks.collections.mine" = "Yer imi koleksiyonları";
 "bookmarks.collections.new" = "Yeni koleksiyon...";
 "bookmarks.collections.new.placeholder" = "Koleksiyon adı";
 "bookmarks.collections.name.empty" = "Koleksiyon adı boş olamaz.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Paylaş";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Meal";
-"ayah.menu.save-to-collection" = "Koleksiyona kaydet...";
+"ayah.menu.save-to-collection" = "Yer imi koleksiyonuna kaydet...";
 "ayah.menu.play-end-juz" = "Cüzün sonuna kadar";
 "ayah.menu.play-end-surah" = "Sure'nin sonuna kadar";
 "ayah.menu.play-end-page" = "Sayfanın sonuna kadar";

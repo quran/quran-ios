@@ -130,6 +130,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: target,
+            add: { _, _ in },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )
     }

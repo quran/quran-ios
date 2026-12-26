@@ -76,6 +76,19 @@ extension QuranViewController {
         dismissReadingBookmarkPopover()
     }
 
+    func presentAddReadingBookmark(_ viewController: UIViewController) {
+        present(viewController, animated: true)
+    }
+
+    func presentReadingBookmarkLimit(_ alert: UIAlertController) {
+        let presenting = presentedViewController ?? self
+        guard !presenting.isBeingPresented, !presenting.isBeingDismissed else {
+            logger.info("Quran: drop the reading bookmark limit while its list opens or closes")
+            return
+        }
+        presenting.present(alert, animated: true)
+    }
+
     // MARK: Private
 
     /// The popover while it's presented, or opening or closing.

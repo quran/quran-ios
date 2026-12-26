@@ -2,10 +2,12 @@
 //  QuranInteractor+ReadingBookmarks.swift
 //
 
+import AnnotationsService
 import Crashing
 import FeaturesSupport
 import QuranAnnotations
 import QuranKit
+import ReadingBookmarkMenuFeature
 import UIKit
 import VLogging
 
@@ -41,7 +43,12 @@ extension QuranInteractor {
         logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
         readingBookmarks.focus(on: .page(page))
         // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
-        if let viewController = readingBookmarks.list(at: [page], undoFailed: readingBookmarkUndoFailed) {
+        let viewController = readingBookmarks.list(
+            at: [page],
+            add: addReadingBookmark,
+            undoFailed: readingBookmarkUndoFailed
+        )
+        if let viewController {
             presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
         }
     }
@@ -54,7 +61,53 @@ extension QuranInteractor {
         }
     }
 
+    /// Opens the sheet that adds a bookmark in place of the list, or shows the limit over it.
+    var addReadingBookmark: @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void {
+        { [weak self] bookmarks, target in
+            self?.presentAddReadingBookmark(to: bookmarks, at: target)
+        }
+    }
+
     // MARK: Private
+
+    private func presentAddReadingBookmark(to bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) {
+        let sheet = readingBookmarks.addSheet(
+            for: bookmarks,
+            at: target,
+            added: { [weak self] toast in
+                self?.analytics.readerReadingBookmarkAdded(at: target)
+                if let toast {
+                    self?.presenter?.showToast(toast)
+                }
+            },
+            limitReached: { [weak self] in self?.presentReadingBookmarkLimit(at: target) }
+        )
+        guard let sheet else {
+            presentReadingBookmarkLimit(at: target)
+            return
+        }
+        logger.info("Quran: add a reading bookmark")
+        presenter?.dismissPresentedViewController { [weak self] in
+            self?.presenter?.presentAddReadingBookmark(sheet)
+        }
+    }
+
+    private func presentReadingBookmarkLimit(at target: ReadingBookmarkTarget) {
+        analytics.readerReadingBookmarkLimitReached()
+        let ayah = target.ayah
+        let alert = ReadingBookmarkLimitAlert.make(
+            highlight: { [weak self] in
+                logger.info("Quran: highlight an ayah instead of adding a reading bookmark")
+                self?.presenter?.dismissPresentedViewController {
+                    self?.contentViewModel?.presentAyahMenu(for: ayah)
+                }
+            },
+            saveToCollection: { [weak self] in
+                self?.showCollectionEditor(for: [ayah])
+            }
+        )
+        presenter?.presentReadingBookmarkLimit(alert)
+    }
 
     private func presentReadingBookmarkPopover(showsList: Bool, presented: @escaping () -> Void = {}) {
         let pages = visiblePages
@@ -68,6 +121,7 @@ extension QuranInteractor {
                 logger.info("Quran: all reading bookmarks selected from the reading bookmark popover")
                 self?.analytics.readerBarReadingBookmarksList(from: .chevron)
             },
+            add: addReadingBookmark,
             undoFailed: readingBookmarkUndoFailed
         )
         guard let popover else {

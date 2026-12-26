@@ -44,7 +44,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
 
         XCTAssertNil(stored.name)
         XCTAssertNil(stored.place)
-        XCTAssertNil(sut.items.first { $0.slot == .orange }?.name)
+        XCTAssertEqual(sut.items, [.init(slot: .teal, name: nil, place: nil)])
         XCTAssertEqual(sut.draftNames, [.red: "Review"])
         XCTAssertTrue(sut.editMode.isEditing)
         XCTAssertEqual(toast?.message.accessibilityText, "Khatmah deleted")
@@ -89,6 +89,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         await startEditing()
 
         let toast = await sut.delete(.orange)
+        XCTAssertEqual(sut.items.map(\.slot), [.teal], "Gone from the list before the reader observes it")
         try await updateLikely()
         XCTAssertEqual(likely.lastUsed, .teal)
 
@@ -109,7 +110,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
     ) async throws {
         await startEditing()
         let toast = await sut.delete(slot)
-        await waitUntil { self.sut.items.first { $0.slot == slot }.map { $0.name == nil && $0.place == nil } == true }
+        await waitUntil { self.sut.items == [.init(slot: .teal, name: nil, place: nil)] }
 
         try XCTUnwrap(toast?.action, file: file, line: line).handler()
         await waitUntil { self.sut.items.first { $0.slot == slot }.map { $0.name == name && $0.place == place } == true }
@@ -126,6 +127,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
             target: .pages(target, [target]),
+            add: { _, _ in },
             undoFailed: { [weak self] in self?.undoErrors.append($0) }
         )
         startTask = await startMenu(sut)

@@ -93,6 +93,8 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
             ],
             currentPlaces: [.page(page)],
             isEnabled: true,
+            showsAdd: !editMode.isEditing,
+            add: {},
             saveNames: { _ in true },
             delete: { _ in },
             select: { _ in }

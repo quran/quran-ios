@@ -28,4 +28,18 @@ extension AnalyticsLibrary {
         logger.info("Analytics=ReaderBarReadingBookmarksList. Source: \(source.rawValue)")
         logEvent("ReaderBarReadingBookmarksList", value: source.rawValue)
     }
+
+    func readerReadingBookmarkAdded(at target: ReadingBookmarkTarget) {
+        let value = switch target {
+        case .pages: "Page"
+        case .ayah: "Ayah"
+        }
+        logger.info("Analytics=ReaderReadingBookmarkAdded. Place: \(value)")
+        logEvent("ReaderReadingBookmarkAdded", value: value)
+    }
+
+    func readerReadingBookmarkLimitReached() {
+        logger.info("Analytics=ReaderReadingBookmarkLimitReached")
+        logEvent("ReaderReadingBookmarkLimitReached", value: "true")
+    }
 }

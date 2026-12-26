@@ -9,14 +9,17 @@ import UIx
 public struct ProminentRoundedButton: View {
     @ScaledMetric private var cornerRadius = Dimensions.cornerRadius
     @ScaledMetric private var verticalPadding = 10.0
+    @Environment(\.isEnabled) private var isEnabled
 
     let label: String
     let image: NoorSystemImage?
+    let isCapsule: Bool
     let action: AsyncAction
 
-    public init(label: String, image: NoorSystemImage? = nil, action: @escaping AsyncAction) {
+    public init(label: String, image: NoorSystemImage? = nil, isCapsule: Bool = false, action: @escaping AsyncAction) {
         self.label = label
         self.image = image
+        self.isCapsule = isCapsule
         self.action = action
     }
 
@@ -27,12 +30,14 @@ public struct ProminentRoundedButton: View {
                 .foregroundStyle(Color.onAccent)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, verticalPadding)
-                .background(
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .fill(Color.accentColor)
-                )
+                .background(shape.fill(Color.accentColor).opacity(isEnabled ? 1 : 0.35))
         }
-        .buttonStyle(.plain)
+        // The plain style would also fade the label, which then can't be read on the faded background.
+        .buttonStyle(CustomButtonStyle { $0.label.opacity($0.isPressed ? 0.7 : 1) })
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: isCapsule ? .infinity : cornerRadius, style: .continuous)
     }
 
     @ViewBuilder

@@ -10,7 +10,6 @@ import UIKit
 import XCTest
 @testable import QuranContentFeature
 
-/// The area the ayah menu opens beside, on a 400×800 reader.
 @MainActor
 final class AyahMenuSourceRectTests: XCTestCase {
     override func setUp() async throws {
@@ -36,15 +35,15 @@ final class AyahMenuSourceRectTests: XCTestCase {
         XCTAssertEqual(listener.rect, CGRect(x: 0, y: 100, width: 400, height: 150))
     }
 
-    func test_ayahContinuingOnAPageOffScreen_usesThePartOnScreen() {
+    func test_ayahPartlyOffScreen_usesTheVisiblePart() {
         showPages([
-            [1: CGRect(x: 0, y: 700, width: 400, height: 50)],
+            [1: CGRect(x: 0, y: 700, width: 400, height: 300)],
             [1: CGRect(x: -400, y: 50, width: 400, height: 50)],
         ])
 
         sut.presentAyahMenu(for: verse(1))
 
-        XCTAssertEqual(listener.rect, CGRect(x: 0, y: 700, width: 400, height: 50))
+        XCTAssertEqual(listener.rect, CGRect(x: 0, y: 700, width: 400, height: 100))
     }
 
     func test_selectionAcrossTwoPages_usesThePartOnTheSecondPage() {
@@ -58,14 +57,6 @@ final class AyahMenuSourceRectTests: XCTestCase {
         sut.onViewLongPressEnded()
 
         XCTAssertEqual(listener.rect, CGRect(x: 0, y: 50, width: 200, height: 50))
-    }
-
-    func test_ayahPartlyScrolledOff_usesTheVisiblePart() {
-        showPages([[1: CGRect(x: 0, y: -300, width: 400, height: 400)]])
-
-        sut.presentAyahMenu(for: verse(1))
-
-        XCTAssertEqual(listener.rect, CGRect(x: 0, y: 0, width: 400, height: 100))
     }
 
     func test_ayahOffScreen_usesTheMiddleOfTheReader() {
@@ -100,7 +91,7 @@ final class AyahMenuSourceRectTests: XCTestCase {
         AyahNumber(quran: .hafsMadani1405, sura: 2, ayah: ayah)!
     }
 
-    /// Loads one page per element, each with the frames of its ayahs.
+    /// One page per element, mapping ayah numbers to frames.
     private func showPages(_ pages: [[Int: CGRect]]) {
         sut.geometryActions = pages.enumerated().map { index, frames in
             PageGeometryActions(

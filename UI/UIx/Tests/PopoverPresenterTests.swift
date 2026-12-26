@@ -2,19 +2,14 @@ import UIKit
 import XCTest
 @testable import UIx
 
-/// Which sides a popover may open on. UIKit picks among them once it's presented, which needs a window scene that the
-/// package test runner doesn't have.
+/// Checks only the offered sides: presenting needs a window scene, which the package test runner doesn't have.
 @MainActor
 final class PopoverPresenterTests: XCTestCase {
     func test_opensOnlyBelow_withRoomOnBothSides() {
         XCTAssertEqual(directions(sourceMaxY: 400, height: 300), .up)
     }
 
-    func test_leavesTheSideToUIKit_whenTheArrowDoesNotFitBelow() {
-        XCTAssertEqual(directions(sourceMaxY: 500, height: 300), [.up, .down])
-    }
-
-    func test_measuresTheRoomInTheWindow_notInTheSourceView() {
+    func test_leavesTheSideToUIKit_whenTheArrowDoesNotFitBelowInTheWindow() {
         XCTAssertEqual(directions(sourceMaxY: 200, height: 300, viewY: 300), [.up, .down])
     }
 

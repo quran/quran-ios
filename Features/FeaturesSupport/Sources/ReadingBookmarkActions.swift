@@ -11,8 +11,8 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Adds, sets, moves, clears, and deletes reading bookmarks from the reader. All but deleting, and adding without a
-/// place, make the reading the likely one.
+/// Adds, sets, moves, clears, and deletes reading bookmarks. All but deleting, and adding without a place, make the
+/// reading the likely one. One added without a place becomes it the next time the Quran opens.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -92,6 +92,7 @@ public struct ReadingBookmarkActions {
         let undoPoint = likely.undoPoint
         let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
         guard let placed = PlacedReadingBookmark(added) else {
+            likely.added(added)
             return (added, nil)
         }
         likely.saved(added)

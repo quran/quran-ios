@@ -8,8 +8,8 @@ import QuranAnnotations
 import QuranKit
 
 /// The reading bookmark last used, in memory only: the one the Quran opened from, or the reader last set, moved or
-/// cleared. When the Quran opens from anywhere else, it's the first one suggested there, so reading past another
-/// bookmark doesn't switch to it.
+/// cleared. When the Quran opens from anywhere else, it's the one just added in Bookmarks, or else the first one
+/// suggested there, so reading past another bookmark doesn't switch to it.
 @MainActor
 public final class LikelyReadingBookmark: ObservableObject {
     // MARK: Lifecycle
@@ -21,6 +21,7 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     public struct UndoPoint {
         fileprivate let lastUsed: ReadingBookmarkSlot?
+        fileprivate let justAdded: ReadingBookmarkSlot?
         fileprivate let session: Int
     }
 
@@ -28,14 +29,17 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     /// Take it before the change saves.
     public var undoPoint: UndoPoint {
-        UndoPoint(lastUsed: lastUsed, session: session)
+        UndoPoint(lastUsed: lastUsed, justAdded: justAdded?.bookmark.slot, session: session)
     }
 
     /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
     public func quranOpened(at place: ReadingBookmarkPlace, from slot: ReadingBookmarkSlot?) {
         openedAt = place
         openedSpread = nil
-        startSession(lastUsed: slot)
+        if let slot {
+            forgetJustAdded(slot)
+        }
+        startSession(lastUsed: slot ?? justAdded?.bookmark.slot)
     }
 
     /// The Quran opens at one page and shows a spread only once laid out, so a guess is made again from both pages.
@@ -50,8 +54,23 @@ public final class LikelyReadingBookmark: ObservableObject {
     }
 
     public func bookmarksChanged(to bookmarks: ReadingBookmarks) {
+        let isFirstLoad = self.bookmarks == nil
         self.bookmarks = bookmarks
-        updateLastUsed(lastUsed)
+        var slot = lastUsed
+        if let added = justAdded, !added.isPending(in: bookmarks), !bookmarks[added.bookmark.slot].isNamedOnly {
+            justAdded = nil
+            // Another device placed or deleted it before the Quran opened.
+            if isFirstLoad, slot == added.bookmark.slot {
+                slot = nil
+            }
+        }
+        updateLastUsed(slot)
+    }
+
+    /// For a bookmark added without a place. The Quran suggests it from the next time it opens until it's placed or
+    /// deleted, and a reader that's already open keeps its own.
+    public func added(_ bookmark: ReadingBookmark) {
+        justAdded = save(of: bookmark)
     }
 
     /// For a bookmark picked in the reader without changing it.
@@ -67,6 +86,7 @@ public final class LikelyReadingBookmark: ObservableObject {
     }
 
     public func deleted(_ bookmark: ReadingBookmark) {
+        forgetJustAdded(bookmark.slot)
         recordSave(of: bookmark)
         clearedHere.remove(bookmark.slot)
         updateLastUsed(lastUsed == bookmark.slot ? nil : lastUsed)
@@ -78,10 +98,14 @@ public final class LikelyReadingBookmark: ObservableObject {
             return
         }
         record(bookmark)
+        if point.justAdded == bookmark.slot {
+            justAdded = save(of: bookmark)
+        }
         updateLastUsed(point.lastUsed)
     }
 
     public func signedOut() {
+        justAdded = nil
         startSession(lastUsed: nil)
     }
 
@@ -99,6 +123,7 @@ public final class LikelyReadingBookmark: ObservableObject {
     }
 
     private var session = 0
+    private var justAdded: Save?
     private var openedAt: ReadingBookmarkPlace?
     private var openedSpread: [Page]?
     /// Whether `lastUsed` is the first suggestion, not a bookmark the person used.
@@ -124,11 +149,23 @@ public final class LikelyReadingBookmark: ObservableObject {
         recordSave(of: bookmark)
         if bookmark.place == nil {
             clearedHere.insert(bookmark.slot)
+        } else {
+            forgetJustAdded(bookmark.slot)
+        }
+    }
+
+    private func forgetJustAdded(_ slot: ReadingBookmarkSlot) {
+        if justAdded?.bookmark.slot == slot {
+            justAdded = nil
         }
     }
 
     private func recordSave(of bookmark: ReadingBookmark) {
-        pendingSaves[bookmark.slot] = Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
+        pendingSaves[bookmark.slot] = save(of: bookmark)
+    }
+
+    private func save(of bookmark: ReadingBookmark) -> Save {
+        Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
     }
 
     private func updateLastUsed(_ slot: ReadingBookmarkSlot?) {
@@ -164,5 +201,11 @@ public final class LikelyReadingBookmark: ObservableObject {
             return nil
         }
         return suggested.place == nil ? nil : suggested.slot
+    }
+}
+
+private extension ReadingBookmark {
+    var isNamedOnly: Bool {
+        name != nil && place == nil
     }
 }

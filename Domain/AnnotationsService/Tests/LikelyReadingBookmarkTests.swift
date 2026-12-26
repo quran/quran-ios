@@ -31,6 +31,92 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.lastUsed, .teal, "Asked with the page the Quran opened at")
     }
 
+    // MARK: Just added
+
+    func test_justAdded_comesBeforeANearbyOne_everyTimeTheQuranOpens() {
+        let added = bookmark(.red, nil, at: 2, name: "Memorization")
+        let all = bookmarks([bookmark(.teal, page: 95, at: 1), added])
+        sut.added(added)
+
+        for _ in 1 ... 2 {
+            sut.quranOpened(at: .page(page(100)), from: nil)
+            sut.bookmarksChanged(to: all)
+            XCTAssertEqual(sut.lastUsed, .red)
+        }
+
+        sut.quranOpened(at: .page(page(95)), from: .teal)
+        sut.bookmarksChanged(to: all)
+        XCTAssertEqual(sut.lastUsed, .teal, "Opened from a reading bookmark")
+    }
+
+    func test_justAdded_whileAReaderIsOpen_waitsUntilItOpensAgain() {
+        let teal = bookmark(.teal, page: 95, at: 1)
+        let added = bookmark(.red, nil, at: 2, name: "Memorization")
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        sut.bookmarksChanged(to: bookmarks([teal]))
+
+        sut.added(added)
+        // From before the add.
+        sut.bookmarksChanged(to: bookmarks([teal]))
+        sut.bookmarksChanged(to: bookmarks([teal, added]))
+        XCTAssertEqual(sut.lastUsed, .teal)
+
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        XCTAssertEqual(sut.lastUsed, .red)
+    }
+
+    func test_justAdded_stopsOnceItsPlaced_andUndoBringsItBack() {
+        let teal = bookmark(.teal, page: 95, at: 1)
+        let added = bookmark(.red, nil, at: 2, name: "Memorization")
+        sut.added(added)
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        sut.bookmarksChanged(to: bookmarks([teal, added]))
+        let undoPoint = sut.undoPoint
+
+        let placed = bookmark(.red, .page(page(300)), at: 3, name: "Memorization")
+        sut.saved(placed)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, placed]), .teal)
+
+        let undone = bookmark(.red, nil, at: 4, name: "Memorization")
+        sut.undone(undone, to: undoPoint)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, undone]), .teal, "Too late once the Quran opened again")
+
+        sut.added(undone)
+        let secondUndoPoint = sut.undoPoint
+        sut.deleted(bookmark(.red, nil, at: 5))
+        sut.undone(undone, to: secondUndoPoint)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, undone]), .red)
+    }
+
+    func test_justAdded_stopsOnceItsDeletedOrTheUserSignsOut() {
+        let teal = bookmark(.teal, page: 95, at: 1)
+        let added = bookmark(.red, nil, at: 2, name: "Memorization")
+
+        sut.added(added)
+        sut.deleted(bookmark(.red, nil, at: 3))
+        XCTAssertEqual(lastUsedOnOpening(with: [teal]), .teal)
+
+        sut.added(added)
+        sut.signedOut()
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, added]), .teal)
+    }
+
+    func test_justAdded_placedOnAnotherDevice_isLikeAnyOther() {
+        sut.added(bookmark(.red, nil, at: 2, name: "Memorization"))
+
+        let placed = bookmark(.red, .page(page(300)), at: 3, name: "Memorization")
+
+        XCTAssertEqual(lastUsedOnOpening(with: [bookmark(.teal, page: 95, at: 1), placed]), .teal)
+    }
+
+    func test_cleared_doesntComeFirstLikeOneJustAdded() {
+        let cleared = bookmark(.red, nil, at: 2, name: "Memorization")
+
+        sut.saved(cleared)
+
+        XCTAssertEqual(lastUsedOnOpening(with: [bookmark(.teal, page: 95, at: 1), cleared]), .teal)
+    }
+
     // MARK: Leaving the list
 
     func test_deletedByTheReader_beforeItsObserved_asksAgain() {
@@ -153,6 +239,12 @@ final class LikelyReadingBookmarkTests: XCTestCase {
     // MARK: Private
 
     private let sut = LikelyReadingBookmark()
+
+    private func lastUsedOnOpening(with stored: [ReadingBookmark]) -> ReadingBookmarkSlot? {
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        sut.bookmarksChanged(to: bookmarks(stored))
+        return sut.lastUsed
+    }
 
     private func bookmarks(_ bookmarks: [ReadingBookmark]) -> ReadingBookmarks {
         ReadingBookmarks(bookmarks, quran: .hafsMadani1405)

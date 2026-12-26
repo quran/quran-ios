@@ -55,7 +55,6 @@ protocol QuranPresentable: UIViewController {
     )
 
     func presentMoreMenu(_ viewController: UIViewController)
-    /// Below `rect`, above it when there's no room below, or else over part of it.
     func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentReadingBookmarkPopover(
         _ popover: ReadingBookmarkBarMenuViewController,

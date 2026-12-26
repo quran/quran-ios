@@ -250,7 +250,6 @@ public final class ContentViewModel: ObservableObject {
         presentAyahMenu(for: ayah)
     }
 
-    /// Selects `ayah` and opens its menu, as a long press on it does.
     func presentAyahMenu(for ayah: AyahNumber) {
         onViewLongPressStarted(at: ayah)
         onViewLongPressEnded()
@@ -298,15 +297,14 @@ public final class ContentViewModel: ObservableObject {
         return start.array(to: end)
     }
 
-    /// The verses' area inside `view`. On two pages, it's the part on the second one, where the verses end.
     private func visibleArea(of verses: [AyahNumber], in view: UIView) -> CGRect {
         let areas = geometryActions
             .map { $0.frame(verses) }
             .filter { !$0.isNull }
-            // The pages beside the visible ones are loaded too, outside the view's bounds.
+            // Pages beside the visible ones are loaded too, outside the bounds.
             .map { view.convert($0, from: nil).intersection(view.bounds) }
             .filter { !$0.isEmpty }
-        // Pages run right to left, so the second page is the leftmost.
+        // Of two pages, the leftmost is the second, where the verses end.
         return areas.min { $0.minX < $1.minX } ?? CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
     }
 

@@ -39,7 +39,6 @@ public struct AyahMenuInput {
     // MARK: Internal
 
     let sourceView: UIView
-    /// The visible area of the verses in `sourceView`.
     let sourceRect: CGRect
     let verses: [AyahNumber]
     let notes: [QuranAnnotations.Note]

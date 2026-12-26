@@ -82,7 +82,7 @@ public enum AyahMenuUI {
 
         // MARK: Internal
 
-        /// The selected ayahs, like "Al-Baqarah 2:17–18".
+        /// Like "Al-Baqarah 2:17–18".
         let title: MultipartText
         let state: NoteState
         let actions: Actions

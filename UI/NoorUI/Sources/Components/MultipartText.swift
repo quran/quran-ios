@@ -66,7 +66,6 @@ struct TextPartView: View {
 
     let part: TextPart
     let size: MultipartText.FontSize
-    /// How a wrapped reference's lines align.
     var alignment = HorizontalAlignment.leading
     var wrapsReferences = false
     /// Punctuation that ends a reference's last line, such as the comma after a sura name.
@@ -115,7 +114,7 @@ struct TextPartView: View {
                 rendersTailOnly: rendersReferenceTail
             )
         case .unbreakable(let parts) where wrapsReferences && parts.count == 2 && parts[1].plainText != nil:
-            // Too wide for a line, the reference still wraps, with the text after it, like a range's " –", on its last line.
+            // Lets a wide reference wrap, with the text after it, like a range's " –", on its last line.
             TextPartView(
                 part: parts[0],
                 size: size,

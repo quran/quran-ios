@@ -86,7 +86,7 @@ public final class CollectionTracker<Item: Hashable> {
         return nil
     }
 
-    /// The window frames of the visible items that satisfy `isIncluded`.
+    /// Frames of visible items, in window coordinates.
     public func frames(where isIncluded: (Item) -> Bool) -> [CGRect] {
         visibleViews
             .filter { isIncluded($0.item) }

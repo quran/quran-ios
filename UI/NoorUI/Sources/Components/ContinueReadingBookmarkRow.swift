@@ -1,7 +1,6 @@
 import NoorFont
 import QuranAnnotations
 import QuranKit
-import QuranLocalization
 import SwiftUI
 import UIx
 
@@ -17,52 +16,14 @@ public struct ContinueReadingBookmarkRow: View {
 
     public var body: some View {
         Button(action: action) {
-            NoorListItem(
-                image: .init(.bookmark, color: bookmark.slot.swiftUIColor),
-                title: title,
-                subtitle: .init(text: subtitle, location: .bottom),
-                accessory: .disclosureIndicator
-            )
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
-            .contentShape(Rectangle())
+            ReadingBookmarkListItem(bookmark: ReadingBookmark(bookmark))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .contentShape(Rectangle())
         }
         .buttonStyle(BackgroundHighlightingStyle())
         .listRowInsets(EdgeInsets())
         .accessibilityIdentifier("home.readingBookmark.\(bookmark.slot)")
-    }
-
-    /// A named bookmark shows its name, and its location moves to the subtitle.
-    var title: MultipartText {
-        if let name = bookmark.name {
-            return .text(name)
-        }
-        return placementText
-    }
-
-    /// Every bookmark shows its page once: a page bookmark's location already names it.
-    var subtitle: MultipartText {
-        let timeAgo = bookmark.modifiedOn.timeAgo()
-        switch (bookmark.place, bookmark.name) {
-        case (.page, nil):
-            return .text(timeAgo)
-        case (.page, _):
-            return "\(placementText) · \(timeAgo)"
-        case (.ayah(let ayah), nil):
-            return "\(ayah.page.localizedName) · \(timeAgo)"
-        case (.ayah(let ayah), _):
-            return "\(placementText) · \(ayah.page.localizedName) · \(timeAgo)"
-        }
-    }
-
-    /// Names only the page's first sura, like the reader's page header and the Juz' list.
-    private var placementText: MultipartText {
-        switch bookmark.place {
-        case .ayah(let ayah):
-            "\(ayah: ayah)"
-        case .page(let page):
-            "\(page: page)"
-        }
     }
 }
 

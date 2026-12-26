@@ -48,19 +48,6 @@ final class NavigationActionsTests: XCTestCase {
         XCTAssertEqual(NavigationBarButton.edit { }.visibilityPriority, .standard)
     }
 
-    func test_addButton_inheritsWindowTint() {
-        let button = NavigationBarButton.add(accessibilityLabel: "Add Collection") { }
-
-        XCTAssertNil(button.tintColor)
-        XCTAssertNotNil(button.primaryAction)
-    }
-
-    func test_addButton_isTitledInMenusButShowsOnlyItsIcon() {
-        let button = NavigationBarButton.add(accessibilityLabel: "Add Collection") { }
-
-        assertMenuTitle(button, "Add Collection")
-    }
-
     func test_deleteAllButton_isRedAndTitled() {
         let button = NavigationBarButton.deleteAll { _ in }
 

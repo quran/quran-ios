@@ -39,17 +39,17 @@ private struct BookmarkCollectionsContent: View {
                 }
             }
 
-            ContinueReadingSection(
-                title: l("bookmarks.reading.title"),
-                readingBookmarks: viewModel.readingBookmarks,
-                lastPages: [],
-                selectReadingBookmark: { viewModel.navigateTo($0) },
-                selectLastPage: { _ in },
-                deleteReadingBookmark: { bookmark in
-                    { await deleteReadingBookmark(bookmark) }
-                },
-                renameReadingBookmark: { viewModel.presentRenameReadingBookmark($0) }
-            )
+            if let readingBookmarks = viewModel.readingBookmarks {
+                ReadingBookmarksSection(
+                    bookmarks: readingBookmarks.enabled,
+                    isEditing: viewModel.editMode.isEditing,
+                    select: { viewModel.selectReadingBookmark($0) },
+                    rename: { viewModel.presentRenameReadingBookmark($0) },
+                    clear: { await show(viewModel.clearReadingBookmark($0)) },
+                    delete: { await show(viewModel.deleteReadingBookmark($0)) },
+                    add: { viewModel.addReadingBookmark() }
+                )
+            }
 
             NoorBasicSection(title: l("bookmarks.highlights")) {
                 HighlightColorsView(
@@ -61,6 +61,7 @@ private struct BookmarkCollectionsContent: View {
 
             collectionsSection
         }
+        .noorListIconColumn()
         .animation(reduceMotion ? nil : NoorAnimation.standard, value: viewModel.showsOldPageBookmarksTip)
         .refreshable(isEnabled: viewModel.canRefresh) { await viewModel.refresh() }
         .task { await viewModel.start() }
@@ -68,7 +69,7 @@ private struct BookmarkCollectionsContent: View {
             l("bookmarks.collections.add"),
             state: $viewModel.nameAlert,
             name: $viewModel.newCollectionName,
-            submit: { await createPendingCollection() }
+            submit: { await show(viewModel.createPendingCollection()) }
         )
         .readingBookmarkNameAlert(
             slot: $viewModel.renamingReadingBookmark,
@@ -120,6 +121,15 @@ private struct BookmarkCollectionsContent: View {
 
     private var collectionsSection: some View {
         NoorBasicSection(title: l("bookmarks.collections.mine")) {
+            // First, so it stays in reach however long the list gets.
+            NoorListItem(
+                image: .init(.plusCircle, color: .accentColor),
+                title: .text(l("bookmarks.collections.new")),
+                titleColor: .accentColor,
+                action: .sync { viewModel.presentAddCollection() }
+            )
+            .deleteDisabled(true)
+
             if viewModel.displayedCollections.isEmpty {
                 NoorListEmptyState(
                     title: l("bookmarks.collections.no-data.title"),
@@ -149,14 +159,6 @@ private struct BookmarkCollectionsContent: View {
                     deleteAll: removeAllAction(for: collection)
                 )
             }
-
-            NoorListItem(
-                image: .init(.plusCircle, color: .accentColor),
-                title: .text(l("bookmarks.collections.new")),
-                titleColor: .accentColor,
-                action: .sync { viewModel.presentAddCollection() }
-            )
-            .deleteDisabled(true)
         }
     }
 
@@ -184,14 +186,8 @@ private struct BookmarkCollectionsContent: View {
         return { viewModel.requestRemoveAllAyahs(from: collection) }
     }
 
-    private func createPendingCollection() async {
-        if let toast = await viewModel.createPendingCollection() {
-            showToast?(toast)
-        }
-    }
-
-    private func deleteReadingBookmark(_ bookmark: PlacedReadingBookmark) async {
-        if let toast = await viewModel.deleteReadingBookmark(bookmark) {
+    private func show(_ toast: Toast?) {
+        if let toast {
             showToast?(toast)
         }
     }

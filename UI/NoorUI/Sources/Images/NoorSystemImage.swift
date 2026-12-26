@@ -26,6 +26,7 @@ public enum NoorSystemImage: String {
     case checkmark
     case bookmarkOutline = "bookmark"
     case bookmark = "bookmark.fill"
+    case clearBookmark = "bookmark.slash"
     case book
     case bookFilled = "book.fill"
     case colorSwatch = "circle.fill"

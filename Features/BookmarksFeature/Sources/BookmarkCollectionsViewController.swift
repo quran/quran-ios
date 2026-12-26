@@ -30,18 +30,13 @@ final class BookmarkCollectionsViewController: UIHostingController<BookmarkColle
     private var editController: NavigationEditModeController?
 
     private func configureEditButton() {
-        let addButton = NavigationBarButton.add(accessibilityLabel: l("bookmarks.collections.add")) { [weak self] in
-            self?.viewModel.presentAddCollection()
-        }
-
         editController = NavigationEditModeController(
             navigationItem: navigationItem,
             reload: viewModel.objectWillChange.eraseToAnyPublisher(),
             editMode: Binding(
                 get: { [weak self] in self?.currentEditMode },
                 set: { [weak self] value in self?.viewModel.editMode = value ?? .inactive }
-            ),
-            customItems: [addButton]
+            )
         )
     }
 }

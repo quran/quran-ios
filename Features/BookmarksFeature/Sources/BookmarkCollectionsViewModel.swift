@@ -2,6 +2,7 @@
 //  BookmarkCollectionsViewModel.swift
 //
 
+import Analytics
 import AnnotationsService
 import AuthenticationClient
 import Combine
@@ -12,6 +13,7 @@ import MobileCore
 import NoorUI
 import QuranAnnotations
 import QuranKit
+import ReadingBookmarkMenuFeature
 import ReadingService
 import SwiftUI
 import UIKit
@@ -29,8 +31,10 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         ayahHighlightService: MobileSyncAyahHighlightService,
         readingBookmarkService: MobileSyncReadingBookmarkService,
         likelyReadingBookmark: LikelyReadingBookmark,
+        addReadingBookmarkBuilder: AddReadingBookmarkBuilder,
         ayahSetBuilder: AyahSetBuilder,
         signInNudge: SyncSignInNudge,
+        analytics: AnalyticsLibrary,
         navigationController: UINavigationController,
         navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void
     ) {
@@ -40,8 +44,10 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         self.ayahHighlightService = ayahHighlightService
         self.readingBookmarkService = readingBookmarkService
         self.likelyReadingBookmark = likelyReadingBookmark
+        self.addReadingBookmarkBuilder = addReadingBookmarkBuilder
         self.ayahSetBuilder = ayahSetBuilder
         self.signInNudge = signInNudge
+        self.analytics = analytics
         self.navigationController = navigationController
         self.navigateToReadingBookmark = navigateToReadingBookmark
         hadLegacyPageBookmarks = legacyImportPreferences.hadPageBookmarks
@@ -74,7 +80,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     @Published var newCollectionName = ""
     @Published var renameAlert: CollectionNameAlert = .hidden
     @Published var renamedCollectionName = ""
-    @Published var readingBookmarks: [PlacedReadingBookmark] = []
+    /// Nil while they load.
+    @Published private(set) var readingBookmarks: ReadingBookmarks?
     /// The reading bookmark the rename alert is for, or `nil` when it's hidden.
     @Published var renamingReadingBookmark: ReadingBookmarkSlot?
     @Published var readingBookmarkName = ""
@@ -83,6 +90,13 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     @Published private(set) var colorsRemovingAllHighlights: Set<HighlightColor> = []
     @Published private(set) var hadLegacyPageBookmarks: Bool
     @Published private(set) var isOldPageBookmarksTipDismissed: Bool
+
+    let readingBookmarkService: MobileSyncReadingBookmarkService
+    let likelyReadingBookmark: LikelyReadingBookmark
+    let addReadingBookmarkBuilder: AddReadingBookmarkBuilder
+    let analytics: AnalyticsLibrary
+    let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
+    private(set) weak var navigationController: UINavigationController?
 
     /// Pull-to-refresh, when signed in. Not tied to edit mode: toggling it rebuilds the list.
     var canRefresh: Bool {
@@ -117,7 +131,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     }
 
     var hasDeletableItems: Bool {
-        !deletableCollections.isEmpty || !readingBookmarks.isEmpty
+        !deletableCollections.isEmpty || readingBookmarks?.enabled.contains(where: \.isInUse) == true
     }
 
     /// Long-press menus are off in Edit mode, which has its own delete.
@@ -349,66 +363,17 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         )
     }
 
-    func deleteReadingBookmark(_ bookmark: PlacedReadingBookmark) async -> Toast? {
-        let undoPoint = likelyReadingBookmark.undoPoint
-        do {
-            try await readingBookmarkService.clearReadingBookmark(in: bookmark.slot)
-        } catch {
-            logger.error("Quran Sync: failed to clear reading bookmark from Bookmarks: \(error)")
-            self.error = error
-            return nil
-        }
-        // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
-        return ReadingBookmarkUndoToast.cleared(bookmark, name: bookmark.name) {
-            Task { @MainActor in
-                await self.restoreReadingBookmark(bookmark, to: undoPoint)
-            }
-        }
-    }
-
-    func presentRenameReadingBookmark(_ bookmark: PlacedReadingBookmark) {
-        readingBookmarkName = bookmark.name ?? ""
-        renamingReadingBookmark = bookmark.slot
-    }
-
-    /// Renames the reading bookmark in `slot`; an empty name leaves the bookmark to go by its color.
-    func renameReadingBookmark(in slot: ReadingBookmarkSlot) async {
-        let name = readingBookmarkName.trimmingCharacters(in: .whitespacesAndNewlines)
-        // The bookmark can be cleared while the alert is open.
-        guard readingBookmarks.contains(where: { $0.slot == slot }) else {
-            return
-        }
-        do {
-            try await readingBookmarkService.renameReadingBookmark(
-                in: slot,
-                name: name.isEmpty ? nil : name,
-                quran: readingPreferences.reading.quran
-            )
-        } catch {
-            logger.error("Quran Sync: failed to rename reading bookmark from Bookmarks: \(error)")
-            self.error = error
-        }
-    }
-
-    func navigateTo(_ readingBookmark: PlacedReadingBookmark) {
-        navigateToReadingBookmark(readingBookmark)
-    }
-
     // MARK: Private
 
     private let authenticationClient: any AuthenticationClient
     private let quranDataService: MobileSyncDataService
     private let ayahBookmarkCollectionService: AyahBookmarkCollectionService
     private let ayahHighlightService: MobileSyncAyahHighlightService
-    private let readingBookmarkService: MobileSyncReadingBookmarkService
-    private let likelyReadingBookmark: LikelyReadingBookmark
     private let ayahSetBuilder: AyahSetBuilder
     private let signInNudge: SyncSignInNudge
-    private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
     private let readingPreferences = ReadingPreferences.shared
     private let bookmarksPreferences = BookmarksPreferences.shared
     private let legacyImportPreferences = LegacyImportPreferences.shared
-    private weak var navigationController: UINavigationController?
     /// The collection the rename alert is for.
     private var renamingCollection: AyahBookmarkCollection?
 
@@ -426,17 +391,6 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     private func exitEditModeIfNothingIsDeletable() {
         if !hasDeletableItems {
             editMode = .inactive
-        }
-    }
-
-    /// - Parameter undoPoint: From before the delete, for a reader in another tab to offer the same bookmark again.
-    private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark, to undoPoint: LikelyReadingBookmark.UndoPoint) async {
-        do {
-            let restored = try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
-            likelyReadingBookmark.undone(ReadingBookmark(restored), to: undoPoint)
-        } catch {
-            logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")
-            self.error = error
         }
     }
 
@@ -474,11 +428,11 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     private func observeReadingBookmark() async {
         let bookmarksSequence = readingPreferences.readings().flatMapLatest { [readingBookmarkService] reading in
-            readingBookmarkService.placedReadingBookmarksSequence(quran: reading.quran)
+            readingBookmarkService.readingBookmarksSequence(quran: reading.quran)
         }
         do {
             for try await bookmarks in bookmarksSequence {
-                readingBookmarks = PlacedReadingBookmark.sortedByDate(bookmarks)
+                readingBookmarks = bookmarks
                 exitEditModeIfNothingIsDeletable()
             }
         } catch {

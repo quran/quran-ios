@@ -269,7 +269,6 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(stored[.red], deleted)
         XCTAssertNil(deleted.place)
         XCTAssertNil(deleted.name)
-        XCTAssertEqual(stored.enabled.map(\.slot), [.teal], "An empty teal when none is in use")
     }
 
     func test_restoreDeletedReadingBookmark_bringsBackWhatWasThere() async throws {

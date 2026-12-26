@@ -19,7 +19,7 @@ public struct ReadingBookmarkMenuBuilder {
     // MARK: Public
 
     /// - Parameter add: Adds a bookmark to the ones listed, once the list closes, or shows the limit over it.
-    /// - Parameter undoFailed: Shows why undoing a delete changed nothing. Its toast can outlive the list.
+    /// - Parameter undoFailed: Shows why Undo changed nothing. Its toast can outlive the list.
     public func build(
         page: Page,
         pages: [Page],

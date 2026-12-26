@@ -19,6 +19,7 @@ public struct TextLengthLimitError: Error, Equatable, Sendable {
     public enum Field: Equatable, Sendable {
         case noteBody
         case collectionName
+        case readingBookmarkName
     }
 
     public enum Bound: Equatable, Sendable {

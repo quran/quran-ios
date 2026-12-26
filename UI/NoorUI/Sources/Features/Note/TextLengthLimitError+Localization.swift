@@ -18,6 +18,10 @@ extension TextLengthLimitError {
             l("bookmarks.collections.name.empty")
         case (.collectionName, .tooLong):
             lFormat("bookmarks.collections.name.too-long", limit)
+        case (.readingBookmarkName, .tooShort):
+            l("error.message.general")
+        case (.readingBookmarkName, .tooLong):
+            l("sync.held.reason.too-long")
         }
     }
 }

@@ -26,6 +26,7 @@ private extension TextLengthLimitError.Field {
         switch field {
         case .noteBody: self = .noteBody
         case .collectionName: self = .collectionName
+        case .readingBookmarkName: self = .readingBookmarkName
         }
     }
 }

@@ -5,10 +5,11 @@
 import Foundation
 import QuranKit
 
+/// In the order they're shown, the same as `ReadingBookmarks.all`.
 public enum ReadingBookmarkSlot: CaseIterable, Sendable {
     case teal
-    case orange
     case red
+    case orange
 }
 
 public enum ReadingBookmarkPlace: Hashable, Sendable {

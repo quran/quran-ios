@@ -137,6 +137,11 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(slots.sorted(), ["orange 2:2", "red 2:3", "teal 2:1"])
     }
 
+    /// The page draws its ribbons and underlines in `allCases` order, and lists follow `ReadingBookmarks`.
+    func test_slots_haveTheOrderOfReadingBookmarks() {
+        XCTAssertEqual(ReadingBookmarkSlot.allCases, ReadingBookmarks([], quran: .hafsMadani1405).all.map(\.slot))
+    }
+
     func test_placedReadingBookmarksSequence_filtersUnplacedPinsAndPreservesMetadata() async throws {
         let red = try await service.setReadingBookmark(at: .ayah(ayah(256)), slot: .red)
         let teal = try await service.setReadingBookmark(at: .ayah(ayah(254)), slot: .teal)

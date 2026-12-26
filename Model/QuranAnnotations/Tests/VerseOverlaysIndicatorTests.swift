@@ -99,14 +99,16 @@ final class VerseOverlaysIndicatorTests: XCTestCase {
         let page = Quran.hafsMadani1405.pages[1]
         var overlays = VerseOverlays()
         overlays.readingBookmarks = [
+            bookmark(.orange, at: page.firstVerse),
+            PlacedReadingBookmark(id: "page-orange", slot: .orange, place: .page(page), modifiedOn: .distantPast),
             bookmark(.red, at: page.firstVerse),
             PlacedReadingBookmark(id: "page-red", slot: .red, place: .page(page), modifiedOn: .distantPast),
             bookmark(.teal, at: page.firstVerse),
             PlacedReadingBookmark(id: "page-teal", slot: .teal, place: .page(page), modifiedOn: .distantPast),
         ]
 
-        XCTAssertEqual(overlays.readingBookmarksByVerse, [page.firstVerse: [.init(.teal), .init(.red)]])
-        XCTAssertEqual(overlays.pageReadingBookmarks(on: page), [.init(.teal), .init(.red)])
+        XCTAssertEqual(overlays.readingBookmarksByVerse, [page.firstVerse: [.init(.teal), .init(.red), .init(.orange)]])
+        XCTAssertEqual(overlays.pageReadingBookmarks(on: page), [.init(.teal), .init(.red), .init(.orange)])
     }
 
     func test_indicators_showOneReadingBookmarkPerSlot() {

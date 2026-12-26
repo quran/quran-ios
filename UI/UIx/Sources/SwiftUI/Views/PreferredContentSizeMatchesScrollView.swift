@@ -48,7 +48,7 @@ private struct PreferredContentSizeMatchesScrollViewBody<ScrollViewContent: View
             DispatchQueue.main.async {
                 if let scrollView = self.view.firstScrollView() {
                     let height = scrollView.contentSize.height + self.containerSafeAreaHeight
-                    if height > self.preferredContentSize.height {
+                    if scrollView.contentSize.height > 0, height != self.preferredContentSize.height {
                         self.preferredContentSize = CGSize(width: scrollView.contentSize.width, height: height)
                     }
                 }

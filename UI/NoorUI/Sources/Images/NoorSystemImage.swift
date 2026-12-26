@@ -116,6 +116,8 @@ public enum NoorSystemImage: String {
 
     public static var previousVerse: NoorSystemImage { .disclosure }
     public static var delete: NoorSystemImage { .cancel }
+    /// The red circle beside a row in Edit, like a list's own.
+    public static var deleteRow: NoorSystemImage { .checkmark_indeterminate }
     public static var autoTheme: NoorSystemImage { .appearance }
     public static var syncRunFailed: NoorSystemImage { .closeCircle }
     public static var website: NoorSystemImage { .translation }

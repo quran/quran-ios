@@ -14,7 +14,7 @@ struct ReaderReadingBookmarkButton: Equatable {
         let action = ReadingBookmarkTargetAction(bookmark.place, target: target)
         slot = bookmark.slot
         isEnabled = true
-        isHere = action == .remove
+        isHere = action == .clear
         self.action = action
         accessibilityValue = AyahMenuUI.ReadingBookmarkRow(bookmark, target: target).nameAndLocationAccessibilityText
     }
@@ -34,7 +34,7 @@ struct ReaderReadingBookmarkButton: Equatable {
     let slot: ReadingBookmarkSlot
     /// Whether the bookmarks have loaded, so the popover can act.
     let isEnabled: Bool
-    /// Whether the likely reading is on the pages on screen, so the ribbon fills and the popover removes it.
+    /// Whether the likely reading is on the pages on screen, so the ribbon fills and the popover clears it.
     let isHere: Bool
     /// What the popover's button does to the likely reading.
     let action: ReadingBookmarkTargetAction?

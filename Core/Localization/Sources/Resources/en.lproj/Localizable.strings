@@ -318,11 +318,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "Select a single Ayah";
 "ayah.menu.reading-bookmark.saved" = "Reading bookmark saved at %@";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "Move it as you read. You have three, one for each reading.";
+"ayah.menu.reading-bookmark.saved.explanation" = "Move it as you read. It keeps your latest place.";
 "ayah.menu.reading-bookmark.moved-to" = "Reading bookmark moved to %@";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Reading bookmarks move rather than add up. To keep ayahs, save them to a collection.";
-"ayah.menu.reading-bookmark.removed" = "Reading bookmark removed from %@";
+/* Toast after clearing a reading bookmark, which keeps its name. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "Reading bookmark cleared";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "New";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -432,22 +433,20 @@
 "bookmarks.reading.title" = "Reading bookmarks";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Show less";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "Use one for each reading, like your khatmah or memorization.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "Keep your place in up to three readings";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "Suggested for your first reading";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "Each one keeps one place, like a bookmark in a printed mushaf. Set it again and it moves.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Saved here";
 /* Reading bookmark row subtitle when the bookmark has no position. */
-"bookmarks.reading.not-placed" = "Not placed yet";
+"bookmarks.reading.not-placed" = "Not set";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "at %@";
 /* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Move here";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Set here";
+/* Button that takes a reading bookmark off the current ayah or page. The bookmark keeps its name. Don't use the word for Delete ("button.delete"), a separate action that also removes the name. */
+"bookmarks.reading.clear" = "Clear";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@ bookmark name";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -456,14 +455,22 @@
 "bookmarks.reading.set-named-here" = "Set %@ Here";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "Move %@ Here";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "Remove %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "Clear %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ saved at %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ moved to %2$@";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "%1$@ removed from %2$@";
+/* Toast after clearing a reading bookmark, which keeps its name. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "%@ cleared";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "%@ deleted";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "Was at %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "From %@";
+/* Error when bringing back a deleted reading bookmark, whose color another reading bookmark took meanwhile, such as on another device. */
+"bookmarks.reading.in-use" = "Another reading bookmark already uses this color.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Expanded";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

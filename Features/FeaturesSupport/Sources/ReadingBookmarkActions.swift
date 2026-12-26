@@ -2,6 +2,7 @@ import AnnotationsService
 import Crashing
 import NoorUI
 import QuranAnnotations
+import QuranKit
 
 public struct ReadingBookmarkChange {
     public let bookmark: ReadingBookmark
@@ -9,7 +10,8 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Sets, moves, and removes reading bookmarks from the reader. The reading changed becomes the likely one.
+/// Sets, moves, clears, and deletes reading bookmarks from the reader. The reading set, moved, or cleared becomes the
+/// likely one.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -45,8 +47,8 @@ public struct ReadingBookmarkActions {
         if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
             likely.saved(cleared)
-            let toast = ReadingBookmarkUndoToast.removed(previous, name: naming.toastName(of: previous), undo: undo)
-            return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .remove)
+            let toast = ReadingBookmarkUndoToast.cleared(previous, name: naming.toastName(of: previous), undo: undo)
+            return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .clear)
         }
 
         let placed = try await service.setReadingBookmark(at: target.place, slot: slot)
@@ -54,11 +56,17 @@ public struct ReadingBookmarkActions {
         let name = naming.toastName(of: placed)
         let toast: Toast
         let action: ReadingBookmarkTargetAction
-        if previous != nil {
+        if let previous {
             action = .moveHere
             let showsExplanation = !explanationPreferences.hasExplainedMove
             explanationPreferences.hasExplainedMove = true
-            toast = ReadingBookmarkUndoToast.moved(to: placed, name: name, showsExplanation: showsExplanation, undo: undo)
+            toast = ReadingBookmarkUndoToast.moved(
+                to: placed,
+                from: previous.place,
+                name: name,
+                showsExplanation: showsExplanation,
+                undo: undo
+            )
         } else {
             action = .setHere
             let showsExplanation = !explanationPreferences.hasExplainedSave
@@ -66,6 +74,32 @@ public struct ReadingBookmarkActions {
             toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
         }
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
+    }
+
+    /// Empties the name and the place of `bookmark`. Undo brings back both as the caller last saw them, and puts back
+    /// the last used bookmark.
+    ///
+    /// - Parameter undoFailed: Tells the user why Undo changed nothing, such as `ReadingBookmarkInUseError`. The toast
+    ///   can outlive the screen that deleted the bookmark.
+    public func delete(
+        _ bookmark: ReadingBookmark,
+        quran: Quran,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
+        let lastUsed = likely.lastUsed
+        // `likely` isn't told: it drops a deleted bookmark once it observes it, and would keep offering a saved one.
+        let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
+        let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
+            Task {
+                do {
+                    let restored = try await service.restoreDeletedReadingBookmark(bookmark, quran: quran)
+                    likely.undone(restored, lastUsed: lastUsed)
+                } catch {
+                    undoFailed(error)
+                }
+            }
+        }
+        return (deleted, toast)
     }
 
     // MARK: Private

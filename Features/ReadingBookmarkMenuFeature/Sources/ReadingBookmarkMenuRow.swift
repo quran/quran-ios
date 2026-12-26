@@ -11,7 +11,6 @@ struct ReadingBookmarkMenuRow: View {
     typealias Action = ReadingBookmarkTargetAction
 
     enum ActionStyle {
-        case destructive
         case prominent
         case plain
     }
@@ -19,11 +18,11 @@ struct ReadingBookmarkMenuRow: View {
     let item: ReadingBookmarkMenuViewModel.Item
     /// The places that count as "here", like both pages of an iPad spread.
     let currentPlaces: [ReadingBookmarkPlace]
-    let isFirstRun: Bool
     @Binding var name: String
     let isEnabled: Bool
     let editMode: EditMode
     let save: () async -> Bool
+    let delete: AsyncAction
     let select: AsyncAction
 
     @FocusState private var isNameFocused: Bool
@@ -32,36 +31,42 @@ struct ReadingBookmarkMenuRow: View {
     @ScaledMetric private var verticalPadding = 12.0
     @ScaledMetric private var actionHorizontalPadding = 12.0
     @ScaledMetric private var actionVerticalPadding = 6.0
-    /// The Remove button's tap target, taller than its capsule.
-    @ScaledMetric private var minimumTapHeight = 44.0
+    /// The Clear and delete buttons' tap targets, larger than what they draw.
+    @ScaledMetric private var minimumTapLength = 44.0
 
     var action: Action {
         Action(item.place, currentPlaces: currentPlaces)
     }
 
-    /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
+    /// VoiceOver's name for the action, naming the bookmark, like "Clear Teal".
     var actionAccessibilityLabel: String {
         action.title(for: item)
     }
 
     var actionStyle: ActionStyle {
         switch action {
-        case .remove:
-            .destructive
         case .moveHere:
             .prominent
-        case .setHere:
-            // Only the first run's suggested slot fills its Set here, so it reads as the default choice.
-            isFirstRun && isSuggested ? .prominent : .plain
+        case .setHere, .clear:
+            .plain
         }
+    }
+
+    /// Whether Edit offers to delete the bookmark: it has a name or a place to lose.
+    var canDelete: Bool {
+        item.name != nil || item.place != nil
+    }
+
+    var deleteAccessibilityLabel: String {
+        l("button.delete") + l("list.separator.comma") + item.displayName
     }
 
     var subtitle: MultipartText {
         switch action {
-        case .remove:
+        case .clear:
             return .text(l("bookmarks.reading.saved-here"))
         case .setHere:
-            return .text(l(isSuggested ? "bookmarks.reading.first-run.suggested" : "bookmarks.reading.not-placed"))
+            return .text(l("bookmarks.reading.not-placed"))
         case .moveHere:
             switch item.place {
             case .ayah(let ayah):
@@ -85,12 +90,11 @@ struct ReadingBookmarkMenuRow: View {
         .disabled(!isEnabled)
     }
 
-    private var isSuggested: Bool {
-        isFirstRun && item.slot == .teal
-    }
-
     private var editingRow: some View {
         HStack {
+            if canDelete {
+                deleteButton
+            }
             icon
             TextField(item.slot.displayName, text: $name)
                 .focused($isNameFocused)
@@ -111,15 +115,32 @@ struct ReadingBookmarkMenuRow: View {
         .padding(.vertical, verticalPadding)
     }
 
-    /// The bookmark that's here offers only its Remove button, so tapping the row can't remove it unawares.
+    private var deleteButton: some View {
+        AsyncButton {
+            await delete()
+        } label: {
+            NoorSystemImage.deleteRow.image
+                .foregroundStyle(Color.systemRed)
+                .opacity(isEnabled ? 1 : 0.4)
+                .frame(minWidth: minimumTapLength, minHeight: minimumTapLength)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        // The taller target doesn't make the row taller, and the symbol lines up with the row's leading edge.
+        .padding(.vertical, -verticalPadding)
+        .padding(.horizontal, -verticalPadding)
+        .accessibilityLabel(deleteAccessibilityLabel)
+    }
+
+    /// The bookmark that's here offers only its Clear button, so tapping the row can't clear it unawares.
     @ViewBuilder private var bookmarkRow: some View {
-        if action == .remove {
+        if action == .clear {
             rowContent {
                 AsyncButton {
                     await select()
                 } label: {
                     actionLabel
-                        .frame(minHeight: minimumTapHeight)
+                        .frame(minHeight: minimumTapLength)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -175,7 +196,7 @@ struct ReadingBookmarkMenuRow: View {
                 .foregroundColor(isEnabled ? .secondaryLabel : .tertiaryLabel)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        // VoiceOver reads the name and where it is in one stop, before the row's Remove button.
+        // VoiceOver reads the name and where it is in one stop, before the row's Clear button.
         .accessibilityElement(children: .combine)
     }
 
@@ -188,8 +209,6 @@ struct ReadingBookmarkMenuRow: View {
     private var actionLabel: some View {
         Group {
             switch actionStyle {
-            case .destructive:
-                capsule(foreground: Color.systemRed, background: Color.systemRed.opacity(0.15))
             case .prominent:
                 capsule(foreground: Color.onAccent, background: Color.accentColor)
             case .plain:
@@ -216,11 +235,11 @@ struct ReadingBookmarkMenuRow: View {
             place: .page(Quran.hafsMadani1405.pages[0])
         ),
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
-        isFirstRun: false,
         name: .constant(""),
         isEnabled: true,
         editMode: .active,
         save: { true },
+        delete: {},
         select: {}
     )
 }

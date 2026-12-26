@@ -107,9 +107,9 @@ private struct ReadingBookmarkBarButtonContent: View {
     .frame(width: 320)
 }
 
-#Preview("Remove · Named") {
+#Preview("Clear · Named") {
     ReadingBookmarkBarButtonContent(
-        state: .available(.init(slot: .orange, title: "Remove", name: "Khatmah", location: .here, showsNewBadge: false)),
+        state: .available(.init(slot: .orange, title: "Clear", name: "Khatmah", location: .here, showsNewBadge: false)),
         toggle: {},
         showAll: {}
     )

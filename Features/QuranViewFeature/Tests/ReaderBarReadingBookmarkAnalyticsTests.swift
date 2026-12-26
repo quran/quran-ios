@@ -8,7 +8,7 @@ final class ReaderBarReadingBookmarkAnalyticsTests: XCTestCase {
 
         analytics.readerBarReadingBookmark(.setHere)
         analytics.readerBarReadingBookmark(.moveHere)
-        analytics.readerBarReadingBookmark(.remove)
+        analytics.readerBarReadingBookmark(.clear)
 
         XCTAssertEqual(analytics.events, [
             .init(name: "ReaderBarReadingBookmark", value: "SetHere"),

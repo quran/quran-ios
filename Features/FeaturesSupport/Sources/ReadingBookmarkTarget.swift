@@ -3,7 +3,7 @@ import NoorUI
 import QuranAnnotations
 import QuranKit
 
-/// Where the reader sets, moves, or removes a reading bookmark.
+/// Where the reader sets, moves, or clears a reading bookmark.
 public enum ReadingBookmarkTarget: Equatable {
     /// A page the bookmark is saved to, and every page on screen with it, like both pages of an iPad spread.
     case pages(Page, [Page])
@@ -44,13 +44,13 @@ public enum ReadingBookmarkTarget: Equatable {
 public enum ReadingBookmarkTargetAction: Equatable {
     case setHere
     case moveHere
-    case remove
+    case clear
 
     // MARK: Lifecycle
 
     public init(_ place: ReadingBookmarkPlace?, currentPlaces: [ReadingBookmarkPlace]) {
         if let place {
-            self = currentPlaces.contains(place) ? .remove : .moveHere
+            self = currentPlaces.contains(place) ? .clear : .moveHere
         } else {
             self = .setHere
         }
@@ -70,8 +70,8 @@ public enum ReadingBookmarkTargetAction: Equatable {
             lFormat("bookmarks.reading.set-named-here", name)
         case .moveHere:
             lFormat("bookmarks.reading.move-named-here", name)
-        case .remove:
-            lFormat("bookmarks.reading.remove-named", name)
+        case .clear:
+            lFormat("bookmarks.reading.clear-named", name)
         }
     }
 
@@ -82,8 +82,8 @@ public enum ReadingBookmarkTargetAction: Equatable {
             l("bookmarks.reading.set-here")
         case .moveHere:
             l("bookmarks.reading.move-here")
-        case .remove:
-            l("button.remove")
+        case .clear:
+            l("bookmarks.reading.clear")
         }
     }
 }

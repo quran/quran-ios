@@ -359,7 +359,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             return nil
         }
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
-        return ReadingBookmarkUndoToast.removed(bookmark, name: bookmark.name) {
+        return ReadingBookmarkUndoToast.cleared(bookmark, name: bookmark.name) {
             Task { @MainActor in
                 await self.restoreReadingBookmark(bookmark, lastUsed: lastUsed)
             }
@@ -371,7 +371,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         renamingReadingBookmark = bookmark.slot
     }
 
-    /// Renames the reading bookmark in `slot`; an empty name clears it, so the bookmark goes by its color.
+    /// Renames the reading bookmark in `slot`; an empty name leaves the bookmark to go by its color.
     func renameReadingBookmark(in slot: ReadingBookmarkSlot) async {
         let name = readingBookmarkName.trimmingCharacters(in: .whitespacesAndNewlines)
         // The bookmark can be cleared while the alert is open.

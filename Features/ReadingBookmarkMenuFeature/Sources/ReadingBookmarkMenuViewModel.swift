@@ -20,10 +20,18 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
-    init(service: MobileSyncReadingBookmarkService, actions: ReadingBookmarkActions, target: Target) {
+    /// - Parameter undoFailed: Tells the user why undoing a delete changed nothing, since this dialog may be closed by
+    ///   then.
+    init(
+        service: MobileSyncReadingBookmarkService,
+        actions: ReadingBookmarkActions,
+        target: Target,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) {
         self.service = service
         self.actions = actions
         self.target = target
+        self.undoFailed = undoFailed
     }
 
     // MARK: Internal
@@ -46,13 +54,6 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     /// The reading the reader bar's button acts on, or nil while the bookmarks load.
     var likelyBookmark: ReadingBookmark? {
         storedBookmarks.map { actions.suggested(in: $0, at: target) }
-    }
-
-    var isFirstRun: Bool {
-        // Not while editing, so a slot cleared elsewhere can't hide the Done button mid-edit.
-        // A named slot means the user has set these up before, so they keep the Edit button.
-        let items = items
-        return !editMode.isEditing && !items.isEmpty && items.allSatisfy { $0.place == nil && $0.name == nil }
     }
 
     var editModeBinding: Binding<EditMode> {
@@ -123,7 +124,31 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
     }
 
-    /// Removes `slot`'s bookmark when it's here, and otherwise sets it or moves it here.
+    /// Empties `slot`'s name and place, along with a name typed for it and not saved yet.
+    func delete(_ slot: ReadingBookmarkSlot) async -> Toast? {
+        guard let bookmark = storedBookmarks?[slot], !isMutating else {
+            return nil
+        }
+
+        isMutating = true
+        defer {
+            isMutating = false
+        }
+
+        do {
+            let (deleted, toast) = try await actions.delete(bookmark, quran: target.quran, undoFailed: undoFailed)
+            draftNames.removeValue(forKey: slot)
+            storedBookmarks = storedBookmarks?.replacing(deleted)
+            return toast
+        } catch is CancellationError {
+            return nil
+        } catch {
+            self.error = error
+            return nil
+        }
+    }
+
+    /// Clears `slot`'s bookmark when it's here, and otherwise sets it or moves it here.
     func select(_ slot: ReadingBookmarkSlot) async -> Toast? {
         guard let bookmark = storedBookmarks?[slot], !isMutating else {
             return nil
@@ -151,6 +176,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
+    private let undoFailed: @MainActor (Error) -> Void
     /// Nil while they load.
     @Published private var storedBookmarks: ReadingBookmarks?
     @Published private(set) var isMutating = false

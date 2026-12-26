@@ -39,18 +39,18 @@ final class AyahMenuReadingBookmarkRowTests: XCTestCase {
         XCTAssertEqual(row.accessibilityValue, "Reading Bookmark: Red, Saved here")
     }
 
-    func test_unplacedReading_saysItsNotPlacedYet() {
+    func test_unplacedReading_saysItsNotSet() {
         let row = row(.teal, at: .unplaced)
 
-        XCTAssertEqual(row.subtitle.accessibilityText, "Not placed yet")
-        XCTAssertEqual(row.accessibilityValue, "Reading Bookmark: Teal, Not placed yet")
+        XCTAssertEqual(row.subtitle.accessibilityText, "Not set")
+        XCTAssertEqual(row.accessibilityValue, "Reading Bookmark: Teal, Not set")
     }
 
     /// The badge is beside the title, which is all the button's label reads, so the value reads it.
     func test_newBadge_isReadAfterTheValue() {
         let row = row(.teal, at: .unplaced, showsNewBadge: true)
 
-        XCTAssertEqual(row.accessibilityValue, "Reading Bookmark: Teal, Not placed yet, New")
+        XCTAssertEqual(row.accessibilityValue, "Reading Bookmark: Teal, Not set, New")
     }
 
     // MARK: Private

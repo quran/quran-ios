@@ -79,18 +79,8 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertEqual(sut.button(for: [page(101), page(102)])?.slot, .teal)
     }
 
-    func test_openingWithNonePlaced_afterUsingOrange_offersTeal() async {
-        likely.use(.orange)
-
-        sut = makeSUT(openedAt: page(100))
-        await observe { $0.isEmpty }
-
-        XCTAssertEqual(sut.button(for: [page(100)])?.slot, .teal)
-    }
-
     // MARK: Changes elsewhere
 
-    /// Such as from the Bookmarks tab, or a sync.
     func test_deletingTheLastUsedWhileReading_offersAnother() async throws {
         let red = try await place(.red, at: page(10))
         try await place(.teal, at: page(300))

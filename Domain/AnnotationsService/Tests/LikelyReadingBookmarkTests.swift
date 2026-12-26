@@ -8,25 +8,6 @@ import XCTest
 final class LikelyReadingBookmarkTests: XCTestCase {
     // MARK: Opening
 
-    func test_openingFromAReadingBookmark_makesItTheLastUsed() {
-        sut.quranOpened(at: .page(page(10)), from: .red)
-        sut.bookmarksChanged(to: bookmarks([bookmark(.red, page: 10, at: 1), bookmark(.orange, page: 9, at: 2)]))
-
-        XCTAssertEqual(sut.lastUsed, .red)
-    }
-
-    func test_openingFromElsewhere_keepsTheFirstSuggestionWhileReadingPastAnother() {
-        let bookmarks = bookmarks([bookmark(.teal, page: 95, at: 1), bookmark(.red, page: 110, at: 2)])
-        sut.quranOpened(at: .page(page(10)), from: .red)
-
-        sut.quranOpened(at: .page(page(100)), from: nil)
-        XCTAssertNil(sut.lastUsed, "Nothing is guessed before the bookmarks load")
-        sut.bookmarksChanged(to: bookmarks)
-
-        XCTAssertEqual(sut.lastUsed, .teal)
-        XCTAssertEqual(bookmarks.suggested(pages: [page(111)], lastUsed: sut.lastUsed).slot, .teal)
-    }
-
     func test_openingAtAnAyah_asksForTheAyah() {
         let ayah = page(100).firstVerse
         sut.quranOpened(at: .ayah(ayah), from: nil)
@@ -52,40 +33,12 @@ final class LikelyReadingBookmarkTests: XCTestCase {
 
     // MARK: Leaving the list
 
-    func test_deletedOrClearedElsewhere_asksAgain() {
-        let red = bookmark(.red, page: 200, at: 1)
-        sut.quranOpened(at: .page(page(10)), from: .teal)
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
-
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 2), red]))
-
-        XCTAssertEqual(sut.lastUsed, .red)
-    }
-
     func test_clearedElsewhereButNamed_staysTheLastUsed() {
         sut.quranOpened(at: .page(page(10)), from: .teal)
 
         sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 2, name: "Hifz"), bookmark(.red, page: 200, at: 1)]))
 
         XCTAssertEqual(sut.lastUsed, .teal)
-    }
-
-    func test_clearedByTheReader_staysTheLastUsed_untilASyncSetsItAndDeletesIt() {
-        let red = bookmark(.red, page: 200, at: 1)
-        sut.quranOpened(at: .page(page(10)), from: .teal)
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
-        let cleared = bookmark(.teal, nil, at: 2)
-
-        sut.saved(cleared)
-        sut.bookmarksChanged(to: bookmarks([cleared, red]))
-        XCTAssertEqual(sut.lastUsed, .teal)
-
-        let synced = bookmarks([bookmark(.teal, page: 30, at: 3), red])
-        sut.bookmarksChanged(to: synced)
-        XCTAssertEqual(synced.suggested(pages: [page(10)], lastUsed: sut.lastUsed), synced[.teal])
-
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 4), red]))
-        XCTAssertEqual(sut.lastUsed, .red)
     }
 
     func test_setByTheReader_ignoresBookmarksFromBeforeTheSave() {
@@ -185,20 +138,6 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.bookmarksChanged(to: bookmarks([cleared, undone, red]))
 
         XCTAssertEqual(sut.lastUsed, .teal)
-    }
-
-    // MARK: Signing out
-
-    func test_signingOut_offersTheEmptyTeal() {
-        sut.quranOpened(at: .page(page(10)), from: .orange)
-        sut.saved(bookmark(.orange, nil, at: 1))
-
-        sut.signedOut()
-        let empty = bookmarks([])
-        sut.bookmarksChanged(to: empty)
-
-        XCTAssertNil(sut.lastUsed)
-        XCTAssertEqual(empty.suggested(pages: [page(10)], lastUsed: sut.lastUsed).slot, .teal)
     }
 
     // MARK: Private

@@ -226,7 +226,7 @@
 "bookmarks.collections.add" = "To‘plam qo‘shish";
 "bookmarks.highlights" = "Ajratilganlar";
 "bookmarks.collections.favorites" = "Sevimlilar";
-"bookmarks.collections.mine" = "To‘plamlarim";
+"bookmarks.collections.mine" = "Xatcho‘p to‘plamlari";
 "bookmarks.collections.new" = "Yangi to‘plam...";
 "bookmarks.collections.new.placeholder" = "To‘plam nomi";
 "bookmarks.collections.name.empty" = "To‘plam nomi bo‘sh bo‘lishi mumkin emas.";
@@ -286,7 +286,7 @@
 "ayah.menu.share-tile" = "Ulashish";
 /* Ayah menu tile that opens the selected ayahs in the translation view, which also shows tafsirs. It labels a small tile, so keep it to one short word. */
 "ayah.menu.translation" = "Tarjima";
-"ayah.menu.save-to-collection" = "To‘plamga saqlash...";
+"ayah.menu.save-to-collection" = "Xatcho‘p to‘plamiga saqlash...";
 "ayah.menu.play-end-juz" = "Juz' oxirigacha";
 "ayah.menu.play-end-surah" = "Surah oxirigacha";
 "ayah.menu.play-end-page" = "Sahifa oxirigacha";

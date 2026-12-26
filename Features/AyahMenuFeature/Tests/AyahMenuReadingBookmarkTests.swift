@@ -73,7 +73,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     func test_state_readingOnThisAyah_isOfferedOverTheOpenedReading() async throws {
         try await place(.teal, at: ayah(5))
         try await place(.red, at: ayah(2))
-        likely.quranOpened(from: .teal)
+        likely.use(.teal)
         let sut = try await makeSUT(verses: [ayah(2)])
         let row = try XCTUnwrap(readingBookmarkRow(sut))
 
@@ -84,7 +84,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     func test_state_readingOnThisAyahsPage_isNotOfferedOverTheOpenedReading() async throws {
         try await place(.teal, at: ayah(5))
         try await service.setReadingBookmark(at: .page(ayah(2).page), slot: .red)
-        likely.quranOpened(from: .teal)
+        likely.use(.teal)
         let sut = try await makeSUT(verses: [ayah(2)])
         let row = try XCTUnwrap(readingBookmarkRow(sut))
 
@@ -107,7 +107,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     func test_toggle_movesTheLikelyReadingToThisAyah() async throws {
         try await place(.teal, at: ayah(5))
         try await place(.red, at: ayah(6))
-        likely.quranOpened(from: .teal)
+        likely.use(.teal)
         var toasts: [Toast] = []
         let sut = try await makeSUT(verses: [ayah(2)]) { toasts.append($0) }
         let listener = AyahMenuListenerSpy()
@@ -218,13 +218,13 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         showToast: @escaping (Toast) -> Void = { _ in }
     ) async throws -> AyahMenuViewModel {
         var iterator = service.readingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        let bookmarks = try await iterator.next() ?? []
+        let bookmarks = try await iterator.next()
         return makeSUT(verses: verses, readingBookmarks: bookmarks, showToast: showToast)
     }
 
     private func makeSUT(
         verses: [AyahNumber],
-        readingBookmarks: [ReadingBookmark]?,
+        readingBookmarks: ReadingBookmarks?,
         showToast: @escaping (Toast) -> Void = { _ in }
     ) -> AyahMenuViewModel {
         let unavailableDatabase = URL(fileURLWithPath: "/tmp/unavailable-quran-database")
@@ -257,7 +257,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
 
     private func storedBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark? {
         var iterator = service.readingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next()?.first { $0.slot == slot }
+        return try await iterator.next()?[slot]
     }
 
     private func resetReadingBookmarkNewBadge() {

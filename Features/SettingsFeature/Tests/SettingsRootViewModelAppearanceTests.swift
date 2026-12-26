@@ -146,6 +146,7 @@ final class SettingsRootViewModelAppearanceTests: XCTestCase {
             authenticationClient: container.authenticationClient,
             quranDataService: container.quranDataService,
             legacyDataImportCoordinator: container.legacyDataImportCoordinator,
+            likelyReadingBookmark: container.likelyReadingBookmark,
             audioPlaybackBuilder: AudioPlaybackBuilder(),
             audioDownloadsBuilder: AudioDownloadsBuilder(container: container),
             translationsListBuilder: TranslationsListBuilder(container: container),

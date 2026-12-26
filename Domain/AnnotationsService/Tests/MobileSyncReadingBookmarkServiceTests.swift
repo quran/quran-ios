@@ -78,28 +78,28 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let indoPak = try await storedBookmarks(quran: .hafsIndoPak)
 
         XCTAssertEqual(created.placement, .page(indoPakPage))
-        XCTAssertEqual(madani1440.map(\.placement), [.page(madaniPage), .page(madaniPage)])
-        XCTAssertEqual(indoPak.map(\.placement), [.page(indoPakPage), .page(indoPakPage)])
+        XCTAssertEqual(madani1440.placed.map(\.placement), [.page(madaniPage), .page(madaniPage)])
+        XCTAssertEqual(indoPak.placed.map(\.placement), [.page(indoPakPage), .page(indoPakPage)])
     }
 
     func test_readingBookmark_pageTheReadersQuranDoesNotHaveIsUnplaced() {
-        let bookmark = MobileSyncReadingBookmarkService.readingBookmark(
-            from: pageBookmark(page: 1, mushaf: .indopak15Lines, name: "Study"),
+        let bookmark = ReadingBookmark(
+            pageBookmark(page: 1, mushaf: .indopak15Lines, name: "Study"),
             quran: .hafsIndoPak
         )
 
-        XCTAssertEqual(bookmark?.placement, .unplaced)
-        XCTAssertEqual(bookmark?.slot, .teal)
-        XCTAssertEqual(bookmark?.name, "Study")
+        XCTAssertEqual(bookmark.placement, .unplaced)
+        XCTAssertEqual(bookmark.slot, .teal)
+        XCTAssertEqual(bookmark.name, "Study")
     }
 
     func test_readingBookmark_pageReadInAnotherMushafIsUnplaced() {
-        let bookmark = MobileSyncReadingBookmarkService.readingBookmark(
-            from: pageBookmark(page: 255, mushaf: .madani1440),
+        let bookmark = ReadingBookmark(
+            pageBookmark(page: 255, mushaf: .madani1440),
             quran: .hafsMadani1405
         )
 
-        XCTAssertEqual(bookmark?.placement, .unplaced)
+        XCTAssertEqual(bookmark.placement, .unplaced)
     }
 
     func test_setReadingBookmark_persistsPageLocation() async throws {
@@ -118,17 +118,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         let bookmarks = try await storedBookmarks()
 
-        XCTAssertEqual(Set(bookmarks.map(\.slot)), [.teal, .orange])
-    }
-
-    func test_readingBookmarksSequence_ordersBookmarksBySlot() async throws {
-        try await service.setReadingBookmark(at: .ayah(ayah(256)), slot: .red)
-        try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
-        try await service.setReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
-
-        let bookmarks = try await storedBookmarks()
-
-        XCTAssertEqual(bookmarks.map(\.slot), [.teal, .orange, .red])
+        XCTAssertEqual(Set(bookmarks.placed.map(\.slot)), [.teal, .orange])
     }
 
     func test_setReadingBookmark_storesTheMatchingMobileSyncSlot() async throws {
@@ -137,7 +127,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
 
         let iterator = database.quranDataService.readingBookmarksSequence(mushaf: .madani1405).makeAsyncIterator()
-        let bookmarks = try await iterator.next() ?? []
+        let bookmarks = try await iterator.next()?.all ?? []
 
         // Other platforms read these slots, so a swapped mapping must fail even though it round-trips.
         let slots = bookmarks.compactMap { bookmark -> String? in
@@ -157,8 +147,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         let placed = try await iterator.next()
         let all = try await storedBookmarks()
 
-        XCTAssertEqual(all.map(\.slot), [.teal, .orange, .red])
-        XCTAssertEqual(all.first { $0.slot == .orange }?.placement, .unplaced)
+        XCTAssertEqual(all[.orange].placement, .unplaced)
         XCTAssertEqual(placed, [
             PlacedReadingBookmark(
                 id: teal.id, slot: .teal, placement: .ayah(ayah(254)),
@@ -239,20 +228,68 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(renamed.name, "Review")
     }
 
+    // MARK: Add and delete
+
+    func test_addReadingBookmark_savesTheNameAndThePlace_andRefusesAColorInUse() async throws {
+        let page = page(41, of: .hafsIndoPak)
+        let added = try await service.addReadingBookmark(in: .red, name: "Review", at: .page(page), quran: .hafsIndoPak)
+        let unplaced = try await service.addReadingBookmark(in: .orange, name: "Tafsir", at: nil, quran: .hafsIndoPak)
+        let stored = try await storedBookmarks(quran: .hafsIndoPak)
+
+        XCTAssertEqual(added.placement, .page(page))
+        XCTAssertEqual(stored[.red], added)
+        XCTAssertEqual(stored[.orange], unplaced)
+        XCTAssertEqual(stored.enabled.map(\.slot), [.red, .orange])
+        XCTAssertEqual(stored.slotsToAdd, [.teal])
+
+        await assertAdding(in: .orange, name: "Khatmah", throws: ReadingBookmarkInUseError(slot: .orange))
+        await assertAdding(
+            in: .teal,
+            name: String(repeating: "a", count: 256),
+            throws: TextLengthLimitError(field: .readingBookmarkName, bound: .tooLong, limit: 255)
+        )
+    }
+
+    func test_deleteReadingBookmark_emptiesTheNameAndThePlace() async throws {
+        try await service.addReadingBookmark(in: .red, name: "Review", at: .ayah(ayah(255)), quran: .hafsMadani1405)
+
+        let deleted = try await service.deleteReadingBookmark(in: .red, quran: .hafsMadani1405)
+        let stored = try await storedBookmarks()
+
+        XCTAssertEqual(stored[.red], deleted)
+        XCTAssertEqual(deleted.placement, .unplaced)
+        XCTAssertNil(deleted.name)
+        XCTAssertEqual(stored.enabled.map(\.slot), [.teal], "An empty teal when none is in use")
+    }
+
+    // MARK: Private
+
+    private func assertAdding<E: Error & Equatable>(
+        in slot: ReadingBookmarkSlot,
+        name: String,
+        throws expected: E,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) async {
+        do {
+            try await service.addReadingBookmark(in: slot, name: name, at: nil, quran: .hafsMadani1405)
+            XCTFail("Expected adding to fail", file: file, line: line)
+        } catch {
+            XCTAssertEqual(error as? E, expected, file: file, line: line)
+        }
+    }
+
     private func storedBookmark(
         in slot: ReadingBookmarkSlot = .teal,
         quran: Quran = .hafsMadani1405
     ) async throws -> ReadingBookmark? {
-        try await storedBookmarks(quran: quran).first { $0.slot == slot }
+        try await storedBookmarks(quran: quran)[slot]
     }
 
-    private func storedBookmarks(quran: Quran = .hafsMadani1405) async throws -> [ReadingBookmark] {
+    private func storedBookmarks(quran: Quran = .hafsMadani1405) async throws -> ReadingBookmarks {
         var iterator = service.readingBookmarksSequence(quran: quran).makeAsyncIterator()
-        guard let bookmarks = try await iterator.next() else {
-            XCTFail("Reading bookmark sequence ended unexpectedly")
-            return []
-        }
-        return bookmarks
+        let bookmarks = try await iterator.next()
+        return try XCTUnwrap(bookmarks, "Reading bookmark sequence ended unexpectedly")
     }
 
     private func page(_ number: Int, of quran: Quran) -> Page {

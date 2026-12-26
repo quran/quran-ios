@@ -36,15 +36,8 @@ final class QuranAnnotationsObserver {
 
     @Published private(set) var notes: [Note] = []
     private(set) var collections: [AyahBookmarkCollection] = []
-    /// The placed reading bookmarks, set after `readingBookmarkSlots`.
-    @Published private(set) var readingBookmarks: [PlacedReadingBookmark] = []
-    /// Every slot, placed or not, with its name.
-    private(set) var readingBookmarkSlots: [ReadingBookmark] = []
-
-    /// `readingBookmarkSlots` once the first value has arrived, or nil while it's still loading.
-    var loadedReadingBookmarkSlots: [ReadingBookmark]? {
-        hasLoadedReadingBookmarks ? readingBookmarkSlots : nil
-    }
+    /// Nil while they load.
+    @Published private(set) var readingBookmarks: ReadingBookmarks?
 
     func start() {
         observe(
@@ -93,7 +86,7 @@ final class QuranAnnotationsObserver {
     }
 
     func latestReadingBookmark(at placements: [PlacedReadingBookmark.Placement]) -> PlacedReadingBookmark? {
-        readingBookmarks
+        (readingBookmarks?.placed ?? [])
             .filter { placements.contains($0.placement) }
             .max { $0.modifiedOn < $1.modifiedOn }
     }
@@ -110,7 +103,6 @@ final class QuranAnnotationsObserver {
     private var highlightsTask: Task<Void, Never>?
     private var collectionsTask: Task<Void, Never>?
     private var readingBookmarksTask: Task<Void, Never>?
-    private var hasLoadedReadingBookmarks = false
 
     private func updateNotes(_ notes: [Note]) {
         self.notes = notes
@@ -156,11 +148,8 @@ final class QuranAnnotationsObserver {
         overlayService.overlays.collectionVerses = Set(collections.flatMap { $0.bookmarks.map(\.ayah) })
     }
 
-    private func updateReadingBookmarks(_ slots: [ReadingBookmark]) {
-        let bookmarks = slots.compactMap(PlacedReadingBookmark.init)
-        hasLoadedReadingBookmarks = true
-        readingBookmarkSlots = slots
+    private func updateReadingBookmarks(_ bookmarks: ReadingBookmarks) {
         readingBookmarks = bookmarks
-        overlayService.overlays.readingBookmarks = bookmarks
+        overlayService.overlays.readingBookmarks = bookmarks.placed
     }
 }

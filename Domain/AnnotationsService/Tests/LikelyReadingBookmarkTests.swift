@@ -1,5 +1,4 @@
 import Foundation
-import MobileCoreTestSupport
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -7,137 +6,164 @@ import XCTest
 
 @MainActor
 final class LikelyReadingBookmarkTests: XCTestCase {
-    // MARK: Internal
+    // MARK: Opening
 
-    override func setUp() async throws {
-        try await super.setUp()
-        try await database.reset()
-        service = MobileSyncReadingBookmarkService(quranDataService: database.quranDataService)
+    func test_openingFromAReadingBookmark_makesItTheLastUsed() {
+        sut.quranOpened(at: .page(page(10)), from: .red)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.red, page: 10, at: 1), bookmark(.orange, page: 9, at: 2)]))
+
+        XCTAssertEqual(sut.lastUsed, .red)
     }
 
-    override func tearDown() async throws {
-        try await database.reset()
-        service = nil
-        try await super.tearDown()
+    func test_openingFromElsewhere_keepsTheFirstSuggestionWhileReadingPastAnother() {
+        let bookmarks = bookmarks([bookmark(.teal, page: 95, at: 1), bookmark(.red, page: 110, at: 2)])
+        sut.quranOpened(at: .page(page(10)), from: .red)
+
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        XCTAssertNil(sut.lastUsed, "Nothing is guessed before the bookmarks load")
+        sut.bookmarksChanged(to: bookmarks)
+
+        XCTAssertEqual(sut.lastUsed, .teal)
+        XCTAssertEqual(bookmarks.suggested(pages: [page(111)], lastUsed: sut.lastUsed).slot, .teal)
     }
 
-    func test_withoutPlacedBookmarks_isTheFirstSlot() {
-        let sut = LikelyReadingBookmark()
+    func test_openingAtAnAyah_asksForTheAyah() {
+        let ayah = page(100).firstVerse
+        sut.quranOpened(at: .ayah(ayah), from: nil)
 
-        XCTAssertEqual(sut.slot(among: []), .teal)
+        sut.bookmarksChanged(to: bookmarks([
+            bookmark(.teal, page: 100, at: 2),
+            bookmark(.orange, .ayah(ayah), at: 1),
+        ]))
+
+        XCTAssertEqual(sut.lastUsed, .orange)
     }
 
-    func test_withoutOpenedReading_isTheMostRecentlyPlacedOrMoved() async throws {
-        try await place(.red, at: page(10))
-        try await place(.orange, at: page(20))
-        let sut = LikelyReadingBookmark()
+    func test_openingWithNonePlaced_afterUsingOrange_waitsForOneThatIs() {
+        sut.quranOpened(at: .page(page(10)), from: .orange)
+        sut.quranOpened(at: .page(page(100)), from: nil)
 
-        let afterPlacing = try await sut.slot(among: placedBookmarks())
-        try await place(.red, at: page(30))
-        let afterMoving = try await sut.slot(among: placedBookmarks())
+        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, .unplaced, at: 1, name: "Khatmah")]))
+        XCTAssertNil(sut.lastUsed)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 99, at: 2), bookmark(.red, page: 200, at: 3)]))
 
-        XCTAssertEqual(afterPlacing, .orange)
-        XCTAssertEqual(afterMoving, .red, "Moving an older reading makes it the most recent")
+        XCTAssertEqual(sut.lastUsed, .teal, "Asked with the page the Quran opened at")
     }
 
-    func test_openedReading_winsOverTheMostRecentlyPlaced() {
-        let sut = LikelyReadingBookmark()
+    // MARK: Leaving the list
 
-        sut.quranOpened(from: .red)
+    func test_deletedOrClearedElsewhere_asksAgain() {
+        let red = bookmark(.red, page: 200, at: 1)
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
 
-        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1), bookmark(.orange, modifiedAt: 2)]), .red)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 2), red]))
+
+        XCTAssertEqual(sut.lastUsed, .red)
     }
 
-    func test_openingFromElsewhere_endsTheOpenedReading() {
-        let sut = LikelyReadingBookmark()
-        sut.quranOpened(from: .red)
+    func test_clearedElsewhereButNamed_staysTheLastUsed() {
+        sut.quranOpened(at: .page(page(10)), from: .teal)
 
-        sut.quranOpened(from: nil)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 2, name: "Hifz"), bookmark(.red, page: 200, at: 1)]))
 
-        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1), bookmark(.orange, modifiedAt: 2)]), .orange)
+        XCTAssertEqual(sut.lastUsed, .teal)
     }
 
-    func test_openedReading_staysLikelyOnceRemoved() {
-        let sut = LikelyReadingBookmark()
-        sut.quranOpened(from: .orange)
+    func test_clearedByTheReader_staysTheLastUsed_untilASyncSetsItAndDeletesIt() {
+        let red = bookmark(.red, page: 200, at: 1)
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 1), red]))
+        let cleared = bookmark(.teal, .unplaced, at: 2)
 
-        XCTAssertEqual(sut.slot(among: [bookmark(.red, modifiedAt: 1)]), .orange)
+        sut.saved(cleared)
+        sut.bookmarksChanged(to: bookmarks([cleared, red]))
+        XCTAssertEqual(sut.lastUsed, .teal)
+
+        let synced = bookmarks([bookmark(.teal, page: 30, at: 3), red])
+        sut.bookmarksChanged(to: synced)
+        XCTAssertEqual(synced.suggested(pages: [page(10)], lastUsed: sut.lastUsed), synced[.teal])
+
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, .unplaced, at: 4), red]))
+        XCTAssertEqual(sut.lastUsed, .red)
     }
 
-    // MARK: Saved here
+    func test_setByTheReader_ignoresBookmarksFromBeforeTheSave() {
+        let red = bookmark(.red, page: 200, at: 1)
+        sut.quranOpened(at: .page(page(10)), from: .red)
+        sut.bookmarksChanged(to: bookmarks([red]))
 
-    func test_readingSavedHere_winsOverTheOpenedReadingWithoutBeingChosen() {
-        let sut = LikelyReadingBookmark()
-        sut.quranOpened(from: .red)
-        let bookmarks = [
-            bookmark(.red, at: .page(page(10)), modifiedAt: 2),
-            bookmark(.orange, at: .page(page(20)), modifiedAt: 1),
-        ]
+        sut.saved(bookmark(.orange, page: 10, at: 3))
+        sut.bookmarksChanged(to: bookmarks([bookmark(.red, page: 201, at: 2)]))
 
-        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(20))]), .orange)
-        XCTAssertEqual(sut.chosenSlot, .red, "Showing it doesn't choose it")
-        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(30))]), .red, "Elsewhere, the opened reading again")
+        XCTAssertEqual(sut.lastUsed, .orange)
     }
 
-    func test_severalSavedHere_preferTheOpenedReadingThenTheMostRecent() {
-        let sut = LikelyReadingBookmark()
-        let here = PlacedReadingBookmark.Placement.page(page(20))
-        let bookmarks = [
-            bookmark(.red, at: here, modifiedAt: 1),
-            bookmark(.orange, at: here, modifiedAt: 2),
-            bookmark(.teal, at: .page(page(10)), modifiedAt: 3),
-        ]
+    func test_setByTheReader_thenDeletedElsewhere_asksAgain() {
+        let red = bookmark(.red, page: 200, at: 1)
+        let orange = bookmark(.orange, page: 10, at: 2)
+        sut.quranOpened(at: .page(page(10)), from: .red)
+        // The observer can show the save before it returns.
+        sut.bookmarksChanged(to: bookmarks([orange, red]))
+        sut.saved(orange)
 
-        let mostRecent = sut.slot(among: bookmarks, here: [here])
-        sut.quranOpened(from: .red)
-        let opened = sut.slot(among: bookmarks, here: [here])
+        sut.bookmarksChanged(to: bookmarks([bookmark(.orange, .unplaced, at: 3), red]))
 
-        XCTAssertEqual(mostRecent, .orange)
-        XCTAssertEqual(opened, .red)
+        XCTAssertEqual(sut.lastUsed, .red)
     }
 
-    /// A page and an ayah on it are different places.
-    func test_onlyTheExactPlacementCountsAsHere() {
-        let sut = LikelyReadingBookmark()
-        sut.quranOpened(from: .teal)
-        let ayahOnPage = page(20).firstVerse
-        let bookmarks = [
-            bookmark(.teal, at: .page(page(10)), modifiedAt: 1),
-            bookmark(.red, at: .page(page(20)), modifiedAt: 2),
-            bookmark(.orange, at: .ayah(page(30).firstVerse), modifiedAt: 3),
-        ]
+    // MARK: Undo
 
-        XCTAssertEqual(sut.slot(among: bookmarks, here: [.ayah(ayahOnPage)]), .teal, "Not the bookmark on its page")
-        XCTAssertEqual(sut.slot(among: bookmarks, here: [.page(page(30))]), .teal, "Not a bookmark on one of its ayahs")
+    func test_undoingASetElsewhere_keepsOfferingTheOneTheReaderHadCleared() {
+        let red = bookmark(.red, page: 200, at: 1)
+        let cleared = bookmark(.teal, .unplaced, at: 2)
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        sut.saved(cleared)
+        sut.bookmarksChanged(to: bookmarks([cleared, red]))
+        let orange = bookmark(.orange, page: 10, at: 3)
+        sut.saved(orange)
+        sut.bookmarksChanged(to: bookmarks([cleared, orange, red]))
+
+        let undone = bookmark(.orange, .unplaced, at: 4)
+        sut.undone(undone, lastUsed: .teal)
+        sut.bookmarksChanged(to: bookmarks([cleared, undone, red]))
+
+        XCTAssertEqual(sut.lastUsed, .teal)
+    }
+
+    // MARK: Signing out
+
+    func test_signingOut_offersTheEmptyTeal() {
+        sut.quranOpened(at: .page(page(10)), from: .orange)
+        sut.saved(bookmark(.orange, .unplaced, at: 1))
+
+        sut.signedOut()
+        let empty = bookmarks([])
+        sut.bookmarksChanged(to: empty)
+
+        XCTAssertNil(sut.lastUsed)
+        XCTAssertEqual(empty.suggested(pages: [page(10)], lastUsed: sut.lastUsed).slot, .teal)
     }
 
     // MARK: Private
 
-    private let database = MobileSyncTestDatabase.shared
-    private var service: MobileSyncReadingBookmarkService!
+    private let sut = LikelyReadingBookmark()
 
-    private func place(_ slot: ReadingBookmarkSlot, at page: Page) async throws {
-        // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
-        try await Task.sleep(nanoseconds: 10_000_000)
-        try await service.setReadingBookmark(at: .page(page), slot: slot)
+    private func bookmarks(_ bookmarks: [ReadingBookmark]) -> ReadingBookmarks {
+        ReadingBookmarks(bookmarks, quran: .hafsMadani1405)
     }
 
-    private func placedBookmarks() async throws -> [PlacedReadingBookmark] {
-        var iterator = service.placedReadingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next() ?? []
+    private func bookmark(_ slot: ReadingBookmarkSlot, page number: Int, at time: TimeInterval) -> ReadingBookmark {
+        bookmark(slot, .page(page(number)), at: time)
     }
 
     private func bookmark(
         _ slot: ReadingBookmarkSlot,
-        at placement: PlacedReadingBookmark.Placement? = nil,
-        modifiedAt timestamp: TimeInterval
-    ) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(
-            id: "\(slot)",
-            slot: slot,
-            placement: placement ?? .page(page(10)),
-            modifiedOn: Date(timeIntervalSince1970: timestamp)
-        )
+        _ placement: ReadingBookmark.Placement,
+        at time: TimeInterval,
+        name: String? = nil
+    ) -> ReadingBookmark {
+        ReadingBookmark(id: "\(slot)", slot: slot, placement: placement, modifiedOn: Date(timeIntervalSince1970: time), name: name)
     }
 
     private func page(_ number: Int) -> Page {

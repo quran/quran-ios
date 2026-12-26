@@ -35,6 +35,7 @@ class BookmarkCollectionsTestCase: XCTestCase {
         authenticationClient: any AuthenticationClient = UnavailableAuthenticationClient(),
         collectionService: AyahBookmarkCollectionService? = nil,
         readingBookmarkService: MobileSyncReadingBookmarkService? = nil,
+        likelyReadingBookmark: LikelyReadingBookmark = LikelyReadingBookmark(),
         navigationController: UINavigationController? = nil,
         navigateToReadingBookmark: @escaping (QuranAnnotations.PlacedReadingBookmark) -> Void = { _ in }
     ) -> BookmarkCollectionsViewModel {
@@ -53,6 +54,7 @@ class BookmarkCollectionsTestCase: XCTestCase {
             ayahBookmarkCollectionService: collectionService,
             ayahHighlightService: makeHighlightService(),
             readingBookmarkService: readingBookmarkService,
+            likelyReadingBookmark: likelyReadingBookmark,
             ayahSetBuilder: ayahSetBuilder,
             signInNudge: SyncSignInNudge(
                 authenticationClient: authenticationClient,

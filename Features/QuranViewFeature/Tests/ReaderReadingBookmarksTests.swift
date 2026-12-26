@@ -6,6 +6,7 @@ import Localization
 import MobileCoreTestSupport
 import NoorUI
 import QuranAnnotations
+import QuranContentFeature
 import QuranKit
 import ReadingBookmarkMenuFeature
 import XCTest
@@ -28,7 +29,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
             overlayService: VerseOverlayService()
         )
         likely = container.likelyReadingBookmark
-        sut = makeSUT(openedFrom: nil)
+        sut = makeSUT(openedAt: page(20))
     }
 
     override func tearDown() async throws {
@@ -43,13 +44,66 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     // MARK: Opening
 
     func test_openingFromAReadingBookmark_makesItLikely() async throws {
-        try await place(.red, at: page(10))
+        let red = try await place(.red, at: page(10))
         try await place(.teal, at: page(30))
 
-        sut = makeSUT(openedFrom: .red)
+        sut = makeSUT(QuranInput(readingBookmark: red))
         await observe { $0.count == 2 }
 
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red)
+    }
+
+    func test_openingFromElsewhere_keepsTheNearbyReadingWhileReadingPastAnother() async throws {
+        try await place(.teal, at: page(95))
+        try await place(.red, at: page(110))
+
+        sut = makeSUT(openedAt: page(100))
+        await observe { $0.count == 2 }
+
+        XCTAssertEqual(sut.button(for: [page(100)])?.slot, .teal)
+        XCTAssertEqual(sut.button(for: [page(110)])?.slot, .red)
+        XCTAssertEqual(sut.button(for: [page(111)])?.slot, .teal)
+    }
+
+    func test_openingWithNonePlaced_afterUsingOrange_offersTeal() async {
+        likely.use(.orange)
+
+        sut = makeSUT(openedAt: page(100))
+        await observe { $0.isEmpty }
+
+        XCTAssertEqual(sut.button(for: [page(100)])?.slot, .teal)
+    }
+
+    // MARK: Changes elsewhere
+
+    /// Such as from the Bookmarks tab, or a sync.
+    func test_deletingTheLastUsedWhileReading_offersAnother() async throws {
+        let red = try await place(.red, at: page(10))
+        try await place(.teal, at: page(300))
+        sut = makeSUT(QuranInput(readingBookmark: red))
+        await observe { $0.count == 2 }
+
+        try await service.clearReadingBookmark(in: .red)
+        await observe { $0.map(\.slot) == [.teal] }
+
+        XCTAssertEqual(sut.button(for: [page(20)])?.slot, .teal)
+    }
+
+    func test_clearingTheLastUsed_thenASyncThatSetsIt_showsTheSyncedPlace() async throws {
+        let red = try await place(.red, at: page(20))
+        try await place(.teal, at: page(300))
+        sut = makeSUT(QuranInput(readingBookmark: red))
+        await observe { $0.count == 2 }
+
+        _ = try await sut.toggle(stored(.red), at: pages([20]))
+        await observe { $0.map(\.slot) == [.teal] }
+        XCTAssertEqual(sut.button(for: [page(20)])?.slot, .red, "One the reader cleared stays on offer")
+
+        try await place(.red, at: page(40))
+        await observe { $0.count == 2 }
+
+        XCTAssertEqual(sut.button(for: [page(21)])?.action, .moveHere)
+        XCTAssertEqual(sut.button(for: [page(40)])?.isHere, true)
     }
 
     // MARK: Button
@@ -148,16 +202,22 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
     // MARK: Undo
 
-    func test_undoingAMove_restoresTheBookmarkAndTheLikelyReading() async throws {
-        try await place(.red, at: page(10))
+    func test_undoingAMove_restoresTheBookmarkAndTheOneOfferedBefore() async throws {
+        let red = try await place(.red, at: page(10))
         try await place(.teal, at: page(30))
+        sut = makeSUT(QuranInput(readingBookmark: red))
         await observe { $0.count == 2 }
 
         let change = try await sut.toggle(stored(.teal), at: pages([20]))
+        XCTAssertEqual(likely.lastUsed, .teal)
+        let restored = expectation(description: "Offers red again")
+        let observation = likely.$lastUsed.first { $0 == .red }.sink { _ in restored.fulfill() }
+        defer { observation.cancel() }
         try XCTUnwrap(change?.toast.action).handler()
-        try await waitForStoredBookmark(in: .teal) { $0?.placement == .page(page(30)) }
+        await fulfillment(of: [restored], timeout: 2)
 
-        XCTAssertNil(likely.chosenSlot, "The most recently placed reading is likely again, not a chosen one")
+        let teal = try await storedBookmark(in: .teal)
+        XCTAssertEqual(teal?.placement, .page(page(30)))
     }
 
     func test_undoingASave_clearsTheBookmark() async throws {
@@ -205,27 +265,32 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     private var likely: LikelyReadingBookmark!
     private var sut: ReaderReadingBookmarks!
 
-    private func makeSUT(openedFrom slot: ReadingBookmarkSlot?) -> ReaderReadingBookmarks {
+    private func makeSUT(openedAt page: Page) -> ReaderReadingBookmarks {
+        makeSUT(QuranInput(initialPage: page, lastPage: nil, navigationAyah: nil))
+    }
+
+    private func makeSUT(_ input: QuranInput) -> ReaderReadingBookmarks {
         ReaderReadingBookmarks(
             actions: ReadingBookmarkActions(service: service, likely: likely),
             likely: likely,
-            openedFrom: slot,
+            input: input,
             annotationsObserver: observer,
             menuBuilder: ReadingBookmarkMenuBuilder(container: container)
         )
     }
 
-    private func place(_ slot: ReadingBookmarkSlot, at page: Page) async throws {
+    @discardableResult
+    private func place(_ slot: ReadingBookmarkSlot, at page: Page) async throws -> PlacedReadingBookmark {
         // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
         try await Task.sleep(nanoseconds: 10_000_000)
-        try await service.setReadingBookmark(at: .page(page), slot: slot)
+        return try await service.setReadingBookmark(at: .page(page), slot: slot)
     }
 
     /// Starts observing and waits until the placed bookmarks, once loaded, match.
     private func observe(until predicate: @escaping ([PlacedReadingBookmark]) -> Bool) async {
         let observed = expectation(description: "Observes persisted reading bookmarks")
         let observation = observer.$readingBookmarks
-            .dropFirst() // The empty value before the first load.
+            .compactMap { $0?.placed }
             .first(where: predicate)
             .sink { _ in observed.fulfill() }
         defer { observation.cancel() }
@@ -235,7 +300,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
     private func storedBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark? {
         var iterator = service.readingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next()?.first { $0.slot == slot }
+        return try await iterator.next()?[slot]
     }
 
     /// Waits for an undo, which saves after its toast action returns.
@@ -253,7 +318,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     }
 
     private func unplaced(_ slot: ReadingBookmarkSlot) -> ReadingBookmark {
-        [ReadingBookmark]().readingBookmark(in: slot)
+        ReadingBookmarks([], quran: .hafsMadani1405)[slot]
     }
 
     private func stored(_ slot: ReadingBookmarkSlot) async throws -> ReadingBookmark {

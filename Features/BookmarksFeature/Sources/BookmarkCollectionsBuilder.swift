@@ -32,6 +32,7 @@ struct BookmarkCollectionsBuilder {
             ayahBookmarkCollectionService: collectionService,
             ayahHighlightService: highlightService,
             readingBookmarkService: container.readingBookmarkService(),
+            likelyReadingBookmark: container.likelyReadingBookmark,
             ayahSetBuilder: ayahSetBuilder,
             signInNudge: SyncSignInNudge(
                 authenticationClient: container.authenticationClient,

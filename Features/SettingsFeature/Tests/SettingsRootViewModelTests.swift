@@ -1,6 +1,7 @@
 
 import Analytics
 import AnalyticsFake
+import AnnotationsService
 import AppDependencies
 import AppDependenciesFake
 import AppIconFeature
@@ -432,6 +433,16 @@ final class SettingsRootViewModelTests: XCTestCase {
         XCTAssertEqual(importedNotes, [])
     }
 
+    func test_logout_forgetsTheReadingBookmarkLastUsed() async throws {
+        let likely = LikelyReadingBookmark()
+        likely.use(.orange)
+        let sut = makeSUT(authenticationClient: AuthenticationClientFake(), likelyReadingBookmark: likely)
+
+        try await sut.signOutOfQuranCom(from: .accountSync)
+
+        XCTAssertNil(likely.lastUsed)
+    }
+
     func test_logout_throwsWhenClientIsMissing() async {
         let sut = makeSUT(authenticationClient: nil)
 
@@ -457,6 +468,7 @@ final class SettingsRootViewModelTests: XCTestCase {
         analytics: AnalyticsLibrary = AnalyticsLibrarySpy(),
         authenticationClient: (any AuthenticationClient)?,
         legacyDataImportCoordinator: LegacyDataImportCoordinator? = nil,
+        likelyReadingBookmark: LikelyReadingBookmark = LikelyReadingBookmark(),
         navigationController: UINavigationController? = nil
     ) -> SettingsRootViewModel {
         let navigationController = navigationController ?? UINavigationController()
@@ -467,6 +479,7 @@ final class SettingsRootViewModelTests: XCTestCase {
             authenticationClient: authenticationClient ?? UnavailableAuthenticationClient(),
             quranDataService: database.quranDataService,
             legacyDataImportCoordinator: legacyDataImportCoordinator ?? container.legacyDataImportCoordinator,
+            likelyReadingBookmark: likelyReadingBookmark,
             audioPlaybackBuilder: AudioPlaybackBuilder(),
             audioDownloadsBuilder: AudioDownloadsBuilder(container: container),
             translationsListBuilder: TranslationsListBuilder(container: container),

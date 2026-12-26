@@ -11,7 +11,7 @@ public enum ReadingBookmarkSlot: CaseIterable, Sendable {
     case red
 }
 
-public struct ReadingBookmark: Equatable {
+public struct ReadingBookmark: Equatable, Sendable {
     // MARK: Lifecycle
 
     public init(id: String, slot: ReadingBookmarkSlot, placement: Placement, modifiedOn: Date, name: String? = nil) {
@@ -40,7 +40,7 @@ public struct ReadingBookmark: Equatable {
 
     // MARK: Public
 
-    public enum Placement: Equatable {
+    public enum Placement: Equatable, Sendable {
         case unplaced
         case ayah(AyahNumber)
         case page(Page)
@@ -51,4 +51,17 @@ public struct ReadingBookmark: Equatable {
     public let placement: Placement
     public let modifiedOn: Date
     public let name: String?
+}
+
+/// Adding a reading bookmark in a slot that already has a name or a place.
+public struct ReadingBookmarkInUseError: Error, Equatable, Sendable {
+    // MARK: Lifecycle
+
+    public init(slot: ReadingBookmarkSlot) {
+        self.slot = slot
+    }
+
+    // MARK: Public
+
+    public let slot: ReadingBookmarkSlot
 }

@@ -545,13 +545,17 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let service = makeReadingBookmarkService()
         let ayah = try XCTUnwrap(AyahNumber(quran: ReadingPreferences.shared.reading.quran, sura: 2, ayah: 255))
         let bookmark = try await service.setReadingBookmark(at: .ayah(ayah), slot: .teal)
-        let sut = makeSUT(readingBookmarkService: service)
+        let likely = LikelyReadingBookmark()
+        likely.use(.teal)
+        let sut = makeSUT(readingBookmarkService: service, likelyReadingBookmark: likely)
         let toast = await sut.deleteReadingBookmark(bookmark)
+        likely.use(.red) // What a reader in another tab offers meanwhile.
 
         try XCTUnwrap(toast?.action).handler()
 
         let stored = await waitUntilStoredReadingBookmarks { $0.contains { $0.slot == .teal } }
         XCTAssertEqual(stored.first { $0.slot == .teal }?.placement, .ayah(ayah))
+        await waitUntil { likely.lastUsed == .teal }
         XCTAssertNil(sut.error)
     }
 

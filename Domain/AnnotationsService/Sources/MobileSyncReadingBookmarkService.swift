@@ -17,26 +17,22 @@ public struct MobileSyncReadingBookmarkService {
     // MARK: Public
 
     public func placedReadingBookmarksSequence(quran: Quran) -> AnyAsyncSequence<[PlacedReadingBookmark]> {
-        .init(readingBookmarksSequence(quran: quran).map { bookmarks in
-            bookmarks.compactMap(PlacedReadingBookmark.init)
-        })
+        .init(readingBookmarksSequence(quran: quran).map(\.placed))
     }
 
-    public func readingBookmarksSequence(quran: Quran) -> AnyAsyncSequence<[QuranAnnotations.ReadingBookmark]> {
+    public func readingBookmarksSequence(quran: Quran) -> AnyAsyncSequence<ReadingBookmarks> {
         let sequence = quranDataService.readingBookmarksSequence(mushaf: quran.mobileSyncMushaf)
             .map { bookmarks in
-                bookmarks.compactMap {
-                    Self.readingBookmark(from: $0, quran: quran)
-                }
-                .sorted { $0.slot.sortIndex < $1.slot.sortIndex }
+                ReadingBookmarks(bookmarks.all.map { ReadingBookmark($0, quran: quran) }, quran: quran)
             }
         return .init(sequence)
     }
 
+    /// Sets `slot`'s bookmark, or moves it there.
     @discardableResult
     public func setReadingBookmark(
         at placement: PlacedReadingBookmark.Placement,
-        slot: QuranAnnotations.ReadingBookmarkSlot
+        slot: ReadingBookmarkSlot
     ) async throws -> PlacedReadingBookmark {
         switch placement {
         case .ayah(let ayah):
@@ -69,9 +65,9 @@ public struct MobileSyncReadingBookmarkService {
     }
 
     @discardableResult
-    public func clearReadingBookmark(in slot: QuranAnnotations.ReadingBookmarkSlot) async throws -> QuranAnnotations.ReadingBookmark {
+    public func clearReadingBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark {
         let bookmark = try await quranDataService.clearReadingBookmark(slot: slot.mobileSyncSlot)
-        return QuranAnnotations.ReadingBookmark(
+        return ReadingBookmark(
             id: bookmark.id,
             slot: slot,
             placement: .unplaced,
@@ -82,100 +78,51 @@ public struct MobileSyncReadingBookmarkService {
 
     @discardableResult
     public func renameReadingBookmark(
-        in slot: QuranAnnotations.ReadingBookmarkSlot,
+        in slot: ReadingBookmarkSlot,
         name: String?,
         quran: Quran
-    ) async throws -> QuranAnnotations.ReadingBookmark {
+    ) async throws -> ReadingBookmark {
         let bookmark = try await quranDataService.renameReadingBookmark(
             slot: slot.mobileSyncSlot,
             name: name,
             mushaf: quran.mobileSyncMushaf
         )
-        guard let renamed = Self.readingBookmark(from: bookmark, quran: quran) else {
-            throw MappingError.invalidBookmark
-        }
-        return renamed
+        return ReadingBookmark(bookmark, quran: quran)
     }
 
-    // MARK: Internal
-
-    static func readingBookmark(
-        from bookmark: MobileSyncReadingBookmark,
+    /// Gives `slot`, one of `ReadingBookmarks.slotsToAdd`, a name and a place, or no place yet, in one save.
+    ///
+    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, and `TextLengthLimitError` when `name`
+    ///   is blank or too long.
+    @discardableResult
+    public func addReadingBookmark(
+        in slot: ReadingBookmarkSlot,
+        name: String,
+        at placement: PlacedReadingBookmark.Placement?,
         quran: Quran
-    ) -> QuranAnnotations.ReadingBookmark? {
-        let placement: QuranAnnotations.ReadingBookmark.Placement
-        switch bookmark.placement {
-        case let .ayah(sura, ayah):
-            guard let ayah = AyahNumber(quran: quran, sura: sura, ayah: ayah) else {
-                return nil
+    ) async throws -> ReadingBookmark {
+        do {
+            let bookmark = try await mapTextLengthLimit {
+                try await quranDataService.addReadingBookmark(
+                    slot: slot.mobileSyncSlot,
+                    name: name,
+                    place: placement.map(MobileSyncReadingBookmarkPlace.init)
+                )
             }
-            placement = .ayah(ayah)
-        case let .page(pageNumber, mushaf):
-            // MobileSync maps pages into the mushaf they were read in; a page it couldn't map arrives unplaced.
-            // A page that still isn't one of the reader's pages keeps the slot and its name, like that case.
-            guard mushaf == quran.mobileSyncMushaf, let page = Page(quran: quran, pageNumber: pageNumber) else {
-                placement = .unplaced
-                break
-            }
-            placement = .page(page)
-        case .unplaced:
-            placement = .unplaced
+            return ReadingBookmark(bookmark, quran: quran)
+        } catch let error as MobileSyncReadingBookmarkInUseError {
+            throw ReadingBookmarkInUseError(slot: ReadingBookmarkSlot(error.slot))
         }
-        return QuranAnnotations.ReadingBookmark(
-            id: bookmark.id,
-            slot: ReadingBookmarkSlot(mobileSyncSlot: bookmark.slot),
-            placement: placement,
-            modifiedOn: bookmark.lastUpdated,
-            name: bookmark.name
-        )
+    }
+
+    /// Empties `slot`'s name and place in one save. Deleting an empty one changes nothing.
+    @discardableResult
+    public func deleteReadingBookmark(in slot: ReadingBookmarkSlot, quran: Quran) async throws -> ReadingBookmark {
+        let bookmark = try await quranDataService.deleteReadingBookmark(slot: slot.mobileSyncSlot)
+        return ReadingBookmark(bookmark, quran: quran)
     }
 
     // MARK: Private
 
-    private enum MappingError: Error {
-        case invalidBookmark
-    }
-
     private let quranDataService: MobileSyncDataService
-}
-
-private extension Quran {
-    /// The page layout MobileSync sets and reads this Quran's page bookmarks in. Every reading shares one of
-    /// these layouts, and IndoPak's page numbers, 2...611, are already the ones MobileSync expects.
-    var mobileSyncMushaf: MobileSyncMushaf {
-        switch pageMushaf {
-        case .madani1405: .madani1405
-        case .madani1440: .madani1440
-        case .indoPak: .indopak15Lines
-        }
-    }
-}
-
-private extension QuranAnnotations.ReadingBookmarkSlot {
-    var sortIndex: Int {
-        switch self {
-        case .teal: return 0
-        case .orange: return 1
-        case .red: return 2
-        }
-    }
-
-    init(mobileSyncSlot: MobileSyncReadingBookmarkSlot) {
-        switch mobileSyncSlot {
-        case .teal: self = .teal
-        case .orange: self = .orange
-        case .red: self = .red
-        }
-    }
-
-    var mobileSyncSlot: MobileSyncReadingBookmarkSlot {
-        switch self {
-        case .teal:
-            .teal
-        case .orange:
-            .orange
-        case .red:
-            .red
-        }
-    }
 }

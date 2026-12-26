@@ -1,3 +1,4 @@
+import AnnotationsService
 import FeaturesSupport
 import Localization
 import QuranKit
@@ -49,6 +50,6 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
     /// The likely reading, unplaced, so its popover sets it here.
     private var button: ReaderReadingBookmarkButton {
         let page = Page(quran: .hafsMadani1405, pageNumber: 20)!
-        return ReaderReadingBookmarkButton(likelySlot: .teal, bookmarks: [], target: .pages(page, [page]))
+        return ReaderReadingBookmarkButton(ReadingBookmarks([], quran: .hafsMadani1405)[.teal], target: .pages(page, [page]))
     }
 }

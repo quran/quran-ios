@@ -50,7 +50,7 @@ final class AyahMenuViewModel {
         let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
-        let readingBookmarks: [ReadingBookmark]?
+        let readingBookmarks: ReadingBookmarks?
         let readingBookmarkActions: ReadingBookmarkActions
         let showToast: (Toast) -> Void
         let quranContentStatePreferences = QuranContentStatePreferences.shared
@@ -115,11 +115,14 @@ final class AyahMenuViewModel {
     /// Built on first read, when the menu is presented, so each presentation counts one view of the New badge.
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
 
-    /// The reading the row acts on, decided once so the row's title and its action agree.
-    private lazy var likelyReadingBookmarkSlot = deps.readingBookmarkActions.likelySlot(
-        among: deps.readingBookmarks ?? [],
-        at: selectedAyah.map(ReadingBookmarkTarget.ayah)
-    )
+    /// The bookmark the row acts on, decided once so the row's title and its action agree. Nil while they load, or for
+    /// several ayahs.
+    private lazy var suggestedReadingBookmark: ReadingBookmark? = {
+        guard let ayah = selectedAyah, let bookmarks = deps.readingBookmarks else {
+            return nil
+        }
+        return deps.readingBookmarkActions.suggested(in: bookmarks, at: .ayah(ayah))
+    }()
 
     var repeatSubtitle: String {
         if deps.verses.count == 1 {
@@ -189,16 +192,15 @@ final class AyahMenuViewModel {
             return
         }
         // Disabled until the bookmarks load, since a bookmark placed elsewhere would be replaced without an undo.
-        guard let bookmarks = deps.readingBookmarks else {
+        guard let bookmark = suggestedReadingBookmark else {
             return
         }
-        logger.info("AyahMenu: toggle reading bookmark \(likelyReadingBookmarkSlot). Verses: \(ayah.nonLocalizedDescription)")
+        logger.info("AyahMenu: toggle reading bookmark \(bookmark.slot). Verses: \(ayah.nonLocalizedDescription)")
         listener?.dismissAyahMenu()
         do {
             let change = try await deps.readingBookmarkActions.toggle(
-                likelyReadingBookmarkSlot,
+                bookmark,
                 at: .ayah(ayah),
-                bookmarks: bookmarks,
                 naming: .likely
             )
             deps.showToast(change.toast)
@@ -283,10 +285,9 @@ final class AyahMenuViewModel {
         guard let ayah = selectedAyah else {
             return .disabled(message: l("ayah.menu.reading-bookmark.single-ayah-only"))
         }
-        guard let bookmarks = deps.readingBookmarks else {
+        guard let bookmark = suggestedReadingBookmark else {
             return .loading
         }
-        let bookmark = bookmarks.readingBookmark(in: likelyReadingBookmarkSlot)
         return .available(.init(bookmark, target: .ayah(ayah), showsNewBadge: showsNewBadge))
     }
 
@@ -296,7 +297,7 @@ final class AyahMenuViewModel {
             return false
         }
         // Retire for good once a bookmark exists, so removing every bookmark later doesn't bring it back.
-        if readingBookmarks.contains(where: { $0.placement != .unplaced }) {
+        if !readingBookmarks.placed.isEmpty {
             ayahMenuPreferences.isReadingBookmarkNewBadgeRetired = true
         }
         guard selectedAyah != nil,

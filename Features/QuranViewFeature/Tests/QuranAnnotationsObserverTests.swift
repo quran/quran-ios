@@ -107,14 +107,14 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         let observer = makeObserver(overlayService: overlayService)
         defer { observer.stop() }
         let observed = expectation(description: "Publishes page bookmark")
-        let observation = observer.$readingBookmarks.first { $0.map(\.slot) == [.teal] }
+        let observation = observer.$readingBookmarks.first { $0?.placed.map(\.slot) == [.teal] }
             .sink { _ in observed.fulfill() }
         defer { observation.cancel() }
 
         observer.start()
         await fulfillment(of: [observed], timeout: 2)
 
-        XCTAssertEqual(observer.readingBookmarks.map(\.slot), [.teal])
+        XCTAssertEqual(observer.readingBookmarks?.placed.map(\.slot), [.teal])
         XCTAssertEqual(observer.latestReadingBookmark(at: [.page(page)])?.slot, .teal)
         XCTAssertTrue(overlayService.overlays.readingBookmarksByVerse.isEmpty)
         XCTAssertEqual(overlayService.overlays.pageReadingBookmarks(on: page), [.init(.teal)])
@@ -129,7 +129,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
         await waitForOverlays(overlayService) { $0.readingBookmarks.map(\.slot) == [.orange] }
 
-        XCTAssertEqual(observer.readingBookmarks.map(\.slot), [.orange])
+        XCTAssertEqual(observer.readingBookmarks?.placed.map(\.slot), [.orange])
         XCTAssertEqual(overlayService.overlays.readingBookmarksByVerse, [ayah(255): [.init(.orange)]])
     }
 
@@ -144,7 +144,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         try await readingBookmarkService.clearReadingBookmark(in: .teal)
         await waitForOverlays(overlayService) { $0.readingBookmarks.isEmpty }
 
-        XCTAssertTrue(observer.readingBookmarks.isEmpty)
+        XCTAssertEqual(observer.readingBookmarks?.placed, [])
         XCTAssertTrue(overlayService.overlays.readingBookmarksByVerse.isEmpty)
     }
 
@@ -269,7 +269,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         try await readingBookmarkService.clearReadingBookmark(in: .teal)
         await waitForOverlays(overlayService) { $0.readingBookmarks.isEmpty }
 
-        XCTAssertTrue(observer.readingBookmarks.isEmpty)
+        XCTAssertEqual(observer.readingBookmarks?.placed, [])
     }
 
     private let database = MobileSyncTestDatabase.shared

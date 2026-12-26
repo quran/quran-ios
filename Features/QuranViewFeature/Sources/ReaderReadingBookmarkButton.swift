@@ -10,19 +10,18 @@ import QuranAnnotations
 struct ReaderReadingBookmarkButton: Equatable {
     // MARK: Lifecycle
 
-    init(likelySlot: ReadingBookmarkSlot, bookmarks: [ReadingBookmark], target: ReadingBookmarkTarget) {
-        let likely = bookmarks.readingBookmark(in: likelySlot)
-        let action = ReadingBookmarkTargetAction(likely.placement, target: target)
-        slot = likelySlot
+    init(_ bookmark: ReadingBookmark, target: ReadingBookmarkTarget) {
+        let action = ReadingBookmarkTargetAction(bookmark.placement, target: target)
+        slot = bookmark.slot
         isEnabled = true
         isHere = action == .remove
         self.action = action
-        accessibilityValue = AyahMenuUI.ReadingBookmarkRow(likely, target: target).nameAndLocationAccessibilityText
+        accessibilityValue = AyahMenuUI.ReadingBookmarkRow(bookmark, target: target).nameAndLocationAccessibilityText
     }
 
     /// A disabled button while the bookmarks load, since its popover can't tell yet whether it moves a bookmark.
-    init(loadingAt target: ReadingBookmarkTarget, likelySlot: ReadingBookmarkSlot) {
-        slot = likelySlot
+    init(loading slot: ReadingBookmarkSlot) {
+        self.slot = slot
         isEnabled = false
         isHere = false
         action = nil

@@ -5,12 +5,11 @@
 import Combine
 import QuranAnnotations
 
-/// Picks the reading bookmark the reader offers first, so one tap moves it.
+/// Remembers the reading bookmark last used, which `ReadingBookmarks` needs to suggest the one a tap acts on.
+/// Memory only, like Android.
 ///
-/// A reading saved exactly where the reader acts comes first, so it can be removed in one tap: the chosen one if it's
-/// there, else the most recent there. Otherwise, in order: the reading chosen in this launch (opened from, or last
-/// set, moved, or removed in the reader), else the one placed or moved most recently, else teal. Opening the Quran from
-/// elsewhere ends the choice. Memory only, like Android.
+/// It's the one the Quran opened from, or the reader last set, moved or cleared. When the Quran opens from anywhere
+/// else, it's the first one suggested there, so reading past another bookmark doesn't switch to it.
 @MainActor
 public final class LikelyReadingBookmark: ObservableObject {
     // MARK: Lifecycle
@@ -20,34 +19,87 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     // MARK: Public
 
-    /// The reading the person is on in this launch, until they open the Quran from elsewhere.
-    @Published public private(set) var chosenSlot: ReadingBookmarkSlot?
+    @Published public private(set) var lastUsed: ReadingBookmarkSlot?
 
-    /// Records how the Quran opened: from `slot`'s reading bookmark, or from anywhere else when it's nil.
-    public func quranOpened(from slot: ReadingBookmarkSlot?) {
-        chosenSlot = slot
+    /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
+    public func quranOpened(at placement: PlacedReadingBookmark.Placement, from slot: ReadingBookmarkSlot?) {
+        openedAt = placement
+        bookmarks = nil
+        savedHere = [:]
+        lastUsed = slot
     }
 
-    /// A removed reading stays likely, so tapping again puts it back rather than moving another reading.
-    public func choose(_ slot: ReadingBookmarkSlot) {
-        chosenSlot = slot
+    /// Takes what the open reader observes, once loaded and after every change.
+    public func bookmarksChanged(to bookmarks: ReadingBookmarks) {
+        self.bookmarks = bookmarks
+        updateLastUsed(lastUsed)
     }
 
-    /// Puts back the reading chosen before a change that's undone, or none when nothing was.
-    public func restoreChoice(_ slot: ReadingBookmarkSlot?) {
-        chosenSlot = slot
+    /// For a bookmark picked in the reader without changing it.
+    public func use(_ slot: ReadingBookmarkSlot) {
+        updateLastUsed(slot)
     }
 
-    /// `here` holds the exact placements the reader acts on: a page bookmark doesn't count for an ayah on that page,
-    /// nor an ayah bookmark for its page. A reading saved here only shows first; it doesn't become the chosen one.
-    public func slot(among bookmarks: [PlacedReadingBookmark], here: [PlacedReadingBookmark.Placement] = []) -> ReadingBookmarkSlot {
-        let savedHere = bookmarks.filter { here.contains($0.placement) }
-        if let chosenSlot, savedHere.contains(where: { $0.slot == chosenSlot }) {
-            return chosenSlot
+    /// Records `bookmark` as the reader set, moved or cleared it. A cleared one stays the last used, so tapping again
+    /// puts it back rather than moving another one.
+    public func saved(_ bookmark: ReadingBookmark) {
+        savedHere[bookmark.slot] = bookmark
+        updateLastUsed(bookmark.slot)
+    }
+
+    /// Records `bookmark` as Undo saved it, and puts back the `lastUsed` from before the change.
+    public func undone(_ bookmark: ReadingBookmark, lastUsed: ReadingBookmarkSlot?) {
+        savedHere[bookmark.slot] = bookmark
+        updateLastUsed(lastUsed)
+    }
+
+    public func signedOut() {
+        bookmarks = nil
+        savedHere = [:]
+        lastUsed = nil
+    }
+
+    // MARK: Private
+
+    private var openedAt: PlacedReadingBookmark.Placement?
+    /// The latest observed, or nil until they load.
+    private var bookmarks: ReadingBookmarks?
+    /// The reader's own saves that `bookmarks` doesn't show yet, and its clears that left a slot unused.
+    private var savedHere: [ReadingBookmarkSlot: ReadingBookmark] = [:]
+
+    private func updateLastUsed(_ slot: ReadingBookmarkSlot?) {
+        var slot = slot
+        if let bookmarks {
+            savedHere = savedHere.filter { isPending($0.value, in: bookmarks) }
+            // Deleted, or cleared or deleted on another device.
+            if let used = slot, bookmarks.slotsToAdd.contains(used), savedHere[used] == nil {
+                slot = nil
+            }
+            slot = slot ?? firstSuggestion(in: bookmarks)
         }
-        if let mostRecentHere = PlacedReadingBookmark.sortedByDate(savedHere).first {
-            return mostRecentHere.slot
+        if slot != lastUsed {
+            lastUsed = slot
         }
-        return chosenSlot ?? PlacedReadingBookmark.sortedByDate(bookmarks).first?.slot ?? .teal
+    }
+
+    private func isPending(_ saved: ReadingBookmark, in bookmarks: ReadingBookmarks) -> Bool {
+        let isObserved = bookmarks[saved.slot].modifiedOn >= saved.modifiedOn
+        let isStillUnused = saved.placement == .unplaced && bookmarks.slotsToAdd.contains(saved.slot)
+        return !isObserved || isStillUnused
+    }
+
+    /// Asked with where the Quran opened, not the page reached since.
+    private func firstSuggestion(in bookmarks: ReadingBookmarks) -> ReadingBookmarkSlot? {
+        let suggested: ReadingBookmark
+        switch openedAt {
+        case .ayah(let ayah) where ayah.quran == bookmarks.quran:
+            suggested = bookmarks.suggested(ayah: ayah, lastUsed: nil)
+        case .page(let page) where page.quran == bookmarks.quran:
+            suggested = bookmarks.suggested(pages: [page], lastUsed: nil)
+        default:
+            // Nothing opened yet, or a reader still open in another mushaf.
+            return nil
+        }
+        return suggested.placement == .unplaced ? nil : suggested.slot
     }
 }

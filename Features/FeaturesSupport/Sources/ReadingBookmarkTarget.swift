@@ -91,13 +91,6 @@ public enum ReadingBookmarkTargetAction: Equatable {
     }
 }
 
-public extension [ReadingBookmark] {
-    /// `slot`'s bookmark, or an unplaced one without a name when `slot` is missing.
-    func readingBookmark(in slot: ReadingBookmarkSlot) -> ReadingBookmark {
-        first { $0.slot == slot } ?? ReadingBookmark(id: "", slot: slot, placement: .unplaced, modifiedOn: .distantPast)
-    }
-}
-
 /// How the toast after an action names the reading it changed.
 public enum ReadingBookmarkNaming {
     /// The likely reading, offered on its own: its name, or "Reading bookmark" when it has none.

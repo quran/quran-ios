@@ -86,7 +86,7 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
 
     private func observeBookmarks(count: Int) async {
         let observed = expectation(description: "Observes persisted reading bookmarks")
-        let observation = observer.$readingBookmarks.first { $0.count == count }
+        let observation = observer.$readingBookmarks.first { $0?.placed.count == count }
             .sink { _ in observed.fulfill() }
         defer { observation.cancel() }
         observer.start()

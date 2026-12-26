@@ -88,7 +88,7 @@ final class HeldItemEditorTests: XCTestCase {
 
         XCTAssertNil(sut.error)
         let bookmarks = try await database.quranDataService.readingBookmarksSequence(mushaf: .madani1405).first { _ in true }
-        XCTAssertEqual(bookmarks?.first { $0.slot == .teal }?.name, "Juz Amma")
+        XCTAssertEqual(bookmarks?.all.first { $0.slot == .teal }?.name, "Juz Amma")
     }
 
     // MARK: Rows
@@ -104,6 +104,15 @@ final class HeldItemEditorTests: XCTestCase {
         )
 
         XCTAssertEqual(rows.map(\.edit), [.readingBookmark(slot: .orange, name: "Ramadan"), nil])
+    }
+
+    func test_lookup_skipsReadingBookmarksThatWereNeverSaved() {
+        var lookup = HeldItemLookup()
+        let saved = MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: nil, lastUpdated: Date())
+
+        lookup.apply(.readingBookmarks(MobileSyncReadingBookmarks([saved], mushaf: .madani1405)))
+
+        XCTAssertEqual(lookup.readingBookmarksByID, ["rb": saved])
     }
 
     func test_rowEdit_opensTheNote_whenEditingCanFixIt() {

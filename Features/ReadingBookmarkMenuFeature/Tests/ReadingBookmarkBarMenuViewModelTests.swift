@@ -88,7 +88,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
     func test_button_readingOnThePagesOnScreen_isOfferedOverTheChosenReading() async throws {
         try await service.setReadingBookmark(at: .page(page(10)), slot: .teal)
         try await service.setReadingBookmark(at: .page(page(21)), slot: .orange)
-        likely.choose(.teal)
+        likely.use(.teal)
 
         let sut = await makeLoadedSUT(pages: [page(20), page(21)])
 

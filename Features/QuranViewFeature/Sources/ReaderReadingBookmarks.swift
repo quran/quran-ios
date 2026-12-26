@@ -7,6 +7,7 @@ import Combine
 import FeaturesSupport
 import NoorUI
 import QuranAnnotations
+import QuranContentFeature
 import QuranKit
 import ReadingBookmarkMenuFeature
 import UIKit
@@ -18,12 +19,10 @@ import VLogging
 final class ReaderReadingBookmarks {
     // MARK: Lifecycle
 
-    /// - Parameter openedSlot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else,
-    ///   which ends the reading it last opened from.
     init(
         actions: ReadingBookmarkActions,
         likely: LikelyReadingBookmark,
-        openedFrom openedSlot: ReadingBookmarkSlot?,
+        input: QuranInput,
         annotationsObserver: QuranAnnotationsObserver,
         menuBuilder: ReadingBookmarkMenuBuilder
     ) {
@@ -31,10 +30,13 @@ final class ReaderReadingBookmarks {
         self.likely = likely
         self.annotationsObserver = annotationsObserver
         self.menuBuilder = menuBuilder
-        likely.quranOpened(from: openedSlot)
-        // Fires once `readingBookmarkSlots` holds the new value.
+        likely.quranOpened(at: input.openedPlacement, from: input.openedReadingBookmark)
         annotationsObserver.$readingBookmarks
-            .sink { [weak self] _ in self?.dropObservedWrites() }
+            .compactMap { $0 }
+            .sink { [weak self] bookmarks in
+                self?.dropWrites(observedIn: bookmarks)
+                self?.likely.bookmarksChanged(to: bookmarks)
+            }
             .store(in: &cancellables)
     }
 
@@ -43,14 +45,14 @@ final class ReaderReadingBookmarks {
     /// Fires after the bookmarks or the likely reading change, which can change the button.
     var changes: AnyPublisher<Void, Never> {
         annotationsObserver.$readingBookmarks.map { _ in }
-            .merge(with: likely.$chosenSlot.map { _ in }, $pendingWrites.map { _ in })
+            .merge(with: likely.$lastUsed.map { _ in }, $pendingWrites.map { _ in })
             .eraseToAnyPublisher()
     }
 
-    /// Every slot, including this reader's changes the observer hasn't caught up with, or nil while they load.
-    var loadedBookmarks: [ReadingBookmark]? {
-        annotationsObserver.loadedReadingBookmarkSlots.map { observed in
-            observed.filter { pendingWrites[$0.slot] == nil } + pendingWrites.values
+    /// Includes this reader's changes the observer hasn't caught up with. Nil while they load.
+    var loadedBookmarks: ReadingBookmarks? {
+        annotationsObserver.readingBookmarks.map { observed in
+            pendingWrites.values.reduce(observed) { $0.replacing($1) }
         }
     }
 
@@ -61,13 +63,9 @@ final class ReaderReadingBookmarks {
         }
         let target = ReadingBookmarkTarget.pages(page, pages)
         guard let bookmarks = loadedBookmarks else {
-            return ReaderReadingBookmarkButton(loadingAt: target, likelySlot: actions.likelySlot(among: [], at: target))
+            return ReaderReadingBookmarkButton(loading: likely.lastUsed ?? .teal)
         }
-        return ReaderReadingBookmarkButton(
-            likelySlot: actions.likelySlot(among: bookmarks, at: target),
-            bookmarks: bookmarks,
-            target: target
-        )
+        return ReaderReadingBookmarkButton(actions.suggested(in: bookmarks, at: target), target: target)
     }
 
     var isChanging: Bool { isMutating }
@@ -81,18 +79,20 @@ final class ReaderReadingBookmarks {
         isMutating = true
         defer { isMutating = false }
 
-        let change = try await actions.toggle(bookmark.slot, at: target, bookmarks: [bookmark], naming: .likely)
+        let change = try await actions.toggle(bookmark, at: target, naming: .likely)
         // Until the observer catches up, so the ribbon shows the change at once.
         pendingWrites[change.bookmark.slot] = change.bookmark
         // The observer may have caught up while the change saved.
-        dropObservedWrites()
+        if let observed = annotationsObserver.readingBookmarks {
+            dropWrites(observedIn: observed)
+        }
         return change
     }
 
-    /// Makes the newest reading bookmark at `placement` the likely one, as when its ribbon or underline is tapped.
+    /// Makes the newest reading bookmark at `placement` the last used, as when its ribbon or underline is tapped.
     func focus(on placement: PlacedReadingBookmark.Placement) {
         if let bookmark = annotationsObserver.latestReadingBookmark(at: [placement]) {
-            likely.choose(bookmark.slot)
+            likely.use(bookmark.slot)
         }
     }
 
@@ -132,14 +132,10 @@ final class ReaderReadingBookmarks {
     /// This reader's latest change to each slot, kept until the observer shows it or anything newer.
     @Published private var pendingWrites: [ReadingBookmarkSlot: ReadingBookmark] = [:]
 
-    private func dropObservedWrites() {
-        let observed = annotationsObserver.readingBookmarkSlots
+    private func dropWrites(observedIn observed: ReadingBookmarks) {
         // Each write stamps its slot, so the observer has caught up once the slot is at least as new as the write.
         let pending = pendingWrites.filter { slot, write in
-            guard let current = observed.first(where: { $0.slot == slot }) else {
-                return true
-            }
-            return current.modifiedOn < write.modifiedOn
+            observed[slot].modifiedOn < write.modifiedOn
         }
         if pending.count != pendingWrites.count {
             pendingWrites = pending

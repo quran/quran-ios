@@ -151,7 +151,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
         _ = await sut.select(.red)
 
-        XCTAssertEqual(likely.slot(among: []), .red)
+        XCTAssertEqual(likely.lastUsed, .red)
     }
 
     func test_firstSave_explainsSavingOnce() async throws {
@@ -331,7 +331,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertTrue(saved)
         XCTAssertEqual(teal?.name, "Daily reading")
         XCTAssertEqual(teal?.placement, .unplaced)
-        XCTAssertNil(orange)
+        XCTAssertEqual(orange?.id, "", "Never saved")
         XCTAssertNil(sut.draftNames[.teal])
         XCTAssertEqual(sut.draftNames[.orange], "Review")
         XCTAssertTrue(sut.editMode.isEditing)
@@ -406,7 +406,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertTrue(saved)
         XCTAssertEqual(teal, submitted)
         XCTAssertEqual(orange?.name, "Review")
-        XCTAssertNil(red)
+        XCTAssertEqual(red?.id, "", "Never saved")
     }
 
     func test_saveNames_blankNameClearsCustomName() async throws {
@@ -516,7 +516,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let task = Task {
             do {
                 for try await bookmarks in service.readingBookmarksSequence(quran: .hafsMadani1405) {
-                    if bookmarks.first(where: { $0.slot == slot })?.placement == placement {
+                    if bookmarks[slot].placement == placement {
                         expectation.fulfill()
                         return
                     }

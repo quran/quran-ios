@@ -17,7 +17,7 @@ import UIx
 
 struct ContentLineView: View {
     @StateObject var viewModel: ContentLineViewModel
-    let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
+    let onAyahReadingBookmarkTap: (AyahNumber) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
 
     var body: some View {
@@ -72,7 +72,7 @@ private struct ContentLineViewBody: View {
     let chromeStyle: QuranPageChromeStyle
     let imageForLine: (Int) -> UIImage?
     let imageForSideline: (String) -> UIImage?
-    let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
+    let onAyahReadingBookmarkTap: (AyahNumber) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
     let onGlobalFrameChange: (CGRect) -> Void
 

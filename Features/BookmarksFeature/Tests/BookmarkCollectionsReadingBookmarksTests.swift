@@ -161,6 +161,21 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         XCTAssertNil(sut.error)
     }
 
+    func test_clear_ofOneAddedHereAndPlacedElsewhere_doesntSuggestItFirst() async throws {
+        let teal = try await service.setReadingBookmark(at: page(95), slot: .teal)
+        let added = try await service.addReadingBookmark(in: .red, name: "Khatmah", at: nil, quran: quran)
+        let likely = LikelyReadingBookmark()
+        likely.added(added)
+        let placed = try await service.setReadingBookmark(at: page(300), slot: .red)
+        let sut = await startedSUT(likelyReadingBookmark: likely)
+
+        _ = await sut.clearReadingBookmark(placed)
+
+        likely.quranOpened(at: page(100), from: nil)
+        try await likely.bookmarksChanged(to: storedBookmarks())
+        XCTAssertEqual(likely.lastUsed, teal.slot)
+    }
+
     // MARK: Renaming
 
     func test_rename_startsFromTheNameItHas() async throws {

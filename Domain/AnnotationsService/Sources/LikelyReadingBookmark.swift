@@ -29,7 +29,7 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     /// Take it before the change saves.
     public var undoPoint: UndoPoint {
-        UndoPoint(lastUsed: lastUsed, justAdded: justAdded?.bookmark.slot, session: session)
+        UndoPoint(lastUsed: lastUsed, justAdded: justAdded, session: session)
     }
 
     /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
@@ -39,7 +39,7 @@ public final class LikelyReadingBookmark: ObservableObject {
         if let slot {
             forgetJustAdded(slot)
         }
-        startSession(lastUsed: slot ?? justAdded?.bookmark.slot)
+        startSession(lastUsed: slot ?? justAdded)
     }
 
     /// The Quran opens at one page and shows a spread only once laid out, so a guess is made again from both pages.
@@ -57,10 +57,10 @@ public final class LikelyReadingBookmark: ObservableObject {
         let isFirstLoad = self.bookmarks == nil
         self.bookmarks = bookmarks
         var slot = lastUsed
-        if let added = justAdded, !added.isPending(in: bookmarks), !bookmarks[added.bookmark.slot].isNamedOnly {
+        if let added = justAdded, !applyPendingSaves(to: bookmarks)[added].isNamedOnly {
             justAdded = nil
             // Another device placed or deleted it before the Quran opened.
-            if isFirstLoad, slot == added.bookmark.slot {
+            if isFirstLoad, slot == added {
                 slot = nil
             }
         }
@@ -70,7 +70,15 @@ public final class LikelyReadingBookmark: ObservableObject {
     /// For a bookmark added without a place. The Quran suggests it from the next time it opens until it's placed or
     /// deleted, and a reader that's already open keeps its own.
     public func added(_ bookmark: ReadingBookmark) {
-        justAdded = save(of: bookmark)
+        recordSave(of: bookmark)
+        justAdded = bookmark.slot
+    }
+
+    /// For a bookmark that got a place outside the reader, so it's no longer one just added.
+    public func forgetJustAdded(_ slot: ReadingBookmarkSlot) {
+        if justAdded == slot {
+            justAdded = nil
+        }
     }
 
     /// For a bookmark picked in the reader without changing it.
@@ -98,8 +106,8 @@ public final class LikelyReadingBookmark: ObservableObject {
             return
         }
         record(bookmark)
-        if point.justAdded == bookmark.slot {
-            justAdded = save(of: bookmark)
+        if point.justAdded == bookmark.slot, bookmark.place == nil {
+            justAdded = bookmark.slot
         }
         updateLastUsed(point.lastUsed)
     }
@@ -123,14 +131,14 @@ public final class LikelyReadingBookmark: ObservableObject {
     }
 
     private var session = 0
-    private var justAdded: Save?
+    private var justAdded: ReadingBookmarkSlot?
     private var openedAt: ReadingBookmarkPlace?
     private var openedSpread: [Page]?
     /// Whether `lastUsed` is the first suggestion, not a bookmark the person used.
     private var isGuess = false
     /// Nil until they load.
     private var bookmarks: ReadingBookmarks?
-    /// The reader's own saves that `bookmarks` doesn't show yet.
+    /// The saves made here that `bookmarks` doesn't show yet.
     private var pendingSaves: [ReadingBookmarkSlot: Save] = [:]
     /// The slots the reader cleared that are still unused.
     private var clearedHere: Set<ReadingBookmarkSlot> = []
@@ -154,25 +162,23 @@ public final class LikelyReadingBookmark: ObservableObject {
         }
     }
 
-    private func forgetJustAdded(_ slot: ReadingBookmarkSlot) {
-        if justAdded?.bookmark.slot == slot {
-            justAdded = nil
-        }
-    }
-
     private func recordSave(of bookmark: ReadingBookmark) {
-        pendingSaves[bookmark.slot] = save(of: bookmark)
+        pendingSaves[bookmark.slot] = Save(
+            bookmark: bookmark,
+            replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn
+        )
     }
 
-    private func save(of bookmark: ReadingBookmark) -> Save {
-        Save(bookmark: bookmark, replacedModifiedOn: bookmarks?[bookmark.slot].modifiedOn)
+    /// Drops the saves `bookmarks` shows, and draws the rest over it.
+    private func applyPendingSaves(to bookmarks: ReadingBookmarks) -> ReadingBookmarks {
+        pendingSaves = pendingSaves.filter { $0.value.isPending(in: bookmarks) }
+        return pendingSaves.values.reduce(bookmarks) { $0.replacing($1.bookmark) }
     }
 
     private func updateLastUsed(_ slot: ReadingBookmarkSlot?) {
         var slot = slot
         if let bookmarks {
-            pendingSaves = pendingSaves.filter { $0.value.isPending(in: bookmarks) }
-            let current = pendingSaves.values.reduce(bookmarks) { $0.replacing($1.bookmark) }
+            let current = applyPendingSaves(to: bookmarks)
             clearedHere.formIntersection(current.slotsToAdd)
             // Deleted, or cleared or deleted on another device.
             if let used = slot, current.slotsToAdd.contains(used), !clearedHere.contains(used) {

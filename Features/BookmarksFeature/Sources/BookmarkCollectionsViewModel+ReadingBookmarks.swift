@@ -58,6 +58,8 @@ extension BookmarkCollectionsViewModel {
             self.error = error
             return nil
         }
+        // Another device can have placed the one just added here.
+        likelyReadingBookmark.forgetJustAdded(bookmark.slot)
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
         return ReadingBookmarkUndoToast.cleared(bookmark, name: bookmark.displayName) {
             Task { @MainActor in

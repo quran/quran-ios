@@ -109,6 +109,20 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(lastUsedOnOpening(with: [bookmark(.teal, page: 95, at: 1), placed]), .teal)
     }
 
+    func test_justAdded_placedFromAClockBehind_isLikeAnyOther() {
+        let teal = bookmark(.teal, page: 95, at: 1)
+        let added = bookmark(.red, nil, at: 10, name: "Memorization")
+        let placed = bookmark(.red, .page(page(300)), at: 5, name: "Memorization")
+
+        sut.added(added)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, placed]), .teal, "Placed before the Quran opened")
+
+        sut.added(added)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, added]), .red)
+        sut.bookmarksChanged(to: bookmarks([teal, placed]))
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, placed]), .teal, "Placed while it was open")
+    }
+
     func test_cleared_doesntComeFirstLikeOneJustAdded() {
         let cleared = bookmark(.red, nil, at: 2, name: "Memorization")
 

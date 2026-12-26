@@ -93,6 +93,7 @@ public struct ReadingBookmarkMenuBuilder {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: container.likelyReadingBookmark),
             target: target,
+            analytics: container.analytics,
             bookmarks: bookmarks,
             add: add,
             undoFailed: undoFailed

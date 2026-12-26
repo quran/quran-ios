@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
 import MobileCoreTestSupport
@@ -105,6 +106,7 @@ final class ReadingBookmarkMenuItemsTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .pages(page, [page]),
+            analytics: AnalyticsLibrarySpy(),
             add: { [weak self] in self?.addedTo.append(($0, $1)) },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )

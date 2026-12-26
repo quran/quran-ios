@@ -1,3 +1,4 @@
+import Analytics
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -30,6 +31,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
         target: Target,
+        analytics: AnalyticsLibrary,
         bookmarks: ReadingBookmarks? = nil,
         add: @escaping Add,
         undoFailed: @escaping @MainActor (Error) -> Void
@@ -37,6 +39,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         self.service = service
         self.actions = actions
         self.target = target
+        self.analytics = analytics
         addAction = add
         self.undoFailed = undoFailed
         storedBookmarks = bookmarks
@@ -162,6 +165,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
         do {
             let (deleted, toast) = try await actions.delete(bookmark, quran: target.quran, undoFailed: undoFailed)
+            analytics.readingBookmarkDeleted(from: .reader)
             draftNames.removeValue(forKey: slot)
             storedBookmarks = storedBookmarks?.replacing(deleted)
             return toast
@@ -201,6 +205,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
+    private let analytics: AnalyticsLibrary
     private let addAction: Add
     private let undoFailed: @MainActor (Error) -> Void
     private var cancellables: Set<AnyCancellable> = []

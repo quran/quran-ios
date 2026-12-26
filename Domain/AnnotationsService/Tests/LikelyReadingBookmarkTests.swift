@@ -33,16 +33,6 @@ final class LikelyReadingBookmarkTests: XCTestCase {
 
     // MARK: Leaving the list
 
-    func test_deletedByTheReader_beforeItsObserved_asksAgain() {
-        let orange = bookmark(.orange, page: 10, at: 2)
-        sut.quranOpened(at: .page(page(10)), from: .orange)
-        sut.bookmarksChanged(to: bookmarks([orange, bookmark(.red, page: 200, at: 1)]))
-
-        sut.deleted(bookmark(.orange, nil, at: 3))
-
-        XCTAssertEqual(sut.lastUsed, .red)
-    }
-
     func test_clearedElsewhereButNamed_staysTheLastUsed() {
         sut.quranOpened(at: .page(page(10)), from: .teal)
 

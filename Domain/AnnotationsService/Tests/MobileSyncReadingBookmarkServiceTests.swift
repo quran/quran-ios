@@ -273,7 +273,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
     func test_restoreDeletedReadingBookmark_bringsBackWhatWasThere() async throws {
         let place = ReadingBookmarkPlace.ayah(ayah(255))
-        // Renaming accepts a name too long to add, which waits to be shortened before it syncs.
+        // Too long to add, but renaming accepts it.
         let longName = String(repeating: "a", count: 256)
         for (name, place) in [("Review", place), ("Review", nil), (nil, place), (longName, place), (longName, nil)] {
             if let place {

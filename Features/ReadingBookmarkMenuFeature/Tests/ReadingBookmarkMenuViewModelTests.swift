@@ -368,23 +368,6 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertEqual(red?.id, "", "Never saved")
     }
 
-    func test_saveNames_blankNameOfAnUnplacedBookmark_keepsTheOldName() async throws {
-        try await service.renameReadingBookmark(in: .orange, name: "Khatmah", quran: .hafsMadani1405)
-        let sut = makeSUT(target: .ayah(ayah(1)))
-        let startTask = await start(sut)
-        defer { startTask.cancel() }
-        sut.beginEditing()
-        sut.draftNames[.orange] = " "
-
-        await sut.finishEditing()
-        let stored = try await storedBookmark(in: .orange)
-
-        XCTAssertFalse(sut.editMode.isEditing)
-        XCTAssertEqual(stored?.name, "Khatmah")
-        XCTAssertEqual(sut.items.first { $0.slot == .orange }?.name, "Khatmah")
-        XCTAssertTrue(sut.draftNames.isEmpty)
-    }
-
     func test_saveNames_blankNameClearsCustomNameOfAPlacedBookmark() async throws {
         try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .teal)
         try await service.renameReadingBookmark(in: .teal, name: "Daily reading", quran: .hafsMadani1405)

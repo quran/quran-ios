@@ -8,7 +8,6 @@ import QuranAnnotations
 import SwiftUI
 import UIx
 
-/// The small sheet that names a new reading bookmark, whose color is already chosen.
 @MainActor
 struct AddReadingBookmarkView: View {
     // MARK: Internal
@@ -36,7 +35,7 @@ struct AddReadingBookmarkView: View {
             )
         }
         .onPreferenceChange(ContentHeightKey.self) { height in
-            // Called on the main thread, outside a transaction that could be laying out the sheet.
+            // Async, since this can run while the sheet is laid out.
             DispatchQueue.main.async { contentHeightChanged(height) }
         }
         .task { await viewModel.start() }
@@ -61,7 +60,6 @@ private struct AddReadingBookmarkContent: View {
     let nextSlot: ReadingBookmarkSlot?
     let suggestedNames: [String]
     let isSelected: (String) -> Bool
-    /// Whether the new bookmark is placed too, not only created.
     let addsHere: Bool
     let canAdd: Bool
     let switchColor: () -> Void

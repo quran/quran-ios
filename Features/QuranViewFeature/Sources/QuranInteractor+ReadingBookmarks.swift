@@ -61,7 +61,6 @@ extension QuranInteractor {
         }
     }
 
-    /// Opens the sheet that adds a bookmark in place of the list, or shows the limit over it.
     var addReadingBookmark: @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void {
         { [weak self] bookmarks, target in
             self?.presentAddReadingBookmark(to: bookmarks, at: target)

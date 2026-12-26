@@ -12,10 +12,6 @@ import QuranAnnotations
 final class AddReadingBookmarkViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    /// - Parameter bookmarks: What the caller shows, with a color free in `slotsToAdd`.
-    /// - Parameter place: Where the new bookmark goes, or nil to leave it not set.
-    /// - Parameter added: Takes the new bookmark, with its saved toast when it has a place.
-    /// - Parameter limitReached: Called when no color is left.
     init(
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
@@ -41,7 +37,7 @@ final class AddReadingBookmarkViewModel: ObservableObject {
     @Published var error: Error?
     @Published private(set) var slot: ReadingBookmarkSlot
 
-    /// The color a tap on the ribbon switches to, or nil when no other is left.
+    /// Nil when no other color is free.
     var nextSlot: ReadingBookmarkSlot? {
         let slots = bookmarks.all.map(\.slot)
         guard let index = slots.firstIndex(of: slot) else {

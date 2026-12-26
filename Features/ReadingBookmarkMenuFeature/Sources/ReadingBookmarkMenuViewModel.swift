@@ -17,7 +17,6 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         var id: ReadingBookmarkSlot { slot }
     }
 
-    /// Adds a bookmark to the ones listed, at the target.
     typealias Add = @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void
     typealias Target = ReadingBookmarkTarget
 
@@ -55,8 +54,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     @Published var draftNames: [ReadingBookmarkSlot: String] = [:]
     @Published private(set) var editMode: EditMode = .inactive
 
-    /// The bookmarks in use, and the likely one, such as one just cleared, which the reader's ribbon still offers.
-    /// Also those with a name typed and not saved yet, which a sync could otherwise take from under the keyboard.
+    /// Also lists the likely one, even just cleared, and those being named, which a sync could take from under the keyboard.
     var items: [Item] {
         guard let storedBookmarks, let likelyBookmark else {
             return []

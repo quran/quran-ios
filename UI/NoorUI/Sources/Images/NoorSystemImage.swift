@@ -122,7 +122,6 @@ public enum NoorSystemImage: String {
     public static var syncRunFailed: NoorSystemImage { .closeCircle }
     public static var website: NoorSystemImage { .translation }
     public static var allReadingBookmarks: NoorSystemImage { .expand }
-    /// Beside a color that a tap switches to the next one.
     public static var switchColor: NoorSystemImage { .sortOrder }
 
     public var image: Image {

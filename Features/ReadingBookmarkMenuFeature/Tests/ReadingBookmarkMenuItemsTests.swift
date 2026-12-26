@@ -7,7 +7,6 @@ import QuranKit
 import XCTest
 @testable import ReadingBookmarkMenuFeature
 
-/// Which bookmarks the list shows, and what adding one starts from.
 @MainActor
 final class ReadingBookmarkMenuItemsTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
@@ -76,7 +75,6 @@ final class ReadingBookmarkMenuItemsTests: XCTestCase {
         XCTAssertFalse(sut.showsAdd)
     }
 
-    /// What the limit alert highlights or saves instead.
     func test_targetAyah_isTheAyahItselfOrThePagesFirst() {
         let ayah = quran.suras[1].verses[16]
 

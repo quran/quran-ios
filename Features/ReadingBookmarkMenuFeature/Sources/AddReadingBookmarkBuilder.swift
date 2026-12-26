@@ -19,12 +19,9 @@ public struct AddReadingBookmarkBuilder {
 
     // MARK: Public
 
-    /// The sheet that adds a reading bookmark. It closes itself before calling `added` or `limitReached`.
+    /// The sheet closes itself before calling `added`, or `limitReached` when a sync took the last free color.
     ///
-    /// - Parameter bookmarks: The bookmarks on screen. Show the limit alert instead when their `slotsToAdd` is empty.
-    /// - Parameter place: Where the new bookmark goes, or nil to only create it.
-    /// - Parameter added: Takes the new bookmark, with a toast to show when it has a place.
-    /// - Parameter limitReached: Called when a sync took the last free color while the sheet was open.
+    /// - Parameter bookmarks: Their `slotsToAdd` can't be empty.
     public func build(
         bookmarks: ReadingBookmarks,
         place: ReadingBookmarkPlace?,

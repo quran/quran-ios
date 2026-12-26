@@ -43,6 +43,14 @@ private struct BookmarkAyahsContent: View {
             }
 
             NoorBasicSection(title: l("bookmarks.collections.mine")) {
+                // First, also while searching, so it stays in reach however long the list gets.
+                NoorListItem(
+                    image: .init(.plusCircle, color: .accentColor),
+                    title: .text(l("bookmarks.collections.new")),
+                    titleColor: .accentColor,
+                    action: .sync { viewModel.presentAddCollection() }
+                )
+
                 let collections = viewModel.filteredCollections
                 ForEach(collections, id: \.id) { collection in
                     collectionRow(collection)
@@ -51,15 +59,9 @@ private struct BookmarkAyahsContent: View {
                 if collections.isEmpty, viewModel.isSearching {
                     noResults
                 }
-
-                NoorListItem(
-                    image: .init(.plusCircle, color: .accentColor),
-                    title: .text(l("bookmarks.collections.new")),
-                    titleColor: .accentColor,
-                    action: .sync { viewModel.presentAddCollection() }
-                )
             }
         }
+        .noorListIconColumn()
         .task { await viewModel.start() }
         .collectionNameAlert(
             l("bookmarks.collections.add"),

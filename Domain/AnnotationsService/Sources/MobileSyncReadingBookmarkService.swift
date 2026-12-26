@@ -76,12 +76,20 @@ public struct MobileSyncReadingBookmarkService {
         )
     }
 
+    /// Without a `name`, the bookmark goes by its color. One that also has no place keeps its old name, since it would
+    /// otherwise disappear with no Undo.
     @discardableResult
     public func renameReadingBookmark(
         in slot: ReadingBookmarkSlot,
         name: String?,
         quran: Quran
     ) async throws -> ReadingBookmark {
+        if name == nil {
+            let current = try await currentReadingBookmarks(quran: quran)[slot]
+            if current.place == nil {
+                return current
+            }
+        }
         let bookmark = try await quranDataService.renameReadingBookmark(
             slot: slot.mobileSyncSlot,
             name: name,
@@ -122,7 +130,32 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(bookmark, quran: quran)
     }
 
+    /// Brings back the name and the place `bookmark` had before `deleteReadingBookmark`.
+    ///
+    /// - Throws: `ReadingBookmarkInUseError` when its color got a name or a place since, such as on another device.
+    @discardableResult
+    public func restoreDeletedReadingBookmark(_ bookmark: ReadingBookmark, quran: Quran) async throws -> ReadingBookmark {
+        if let name = bookmark.name {
+            return try await addReadingBookmark(in: bookmark.slot, name: name, at: bookmark.place, quran: quran)
+        }
+        guard let place = bookmark.place else {
+            return bookmark
+        }
+        // MobileCore only adds a bookmark with a name, so this one can't check and save in one step.
+        guard try await currentReadingBookmarks(quran: quran).slotsToAdd.contains(bookmark.slot) else {
+            throw ReadingBookmarkInUseError(slot: bookmark.slot)
+        }
+        return try await ReadingBookmark(setReadingBookmark(at: place, slot: bookmark.slot))
+    }
+
     // MARK: Private
 
     private let quranDataService: MobileSyncDataService
+
+    private func currentReadingBookmarks(quran: Quran) async throws -> ReadingBookmarks {
+        for try await bookmarks in readingBookmarksSequence(quran: quran) {
+            return bookmarks
+        }
+        throw CancellationError()
+    }
 }

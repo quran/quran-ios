@@ -206,6 +206,16 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(stored?.place, .page(page))
     }
 
+    func test_renameReadingBookmark_nilKeepsTheNameOfAnUnplacedBookmark() async throws {
+        let named = try await service.renameReadingBookmark(in: .red, name: "Review", quran: .hafsMadani1405)
+
+        let renamed = try await service.renameReadingBookmark(in: .red, name: nil, quran: .hafsMadani1405)
+        let stored = try await storedBookmark(in: .red)
+
+        XCTAssertEqual(renamed, named)
+        XCTAssertEqual(stored, named)
+    }
+
     func test_namedBookmark_preservesNameWhenMovedAndCleared() async throws {
         try await service.renameReadingBookmark(in: .teal, name: "Daily reading", quran: .hafsMadani1405)
 
@@ -260,6 +270,44 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertNil(deleted.place)
         XCTAssertNil(deleted.name)
         XCTAssertEqual(stored.enabled.map(\.slot), [.teal], "An empty teal when none is in use")
+    }
+
+    func test_restoreDeletedReadingBookmark_bringsBackWhatWasThere() async throws {
+        let place = ReadingBookmarkPlace.ayah(ayah(255))
+        for (name, place) in [("Review", place), ("Review", nil), (nil, place)] {
+            if let place {
+                try await service.setReadingBookmark(at: place, slot: .red)
+            }
+            if let name {
+                try await service.renameReadingBookmark(in: .red, name: name, quran: .hafsMadani1405)
+            }
+            let bookmark = try await storedBookmarks()[.red]
+            try await service.deleteReadingBookmark(in: .red, quran: .hafsMadani1405)
+
+            let restored = try await service.restoreDeletedReadingBookmark(bookmark, quran: .hafsMadani1405)
+            let stored = try await storedBookmarks()[.red]
+
+            XCTAssertEqual(stored, restored)
+            XCTAssertEqual(stored.name, name)
+            XCTAssertEqual(stored.place, place)
+            try await service.deleteReadingBookmark(in: .red, quran: .hafsMadani1405)
+        }
+    }
+
+    func test_restoreDeletedReadingBookmark_leavesAColorTakenMeanwhile() async throws {
+        let theirs = try await service.addReadingBookmark(in: .red, name: "Theirs", at: nil, quran: .hafsMadani1405)
+
+        for name in ["Review", nil] {
+            let deleted = ReadingBookmark(id: "", slot: .red, place: .ayah(ayah(255)), modifiedOn: .distantPast, name: name)
+            do {
+                try await service.restoreDeletedReadingBookmark(deleted, quran: .hafsMadani1405)
+                XCTFail("Expected restoring \(name ?? "an unnamed bookmark") to fail")
+            } catch {
+                XCTAssertEqual(error as? ReadingBookmarkInUseError, ReadingBookmarkInUseError(slot: .red))
+            }
+            let stored = try await storedBookmarks()[.red]
+            XCTAssertEqual(stored, theirs)
+        }
     }
 
     // MARK: Private

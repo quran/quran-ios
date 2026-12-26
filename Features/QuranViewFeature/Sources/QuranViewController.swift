@@ -272,14 +272,19 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         quranView?.setAudioBarHidden(false)
     }
 
-    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint) {
+    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect) {
         ayahMenuViewController = viewController
+        viewController.loadViewIfNeeded()
+        // The reading bookmark list replaces the menu before it knows its own height.
+        if viewController.preferredContentSize.height > 0 {
+            ayahMenuHeight = viewController.preferredContentSize.height
+        }
         popoverPresenter.present(
             presenting: self,
             presented: viewController,
-            pointingTo: sourceView,
-            at: CGRect(x: point.x, y: point.y, width: 1, height: 1),
-            permittedArrowDirections: []
+            below: rect,
+            in: sourceView,
+            height: ayahMenuHeight
         )
     }
 
@@ -416,6 +421,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     private lazy var popoverPresenter = PhonePopoverPresenter(delegate: self)
     private let presentationsMonitor = PresentationsMonitor()
     private weak var ayahMenuViewController: UIViewController?
+    private var ayahMenuHeight: CGFloat = 0
     private weak var contentViewController: ContentViewController?
 
     // MARK: - Navigation bars

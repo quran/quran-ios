@@ -25,14 +25,14 @@ struct PagesView: View {
                 Group {
                     switch viewModel.quranMode {
                     case .arabic:
-                        viewModel.deps.imageDataSourceBuilder.build(at: page) {
-                            viewModel.onAyahNumberTapped($0, at: $1)
+                        viewModel.deps.imageDataSourceBuilder.build(at: page) { ayah, _ in
+                            viewModel.onAyahNumberTapped(ayah)
                         } onPageReadingBookmarkTap: {
                             viewModel.onPageReadingBookmarkTapped(page, at: $0)
                         }
                     case .translation:
-                        viewModel.deps.translationDataSourceBuilder.build(at: page) {
-                            viewModel.onAyahNumberTapped($0, at: $1)
+                        viewModel.deps.translationDataSourceBuilder.build(at: page) { ayah, _ in
+                            viewModel.onAyahNumberTapped(ayah)
                         }
                     }
                 }

@@ -25,6 +25,13 @@ final class AyahMenuViewModelTests: XCTestCase {
         XCTAssertEqual(listener.bookmarkedVerses, verses)
     }
 
+    func test_title_namesTheFirstAndLastSelectedAyahs() {
+        let ayahs = Array(Quran.hafsMadani1405.suras[1].verses[16 ... 18])
+        let expected: MultipartText = "\(ayahRange: ayahs[0] ... ayahs[2])"
+
+        XCTAssertEqual(makeSUT(verses: ayahs).title.accessibilityText, expected.accessibilityText)
+    }
+
     func test_isInCollection_isFalseWhenNoSelectedAyahBelongsToACollection() {
         let sut = makeSUT(highlightVerses: [verses[0]: .green, verses[1]: .green])
 
@@ -164,7 +171,7 @@ final class AyahMenuViewModelTests: XCTestCase {
     ) -> AyahMenuViewModel {
         AyahMenuViewModel(deps: .init(
             sourceView: UIView(),
-            pointInView: .zero,
+            sourceRect: .zero,
             verses: verses ?? self.verses,
             textRetriever: textRetriever ?? unavailableTextRetriever,
             notes: notes,

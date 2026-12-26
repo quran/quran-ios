@@ -27,7 +27,8 @@ import VLogging
 public protocol ContentListener: AnyObject {
     func userWillBeginDragScroll()
     func contentViewDidChangeVisiblePage()
-    func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber])
+    /// `rect` is the visible area of the verses in `sourceView`.
+    func presentAyahMenu(in sourceView: UIView, at rect: CGRect, verses: [AyahNumber])
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect)
     /// An ayah's number or reading bookmark underline was tapped; its reading becomes the one the reader offers first.
     func focusReadingBookmark(at ayah: AyahNumber)
@@ -55,9 +56,6 @@ public final class ContentViewModel: ObservableObject {
     }
 
     private struct LongPressData {
-        let sourceView: UIView
-        let startPosition: CGPoint
-        var endPosition: CGPoint
         var startVerse: AyahNumber
         var endVerse: AyahNumber
         /// Whether the press selected the verses, rather than the menu afterwards.
@@ -194,18 +192,12 @@ public final class ContentViewModel: ObservableObject {
         return isEnabled ? .doublePage : .singlePage
     }
 
-    func onViewLongPressStarted(at point: CGPoint, sourceView: UIView, verse: AyahNumber) {
+    func onViewLongPressStarted(at verse: AyahNumber) {
         navigationHighlighter.hide()
-        longPressData = LongPressData(
-            sourceView: sourceView,
-            startPosition: point,
-            endPosition: point,
-            startVerse: verse,
-            endVerse: verse
-        )
+        longPressData = LongPressData(startVerse: verse, endVerse: verse)
     }
 
-    func onViewLongPressChanged(to point: CGPoint, verse: AyahNumber) {
+    func onViewLongPressChanged(to verse: AyahNumber) {
         guard var longPressData else {
             return
         }
@@ -214,12 +206,12 @@ public final class ContentViewModel: ObservableObject {
     }
 
     func onViewLongPressEnded() {
-        guard let longPressData, let selectedVerses else {
+        guard let menuSourceView, let selectedVerses else {
             return
         }
         listener?.presentAyahMenu(
-            in: longPressData.sourceView,
-            at: longPressData.startPosition,
+            in: menuSourceView,
+            at: visibleArea(of: selectedVerses, in: menuSourceView),
             verses: selectedVerses
         )
     }
@@ -253,13 +245,14 @@ public final class ContentViewModel: ObservableObject {
         listener?.contentViewDidChangeVisiblePage()
     }
 
-    func onAyahNumberTapped(_ ayah: AyahNumber, at globalPoint: CGPoint) {
-        guard let sourceView = menuSourceView else {
-            return
-        }
-        let point = sourceView.convert(globalPoint, from: nil)
+    func onAyahNumberTapped(_ ayah: AyahNumber) {
         listener?.focusReadingBookmark(at: ayah)
-        onViewLongPressStarted(at: point, sourceView: sourceView, verse: ayah)
+        presentAyahMenu(for: ayah)
+    }
+
+    /// Selects `ayah` and opens its menu, as a long press on it does.
+    func presentAyahMenu(for ayah: AyahNumber) {
+        onViewLongPressStarted(at: ayah)
         onViewLongPressEnded()
     }
 
@@ -303,6 +296,18 @@ public final class ContentViewModel: ObservableObject {
             swap(&start, &end)
         }
         return start.array(to: end)
+    }
+
+    /// The verses' area inside `view`. On two pages, it's the part on the second one, where the verses end.
+    private func visibleArea(of verses: [AyahNumber], in view: UIView) -> CGRect {
+        let areas = geometryActions
+            .map { $0.frame(verses) }
+            .filter { !$0.isNull }
+            // The pages beside the visible ones are loaded too, outside the view's bounds.
+            .map { view.convert($0, from: nil).intersection(view.bounds) }
+            .filter { !$0.isEmpty }
+        // Pages run right to left, so the second page is the leftmost.
+        return areas.min { $0.minX < $1.minX } ?? CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
     }
 
     private func showPages(anchoredAt page: Page) {

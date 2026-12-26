@@ -55,6 +55,7 @@ public enum AyahMenuUI {
         // MARK: Lifecycle
 
         public init(
+            title: MultipartText,
             state: NoteState,
             notesTitle: String,
             isInCollection: Bool,
@@ -66,6 +67,7 @@ public enum AyahMenuUI {
             isTranslationView: Bool,
             readingBookmarkState: ReadingBookmarkState
         ) {
+            self.title = title
             self.state = state
             self.notesTitle = notesTitle
             self.isInCollection = isInCollection
@@ -80,6 +82,8 @@ public enum AyahMenuUI {
 
         // MARK: Internal
 
+        /// The selected ayahs, like "Al-Baqarah 2:17–18".
+        let title: MultipartText
         let state: NoteState
         let actions: Actions
         let notesTitle: String

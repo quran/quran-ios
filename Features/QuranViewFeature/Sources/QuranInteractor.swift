@@ -55,7 +55,8 @@ protocol QuranPresentable: UIViewController {
     )
 
     func presentMoreMenu(_ viewController: UIViewController)
-    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint)
+    /// Below `rect`, above it when there's no room below, or else over part of it.
+    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentReadingBookmarkPopover(
         _ popover: ReadingBookmarkBarMenuViewController,
         at pages: [Page],
@@ -271,12 +272,12 @@ final class QuranInteractor: WordPointerListener, ContentListener,
     func showReadingBookmarkMenu(
         for ayah: AyahNumber,
         in sourceView: UIView,
-        at point: CGPoint
+        at rect: CGRect
     ) {
         let viewController = readingBookmarks.list(at: ayah)
         contentViewModel?.removeAyahMenuHighlight()
         presenter?.dismissPresentedViewController { [weak self] in
-            self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: point)
+            self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: rect)
         }
     }
 
@@ -298,7 +299,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         }
     }
 
-    func presentAyahMenu(in sourceView: UIView, at point: CGPoint, verses: [AyahNumber]) {
+    func presentAyahMenu(in sourceView: UIView, at rect: CGRect, verses: [AyahNumber]) {
         logger.info("Quran: present ayah menu, verses: \(verses.map(\.nonLocalizedDescription).joined(separator: ", "))")
         let colorHighlights = deps.overlayService.overlays.colorHighlights
         let bookmarkedVerses = Set(deps.annotationsObserver.collections.flatMap { collection in
@@ -306,7 +307,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         })
         let input = AyahMenuInput(
             sourceView: sourceView,
-            pointInView: point,
+            sourceRect: rect,
             verses: verses,
             notes: notesInteractingVerses(verses),
             highlightVerses: colorHighlights,
@@ -314,7 +315,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
             readingBookmarks: readingBookmarks.loadedBookmarks
         )
         let ayahMenuViewController = deps.ayahMenuBuilder.build(withListener: self, input: input)
-        presenter?.presentAyahMenu(ayahMenuViewController, in: sourceView, at: point)
+        presenter?.presentAyahMenu(ayahMenuViewController, in: sourceView, at: rect)
     }
 
     func dismissAyahMenu() {

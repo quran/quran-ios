@@ -457,6 +457,36 @@
 "bookmarks.reading.toast.moved-from" = "原位置：%@";
 /* Error when bringing back a deleted reading bookmark, whose color another reading bookmark took meanwhile, such as on another device. */
 "bookmarks.reading.in-use" = "另一个阅读书签已使用此颜色。";
+/* Row below the reading bookmarks in use that opens a sheet to add another one. */
+"bookmarks.reading.new" = "新建阅读书签…";
+/* Title of the sheet that adds a reading bookmark. The same words as "bookmarks.reading.new", without the dots. */
+"bookmarks.reading.new.title" = "新建阅读书签";
+/* Placeholder of the field for the new reading bookmark's name. */
+"bookmarks.reading.new.name" = "名称";
+/* Button that creates the new reading bookmark and places it at the current ayah or page. Not the same as "bookmarks.reading.set-here", which places one that already exists. */
+"bookmarks.reading.new.add-here" = "添加到这里";
+/* Button that creates the new reading bookmark without placing it anywhere yet. */
+"bookmarks.reading.new.add" = "添加";
+/* VoiceOver label for the new reading bookmark's color. VoiceOver then reads the color, such as "Red". */
+"bookmarks.reading.new.color" = "颜色";
+/* VoiceOver hint for the button that changes the new reading bookmark's color. %@ is the color a tap changes it to, such as "Orange". */
+"bookmarks.reading.new.color.hint" = "更改为%@。";
+/* Suggested name for a reading bookmark that keeps the place in the new ayahs someone is memorizing. */
+"bookmarks.reading.suggested-name.memorization" = "背诵";
+/* Suggested name for a reading bookmark that keeps the place in a khatmah: reading the whole Quran, from start to end. */
+"bookmarks.reading.suggested-name.khatmah" = "通读";
+/* Suggested name for a reading bookmark that keeps the place when going back over what someone has memorized. */
+"bookmarks.reading.suggested-name.review" = "复习";
+/* Suggested name for a reading bookmark that keeps the place when following along with a reciter. */
+"bookmarks.reading.suggested-name.listening" = "聆听";
+/* Suggested name for a reading bookmark that keeps the place when studying a tafsir, the Quran's explanation. */
+"bookmarks.reading.suggested-name.tafsir" = "经注";
+/* Title of the alert when someone who has three reading bookmarks tries to add another. */
+"bookmarks.reading.limit.title" = "最多三个阅读书签";
+/* Message of the alert when someone has three reading bookmarks. It names what they can use as often as they like: "bookmarks.highlights" and "bookmarks.collections". */
+"bookmarks.reading.limit.message" = "高亮和收藏集没有数量限制。";
+/* Button in the alert when someone has three reading bookmarks. It opens the ayah's menu, where they can highlight it. */
+"bookmarks.reading.limit.highlight" = "高亮经文…";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "已展开";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

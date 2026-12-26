@@ -457,6 +457,36 @@
 "bookmarks.reading.toast.moved-from" = "Önceki konumu: %@";
 /* Error when bringing back a deleted reading bookmark, whose color another reading bookmark took meanwhile, such as on another device. */
 "bookmarks.reading.in-use" = "Bu rengi başka bir okuma yer imi zaten kullanıyor.";
+/* Row below the reading bookmarks in use that opens a sheet to add another one. */
+"bookmarks.reading.new" = "Yeni okuma yer imi...";
+/* Title of the sheet that adds a reading bookmark. The same words as "bookmarks.reading.new", without the dots. */
+"bookmarks.reading.new.title" = "Yeni okuma yer imi";
+/* Placeholder of the field for the new reading bookmark's name. */
+"bookmarks.reading.new.name" = "Ad";
+/* Button that creates the new reading bookmark and places it at the current ayah or page. Not the same as "bookmarks.reading.set-here", which places one that already exists. */
+"bookmarks.reading.new.add-here" = "Buraya ekle";
+/* Button that creates the new reading bookmark without placing it anywhere yet. */
+"bookmarks.reading.new.add" = "Ekle";
+/* VoiceOver label for the new reading bookmark's color. VoiceOver then reads the color, such as "Red". */
+"bookmarks.reading.new.color" = "Renk";
+/* VoiceOver hint for the button that changes the new reading bookmark's color. %@ is the color a tap changes it to, such as "Orange". */
+"bookmarks.reading.new.color.hint" = "Rengi değiştirir: %@.";
+/* Suggested name for a reading bookmark that keeps the place in the new ayahs someone is memorizing. */
+"bookmarks.reading.suggested-name.memorization" = "Ezber";
+/* Suggested name for a reading bookmark that keeps the place in a khatmah: reading the whole Quran, from start to end. */
+"bookmarks.reading.suggested-name.khatmah" = "Hatim";
+/* Suggested name for a reading bookmark that keeps the place when going back over what someone has memorized. */
+"bookmarks.reading.suggested-name.review" = "Tekrar";
+/* Suggested name for a reading bookmark that keeps the place when following along with a reciter. */
+"bookmarks.reading.suggested-name.listening" = "Dinleme";
+/* Suggested name for a reading bookmark that keeps the place when studying a tafsir, the Quran's explanation. */
+"bookmarks.reading.suggested-name.tafsir" = "Tefsir";
+/* Title of the alert when someone who has three reading bookmarks tries to add another. */
+"bookmarks.reading.limit.title" = "En fazla üç okuma yer imi";
+/* Message of the alert when someone has three reading bookmarks. It names what they can use as often as they like: "bookmarks.highlights" and "bookmarks.collections". */
+"bookmarks.reading.limit.message" = "Vurgularda ve koleksiyonlarda sınır yoktur.";
+/* Button in the alert when someone has three reading bookmarks. It opens the ayah's menu, where they can highlight it. */
+"bookmarks.reading.limit.highlight" = "Ayeti vurgula...";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Genişletildi";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

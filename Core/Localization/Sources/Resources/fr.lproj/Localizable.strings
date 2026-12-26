@@ -4,7 +4,6 @@
 "button.more" = "Plus";
 "button.cancel" = "Annuler";
 "button.ok" = "Ok";
-"button.remove" = "Supprimer";
 "button.retry" = "Réessayer";
 "button.undo" = "Annuler";
 /* VoiceOver label or value while something loads. */

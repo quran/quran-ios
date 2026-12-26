@@ -4,7 +4,6 @@
 "button.more" = "Тағы";
 "button.cancel" = "Болдырмау";
 "button.ok" = "OK";
-"button.remove" = "Жою";
 "button.retry" = "Қайталау";
 "button.undo" = "Болдырмау";
 /* VoiceOver label or value while something loads. */

@@ -4,7 +4,6 @@
 "button.more" = "بیشتر";
 "button.cancel" = "لغو";
 "button.ok" = "تأیید";
-"button.remove" = "حذف";
 "button.retry" = "تلاش دوباره";
 "button.undo" = "واگرد";
 /* VoiceOver label or value while something loads. */

@@ -4,7 +4,6 @@
 "button.more" = "更多";
 "button.cancel" = "取消";
 "button.ok" = "确认";
-"button.remove" = "移除";
 "button.retry" = "重试";
 "button.undo" = "撤销";
 /* VoiceOver label or value while something loads. */

@@ -4,7 +4,6 @@
 "button.more" = "Ko‘proq";
 "button.cancel" = "Bekor qilish";
 "button.ok" = "OK";
-"button.remove" = "Oʻchirish";
 "button.retry" = "Qayta harakat qilish";
 "button.undo" = "Bekor qilish";
 /* VoiceOver label or value while something loads. */

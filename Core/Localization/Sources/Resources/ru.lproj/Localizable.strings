@@ -4,7 +4,6 @@
 "button.more" = "Ещё";
 "button.cancel" = "Отмена";
 "button.ok" = "OK";
-"button.remove" = "Удалить";
 "button.retry" = "Повторить";
 "button.undo" = "Отмена";
 /* VoiceOver label or value while something loads. */

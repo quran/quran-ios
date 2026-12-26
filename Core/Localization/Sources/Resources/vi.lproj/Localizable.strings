@@ -4,7 +4,6 @@
 "button.more" = "Thêm";
 "button.cancel" = "Hủy";
 "button.ok" = "OK";
-"button.remove" = "Xóa";
 "button.retry" = "Thử lại";
 "button.undo" = "Hoàn tác";
 /* VoiceOver label or value while something loads. */

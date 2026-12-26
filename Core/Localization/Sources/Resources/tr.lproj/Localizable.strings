@@ -4,7 +4,6 @@
 "button.more" = "Daha fazla";
 "button.cancel" = "İptal";
 "button.ok" = "Tamam";
-"button.remove" = "Kaldır";
 "button.retry" = "Tekrar dene";
 "button.undo" = "Geri alma";
 /* VoiceOver label or value while something loads. */

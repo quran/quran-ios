@@ -4,7 +4,6 @@
 "button.more" = "Meer";
 "button.cancel" = "Annuleer";
 "button.ok" = "OK";
-"button.remove" = "Verwijder";
 "button.retry" = "Opnieuw Proberen";
 "button.undo" = "Ongedaan maken";
 /* VoiceOver label or value while something loads. */

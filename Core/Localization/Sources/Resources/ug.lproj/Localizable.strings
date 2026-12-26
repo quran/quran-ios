@@ -4,7 +4,6 @@
 "button.more" = "تېخىمۇ كۆپ";
 "button.cancel" = "ۋاز كەچ";
 "button.ok" = "جەزملە";
-"button.remove" = "چىقىرىۋەت";
 "button.retry" = "قايتا سىنا";
 "button.undo" = "يېنىۋال";
 /* VoiceOver label or value while something loads. */

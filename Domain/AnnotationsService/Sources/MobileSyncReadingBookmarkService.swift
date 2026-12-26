@@ -75,8 +75,7 @@ public struct MobileSyncReadingBookmarkService {
         )
     }
 
-    /// Without a `name`, the bookmark goes by its color. One that also has no place keeps its old name, since it would
-    /// otherwise disappear with no Undo.
+    /// A nil `name` leaves a bookmark with no place as it is, since it would otherwise disappear with no Undo.
     @discardableResult
     public func renameReadingBookmark(
         in slot: ReadingBookmarkSlot,
@@ -126,8 +125,6 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(bookmark, quran: quran)
     }
 
-    /// Brings back the name and the place `bookmark` had before `deleteReadingBookmark`.
-    ///
     /// - Throws: `ReadingBookmarkInUseError` when its color got a name or a place since, such as on another device.
     @discardableResult
     public func restoreDeletedReadingBookmark(_ bookmark: ReadingBookmark, quran: Quran) async throws -> ReadingBookmark {
@@ -135,10 +132,10 @@ public struct MobileSyncReadingBookmarkService {
             do {
                 return try await addReadingBookmark(in: bookmark.slot, name: name, at: bookmark.place, quran: quran)
             } catch is TextLengthLimitError {
-                // Renaming accepts a name that adding refuses, so what's below brings it back.
+                // Renaming, below, accepts longer names.
             }
         }
-        // MobileCore only adds a bookmark with a name it accepts, so the others can't check and save in one step.
+        // Only adding checks and saves in one step, and it needs a name it accepts.
         guard try await currentReadingBookmarks(quran: quran).slotsToAdd.contains(bookmark.slot) else {
             throw ReadingBookmarkInUseError(slot: bookmark.slot)
         }

@@ -10,8 +10,7 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Sets, moves, clears, and deletes reading bookmarks from the reader. The reading set, moved, or cleared becomes the
-/// likely one.
+/// Sets, moves, clears, and deletes reading bookmarks from the reader. All but deleting make the reading the likely one.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -74,18 +73,14 @@ public struct ReadingBookmarkActions {
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
-    /// Empties the name and the place of `bookmark`. Undo brings back both as the caller last saw them, and puts back
-    /// the last used bookmark.
-    ///
-    /// - Parameter undoFailed: Tells the user why Undo changed nothing, such as `ReadingBookmarkInUseError`. The toast
-    ///   can outlive the screen that deleted the bookmark.
+    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
     public func delete(
         _ bookmark: ReadingBookmark,
         quran: Quran,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
         let undoPoint = likely.undoPoint
-        // `likely` isn't told: it drops a deleted bookmark once it observes it, and would keep offering a saved one.
+        // `likely` isn't told: it would keep offering a saved bookmark, and drops a deleted one once it observes it.
         let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {

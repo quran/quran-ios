@@ -18,7 +18,6 @@ public struct ReadingBookmarkMenuBuilder {
 
     // MARK: Public
 
-    /// - Parameter undoFailed: Shows why undoing a delete changed nothing. Its toast can outlive the list.
     public func build(page: Page, pages: [Page], undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
         build(target: .pages(page, pages), undoFailed: undoFailed)
     }

@@ -17,7 +17,7 @@ extension AnalyticsLibrary {
         let value = switch action {
         case .setHere: "SetHere"
         case .moveHere: "MoveHere"
-        // The value from when the button said Remove, so its reports continue.
+        // Kept from when the button said Remove, so its reports continue.
         case .clear: "Remove"
         }
         logger.info("Analytics=ReaderBarReadingBookmark. Action: \(value)")

@@ -124,7 +124,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         }
     }
 
-    /// Empties `slot`'s name and place, along with a name typed for it and not saved yet.
+    /// Also drops a name typed for `slot` and not saved yet.
     func delete(_ slot: ReadingBookmarkSlot) async -> Toast? {
         guard let bookmark = storedBookmarks?[slot], !isMutating else {
             return nil

@@ -70,6 +70,43 @@ extension PopoverPresenter {
         }
         stopWatching = PopoverTapOutsideWhileOpening.watch(presented, presentedBy: presenting)
     }
+
+    /// Opens `presented` below `sourceRect`, above it when there's only room above, or else over part of it.
+    ///
+    /// - Parameter height: The height `presented` will ask for.
+    public func present(
+        presenting: UIViewController,
+        presented: UIViewController,
+        below sourceRect: CGRect,
+        in sourceView: UIView,
+        height: CGFloat
+    ) {
+        presented.modalPresentationStyle = .popover
+        presented.popoverPresentationController?.canOverlapSourceViewRect = true
+        present(
+            presenting: presenting,
+            presented: presented,
+            pointingTo: sourceView,
+            at: sourceRect,
+            permittedArrowDirections: sourceView.popoverArrowDirections(below: sourceRect, height: height)
+        )
+    }
+}
+
+/// UIKit's arrow is 13 points tall and has no public height.
+private let popoverArrowHeight: CGFloat = 13
+
+extension UIView {
+    /// Only below (an arrow pointing up) when a popover this tall fits there. Offered both directions, UIKit can pick
+    /// above even with room below; it handles the other cases, covering part of `rect` when neither side has room.
+    func popoverArrowDirections(below rect: CGRect, height: CGFloat) -> UIPopoverArrowDirection {
+        guard let window else {
+            return [.up, .down]
+        }
+        let bottom = window.bounds.inset(by: window.safeAreaInsets).maxY
+        let hasRoomBelow = convert(rect, to: window).maxY + popoverArrowHeight + height <= bottom
+        return hasRoomBelow ? .up : [.up, .down]
+    }
 }
 
 extension UIViewController {

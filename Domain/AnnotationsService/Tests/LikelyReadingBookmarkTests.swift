@@ -119,7 +119,7 @@ final class LikelyReadingBookmarkTests: XCTestCase {
     private func place(_ slot: ReadingBookmarkSlot, at page: Page) async throws {
         // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
         try await Task.sleep(nanoseconds: 10_000_000)
-        try await service.addReadingBookmark(at: .page(page), slot: slot)
+        try await service.setReadingBookmark(at: .page(page), slot: slot)
     }
 
     private func placedBookmarks() async throws -> [PlacedReadingBookmark] {

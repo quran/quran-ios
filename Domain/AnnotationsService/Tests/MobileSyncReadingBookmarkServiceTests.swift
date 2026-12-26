@@ -21,11 +21,11 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         try await super.tearDown()
     }
 
-    func test_addReadingBookmark_persistsAyahLocation() async throws {
+    func test_setReadingBookmark_persistsAyahLocation() async throws {
         let ayah = ayah(255)
         let placement = PlacedReadingBookmark.Placement.ayah(ayah)
 
-        let created: PlacedReadingBookmark = try await service.addReadingBookmark(at: placement, slot: .teal)
+        let created: PlacedReadingBookmark = try await service.setReadingBookmark(at: placement, slot: .teal)
         let stored = try await storedBookmark()
 
         XCTAssertEqual(created.placement, .ayah(ayah))
@@ -34,19 +34,19 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(stored, ReadingBookmark(created))
     }
 
-    func test_addReadingBookmark_replacesExistingBookmark() async throws {
+    func test_setReadingBookmark_replacesExistingBookmark() async throws {
         let original = ayah(254)
         let destination = ayah(255)
-        try await service.addReadingBookmark(at: .ayah(original), slot: .orange)
+        try await service.setReadingBookmark(at: .ayah(original), slot: .orange)
 
-        try await service.addReadingBookmark(at: .ayah(destination), slot: .orange)
+        try await service.setReadingBookmark(at: .ayah(destination), slot: .orange)
         let stored = try await storedBookmark(in: .orange)
 
         XCTAssertEqual(stored?.placement, .ayah(destination))
     }
 
     func test_clearReadingBookmark_clearsLocationButPreservesPin() async throws {
-        let placed = try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .red)
+        let placed = try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .red)
 
         let cleared = try await service.clearReadingBookmark(in: .red)
         let stored = try await storedBookmark(in: .red)
@@ -58,7 +58,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_readingBookmarksSequence_mapsMadani1405PageIntoEachReadersQuran() async throws {
-        try await service.addReadingBookmark(at: .page(page(585, of: .hafsMadani1405)), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page(585, of: .hafsMadani1405)), slot: .teal)
 
         let madani1440 = try await storedBookmark(quran: .hafsMadani1440)
         let indoPak = try await storedBookmark(quran: .hafsIndoPak)
@@ -72,8 +72,8 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         let madaniPage = page(536, of: .hafsMadani1440)
 
-        let created = try await service.addReadingBookmark(at: .page(indoPakPage), slot: .teal)
-        try await service.addReadingBookmark(at: .page(madaniPage), slot: .orange)
+        let created = try await service.setReadingBookmark(at: .page(indoPakPage), slot: .teal)
+        try await service.setReadingBookmark(at: .page(madaniPage), slot: .orange)
         let madani1440 = try await storedBookmarks(quran: .hafsMadani1440)
         let indoPak = try await storedBookmarks(quran: .hafsIndoPak)
 
@@ -102,19 +102,19 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         XCTAssertEqual(bookmark?.placement, .unplaced)
     }
 
-    func test_addReadingBookmark_persistsPageLocation() async throws {
+    func test_setReadingBookmark_persistsPageLocation() async throws {
         let storedPage = Quran.hafsMadani1405.pages[254]
 
-        let created = try await service.addReadingBookmark(at: .page(storedPage), slot: .teal)
+        let created = try await service.setReadingBookmark(at: .page(storedPage), slot: .teal)
         let stored = try await storedBookmark()
 
         XCTAssertEqual(created.placement, .page(storedPage))
         XCTAssertEqual(stored?.placement, .page(storedPage))
     }
 
-    func test_addReadingBookmarks_preservesEachSlot() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
+    func test_setReadingBookmarks_preservesEachSlot() async throws {
+        try await service.setReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
 
         let bookmarks = try await storedBookmarks()
 
@@ -122,19 +122,19 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_readingBookmarksSequence_ordersBookmarksBySlot() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(256)), slot: .red)
-        try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
-        try await service.addReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(256)), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
+        try await service.setReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
 
         let bookmarks = try await storedBookmarks()
 
         XCTAssertEqual(bookmarks.map(\.slot), [.teal, .orange, .red])
     }
 
-    func test_addReadingBookmark_storesTheMatchingMobileSyncSlot() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(2)), slot: .orange)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .red)
+    func test_setReadingBookmark_storesTheMatchingMobileSyncSlot() async throws {
+        try await service.setReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(2)), slot: .orange)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
 
         let iterator = database.quranDataService.readingBookmarksSequence(mushaf: .madani1405).makeAsyncIterator()
         let bookmarks = try await iterator.next() ?? []
@@ -148,9 +148,9 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_placedReadingBookmarksSequence_filtersUnplacedPinsAndPreservesMetadata() async throws {
-        let red = try await service.addReadingBookmark(at: .ayah(ayah(256)), slot: .red)
-        let teal = try await service.addReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
+        let red = try await service.setReadingBookmark(at: .ayah(ayah(256)), slot: .red)
+        let teal = try await service.setReadingBookmark(at: .ayah(ayah(254)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
         try await service.clearReadingBookmark(in: .orange)
 
         var iterator = service.placedReadingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
@@ -172,7 +172,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_placedReadingBookmarksSequence_mapsPageIntoRequestedQuran() async throws {
-        try await service.addReadingBookmark(at: .page(page(585, of: .hafsMadani1405)), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page(585, of: .hafsMadani1405)), slot: .teal)
         let expectedPage = page(591, of: .hafsIndoPak)
 
         var iterator = service.placedReadingBookmarksSequence(quran: .hafsIndoPak).makeAsyncIterator()
@@ -183,7 +183,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_renameReadingBookmark_preservesPlacedBookmark() async throws {
-        let original = try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .teal)
+        let original = try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .teal)
 
         let renamed = try await service.renameReadingBookmark(in: .teal, name: "Daily reading", quran: .hafsMadani1405)
         let stored = try await storedBookmark()
@@ -206,7 +206,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
     func test_renameReadingBookmark_nilClearsNameWithoutClearingPage() async throws {
         let page = Quran.hafsMadani1405.pages[40]
-        try await service.addReadingBookmark(at: .page(page), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page), slot: .teal)
         try await service.renameReadingBookmark(in: .teal, name: "Review", quran: .hafsMadani1405)
 
         let renamed = try await service.renameReadingBookmark(in: .teal, name: nil, quran: .hafsMadani1405)
@@ -220,7 +220,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     func test_namedBookmark_preservesNameWhenMovedAndCleared() async throws {
         try await service.renameReadingBookmark(in: .teal, name: "Daily reading", quran: .hafsMadani1405)
 
-        let moved = try await service.addReadingBookmark(at: .ayah(ayah(255)), slot: .teal)
+        let moved = try await service.setReadingBookmark(at: .ayah(ayah(255)), slot: .teal)
         let cleared = try await service.clearReadingBookmark(in: .teal)
 
         XCTAssertEqual(moved.name, "Daily reading")
@@ -229,7 +229,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
     }
 
     func test_renameReadingBookmark_returnsPageInRequestedQuran() async throws {
-        try await service.addReadingBookmark(at: .page(page(537, of: .hafsIndoPak)), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page(537, of: .hafsIndoPak)), slot: .teal)
 
         let renamed = try await service.renameReadingBookmark(in: .teal, name: "Review", quran: .hafsMadani1440)
         let stored = try await storedBookmark(quran: .hafsMadani1440)

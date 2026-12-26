@@ -43,7 +43,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
     func test_spreadTarget_selectSlotOnOtherVisiblePage_removesItInsteadOfMoving() async throws {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(secondPage), slot: .orange)
+        try await service.setReadingBookmark(at: .page(secondPage), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -61,7 +61,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
     func test_spreadTarget_selectSlotPlacedElsewhere_movesItToTargetPage() async throws {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(Quran.hafsMadani1405.pages[10]), slot: .orange)
+        try await service.setReadingBookmark(at: .page(Quran.hafsMadani1405.pages[10]), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -88,7 +88,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
 
     func test_pageTarget_exposesBookmarkOnCurrentPage() async throws {
         let page = Quran.hafsMadani1405.pages[40]
-        try await service.addReadingBookmark(at: .page(page), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page), slot: .teal)
         let sut = makeSUT(target: .pages(page, [page]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -102,8 +102,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         // The ribbon passes only its own page, so it's how a bookmark moves between the pages of a spread.
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(firstPage), slot: .teal)
-        try await service.addReadingBookmark(at: .page(secondPage), slot: .orange)
+        try await service.setReadingBookmark(at: .page(firstPage), slot: .teal)
+        try await service.setReadingBookmark(at: .page(secondPage), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }

@@ -83,7 +83,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
 
     func test_state_readingOnThisAyahsPage_isNotOfferedOverTheOpenedReading() async throws {
         try await place(.teal, at: ayah(5))
-        try await service.addReadingBookmark(at: .page(ayah(2).page), slot: .red)
+        try await service.setReadingBookmark(at: .page(ayah(2).page), slot: .red)
         likely.quranOpened(from: .teal)
         let sut = try await makeSUT(verses: [ayah(2)])
         let row = try XCTUnwrap(readingBookmarkRow(sut))
@@ -252,7 +252,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
     }
 
     private func place(_ slot: ReadingBookmarkSlot, at ayah: AyahNumber) async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah), slot: slot)
+        try await service.setReadingBookmark(at: .ayah(ayah), slot: slot)
     }
 
     private func storedBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark? {

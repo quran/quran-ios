@@ -44,7 +44,7 @@ public struct ReadingBookmarkActions {
             return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .remove)
         }
 
-        let placed = try await service.addReadingBookmark(at: target.placement, slot: slot)
+        let placed = try await service.setReadingBookmark(at: target.placement, slot: slot)
         likely.choose(slot)
         let name = naming.toastName(of: placed)
         let toast: Toast
@@ -79,7 +79,7 @@ public struct ReadingBookmarkActions {
             Task {
                 do {
                     if let previous {
-                        try await service.addReadingBookmark(at: previous.placement, slot: slot)
+                        try await service.setReadingBookmark(at: previous.placement, slot: slot)
                     } else {
                         try await service.clearReadingBookmark(in: slot)
                     }

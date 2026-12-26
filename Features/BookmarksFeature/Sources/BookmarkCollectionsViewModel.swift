@@ -427,7 +427,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark) async {
         do {
-            try await readingBookmarkService.addReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
+            try await readingBookmarkService.setReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
         } catch {
             logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")
             self.error = error

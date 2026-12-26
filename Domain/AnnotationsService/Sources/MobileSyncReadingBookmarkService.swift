@@ -34,7 +34,7 @@ public struct MobileSyncReadingBookmarkService {
     }
 
     @discardableResult
-    public func addReadingBookmark(
+    public func setReadingBookmark(
         at placement: PlacedReadingBookmark.Placement,
         slot: QuranAnnotations.ReadingBookmarkSlot
     ) async throws -> PlacedReadingBookmark {

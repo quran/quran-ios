@@ -102,7 +102,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
 
     func test_start_publishesPageBookmarksWithoutAyahAnnotations() async throws {
         let page = Quran.hafsMadani1405.pages[40]
-        try await readingBookmarkService.addReadingBookmark(at: .page(page), slot: .teal)
+        try await readingBookmarkService.setReadingBookmark(at: .page(page), slot: .teal)
         let overlayService = VerseOverlayService()
         let observer = makeObserver(overlayService: overlayService)
         defer { observer.stop() }
@@ -126,7 +126,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         defer { observer.stop() }
         observer.start()
 
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
         await waitForOverlays(overlayService) { $0.readingBookmarks.map(\.slot) == [.orange] }
 
         XCTAssertEqual(observer.readingBookmarks.map(\.slot), [.orange])
@@ -134,7 +134,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
     }
 
     func test_clearingReadingBookmarkRemovesPublishedPin() async throws {
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(5)), slot: .teal)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(5)), slot: .teal)
         let overlayService = VerseOverlayService()
         let observer = makeObserver(overlayService: overlayService)
         defer { observer.stop() }
@@ -149,9 +149,9 @@ final class QuranAnnotationsObserverTests: XCTestCase {
     }
 
     func test_clearingOnePinPreservesAnotherOnTheSameAyah() async throws {
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(5)), slot: .teal)
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(5)), slot: .red)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(5)), slot: .teal)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(255)), slot: .orange)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(5)), slot: .red)
         let overlayService = VerseOverlayService()
         let observer = makeObserver(overlayService: overlayService)
         defer { observer.stop() }
@@ -175,7 +175,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         let verse = ayah(1)
         try await noteService.createNote(body: "Test note", startAyah: verse, endAyah: verse)
         try await highlightService.setHighlight(.green, for: [verse])
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(verse), slot: .orange)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(verse), slot: .orange)
         var iterator = collectionService.collectionsSequence(quran: .hafsMadani1405).makeAsyncIterator()
         let collections = try await iterator.next() ?? []
         let collection = try XCTUnwrap(collections.first { $0.isDefault })
@@ -212,7 +212,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         let verse = ayah(1)
         try await noteService.createNote(body: "Test note", startAyah: verse, endAyah: verse)
         try await highlightService.setHighlight(.green, for: [verse])
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(verse), slot: .orange)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(verse), slot: .orange)
         var iterator = collectionService.collectionsSequence(quran: .hafsMadani1405).makeAsyncIterator()
         let collections = try await iterator.next() ?? []
         let collection = try XCTUnwrap(collections.first { $0.isDefault })
@@ -264,7 +264,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         observer.start()
         observer.start()
 
-        try await readingBookmarkService.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        try await readingBookmarkService.setReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
         await waitForOverlays(overlayService) { $0.readingBookmarks.map(\.slot) == [.teal] }
         try await readingBookmarkService.clearReadingBookmark(in: .teal)
         await waitForOverlays(overlayService) { $0.readingBookmarks.isEmpty }

@@ -81,7 +81,7 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
     ) async throws -> PlacedReadingBookmark {
         // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
         try await Task.sleep(nanoseconds: 10_000_000)
-        return try await service.addReadingBookmark(at: placement, slot: slot)
+        return try await service.setReadingBookmark(at: placement, slot: slot)
     }
 
     private func observeBookmarks(count: Int) async {

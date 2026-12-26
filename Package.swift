@@ -18,7 +18,7 @@ let mobileCorePackageDependency: Package.Dependency = {
     if let localMobileCorePackagePath, !localMobileCorePackagePath.isEmpty {
         return .package(path: localMobileCorePackagePath)
     }
-    return .package(url: "https://github.com/quran/mobile-core.git", .upToNextMinor(from: "0.2.0"))
+    return .package(url: "https://github.com/quran/mobile-core.git", .upToNextMinor(from: "0.3.0"))
 }()
 
 let mobileCore: Target.Dependency = .product(name: "MobileCore", package: "mobile-core")

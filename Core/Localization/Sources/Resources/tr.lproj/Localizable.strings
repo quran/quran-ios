@@ -424,6 +424,10 @@
 "bookmarks.reading.saved-here" = "Buraya kaydedildi";
 /* Reading bookmark row subtitle when the bookmark has no position. */
 "bookmarks.reading.not-placed" = "Yerleştirilmedi";
+/* Title of the alert after tapping a reading bookmark in Bookmarks that has no place to open yet. Use the same word as "bookmarks.reading.not-placed". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.not-set-alert.title" = "%@ henüz yerleştirilmedi";
+/* Message of the alert about a reading bookmark that has no place yet: how to give it one. The bookmark button is the ribbon at the top of the Quran page. */
+"bookmarks.reading.not-set-alert.message" = "Okurken yerinizi kaydetmek için Ayraç butonuna dokunun.";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "%@ konumunda";
 /* Action that moves a reading bookmark to the current ayah or page. */
@@ -484,6 +488,8 @@
 "bookmarks.reading.limit.title" = "En fazla üç okuma yer imi";
 /* Message of the alert when someone has three reading bookmarks. It names what they can use as often as they like: "bookmarks.highlights" and "bookmarks.collections". */
 "bookmarks.reading.limit.message" = "Vurgularda ve koleksiyonlarda sınır yoktur.";
+/* The same alert in Bookmarks, where no ayah is selected: "bookmarks.reading.limit.message", then where to find both. "Hold" is a long press on an ayah of the Quran page. */
+"bookmarks.reading.limit.message-outside-reader" = "Vurgularda ve koleksiyonlarda sınır yoktur. Bunları kullanmak için okurken bir ayete basılı tutun.";
 /* Button in the alert when someone has three reading bookmarks. It opens the ayah's menu, where they can highlight it. */
 "bookmarks.reading.limit.highlight" = "Ayeti vurgula...";
 /* VoiceOver state when the additional reading bookmarks are visible. */

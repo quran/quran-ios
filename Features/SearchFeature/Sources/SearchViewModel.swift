@@ -31,6 +31,12 @@ final class SearchViewModel: ObservableObject {
         self.navigateTo = navigateTo
         readingPreferences.$reading
             .assign(to: &$reading)
+        // Not in `start()`, which is cancelled while the screen is hidden.
+        $reading
+            .removeDuplicates()
+            .dropFirst()
+            .sink { [weak self] _ in self?.reset() }
+            .store(in: &cancellables)
     }
 
     // MARK: Internal
@@ -43,7 +49,6 @@ final class SearchViewModel: ObservableObject {
     @Published var autocompletions: [SearchText] = []
     @Published var recents: [String] = []
 
-    @Published var keyboardState: KeyboardState = .closed
     @Published var reading: Reading
 
     @Published var uiState = SearchUIState.entry {
@@ -56,12 +61,11 @@ final class SearchViewModel: ObservableObject {
     var populars: [String] { recentsService.popularTerms }
 
     func start() async {
-        async let reading: () = observeReadingChanges()
         async let autocomplete: () = observeSearchTermChanges()
         async let recents: () = observeRecentSearchItemsChanges()
         async let search: () = observeSearchChanges()
         async let prepareSearch: () = searchService.prepareSearch()
-        _ = await [reading, autocomplete, recents, search, prepareSearch]
+        _ = await [autocomplete, recents, search, prepareSearch]
     }
 
     func select(searchResult: SearchResult, source: SearchResults.Source) {
@@ -103,7 +107,6 @@ final class SearchViewModel: ObservableObject {
     }
 
     func search(for term: String) {
-        keyboardState = .closed
         searchTerm = term
         uiState = .search(term)
     }
@@ -119,8 +122,8 @@ final class SearchViewModel: ObservableObject {
     private let contentStatePreferences = QuranContentStatePreferences.shared
     private let selectedTranslationsPreferences = SelectedTranslationsPreferences.shared
 
+    private var cancellables: Set<AnyCancellable> = []
     // `start()` reruns whenever the view reappears, and observation replays current values.
-    private var observedReading: Reading?
     private var searchResultsTerm: String?
 
     private func search(for term: String) async throws -> [SearchResults] {
@@ -170,17 +173,6 @@ final class SearchViewModel: ObservableObject {
             .values()
         for await recents in recentsSequence {
             self.recents = recents
-        }
-    }
-
-    private func observeReadingChanges() async {
-        let readings = $reading
-            .values()
-        for await reading in readings {
-            if let observedReading, observedReading != reading {
-                reset()
-            }
-            observedReading = reading
         }
     }
 

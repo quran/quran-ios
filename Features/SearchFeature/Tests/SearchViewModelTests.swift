@@ -89,22 +89,6 @@ final class SearchViewModelTests: XCTestCase {
             await Task.yield()
         }
     }
-
-    private func waitUntil(
-        timeout: TimeInterval = 10,
-        condition: @escaping @MainActor () -> Bool,
-        file: StaticString = #filePath,
-        line: UInt = #line
-    ) async {
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            if condition() {
-                return
-            }
-            try? await Task.sleep(nanoseconds: 10_000_000)
-        }
-        XCTFail("Condition was not met in time", file: file, line: line)
-    }
 }
 
 private extension SearchViewModel {

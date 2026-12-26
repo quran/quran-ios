@@ -54,15 +54,11 @@ final class SearchViewController: UIViewController, UISearchBarDelegate {
             }
             .store(in: &cancellables)
 
-        viewModel.$keyboardState
-            .removeDuplicates()
+        viewModel.$uiState
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] state in
-                switch state {
-                case .closed:
+            .sink { [weak self] uiState in
+                if case .search = uiState {
                     self?.search.searchBar.endEditing(true)
-                case .open:
-                    self?.search.searchBar.becomeFirstResponder()
                 }
             }
             .store(in: &cancellables)
@@ -72,6 +68,15 @@ final class SearchViewController: UIViewController, UISearchBarDelegate {
         super.viewWillAppear(animated)
         // Deactivating the search controller when leaving clears the search bar text.
         search.searchBar.text = viewModel.searchTerm
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if case .entry = viewModel.uiState {
+            // Adds the search bar to the window, without which it can't be focused.
+            navigationController?.view.layoutIfNeeded()
+            search.searchBar.becomeFirstResponder()
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -89,12 +94,10 @@ final class SearchViewController: UIViewController, UISearchBarDelegate {
 
     func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
         logger.info("[Search] searchBarTextDidBeginEditing")
-        viewModel.keyboardState = .open
     }
 
     func searchBarTextDidEndEditing(_ searchBar: UISearchBar) {
         logger.info("[Search] searchBarTextDidEndEditing")
-        viewModel.keyboardState = .closed
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {

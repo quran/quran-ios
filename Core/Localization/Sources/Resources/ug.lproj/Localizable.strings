@@ -419,7 +419,7 @@
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "ئازراق كۆرسىتىش";
 /* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "ھەر بىرى بىر ئورۇننى ساقلايدۇ، بېسىلغان مۇسھەپتىكى خەتكۈچكە ئوخشاش. قايتا قويسىڭىز، يېڭى ئورۇنغا يۆتكىلىدۇ.";
+"bookmarks.reading.description" = "ھەر بىرى بىر ئورۇننى ساقلايدۇ، بېسىلغان مۇشافتىكى خەتكۈچكە ئوخشاش. قايتا قويسىڭىز، يېڭى ئورۇنغا يۆتكىلىدۇ.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "بۇ يەردە ساقلاندى";
 /* Reading bookmark row subtitle when the bookmark has no position. */

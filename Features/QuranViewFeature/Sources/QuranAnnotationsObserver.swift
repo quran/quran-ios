@@ -150,6 +150,9 @@ final class QuranAnnotationsObserver {
 
     private func updateReadingBookmarks(_ bookmarks: ReadingBookmarks) {
         readingBookmarks = bookmarks
-        overlayService.overlays.readingBookmarks = bookmarks.placed
+        var overlays = overlayService.overlays
+        overlays.readingBookmarks = bookmarks.placed
+        overlays.onlyReadingBookmark = bookmarks.placed.map(\.slot).first(where: bookmarks.isOnlyOneInUse)
+        overlayService.overlays = overlays
     }
 }

@@ -141,7 +141,8 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ribbons = PageReadingBookmarkRibbons(
             page: page,
             bookmarks: [.init(.teal), .init(.red)],
-            onTap: { _ in }
+            clearedByTap: nil,
+            onAction: { _ in }
         )
 
         XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Teal; Reading Bookmark: Red")
@@ -152,7 +153,8 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let ribbons = PageReadingBookmarkRibbons(
             page: page,
             bookmarks: [.init(.teal, name: "Hifz"), .init(.red)],
-            onTap: { _ in }
+            clearedByTap: nil,
+            onAction: { _ in }
         )
 
         XCTAssertEqual(ribbons.accessibilityLabel, "Page 3; Reading Bookmark: Hifz; Reading Bookmark: Red")

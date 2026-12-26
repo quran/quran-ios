@@ -10,6 +10,7 @@ import AnnotationsService
 import AppDependencies
 import Foundation
 import ImageService
+import NoorUI
 import QuranKit
 import QuranPagesFeature
 import ReadingService
@@ -33,7 +34,7 @@ public struct ContentImageBuilder {
     public func build(
         at page: Page,
         onAyahReadingBookmarkTap: @escaping (AyahNumber) -> Void,
-        onPageReadingBookmarkTap: @escaping (CGRect) -> Void
+        onPageReadingBookmarkAction: @escaping (PageReadingBookmarkRibbonsAction) -> Void
     ) -> some View {
         let reading = ReadingPreferences.shared.reading
         if reading.usesLinePages {
@@ -47,7 +48,7 @@ public struct ContentImageBuilder {
             ContentLineView(
                 viewModel: viewModel,
                 onAyahReadingBookmarkTap: onAyahReadingBookmarkTap,
-                onPageReadingBookmarkTap: onPageReadingBookmarkTap
+                onPageReadingBookmarkAction: onPageReadingBookmarkAction
             )
         } else {
             let imageService = Self.buildImageDataService(reading: reading, container: container)
@@ -60,7 +61,7 @@ public struct ContentImageBuilder {
             ContentImageView(
                 viewModel: viewModel,
                 onAyahReadingBookmarkTap: onAyahReadingBookmarkTap,
-                onPageReadingBookmarkTap: onPageReadingBookmarkTap
+                onPageReadingBookmarkAction: onPageReadingBookmarkAction
             )
         }
     }

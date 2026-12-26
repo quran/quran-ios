@@ -65,6 +65,14 @@ extension QuranInteractor {
         }
     }
 
+    func clearReadingBookmark(_ bookmark: PlacedReadingBookmark, on page: Page) {
+        logger.info("Quran: clear the only reading bookmark from page \(page.pageNumber) ribbon")
+        let target = ReadingBookmarkTarget.pages(page, [page])
+        showReadingBookmarkChange(fromBar: false) { [self] in
+            try await readingBookmarks.changeFromRibbon(ReadingBookmark(bookmark), at: target, undoFailed: readingBookmarkUndoFailed)
+        }
+    }
+
     /// Closes the list if it's still open, to show the error.
     var readingBookmarkUndoFailed: @MainActor (Error) -> Void {
         { [weak self] error in

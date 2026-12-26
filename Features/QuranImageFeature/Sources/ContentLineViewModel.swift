@@ -99,6 +99,10 @@ final class ContentLineViewModel: ObservableObject {
         overlays.pageReadingBookmarks(on: page)
     }
 
+    var readingBookmarkClearedByTap: PlacedReadingBookmark? {
+        overlays.readingBookmarkClearedByTap(on: page)
+    }
+
     var drawsAyahNumbersAndSuraHeaders: Bool {
         reading.drawsAyahNumbersAndSuraHeaders
     }

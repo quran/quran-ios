@@ -649,6 +649,7 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "ReadingBookmarkMenuFeature", dependencies: [
+            "Analytics",
             "AnnotationsService",
             "AppDependencies",
             "FeaturesSupport",
@@ -659,6 +660,7 @@ private func featuresTargets() -> [[Target]] {
             "QuranKit",
             "UIx",
         ], testDependencies: [
+            "AnalyticsFake",
             "AppDependenciesFake",
             mobileCoreTestSupport,
         ]),

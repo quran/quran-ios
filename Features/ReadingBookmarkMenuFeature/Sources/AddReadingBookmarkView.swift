@@ -76,6 +76,8 @@ private struct AddReadingBookmarkContent: View {
             ProminentRoundedButton(
                 label: l(addsHere ? "bookmarks.reading.new.add-here" : "bookmarks.reading.new.add"),
                 isCapsule: true,
+                // A second tap would cancel a save that may already be stored.
+                tapPolicy: .ignoreWhileRunning,
                 action: add
             )
             .disabled(!canAdd)

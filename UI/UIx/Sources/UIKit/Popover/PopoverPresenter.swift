@@ -46,6 +46,10 @@ public class PopoverPresenter: NSObject, UIPopoverPresentationControllerDelegate
     // MARK: Internal
 
     weak var delegate: PopoverPresenterDelegate?
+
+    // MARK: Private
+
+    private var contentSizeObservation: NSKeyValueObservation?
 }
 
 extension PopoverPresenter {
@@ -71,38 +75,60 @@ extension PopoverPresenter {
         stopWatching = PopoverTapOutsideWhileOpening.watch(presented, presentedBy: presenting)
     }
 
-    /// Opens `presented` below `sourceRect`, above it when there's only room above, or else over part of it.
+    /// Opens `presented` without an arrow, below `sourceRect`, or above it when there's only room above, or else over
+    /// part of it. It stays there as its content's height changes.
     public func present(
         presenting: UIViewController,
         presented: UIViewController,
-        below sourceRect: CGRect,
-        in sourceView: UIView,
-        height: CGFloat
+        beside sourceRect: CGRect,
+        in sourceView: UIView
     ) {
-        presented.modalPresentationStyle = .popover
-        presented.popoverPresentationController?.canOverlapSourceViewRect = true
+        presented.loadViewIfNeeded()
+        let position = { [weak sourceView] (height: CGFloat) in
+            sourceView?.popoverCenter(beside: sourceRect, height: height) ?? sourceRect
+        }
+        contentSizeObservation = presented.observe(\.preferredContentSize) { presented, _ in
+            MainActor.assumeIsolated {
+                guard let popover = presented.popoverPresentationController else {
+                    return
+                }
+                popover.sourceRect = position(presented.preferredContentSize.height)
+                popover.containerView?.setNeedsLayout()
+            }
+        }
         present(
             presenting: presenting,
             presented: presented,
             pointingTo: sourceView,
-            at: sourceRect,
-            permittedArrowDirections: sourceView.popoverArrowDirections(below: sourceRect, height: height)
+            at: position(presented.preferredContentSize.height),
+            permittedArrowDirections: []
         )
     }
 }
 
-/// UIKit's arrow is 13 points tall and has no public height.
-private let popoverArrowHeight: CGFloat = 13
+private let popoverSpacing: CGFloat = 8
 
 extension UIView {
-    /// Offered both directions, UIKit can open above even with room below, so offer only below when it fits.
-    func popoverArrowDirections(below rect: CGRect, height: CGFloat) -> UIPopoverArrowDirection {
+    /// The point an arrowless popover of `height` centers on, which UIKit does with its source rect, to sit beside
+    /// `rect`.
+    func popoverCenter(beside rect: CGRect, height: CGFloat) -> CGRect {
         guard let window else {
-            return [.up, .down]
+            return rect
         }
-        let bottom = window.bounds.inset(by: window.safeAreaInsets).maxY
-        let hasRoomBelow = convert(rect, to: window).maxY + popoverArrowHeight + height <= bottom
-        return hasRoomBelow ? .up : [.up, .down]
+        let available = window.bounds.inset(by: window.safeAreaInsets).insetBy(dx: 0, dy: popoverSpacing)
+        let source = convert(rect, to: window)
+        let roomBelow = available.maxY - source.maxY - popoverSpacing
+        let roomAbove = source.minY - popoverSpacing - available.minY
+        let top = if height <= roomBelow {
+            source.maxY + popoverSpacing
+        } else if height <= roomAbove {
+            source.minY - popoverSpacing - height
+        } else if roomBelow >= roomAbove {
+            available.maxY - height
+        } else {
+            available.minY
+        }
+        return convert(CGRect(x: source.midX, y: top + height / 2, width: 0, height: 0), from: window)
     }
 }
 

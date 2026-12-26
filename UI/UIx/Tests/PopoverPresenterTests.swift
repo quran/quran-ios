@@ -2,23 +2,38 @@ import UIKit
 import XCTest
 @testable import UIx
 
-/// Checks only the offered sides: presenting needs a window scene, which the package test runner doesn't have.
+/// Checks only the position: presenting needs a window scene, which the package test runner doesn't have.
 @MainActor
 final class PopoverPresenterTests: XCTestCase {
-    func test_opensOnlyBelow_withRoomOnBothSides() {
-        XCTAssertEqual(directions(sourceMaxY: 400, height: 300), .up)
+    func test_opensBelow_withRoomOnBothSides() {
+        XCTAssertEqual(popover(besideRowsFrom: 320, to: 400, height: 300), 408 ... 708)
     }
 
-    func test_leavesTheSideToUIKit_whenTheArrowDoesNotFitBelowInTheWindow() {
-        XCTAssertEqual(directions(sourceMaxY: 200, height: 300, viewY: 300), [.up, .down])
+    func test_opensAbove_whenItDoesNotFitBelowInTheWindow() {
+        XCTAssertEqual(popover(besideRowsFrom: 100, to: 200, height: 300, viewY: 400), 192 ... 492)
+    }
+
+    func test_coversTheSideWithMoreRoom_whenItFitsOnNeitherSide() {
+        XCTAssertEqual(popover(besideRowsFrom: 150, to: 600, height: 300), 492 ... 792)
+        let top = window.safeAreaInsets.top + 8
+        XCTAssertEqual(popover(besideRowsFrom: 250, to: 750, height: 300), top ... top + 300)
     }
 
     // MARK: Private
 
-    private func directions(sourceMaxY: CGFloat, height: CGFloat, viewY: CGFloat = 0) -> UIPopoverArrowDirection {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 400, height: 800))
+    private let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 400, height: 800))
+
+    /// Where the popover's top and bottom land in an 800-point window.
+    private func popover(
+        besideRowsFrom minY: CGFloat,
+        to maxY: CGFloat,
+        height: CGFloat,
+        viewY: CGFloat = 0
+    ) -> ClosedRange<CGFloat> {
         let view = UIView(frame: CGRect(x: 0, y: viewY, width: 400, height: 800))
         window.addSubview(view)
-        return view.popoverArrowDirections(below: CGRect(x: 0, y: sourceMaxY - 50, width: 400, height: 50), height: height)
+        let rows = CGRect(x: 0, y: minY, width: 400, height: maxY - minY)
+        let center = view.convert(view.popoverCenter(beside: rows, height: height), to: window).midY
+        return center - height / 2 ... center + height / 2
     }
 }

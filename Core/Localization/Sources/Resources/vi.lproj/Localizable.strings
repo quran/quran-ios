@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Bộ sưu tập này chứa dấu trang. Bạn có chắc muốn xóa không?";
 "bookmarks.collections.no-data.title" = "Chưa có bộ sưu tập";
 "bookmarks.collections.no-data.text" = "Tạo bộ sưu tập để sắp xếp các ayah theo chủ đề, dua hoặc kế hoạch ghi nhớ.";
+"bookmarks.collections.search.placeholder.text" = "Tìm kiếm bộ sưu tập của bạn";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Không có bộ sưu tập nào khớp với \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Hãy thử một tên khác hoặc tạo bộ sưu tập mới.";
 "bookmarks.collections.ayahs.delete-hint" = "Vuốt dấu trang sang trái để xóa.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Bạn có chắc muốn xóa tất cả các ayah khỏi “%@” không?";

@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Бұл жинақта бетбелгілер бар. Оны жойғыңыз келетініне сенімдісіз бе?";
 "bookmarks.collections.no-data.title" = "Әзірге жинақтар жоқ";
 "bookmarks.collections.no-data.text" = "Аяттарды тақырып, дұға немесе жаттау жоспары бойынша реттеу үшін жинақ жасаңыз.";
+"bookmarks.collections.search.placeholder.text" = "Жинақтарыңыздан іздеу";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "\"%@\" сәйкес келетін жинақ жоқ";
+"bookmarks.collections.search.no-results.text" = "Басқа атауды қолданып көріңіз немесе жаңа жинақ жасаңыз.";
 "bookmarks.collections.ayahs.delete-hint" = "Бетбелгіні жою үшін оны сырғытыңыз.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "«%@» ішіндегі барлық аяттарды алып тастағыңыз келетініне сенімдісіз бе?";

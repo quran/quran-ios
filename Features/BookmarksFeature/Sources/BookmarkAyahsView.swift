@@ -26,7 +26,7 @@ private struct BookmarkAyahsContent: View {
 
     var body: some View {
         NoorList {
-            if viewModel.isCollectionsIntroVisible {
+            if viewModel.isCollectionsIntroVisible, !viewModel.isSearching {
                 NoorBasicSection {
                     IntroTipCard(
                         image: .starFilled,
@@ -43,8 +43,13 @@ private struct BookmarkAyahsContent: View {
             }
 
             NoorBasicSection(title: l("bookmarks.collections.mine")) {
-                ForEach(viewModel.displayedCollections, id: \.id) { collection in
+                let collections = viewModel.filteredCollections
+                ForEach(collections, id: \.id) { collection in
                     collectionRow(collection)
+                }
+
+                if collections.isEmpty, viewModel.isSearching {
+                    noResults
                 }
 
                 NoorListItem(
@@ -67,6 +72,15 @@ private struct BookmarkAyahsContent: View {
             }
         )
         .errorAlert(error: $viewModel.error)
+    }
+
+    private var noResults: some View {
+        NoorListEmptyState(
+            title: lFormat("bookmarks.collections.search.no-results.title", viewModel.trimmedSearchTerm),
+            text: l("bookmarks.collections.search.no-results.text"),
+            image: .search
+        )
+        .multilineTextAlignment(.center)
     }
 
     private func collectionRow(_ collection: AyahBookmarkCollection) -> some View {

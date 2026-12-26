@@ -245,6 +245,10 @@
 "bookmarks.collections.delete.confirmation.message" = "تحتوي هذه المجموعة على إشارات مرجعية. هل أنت متأكد من رغبتك في حذفها؟";
 "bookmarks.collections.no-data.title" = "لا توجد مجموعات حتى الآن";
 "bookmarks.collections.no-data.text" = "أنشئ مجموعة لتنظيم الآيات حسب الموضوع أو الدعاء أو خطة الحفظ.";
+"bookmarks.collections.search.placeholder.text" = "ابحث في مجموعاتك";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "لا توجد مجموعات تطابق \"%@\"";
+"bookmarks.collections.search.no-results.text" = "جرب اسمًا مختلفًا أو أنشئ مجموعة جديدة.";
 "bookmarks.collections.ayahs.delete-hint" = "اسحب الإشارة المرجعية لحذفها.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "هل أنت متأكد من رغبتك في إزالة جميع الآيات من “%@”؟";

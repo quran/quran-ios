@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Deze verzameling bevat bladwijzers. Weet je zeker dat je deze wilt verwijderen?";
 "bookmarks.collections.no-data.title" = "Nog geen verzamelingen";
 "bookmarks.collections.no-data.text" = "Maak een verzameling om ayahs te ordenen op thema, dua of memorisatieplan.";
+"bookmarks.collections.search.placeholder.text" = "Doorzoek je verzamelingen";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Geen verzamelingen komen overeen met \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Probeer een andere naam of maak een nieuwe verzameling.";
 "bookmarks.collections.ayahs.delete-hint" = "Veeg over een bladwijzer om deze te verwijderen.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Weet je zeker dat je alle ayahs uit ‘%@’ wilt verwijderen?";

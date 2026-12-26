@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "В этой коллекции есть закладки. Вы уверены, что хотите удалить её?";
 "bookmarks.collections.no-data.title" = "Коллекций пока нет";
 "bookmarks.collections.no-data.text" = "Создайте коллекцию, чтобы организовать аяты по теме, дуа или плану заучивания.";
+"bookmarks.collections.search.placeholder.text" = "Поиск по коллекциям";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Нет коллекций, соответствующих \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Попробуйте другое название или создайте новую коллекцию.";
 "bookmarks.collections.ayahs.delete-hint" = "Смахните закладку, чтобы удалить её.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Вы уверены, что хотите убрать все аяты из «%@»?";

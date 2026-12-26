@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Bu to‘plamda xatcho‘plar bor. Uni o‘chirmoqchi ekaningizga ishonchingiz komilmi?";
 "bookmarks.collections.no-data.title" = "Hali to‘plamlar yo‘q";
 "bookmarks.collections.no-data.text" = "Oyatlarni mavzu, duo yoki yodlash rejasi bo‘yicha tartiblash uchun to‘plam yarating.";
+"bookmarks.collections.search.placeholder.text" = "To‘plamlaringizdan qidiring";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "\"%@\" ga mos keluvchi to‘plam yo‘q";
+"bookmarks.collections.search.no-results.text" = "Boshqa nomni sinab ko‘ring yoki yangi to‘plam yarating.";
 "bookmarks.collections.ayahs.delete-hint" = "Xatcho‘pni o‘chirish uchun uni suring.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "“%@” ichidagi barcha oyatlarni olib tashlamoqchi ekaningizga ishonchingiz komilmi?";

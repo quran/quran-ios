@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Koleksi ini mengandungi penanda halaman. Adakah anda pasti mahu memadamkannya?";
 "bookmarks.collections.no-data.title" = "Belum ada koleksi";
 "bookmarks.collections.no-data.text" = "Cipta koleksi untuk menyusun ayat mengikut tema, doa atau rancangan hafazan.";
+"bookmarks.collections.search.placeholder.text" = "Cari koleksi anda";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Tiada koleksi yang sepadan dengan \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Cuba nama lain atau cipta koleksi baharu.";
 "bookmarks.collections.ayahs.delete-hint" = "Leret penanda halaman untuk memadamkannya.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Adakah anda pasti mahu mengalih keluar semua ayat daripada “%@”?";

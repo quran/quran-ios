@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Cette collection contient des signets. Voulez-vous vraiment la supprimer ?";
 "bookmarks.collections.no-data.title" = "Aucune collection pour le moment";
 "bookmarks.collections.no-data.text" = "Créez une collection pour organiser les ayahs par thème, doua ou programme de mémorisation.";
+"bookmarks.collections.search.placeholder.text" = "Rechercher dans vos collections";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Aucune collection ne correspond à \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Essayez un autre nom ou créez une nouvelle collection.";
 "bookmarks.collections.ayahs.delete-hint" = "Balayez un signet pour le supprimer.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Voulez-vous vraiment retirer toutes les ayahs de « %@ » ?";

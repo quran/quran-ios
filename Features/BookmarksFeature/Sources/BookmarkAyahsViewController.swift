@@ -2,20 +2,23 @@
 //  BookmarkAyahsViewController.swift
 //
 
+import Localization
 import NoorUI
 import QuranKit
 import SwiftUI
 import UIKit
+import VLogging
 
 @MainActor
-final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> {
+final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>, UISearchBarDelegate {
     // MARK: Lifecycle
 
     init(viewModel: BookmarkAyahsViewModel) {
+        self.viewModel = viewModel
         super.init(rootView: BookmarkAyahsView(viewModel: viewModel))
         configureTitle(for: viewModel.verses)
         navigationItem.largeTitleDisplayMode = .never
-        configureDoneButton()
+        configureTrailingItems()
     }
 
     @available(*, unavailable)
@@ -32,7 +35,38 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         return "\(ayahRange: start ... end)"
     }
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
+        definesPresentationContext = true
+
+        viewModel.endSearch = { [weak self] in
+            self?.search.searchBar.text = ""
+            self?.search.deactivate()
+        }
+    }
+
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        // Debug only, so search text does not reach Crashlytics.
+        logger.debug("[Bookmark Ayahs] search textDidChange to \(searchText)")
+        viewModel.searchTerm = searchText
+    }
+
+    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
+        logger.info("[Bookmark Ayahs] search cancel")
+        // UIKit closes the search next. Closing it here too would close the whole sheet before iOS 27.
+        viewModel.searchTerm = ""
+    }
+
     // MARK: Private
+
+    private let viewModel: BookmarkAyahsViewModel
+    private lazy var search = NavigationSearch(
+        placeholder: l("bookmarks.collections.search.placeholder.text"),
+        delegate: self,
+        hidesNavigationBarDuringPresentation: false
+    )
 
     private func configureTitle(for verses: [AyahNumber]) {
         guard let title = Self.title(for: verses) else {
@@ -47,9 +81,11 @@ final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView> 
         navigationItem.titleView = label
     }
 
-    private func configureDoneButton() {
-        navigationItem.rightBarButtonItem = NavigationBarButton.done { [weak self] in
-            self?.dismiss(animated: true)
+    private func configureTrailingItems() {
+        let done = NavigationBarButton.done { [weak self] in
+            // While searching, `self.dismiss` would close only the search.
+            self?.presentingViewController?.dismiss(animated: true)
         }
+        navigationItem.rightBarButtonItems = [done, search.barButtonItem].compactMap { $0 }
     }
 }

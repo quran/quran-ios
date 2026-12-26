@@ -43,11 +43,31 @@ final class BookmarkAyahsViewModel: ObservableObject {
     @Published var error: Error?
     @Published var nameAlert: CollectionNameAlert = .hidden
     @Published var newCollectionName = ""
+    @Published var searchTerm = ""
+
+    var endSearch: () -> Void = {}
 
     let verses: [AyahNumber]
 
     var displayedCollections: [AyahBookmarkCollection] {
         BookmarkCollectionsViewModel.displayedCollections(from: collections)
+    }
+
+    /// Keyboard suggestions add a trailing space.
+    var trimmedSearchTerm: String {
+        searchTerm.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    var isSearching: Bool {
+        !trimmedSearchTerm.isEmpty
+    }
+
+    var filteredCollections: [AyahBookmarkCollection] {
+        let term = trimmedSearchTerm
+        guard !term.isEmpty else {
+            return displayedCollections
+        }
+        return displayedCollections.filter { $0.displayName.localizedStandardContains(term) }
     }
 
     func start() async {
@@ -96,6 +116,7 @@ final class BookmarkAyahsViewModel: ObservableObject {
             return nil
         }
 
+        let initialSearchTerm = searchTerm
         let id: String
         do {
             id = try await ayahBookmarkCollectionService.createCollection(named: name)
@@ -112,6 +133,11 @@ final class BookmarkAyahsViewModel: ObservableObject {
 
         newCollectionName = ""
         nameAlert = .hidden
+        // The search could hide the new collection. Keep a term typed since.
+        if searchTerm == initialSearchTerm {
+            searchTerm = ""
+            endSearch()
+        }
         retireCollectionsIntro()
         guard await addVerses(toNewCollectionWithID: id) else {
             return nil

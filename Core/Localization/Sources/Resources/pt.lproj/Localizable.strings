@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Esta coleção contém marcadores. Tem certeza de que deseja excluí-la?";
 "bookmarks.collections.no-data.title" = "Nenhuma coleção ainda";
 "bookmarks.collections.no-data.text" = "Crie uma coleção para organizar ayahs por tema, dua ou plano de memorização.";
+"bookmarks.collections.search.placeholder.text" = "Pesquise em suas coleções";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "Nenhuma coleção corresponde a \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Tente outro nome ou crie uma nova coleção.";
 "bookmarks.collections.ayahs.delete-hint" = "Deslize um marcador para excluí-lo.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Tem certeza de que deseja remover todas as ayahs de “%@”?";

@@ -239,6 +239,10 @@
 "bookmarks.collections.delete.confirmation.message" = "Bu koleksiyonda yer imleri var. Silmek istediğinizden emin misiniz?";
 "bookmarks.collections.no-data.title" = "Henüz koleksiyon yok";
 "bookmarks.collections.no-data.text" = "Ayetleri konuya, duaya veya ezber planına göre düzenlemek için bir koleksiyon oluşturun.";
+"bookmarks.collections.search.placeholder.text" = "Koleksiyonlarınızda arayın";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "\"%@\" ile eşleşen koleksiyon yok";
+"bookmarks.collections.search.no-results.text" = "Başka bir ad deneyin veya yeni bir koleksiyon oluşturun.";
 "bookmarks.collections.ayahs.delete-hint" = "Silmek için yer imini kaydırın.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "“%@” içindeki tüm ayetleri kaldırmak istediğinizden emin misiniz?";

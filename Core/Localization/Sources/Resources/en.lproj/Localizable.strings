@@ -250,6 +250,10 @@
 "bookmarks.collections.delete.confirmation.message" = "This collection contains bookmarks. Are you sure you want to delete it?";
 "bookmarks.collections.no-data.title" = "No collections yet";
 "bookmarks.collections.no-data.text" = "Create a collection to organize ayahs by theme, dua, or memorization plan.";
+"bookmarks.collections.search.placeholder.text" = "Search your collections";
+/* No collection matches the search. %@ is the search text. */
+"bookmarks.collections.search.no-results.title" = "No collections match \"%@\"";
+"bookmarks.collections.search.no-results.text" = "Try a different name, or create a new collection.";
 "bookmarks.collections.ayahs.delete-hint" = "Swipe a bookmark to delete it.";
 /* Delete All confirmation on a collection's page. %@ is the collection's name. */
 "bookmarks.collections.ayahs.delete-all.confirmation" = "Are you sure you want to remove all ayahs from “%@”?";

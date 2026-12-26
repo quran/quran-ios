@@ -42,7 +42,7 @@ public struct ReadingBookmarkActions {
     ) async throws -> ReadingBookmarkChange {
         let slot = bookmark.slot
         let previous = PlacedReadingBookmark(bookmark)
-        let undo = undo(slot, restoring: previous, lastUsed: likely.lastUsed)
+        let undo = undo(slot, restoring: previous, to: likely.undoPoint)
 
         if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
@@ -111,7 +111,7 @@ public struct ReadingBookmarkActions {
     private func undo(
         _ slot: ReadingBookmarkSlot,
         restoring previous: PlacedReadingBookmark?,
-        lastUsed: ReadingBookmarkSlot?
+        to undoPoint: LikelyReadingBookmark.UndoPoint
     ) -> () -> Void {
         { [service, likely] in
             Task {
@@ -121,7 +121,7 @@ public struct ReadingBookmarkActions {
                     } else {
                         try await service.clearReadingBookmark(in: slot)
                     }
-                    likely.undone(restored, lastUsed: lastUsed)
+                    likely.undone(restored, to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo reading bookmark change")
                 }

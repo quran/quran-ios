@@ -112,7 +112,62 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.lastUsed, .red)
     }
 
+    // MARK: Clocks
+
+    func test_clearedByTheReader_overAWriteFromAClockAhead_staysTheLastUsed() {
+        let red = bookmark(.red, page: 200, at: 1)
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 9), red]))
+        let cleared = bookmark(.teal, nil, at: 5)
+
+        sut.saved(cleared)
+        sut.bookmarksChanged(to: bookmarks([cleared, red]))
+
+        XCTAssertEqual(sut.lastUsed, .teal)
+    }
+
+    func test_clearedByTheReader_thenSetAndDeletedFromAClockBehind_asksAgain() {
+        let red = bookmark(.red, page: 200, at: 1)
+        let cleared = bookmark(.teal, nil, at: 10)
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 2), red]))
+        sut.saved(cleared)
+        sut.bookmarksChanged(to: bookmarks([cleared, red]))
+
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 30, at: 7), red]))
+        XCTAssertEqual(sut.lastUsed, .teal)
+        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, nil, at: 8), red]))
+
+        XCTAssertEqual(sut.lastUsed, .red)
+    }
+
     // MARK: Undo
+
+    func test_undoingTheFirstSet_beforeItsObserved_offersTheEmptyTeal() {
+        sut.quranOpened(at: .page(page(10)), from: nil)
+        sut.bookmarksChanged(to: bookmarks([]))
+        let orange = bookmark(.orange, page: 10, at: 1)
+        let undoPoint = sut.undoPoint
+        sut.saved(orange)
+        sut.bookmarksChanged(to: bookmarks([orange]))
+
+        let undone = bookmark(.orange, nil, at: 2)
+        sut.undone(undone, to: undoPoint)
+        sut.bookmarksChanged(to: bookmarks([undone]))
+
+        XCTAssertNil(sut.lastUsed)
+    }
+
+    func test_undoingAfterTheQuranOpenedAgain_keepsTheOneItOpenedFrom() {
+        sut.quranOpened(at: .page(page(10)), from: .teal)
+        let undoPoint = sut.undoPoint
+        sut.saved(bookmark(.orange, page: 10, at: 1))
+
+        sut.quranOpened(at: .page(page(200)), from: .red)
+        sut.undone(bookmark(.orange, nil, at: 2), to: undoPoint)
+
+        XCTAssertEqual(sut.lastUsed, .red)
+    }
 
     func test_undoingASetElsewhere_keepsOfferingTheOneTheReaderHadCleared() {
         let red = bookmark(.red, page: 200, at: 1)
@@ -121,11 +176,12 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.saved(cleared)
         sut.bookmarksChanged(to: bookmarks([cleared, red]))
         let orange = bookmark(.orange, page: 10, at: 3)
+        let undoPoint = sut.undoPoint
         sut.saved(orange)
         sut.bookmarksChanged(to: bookmarks([cleared, orange, red]))
 
         let undone = bookmark(.orange, nil, at: 4)
-        sut.undone(undone, lastUsed: .teal)
+        sut.undone(undone, to: undoPoint)
         sut.bookmarksChanged(to: bookmarks([cleared, undone, red]))
 
         XCTAssertEqual(sut.lastUsed, .teal)

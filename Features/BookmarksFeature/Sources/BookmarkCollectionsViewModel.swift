@@ -350,7 +350,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     }
 
     func deleteReadingBookmark(_ bookmark: PlacedReadingBookmark) async -> Toast? {
-        let lastUsed = likelyReadingBookmark.lastUsed
+        let undoPoint = likelyReadingBookmark.undoPoint
         do {
             try await readingBookmarkService.clearReadingBookmark(in: bookmark.slot)
         } catch {
@@ -361,7 +361,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
         return ReadingBookmarkUndoToast.cleared(bookmark, name: bookmark.name) {
             Task { @MainActor in
-                await self.restoreReadingBookmark(bookmark, lastUsed: lastUsed)
+                await self.restoreReadingBookmark(bookmark, to: undoPoint)
             }
         }
     }
@@ -429,11 +429,11 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
     }
 
-    /// - Parameter lastUsed: The last used bookmark before the delete, which a reader in another tab still offers.
-    private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark, lastUsed: ReadingBookmarkSlot?) async {
+    /// - Parameter undoPoint: From before the delete, for a reader in another tab to offer the same bookmark again.
+    private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark, to undoPoint: LikelyReadingBookmark.UndoPoint) async {
         do {
             let restored = try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
-            likelyReadingBookmark.undone(ReadingBookmark(restored), lastUsed: lastUsed)
+            likelyReadingBookmark.undone(ReadingBookmark(restored), to: undoPoint)
         } catch {
             logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")
             self.error = error

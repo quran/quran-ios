@@ -16,8 +16,3 @@ enum SearchState {
     case searching
     case searchResult(_ results: [SearchResults])
 }
-
-enum KeyboardState {
-    case open
-    case closed
-}

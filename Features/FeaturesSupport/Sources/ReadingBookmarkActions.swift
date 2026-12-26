@@ -86,14 +86,14 @@ public struct ReadingBookmarkActions {
         quran: Quran,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
-        let lastUsed = likely.lastUsed
+        let undoPoint = likely.undoPoint
         // `likely` isn't told: it drops a deleted bookmark once it observes it, and would keep offering a saved one.
         let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {
                 do {
                     let restored = try await service.restoreDeletedReadingBookmark(bookmark, quran: quran)
-                    likely.undone(restored, lastUsed: lastUsed)
+                    likely.undone(restored, to: undoPoint)
                 } catch {
                     undoFailed(error)
                 }

@@ -107,6 +107,10 @@ final class SearchViewModel: ObservableObject {
     }
 
     func search(for term: String) {
+        if lastSearchFailed {
+            // Lets the same term be searched for again.
+            searchResultsTerm = nil
+        }
         searchTerm = term
         uiState = .search(term)
     }
@@ -125,6 +129,7 @@ final class SearchViewModel: ObservableObject {
     private var cancellables: Set<AnyCancellable> = []
     // `start()` reruns whenever the view reappears, and observation replays current values.
     private var searchResultsTerm: String?
+    private var lastSearchFailed = false
 
     private func search(for term: String) async throws -> [SearchResults] {
         searchState = .searching
@@ -156,9 +161,11 @@ final class SearchViewModel: ObservableObject {
                     switch result {
                     case .success(let results):
                         searchResultsTerm = term
+                        lastSearchFailed = false
                         searchState = .searchResult(results)
                     case .failure(let error):
                         searchResultsTerm = term
+                        lastSearchFailed = true
                         self.error = error
                         searchState = .searchResult([])
                     }

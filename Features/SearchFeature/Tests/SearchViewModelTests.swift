@@ -53,6 +53,41 @@ final class SearchViewModelTests: XCTestCase {
         XCTAssertEqual(sut.searchResults, results)
     }
 
+    func test_submittingAgain_retriesFailedSearch() async throws {
+        let quranFileURL = databasesURL.appendingPathComponent("quran.db")
+        let sut = makeSUT(quranFileURL: quranFileURL)
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+        await settle()
+        sut.search(for: "الرحمن")
+        await waitUntil { sut.error != nil && sut.searchResults == [] }
+
+        try FileManager.default.copyItem(at: QuranResources.quranUthmaniV2Database, to: quranFileURL)
+        sut.searchForUserTypedTerm()
+
+        await waitUntil { sut.searchResults?.isEmpty == false }
+    }
+
+    func test_start_doesNotRetryFailedSearch_whenViewReappears() async throws {
+        let quranFileURL = databasesURL.appendingPathComponent("quran.db")
+        let sut = makeSUT(quranFileURL: quranFileURL)
+        var task = Task { await sut.start() }
+        await settle()
+        sut.search(for: "الرحمن")
+        await waitUntil { sut.error != nil && sut.searchResults == [] }
+        sut.error = nil
+
+        try FileManager.default.copyItem(at: QuranResources.quranUthmaniV2Database, to: quranFileURL)
+        task.cancel()
+        await task.value
+        task = Task { await sut.start() }
+        defer { task.cancel() }
+        await settle()
+
+        XCTAssertEqual(sut.searchResults, [])
+        XCTAssertNil(sut.error)
+    }
+
     func test_search_doesNotSendSearchTermToAnalytics() async {
         let term = "الرحمن"
         let analytics = AnalyticsLibrarySpy()
@@ -73,12 +108,15 @@ final class SearchViewModelTests: XCTestCase {
 
     private var databasesURL: URL!
 
-    private func makeSUT(analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy()) -> SearchViewModel {
+    private func makeSUT(
+        analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy(),
+        quranFileURL: URL = QuranResources.quranUthmaniV2Database
+    ) -> SearchViewModel {
         SearchViewModel(
             analytics: analytics,
             searchService: CompositeSearcher(
                 databasesURL: databasesURL,
-                quranFileURL: QuranResources.quranUthmaniV2Database
+                quranFileURL: quranFileURL
             ),
             navigateTo: { _ in }
         )

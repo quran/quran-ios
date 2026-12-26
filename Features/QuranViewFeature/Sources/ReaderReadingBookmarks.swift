@@ -87,8 +87,7 @@ final class ReaderReadingBookmarks {
         at target: ReadingBookmarkTarget,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> ReadingBookmarkChange? {
-        // A clock set back gives a negative time.
-        if let lastRibbonTap, (0 ..< Self.doubleTapDuration).contains(time.now.timeIntervalSince(lastRibbonTap)) {
+        if let lastRibbonTap, time.uptime - lastRibbonTap < Self.doubleTapDuration {
             logger.info("Quran: ignore the second tap on a reading bookmark ribbon")
             return nil
         }
@@ -98,7 +97,7 @@ final class ReaderReadingBookmarks {
 
     /// For a tap that only closed the popover, so a double tap doesn't also change the bookmark.
     func noteRibbonTap() {
-        lastRibbonTap = time.now
+        lastRibbonTap = time.uptime
     }
 
     /// Decides from `bookmark` as the popover or the ribbon showed it. Returns nil while another change is saving.
@@ -202,7 +201,7 @@ final class ReaderReadingBookmarks {
     private let addBuilder: AddReadingBookmarkBuilder
     private let time: SystemTime
     private var isMutating = false
-    private var lastRibbonTap: Date?
+    private var lastRibbonTap: TimeInterval?
     private var cancellables: Set<AnyCancellable> = []
 
     /// This reader's latest change to each slot, kept until the observer shows it or anything newer.

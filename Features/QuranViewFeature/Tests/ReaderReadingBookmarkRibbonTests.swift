@@ -72,15 +72,26 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         await observe { $0.isEmpty }
 
         try await tap(drawnButton(at: [20]))
-        time.now += 0.49
+        time.uptime += 0.49
         let second = try await tap(drawnButton(at: [20]))
         let teal = try await stored(.teal)
         XCTAssertNil(second)
         XCTAssertEqual(teal.place, .page(page(20)))
 
-        time.now += 0.01
+        time.uptime += 0.01
         let third = try await tap(drawnButton(at: [20]))
         XCTAssertEqual(third?.action, .clear)
+    }
+
+    func test_secondTap_afterTheClockIsSet_isStillIgnored() async throws {
+        await observe { $0.isEmpty }
+
+        try await tap(drawnButton(at: [20]))
+        time.now += 3600
+        time.uptime += 0.2
+        let second = try await tap(drawnButton(at: [20]))
+
+        XCTAssertNil(second)
     }
 
     func test_tap_rightAfterOneThatClosedThePopover_isIgnored() async throws {
@@ -100,7 +111,7 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         while !sut.isChanging {
             await Task.yield()
         }
-        time.now += 10
+        time.uptime += 10
         let second = try await tap(button)
         let firstChange = try await first.value
 

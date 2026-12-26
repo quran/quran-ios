@@ -37,7 +37,6 @@ public struct QuranInput {
     /// The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
     public private(set) var openedReadingBookmark: ReadingBookmarkSlot?
 
-    /// The ayah the Quran opened at, or the page when it didn't open at an ayah.
     public var openedPlace: ReadingBookmarkPlace {
         navigationAyah.map { .ayah($0) } ?? .page(initialPage)
     }

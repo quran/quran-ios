@@ -28,7 +28,6 @@ public struct MobileSyncReadingBookmarkService {
         return .init(sequence)
     }
 
-    /// Sets `slot`'s bookmark, or moves it there.
     @discardableResult
     public func setReadingBookmark(
         at place: ReadingBookmarkPlace,
@@ -90,10 +89,7 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(bookmark, quran: quran)
     }
 
-    /// Gives `slot`, one of `ReadingBookmarks.slotsToAdd`, a name and a place, or no place yet, in one save.
-    ///
-    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, and `TextLengthLimitError` when `name`
-    ///   is blank or too long.
+    /// - Throws: `ReadingBookmarkInUseError`, or `TextLengthLimitError` when `name` is blank or too long.
     @discardableResult
     public func addReadingBookmark(
         in slot: ReadingBookmarkSlot,
@@ -115,7 +111,7 @@ public struct MobileSyncReadingBookmarkService {
         }
     }
 
-    /// Empties `slot`'s name and place in one save. Deleting an empty one changes nothing.
+    /// Empties the name too, unlike `clearReadingBookmark(in:)`.
     @discardableResult
     public func deleteReadingBookmark(in slot: ReadingBookmarkSlot, quran: Quran) async throws -> ReadingBookmark {
         let bookmark = try await quranDataService.deleteReadingBookmark(slot: slot.mobileSyncSlot)

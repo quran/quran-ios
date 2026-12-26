@@ -21,7 +21,6 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    /// The bookmark a button at `target` acts on.
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
         switch target {
         case .pages(_, let pages):
@@ -31,8 +30,7 @@ public struct ReadingBookmarkActions {
         }
     }
 
-    /// Clears `bookmark` when it's at `target`, and otherwise sets it or moves it there, deciding from `bookmark` as
-    /// the caller last saw it. Undo also puts back the last used bookmark.
+    /// Decides whether to clear, move or set from `bookmark` as the caller last saw it.
     public func toggle(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,

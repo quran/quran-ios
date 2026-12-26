@@ -32,7 +32,7 @@ public struct ContentImageBuilder {
     @ViewBuilder
     public func build(
         at page: Page,
-        onAyahReadingBookmarkTap: @escaping (AyahNumber, CGPoint) -> Void,
+        onAyahReadingBookmarkTap: @escaping (AyahNumber) -> Void,
         onPageReadingBookmarkTap: @escaping (CGRect) -> Void
     ) -> some View {
         let reading = ReadingPreferences.shared.reading

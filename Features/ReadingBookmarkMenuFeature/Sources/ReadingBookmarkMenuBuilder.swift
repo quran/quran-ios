@@ -23,8 +23,13 @@ public struct ReadingBookmarkMenuBuilder {
         build(target: .pages(page, pages), undoFailed: undoFailed)
     }
 
-    public func build(ayah: AyahNumber, undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
-        build(target: .ayah(ayah), undoFailed: undoFailed)
+    /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
+    public func build(
+        ayah: AyahNumber,
+        bookmarks: ReadingBookmarks?,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) -> UIViewController {
+        build(target: .ayah(ayah), bookmarks: bookmarks, undoFailed: undoFailed)
     }
 
     /// The reader bar's popover for the likely reading at `pages`, or, with `showsList`, the list of every reading
@@ -55,15 +60,22 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func build(
         target: ReadingBookmarkMenuViewModel.Target,
+        bookmarks: ReadingBookmarks? = nil,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) -> UIViewController {
-        let view = ReadingBookmarkMenuView(viewModel: listViewModel(target: target, undoFailed: undoFailed))
+        let viewModel = listViewModel(target: target, bookmarks: bookmarks, undoFailed: undoFailed)
+        let view = ReadingBookmarkMenuView(viewModel: viewModel)
             .enableToastPresenter()
-        return AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        let viewController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        if bookmarks != nil {
+            viewController.preferredContentSize = ReadingBookmarkMenuView.contentSize(for: viewModel)
+        }
+        return viewController
     }
 
     private func listViewModel(
         target: ReadingBookmarkMenuViewModel.Target,
+        bookmarks: ReadingBookmarks? = nil,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) -> ReadingBookmarkMenuViewModel {
         let service = container.readingBookmarkService()
@@ -71,6 +83,7 @@ public struct ReadingBookmarkMenuBuilder {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: container.likelyReadingBookmark),
             target: target,
+            bookmarks: bookmarks,
             undoFailed: undoFailed
         )
     }

@@ -18,18 +18,26 @@ struct ReadingBookmarkMenuView: View {
     @StateObject var viewModel: ReadingBookmarkMenuViewModel
 
     var body: some View {
-        ReadingBookmarkMenuContent(
-            error: $viewModel.error,
-            draftNames: $viewModel.draftNames,
-            editMode: viewModel.editModeBinding,
-            items: viewModel.items,
-            currentPlaces: viewModel.target.currentPlaces,
-            isEnabled: !viewModel.isMutating,
-            start: { await viewModel.start() },
-            saveNames: { await viewModel.saveNames(in: $0) },
-            delete: { slot in await delete(slot) },
-            select: { slot in await select(slot) }
-        )
+        PreferredContentSizeMatchesScrollView {
+            ScrollView {
+                ReadingBookmarkMenuContent(
+                    viewModel: viewModel,
+                    delete: { slot in await delete(slot) },
+                    select: { slot in await select(slot) }
+                )
+            }
+        }
+        .task {
+            await viewModel.start()
+        }
+        .errorAlert(error: $viewModel.error)
+    }
+
+    /// The size that shows the whole list, known before it's on screen.
+    static func contentSize(for viewModel: ReadingBookmarkMenuViewModel) -> CGSize {
+        let content = ReadingBookmarkMenuContent(viewModel: viewModel, delete: { _ in }, select: { _ in })
+        return UIHostingController(rootView: content)
+            .sizeThatFits(in: CGSize(width: 320, height: CGFloat.greatestFiniteMagnitude))
     }
 
     // MARK: Private
@@ -55,14 +63,12 @@ struct ReadingBookmarkMenuView: View {
 
 @MainActor
 struct ReadingBookmarkMenuContent: View {
-    @Binding var error: Error?
     @Binding var draftNames: [ReadingBookmarkSlot: String]
     @Binding var editMode: EditMode
 
     let items: [ReadingBookmarkMenuViewModel.Item]
     let currentPlaces: [ReadingBookmarkPlace]
     let isEnabled: Bool
-    let start: AsyncAction
     let saveNames: ([ReadingBookmarkSlot]) async -> Bool
     let delete: AsyncItemAction<ReadingBookmarkSlot>
     let select: AsyncItemAction<ReadingBookmarkSlot>
@@ -71,38 +77,30 @@ struct ReadingBookmarkMenuContent: View {
     @ScaledMetric private var headerSpacing = 8.0
 
     var body: some View {
-        PreferredContentSizeMatchesScrollView {
-            ScrollView {
-                VStack(spacing: 0) {
-                    header
+        VStack(spacing: 0) {
+            header
 
-                    // The rows are one group: one separator below the header, none between rows.
-                    if !items.isEmpty {
-                        NoorMenuGroupSeparator()
-                    }
+            // The rows are one group: one separator below the header, none between rows.
+            if !items.isEmpty {
+                NoorMenuGroupSeparator()
+            }
 
-                    ForEach(items) { item in
-                        ReadingBookmarkMenuRow(
-                            item: item,
-                            currentPlaces: currentPlaces,
-                            name: Binding(
-                                get: { draftNames[item.slot] ?? item.name ?? "" },
-                                set: { draftNames[item.slot] = $0 }
-                            ),
-                            isEnabled: isEnabled,
-                            editMode: editMode,
-                            save: { await saveNames([item.slot]) },
-                            delete: { await delete(item.slot) },
-                            select: { await select(item.slot) }
-                        )
-                    }
-                }
+            ForEach(items) { item in
+                ReadingBookmarkMenuRow(
+                    item: item,
+                    currentPlaces: currentPlaces,
+                    name: Binding(
+                        get: { draftNames[item.slot] ?? item.name ?? "" },
+                        set: { draftNames[item.slot] = $0 }
+                    ),
+                    isEnabled: isEnabled,
+                    editMode: editMode,
+                    save: { await saveNames([item.slot]) },
+                    delete: { await delete(item.slot) },
+                    select: { await select(item.slot) }
+                )
             }
         }
-        .task {
-            await start()
-        }
-        .errorAlert(error: $error)
     }
 
     /// Puts the Edit button under the title at accessibility sizes, so neither breaks mid-word.
@@ -138,9 +136,27 @@ struct ReadingBookmarkMenuContent: View {
     }
 }
 
+extension ReadingBookmarkMenuContent {
+    init(
+        viewModel: ReadingBookmarkMenuViewModel,
+        delete: @escaping AsyncItemAction<ReadingBookmarkSlot>,
+        select: @escaping AsyncItemAction<ReadingBookmarkSlot>
+    ) {
+        self.init(
+            draftNames: Binding(get: { viewModel.draftNames }, set: { viewModel.draftNames = $0 }),
+            editMode: viewModel.editModeBinding,
+            items: viewModel.items,
+            currentPlaces: viewModel.target.currentPlaces,
+            isEnabled: !viewModel.isMutating,
+            saveNames: { await viewModel.saveNames(in: $0) },
+            delete: delete,
+            select: select
+        )
+    }
+}
+
 #Preview {
     ReadingBookmarkMenuContent(
-        error: .constant(nil),
         draftNames: .constant([:]),
         editMode: .constant(.inactive),
         items: [
@@ -162,7 +178,6 @@ struct ReadingBookmarkMenuContent: View {
         ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isEnabled: true,
-        start: {},
         saveNames: { _ in true },
         delete: { _ in },
         select: { _ in }
@@ -171,7 +186,6 @@ struct ReadingBookmarkMenuContent: View {
 
 #Preview("Edit") {
     ReadingBookmarkMenuContent(
-        error: .constant(nil),
         draftNames: .constant([:]),
         editMode: .constant(.active),
         items: [
@@ -181,7 +195,6 @@ struct ReadingBookmarkMenuContent: View {
         ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isEnabled: true,
-        start: {},
         saveNames: { _ in true },
         delete: { _ in },
         select: { _ in }

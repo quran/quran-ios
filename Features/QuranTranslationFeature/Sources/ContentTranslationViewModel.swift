@@ -356,6 +356,13 @@ public final class ContentTranslationViewModel: ObservableObject {
         tracker.itemAtPoint(point)?.ayah
     }
 
+    /// Covers only the rows on screen or near it, since the list doesn't keep the others.
+    func globalFrame(of ayahs: [AyahNumber]) -> CGRect {
+        let ayahs = Set(ayahs)
+        return tracker.frames { $0.ayah.map(ayahs.contains) ?? false }
+            .reduce(CGRect.null) { $0.union($1) }
+    }
+
     func commitLoadedContent(
         verses: [AyahNumber],
         translations: [Translation],

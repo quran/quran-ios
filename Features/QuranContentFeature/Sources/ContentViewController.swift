@@ -120,11 +120,11 @@ public final class ContentViewController: UIViewController, UIGestureRecognizerD
         switch sender.state {
         case .began:
             if let verse = verse(at: globalPoint) {
-                viewModel.onViewLongPressStarted(at: point, sourceView: targetView, verse: verse)
+                viewModel.onViewLongPressStarted(at: verse)
             }
         case .changed:
             if let verse = verse(at: globalPoint) {
-                viewModel.onViewLongPressChanged(to: point, verse: verse)
+                viewModel.onViewLongPressChanged(to: verse)
             }
         case .ended:
             viewModel.onViewLongPressEnded()

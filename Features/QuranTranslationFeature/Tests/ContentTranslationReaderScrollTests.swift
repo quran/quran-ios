@@ -108,6 +108,21 @@ final class ContentTranslationReaderScrollTests: XCTestCase {
         await waitUntilScrolled(list)
     }
 
+    func testGlobalFrameSurroundsTheVersesRowsOnScreen() async throws {
+        let list = try hostList()
+        defer { list.window.isHidden = true }
+        await waitUntilScrolled(list)
+        let pageVerses = Quran.hafsMadani1405.pages[2].verses
+        let lastVerse = try XCTUnwrap(pageVerses.last)
+
+        let frame = list.viewModel.globalFrame(of: [lastVerse]).intersection(list.window.bounds)
+
+        XCTAssertFalse(frame.isEmpty)
+        XCTAssertEqual(list.viewModel.ayahAtPoint(CGPoint(x: frame.midX, y: frame.minY + 1)), lastVerse)
+        XCTAssertNotEqual(list.viewModel.ayahAtPoint(CGPoint(x: frame.midX, y: frame.minY - 1)), lastVerse)
+        XCTAssertTrue(list.viewModel.globalFrame(of: [pageVerses[0]]).intersection(list.window.bounds).isEmpty)
+    }
+
     // MARK: Private
 
     private struct HostedList {

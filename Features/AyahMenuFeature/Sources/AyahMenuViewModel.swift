@@ -33,7 +33,7 @@ public protocol AyahMenuListener: AnyObject {
     func showTranslation(_ verses: [AyahNumber])
     func showNotes(for verses: [AyahNumber], addingNewNote: Bool) async
     func showCollectionEditor(for verses: [AyahNumber])
-    func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at point: CGPoint)
+    func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at rect: CGRect)
 }
 
 // MARK: - ViewModel
@@ -42,7 +42,7 @@ public protocol AyahMenuListener: AnyObject {
 final class AyahMenuViewModel {
     struct Deps {
         let sourceView: UIView
-        let pointInView: CGPoint
+        let sourceRect: CGRect
         let verses: [AyahNumber]
         let textRetriever: ShareableVerseTextRetriever
         let notes: [QuranAnnotations.Note]
@@ -70,6 +70,10 @@ final class AyahMenuViewModel {
 
     var selectedAyah: AyahNumber? {
         deps.verses.count == 1 ? deps.verses.first : nil
+    }
+
+    var title: MultipartText {
+        "\(ayahRange: deps.verses[0] ... deps.verses[deps.verses.count - 1])"
     }
 
     var isTranslationView: Bool {
@@ -221,7 +225,7 @@ final class AyahMenuViewModel {
         listener?.showReadingBookmarkMenu(
             for: ayah,
             in: deps.sourceView,
-            at: deps.pointInView
+            at: deps.sourceRect
         )
     }
 
@@ -240,7 +244,8 @@ final class AyahMenuViewModel {
         do {
             let lines = try await retrieveSelectedAyahText()
             let withNewLines = lines.joined(separator: "\n")
-            listener?.shareText([withNewLines], in: deps.sourceView, at: deps.pointInView)
+            let point = CGPoint(x: deps.sourceRect.midX, y: deps.sourceRect.midY)
+            listener?.shareText([withNewLines], in: deps.sourceView, at: point)
             deps.analytics.shareVerses(deps.verses)
         } catch {
             if error.isCancelled {

@@ -129,7 +129,7 @@ final class ReaderReadingBookmarks {
     }
 
     func list(at ayah: AyahNumber, undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
-        menuBuilder.build(ayah: ayah, undoFailed: undoFailed)
+        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks, undoFailed: undoFailed)
     }
 
     // MARK: Private

@@ -39,6 +39,19 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertFalse(sut.isMutating)
     }
 
+    func test_showsTheGivenBookmarks_beforeStarting() async throws {
+        let placed = try await ReadingBookmark(service.setReadingBookmark(at: .ayah(ayah(1)), slot: .orange))
+        let sut = ReadingBookmarkMenuViewModel(
+            service: service,
+            actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
+            target: .ayah(ayah(1)),
+            bookmarks: ReadingBookmarks([placed], quran: .hafsMadani1405),
+            undoFailed: { _ in }
+        )
+
+        XCTAssertEqual(sut.items.map(\.place), [nil, .ayah(ayah(1)), nil])
+    }
+
     func test_start_exposesStoredPlacementsAndTarget() async throws {
         let selectedAyah = ayah(2)
         try await service.setReadingBookmark(at: .ayah(selectedAyah), slot: .teal)

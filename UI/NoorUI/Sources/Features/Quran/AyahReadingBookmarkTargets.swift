@@ -19,7 +19,7 @@ public struct AyahReadingBookmarkTargets: View {
         markers: [AyahMarkerPlacement],
         bookmarks: [AyahNumber: [ReadingBookmarkIndicator]],
         pressedAyah: Binding<AyahNumber?>,
-        onTap: @escaping (AyahNumber, CGPoint) -> Void
+        onTap: @escaping (AyahNumber) -> Void
     ) {
         self.markers = markers
         self.bookmarks = bookmarks
@@ -44,7 +44,7 @@ public struct AyahReadingBookmarkTargets: View {
                         onPressedChange: { isPressed in
                             pressedAyah = Self.pressedAyah(pressedAyah, after: placement.ayah, isPressed: isPressed)
                         },
-                        action: { onTap(placement.ayah, $0) }
+                        action: { onTap(placement.ayah) }
                     )
                     .position(x: frame.midX, y: frame.midY)
                 }
@@ -70,7 +70,7 @@ public struct AyahReadingBookmarkTargets: View {
 
     private let markers: [AyahMarkerPlacement]
     private let bookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
-    private let onTap: (AyahNumber, CGPoint) -> Void
+    private let onTap: (AyahNumber) -> Void
 }
 
 /// An invisible button that opens the ayah menu for a bookmarked marker.
@@ -79,12 +79,10 @@ struct AyahReadingBookmarkButton: View {
     let bookmarks: [ReadingBookmarkIndicator]
     let size: CGSize
     var onPressedChange: (Bool) -> Void = { _ in }
-    let action: (CGPoint) -> Void
+    let action: () -> Void
 
     var body: some View {
-        Button {
-            action(CGPoint(x: globalFrame.midX, y: globalFrame.midY))
-        } label: {
+        Button(action: action) {
             Color.clear
                 .frame(width: size.width, height: size.height)
                 .minimumTouchTarget()
@@ -92,7 +90,6 @@ struct AyahReadingBookmarkButton: View {
         .buttonStyle(ReadingBookmarkPressReportingStyle(onPressedChange: onPressedChange))
         .accessibilityLabel(accessibilityLabel)
         .accessibilityIdentifier("ayah-reading-bookmark-\(ayah.sura.suraNumber)-\(ayah.ayah)")
-        .onGlobalFrameChanged { globalFrame = $0 }
         // A target removed mid-press, say by a sync, never reports its release.
         .onDisappear { onPressedChange(false) }
     }
@@ -100,6 +97,4 @@ struct AyahReadingBookmarkButton: View {
     var accessibilityLabel: String {
         bookmarks.accessibilityLabel(prefixedBy: ayah.localizedName)
     }
-
-    @State private var globalFrame: CGRect = .zero
 }

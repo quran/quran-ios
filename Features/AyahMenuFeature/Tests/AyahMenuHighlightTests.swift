@@ -207,7 +207,7 @@ final class AyahMenuHighlightTests: XCTestCase {
         let unavailableDatabase = URL(fileURLWithPath: "/tmp/unavailable-quran-database")
         return AyahMenuViewModel(deps: .init(
             sourceView: UIView(),
-            pointInView: .zero,
+            sourceRect: .zero,
             verses: verses,
             textRetriever: ShareableVerseTextRetriever(databasesURL: unavailableDatabase, quranFileURL: unavailableDatabase),
             notes: [],

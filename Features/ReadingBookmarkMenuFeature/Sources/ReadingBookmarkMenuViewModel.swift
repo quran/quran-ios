@@ -20,18 +20,21 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
+    /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
     /// - Parameter undoFailed: Tells the user why undoing a delete changed nothing, since this dialog may be closed by
     ///   then.
     init(
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
         target: Target,
+        bookmarks: ReadingBookmarks? = nil,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) {
         self.service = service
         self.actions = actions
         self.target = target
         self.undoFailed = undoFailed
+        storedBookmarks = bookmarks
     }
 
     // MARK: Internal

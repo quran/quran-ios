@@ -66,7 +66,7 @@ struct TextPartView: View {
 
     let part: TextPart
     let size: MultipartText.FontSize
-    /// Off inside unbreakable groups, which keep their parts on one line.
+    var alignment = HorizontalAlignment.leading
     var wrapsReferences = false
     /// Punctuation that ends a reference's last line, such as the comma after a sura name.
     var trailingPunctuation: String?
@@ -86,6 +86,7 @@ struct TextPartView: View {
             QuranReferenceView(
                 reference: .sura(sura, nameStyle: nameStyle),
                 size: size,
+                alignment: alignment,
                 emphasizesSura: emphasizesSura,
                 wrapsWhenNarrow: wrapsReferences,
                 trailingPunctuation: trailingPunctuation,
@@ -95,6 +96,7 @@ struct TextPartView: View {
             QuranReferenceView(
                 reference: .ayah(ayah, nameStyle: nameStyle),
                 size: size,
+                alignment: alignment,
                 emphasizesSura: emphasizesSura,
                 wrapsWhenNarrow: wrapsReferences,
                 trailingPunctuation: trailingPunctuation,
@@ -106,9 +108,19 @@ struct TextPartView: View {
             QuranReferenceView(
                 reference: .ayahs(ayahs, nameStyle: nameStyle),
                 size: size,
+                alignment: alignment,
                 wrapsWhenNarrow: wrapsReferences,
                 trailingPunctuation: trailingPunctuation,
                 rendersTailOnly: rendersReferenceTail
+            )
+        case .unbreakable(let parts) where wrapsReferences && parts.count == 2 && parts[1].plainText != nil:
+            // Lets a wide reference wrap, with the text after it, like a range's " –", on its last line.
+            TextPartView(
+                part: parts[0],
+                size: size,
+                alignment: alignment,
+                wrapsReferences: true,
+                trailingPunctuation: parts[1].plainText
             )
         case .accessibilityLabeled(let parts, _), .unbreakable(let parts):
             HStack(alignment: .firstTextBaseline, spacing: 0) {
@@ -184,6 +196,13 @@ enum TextPart {
     )
 
     // MARK: Internal
+
+    var plainText: String? {
+        if case .plain(let text) = self {
+            return text
+        }
+        return nil
+    }
 
     func rawValue(locale: Locale) -> String {
         switch self {
@@ -498,6 +517,7 @@ private struct MultiPartTextView: View {
                                 TextPartView(
                                     part: punctuated[i].part,
                                     size: size,
+                                    alignment: alignment.horizontal,
                                     wrapsReferences: wrapsReferences,
                                     trailingPunctuation: punctuated[i].trailingPunctuation
                                 )
@@ -511,6 +531,7 @@ private struct MultiPartTextView: View {
                                 TextPartView(
                                     part: punctuated[i].part,
                                     size: size,
+                                    alignment: alignment.horizontal,
                                     wrapsReferences: wrapsReferences,
                                     trailingPunctuation: punctuation,
                                     rendersReferenceTail: true
@@ -547,7 +568,7 @@ private struct MultiPartTextView: View {
     private func wrapped(_ parts: [TextPart], wrapsReferences: Bool) -> some View {
         wrap {
             ForEach(0 ..< parts.count, id: \.self) { i in
-                TextPartView(part: parts[i], size: size, wrapsReferences: wrapsReferences)
+                TextPartView(part: parts[i], size: size, alignment: alignment.horizontal, wrapsReferences: wrapsReferences)
             }
         }
     }

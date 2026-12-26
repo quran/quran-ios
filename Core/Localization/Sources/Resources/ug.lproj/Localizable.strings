@@ -442,6 +442,14 @@
 "bookmarks.reading.move-named-here" = "بۇ يەرگە يۆتكەش: %@";
 /* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.clear-named" = "ئېلىۋېتىش: %@";
+/* VoiceOver hint for the reader's reading bookmark button when a tap places the bookmark, which isn't set yet. "It" is the reading bookmark, which VoiceOver has just read. */
+"bookmarks.reading.set-here.hint" = "ئۇنى بۇ بەتكە قويىدۇ.";
+/* VoiceOver hint for the reader's reading bookmark button when a tap moves the bookmark here from another page or ayah. "It" is the reading bookmark, which VoiceOver has just read. */
+"bookmarks.reading.move-here.hint" = "ئۇنى بۇ بەتكە يۆتكەيدۇ.";
+/* VoiceOver hint for the reader's reading bookmark button when a tap takes the bookmark off this page. Use the same word as "bookmarks.reading.clear", not the word for Delete. "It" is the reading bookmark, which VoiceOver has just read. */
+"bookmarks.reading.clear.hint" = "ئۇنى بۇ بەتتىن ئېلىۋېتىدۇ.";
+/* VoiceOver hint for the reader's reading bookmark button when a tap changes nothing yet, but shows what can be done with the bookmark. "Its" is the reading bookmark's, which VoiceOver has just read. */
+"bookmarks.reading.choices.hint" = "ئۇنىڭ تاللانمىلىرىنى ئاچىدۇ.";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "«%1$@» خەتكۈچى %2$@ دا ساقلاندى";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */

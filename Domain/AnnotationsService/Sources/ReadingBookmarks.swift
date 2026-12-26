@@ -38,6 +38,12 @@ public struct ReadingBookmarks: Equatable, Sendable {
         all.compactMap(PlacedReadingBookmark.init)
     }
 
+    /// Whether no bookmark but `slot`'s has a name or a place.
+    public func isOnlyOneInUse(_ slot: ReadingBookmarkSlot) -> Bool {
+        let unused = slotsToAdd
+        return all.allSatisfy { $0.slot == slot || unused.contains($0.slot) }
+    }
+
     public subscript(slot: ReadingBookmarkSlot) -> ReadingBookmark {
         guard let bookmark = all.first(where: { $0.slot == slot }) else {
             preconditionFailure("MobileCore returns every slot")

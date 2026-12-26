@@ -56,6 +56,10 @@ final class ReaderReadingBookmarks {
         }
     }
 
+    func pagesShown(_ pages: [Page]) {
+        likely.pagesShown(pages)
+    }
+
     /// The button for `pages`, or nil while no page shows.
     func button(for pages: [Page]) -> ReaderReadingBookmarkButton? {
         guard let page = pages.min() else {

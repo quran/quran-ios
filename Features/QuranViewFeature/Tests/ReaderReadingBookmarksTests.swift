@@ -65,6 +65,20 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertEqual(sut.button(for: [page(111)])?.slot, .teal)
     }
 
+    func test_openingOnASpread_keepsTheReadingOnItsSecondPageWhilePagingOn() async throws {
+        try await place(.teal, at: page(100))
+        try await place(.red, at: page(500))
+
+        sut = makeSUT(openedAt: page(99))
+        await observe { $0.count == 2 }
+        // The reader shows the page alone until it's laid out.
+        sut.pagesShown([page(99)])
+        sut.pagesShown([page(99), page(100)])
+
+        XCTAssertEqual(sut.button(for: [page(99), page(100)])?.slot, .teal)
+        XCTAssertEqual(sut.button(for: [page(101), page(102)])?.slot, .teal)
+    }
+
     func test_openingWithNonePlaced_afterUsingOrange_offersTeal() async {
         likely.use(.orange)
 

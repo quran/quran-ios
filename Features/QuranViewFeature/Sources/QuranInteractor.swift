@@ -386,6 +386,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
     private func setVisiblePages(_ pages: [Page]) {
         logger.info("Quran: set visible pages \(pages)")
         presenter?.setVisiblePages(pages)
+        readingBookmarks.pagesShown(pages)
         showPageBookmarkIfNeeded(for: pages)
     }
 

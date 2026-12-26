@@ -489,7 +489,7 @@
 /* Message of the alert when someone has three reading bookmarks. It names what they can use as often as they like: "bookmarks.highlights" and "bookmarks.collections". */
 "bookmarks.reading.limit.message" = "Sorotan dan koleksi tiada had.";
 /* The same alert in Bookmarks, where no ayah is selected: "bookmarks.reading.limit.message", then where to find both. "Hold" is a long press on an ayah of the Quran page. */
-"bookmarks.reading.limit.message-outside-reader" = "Sorotan dan koleksi tiada had. Untuk menggunakannya, tekan dan tahan pada Ayah semasa membaca.";
+"bookmarks.reading.limit.message-outside-reader" = "Sorotan dan koleksi tiada had. Untuk menggunakannya, tekan dan tahan pada ayat semasa membaca.";
 /* Button in the alert when someone has three reading bookmarks. It opens the ayah's menu, where they can highlight it. */
 "bookmarks.reading.limit.highlight" = "Sorot ayat...";
 /* VoiceOver state when the additional reading bookmarks are visible. */

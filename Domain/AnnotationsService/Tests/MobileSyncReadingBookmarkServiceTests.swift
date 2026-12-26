@@ -131,7 +131,7 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
 
         // Other platforms read these slots, so a swapped mapping must fail even though it round-trips.
         let slots = bookmarks.compactMap { bookmark -> String? in
-            guard case let .ayah(_, ayah) = bookmark.placement else { return nil }
+            guard case let .ayah(_, ayah) = bookmark.place else { return nil }
             return "\(bookmark.slot) 2:\(ayah)"
         }
         XCTAssertEqual(slots.sorted(), ["orange 2:2", "red 2:3", "teal 2:1"])
@@ -300,8 +300,8 @@ final class MobileSyncReadingBookmarkServiceTests: XCTestCase {
         MobileSyncReadingBookmark(
             id: "1",
             slot: .teal,
-            placement: .page(page, mushaf: mushaf),
             name: name,
+            place: .page(page, mushaf: mushaf),
             lastUpdated: Date(timeIntervalSince1970: 0)
         )
     }

@@ -95,7 +95,7 @@ final class HeldItemEditorTests: XCTestCase {
 
     func test_rowEdit_renamesReadingBookmarks_thatAreTooLongOrRefused() {
         let lookup = HeldItemLookup(readingBookmarks: [
-            MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: "Ramadan", lastUpdated: Date()),
+            MobileSyncReadingBookmark(id: "rb", slot: .orange, name: "Ramadan", place: nil, lastUpdated: Date()),
         ])
 
         let rows = HeldItemRow.rows(
@@ -108,7 +108,7 @@ final class HeldItemEditorTests: XCTestCase {
 
     func test_lookup_skipsReadingBookmarksThatWereNeverSaved() {
         var lookup = HeldItemLookup()
-        let saved = MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: nil, lastUpdated: Date())
+        let saved = MobileSyncReadingBookmark(id: "rb", slot: .orange, name: nil, place: nil, lastUpdated: Date())
 
         lookup.apply(.readingBookmarks(MobileSyncReadingBookmarks([saved], mushaf: .madani1405)))
 

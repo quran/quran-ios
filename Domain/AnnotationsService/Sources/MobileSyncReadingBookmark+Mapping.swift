@@ -12,7 +12,7 @@ extension QuranAnnotations.ReadingBookmark {
         self.init(
             id: bookmark.id,
             slot: ReadingBookmarkSlot(bookmark.slot),
-            place: ReadingBookmarkPlace(bookmark.placement, quran: quran),
+            place: bookmark.place.flatMap { ReadingBookmarkPlace($0, quran: quran) },
             modifiedOn: bookmark.lastUpdated,
             name: bookmark.name
         )
@@ -24,16 +24,16 @@ extension MobileSyncReadingBookmark {
         self.init(
             id: bookmark.id,
             slot: bookmark.slot.mobileSyncSlot,
-            placement: Placement(bookmark.place),
             name: bookmark.name,
+            place: bookmark.place.map(MobileSyncReadingBookmarkPlace.init),
             lastUpdated: bookmark.modifiedOn
         )
     }
 }
 
 extension ReadingBookmarkPlace {
-    fileprivate init?(_ placement: MobileSyncReadingBookmark.Placement, quran: Quran) {
-        switch placement {
+    fileprivate init?(_ place: MobileSyncReadingBookmarkPlace, quran: Quran) {
+        switch place {
         case let .ayah(sura, ayah):
             guard let ayah = AyahNumber(quran: quran, sura: sura, ayah: ayah) else {
                 return nil
@@ -45,21 +45,6 @@ extension ReadingBookmarkPlace {
                 return nil
             }
             self = .page(page)
-        case .unplaced:
-            return nil
-        }
-    }
-}
-
-extension MobileSyncReadingBookmark.Placement {
-    fileprivate init(_ place: ReadingBookmarkPlace?) {
-        self = switch place {
-        case .ayah(let ayah):
-            .ayah(sura: ayah.sura.suraNumber, ayah: ayah.ayah)
-        case .page(let page):
-            .page(page.pageNumber, mushaf: page.quran.mobileSyncMushaf)
-        case nil:
-            .unplaced
         }
     }
 }

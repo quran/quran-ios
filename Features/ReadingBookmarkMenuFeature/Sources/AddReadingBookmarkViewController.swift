@@ -10,7 +10,7 @@ import UIKit
 import UIx
 
 @MainActor
-final class AddReadingBookmarkViewController: UIHostingController<AddReadingBookmarkView> {
+final class AddReadingBookmarkViewController: SheetHostingController<AddReadingBookmarkView> {
     // MARK: Lifecycle
 
     init(viewModel: AddReadingBookmarkViewModel) {
@@ -30,16 +30,6 @@ final class AddReadingBookmarkViewController: UIHostingController<AddReadingBook
     }
 
     // MARK: Internal
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        clearBackground()
-    }
-
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        clearBackground()
-    }
 
     func configureSheet(of navigationController: UINavigationController) {
         navigationController.modalPresentationStyle = .formSheet
@@ -64,13 +54,6 @@ final class AddReadingBookmarkViewController: UIHostingController<AddReadingBook
 
     private var sheetHeight: CGFloat {
         contentHeight + (navigationController?.navigationBar.frame.maxY ?? 0)
-    }
-
-    /// The hosting view's own background hides the sheet's glass. Earlier versions have no glass to show.
-    private func clearBackground() {
-        if #available(iOS 26.0, *) {
-            view.backgroundColor = nil
-        }
     }
 
     private func contentHeightChanged(to height: CGFloat) {

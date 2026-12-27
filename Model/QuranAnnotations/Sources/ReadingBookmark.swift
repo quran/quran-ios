@@ -47,7 +47,6 @@ public struct ReadingBookmark: Equatable, Sendable {
     public let modifiedOn: Date
     public let name: String?
 
-    /// Whether it has a name or a place, so there's something to clear or delete.
     public var isInUse: Bool {
         name != nil || place != nil
     }

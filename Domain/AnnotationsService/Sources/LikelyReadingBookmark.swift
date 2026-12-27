@@ -67,14 +67,13 @@ public final class LikelyReadingBookmark: ObservableObject {
         updateLastUsed(slot)
     }
 
-    /// For a bookmark added without a place. The Quran suggests it from the next time it opens until it's placed or
-    /// deleted, and a reader that's already open keeps its own.
+    /// For a bookmark added without a place. It's suggested from the next time the Quran opens, not in an open reader.
     public func added(_ bookmark: ReadingBookmark) {
         recordSave(of: bookmark)
         justAdded = bookmark.slot
     }
 
-    /// For a bookmark that got a place outside the reader, so it's no longer one just added.
+    /// For a bookmark that got a place outside the reader.
     public func forgetJustAdded(_ slot: ReadingBookmarkSlot) {
         if justAdded == slot {
             justAdded = nil
@@ -169,7 +168,7 @@ public final class LikelyReadingBookmark: ObservableObject {
         )
     }
 
-    /// Drops the saves `bookmarks` shows, and draws the rest over it.
+    /// Also drops the saves `bookmarks` already shows.
     private func applyPendingSaves(to bookmarks: ReadingBookmarks) -> ReadingBookmarks {
         pendingSaves = pendingSaves.filter { $0.value.isPending(in: bookmarks) }
         return pendingSaves.values.reduce(bookmarks) { $0.replacing($1.bookmark) }

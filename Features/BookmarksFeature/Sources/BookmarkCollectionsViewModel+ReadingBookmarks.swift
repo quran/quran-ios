@@ -13,7 +13,6 @@ import UIKit
 import VLogging
 
 extension BookmarkCollectionsViewModel {
-    /// Opens the Quran at the bookmark, or says how to set it.
     func selectReadingBookmark(_ bookmark: ReadingBookmark) {
         if let placed = PlacedReadingBookmark(bookmark) {
             navigateToReadingBookmark(placed)
@@ -29,7 +28,6 @@ extension BookmarkCollectionsViewModel {
         navigationController?.present(alert, animated: true)
     }
 
-    /// Opens the sheet that adds a reading bookmark, or says there's no room for one.
     func addReadingBookmark() {
         guard let readingBookmarks else {
             return
@@ -48,7 +46,6 @@ extension BookmarkCollectionsViewModel {
         navigationController?.present(sheet, animated: true)
     }
 
-    /// Takes the bookmark off its place and keeps its name.
     func clearReadingBookmark(_ bookmark: PlacedReadingBookmark) async -> Toast? {
         let undoPoint = likelyReadingBookmark.undoPoint
         do {
@@ -68,7 +65,6 @@ extension BookmarkCollectionsViewModel {
         }
     }
 
-    /// Empties the bookmark's name and place.
     func deleteReadingBookmark(_ bookmark: ReadingBookmark) async -> Toast? {
         guard let quran = readingBookmarks?.quran else {
             return nil
@@ -93,8 +89,7 @@ extension BookmarkCollectionsViewModel {
         renamingReadingBookmark = bookmark.slot
     }
 
-    /// Renames the reading bookmark in `slot`. Without a name, one that's set goes by its place, and one that isn't
-    /// keeps the name it has.
+    /// A blank name clears the one it has, unless the bookmark has no place.
     func renameReadingBookmark(in slot: ReadingBookmarkSlot) async {
         let name = readingBookmarkName.trimmingCharacters(in: .whitespacesAndNewlines)
         // The bookmark can be cleared or deleted while the alert is open.
@@ -120,7 +115,6 @@ extension BookmarkCollectionsViewModel {
         navigationController?.present(ReadingBookmarkLimitAlert.make(), animated: true)
     }
 
-    /// - Parameter undoPoint: From before the clear, for a reader in another tab to offer the same bookmark again.
     private func restoreClearedReadingBookmark(
         _ bookmark: PlacedReadingBookmark,
         to undoPoint: LikelyReadingBookmark.UndoPoint

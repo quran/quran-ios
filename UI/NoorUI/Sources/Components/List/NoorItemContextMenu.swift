@@ -3,8 +3,7 @@ import SwiftUI
 import UIx
 
 public extension View {
-    /// The long-press menu for an item the user can manage: Open, Rename, Clear, Delete and Delete All, each when the
-    /// item has it. An item with nothing but Open doesn't get a menu.
+    /// The long-press menu for an item the user can manage. An item with nothing but Open doesn't get one.
     ///
     /// Delete goes through the enclosing `NoorListRows` row's own delete, which also backs its swipe and Edit mode.
     func noorItemContextMenu(

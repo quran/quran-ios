@@ -11,8 +11,7 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Adds, sets, moves, clears, and deletes reading bookmarks. All but deleting, and adding without a place, make the
-/// reading the likely one. One added without a place becomes it the next time the Quran opens.
+/// All but deleting make the bookmark the likely one, though one added without a place only once the Quran opens again.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle

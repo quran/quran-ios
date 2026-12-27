@@ -9,7 +9,6 @@ import QuranAnnotations
 import SwiftUI
 import UIx
 
-/// Every reading bookmark in use, or the empty teal, with a row that adds another.
 @MainActor
 struct ReadingBookmarksSection: View {
     // MARK: Internal
@@ -62,7 +61,7 @@ struct ReadingBookmarksSection: View {
 
         let bookmark: ReadingBookmark
 
-        /// The empty teal is another row than the teal in use, so deleting the last one replaces its row.
+        /// So deleting the last one, when it's teal, replaces its row with the empty teal's.
         var id: ID {
             ID(slot: bookmark.slot, isInUse: bookmark.isInUse)
         }

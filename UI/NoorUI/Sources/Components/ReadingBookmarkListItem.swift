@@ -7,7 +7,6 @@ import QuranAnnotations
 import QuranLocalization
 import SwiftUI
 
-/// A reading bookmark's list row: its name, its place and when it was last set, or that it isn't set.
 @MainActor
 public struct ReadingBookmarkListItem: View {
     // MARK: Lifecycle
@@ -32,7 +31,6 @@ public struct ReadingBookmarkListItem: View {
 
     // MARK: Internal
 
-    /// A named bookmark shows its name, and its location moves to the subtitle. One with neither goes by its color.
     var title: MultipartText {
         if bookmark.name == nil, let place = bookmark.place {
             return place.title
@@ -40,7 +38,7 @@ public struct ReadingBookmarkListItem: View {
         return .text(bookmark.displayName)
     }
 
-    /// Every bookmark shows its page once: a page bookmark's location already names it.
+    /// Shows the page once: a page bookmark's location already names it.
     var subtitle: MultipartText {
         guard let place = bookmark.place else {
             return .text(l("bookmarks.reading.not-placed"))

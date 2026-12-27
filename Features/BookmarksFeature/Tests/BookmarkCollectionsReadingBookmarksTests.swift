@@ -255,7 +255,6 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         return sut
     }
 
-    /// Observes until the test ends, and returns once the reading bookmarks load.
     private func start(_ sut: BookmarkCollectionsViewModel) async {
         let task = Task { await sut.start() }
         addTeardownBlock { task.cancel() }

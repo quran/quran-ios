@@ -7,7 +7,7 @@ import UIKit
 
 @MainActor
 public enum ReadingBookmarkLimitAlert {
-    /// Offers both for an ayah. The actions run once the alert has closed.
+    /// The actions run once the alert has closed.
     public static func make(
         highlight: @escaping @MainActor () -> Void,
         saveToCollection: @escaping @MainActor () -> Void
@@ -23,7 +23,7 @@ public enum ReadingBookmarkLimitAlert {
         return alert
     }
 
-    /// Says where to find both, for a screen without an ayah.
+    /// For a screen without an ayah to highlight or save.
     public static func make() -> UIAlertController {
         let alert = UIAlertController(
             title: l("bookmarks.reading.limit.title"),

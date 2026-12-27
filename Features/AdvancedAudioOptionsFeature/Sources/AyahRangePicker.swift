@@ -87,11 +87,15 @@ private struct BoundaryRow: View {
             accessibilityValue: verse.localizedName,
             action: action
         ) {
+            // At accessibility sizes, a reference wider than the row wraps instead of pushing the row's icon and
+            // chevron off its edges. Other sizes keep it on one line.
             let reference: MultipartText = "\(ayah: verse)"
             reference
-                .view(ofSize: .body, allowsWrapping: false)
+                .view(ofSize: .body, allowsWrapping: dynamicTypeSize.isAccessibilitySize, wrapsWideReferences: true)
         }
     }
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 }
 
 @MainActor

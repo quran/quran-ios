@@ -24,8 +24,18 @@ struct AdvancedAudioOptionsView: View {
         CocoaNavigationView {
             AdvancedAudioOptionsRootView(viewModel: viewModel)
         }
-        .standardAppearance(.opaqueBackground().backgroundColor(.systemBackground))
-        .scrollEdgeAppearance(.opaqueBackground().backgroundColor(.systemBackground))
+        .opaqueBarBeforeLiquidGlass()
+    }
+}
+
+private extension CocoaNavigationView {
+    /// From iOS 26, keeps the system's Liquid Glass bar, which an opaque background would hide.
+    func opaqueBarBeforeLiquidGlass() -> Self {
+        if #available(iOS 26.0, *) {
+            return self
+        }
+        return standardAppearance(.opaqueBackground().backgroundColor(.systemBackground))
+            .scrollEdgeAppearance(.opaqueBackground().backgroundColor(.systemBackground))
     }
 }
 
@@ -93,9 +103,10 @@ struct AdvancedAudioOptionsRootViewUI: View {
                     action: .sync {
                         navigator?.push {
                             // The reciter list reads the safe area itself, so its background reaches the
-                            // sheet's sides and bottom, past the home indicator and iPhone Duo's vertical bar.
+                            // sheet's sides and bottom, past the home indicator and iPhone Duo's vertical bar, and
+                            // its top under a Liquid Glass bar.
                             StaticViewControllerRepresentable(viewController: recitersViewController())
-                                .ignoresSafeArea(.container, edges: [.horizontal, .bottom])
+                                .ignoresSafeArea(.container, edges: reciterListEdges)
                         }
                     }
                 )
@@ -171,6 +182,15 @@ struct AdvancedAudioOptionsRootViewUI: View {
     }
 
     // MARK: Private
+
+    /// The sheet edges the reciter list's background reaches. Before iOS 26, the list stops at the opaque bar.
+    private var reciterListEdges: Edge.Set {
+        if #available(iOS 26.0, *) {
+            .all
+        } else {
+            [.horizontal, .bottom]
+        }
+    }
 
     private var playbackRateBinding: Binding<Float> {
         Binding(

@@ -36,7 +36,8 @@ struct NoorValueRowLabel<Value: View>: View {
                     Text(title)
                     value
                 }
-                Spacer()
+                // Unlike a spacer, leaves the row's whole width to a wide value.
+                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 Text(title)
                 Spacer()
@@ -44,6 +45,8 @@ struct NoorValueRowLabel<Value: View>: View {
             }
         }
         .foregroundColor(.primary)
+        // Menu and button labels center text that wraps.
+        .multilineTextAlignment(.leading)
         .contentShape(Rectangle())
     }
 

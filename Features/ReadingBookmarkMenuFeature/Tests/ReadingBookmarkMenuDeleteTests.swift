@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
 import Localization
@@ -12,6 +13,7 @@ import XCTest
 final class ReadingBookmarkMenuDeleteTests: XCTestCase {
     private let database = MobileSyncTestDatabase.shared
     private let likely = LikelyReadingBookmark()
+    private let analytics = AnalyticsLibrarySpy()
     private let quran = Quran.hafsMadani1405
     private var service: MobileSyncReadingBookmarkService!
     private var sut: ReadingBookmarkMenuViewModel!
@@ -36,17 +38,18 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: page(300), quran: quran)
         await startEditing()
         sut.draftNames[.orange] = "Not saved"
-        sut.draftNames[.red] = "Review"
+        sut.draftNames[.teal] = "Review"
 
         let toast = await sut.delete(.orange)
         let stored = try await storedBookmark(in: .orange)
 
         XCTAssertNil(stored.name)
         XCTAssertNil(stored.place)
-        XCTAssertNil(sut.items.first { $0.slot == .orange }?.name)
-        XCTAssertEqual(sut.draftNames, [.red: "Review"])
+        XCTAssertEqual(sut.items, [.init(slot: .teal, name: nil, place: nil)])
+        XCTAssertEqual(sut.draftNames, [.teal: "Review"])
         XCTAssertTrue(sut.editMode.isEditing)
         XCTAssertEqual(toast?.message.accessibilityText, "Khatmah deleted")
+        XCTAssertEqual(analytics.events, [.init(name: "ReadingBookmarkDeleted", value: "Reader")])
     }
 
     func test_undo_bringsBackTheNameAndThePlace() async throws {
@@ -85,6 +88,7 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         await startEditing()
 
         let toast = await sut.delete(.orange)
+        XCTAssertEqual(sut.items.map(\.slot), [.teal], "Gone from the list before the reader observes it")
         let suggested = try await suggestedSlot()
         XCTAssertEqual(suggested, .teal)
 
@@ -102,6 +106,8 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
             target: .pages(target, [target]),
+            analytics: analytics,
+            add: { _, _ in },
             undoFailed: { [weak self] in self?.undoErrors.append($0) }
         )
         startTask = await startMenu(sut)

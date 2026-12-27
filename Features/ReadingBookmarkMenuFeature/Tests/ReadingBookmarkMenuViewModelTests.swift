@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -29,13 +30,12 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         try await super.tearDown()
     }
 
-    func test_start_showsUnplacedBookmarkForEverySlot() async {
+    func test_start_withNoneInUse_showsAnEmptyTeal() async {
         let sut = makeSUT(target: .ayah(ayah(1)))
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
-        XCTAssertEqual(sut.items.map(\.slot), ReadingBookmarkSlot.allCases)
-        XCTAssertTrue(sut.items.allSatisfy { $0.place == nil && $0.name == nil })
+        XCTAssertEqual(sut.items, [.init(slot: .teal, name: nil, place: nil)])
         XCTAssertFalse(sut.isMutating)
     }
 
@@ -45,11 +45,13 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .ayah(ayah(1)),
+            analytics: AnalyticsLibrarySpy(),
             bookmarks: ReadingBookmarks([placed], quran: .hafsMadani1405),
+            add: { _, _ in },
             undoFailed: { _ in }
         )
 
-        XCTAssertEqual(sut.items.map(\.place), [nil, .ayah(ayah(1)), nil])
+        XCTAssertEqual(sut.items, [.init(slot: .orange, name: nil, place: .ayah(ayah(1)))])
     }
 
     func test_start_exposesStoredPlacementsAndTarget() async throws {
@@ -453,7 +455,6 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
         XCTAssertTrue(saved)
         XCTAssertEqual(sut.items.first { $0.slot == .teal }?.name, "Daily reading")
-        XCTAssertEqual(sut.items.map(\.slot), ReadingBookmarkSlot.allCases)
         XCTAssertEqual(stored, submitted)
         sut.beginEditing()
         XCTAssertTrue(sut.draftNames.isEmpty)
@@ -472,6 +473,8 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
             target: target,
+            analytics: AnalyticsLibrarySpy(),
+            add: { _, _ in },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )
     }

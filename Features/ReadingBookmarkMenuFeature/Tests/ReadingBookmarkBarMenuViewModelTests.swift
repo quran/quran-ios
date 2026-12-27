@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import AppDependenciesFake
 import FeaturesSupport
@@ -152,6 +153,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
             target: .pages(pages[0], pages),
+            analytics: AnalyticsLibrarySpy(),
+            add: { _, _ in },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )
         return ReadingBookmarkBarMenuViewModel(
@@ -181,6 +184,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
             showsList: showsList,
             toggleLikely: { _, _ in true },
             listShown: {},
+            add: { _, _ in },
             undoFailed: { _ in }
         )
     }

@@ -69,18 +69,22 @@ struct ReadingBookmarkMenuContent: View {
     let items: [ReadingBookmarkMenuViewModel.Item]
     let currentPlaces: [ReadingBookmarkPlace]
     let isEnabled: Bool
+    let showsAdd: Bool
+    let add: @MainActor () -> Void
     let saveNames: ([ReadingBookmarkSlot]) async -> Bool
     let delete: AsyncItemAction<ReadingBookmarkSlot>
     let select: AsyncItemAction<ReadingBookmarkSlot>
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric private var headerSpacing = 8.0
+    @ScaledMetric private var addVerticalPadding = 12.0
+    @ScaledMetric private var iconLength = 24.0
 
     var body: some View {
         VStack(spacing: 0) {
             header
 
-            // The rows are one group: one separator below the header, none between rows.
+            // The bookmarks are one group: one separator below the header, none between them.
             if !items.isEmpty {
                 NoorMenuGroupSeparator()
             }
@@ -100,7 +104,32 @@ struct ReadingBookmarkMenuContent: View {
                     select: { await select(item.slot) }
                 )
             }
+
+            if showsAdd {
+                NoorMenuGroupSeparator(insetsHorizontally: false)
+                addRow
+            }
         }
+    }
+
+    private var addRow: some View {
+        Button(action: add) {
+            HStack {
+                // Lines up with the bookmarks' ribbons.
+                NoorSystemImage.plusCircle.image
+                    .frame(width: iconLength, height: iconLength)
+                    .accessibilityHidden(true)
+                Text(l("bookmarks.reading.new"))
+                    .multilineTextAlignment(.leading)
+            }
+            .foregroundStyle(Color.accentColor)
+            .padding(.horizontal)
+            .padding(.vertical, addVerticalPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(BackgroundHighlightingStyle())
+        .disabled(!isEnabled)
     }
 
     /// Puts the Edit button under the title at accessibility sizes, so neither breaks mid-word.
@@ -148,6 +177,8 @@ extension ReadingBookmarkMenuContent {
             items: viewModel.items,
             currentPlaces: viewModel.target.currentPlaces,
             isEnabled: !viewModel.isMutating,
+            showsAdd: viewModel.showsAdd,
+            add: { viewModel.add() },
             saveNames: { await viewModel.saveNames(in: $0) },
             delete: delete,
             select: select
@@ -178,6 +209,8 @@ extension ReadingBookmarkMenuContent {
         ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isEnabled: true,
+        showsAdd: true,
+        add: {},
         saveNames: { _ in true },
         delete: { _ in },
         select: { _ in }
@@ -195,6 +228,8 @@ extension ReadingBookmarkMenuContent {
         ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isEnabled: true,
+        showsAdd: false,
+        add: {},
         saveNames: { _ in true },
         delete: { _ in },
         select: { _ in }

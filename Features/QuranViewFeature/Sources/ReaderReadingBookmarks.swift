@@ -24,12 +24,14 @@ final class ReaderReadingBookmarks {
         likely: LikelyReadingBookmark,
         input: QuranInput,
         annotationsObserver: QuranAnnotationsObserver,
-        menuBuilder: ReadingBookmarkMenuBuilder
+        menuBuilder: ReadingBookmarkMenuBuilder,
+        addBuilder: AddReadingBookmarkBuilder
     ) {
         self.actions = actions
         self.likely = likely
         self.annotationsObserver = annotationsObserver
         self.menuBuilder = menuBuilder
+        self.addBuilder = addBuilder
         likely.quranOpened(at: input.openedPlace, from: input.openedReadingBookmark)
         annotationsObserver.$readingBookmarks
             .compactMap { $0 }
@@ -102,6 +104,7 @@ final class ReaderReadingBookmarks {
         showsList: Bool,
         toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
         listShown: @escaping @MainActor () -> Void,
+        add: @escaping @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) -> ReadingBookmarkBarMenuViewController? {
         guard let page = pages.min() else {
@@ -113,20 +116,47 @@ final class ReaderReadingBookmarks {
             showsList: showsList,
             toggleLikely: toggleLikely,
             listShown: listShown,
+            add: add,
             undoFailed: undoFailed
         )
     }
 
     /// The list of every reading bookmark, saving to the first of `pages`, where every one counts as "here".
-    func list(at pages: [Page], undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController? {
+    func list(
+        at pages: [Page],
+        add: @escaping @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) -> UIViewController? {
         guard let page = pages.min() else {
             return nil
         }
-        return menuBuilder.build(page: page, pages: pages, undoFailed: undoFailed)
+        return menuBuilder.build(page: page, pages: pages, add: add, undoFailed: undoFailed)
     }
 
-    func list(at ayah: AyahNumber, undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
-        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks, undoFailed: undoFailed)
+    func list(
+        at ayah: AyahNumber,
+        add: @escaping @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) -> UIViewController {
+        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks, add: add, undoFailed: undoFailed)
+    }
+
+    /// Nil when all three are in use.
+    func addSheet(
+        for bookmarks: ReadingBookmarks,
+        at target: ReadingBookmarkTarget,
+        added: @escaping @MainActor (Toast?) -> Void,
+        limitReached: @escaping @MainActor () -> Void
+    ) -> UIViewController? {
+        guard !bookmarks.slotsToAdd.isEmpty else {
+            return nil
+        }
+        return addBuilder.build(
+            bookmarks: bookmarks,
+            place: target.place,
+            added: { _, toast in added(toast) },
+            limitReached: limitReached
+        )
     }
 
     // MARK: Private
@@ -135,6 +165,7 @@ final class ReaderReadingBookmarks {
     private let likely: LikelyReadingBookmark
     private let annotationsObserver: QuranAnnotationsObserver
     private let menuBuilder: ReadingBookmarkMenuBuilder
+    private let addBuilder: AddReadingBookmarkBuilder
     private var isMutating = false
     private var cancellables: Set<AnyCancellable> = []
 

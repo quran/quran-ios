@@ -67,6 +67,9 @@ protocol QuranPresentable: UIViewController {
     @discardableResult
     func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
+    func presentAddReadingBookmark(_ viewController: UIViewController)
+    /// Over the list, if it's still open, so its bookmarks can still be moved here.
+    func presentReadingBookmarkLimit(_ alert: UIAlertController)
     func presentBookmarkAyahs(_ viewController: UIViewController)
     func presentAyahNotes(_ viewController: UIViewController)
     func presentTranslatedVerse(_ viewController: UIViewController, didDismiss: @escaping () -> Void)
@@ -273,7 +276,11 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         in sourceView: UIView,
         at rect: CGRect
     ) {
-        let viewController = readingBookmarks.list(at: ayah, undoFailed: readingBookmarkUndoFailed)
+        let viewController = readingBookmarks.list(
+            at: ayah,
+            add: addReadingBookmark,
+            undoFailed: readingBookmarkUndoFailed
+        )
         contentViewModel?.removeAyahMenuHighlight()
         presenter?.dismissPresentedViewController { [weak self] in
             self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: rect)
@@ -376,7 +383,8 @@ final class QuranInteractor: WordPointerListener, ContentListener,
 
     private var contentViewController: ContentViewController?
 
-    private var contentViewModel: ContentViewModel? {
+    /// Not private, for the extension in QuranInteractor+ReadingBookmarks.swift.
+    private(set) var contentViewModel: ContentViewModel? {
         didSet {
             visiblePageCancellable = contentViewModel?.$pagesOnScreen
                 .sink { [weak self] in self?.setVisiblePages($0) }

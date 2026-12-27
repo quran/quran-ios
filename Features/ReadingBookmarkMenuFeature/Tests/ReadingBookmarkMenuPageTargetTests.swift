@@ -1,3 +1,4 @@
+import AnalyticsFake
 import AnnotationsService
 import FeaturesSupport
 import Localization
@@ -129,6 +130,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: target,
+            analytics: AnalyticsLibrarySpy(),
+            add: { _, _ in },
             undoFailed: { XCTFail("Undo failed: \($0)") }
         )
     }

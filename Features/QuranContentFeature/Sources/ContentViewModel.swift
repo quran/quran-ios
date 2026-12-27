@@ -174,6 +174,11 @@ public final class ContentViewModel: ObservableObject {
         overlays.playingVerses = [ayah].compactMap { $0 }
     }
 
+    public func presentAyahMenu(for ayah: AyahNumber) {
+        onViewLongPressStarted(at: ayah)
+        onViewLongPressEnded()
+    }
+
     // MARK: Internal
 
     let deps: Deps
@@ -248,11 +253,6 @@ public final class ContentViewModel: ObservableObject {
     func onAyahNumberTapped(_ ayah: AyahNumber) {
         listener?.focusReadingBookmark(at: ayah)
         presentAyahMenu(for: ayah)
-    }
-
-    func presentAyahMenu(for ayah: AyahNumber) {
-        onViewLongPressStarted(at: ayah)
-        onViewLongPressEnded()
     }
 
     func onPageReadingBookmarkTapped(_ page: Page, at globalFrame: CGRect) {

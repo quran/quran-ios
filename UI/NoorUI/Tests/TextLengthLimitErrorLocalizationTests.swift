@@ -31,6 +31,11 @@ final class TextLengthLimitErrorLocalizationTests: XCTestCase {
         )
     }
 
+    func test_errorDescription_isTheMessage() {
+        let error = TextLengthLimitError(field: .readingBookmarkName, bound: .tooLong, limit: 255)
+        XCTAssertEqual((error as Error).localizedDescription, error.localizedMessage)
+    }
+
     // MARK: Private
 
     /// `lFormat` formats the limit for the current region, so the grouping separator varies by machine.

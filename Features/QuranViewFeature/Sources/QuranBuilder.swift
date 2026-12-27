@@ -67,7 +67,8 @@ public struct QuranBuilder {
                 likely: container.likelyReadingBookmark,
                 input: input,
                 annotationsObserver: annotationsObserver,
-                menuBuilder: ReadingBookmarkMenuBuilder(container: container)
+                menuBuilder: ReadingBookmarkMenuBuilder(container: container),
+                addBuilder: AddReadingBookmarkBuilder(container: container)
             )
         )
         let interactor = QuranInteractor(deps: interactorDeps, input: input)

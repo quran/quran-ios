@@ -270,7 +270,8 @@ final class ReaderReadingBookmarksTests: XCTestCase {
             likely: likely,
             input: input,
             annotationsObserver: observer,
-            menuBuilder: ReadingBookmarkMenuBuilder(container: container)
+            menuBuilder: ReadingBookmarkMenuBuilder(container: container),
+            addBuilder: AddReadingBookmarkBuilder(container: container)
         )
     }
 

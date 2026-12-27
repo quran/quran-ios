@@ -28,6 +28,7 @@ final class ReaderReadingBookmarkPopoverTests: XCTestCase {
             showsList: false,
             toggleLikely: { _, _ in true },
             listShown: {},
+            add: { _, _ in },
             undoFailed: { _ in }
         )
     }

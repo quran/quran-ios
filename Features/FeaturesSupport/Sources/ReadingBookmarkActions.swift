@@ -1,4 +1,5 @@
 import AnnotationsService
+import Combine
 import Crashing
 import NoorUI
 import QuranAnnotations
@@ -10,7 +11,7 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Sets, moves, clears, and deletes reading bookmarks from the reader. All but deleting make the reading the likely one.
+/// Changes reading bookmarks from the reader. All but deleting, and adding without a place, make the reading the likely one.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -21,6 +22,11 @@ public struct ReadingBookmarkActions {
     }
 
     // MARK: Public
+
+    /// Fires before `suggested(in:at:)` may change for the same bookmarks.
+    public var suggestionChanges: AnyPublisher<Void, Never> {
+        likely.changes
+    }
 
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
         switch target {
@@ -66,11 +72,24 @@ public struct ReadingBookmarkActions {
             )
         } else {
             action = .setHere
-            let showsExplanation = !explanationPreferences.hasExplainedSave
-            explanationPreferences.hasExplainedSave = true
-            toast = ReadingBookmarkUndoToast.saved(placed, name: name, showsExplanation: showsExplanation, undo: undo)
+            toast = savedToast(placed, name: name, undo: undo)
         }
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
+    }
+
+    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, `TextLengthLimitError` for a bad `name`.
+    public func add(
+        named name: String,
+        in slot: ReadingBookmarkSlot,
+        at place: ReadingBookmarkPlace?,
+        quran: Quran
+    ) async throws -> (bookmark: ReadingBookmark, toast: Toast?) {
+        let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
+        guard let placed = PlacedReadingBookmark(added) else {
+            return (added, nil)
+        }
+        likely.use(slot)
+        return (added, savedToast(placed, name: placed.name, undo: nil))
     }
 
     /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
@@ -100,6 +119,12 @@ public struct ReadingBookmarkActions {
     private let service: MobileSyncReadingBookmarkService
     private let likely: LikelyReadingBookmark
     private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
+
+    private func savedToast(_ bookmark: PlacedReadingBookmark, name: String?, undo: (() -> Void)?) -> Toast {
+        let showsExplanation = !explanationPreferences.hasExplainedSave
+        explanationPreferences.hasExplainedSave = true
+        return ReadingBookmarkUndoToast.saved(bookmark, name: name, showsExplanation: showsExplanation, undo: undo)
+    }
 
     private func undo(
         _ slot: ReadingBookmarkSlot,

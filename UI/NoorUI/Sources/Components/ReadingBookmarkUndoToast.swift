@@ -7,11 +7,12 @@ import QuranLocalization
 ///
 /// Each names the reading as the action that changed it did: `name`, or "Reading bookmark" when it's nil.
 public enum ReadingBookmarkUndoToast {
+    /// - Parameter undo: Nil after adding a new bookmark, which changes nothing that was there before.
     public static func saved(
         _ bookmark: PlacedReadingBookmark,
         name: String?,
         showsExplanation: Bool,
-        undo: @escaping () -> Void
+        undo: (() -> Void)?
     ) -> Toast {
         makeToast(
             message(bookmark, name: name, key: "ayah.menu.reading-bookmark.saved", namedKey: "bookmarks.reading.named.saved"),
@@ -64,20 +65,20 @@ public enum ReadingBookmarkUndoToast {
         _ message: MultipartText,
         subtitle: MultipartText? = nil,
         icon: Toast.Icon,
-        undo: @escaping () -> Void
+        undo: (() -> Void)?
     ) -> Toast {
         var toast = Toast(
             message,
             subtitle: subtitle,
             icon: icon,
-            action: ToastAction(title: l("button.undo"), handler: undo)
+            action: undo.map { ToastAction(title: l("button.undo"), handler: $0) }
         )
         toast.replacementGroup = .readingBookmark
         return toast
     }
 
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {
-        let location = locationTitle(bookmark.place)
+        let location = bookmark.place.title
         guard let name else {
             return MultipartText.localizedFormat(key, location)
         }
@@ -89,25 +90,16 @@ public enum ReadingBookmarkUndoToast {
     }
 
     private static func previousLocation(_ place: ReadingBookmarkPlace) -> MultipartText {
-        .localizedFormat("bookmarks.reading.toast.was-at", locationTitle(place))
+        .localizedFormat("bookmarks.reading.toast.was-at", place.title)
     }
 
     /// A page without its sura, which the toast's message usually names already.
     private static func shortLocationTitle(_ place: ReadingBookmarkPlace) -> MultipartText {
         switch place {
         case .ayah:
-            locationTitle(place)
+            place.title
         case .page(let page):
             .text(page.localizedName)
-        }
-    }
-
-    private static func locationTitle(_ place: ReadingBookmarkPlace) -> MultipartText {
-        switch place {
-        case .ayah(let ayah):
-            return "\(ayah: ayah)"
-        case .page(let page):
-            return "\(page: page)"
         }
     }
 }

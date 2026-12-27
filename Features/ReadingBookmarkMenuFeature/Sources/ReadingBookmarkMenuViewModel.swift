@@ -1,3 +1,4 @@
+import Analytics
 import AnnotationsService
 import Combine
 import FeaturesSupport
@@ -8,7 +9,7 @@ import SwiftUI
 
 @MainActor
 final class ReadingBookmarkMenuViewModel: ObservableObject {
-    struct Item: Identifiable, ReadingBookmarkDisplayable {
+    struct Item: Identifiable, Equatable, ReadingBookmarkDisplayable {
         let slot: ReadingBookmarkSlot
         let name: String?
         let place: ReadingBookmarkPlace?
@@ -16,25 +17,34 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         var id: ReadingBookmarkSlot { slot }
     }
 
+    typealias Add = @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void
     typealias Target = ReadingBookmarkTarget
 
     // MARK: Lifecycle
 
     /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
+    /// - Parameter add: Opens the sheet that adds a bookmark, or says there's no room for one.
     /// - Parameter undoFailed: Tells the user why undoing a delete changed nothing, since this dialog may be closed by
     ///   then.
     init(
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
         target: Target,
+        analytics: AnalyticsLibrary,
         bookmarks: ReadingBookmarks? = nil,
+        add: @escaping Add,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) {
         self.service = service
         self.actions = actions
         self.target = target
+        self.analytics = analytics
+        addAction = add
         self.undoFailed = undoFailed
         storedBookmarks = bookmarks
+        actions.suggestionChanges
+            .sink { [weak self] in self?.objectWillChange.send() }
+            .store(in: &cancellables)
     }
 
     // MARK: Internal
@@ -44,14 +54,20 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     @Published var draftNames: [ReadingBookmarkSlot: String] = [:]
     @Published private(set) var editMode: EditMode = .inactive
 
+    /// Also lists the likely one, even just cleared, and those being named, which a sync could take from under the keyboard.
     var items: [Item] {
-        guard let storedBookmarks else {
+        guard let storedBookmarks, let likelyBookmark else {
             return []
         }
-        return ReadingBookmarkSlot.allCases.map { slot in
-            let bookmark = storedBookmarks[slot]
-            return Item(slot: slot, name: bookmark.name, place: bookmark.place)
+        let listed = Set(storedBookmarks.enabled.map(\.slot) + [likelyBookmark.slot] + draftNames.keys)
+        return storedBookmarks.all.filter { listed.contains($0.slot) }.map { bookmark in
+            Item(slot: bookmark.slot, name: bookmark.name, place: bookmark.place)
         }
+    }
+
+    /// Not in Edit, where opening the sheet would lose the names typed so far.
+    var showsAdd: Bool {
+        storedBookmarks != nil && !editMode.isEditing
     }
 
     /// The reading the reader bar's button acts on, or nil while the bookmarks load.
@@ -72,6 +88,13 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
                 }
             }
         )
+    }
+
+    func add() {
+        guard let storedBookmarks, !isMutating else {
+            return
+        }
+        addAction(storedBookmarks, target)
     }
 
     func beginEditing() {
@@ -140,6 +163,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
         do {
             let (deleted, toast) = try await actions.delete(bookmark, quran: target.quran, undoFailed: undoFailed)
+            analytics.readingBookmarkDeleted(from: .reader)
             draftNames.removeValue(forKey: slot)
             storedBookmarks = storedBookmarks?.replacing(deleted)
             return toast
@@ -179,7 +203,10 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
+    private let analytics: AnalyticsLibrary
+    private let addAction: Add
     private let undoFailed: @MainActor (Error) -> Void
+    private var cancellables: Set<AnyCancellable> = []
     /// Nil while they load.
     @Published private var storedBookmarks: ReadingBookmarks?
     @Published private(set) var isMutating = false

@@ -31,6 +31,16 @@ public enum ReadingBookmarkTarget: Equatable {
         }
     }
 
+    /// The ayah to mark another way when no reading bookmark is left.
+    public var ayah: AyahNumber {
+        switch self {
+        case .pages(let page, _):
+            page.firstVerse
+        case .ayah(let ayah):
+            ayah
+        }
+    }
+
     public var quran: Quran {
         switch self {
         case .pages(let page, _):

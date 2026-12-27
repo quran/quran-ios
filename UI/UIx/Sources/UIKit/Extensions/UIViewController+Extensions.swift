@@ -30,13 +30,6 @@ public extension UIViewController {
         viewController.removeSelfFromParentIfNeeded()
     }
 
-    /// Rotates an iPhone window to portrait. Call it once the view is in a window.
-    func rotateToPortraitIfPhone() {
-        if traitCollection.userInterfaceIdiom == .phone {
-            requestInterfaceOrientations(.portrait)
-        }
-    }
-
     /// Asks the window to rotate to one of `orientations`, after `supportedInterfaceOrientations` changes.
     ///
     /// Does nothing in windows that are regular in both size classes, like the unfolded iPhone Duo's

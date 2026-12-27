@@ -21,18 +21,6 @@ final class ReciterListViewController: UIHostingController<ReciterListView>, Sta
         fatalError("Not implemented")
     }
 
-    // MARK: Internal
-
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
-        traitCollection.userInterfaceIdiom == .pad ? .all : .portrait
-    }
-
-    override func viewIsAppearing(_ animated: Bool) {
-        super.viewIsAppearing(animated)
-        // Rotating needs the window, which the controller only has once it appears.
-        rotateToPortraitIfPhone()
-    }
-
     // MARK: Private
 
     private let viewModel: ReciterListViewModel

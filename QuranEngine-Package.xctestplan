@@ -360,6 +360,13 @@
     {
       "target" : {
         "containerPath" : "container:",
+        "identifier" : "ReciterListFeatureTests",
+        "name" : "ReciterListFeatureTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
         "identifier" : "QuranTranslationFeatureTests",
         "name" : "QuranTranslationFeatureTests"
       }

@@ -188,7 +188,7 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
 
 extension AdvancedAudioOptionsViewModel: ReciterListListener {
     func recitersViewController() -> UIViewController {
-        reciterListBuilder.build(withListener: self, standalone: false)
+        reciterListBuilder.build(withListener: self, standalone: false, selectedReciter: reciter)
     }
 
     func onSelectedReciterChanged(to reciter: Reciter) {

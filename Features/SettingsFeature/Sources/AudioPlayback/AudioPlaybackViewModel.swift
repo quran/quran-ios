@@ -115,7 +115,7 @@ final class AudioPlaybackViewModel: ObservableObject {
 
     func navigateToReciters() {
         logger.info("Settings: Audio Playback navigateToReciters")
-        let viewController = reciterListBuilder.build(withListener: self, standalone: false)
+        let viewController = reciterListBuilder.build(withListener: self, standalone: false, selectedReciter: nil)
         navigationController?.pushViewController(viewController, animated: true)
     }
 

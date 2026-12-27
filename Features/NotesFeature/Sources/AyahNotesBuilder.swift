@@ -38,7 +38,8 @@ public struct AyahNotesBuilder {
         viewControllerReference.value = viewController
 
         let navigationController = AyahNotesNavigationController(rootViewController: viewController)
-        navigationController.modalPresentationStyle = .pageSheet
+        // iPhone keeps the page sheet, since a form sheet is also smaller on the unfolded iPhone Duo.
+        navigationController.modalPresentationStyle = UIDevice.current.userInterfaceIdiom == .pad ? .formSheet : .pageSheet
         return navigationController
     }
 

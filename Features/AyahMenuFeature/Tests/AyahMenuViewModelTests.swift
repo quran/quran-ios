@@ -180,6 +180,7 @@ final class AyahMenuViewModelTests: XCTestCase {
             highlightVerses: highlightVerses,
             bookmarkedVerses: bookmarkedVerses,
             readingBookmarks: ReadingBookmarks([], quran: .hafsMadani1405),
+            readingBookmarkService: MobileSyncReadingBookmarkService(quranDataService: MobileSyncTestDatabase.shared.quranDataService),
             readingBookmarkActions: ReadingBookmarkActions(
                 service: MobileSyncReadingBookmarkService(quranDataService: MobileSyncTestDatabase.shared.quranDataService),
                 likely: LikelyReadingBookmark()

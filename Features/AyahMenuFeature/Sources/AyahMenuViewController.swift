@@ -23,6 +23,10 @@ final class AyahMenuViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
+    deinit {
+        readingBookmarksTask?.cancel()
+    }
+
     // MARK: Public
 
     override func preferredContentSizeDidChange(forChildContentContainer container: UIContentContainer) {
@@ -35,6 +39,24 @@ final class AyahMenuViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        let view = AyahMenuView(dataObject: makeDataObject())
+        let hostingController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        addFullScreenChild(hostingController)
+        preferredContentSize = view.contentSize
+
+        readingBookmarksTask = Task { [weak self, viewModel] in
+            if await viewModel.loadReadingBookmarks(), let self {
+                hostingController.rootView = AyahMenuView(dataObject: makeDataObject())
+            }
+        }
+    }
+
+    // MARK: Private
+
+    private let viewModel: AyahMenuViewModel
+    private var readingBookmarksTask: Task<Void, Never>?
+
+    private func makeDataObject() -> AyahMenuUI.DataObject {
         let actions = AyahMenuUI.Actions(
             play: { [weak self] in self?.viewModel.play() },
             repeatVerses: { [weak self] in self?.viewModel.repeatVerses() },
@@ -47,7 +69,7 @@ final class AyahMenuViewController: UIViewController {
             toggleReadingBookmark: { [weak self] in await self?.viewModel.toggleReadingBookmark() },
             showReadingBookmarkMenu: { [weak self] in self?.viewModel.showReadingBookmarkMenu() }
         )
-        let dataObject = AyahMenuUI.DataObject(
+        return AyahMenuUI.DataObject(
             title: viewModel.title,
             state: viewModel.noteState,
             notesTitle: viewModel.notesTitle,
@@ -60,17 +82,5 @@ final class AyahMenuViewController: UIViewController {
             isTranslationView: viewModel.isTranslationView,
             readingBookmarkState: viewModel.readingBookmarkState
         )
-        showAyahMenu(dataObject)
-    }
-
-    // MARK: Private
-
-    private let viewModel: AyahMenuViewModel
-
-    private func showAyahMenu(_ dataObject: AyahMenuUI.DataObject) {
-        let view = AyahMenuView(dataObject: dataObject)
-        let hostingController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
-        addFullScreenChild(hostingController)
-        preferredContentSize = view.contentSize
     }
 }

@@ -15,6 +15,10 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         let place: ReadingBookmarkPlace?
 
         var id: ReadingBookmarkSlot { slot }
+
+        var canDelete: Bool {
+            name != nil || place != nil
+        }
     }
 
     typealias Add = @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void
@@ -24,7 +28,8 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
     /// - Parameter add: Opens the sheet that adds a bookmark, or says there's no room for one.
-    /// - Parameter undoFailed: Can come after this dialog closes, since the toast can outlive it.
+    /// - Parameter undoFailed: Can come after this dialog closes, since the toast can outlive it. Also gets a failure
+    ///   to save the names left in Edit when it closes.
     init(
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
@@ -109,31 +114,36 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     func saveNames(in slots: [ReadingBookmarkSlot]) async -> Bool {
         guard storedBookmarks != nil, !isMutating else { return false }
-        isMutating = true
-        defer {
-            isMutating = false
-        }
 
         do {
-            for slot in slots {
-                guard let draft = draftNames[slot] else { continue }
-                let name = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                if name != (storedBookmarks?[slot].name ?? "") {
-                    let renamed = try await service.renameReadingBookmark(
-                        in: slot,
-                        name: name.isEmpty ? nil : name,
-                        quran: target.quran
-                    )
-                    storedBookmarks = storedBookmarks?.replacing(renamed)
-                }
-                draftNames.removeValue(forKey: slot)
-            }
+            try await writeNames(in: slots)
             return true
         } catch is CancellationError {
             return false
         } catch {
             self.error = error
             return false
+        }
+    }
+
+    /// Keeps the names typed in Edit when the list closes without Done, like when tapping outside it.
+    /// An emptied field keeps its stored name, since closing offers no Undo. Done clears it.
+    func saveNamesOnClose() async {
+        guard storedBookmarks != nil, !draftNames.isEmpty else {
+            return
+        }
+        // Another change may still be saving, like the name the Return key submitted.
+        for await isMutating in $isMutating.values where !isMutating {
+            break
+        }
+        draftNames = draftNames.filter { !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+        do {
+            try await writeNames(in: ReadingBookmarkSlot.allCases)
+        } catch is CancellationError {
+        } catch {
+            // The list is gone, so its own alert can't show this.
+            undoFailed(error)
         }
     }
 
@@ -209,4 +219,25 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     /// Nil while they load.
     @Published private var storedBookmarks: ReadingBookmarks?
     @Published private(set) var isMutating = false
+
+    private func writeNames(in slots: [ReadingBookmarkSlot]) async throws {
+        isMutating = true
+        defer {
+            isMutating = false
+        }
+
+        for slot in slots {
+            guard let draft = draftNames[slot] else { continue }
+            let name = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+            if name != (storedBookmarks?[slot].name ?? "") {
+                let renamed = try await service.renameReadingBookmark(
+                    in: slot,
+                    name: name.isEmpty ? nil : name,
+                    quran: target.quran
+                )
+                storedBookmarks = storedBookmarks?.replacing(renamed)
+            }
+            draftNames.removeValue(forKey: slot)
+        }
+    }
 }

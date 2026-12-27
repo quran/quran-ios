@@ -50,7 +50,9 @@ final class AyahMenuViewModel {
         let highlightService: MobileSyncAyahHighlightService
         let highlightVerses: [AyahNumber: HighlightColor]
         let bookmarkedVerses: Set<AyahNumber>
+        /// Nil when the menu opens before they load.
         let readingBookmarks: ReadingBookmarks?
+        let readingBookmarkService: MobileSyncReadingBookmarkService
         let readingBookmarkActions: ReadingBookmarkActions
         let showToast: (Toast) -> Void
         let quranContentStatePreferences = QuranContentStatePreferences.shared
@@ -60,6 +62,7 @@ final class AyahMenuViewModel {
 
     init(deps: Deps) {
         self.deps = deps
+        readingBookmarks = deps.readingBookmarks
     }
 
     // MARK: Internal
@@ -120,12 +123,7 @@ final class AyahMenuViewModel {
     private(set) lazy var readingBookmarkState = makeReadingBookmarkState()
 
     /// Decided once so the row's title and its action agree.
-    private lazy var suggestedReadingBookmark: ReadingBookmark? = {
-        guard let ayah = selectedAyah, let bookmarks = deps.readingBookmarks else {
-            return nil
-        }
-        return deps.readingBookmarkActions.suggested(in: bookmarks, at: .ayah(ayah))
-    }()
+    private lazy var suggestedReadingBookmark = makeSuggestedReadingBookmark()
 
     var repeatSubtitle: String {
         if deps.verses.count == 1 {
@@ -136,6 +134,27 @@ final class AyahMenuViewModel {
 
     var noteState: AyahMenuUI.NoteState {
         return deps.notes.isEmpty ? .noHighlight : .noted
+    }
+
+    /// Waits for the reading bookmarks when the menu opened before they loaded. Returns whether
+    /// `readingBookmarkState` changed.
+    func loadReadingBookmarks() async -> Bool {
+        guard readingBookmarkState == .loading, let quran = selectedAyah?.quran else {
+            return false
+        }
+        do {
+            for try await bookmarks in deps.readingBookmarkService.readingBookmarksSequence(quran: quran) {
+                readingBookmarks = bookmarks
+                suggestedReadingBookmark = makeSuggestedReadingBookmark()
+                readingBookmarkState = makeReadingBookmarkState()
+                return true
+            }
+        } catch {
+            if !error.isCancelled {
+                crasher.recordError(error, reason: "Failed to load reading bookmarks for the Ayah menu")
+            }
+        }
+        return false
     }
 
     // MARK: - Items & Actions
@@ -264,6 +283,8 @@ final class AyahMenuViewModel {
 
     private let deps: Deps
     private let ayahMenuPreferences = AyahMenuPreferences.shared
+    /// Nil while they load.
+    private var readingBookmarks: ReadingBookmarks?
     /// True while a highlight write runs; color and remove taps are ignored meanwhile, so writes never interleave.
     private var isUpdatingHighlight = false
 
@@ -285,6 +306,13 @@ final class AyahMenuViewModel {
         }
     }
 
+    private func makeSuggestedReadingBookmark() -> ReadingBookmark? {
+        guard let ayah = selectedAyah, let readingBookmarks else {
+            return nil
+        }
+        return deps.readingBookmarkActions.suggested(in: readingBookmarks, at: .ayah(ayah))
+    }
+
     private func makeReadingBookmarkState() -> AyahMenuUI.ReadingBookmarkState {
         let showsNewBadge = recordReadingBookmarkNewBadgeView()
         guard let ayah = selectedAyah else {
@@ -298,7 +326,7 @@ final class AyahMenuViewModel {
 
     private func recordReadingBookmarkNewBadgeView() -> Bool {
         // Unknown until the bookmarks load: neither show, count, nor retire.
-        guard let readingBookmarks = deps.readingBookmarks else {
+        guard let readingBookmarks else {
             return false
         }
         // Retire for good once a bookmark exists, so removing every bookmark later doesn't bring it back.

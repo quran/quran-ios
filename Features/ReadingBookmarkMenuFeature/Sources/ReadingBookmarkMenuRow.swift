@@ -21,6 +21,8 @@ struct ReadingBookmarkMenuRow: View {
     @Binding var name: String
     let isEnabled: Bool
     let editMode: EditMode
+    /// Keeps the icon and name in line with rows that can be deleted, when this one can't.
+    var reservesDeleteSpace = false
     let save: () async -> Bool
     let delete: AsyncAction
     let select: AsyncAction
@@ -50,10 +52,6 @@ struct ReadingBookmarkMenuRow: View {
         case .setHere, .clear:
             .plain
         }
-    }
-
-    var canDelete: Bool {
-        item.name != nil || item.place != nil
     }
 
     var deleteAccessibilityLabel: String {
@@ -91,8 +89,11 @@ struct ReadingBookmarkMenuRow: View {
 
     private var editingRow: some View {
         HStack {
-            if canDelete {
+            if item.canDelete {
                 deleteButton
+            } else if reservesDeleteSpace {
+                deleteButton
+                    .hidden()
             }
             icon
             TextField(item.slot.displayName, text: $name)

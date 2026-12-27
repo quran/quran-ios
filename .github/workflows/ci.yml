@@ -35,17 +35,20 @@ jobs:
 
     # Pull requests only restore: caches share a 10 GB repo cap and a pull request's cache is visible
     # only to that pull request, so saving them evicted main's. Main saves after a successful run.
-    # Only pull requests fall back to a cache built for other packages: main builds those clean, so
+    # Only pull requests fall back to a cache built for another Package.swift: main builds those clean, so
     # its cache never carries stale package builds forward. actions/cache skips the empty key on main.
+    # No job falls back to a cache built for another Package.resolved. mobile-core's framework keeps the
+    # file dates of its release, so Xcode takes a module compiled from an older version after that release
+    # as up to date, and the build fails with "cannot find type" errors.
     - name: Restore Xcode build cache
       id: build-cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .build/DerivedData/default
-        key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-${{ github.sha }}
+        key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved') }}-${{ hashFiles('Package.swift') }}-${{ github.sha }}
         restore-keys: |
-          ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift') }}-
-          ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
+          ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved') }}-${{ hashFiles('Package.swift') }}-
+          ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-{2}-', runner.os, github.job, hashFiles('Package.resolved')) || '' }}
 
     # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
     - name: Install xcbeautify if missing
@@ -141,16 +144,17 @@ jobs:
       - name: Setting up Xcode
         run: sudo xcode-select -s "/Applications/Xcode_27.2.app"
 
-      # As in Package, pull requests only restore, and only they fall back to other packages' caches.
+      # As in Package, pull requests only restore, and only they fall back, to a cache built for the same
+      # Package.resolved.
       - name: Restore Xcode build cache
         id: build-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .build/DerivedData/default
-          key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-${{ github.sha }}
+          key: ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved') }}-${{ hashFiles('Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-${{ github.sha }}
           restore-keys: |
-            ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved', 'Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-
-            ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-', runner.os, github.job) || '' }}
+            ${{ runner.os }}-xcode-27.2-${{ github.job }}-${{ hashFiles('Package.resolved') }}-${{ hashFiles('Package.swift', 'Example/QuranEngineApp.xcodeproj/project.pbxproj') }}-
+            ${{ github.event_name == 'pull_request' && format('{0}-xcode-27.2-{1}-{2}-', runner.os, github.job, hashFiles('Package.resolved')) || '' }}
 
       # The xcode-27 image ships xcbeautify; Homebrew's auto-update alone took minutes.
       - name: Install xcbeautify if missing

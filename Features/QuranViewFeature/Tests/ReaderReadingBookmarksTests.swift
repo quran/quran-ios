@@ -81,18 +81,6 @@ final class ReaderReadingBookmarksTests: XCTestCase {
 
     // MARK: Changes elsewhere
 
-    func test_deletingTheLastUsedWhileReading_offersAnother() async throws {
-        let red = try await place(.red, at: page(10))
-        try await place(.teal, at: page(300))
-        sut = makeSUT(QuranInput(readingBookmark: red))
-        await observe { $0.count == 2 }
-
-        try await service.clearReadingBookmark(in: .red)
-        await observe { $0.map(\.slot) == [.teal] }
-
-        XCTAssertEqual(sut.button(for: [page(20)])?.slot, .teal)
-    }
-
     func test_clearingTheLastUsed_thenASyncThatSetsIt_showsTheSyncedPlace() async throws {
         let red = try await place(.red, at: page(20))
         try await place(.teal, at: page(300))

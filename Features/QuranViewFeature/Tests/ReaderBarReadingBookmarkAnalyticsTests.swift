@@ -13,7 +13,7 @@ final class ReaderBarReadingBookmarkAnalyticsTests: XCTestCase {
         XCTAssertEqual(analytics.events, [
             .init(name: "ReaderBarReadingBookmark", value: "SetHere"),
             .init(name: "ReaderBarReadingBookmark", value: "MoveHere"),
-            .init(name: "ReaderBarReadingBookmark", value: "Remove"),
+            .init(name: "ReaderBarReadingBookmark", value: "Clear"),
         ])
     }
 

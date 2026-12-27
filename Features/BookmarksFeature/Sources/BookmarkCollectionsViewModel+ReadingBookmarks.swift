@@ -121,8 +121,8 @@ extension BookmarkCollectionsViewModel {
         to undoPoint: LikelyReadingBookmark.UndoPoint
     ) async {
         do {
-            let restored = try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
-            likelyReadingBookmark.undone(ReadingBookmark(restored), to: undoPoint)
+            try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
+            likelyReadingBookmark.undone(to: undoPoint)
         } catch {
             logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")
             self.error = error

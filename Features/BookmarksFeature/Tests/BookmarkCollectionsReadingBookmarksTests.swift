@@ -155,9 +155,9 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
 
     func test_clear_ofOneAddedHereAndPlacedElsewhere_doesntSuggestItFirst() async throws {
         let teal = try await service.setReadingBookmark(at: page(95), slot: .teal)
-        let added = try await service.addReadingBookmark(in: .red, name: "Khatmah", at: nil, quran: quran)
+        try await service.addReadingBookmark(in: .red, name: "Khatmah", at: nil, quran: quran)
         let likely = LikelyReadingBookmark()
-        likely.added(added)
+        likely.added(.red)
         let placed = try await service.setReadingBookmark(at: page(300), slot: .red)
         let sut = await startedSUT(likelyReadingBookmark: likely)
 

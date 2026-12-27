@@ -164,8 +164,8 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         _ = await sut.clearReadingBookmark(placed)
 
         likely.quranOpened(at: page(100), from: nil)
-        try await likely.bookmarksChanged(to: storedBookmarks())
-        XCTAssertEqual(likely.lastUsed, teal.slot)
+        let suggested = try await likely.suggested(in: storedBookmarks(), on: [Page(quran: quran, pageNumber: 100)!])
+        XCTAssertEqual(suggested.slot, teal.slot)
     }
 
     // MARK: Renaming

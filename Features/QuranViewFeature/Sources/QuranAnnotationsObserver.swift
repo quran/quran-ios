@@ -25,7 +25,7 @@ final class QuranAnnotationsObserver {
         self.likelyReadingBookmark = likelyReadingBookmark
         self.quran = quran
         self.overlayService = overlayService
-        likelyReadingBookmark.$lastUsed
+        likelyReadingBookmark.lastUsedPublisher
             .dropFirst()
             .sink { [weak self] in self?.updateOnlyReadingBookmark(lastUsed: $0) }
             .store(in: &cancellables)

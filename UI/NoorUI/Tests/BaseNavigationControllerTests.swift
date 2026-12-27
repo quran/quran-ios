@@ -12,4 +12,17 @@ final class BaseNavigationControllerTests: XCTestCase {
 
         XCTAssertIdentical(navigationController.childForStatusBarStyle, top)
     }
+
+    func test_verticalBar_staysAutomaticUnlessDisabled() throws {
+        guard #available(iOS 27.1, *) else {
+            throw XCTSkip("The vertical bar behavior needs iOS 27.1.")
+        }
+        let navigationController = BaseNavigationController(rootViewController: UIViewController())
+        XCTAssertEqual(navigationController.preferredVerticalBarBehavior, .automatic)
+
+        navigationController.disablesVerticalBar = true
+
+        XCTAssertEqual(navigationController.preferredVerticalBarBehavior, .disabled)
+        XCTAssertNil(navigationController.childForPreferredVerticalBarBehavior)
+    }
 }

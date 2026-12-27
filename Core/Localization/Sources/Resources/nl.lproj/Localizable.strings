@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "Nog geen notities";
 "notes.sync.no-data.text" = "Houd tijdens het lezen een ayah ingedrukt en tik daarna op ‘Voeg Notitie Toe’ om je eerste notitie te schrijven.";
 "notes.new" = "Nieuwe notitie";
+"notes.ayah.no-data.text" = "Tik op ‘Nieuwe notitie’ om er een te schrijven.";
 "notes.delete-note.alert.title" = "Notitie verwijderen";
 "notes.delete-note.alert.body" = "Deze notitie wordt verwijderd.";
+"notes.delete-note.alert.permanent" = "Deze notitie kan na het verwijderen niet worden hersteld.";
+"notes.deleted" = "Notitie verwijderd";
 "notes.editor.edited" = "Bewerkt %@";
 "notes.editor.delete" = "Notitie verwijderen";
 "notes.editor.discard.title" = "Wijzigingen weggooien?";

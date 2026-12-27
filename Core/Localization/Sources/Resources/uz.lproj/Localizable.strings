@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "Hali eslatmalar yo‘q";
 "notes.sync.no-data.text" = "O‘qish paytida oyat ustiga bosib turing, so‘ng birinchi eslatmangizni yozish uchun “Eslatma qo‘shish”ni bosing.";
 "notes.new" = "Yangi eslatma";
+"notes.ayah.no-data.text" = "Eslatma yozish uchun “Yangi eslatma”ni bosing.";
 "notes.delete-note.alert.title" = "Eslatmani o‘chirish";
 "notes.delete-note.alert.body" = "Bu eslatma o‘chiriladi.";
+"notes.delete-note.alert.permanent" = "Bu eslatma o‘chirilgandan keyin uni tiklab bo‘lmaydi.";
+"notes.deleted" = "Eslatma o‘chirildi";
 "notes.editor.edited" = "%@ tahrirlandi";
 "notes.editor.delete" = "Eslatmani o‘chirish";
 "notes.editor.discard.title" = "O‘zgarishlardan voz kechilsinmi?";

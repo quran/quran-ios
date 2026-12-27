@@ -56,6 +56,10 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         cancel()
     }
 
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        viewModel.listener?.noteEditorDidDismissInteractively()
+    }
+
     // MARK: Private
 
     private let viewModel: NoteEditorViewModel

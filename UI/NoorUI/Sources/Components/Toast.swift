@@ -114,6 +114,8 @@ public struct Toast: Identifiable {
     enum ReplacementGroup {
         /// Setting, moving, clearing, or deleting a reading bookmark, whose Undo belongs to the latest change.
         case readingBookmark
+        /// Deleting a note, whose Undo belongs to the latest delete.
+        case note
     }
 
     var replacementGroup: ReplacementGroup?

@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "Chưa có ghi chú";
 "notes.sync.no-data.text" = "Khi đọc, hãy chạm và giữ một ayah, sau đó chạm vào “Thêm Ghi chú” để viết ghi chú đầu tiên.";
 "notes.new" = "Ghi chú mới";
+"notes.ayah.no-data.text" = "Chạm vào “Ghi chú mới” để viết ghi chú.";
 "notes.delete-note.alert.title" = "Xóa ghi chú";
 "notes.delete-note.alert.body" = "Ghi chú này sẽ bị xóa.";
+"notes.delete-note.alert.permanent" = "Không thể khôi phục ghi chú này sau khi xóa.";
+"notes.deleted" = "Đã xóa ghi chú";
 "notes.editor.edited" = "Đã chỉnh sửa %@";
 "notes.editor.delete" = "Xóa ghi chú";
 "notes.editor.discard.title" = "Loại bỏ các thay đổi?";

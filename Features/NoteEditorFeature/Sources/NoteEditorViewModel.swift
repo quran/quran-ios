@@ -23,6 +23,12 @@ import VLogging
 @MainActor
 public protocol NoteEditorListener: AnyObject {
     func dismissNoteEditor()
+    /// The user swiped the editor down, so it's already gone.
+    func noteEditorDidDismissInteractively()
+}
+
+extension NoteEditorListener {
+    public func noteEditorDidDismissInteractively() {}
 }
 
 @MainActor

@@ -896,6 +896,7 @@ private func featuresTargets() -> [[Target]] {
             "UIx",
             mobileCore,
         ], testDependencies: [
+            "AppDependenciesFake",
             "AuthenticationClientFake",
             "LegacyDataMigration",
             "QuranResources",

@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "Henüz not yok";
 "notes.sync.no-data.text" = "Okurken bir ayete basılı tutun, ardından ilk notunuzu yazmak için “Not Ekle”ye dokunun.";
 "notes.new" = "Yeni not";
+"notes.ayah.no-data.text" = "Not yazmak için “Yeni not”a dokunun.";
 "notes.delete-note.alert.title" = "Notu sil";
 "notes.delete-note.alert.body" = "Bu not silinecek.";
+"notes.delete-note.alert.permanent" = "Bu not silindikten sonra geri yüklenemez.";
+"notes.deleted" = "Not silindi";
 "notes.editor.edited" = "%@ düzenlendi";
 "notes.editor.delete" = "Notu sil";
 "notes.editor.discard.title" = "Değişiklikler atılsın mı?";

@@ -19,7 +19,7 @@ final class BookmarkAyahsViewController: SheetHostingController<BookmarkAyahsVie
         super.init(rootView: BookmarkAyahsView(viewModel: viewModel))
         configureTitle(for: viewModel.verses)
         navigationItem.largeTitleDisplayMode = .never
-        configureTrailingItems()
+        configureItems()
     }
 
     @available(*, unavailable)
@@ -82,11 +82,11 @@ final class BookmarkAyahsViewController: SheetHostingController<BookmarkAyahsVie
         navigationItem.titleView = label
     }
 
-    private func configureTrailingItems() {
-        let done = NavigationBarButton.done { [weak self] in
+    private func configureItems() {
+        navigationItem.leftBarButtonItem = NavigationBarButton.close { [weak self] in
             // While searching, `self.dismiss` would close only the search.
             self?.presentingViewController?.dismiss(animated: true)
         }
-        navigationItem.rightBarButtonItems = [done, search.barButtonItem].compactMap { $0 }
+        navigationItem.rightBarButtonItems = [search.barButtonItem].compactMap { $0 }
     }
 }

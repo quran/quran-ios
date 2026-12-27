@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "تېخى ئىزاھات يوق";
 "notes.sync.no-data.text" = "ئوقۇۋاتقاندا بىر ئايەتنى بېسىپ تۇرۇڭ، ئاندىن تۇنجى ئىزاھاتىڭىزنى يېزىش ئۈچۈن «قەيتىملىك قوشۇش» نى بېسىڭ.";
 "notes.new" = "يېڭى خاتىرە";
+"notes.ayah.no-data.text" = "خاتىرە يېزىش ئۈچۈن «يېڭى خاتىرە» نى بېسىڭ.";
 "notes.delete-note.alert.title" = "خاتىرىنى ئۆچۈرۈش";
 "notes.delete-note.alert.body" = "بۇ خاتىرە ئۆچۈرۈلىدۇ.";
+"notes.delete-note.alert.permanent" = "بۇ خاتىرە ئۆچۈرۈلگەندىن كېيىن ئەسلىگە كەلتۈرگىلى بولمايدۇ.";
+"notes.deleted" = "خاتىرە ئۆچۈرۈلدى";
 "notes.editor.edited" = "%@ تەھرىرلەندى";
 "notes.editor.delete" = "خاتىرىنى ئۆچۈرۈش";
 "notes.editor.discard.title" = "ئۆزگەرتىشلەرنى تاشلامسىز؟";

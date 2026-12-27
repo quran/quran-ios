@@ -264,8 +264,11 @@
 "notes.sync.no-data.title" = "Pas encore de notes";
 "notes.sync.no-data.text" = "Pendant la lecture, appuyez longuement sur une ayah, puis touchez « Ajouter une note » pour rédiger votre première note.";
 "notes.new" = "Nouvelle note";
+"notes.ayah.no-data.text" = "Touchez « Nouvelle note » pour en rédiger une.";
 "notes.delete-note.alert.title" = "Supprimer la note";
 "notes.delete-note.alert.body" = "Cette note sera supprimée.";
+"notes.delete-note.alert.permanent" = "Cette note ne peut pas être restaurée après sa suppression.";
+"notes.deleted" = "Note supprimée";
 "notes.editor.edited" = "Modifiée %@";
 "notes.editor.delete" = "Supprimer la note";
 "notes.editor.discard.title" = "Abandonner les modifications ?";

@@ -67,11 +67,58 @@ final class NotesViewModelTests: XCTestCase {
         sut.notes = [item]
         let operation = try XCTUnwrap(sut.deleteItem(item))
         XCTAssertTrue(sut.notes.isEmpty)
-        await operation()
+        _ = await operation()
 
         let notes = try await storedNotes()
         XCTAssertTrue(notes.isEmpty)
         XCTAssertNil(sut.error)
+    }
+
+    func test_undoAfterDeleting_restoresTheNote_evenOnceTheScreenIsGone() async throws {
+        try await noteService.createNote(body: "Delete then undo", startAyah: ayah(1, 1), endAyah: ayah(1, 2))
+        let stored = try await storedNotes()
+        let note = try XCTUnwrap(stored.first)
+        let item = NoteItem(note: note, quranText: nil)
+        var sut: NotesViewModel? = makeSUT()
+        sut?.notes = [item]
+        let deletionToast = await sut?.deleteItem(item)?()
+        let toast = try XCTUnwrap(deletionToast)
+        sut = nil
+        let afterDeletion = try await storedNotes()
+        XCTAssertTrue(afterDeletion.isEmpty)
+
+        toast.action?.handler()
+
+        let service = try XCTUnwrap(noteService)
+        let restored = try await service.notesSequence(quran: .hafsMadani1405).first { !$0.isEmpty }
+        XCTAssertEqual(restored?.map(\.text), [note.text])
+        XCTAssertEqual(restored?.map(\.verses), [note.verses])
+        XCTAssertEqual(restored?.map(\.modifiedDate), [note.modifiedDate])
+    }
+
+    func test_deletingANoteUndoCannotRestore_asksFirst() async throws {
+        // Notes from before sync can be shorter than a new one.
+        _ = try await database.quranDataService.importData(MobileSyncImportData(notes: [
+            MobileSyncImportNote(body: "abc", startSura: 1, startAyah: 1, endSura: 1, endAyah: 1, lastUpdated: Date()),
+        ]))
+        let stored = try await storedNotes()
+        let note = try XCTUnwrap(stored.first)
+        let item = NoteItem(note: note, quranText: nil)
+        let sut = makeSUT()
+        sut.notes = [item]
+
+        XCTAssertNil(sut.deleteItem(item))
+
+        XCTAssertEqual(sut.notePendingDeletion, note)
+        XCTAssertEqual(sut.notes, [item])
+        let kept = try await storedNotes()
+        XCTAssertEqual(kept, [note])
+
+        await sut.deleteConfirmedNote(note)
+
+        XCTAssertTrue(sut.notes.isEmpty)
+        let remaining = try await storedNotes()
+        XCTAssertTrue(remaining.isEmpty)
     }
 
     func test_start_observesNotesFromMobileSyncDatabase() async throws {

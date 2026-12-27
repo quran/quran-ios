@@ -83,6 +83,51 @@ final class MobileSyncNoteServiceTests: XCTestCase {
         observation.cancel()
     }
 
+    func test_restoreNote_putsBackTextVersesAndModifiedDate() async throws {
+        try await database.quranDataService.createNote(
+            body: "Written long ago\nin two lines",
+            startSura: 1,
+            startAyah: 6,
+            endSura: 2,
+            endAyah: 2,
+            timestamp: Date(timeIntervalSince1970: 1_600_000_000.123)
+        )
+        let original = try await storedNote()
+        try await service.removeNote(original)
+
+        try await service.restoreNote(original)
+
+        let notes = try await storedNotes()
+        XCTAssertEqual(notes.map(\.text), [original.text])
+        XCTAssertEqual(notes.map(\.verses), [[verse(1, 6), verse(1, 7), verse(2, 1), verse(2, 2)]])
+        XCTAssertEqual(notes.map(\.modifiedDate), [original.modifiedDate])
+    }
+
+    func test_canRestoreNote_onlyWithOneRange() {
+        XCTAssertTrue(service.canRestoreNote(note(verses: [verse(1, 7), verse(2, 1)])))
+        XCTAssertFalse(service.canRestoreNote(note(verses: [verse(2, 255), verse(3, 18)])))
+    }
+
+    func test_canRestoreNote_onlyWithinTheLengthCreateNoteAllows() async throws {
+        // An emoji is two UTF-16 units.
+        let allowed = ["123456", "1234😀", String(repeating: "a", count: 10000)]
+        let rejected = ["12345", "  12345  ", "123😀", String(repeating: "a", count: 10001)]
+
+        for text in allowed {
+            XCTAssertTrue(service.canRestoreNote(note(text: text)), "\(text.count) characters")
+            try await service.createNote(body: text, startAyah: ayah(1), endAyah: ayah(1))
+        }
+        for text in rejected {
+            XCTAssertFalse(service.canRestoreNote(note(text: text)), "\(text.count) characters")
+            do {
+                try await service.createNote(body: text, startAyah: ayah(1), endAyah: ayah(1))
+                XCTFail("Created a note of \(text.count) characters")
+            } catch {
+                XCTAssertTrue(error is TextLengthLimitError)
+            }
+        }
+    }
+
     func test_createNote_throwsTextLengthLimitErrorForShortBody() async throws {
         await assertThrows(TextLengthLimitError(field: .noteBody, bound: .tooShort, limit: 6)) {
             try await service.createNote(body: " ab ", startAyah: ayah(1), endAyah: ayah(1))
@@ -138,6 +183,10 @@ final class MobileSyncNoteServiceTests: XCTestCase {
         var iterator = service.notesSequence(quran: .hafsMadani1405).makeAsyncIterator()
         let notes = try await iterator.next()
         return try XCTUnwrap(notes?.first)
+    }
+
+    private func note(text: String = "A note to restore", verses: Set<AyahNumber>? = nil) -> QuranAnnotations.Note {
+        QuranAnnotations.Note(id: "note", text: text, verses: verses ?? [ayah(1)], modifiedDate: .distantPast)
     }
 
     private func range(_ startSura: Int, _ startAyah: Int, _ endSura: Int, _ endAyah: Int) -> MobileSyncNoteRange {

@@ -123,14 +123,13 @@ final class ToastPlacementTests: XCTestCase {
         XCTAssertEqual(placement.bottomOffset(toastOffset: 40, spacing: 8), 138)
     }
 
-    func testBarWiderThanAnIPadPageSheetStillCounts() {
-        let bar = ToastPlacement.Bar(
-            frame: CGRect(x: 0, y: 1050, width: 820, height: 130),
-            screensAbove: [CGRect(x: 60, y: 40, width: 700, height: 1140)]
-        )
-        let placement = ToastPlacement(windowSize: CGSize(width: 820, height: 1180), windowSafeAreaInsets: iPadInsets, bars: [bar])
+    func testBarUnderASheetWiderThanTheToastIsSkipped() {
+        // An iPad page sheet: narrower than the bar, but the whole toast is over it.
+        XCTAssertEqual(iPadBottomOffset(sheet: CGRect(x: 60, y: 40, width: 700, height: 1140)), 40)
+    }
 
-        XCTAssertEqual(placement.bottomOffset(toastOffset: 40, spacing: 8), 138)
+    func testBarUnderASheetNarrowerThanTheToastStillCounts() {
+        XCTAssertEqual(iPadBottomOffset(sheet: CGRect(x: 210, y: 40, width: 400, height: 1140)), 138)
     }
 
     func testBarOutsideTheWindowIsSkipped() {
@@ -211,6 +210,19 @@ final class ToastPlacementTests: XCTestCase {
     private let landscape = CGSize(width: 874, height: 402)
     private let landscapeInsets = UIEdgeInsets(top: 0, left: 62, bottom: 21, right: 62)
     private let iPadInsets = UIEdgeInsets(top: 24, left: 0, bottom: 20, right: 0)
+
+    /// Where a toast 500 points wide, plus its side padding, sits on an iPad with `sheet` over a full-width bar.
+    private func iPadBottomOffset(sheet: CGRect) -> CGFloat {
+        let bar = ToastPlacement.Bar(frame: CGRect(x: 0, y: 1050, width: 820, height: 130), screensAbove: [sheet])
+        let placement = ToastPlacement(
+            windowSize: CGSize(width: 820, height: 1180),
+            windowSafeAreaInsets: iPadInsets,
+            toastWidth: 532,
+            bars: [bar]
+        )
+        return placement.bottomOffset(toastOffset: 40, spacing: 8)
+    }
+
     /// The reader's audio bar, home indicator area included.
     private let audioBar = ToastPlacement.Bar(frame: CGRect(x: 0, y: 710, width: 402, height: 164))
 }

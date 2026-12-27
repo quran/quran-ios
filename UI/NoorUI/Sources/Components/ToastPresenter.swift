@@ -219,15 +219,15 @@ public class ToastPresenter {
         holdEndObservers = []
     }
 
-    private func placement(for toast: Toast, from target: ToastTarget) -> (UIWindow) -> CGFloat {
-        { [weak self] window in
-            self?.bottomOffset(for: toast, from: target, in: window) ?? toast.bottomOffset
+    private func placement(for toast: Toast, from target: ToastTarget) -> (UIWindow, _ toastWidth: CGFloat) -> CGFloat {
+        { [weak self] window, toastWidth in
+            self?.bottomOffset(for: toast, toastWidth: toastWidth, from: target, in: window) ?? toast.bottomOffset
         }
     }
 
     /// Where `toast` sits above its window's bottom edge to clear the bars at the bottom: `target`'s screen's
     /// bars, like a tab bar, and the bars that keep toasts above them, like the reader's audio bar.
-    private func bottomOffset(for toast: Toast, from target: ToastTarget, in window: UIWindow) -> CGFloat {
+    private func bottomOffset(for toast: Toast, toastWidth: CGFloat, from target: ToastTarget, in window: UIWindow) -> CGFloat {
         let snapshot = ToastAvoidingBars.snapshot(in: window)
         // The screen showing the toast can be sliding in or out, like an editor closing after saving.
         let shownFrom = target.view?.nearestViewController.map { [$0] } ?? []
@@ -236,6 +236,7 @@ public class ToastPresenter {
         let placement = ToastPlacement(
             windowSize: window.bounds.size,
             windowSafeAreaInsets: window.safeAreaInsets,
+            toastWidth: toastWidth,
             screenBarsHeight: target.currentScreenBarsHeight,
             bars: snapshot.bars
         )

@@ -179,12 +179,12 @@ final class ToastContainerViewController: UIViewController {
 
     /// - Parameters:
     ///   - bottomOffset: Where the toast sits above the window's bottom edge before it's placed in a window.
-    ///   - placement: Where the toast sits above the bottom edge of the window it's in, read when it shows
-    ///     and whenever the bars it clears change.
+    ///   - placement: Where the toast, given its view's width, sits above the bottom edge of the window it's in,
+    ///     read when it shows and whenever the bars it clears change.
     init(
         toastViewController: UIViewController,
         bottomOffset: CGFloat,
-        placement: @escaping (UIWindow) -> CGFloat,
+        placement: @escaping (UIWindow, _ toastWidth: CGFloat) -> CGFloat,
         userDismiss: @escaping () -> Void
     ) {
         self.toastViewController = toastViewController
@@ -216,7 +216,7 @@ final class ToastContainerViewController: UIViewController {
 
     var dismissCompletion: (() -> Void)?
     /// Read when the toast shows and whenever the bars it clears change.
-    var placement: (UIWindow) -> CGFloat
+    var placement: (UIWindow, _ toastWidth: CGFloat) -> CGFloat
 
     override var childForStatusBarHidden: UIViewController? { appScreen }
     override var childForStatusBarStyle: UIViewController? { appScreen }
@@ -249,7 +249,8 @@ final class ToastContainerViewController: UIViewController {
         view.addAutoLayoutSubview(toastViewController.view)
 
         // Setup constraints
-        toastViewController.view.vc.horizontalEdges()
+        toastViewController.view.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor).isActive = true
+        toastWidthConstraint.isActive = true
         setUpHideToastConstraints()
 
         toastViewController.didMove(toParent: self)
@@ -263,17 +264,27 @@ final class ToastContainerViewController: UIViewController {
         toastViewController.view.addGestureRecognizer(panGesture)
     }
 
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        // Only as wide as the toast gets in the safe area, so touches beside it pass through.
+        let width = view.bounds.inset(by: view.safeAreaInsets).width
+        let toastSize = toastViewController.view.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        // Wrapped text can round up past the width.
+        toastWidthConstraint.constant = min(toastSize.width, width)
+    }
+
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         showToast()
     }
 
     func showToast() {
+        // Sizes the toast before it's placed, and so the animation only moves it.
+        view.layoutIfNeeded()
         if let window = view.window {
-            bottomOffset = placement(window)
+            bottomOffset = placement(window, toastViewController.view.frame.width)
         }
         isShown = true
-        toastViewController.view.layoutIfNeeded()
         setUpShowToastConstraints()
 
         // Animate the toast into view
@@ -287,7 +298,7 @@ final class ToastContainerViewController: UIViewController {
         guard isShown, let window = view.window else {
             return
         }
-        let offset = placement(window)
+        let offset = placement(window, toastViewController.view.frame.width)
         guard abs(offset - bottomOffset) > 0.5 else {
             return
         }
@@ -322,6 +333,7 @@ final class ToastContainerViewController: UIViewController {
     private var isShown = false
     private var isDragging = false
     private var isMoving = false
+    private lazy var toastWidthConstraint = toastViewController.view.widthAnchor.constraint(equalToConstant: 0)
 
     private var activeConstraint: NSLayoutConstraint? {
         didSet {
@@ -433,7 +445,7 @@ final class ToastWindow: UIWindow {
     }
 
     /// Watches touches without taking part in the toast's gestures or its action's. The clear margins beside
-    /// the toast count too, since its hosting view spans the window's width.
+    /// the toast count too, since its hosting view includes them.
     override func sendEvent(_ event: UIEvent) {
         super.sendEvent(event)
         guard event.type == .touches else {

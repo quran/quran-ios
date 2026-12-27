@@ -15,7 +15,7 @@ import SwiftUI
 
 struct ContentImageView: View {
     @StateObject var viewModel: ContentImageViewModel
-    let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
+    let onAyahReadingBookmarkTap: (AyahNumber) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
 
     var body: some View {
@@ -39,7 +39,8 @@ struct ContentImageView: View {
             PageGeometryActions(
                 id: ObjectIdentifier(viewModel),
                 word: { point in viewModel.wordAtGlobalPoint(point) },
-                verse: { point in viewModel.wordAtGlobalPoint(point)?.verse }
+                verse: { point in viewModel.wordAtGlobalPoint(point)?.verse },
+                frame: { ayahs in viewModel.globalFrame(of: ayahs) }
             )
         )
         .onAppear { viewModel.onAppear() }
@@ -54,7 +55,7 @@ private struct ContentImageViewBody: View {
     let decorations: ImageDecorations
     var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:]
     var pageReadingBookmarks: [ReadingBookmarkIndicator] = []
-    var onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void = { _, _ in }
+    var onAyahReadingBookmarkTap: (AyahNumber) -> Void = { _ in }
     var onPageReadingBookmarkTap: (CGRect) -> Void = { _ in }
     let image: UIImage?
     let page: Page
@@ -71,7 +72,7 @@ private struct ContentImageViewBody: View {
         ) {
             image
         } onAyahReadingBookmarkTap: {
-            onAyahReadingBookmarkTap($0, $1)
+            onAyahReadingBookmarkTap($0)
         } onScaleChange: {
             onScaleChange($0)
         } onGlobalFrameChange: {

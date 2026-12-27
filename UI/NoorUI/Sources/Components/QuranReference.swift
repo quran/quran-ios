@@ -185,6 +185,7 @@ struct QuranReferenceView: View {
     init(
         reference: QuranReference,
         size: MultipartText.FontSize,
+        alignment: HorizontalAlignment = .leading,
         emphasizesSura: Bool = false,
         wrapsWhenNarrow: Bool = false,
         trailingPunctuation: String? = nil,
@@ -192,6 +193,7 @@ struct QuranReferenceView: View {
     ) {
         self.reference = reference
         self.size = size
+        self.alignment = alignment
         self.emphasizesSura = emphasizesSura
         self.wrapsWhenNarrow = wrapsWhenNarrow
         self.trailingPunctuation = trailingPunctuation
@@ -202,6 +204,8 @@ struct QuranReferenceView: View {
 
     let reference: QuranReference
     let size: MultipartText.FontSize
+    /// How the lines align where the coordinate moves under the name.
+    let alignment: HorizontalAlignment
     let emphasizesSura: Bool
     /// Whether a reference wider than the space it gets moves its coordinate under a wrapping name,
     /// instead of overflowing. Where it fits, it keeps its one-line layout.
@@ -290,7 +294,7 @@ struct QuranReferenceView: View {
 
     private var stacked: some View {
         labeled(
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: alignment, spacing: 0) {
                 if trailingPunctuation != nil, reference.coordinate(locale: locale) == nil {
                     endingWithPunctuation(
                         HStack(alignment: .firstTextBaseline, spacing: spacing) {
@@ -313,7 +317,7 @@ struct QuranReferenceView: View {
     /// For a name too wide to share a line with its Arabic name at accessibility sizes, which then goes on a line
     /// of its own under it, instead of beside the name's wrapped lines.
     private var nameAboveArabicName: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: alignment, spacing: 0) {
             localizedName
             if let coordinate = reference.coordinate(locale: locale) {
                 labeled(arabicName)

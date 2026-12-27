@@ -121,7 +121,7 @@ final class ReaderReadingBookmarks {
     }
 
     func list(at ayah: AyahNumber) -> UIViewController {
-        menuBuilder.build(ayah: ayah)
+        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks)
     }
 
     // MARK: Private

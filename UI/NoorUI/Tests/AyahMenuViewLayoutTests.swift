@@ -299,7 +299,9 @@ final class AyahMenuViewLayoutTests: XCTestCase {
             toggleReadingBookmark: {},
             showReadingBookmarkMenu: {}
         )
+        let ayahs = Quran.hafsMadani1405.suras[1].verses
         return AyahMenuUI.DataObject(
+            title: "\(ayahRange: ayahs[16] ... ayahs[17])",
             state: .noHighlight,
             notesTitle: "Notes",
             isInCollection: false,

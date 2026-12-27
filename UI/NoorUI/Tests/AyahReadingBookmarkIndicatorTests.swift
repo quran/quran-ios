@@ -12,7 +12,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
             ayah: ayah,
             bookmarks: [.init(.teal), .init(.orange)],
             size: CGSize(width: 12, height: 12),
-            action: { _ in }
+            action: {}
         )
 
         XCTAssertEqual(
@@ -27,7 +27,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
             ayah: ayah,
             bookmarks: [.init(.teal), .init(.orange, name: "Khatmah")],
             size: CGSize(width: 12, height: 12),
-            action: { _ in }
+            action: {}
         )
 
         XCTAssertEqual(
@@ -41,7 +41,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
             ayah: Quran.hafsMadani1405.suras[1].verses[4],
             bookmarks: [.init(.teal)],
             size: CGSize(width: 8, height: 8),
-            action: { _ in }
+            action: {}
         )
         let controller = UIHostingController(rootView: button.fixedSize())
 

@@ -22,8 +22,9 @@ public struct ReadingBookmarkMenuBuilder {
         build(target: .pages(page, pages))
     }
 
-    public func build(ayah: AyahNumber) -> UIViewController {
-        build(target: .ayah(ayah))
+    /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
+    public func build(ayah: AyahNumber, bookmarks: ReadingBookmarks?) -> UIViewController {
+        build(target: .ayah(ayah), bookmarks: bookmarks)
     }
 
     /// The reader bar's popover for the likely reading at `pages`, or, with `showsList`, the list of every reading
@@ -51,18 +52,30 @@ public struct ReadingBookmarkMenuBuilder {
 
     private let container: AppDependencies
 
-    private func build(target: ReadingBookmarkMenuViewModel.Target) -> UIViewController {
-        let view = ReadingBookmarkMenuView(viewModel: listViewModel(target: target))
+    private func build(
+        target: ReadingBookmarkMenuViewModel.Target,
+        bookmarks: ReadingBookmarks? = nil
+    ) -> UIViewController {
+        let viewModel = listViewModel(target: target, bookmarks: bookmarks)
+        let view = ReadingBookmarkMenuView(viewModel: viewModel)
             .enableToastPresenter()
-        return AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        let viewController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
+        if bookmarks != nil {
+            viewController.preferredContentSize = ReadingBookmarkMenuView.contentSize(for: viewModel)
+        }
+        return viewController
     }
 
-    private func listViewModel(target: ReadingBookmarkMenuViewModel.Target) -> ReadingBookmarkMenuViewModel {
+    private func listViewModel(
+        target: ReadingBookmarkMenuViewModel.Target,
+        bookmarks: ReadingBookmarks? = nil
+    ) -> ReadingBookmarkMenuViewModel {
         let service = container.readingBookmarkService()
         return ReadingBookmarkMenuViewModel(
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: container.likelyReadingBookmark),
-            target: target
+            target: target,
+            bookmarks: bookmarks
         )
     }
 }

@@ -48,6 +48,7 @@ final class AyahMenuViewController: UIViewController {
             showReadingBookmarkMenu: { [weak self] in self?.viewModel.showReadingBookmarkMenu() }
         )
         let dataObject = AyahMenuUI.DataObject(
+            title: viewModel.title,
             state: viewModel.noteState,
             notesTitle: viewModel.notesTitle,
             isInCollection: viewModel.isInCollection,
@@ -70,5 +71,6 @@ final class AyahMenuViewController: UIViewController {
         let view = AyahMenuView(dataObject: dataObject)
         let hostingController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
         addFullScreenChild(hostingController)
+        preferredContentSize = view.contentSize
     }
 }

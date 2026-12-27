@@ -24,7 +24,7 @@ public struct ContentTranslationBuilder {
     }
 
     @MainActor
-    public func build(at page: Page, onAyahNumberTapped: @escaping (AyahNumber, CGPoint) -> Void) -> some View {
+    public func build(at page: Page, onAyahNumberTapped: @escaping (AyahNumber) -> Void) -> some View {
         ContentTranslationView(viewModel: makeViewModel(at: page), onAyahNumberTapped: onAyahNumberTapped)
     }
 

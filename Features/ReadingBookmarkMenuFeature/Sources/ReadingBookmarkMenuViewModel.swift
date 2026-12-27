@@ -20,10 +20,17 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
-    init(service: MobileSyncReadingBookmarkService, actions: ReadingBookmarkActions, target: Target) {
+    /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
+    init(
+        service: MobileSyncReadingBookmarkService,
+        actions: ReadingBookmarkActions,
+        target: Target,
+        bookmarks: ReadingBookmarks? = nil
+    ) {
         self.service = service
         self.actions = actions
         self.target = target
+        storedBookmarks = bookmarks
     }
 
     // MARK: Internal

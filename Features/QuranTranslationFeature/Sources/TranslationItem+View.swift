@@ -41,11 +41,11 @@ extension TranslationArabicText: View {
 }
 
 extension TranslationVerseNumber {
-    func view(onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?) -> some View {
+    func view(onAyahNumberTapped: ((AyahNumber) -> Void)?) -> some View {
         QuranVerseNumber(
             verse: verse,
             indicators: indicators,
-            onTapped: onAyahNumberTapped.map { onAyahNumberTapped in { point in onAyahNumberTapped(verse, point) } }
+            onTapped: onAyahNumberTapped.map { onAyahNumberTapped in { onAyahNumberTapped(verse) } }
         )
     }
 }
@@ -110,7 +110,7 @@ extension TranslatorText: View {
 }
 
 extension TranslationItem {
-    func view(onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?) -> some View {
+    func view(onAyahNumberTapped: ((AyahNumber) -> Void)?) -> some View {
         content { $0.view(onAyahNumberTapped: onAyahNumberTapped) }
     }
 

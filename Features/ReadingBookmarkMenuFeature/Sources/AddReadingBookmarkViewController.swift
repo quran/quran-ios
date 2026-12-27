@@ -37,6 +37,10 @@ final class AddReadingBookmarkViewController: SheetHostingController<AddReadingB
             return
         }
         sheet.prefersGrabberVisible = true
+        // Otherwise the sheet fills the whole screen on an iPhone in landscape.
+        sheet.prefersEdgeAttachedInCompactHeight = true
+        sheet.widthFollowsPreferredContentSizeWhenEdgeAttached = true
+        updatePreferredContentSize(of: navigationController)
         if #available(iOS 16.0, *) {
             sheet.detents = [.custom { [weak self] context in
                 self.map { min($0.sheetHeight, context.maximumDetentValue) }
@@ -61,11 +65,15 @@ final class AddReadingBookmarkViewController: SheetHostingController<AddReadingB
             return
         }
         contentHeight = height
-        // The size on iPad, where a form sheet floats.
-        navigationController?.preferredContentSize = CGSize(width: Self.regularWidth, height: sheetHeight)
+        navigationController.map(updatePreferredContentSize)
         if #available(iOS 16.0, *) {
             navigationController?.sheetPresentationController?.invalidateDetents()
         }
+    }
+
+    /// The size on iPad, where a form sheet floats. An iPhone in landscape uses its width.
+    private func updatePreferredContentSize(of navigationController: UINavigationController) {
+        navigationController.preferredContentSize = CGSize(width: Self.regularWidth, height: sheetHeight)
     }
 
     private func configureTitle(place: ReadingBookmarkPlace?) {

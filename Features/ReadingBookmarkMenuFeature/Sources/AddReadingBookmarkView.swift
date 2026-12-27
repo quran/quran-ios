@@ -70,6 +70,8 @@ private struct AddReadingBookmarkContent: View {
             nameField
             if !suggestedNames.isEmpty {
                 suggestions
+                    // The chips' tap targets reach into the spacing around them.
+                    .padding(.vertical, -chipSpacing / 2)
             }
             ProminentRoundedButton(
                 label: l(addsHere ? "bookmarks.reading.new.add-here" : "bookmarks.reading.new.add"),
@@ -167,11 +169,11 @@ private struct AddReadingBookmarkContent: View {
 
     @ViewBuilder private var suggestions: some View {
         if #available(iOS 16.0, *) {
-            WrappingHStack(alignment: .leading, horizontalSpacing: chipSpacing, verticalSpacing: chipSpacing) {
+            WrappingHStack(alignment: .leading, horizontalSpacing: chipSpacing, verticalSpacing: 0) {
                 chips
             }
         } else {
-            VStack(alignment: .leading, spacing: chipSpacing) {
+            VStack(alignment: .leading, spacing: 0) {
                 chips
             }
         }
@@ -189,7 +191,9 @@ private struct AddReadingBookmarkContent: View {
                     .padding(.horizontal, chipHorizontalPadding)
                     .padding(.vertical, chipVerticalPadding)
                     .background(isSelected ? Color.accentColor : Color.tertiarySystemFill, in: Capsule())
-                    .contentShape(Capsule())
+                    // The space between the lines of chips takes taps too.
+                    .padding(.vertical, chipSpacing / 2)
+                    .minimumTouchTarget()
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(isSelected ? .isSelected : [])

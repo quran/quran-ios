@@ -101,7 +101,7 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         XCTAssertEqual(clearedByPageRibbonTap, .red)
     }
 
-    func test_undoingAnAdd_leavesOneInUse_soTheNextTapChangesIt() async throws {
+    func test_deletingTheOneJustAdded_leavesOneInUse_soTheNextTapChangesIt() async throws {
         try await place(.red, at: page(20))
         await observe { $0.count == 1 }
         let actions = ReadingBookmarkActions(service: service, likely: likely)
@@ -109,14 +109,12 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
             named: "Khatmah",
             in: .teal,
             at: .page(page(20)),
-            quran: .hafsMadani1405,
-            undoFailed: { XCTFail("Undo failed: \($0)") }
+            quran: .hafsMadani1405
         )
         await observe { $0.count == 2 }
         XCTAssertNil(clearedByPageRibbonTap)
 
-        try XCTUnwrap(added.toast?.action).handler()
-        try await waitForStoredBookmark(in: .teal) { $0?.place == nil }
+        _ = try await actions.delete(added.bookmark, quran: .hafsMadani1405, undoFailed: { _ in })
         await observe { $0.map(\.slot) == [.red] }
 
         XCTAssertEqual(clearedByPageRibbonTap, .red)

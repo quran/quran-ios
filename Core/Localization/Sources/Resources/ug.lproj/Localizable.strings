@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "خەتكۈچلىرىڭىزنى بارلىق ئۈسكۈنىلەردە ماسقەدەملەڭ";
 "setting.quran_account.custom_collections" = "ئىختىيارىي توپلاملىرىڭىزنى ماسقەدەم ساقلاڭ";
 "setting.quran_account.attach_notes" = "ئايەت خاتىرىلىرىڭىزنى ماسقەدەم ساقلاڭ";
+"menu.mode" = "ئوقۇش كۆرۈنۈشى";
 "menu.arabic" = "ئەرەبچە";
 "menu.translation" = "تەرجىمە/تەپسىر";
 "menu.select_translation" = "تەرجىمىلەرنى/تەپسىرنى تاللاڭ";

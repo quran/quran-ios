@@ -5,6 +5,7 @@
 //  Created by Afifi, Mohamed on 9/5/21.
 //
 
+import Localization
 import NoorUI
 import QuranText
 import SwiftUI
@@ -175,7 +176,10 @@ private struct MoreMenuRootView: View {
         } else {
             false
         }
-        navigator?.push(configuration: .init(backgroundColor: isTransparent ? .clear : .systemBackground)) {
+        navigator?.push(configuration: .init(
+            title: l("menu.pointer.select_translation"),
+            backgroundColor: isTransparent ? .clear : .systemBackground
+        )) {
             WordPointerSelection(store: store, showsBackground: !isTransparent)
         }
     }

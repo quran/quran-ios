@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Lesezeichen auf allen Geräten synchronisieren";
 "setting.quran_account.custom_collections" = "Eigene Sammlungen synchron halten";
 "setting.quran_account.attach_notes" = "Versnotizen synchron halten";
+"menu.mode" = "Leseansicht";
 "menu.arabic" = "Arabisch";
 "menu.translation" = "Übersetzung/Tafsir";
 "menu.select_translation" = "Übersetzungen/Tafsir auswählen";

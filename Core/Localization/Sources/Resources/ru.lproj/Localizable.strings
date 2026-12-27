@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Синхронизировать закладки на всех устройствах";
 "setting.quran_account.custom_collections" = "Синхронизировать пользовательские коллекции";
 "setting.quran_account.attach_notes" = "Синхронизировать заметки к аятам";
+"menu.mode" = "Режим чтения";
 "menu.arabic" = "Арабский";
 "menu.translation" = "Перевод/Тафсир";
 "menu.select_translation" = "Выбрать переводы/тафсир";

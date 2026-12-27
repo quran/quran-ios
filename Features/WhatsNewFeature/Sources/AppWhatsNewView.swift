@@ -129,31 +129,11 @@ private struct AppWhatsNewCard: View {
 
 @MainActor
 final class AppWhatsNewViewController: UIHostingController<AppWhatsNewView> {
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        configureNavigationTitle()
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        configureNavigationTitle()
-    }
-
-    private func configureNavigationTitle() {
-        navigationItem.titleView = navigationTitleLabel
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        navigationItem.title = l("new.title")
         navigationItem.largeTitleDisplayMode = .never
     }
-
-    private lazy var navigationTitleLabel: UILabel = {
-        let label = UILabel()
-        label.text = l("new.title")
-        label.font = .preferredFont(forTextStyle: .headline)
-        label.adjustsFontForContentSizeCategory = true
-        label.textColor = .label
-        label.textAlignment = .center
-        label.accessibilityTraits = .header
-        return label
-    }()
 }
 
 #Preview {

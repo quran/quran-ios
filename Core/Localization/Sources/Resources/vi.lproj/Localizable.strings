@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Đồng bộ dấu trang trên mọi thiết bị";
 "setting.quran_account.custom_collections" = "Giữ bộ sưu tập tùy chỉnh được đồng bộ";
 "setting.quran_account.attach_notes" = "Giữ ghi chú ayah được đồng bộ";
+"menu.mode" = "Chế độ đọc";
 "menu.arabic" = "Ả Rập";
 "menu.translation" = "Bản dịch/Tafseer";
 "menu.select_translation" = "Chọn bản dịch/tafseer";

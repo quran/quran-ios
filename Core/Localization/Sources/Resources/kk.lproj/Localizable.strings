@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Бетбелгілерді барлық құрылғыларда синхрондау";
 "setting.quran_account.custom_collections" = "Арнаулы жинақтарды синхрондап сақтау";
 "setting.quran_account.attach_notes" = "Аят жазбаларын синхрондап сақтау";
+"menu.mode" = "Оқу көрінісі";
 "menu.arabic" = "Арабша";
 "menu.translation" = "Аударма/Тәпсір";
 "menu.select_translation" = "Аудармаларды/Тәпсірді таңдау";

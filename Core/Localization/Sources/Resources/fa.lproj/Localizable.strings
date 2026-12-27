@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "همگام‌سازی نشانک‌ها در همهٔ دستگاه‌ها";
 "setting.quran_account.custom_collections" = "مجموعه‌های سفارشی را همگام نگه دارید";
 "setting.quran_account.attach_notes" = "یادداشت‌های آیات را همگام نگه دارید";
+"menu.mode" = "نمای مطالعه";
 "menu.arabic" = "عربی";
 "menu.translation" = "ترجمه/تفسیر";
 "menu.select_translation" = "انتخاب ترجمه‌ها/تفسیرها";

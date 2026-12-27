@@ -108,6 +108,8 @@
 "setting.quran_account.sync_devices" = "Sync your bookmarks across all devices";
 "setting.quran_account.custom_collections" = "Keep your custom collections in sync";
 "setting.quran_account.attach_notes" = "Keep your verse notes in sync";
+/* VoiceOver name of the control that switches between "menu.arabic" (Quran pages) and "menu.translation". */
+"menu.mode" = "Reading view";
 "menu.arabic" = "Arabic";
 "menu.translation" = "Translation/Tafseer";
 "menu.select_translation" = "Select translations/tafseer";

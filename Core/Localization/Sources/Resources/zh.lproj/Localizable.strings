@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "在所有设备间同步书签";
 "setting.quran_account.custom_collections" = "同步你的自定义收藏集";
 "setting.quran_account.attach_notes" = "同步你的经文笔记";
+"menu.mode" = "阅读视图";
 "menu.arabic" = "阿拉伯语";
 "menu.translation" = "翻译/注释";
 "menu.select_translation" = "选择翻译/注释";

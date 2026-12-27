@@ -13,7 +13,7 @@ struct MoreMenuModeSelector: View {
     @Binding var mode: QuranMode
 
     var body: some View {
-        Picker(selection: $mode, label: Text("")) {
+        Picker(l("menu.mode"), selection: $mode) {
             Text(l("menu.arabic"))
                 .tag(QuranMode.arabic)
             Text(l("menu.translation"))
@@ -21,6 +21,9 @@ struct MoreMenuModeSelector: View {
         }
         .pickerStyle(SegmentedPickerStyle())
         .controlSize(.large)
+        // SwiftUI doesn't give the segmented control the picker's title, so VoiceOver reads it from a container.
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(l("menu.mode"))
         .padding(8)
     }
 }

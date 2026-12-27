@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Xatcho‘plaringizni barcha qurilmalarda sinxronlang";
 "setting.quran_account.custom_collections" = "Maxsus to‘plamlaringizni sinxron saqlang";
 "setting.quran_account.attach_notes" = "Oyat eslatmalaringizni sinxron saqlang";
+"menu.mode" = "O‘qish ko‘rinishi";
 "menu.arabic" = "Arabcha";
 "menu.translation" = "Tarjima/Tafsir";
 "menu.select_translation" = "Tarjimalar/Tafsirni tanlang";

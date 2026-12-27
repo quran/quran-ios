@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "تەرجىمە چوڭلۇقى";
 "menu.arabicFontSize" = "قۇرئان چوڭلۇقى";
+"menu.fontSize.smaller" = "كىچىكرەك";
+"menu.fontSize.larger" = "چوڭراق";
+"menu.fontSize.position" = "%2$d ئىچىدىن %1$d";
 "menu.twoPages" = "ئىككى بەت يانما-يان (شەكىل تەرتىپىدە)";
 "menu.verticalScrolling" = "تىك مېكىش";
 "menu.linePageDividers" = "قۇر ئايرىغۇچلار";

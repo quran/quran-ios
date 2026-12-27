@@ -25,6 +25,7 @@ private struct ThemeStyleOptionView: View {
             VStack {
                 Text("نور")
                     .font(.largeTitle)
+                    .accessibilityHidden(true)
 
                 Text(themeStyle.localizedName)
                     // Long names shrink at accessibility sizes, where tiles stop widening.
@@ -43,6 +44,7 @@ private struct ThemeStyleOptionView: View {
             }
             .shadow(color: .secondaryLabel, radius: 1)
         }
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
         .environment(\.themeStyle, themeStyle)
     }
 }

@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Размер перевода";
 "menu.arabicFontSize" = "Размер Корана";
+"menu.fontSize.smaller" = "Меньше";
+"menu.fontSize.larger" = "Больше";
+"menu.fontSize.position" = "%1$d из %2$d";
 "menu.twoPages" = "2 страницы рядом (в альбомном формате)";
 "menu.verticalScrolling" = "Вертикальная прокрутка";
 "menu.linePageDividers" = "Разделители строк";

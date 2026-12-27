@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Tarjima hajmi";
 "menu.arabicFontSize" = "Qur'on hajmi";
+"menu.fontSize.smaller" = "Kichikroq";
+"menu.fontSize.larger" = "Kattaroq";
+"menu.fontSize.position" = "%2$d dan %1$d";
 "menu.twoPages" = "Yonma-yon 2 sahifa (gorizontal formatda)";
 "menu.verticalScrolling" = "Vertikal aylantirish";
 "menu.linePageDividers" = "Qator ajratgichlari";

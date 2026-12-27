@@ -14,6 +14,8 @@ import VLogging
 struct FontSizeStepper: View {
     // MARK: Internal
 
+    /// The text the stepper changes, such as "Quran Size", which starts each button's VoiceOver label.
+    let label: String
     /// The reader adds the in-app size to the system text size, so some steps change nothing on screen.
     @Binding var fontSize: FontSize
     let range = Array(FontSize.allCases.sorted().reversed())
@@ -26,7 +28,7 @@ struct FontSizeStepper: View {
         VStack(spacing: defaultSpacing) {
             HStack(spacing: 0) {
                 // Decrease button (smaller A)
-                stepperButton {
+                stepperButton(accessibilityLabel: l("menu.fontSize.smaller")) {
                     guard let smaller else {
                         logger.error("FontSizeStepper: Cannot decrease font size beyond \(fontSize).")
                         return
@@ -37,9 +39,10 @@ struct FontSizeStepper: View {
                 .disabled(smaller == nil)
 
                 Divider()
+                    .padding(.vertical, defaultSpacing)
 
                 // Increase button (larger A)
-                stepperButton {
+                stepperButton(accessibilityLabel: l("menu.fontSize.larger")) {
                     guard let larger else {
                         logger.error("FontSizeStepper: Cannot increase font size beyond \(fontSize).")
                         return
@@ -49,7 +52,6 @@ struct FontSizeStepper: View {
                 .font(.title2)
                 .disabled(larger == nil)
             }
-            .padding(.vertical, defaultSpacing)
             .background(
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .fill(Color.systemGray5)
@@ -119,15 +121,19 @@ struct FontSizeStepper: View {
     }
 
     @ViewBuilder
-    private func stepperButton(action: @escaping () -> Void) -> some View {
+    private func stepperButton(accessibilityLabel: String, action: @escaping () -> Void) -> some View {
         Button {
             action()
             showDotsTemporarily()
         } label: {
             Text(l("menu.fontSizeLetter"))
-                .frame(maxWidth: .infinity)
+                .padding(.vertical, defaultSpacing)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(MinimumHeightRectangle())
         }
         .tint(.label)
+        .accessibilityLabel(label + l("list.separator.comma") + accessibilityLabel)
+        .accessibilityValue(lFormat("menu.fontSize.position", currentSizeIndex + 1, range.count))
     }
 
     /// Shows the dots briefly, then hides them after `hideDelay` seconds.
@@ -144,6 +150,13 @@ struct FontSizeStepper: View {
     }
 }
 
+/// A rectangle at least 44 points high, which reaches past a shorter view so its touch target grows but not its layout.
+struct MinimumHeightRectangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(rect.insetBy(dx: 0, dy: min(0, (rect.height - 44) / 2)))
+    }
+}
+
 // MARK: - Preview
 
 #Preview {
@@ -153,7 +166,7 @@ struct FontSizeStepper: View {
         var body: some View {
             HStack {
                 Text("Quran")
-                FontSizeStepper(fontSize: $size)
+                FontSizeStepper(label: "Quran Size", fontSize: $size)
             }
             .padding()
         }

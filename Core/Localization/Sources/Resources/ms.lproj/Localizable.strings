@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Saiz terjemahan";
 "menu.arabicFontSize" = "Saiz Quran";
+"menu.fontSize.smaller" = "Lebih kecil";
+"menu.fontSize.larger" = "Lebih besar";
+"menu.fontSize.position" = "%1$d daripada %2$d";
 "menu.twoPages" = "2 halaman bersebelahan (dalam landskap)";
 "menu.verticalScrolling" = "Skrol menegak";
 "menu.linePageDividers" = "Pemisah baris";

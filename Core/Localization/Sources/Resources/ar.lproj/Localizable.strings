@@ -111,6 +111,9 @@
 "menu.fontSizeLetter" = "أ";
 "menu.translationFontSize" = "حجم خط تفسير";
 "menu.arabicFontSize" = "حجم خط القرآن";
+"menu.fontSize.smaller" = "أصغر";
+"menu.fontSize.larger" = "أكبر";
+"menu.fontSize.position" = "%1$d من %2$d";
 "menu.twoPages" = "عرض صفحتين في الوضع الأفقي";
 "menu.verticalScrolling" = "تمرير رأسي";
 "menu.linePageDividers" = "فواصل الأسطر";

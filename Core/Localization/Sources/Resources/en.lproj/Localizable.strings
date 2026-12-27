@@ -116,6 +116,12 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Translation Size";
 "menu.arabicFontSize" = "Quran Size";
+/* VoiceOver name of the button that makes the text smaller, read after "menu.arabicFontSize" or "menu.translationFontSize", such as "Quran Size, Smaller". */
+"menu.fontSize.smaller" = "Smaller";
+/* VoiceOver name of the button that makes the text larger, read after "menu.arabicFontSize" or "menu.translationFontSize", such as "Quran Size, Larger". */
+"menu.fontSize.larger" = "Larger";
+/* VoiceOver value of the text size: %1$d is the current size's position among the %2$d sizes, such as "3 of 12". Translators may reorder the numbers. */
+"menu.fontSize.position" = "%1$d of %2$d";
 "menu.twoPages" = "2 pages side-by-side (in landscape)";
 "menu.verticalScrolling" = "Vertical scrolling";
 "menu.linePageDividers" = "Line dividers";

@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Vertaalgrootte";
 "menu.arabicFontSize" = "Koran Grootte";
+"menu.fontSize.smaller" = "Kleiner";
+"menu.fontSize.larger" = "Groter";
+"menu.fontSize.position" = "%1$d van %2$d";
 "menu.twoPages" = "2 pagina's naast elkaar (liggend)";
 "menu.verticalScrolling" = "Verticaal scrollen";
 "menu.linePageDividers" = "Regelscheiding";

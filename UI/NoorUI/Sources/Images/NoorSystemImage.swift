@@ -86,7 +86,6 @@ public enum NoorSystemImage: String {
     case copy = "doc.on.doc"
     case rename = "pencil.line"
     case closeCircle = "xmark.circle"
-    case closeCircleFilled = "xmark.circle.fill"
 
     // MARK: Themes
 

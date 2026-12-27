@@ -12,26 +12,40 @@ import QuranText
 import SwiftUI
 import UIx
 
-final class ThemeSettingsController<V: View>: UIHostingController<V> {
+/// Hosts the theme settings in a sheet as tall as its content.
+///
+/// Changing the detents while the theme or the text size relays out the content crashed `_UISheetInteraction`.
+/// So the height doesn't follow the live content: it is measured apart from it, when the sheet appears and when
+/// its size or the system text size changes.
+final class ThemeSettingsController: UIHostingController<MoreMenuThemeSettingsView> {
+    // MARK: Lifecycle
+
+    init(showFontSize: Bool, showArabicFontSize: Bool) {
+        super.init(rootView: MoreMenuThemeSettingsView(
+            viewModel: MoreMenuThemeSettingsViewModel(),
+            showFontSize: showFontSize,
+            showArabicFontSize: showArabicFontSize
+        ))
+        navigationItem.title = l("menu.theme_settings")
+        navigationItem.leftBarButtonItem = NavigationBarButton.close { [weak self] in
+            self?.dismiss(animated: true)
+        }
+    }
+
+    @available(*, unavailable)
+    dynamic required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: Internal
+
+    static func initialDetent(for contentSizeCategory: UIContentSizeCategory) -> UISheetPresentationController.Detent.Identifier {
+        contentSizeCategory.isAccessibilityCategory ? .large : .medium
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = nil
-
-        if let sheetPresentationController {
-            sheetPresentationController.prefersGrabberVisible = true
-            sheetPresentationController.prefersEdgeAttachedInCompactHeight = true
-            sheetPresentationController.widthFollowsPreferredContentSizeWhenEdgeAttached = true
-            sheetPresentationController.detents = [.medium(), .large()]
-            // At accessibility text sizes the content far outgrows the medium detent. The sheet isn't in a window
-            // yet, so its presenter has the text size.
-            let traits = presentingViewController?.traitCollection ?? traitCollection
-            sheetPresentationController.selectedDetentIdentifier = Self.initialDetent(for: traits.preferredContentSizeCategory)
-
-            // Keep the SwiftUI scroll view and the sheet's detent gesture independent.
-            // UIKit otherwise adjusts the scroll view from _UISheetInteraction while
-            // live theme changes are relaying out that same scroll view.
-            sheetPresentationController.prefersScrollingExpandsWhenScrolledToEdge = false
-        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -39,14 +53,157 @@ final class ThemeSettingsController<V: View>: UIHostingController<V> {
         view.backgroundColor = nil
     }
 
-    override func preferredContentSizeDidChange(forChildContentContainer container: UIContentContainer) {
-        super.preferredContentSizeDidChange(forChildContentContainer: container)
-        preferredContentSize = container.preferredContentSize
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        isLaidOut = true
+        updateSheetSize(animated: false)
     }
 
-    static func initialDetent(for contentSizeCategory: UIContentSizeCategory) -> UISheetPresentationController.Detent.Identifier {
-        contentSizeCategory.isAccessibilityCategory ? .large : .medium
+    override func willTransition(to newCollection: UITraitCollection, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.willTransition(to: newCollection, with: coordinator)
+        // A new appearance gets here too.
+        guard isLaidOut, let window = view.window,
+              newCollection.verticalSizeClass != traitCollection.verticalSizeClass
+        else {
+            return
+        }
+        // Before the rotation lays out the sheet, so it rotates to its new width.
+        let isCompactHeight = newCollection.verticalSizeClass == .compact
+        apply(SheetSize(
+            height: sheetSize.height,
+            preferredWidth: isCompactHeight ? window.bounds.size.shorterSide : floatingWidth
+        ))
     }
+
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        // The sheet has its new width and bar only once the transition ends.
+        coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            self?.updateSheetSize(animated: true)
+        }
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        if traitCollection.preferredContentSizeCategory != previousTraitCollection?.preferredContentSizeCategory {
+            updateSheetSize(animated: false)
+        }
+    }
+
+    /// The sheet to present from `presenter`, whose size and text size give the sheet its height upfront.
+    func sheet(presentedFrom presenter: UIViewController) -> UINavigationController {
+        let navigationController = ThemeSettingsNavigationController(rootViewController: self)
+        navigationController.modalPresentationStyle = .formSheet
+        guard let sheet = navigationController.sheetPresentationController else {
+            return navigationController
+        }
+        sheet.prefersGrabberVisible = true
+        sheet.prefersEdgeAttachedInCompactHeight = true
+        sheet.widthFollowsPreferredContentSizeWhenEdgeAttached = true
+        // Keep the SwiftUI scroll view and the sheet's detent gesture independent.
+        // UIKit otherwise adjusts the scroll view from _UISheetInteraction while
+        // live theme changes are relaying out that same scroll view.
+        sheet.prefersScrollingExpandsWhenScrolledToEdge = false
+
+        let traits = presenter.traitCollection
+        let presenterSize = presenter.view.bounds.size
+        let compactHeightWidth = traits.verticalSizeClass == .compact ? presenterSize.shorterSide : nil
+        navigationController.loadViewIfNeeded()
+        apply(SheetSize(
+            height: navigationController.navigationBar.frame.maxY + rootView.contentHeight(
+                width: compactHeightWidth ?? presenterSize.width,
+                contentSizeCategory: traits.preferredContentSizeCategory
+            ),
+            preferredWidth: compactHeightWidth
+        ))
+
+        if #available(iOS 16.0, *) {
+            sheet.detents = [.custom { [weak self] context in
+                min(self?.sheetSize.height ?? .infinity, context.maximumDetentValue)
+            }]
+        } else {
+            sheet.detents = [.medium(), .large()]
+            sheet.selectedDetentIdentifier = Self.initialDetent(for: traits.preferredContentSizeCategory)
+        }
+        return navigationController
+    }
+
+    // MARK: Private
+
+    private struct SheetSize: Equatable {
+        /// Leaves out the bottom safe area, as detents do.
+        var height: CGFloat = 0
+        /// Nil leaves the width to the system.
+        var preferredWidth: CGFloat?
+    }
+
+    private var sheetSize = SheetSize()
+    /// The system's width for a floating sheet, like on iPad. Kept while the window is too narrow for one, so the
+    /// sheet gets it back.
+    private var floatingWidth: CGFloat?
+    private var isLaidOut = false
+
+    private func updateSheetSize(animated: Bool) {
+        guard isLaidOut, let window = view.window else {
+            return
+        }
+        // The sheet's own size classes are compact even when it floats.
+        let traits = window.traitCollection
+        let isCompactHeight = traits.verticalSizeClass == .compact
+        if floatingWidth == nil, traits.horizontalSizeClass == .regular, !isCompactHeight {
+            floatingWidth = view.bounds.width
+        }
+        let insets = view.safeAreaInsets
+        let size = SheetSize(
+            height: insets.top + rootView.contentHeight(
+                width: view.bounds.width - insets.left - insets.right,
+                contentSizeCategory: traitCollection.preferredContentSizeCategory
+            ),
+            preferredWidth: isCompactHeight ? window.bounds.size.shorterSide : floatingWidth
+        )
+        guard size != sheetSize else {
+            return
+        }
+        if animated, let sheet = navigationController?.sheetPresentationController {
+            sheet.animateChanges { apply(size) }
+        } else {
+            apply(size)
+        }
+    }
+
+    private func apply(_ size: SheetSize) {
+        guard let navigationController, size != sheetSize else {
+            return
+        }
+        let heightChanged = size.height != sheetSize.height
+        sheetSize = size
+        // The navigation controller adds its bar's height to the size it's given.
+        let barHeight = navigationController.navigationBar.frame.height
+        navigationController.preferredContentSize = size.preferredWidth.map {
+            CGSize(width: $0, height: size.height - barHeight)
+        } ?? .zero
+        if #available(iOS 16.0, *), heightChanged {
+            navigationController.sheetPresentationController?.invalidateDetents()
+        }
+    }
+}
+
+/// Keeps the title and Close in a horizontal bar, since iPhone Duo's vertical bar would push the content off-center.
+private final class ThemeSettingsNavigationController: BaseNavigationController {
+    @available(iOS 27.1, *)
+    override var preferredVerticalBarBehavior: UIVerticalBarBehavior {
+        .disabled
+    }
+
+    @available(iOS 27.1, *)
+    override var childForPreferredVerticalBarBehavior: UIViewController? {
+        nil
+    }
+}
+
+private extension CGSize {
+    /// The width in portrait, so a sheet opened in landscape matches one rotated into it.
+    var shorterSide: CGFloat { min(width, height) }
 }
 
 struct MoreMenuThemeSettingsMenuItem: View {
@@ -61,11 +218,14 @@ struct MoreMenuThemeSettingsMenuItem: View {
             // capture the window before dismissing
             let window = viewController?.view.window
             navigator?.dismiss {
-                let controller = ThemeSettingsController(rootView: themeSettingsView())
-                controller.modalPresentationStyle = .formSheet
-
-                let parentVC = window?.rootViewController?.deepPresentedViewController()
-                parentVC?.present(controller, animated: true)
+                guard let presenter = window?.rootViewController?.deepPresentedViewController() else {
+                    return
+                }
+                let controller = ThemeSettingsController(
+                    showFontSize: showFontSize,
+                    showArabicFontSize: showArabicFontSize
+                )
+                presenter.present(controller.sheet(presentedFrom: presenter), animated: true)
             }
         } label: {
             NoorListItem(
@@ -78,10 +238,6 @@ struct MoreMenuThemeSettingsMenuItem: View {
         .buttonStyle(BackgroundHighlightingStyle())
         UIViewControllerReader(viewController: $viewController)
     }
-
-    private func themeSettingsView() -> some View {
-        MoreMenuThemeSettingsView(showFontSize: showFontSize, showArabicFontSize: showArabicFontSize)
-    }
 }
 
 private struct SectionHeader: View {
@@ -89,6 +245,7 @@ private struct SectionHeader: View {
     var body: some View {
         Text(header)
             .font(.headline)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -135,8 +292,38 @@ private struct FontSizeView: View {
     }
 }
 
-private struct MoreMenuThemeSettingsView: View {
-    @StateObject var viewModel = MoreMenuThemeSettingsViewModel()
+struct MoreMenuThemeSettingsView: View {
+    let viewModel: MoreMenuThemeSettingsViewModel
+    let showFontSize: Bool
+    let showArabicFontSize: Bool
+
+    var body: some View {
+        ScrollView {
+            content
+        }
+        .themeSettingsBackground()
+    }
+
+    /// The height that shows everything without scrolling.
+    func contentHeight(width: CGFloat, contentSizeCategory: UIContentSizeCategory) -> CGFloat {
+        let content = content
+            .environment(\.dynamicTypeSize, DynamicTypeSize(contentSizeCategory) ?? .large)
+        return UIHostingController(rootView: content)
+            .sizeThatFits(in: CGSize(width: width, height: .greatestFiniteMagnitude))
+            .height
+    }
+
+    private var content: some View {
+        MoreMenuThemeSettingsContent(
+            viewModel: viewModel,
+            showFontSize: showFontSize,
+            showArabicFontSize: showArabicFontSize
+        )
+    }
+}
+
+private struct MoreMenuThemeSettingsContent: View {
+    @ObservedObject var viewModel: MoreMenuThemeSettingsViewModel
 
     let showFontSize: Bool
     let showArabicFontSize: Bool
@@ -153,64 +340,51 @@ private struct MoreMenuThemeSettingsView: View {
     }
 
     var body: some View {
-        PreferredContentSizeMatchesScrollView {
-            ScrollView {
-                VStack {
+        VStack {
+            if showFontSize {
+                VStack(spacing: fontSizeRowSpacing) {
+                    if showArabicFontSize {
+                        FontSizeView(
+                            label: l("menu.arabicFontSize"),
+                            labelWidth: fontSizeLabelWidth,
+                            size: $viewModel.arabicFontSize,
+                            labelSize: $arabicLabelSize
+                        )
+                    }
+
+                    FontSizeView(
+                        label: l("menu.translationFontSize"),
+                        labelWidth: fontSizeLabelWidth,
+                        size: $viewModel.translationFontSize,
+                        labelSize: $translationLabelSize
+                    )
+
+                    // Inside the font size stack, so the last stepper's dots stay clear of the line.
+                    // The content is already padded, so the line spans it like the rows do.
+                    NoorMenuGroupSeparator(insetsHorizontally: false)
+                }
+            }
+
+            VStack(spacing: 0) {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading) {
+                        SectionHeader(header: l("theme.styles"))
+                        AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
                     HStack {
-                        Text(l("menu.theme_settings"))
-                            .font(.title)
-                            .fontWeight(.semibold)
+                        SectionHeader(header: l("theme.styles"))
                         Spacer()
-                        CloseButton()
-                    }
 
-                    if showFontSize {
-                        VStack(spacing: fontSizeRowSpacing) {
-                            if showArabicFontSize {
-                                FontSizeView(
-                                    label: l("menu.arabicFontSize"),
-                                    labelWidth: fontSizeLabelWidth,
-                                    size: $viewModel.arabicFontSize,
-                                    labelSize: $arabicLabelSize
-                                )
-                            }
-
-                            FontSizeView(
-                                label: l("menu.translationFontSize"),
-                                labelWidth: fontSizeLabelWidth,
-                                size: $viewModel.translationFontSize,
-                                labelSize: $translationLabelSize
-                            )
-
-                            // Inside the font size stack, so the last stepper's dots stay clear of the line.
-                            // The content is already padded, so the line spans it like the rows do.
-                            NoorMenuGroupSeparator(insetsHorizontally: false)
-                        }
-                    }
-
-                    VStack(spacing: 0) {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            VStack(alignment: .leading) {
-                                SectionHeader(header: l("theme.styles"))
-                                AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        } else {
-                            HStack {
-                                SectionHeader(header: l("theme.styles"))
-                                Spacer()
-
-                                AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
-                            }
-                        }
-
-                        ThemeStyleSelector(selectedStyle: $viewModel.themeStyle)
+                        AppearanceModeSelectorButton(selectedAppearance: $viewModel.appearanceMode)
                     }
                 }
-                .padding()
+
+                ThemeStyleSelector(selectedStyle: $viewModel.themeStyle)
             }
         }
-        .themeSettingsBackground()
+        .padding()
     }
 }
 
@@ -232,6 +406,10 @@ private extension View {
             MoreMenuThemeSettingsMenuItem(showFontSize: true, showArabicFontSize: true)
         }
 
-        MoreMenuThemeSettingsView(showFontSize: false, showArabicFontSize: true)
+        MoreMenuThemeSettingsView(
+            viewModel: MoreMenuThemeSettingsViewModel(),
+            showFontSize: false,
+            showArabicFontSize: true
+        )
     }
 }

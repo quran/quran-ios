@@ -317,7 +317,7 @@
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "علامات القراءة تتنقّل ولا تتراكم. للاحتفاظ بالآيات، أضفها إلى مجموعة.";
 /* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
-"ayah.menu.reading-bookmark.cleared" = "تمت إزالة علامة موضع القراءة";
+"ayah.menu.reading-bookmark.cleared" = "تم مسح علامة موضع القراءة";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "جديد";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -439,7 +439,7 @@
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "ضع هنا";
 /* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
-"bookmarks.reading.clear" = "أزِل";
+"bookmarks.reading.clear" = "امسح";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "اسم العلامة %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -449,21 +449,25 @@
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "انقل %@ إلى هنا";
 /* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+<<<<<<< HEAD
 "bookmarks.reading.clear-named" = "أزِل %@";
 /* VoiceOver hint for the reader's reading bookmark button when a tap places the bookmark, which isn't set yet. "It" is the reading bookmark, which VoiceOver has just read. */
 "bookmarks.reading.set-here.hint" = "يضعها في هذه الصفحة.";
 /* VoiceOver hint for the reader's reading bookmark button when a tap moves the bookmark here from another page or ayah. "It" is the reading bookmark, which VoiceOver has just read. */
 "bookmarks.reading.move-here.hint" = "ينقلها إلى هذه الصفحة.";
 /* VoiceOver hint for the reader's reading bookmark button when a tap takes the bookmark off this page. Use the same word as "bookmarks.reading.clear", not the word for Delete. "It" is the reading bookmark, which VoiceOver has just read. */
-"bookmarks.reading.clear.hint" = "يزيلها من هذه الصفحة.";
+"bookmarks.reading.clear.hint" = "يمسحها من هذه الصفحة.";
 /* VoiceOver hint for the reader's reading bookmark button when a tap changes nothing yet, but shows what can be done with the bookmark. "Its" is the reading bookmark's, which VoiceOver has just read. */
 "bookmarks.reading.choices.hint" = "يفتح خياراتها.";
+=======
+"bookmarks.reading.clear-named" = "امسح %@";
+>>>>>>> feat/reading-bookmarks-add
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "تم حفظ %1$@ عند %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "تم نقل %1$@ إلى %2$@";
 /* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.named.cleared" = "تمت إزالة %@";
+"bookmarks.reading.named.cleared" = "تم مسح %@";
 /* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.named.deleted" = "تم حذف %@";
 /* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */

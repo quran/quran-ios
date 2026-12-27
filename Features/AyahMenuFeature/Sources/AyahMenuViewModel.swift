@@ -204,7 +204,8 @@ final class AyahMenuViewModel {
             let change = try await deps.readingBookmarkActions.toggle(
                 bookmark,
                 at: .ayah(ayah),
-                naming: .likely
+                naming: .likely,
+                undoFailed: { [weak listener] in listener?.showError($0) }
             )
             deps.showToast(change.toast)
         } catch {

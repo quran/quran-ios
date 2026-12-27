@@ -33,7 +33,6 @@ final class ReaderRail {
     init(
         viewController: UIViewController,
         onMore: @escaping @MainActor @Sendable () -> Void,
-        onBookmark: @escaping @MainActor @Sendable () -> Void,
         onModeChange: @escaping (Bool) -> Void,
         onPopoverDismiss: @escaping () -> Void
     ) {
@@ -41,7 +40,7 @@ final class ReaderRail {
         self.onModeChange = onModeChange
         self.onPopoverDismiss = onPopoverDismiss
         moreItem = NavigationBarButton.secondary(image: .more, accessibilityLabel: l("button.more"), action: onMore)
-        bookmarkItem = .readingBookmark(tap: onBookmark)
+        bookmarkItem = .readingBookmark()
         if #available(iOS 27.1, *) {
             for item in [moreItem, bookmarkItem] {
                 item.axisBehavior = .verticalPreferred

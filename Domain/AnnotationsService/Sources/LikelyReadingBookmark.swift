@@ -28,6 +28,10 @@ public final class LikelyReadingBookmark: ObservableObject {
         session.lastUsed.map(ReadingBookmarkSlot.init)
     }
 
+    public var lastUsedPublisher: AnyPublisher<ReadingBookmarkSlot?, Never> {
+        $session.map { $0.lastUsed.map(ReadingBookmarkSlot.init) }.removeDuplicates().eraseToAnyPublisher()
+    }
+
     /// Fires before the suggestion may change for the same bookmarks.
     public var changes: AnyPublisher<Void, Never> {
         $session.dropFirst().map { _ in }.eraseToAnyPublisher()

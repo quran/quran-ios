@@ -12,7 +12,7 @@ import UIKit
 final class ReaderReadingBookmarkButtonView: UIButton {
     // MARK: Lifecycle
 
-    init(tap: @escaping @MainActor () -> Void) {
+    init() {
         super.init(frame: .zero)
         var configuration = UIButton.Configuration.plain()
         // Bar items' symbol size, which stays fixed as Dynamic Type grows, like theirs.
@@ -21,7 +21,7 @@ final class ReaderReadingBookmarkButtonView: UIButton {
         configurationUpdateHandler = { button in
             (button as? Self)?.updateRibbon()
         }
-        addAction(UIAction { _ in tap() }, for: .primaryActionTriggered)
+        addAction(UIAction { [weak self] _ in self?.tap?() }, for: .primaryActionTriggered)
         addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(onLongPress(_:))))
     }
 
@@ -32,6 +32,7 @@ final class ReaderReadingBookmarkButtonView: UIButton {
 
     // MARK: Internal
 
+    var tap: (@MainActor () -> Void)?
     /// Called when a long press begins, which cancels the tap.
     var longPress: (@MainActor () -> Void)?
 

@@ -165,7 +165,8 @@ private struct IndicatedAyahImagePreview: View {
             QuranPageHeader(quarterName: "Juz 30", suras: Quran.hafsMadani1405.pages[603].suras)
                 .pageReadingBookmarkRibbons(
                     page: Quran.hafsMadani1405.pages[603],
-                    bookmarks: [.init(.orange)]
+                    bookmarks: [.init(.orange)],
+                    clearedByTap: nil
                 ) { _ in
                     ribbonTapCount += 1
                 }

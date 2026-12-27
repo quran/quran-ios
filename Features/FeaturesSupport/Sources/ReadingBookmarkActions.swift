@@ -38,14 +38,17 @@ public struct ReadingBookmarkActions {
     }
 
     /// Decides whether to clear, move or set from `bookmark` as the caller last saw it.
+    ///
+    /// - Parameter undoFailed: Can come after the screen closes, since the toast can outlive it.
     public func toggle(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,
-        naming: ReadingBookmarkNaming
+        naming: ReadingBookmarkNaming,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> ReadingBookmarkChange {
         let slot = bookmark.slot
         let previous = PlacedReadingBookmark(bookmark)
-        let undo = undo(slot, restoring: previous, to: likely.undoPoint)
+        let undo = undo(slot, restoring: previous, to: likely.undoPoint, failed: undoFailed)
 
         if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
@@ -129,7 +132,8 @@ public struct ReadingBookmarkActions {
     private func undo(
         _ slot: ReadingBookmarkSlot,
         restoring previous: PlacedReadingBookmark?,
-        to undoPoint: LikelyReadingBookmark.UndoPoint
+        to undoPoint: LikelyReadingBookmark.UndoPoint,
+        failed: @escaping @MainActor (Error) -> Void
     ) -> () -> Void {
         { [service, likely] in
             Task {
@@ -142,6 +146,7 @@ public struct ReadingBookmarkActions {
                     likely.undone(to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo reading bookmark change")
+                    failed(error)
                 }
             }
         }

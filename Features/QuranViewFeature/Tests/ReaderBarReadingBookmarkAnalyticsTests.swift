@@ -17,6 +17,14 @@ final class ReaderBarReadingBookmarkAnalyticsTests: XCTestCase {
         ])
     }
 
+    func test_readerPageReadingBookmark_isItsOwnEvent() {
+        let analytics = AnalyticsLibrarySpy()
+
+        analytics.readerPageReadingBookmark(.clear)
+
+        XCTAssertEqual(analytics.events, [.init(name: "ReaderPageReadingBookmark", value: "Clear")])
+    }
+
     func test_readerBarReadingBookmarksList_logsHowTheListOpened() {
         let analytics = AnalyticsLibrarySpy()
 

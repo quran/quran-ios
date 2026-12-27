@@ -120,6 +120,21 @@ final class QuranAnnotationsObserverTests: XCTestCase {
         XCTAssertEqual(overlayService.overlays.pageReadingBookmarks(on: page), [.init(.teal)])
     }
 
+    func test_pageRibbonTap_clearsItsBookmarkUntilAnotherIsInUse() async throws {
+        let page = Quran.hafsMadani1405.pages[40]
+        let overlayService = VerseOverlayService()
+        let observer = makeObserver(overlayService: overlayService)
+        defer { observer.stop() }
+        observer.start()
+
+        try await readingBookmarkService.setReadingBookmark(at: .page(page), slot: .teal)
+        await waitForOverlays(overlayService) { $0.readingBookmarkClearedByTap(on: page)?.slot == .teal }
+
+        _ = try await readingBookmarkService.addReadingBookmark(in: .red, name: "Khatmah", at: nil, quran: .hafsMadani1405)
+        await waitForOverlays(overlayService) { $0.readingBookmarkClearedByTap(on: page) == nil }
+        XCTAssertEqual(overlayService.overlays.pageReadingBookmarks(on: page), [.init(.teal)])
+    }
+
     func test_start_publishesSubsequentReadingBookmarkChanges() async throws {
         let overlayService = VerseOverlayService()
         let observer = makeObserver(overlayService: overlayService)
@@ -287,6 +302,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
             highlightService: highlightService,
             collectionService: collectionService,
             readingBookmarkService: readingBookmarkService,
+            likelyReadingBookmark: LikelyReadingBookmark(),
             quran: quran,
             overlayService: overlayService
         )

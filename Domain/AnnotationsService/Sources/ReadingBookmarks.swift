@@ -38,6 +38,13 @@ public struct ReadingBookmarks: Equatable, Sendable {
         all.compactMap(PlacedReadingBookmark.init)
     }
 
+    /// The reader keeps a bookmark it just cleared as `lastUsed`, which counts as in use until the reader closes, so
+    /// the next tap can't change another.
+    public func isOnlyOneInUse(_ slot: ReadingBookmarkSlot, lastUsed: ReadingBookmarkSlot?) -> Bool {
+        let unused = slotsToAdd.filter { $0 != lastUsed }
+        return all.allSatisfy { $0.slot == slot || unused.contains($0.slot) }
+    }
+
     public subscript(slot: ReadingBookmarkSlot) -> ReadingBookmark {
         guard let bookmark = all.first(where: { $0.slot == slot }) else {
             preconditionFailure("MobileCore returns every slot")

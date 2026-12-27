@@ -2,6 +2,7 @@ import AnalyticsFake
 import AnnotationsService
 import AppDependenciesFake
 import MobileCoreTestSupport
+import QuranAnnotations
 import QuranImageFeature
 import QuranKit
 import QuranPagesFeature
@@ -117,5 +118,6 @@ private final class ContentListenerSpy: ContentListener {
     func userWillBeginDragScroll() {}
     func contentViewDidChangeVisiblePage() {}
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect) {}
+    func clearReadingBookmark(_ bookmark: PlacedReadingBookmark, on page: Page) {}
     func focusReadingBookmark(at ayah: AyahNumber) {}
 }

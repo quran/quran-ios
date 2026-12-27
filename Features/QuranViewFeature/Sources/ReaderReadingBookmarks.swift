@@ -68,13 +68,22 @@ final class ReaderReadingBookmarks {
         guard let bookmarks = loadedBookmarks else {
             return ReaderReadingBookmarkButton(loading: likely.lastUsed ?? .teal)
         }
-        return ReaderReadingBookmarkButton(actions.suggested(in: bookmarks, at: target), target: target)
+        return ReaderReadingBookmarkButton(
+            actions.suggested(in: bookmarks, at: target),
+            in: bookmarks,
+            lastUsed: likely.lastUsed,
+            target: target
+        )
     }
 
     var isChanging: Bool { isMutating }
 
-    /// Decides from `bookmark` as the popover showed it. Returns nil while another change is saving.
-    func toggle(_ bookmark: ReadingBookmark, at target: ReadingBookmarkTarget) async throws -> ReadingBookmarkChange? {
+    /// Decides from `bookmark` as the popover or the ribbon showed it. Returns nil while another change is saving.
+    func toggle(
+        _ bookmark: ReadingBookmark,
+        at target: ReadingBookmarkTarget,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) async throws -> ReadingBookmarkChange? {
         guard !isMutating else {
             logger.info("Quran: ignore reading bookmark change while another is saving")
             return nil
@@ -82,7 +91,7 @@ final class ReaderReadingBookmarks {
         isMutating = true
         defer { isMutating = false }
 
-        let change = try await actions.toggle(bookmark, at: target, naming: .likely)
+        let change = try await actions.toggle(bookmark, at: target, naming: .likely, undoFailed: undoFailed)
         // Until the observer catches up, so the ribbon shows the change at once.
         pendingWrites[change.bookmark.slot] = change.bookmark
         // The observer may have caught up while the change saved.

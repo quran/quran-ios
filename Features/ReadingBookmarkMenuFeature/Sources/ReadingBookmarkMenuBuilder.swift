@@ -18,7 +18,6 @@ public struct ReadingBookmarkMenuBuilder {
 
     // MARK: Public
 
-    /// - Parameter undoFailed: Shows why Undo changed nothing. Its toast can outlive the list.
     public func build(
         page: Page,
         pages: [Page],

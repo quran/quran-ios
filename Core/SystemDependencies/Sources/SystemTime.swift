@@ -9,7 +9,7 @@ import Foundation
 
 public protocol SystemTime {
     var now: Date { get }
-    /// Seconds since the device started, for measuring short times. Unlike `now`, setting the clock doesn't change it.
+    /// Seconds since the device started. Unlike `now`, setting the clock doesn't change it.
     var uptime: TimeInterval { get }
 }
 

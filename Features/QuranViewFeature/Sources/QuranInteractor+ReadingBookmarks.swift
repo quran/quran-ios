@@ -12,7 +12,6 @@ import UIKit
 import VLogging
 
 extension QuranInteractor {
-    /// - Parameter button: The button as it was drawn when tapped.
     func onReadingBookmarkButtonTapped(_ button: ReaderReadingBookmarkButton) {
         logger.info("Quran: reading bookmark button tapped")
         if presenter?.dismissReadingBookmarkPopover() == true {

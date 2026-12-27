@@ -85,8 +85,7 @@ final class ReaderReadingBookmarks {
 
     var isChanging: Bool { isMutating }
 
-    /// For a ribbon that changes its bookmark at once, from `bookmark` as the ribbon drew it. Returns nil for the second
-    /// tap of a double tap, which would undo the first, and while another change is saving.
+    /// Returns nil for the second tap of a double tap, which would undo the first, and while another change is saving.
     func changeFromRibbon(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,

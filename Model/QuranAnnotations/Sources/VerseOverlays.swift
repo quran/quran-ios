@@ -105,7 +105,7 @@ extension VerseOverlays {
         Self.ordered(readingBookmarks.filter { $0.place == .page(page) })
     }
 
-    /// The bookmark a tap on `page`'s ribbon clears at once, or nil when the tap opens the list of them.
+    /// Nil when a tap on `page`'s ribbon opens the list instead.
     public func readingBookmarkClearedByTap(on page: Page) -> PlacedReadingBookmark? {
         readingBookmarks.first { $0.slot == onlyReadingBookmark && $0.place == .page(page) }
     }

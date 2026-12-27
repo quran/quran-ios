@@ -24,7 +24,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
     /// - Parameter add: Opens the sheet that adds a bookmark, or says there's no room for one.
-    /// - Parameter undoFailed: Tells the user why Undo changed nothing, since this dialog may be closed by then.
+    /// - Parameter undoFailed: Can come after this dialog closes, since the toast can outlive it.
     init(
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,

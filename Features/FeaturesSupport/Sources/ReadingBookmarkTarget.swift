@@ -97,7 +97,6 @@ public enum ReadingBookmarkTargetAction: Equatable {
         }
     }
 
-    /// What a tap does, for VoiceOver, where the label doesn't say it.
     public var accessibilityHint: String {
         switch self {
         case .setHere:

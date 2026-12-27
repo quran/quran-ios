@@ -10,9 +10,9 @@ import SwiftUI
 import UIx
 
 public enum PageReadingBookmarkRibbonsAction {
-    /// Clears the only reading bookmark in use, as its ribbon drew it.
+    /// The bookmark as its ribbon drew it.
     case clear(PlacedReadingBookmark)
-    /// Opens the list of reading bookmarks from the ribbons' frame, in global coordinates.
+    /// The ribbons' frame, in global coordinates.
     case showAll(CGRect)
 }
 
@@ -21,7 +21,7 @@ extension View {
     ///
     /// Apply it to the header at the top of the page's scroll content, so the ribbons scroll with the page
     /// and the header text draws over them. Builds nothing when the page has no page bookmarks.
-    /// Tapping the ribbons clears `clearedByTap`, or shows all when it's nil. Holding them always shows all.
+    /// Tapping clears `clearedByTap`, or shows all when it's nil. Holding always shows all.
     public func pageReadingBookmarkRibbons(
         page: Page,
         bookmarks: [ReadingBookmarkIndicator],

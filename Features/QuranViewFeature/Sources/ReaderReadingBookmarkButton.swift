@@ -11,9 +11,8 @@ import QuranAnnotations
 /// The reader's reading bookmark button for the pages on screen, in its own bar and in the rail.
 struct ReaderReadingBookmarkButton: Equatable {
     enum Tap: Equatable {
-        /// Sets, moves or clears the bookmark at once.
         case change(ReadingBookmark, ReadingBookmarkTarget)
-        /// Opens the popover, since more than one bookmark is in use, counting one just cleared.
+        /// Opens the popover.
         case choices
     }
 
@@ -42,7 +41,7 @@ struct ReaderReadingBookmarkButton: Equatable {
         }
     }
 
-    /// A disabled button while the bookmarks load, since a tap can't tell yet what it would change.
+    /// Disabled while the bookmarks load, since a tap can't tell yet what it would change.
     init(loading slot: ReadingBookmarkSlot) {
         self.slot = slot
         isHere = false

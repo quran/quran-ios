@@ -39,7 +39,7 @@ public struct ReadingBookmarkActions {
 
     /// Decides whether to clear, move or set from `bookmark` as the caller last saw it.
     ///
-    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
+    /// - Parameter undoFailed: Can come after the screen closes, since the toast can outlive it.
     public func toggle(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,
@@ -80,7 +80,6 @@ public struct ReadingBookmarkActions {
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
-    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
     /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, `TextLengthLimitError` for a bad `name`.
     public func add(
         named name: String,

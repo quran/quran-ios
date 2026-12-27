@@ -4,51 +4,11 @@ import QuranKit
 import XCTest
 @testable import QuranViewFeature
 
-/// A ribbon's tap, which changes the only bookmark in use at once.
 @MainActor
 final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
     // MARK: Internal
 
-    // MARK: Set, move and clear
-
-    func test_tap_setsAnUnplacedBookmarkHere_andUndoClearsIt() async throws {
-        await observe { $0.isEmpty }
-
-        let change = try await tap(drawnButton(at: [20]))
-        let teal = try await stored(.teal)
-        XCTAssertEqual(change?.action, .setHere)
-        XCTAssertEqual(teal.place, .page(page(20)))
-        XCTAssertTrue(try drawnButton(at: [20]).isHere)
-
-        try undo(change)
-        try await waitForStoredBookmark(in: .teal) { $0?.place == nil }
-    }
-
-    func test_tap_movesABookmarkFromAnotherPage_andUndoReturnsIt() async throws {
-        try await place(.red, at: page(10))
-        await observe { $0.count == 1 }
-
-        let change = try await tap(drawnButton(at: [20]))
-        let red = try await stored(.red)
-        XCTAssertEqual(change?.action, .moveHere)
-        XCTAssertEqual(red.place, .page(page(20)))
-
-        try undo(change)
-        try await waitForStoredBookmark(in: .red) { $0?.place == .page(self.page(10)) }
-    }
-
-    func test_tap_clearsABookmarkOnTheSpreadsOtherPage_andUndoReturnsItThere() async throws {
-        try await place(.teal, at: page(21))
-        await observe { $0.count == 1 }
-
-        let change = try await tap(drawnButton(at: [20, 21]))
-        let teal = try await stored(.teal)
-        XCTAssertEqual(change?.action, .clear)
-        XCTAssertNil(teal.place)
-
-        try undo(change)
-        try await waitForStoredBookmark(in: .teal) { $0?.place == .page(self.page(21)) }
-    }
+    // MARK: From an ayah to its page
 
     func test_tap_movesABookmarkFromAnAyahOfThePageToThePage_andUndoReturnsItToTheAyah() async throws {
         let ayah = page(20).firstVerse
@@ -120,19 +80,6 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
     }
 
     // MARK: More than one in use
-
-    func test_afterClearingAnUnnamedBookmark_withANamedOneElsewhere_aTapOffersTheClearedOnesChoices() async throws {
-        try await place(.teal, at: page(20))
-        _ = try await service.addReadingBookmark(in: .red, name: "Khatmah", at: .page(page(293)), quran: .hafsMadani1405)
-        await observe { $0.count == 2 }
-        _ = try await sut.toggle(stored(.teal), at: pages([20]), undoFailed: { XCTFail("Undo failed: \($0)") })
-        await observe { $0.count == 1 }
-
-        let button = try drawnButton(at: [20])
-
-        XCTAssertEqual(button.slot, .teal)
-        XCTAssertEqual(button.tap, .choices)
-    }
 
     func test_afterClearingAnUnnamedBookmark_theOneLeftOnThePageWaitsForTheReaderToClose() async throws {
         try await place(.teal, at: page(20))

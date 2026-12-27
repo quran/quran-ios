@@ -50,7 +50,8 @@ public struct BookmarkAyahsBuilder {
     private func navigationController(viewModel: BookmarkAyahsViewModel) -> UIViewController {
         let viewController = BookmarkAyahsViewController(viewModel: viewModel)
         let navigationController = BaseNavigationController(rootViewController: viewController)
-        navigationController.modalPresentationStyle = .pageSheet
+        // iPhone keeps the page sheet, since a form sheet is also smaller on the unfolded iPhone Duo.
+        navigationController.modalPresentationStyle = UIDevice.current.userInterfaceIdiom == .pad ? .formSheet : .pageSheet
         return navigationController
     }
 }

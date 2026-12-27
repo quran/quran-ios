@@ -15,6 +15,24 @@ public extension UIViewController {
         return presentedViewController.isBeingPresented
     }
 
+    /// Whether the presented view controller is still opening or closing, when UIKit drops another presentation.
+    var isPresentedViewControllerInTransition: Bool {
+        guard let presentedViewController else {
+            return false
+        }
+        return presentedViewController.isBeingPresented || presentedViewController.isBeingDismissed
+    }
+
+    /// Runs `action` once the presented view controller finishes opening or closing. Returns false, without running
+    /// it, when there is no transition to wait for.
+    func afterPresentedTransition(_ action: @escaping () -> Void) -> Bool {
+        let coordinator = presentedViewController?.transitionCoordinator ?? transitionCoordinator
+        return coordinator?.animate(alongsideTransition: nil) { _ in
+            // UIKit may still report the transition inside its completion.
+            DispatchQueue.main.async(execute: action)
+        } ?? false
+    }
+
     /// Closes the presented view controller, or this one when it is the presented one, so that `completion` can
     /// present another in its place.
     ///

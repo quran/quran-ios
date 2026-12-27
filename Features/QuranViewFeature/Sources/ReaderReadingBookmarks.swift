@@ -144,7 +144,7 @@ final class ReaderReadingBookmarks {
         menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks, add: add, undoFailed: undoFailed)
     }
 
-    /// The sheet that adds a bookmark at `target` to `bookmarks`, or nil when all three are in use.
+    /// Nil when all three are in use.
     func addSheet(
         for bookmarks: ReadingBookmarks,
         at target: ReadingBookmarkTarget,

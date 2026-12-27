@@ -17,7 +17,6 @@ public struct ProminentRoundedButton: View {
     let tapPolicy: AsyncTapPolicy
     let action: AsyncAction
 
-    /// - Parameter isCapsule: A capsule also keeps its label readable while disabled.
     public init(
         label: String,
         image: NoorSystemImage? = nil,
@@ -34,7 +33,7 @@ public struct ProminentRoundedButton: View {
 
     public var body: some View {
         if isCapsule {
-            // The plain style would also fade the label, which then can't be read on the faded background.
+            // The plain style would fade the label too, which is hard to read on the faded background.
             button.buttonStyle(CustomButtonStyle { $0.label.opacity($0.isPressed ? 0.7 : 1) })
         } else {
             button.buttonStyle(.plain)

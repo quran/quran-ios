@@ -5,7 +5,6 @@
 import Localization
 import UIKit
 
-/// The alert that all three reading bookmarks are in use, and that highlights and collections have no limit.
 @MainActor
 public enum ReadingBookmarkLimitAlert {
     /// Offers both for an ayah. The actions run once the alert has closed.

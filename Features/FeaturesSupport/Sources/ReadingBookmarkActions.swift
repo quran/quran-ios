@@ -24,7 +24,7 @@ public struct ReadingBookmarkActions {
 
     // MARK: Public
 
-    /// Fires before the bookmark `suggested(in:at:)` returns may change with the same bookmarks.
+    /// Fires before `suggested(in:at:)` may change for the same bookmarks.
     public var suggestionChanges: AnyPublisher<Void, Never> {
         likely.$lastUsed.dropFirst().map { _ in }.eraseToAnyPublisher()
     }
@@ -78,11 +78,7 @@ public struct ReadingBookmarkActions {
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
-    /// Adds a bookmark in `slot`, one of `ReadingBookmarks.slotsToAdd`. Undo deletes it, and puts back the last used one.
-    ///
-    /// - Returns: The bookmark, with the saved toast when it has a `place`.
-    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, and `TextLengthLimitError` when `name`
-    ///   is blank or too long.
+    /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, `TextLengthLimitError` for a bad `name`.
     public func add(
         named name: String,
         in slot: ReadingBookmarkSlot,

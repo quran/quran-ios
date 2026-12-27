@@ -9,7 +9,6 @@ import SwiftUI
 import UIKit
 import UIx
 
-/// As tall as its content where a sheet can be, from iOS 16. Before that it opens at half height.
 @MainActor
 final class AddReadingBookmarkViewController: UIHostingController<AddReadingBookmarkView> {
     // MARK: Lifecycle

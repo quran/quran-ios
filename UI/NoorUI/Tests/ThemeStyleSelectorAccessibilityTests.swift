@@ -2,6 +2,7 @@
 //  ThemeStyleSelectorAccessibilityTests.swift
 //
 
+import AccessibilityTestSupport
 import Localization
 import SwiftUI
 import XCTest

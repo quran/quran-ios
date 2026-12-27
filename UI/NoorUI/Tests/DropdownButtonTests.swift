@@ -2,6 +2,7 @@
 //  DropdownButtonTests.swift
 //
 
+import AccessibilityTestSupport
 import SwiftUI
 import UIKit
 import XCTest

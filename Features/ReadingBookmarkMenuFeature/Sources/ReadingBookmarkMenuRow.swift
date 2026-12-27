@@ -17,8 +17,8 @@ struct ReadingBookmarkMenuRow: View {
     }
 
     let item: ReadingBookmarkMenuViewModel.Item
-    /// The placements that count as "here", like both pages of an iPad spread.
-    let currentPlacements: [PlacedReadingBookmark.Placement]
+    /// The places that count as "here", like both pages of an iPad spread.
+    let currentPlaces: [ReadingBookmarkPlace]
     let isFirstRun: Bool
     @Binding var name: String
     let isEnabled: Bool
@@ -36,7 +36,7 @@ struct ReadingBookmarkMenuRow: View {
     @ScaledMetric private var minimumTapHeight = 44.0
 
     var action: Action {
-        Action(item.placement, currentPlacements: currentPlacements)
+        Action(item.place, currentPlaces: currentPlaces)
     }
 
     /// VoiceOver's name for the action, naming the bookmark, like "Remove Teal".
@@ -63,12 +63,12 @@ struct ReadingBookmarkMenuRow: View {
         case .setHere:
             return .text(l(isSuggested ? "bookmarks.reading.first-run.suggested" : "bookmarks.reading.not-placed"))
         case .moveHere:
-            switch item.placement {
+            switch item.place {
             case .ayah(let ayah):
                 return .localizedFormat("bookmarks.reading.location", "\(ayah: ayah, nameStyle: .text)")
             case .page(let page):
                 return .localizedFormat("bookmarks.reading.location", "\(page: page, nameStyle: .text)")
-            case .unplaced:
+            case nil:
                 return .text(l("bookmarks.reading.not-placed"))
             }
         }
@@ -180,7 +180,7 @@ struct ReadingBookmarkMenuRow: View {
     }
 
     private var icon: some View {
-        ReadingBookmarkIcon(style: item.placement == .unplaced ? .outline : .filled)
+        ReadingBookmarkIcon(style: item.place == nil ? .outline : .filled)
             .foregroundColor(isEnabled ? item.slot.swiftUIColor : .tertiaryLabel)
             .accessibilityHidden(true)
     }
@@ -213,9 +213,9 @@ struct ReadingBookmarkMenuRow: View {
         item: .init(
             slot: .teal,
             name: nil,
-            placement: .page(Quran.hafsMadani1405.pages[0])
+            place: .page(Quran.hafsMadani1405.pages[0])
         ),
-        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
+        currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: false,
         name: .constant(""),
         isEnabled: true,

@@ -476,8 +476,8 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
 
-        try await service.addReadingBookmark(at: .page(page), slot: .orange)
-        await waitUntil { sut.readingBookmarks.first { $0.slot == .orange }?.placement == .page(page) }
+        try await service.setReadingBookmark(at: .page(page), slot: .orange)
+        await waitUntil { sut.readingBookmarks.first { $0.slot == .orange }?.place == .page(page) }
 
         XCTAssertEqual(sut.readingBookmarks.first { $0.slot == .orange }?.suras, page.suras)
         task.cancel()
@@ -489,7 +489,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
         defer { task.cancel() }
-        try await service.addReadingBookmark(at: .page(page), slot: .orange)
+        try await service.setReadingBookmark(at: .page(page), slot: .orange)
         await waitUntil { sut.readingBookmarks.contains { $0.slot == .orange } }
 
         try await service.clearReadingBookmark(in: .orange)
@@ -531,7 +531,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_deleteReadingBookmark_clearsBookmarkInMobileSync() async throws {
         let service = makeReadingBookmarkService()
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        let bookmark = try await service.addReadingBookmark(at: .page(page), slot: .orange)
+        let bookmark = try await service.setReadingBookmark(at: .page(page), slot: .orange)
         let sut = makeSUT(readingBookmarkService: service)
 
         let toast = await sut.deleteReadingBookmark(bookmark)
@@ -544,14 +544,18 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_deleteReadingBookmark_undoRestoresBookmarkInMobileSync() async throws {
         let service = makeReadingBookmarkService()
         let ayah = try XCTUnwrap(AyahNumber(quran: ReadingPreferences.shared.reading.quran, sura: 2, ayah: 255))
-        let bookmark = try await service.addReadingBookmark(at: .ayah(ayah), slot: .teal)
-        let sut = makeSUT(readingBookmarkService: service)
+        let bookmark = try await service.setReadingBookmark(at: .ayah(ayah), slot: .teal)
+        let likely = LikelyReadingBookmark()
+        likely.use(.teal)
+        let sut = makeSUT(readingBookmarkService: service, likelyReadingBookmark: likely)
         let toast = await sut.deleteReadingBookmark(bookmark)
+        likely.use(.red) // What a reader in another tab offers meanwhile.
 
         try XCTUnwrap(toast?.action).handler()
 
         let stored = await waitUntilStoredReadingBookmarks { $0.contains { $0.slot == .teal } }
-        XCTAssertEqual(stored.first { $0.slot == .teal }?.placement, .ayah(ayah))
+        XCTAssertEqual(stored.first { $0.slot == .teal }?.place, .ayah(ayah))
+        await waitUntil { likely.lastUsed == .teal }
         XCTAssertNil(sut.error)
     }
 
@@ -559,7 +563,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let service = makeReadingBookmarkService()
         let quran = ReadingPreferences.shared.reading.quran
         let page = quran.pages[269]
-        try await service.addReadingBookmark(at: .page(page), slot: .red)
+        try await service.setReadingBookmark(at: .page(page), slot: .red)
         let renamed = try await service.renameReadingBookmark(in: .red, name: "Night reading", quran: quran)
         let bookmark = try XCTUnwrap(PlacedReadingBookmark(renamed))
         let sut = makeSUT(readingBookmarkService: service)
@@ -570,13 +574,13 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let stored = await waitUntilStoredReadingBookmarks { $0.contains { $0.slot == .red } }
         let restored = try XCTUnwrap(stored.first { $0.slot == .red })
         XCTAssertEqual(restored.name, "Night reading")
-        XCTAssertEqual(restored.placement, .page(page))
+        XCTAssertEqual(restored.place, .page(page))
         XCTAssertNil(sut.error)
     }
 
     func test_presentRenameReadingBookmark_prefillsCustomName() throws {
         let ayah = try XCTUnwrap(AyahNumber(quran: ReadingPreferences.shared.reading.quran, sura: 2, ayah: 255))
-        let bookmark = PlacedReadingBookmark(id: "teal", slot: .teal, placement: .ayah(ayah), modifiedOn: .distantPast, name: "Hifz")
+        let bookmark = PlacedReadingBookmark(id: "teal", slot: .teal, place: .ayah(ayah), modifiedOn: .distantPast, name: "Hifz")
         let sut = makeSUT()
 
         sut.presentRenameReadingBookmark(bookmark)
@@ -587,7 +591,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
 
     func test_presentRenameReadingBookmark_startsEmptyForUnnamedBookmark() {
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        let bookmark = PlacedReadingBookmark(id: "red", slot: .red, placement: .page(page), modifiedOn: .distantPast)
+        let bookmark = PlacedReadingBookmark(id: "red", slot: .red, place: .page(page), modifiedOn: .distantPast)
         let sut = makeSUT()
         sut.readingBookmarkName = "Previous draft"
 
@@ -600,7 +604,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_renameReadingBookmark_storesTrimmedNameInMobileSync() async throws {
         let service = makeReadingBookmarkService()
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        try await service.addReadingBookmark(at: .page(page), slot: .orange)
+        try await service.setReadingBookmark(at: .page(page), slot: .orange)
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
         defer { task.cancel() }
@@ -614,14 +618,14 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let stored = await waitUntilStoredReadingBookmarks { $0.first { $0.slot == .orange }?.name != nil }
         let renamed = try XCTUnwrap(stored.first { $0.slot == .orange })
         XCTAssertEqual(renamed.name, "Khatmah")
-        XCTAssertEqual(renamed.placement, .page(page))
+        XCTAssertEqual(renamed.place, .page(page))
         XCTAssertNil(sut.error)
     }
 
     func test_renameReadingBookmark_emptyNameClearsCustomName() async throws {
         let service = makeReadingBookmarkService()
         let quran = ReadingPreferences.shared.reading.quran
-        try await service.addReadingBookmark(at: .page(quran.pages[269]), slot: .red)
+        try await service.setReadingBookmark(at: .page(quran.pages[269]), slot: .red)
         try await service.renameReadingBookmark(in: .red, name: "Night reading", quran: quran)
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
@@ -640,7 +644,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_renameReadingBookmark_unchangedNameKeepsModifiedDate() async throws {
         let service = makeReadingBookmarkService()
         let quran = ReadingPreferences.shared.reading.quran
-        try await service.addReadingBookmark(at: .page(quran.pages[269]), slot: .teal)
+        try await service.setReadingBookmark(at: .page(quran.pages[269]), slot: .teal)
         let renamed = try await service.renameReadingBookmark(in: .teal, name: "Hifz", quran: quran)
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
@@ -662,7 +666,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_collectionsViewController_showsEditButtonForReadingBookmarksWithoutCustomCollections() async throws {
         let service = makeReadingBookmarkService()
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        try await service.addReadingBookmark(at: .page(page), slot: .orange)
+        try await service.setReadingBookmark(at: .page(page), slot: .orange)
         let sut = makeSUT(readingBookmarkService: service)
         let viewController = BookmarkCollectionsViewController(viewModel: sut)
         let task = Task { await sut.start() }
@@ -678,7 +682,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_deleteReadingBookmark_exitsEditModeWhenNothingDeletableRemains() async throws {
         let service = makeReadingBookmarkService()
         let page = ReadingPreferences.shared.reading.quran.pages[269]
-        let bookmark = try await service.addReadingBookmark(at: .page(page), slot: .orange)
+        let bookmark = try await service.setReadingBookmark(at: .page(page), slot: .orange)
         let sut = makeSUT(readingBookmarkService: service)
         let task = Task { await sut.start() }
         defer { task.cancel() }
@@ -696,7 +700,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         let bookmark = QuranAnnotations.PlacedReadingBookmark(
             id: "reading-bookmark",
             slot: .orange,
-            placement: .page(page),
+            place: .page(page),
             modifiedOn: .distantPast
         )
         var openedBookmark: QuranAnnotations.PlacedReadingBookmark?

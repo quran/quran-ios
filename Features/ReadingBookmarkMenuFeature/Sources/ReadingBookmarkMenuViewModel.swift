@@ -11,7 +11,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     struct Item: Identifiable, ReadingBookmarkDisplayable {
         let slot: ReadingBookmarkSlot
         let name: String?
-        let placement: ReadingBookmark.Placement
+        let place: ReadingBookmarkPlace?
 
         var id: ReadingBookmarkSlot { slot }
     }
@@ -25,13 +25,12 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         service: MobileSyncReadingBookmarkService,
         actions: ReadingBookmarkActions,
         target: Target,
-        bookmarks: [ReadingBookmark]? = nil
+        bookmarks: ReadingBookmarks? = nil
     ) {
         self.service = service
         self.actions = actions
         self.target = target
-        storedBookmarks = bookmarks ?? []
-        isLoading = bookmarks == nil
+        storedBookmarks = bookmarks
     }
 
     // MARK: Internal
@@ -42,32 +41,25 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     @Published private(set) var editMode: EditMode = .inactive
 
     var items: [Item] {
-        if isLoading {
+        guard let storedBookmarks else {
             return []
         }
         return ReadingBookmarkSlot.allCases.map { slot in
-            let bookmark = bookmark(in: slot)
-            return Item(
-                slot: slot,
-                name: bookmark?.name,
-                placement: bookmark?.placement ?? .unplaced
-            )
+            let bookmark = storedBookmarks[slot]
+            return Item(slot: slot, name: bookmark.name, place: bookmark.place)
         }
     }
 
     /// The reading the reader bar's button acts on, or nil while the bookmarks load.
     var likelyBookmark: ReadingBookmark? {
-        if isLoading {
-            return nil
-        }
-        return storedBookmarks.readingBookmark(in: actions.likelySlot(among: storedBookmarks, at: target))
+        storedBookmarks.map { actions.suggested(in: $0, at: target) }
     }
 
     var isFirstRun: Bool {
         // Not while editing, so a slot cleared elsewhere can't hide the Done button mid-edit.
         // A named slot means the user has set these up before, so they keep the Edit button.
         let items = items
-        return !editMode.isEditing && !items.isEmpty && items.allSatisfy { $0.placement == .unplaced && $0.name == nil }
+        return !editMode.isEditing && !items.isEmpty && items.allSatisfy { $0.place == nil && $0.name == nil }
     }
 
     var editModeBinding: Binding<EditMode> {
@@ -97,7 +89,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
     }
 
     func saveNames(in slots: [ReadingBookmarkSlot]) async -> Bool {
-        guard !isLoading, !isMutating else { return false }
+        guard storedBookmarks != nil, !isMutating else { return false }
         isMutating = true
         defer {
             isMutating = false
@@ -107,14 +99,13 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
             for slot in slots {
                 guard let draft = draftNames[slot] else { continue }
                 let name = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                if name != (bookmark(in: slot)?.name ?? "") {
+                if name != (storedBookmarks?[slot].name ?? "") {
                     let renamed = try await service.renameReadingBookmark(
                         in: slot,
                         name: name.isEmpty ? nil : name,
                         quran: target.quran
                     )
-                    storedBookmarks.removeAll { $0.slot == slot }
-                    storedBookmarks.append(renamed)
+                    storedBookmarks = storedBookmarks?.replacing(renamed)
                 }
                 draftNames.removeValue(forKey: slot)
             }
@@ -131,18 +122,17 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
         do {
             for try await bookmarks in service.readingBookmarksSequence(quran: target.quran) {
                 storedBookmarks = bookmarks
-                isLoading = false
             }
         } catch is CancellationError {
         } catch {
-            isLoading = false
+            storedBookmarks = storedBookmarks ?? ReadingBookmarks([], quran: target.quran)
             self.error = error
         }
     }
 
     /// Removes `slot`'s bookmark when it's here, and otherwise sets it or moves it here.
     func select(_ slot: ReadingBookmarkSlot) async -> Toast? {
-        guard !isMutating else {
+        guard let bookmark = storedBookmarks?[slot], !isMutating else {
             return nil
         }
 
@@ -153,9 +143,8 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
         do {
             // Each row names its reading, so the toast does too.
-            let change = try await actions.toggle(slot, at: target, bookmarks: storedBookmarks, naming: .distinct)
-            storedBookmarks.removeAll { $0.slot == slot }
-            storedBookmarks.append(change.bookmark)
+            let change = try await actions.toggle(bookmark, at: target, naming: .distinct)
+            storedBookmarks = storedBookmarks?.replacing(change.bookmark)
             return change.toast
         } catch is CancellationError {
             return nil
@@ -169,11 +158,7 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
-    @Published private var storedBookmarks: [ReadingBookmark]
-    @Published private var isLoading: Bool
+    /// Nil while they load.
+    @Published private var storedBookmarks: ReadingBookmarks?
     @Published private(set) var isMutating = false
-
-    private func bookmark(in slot: ReadingBookmarkSlot) -> ReadingBookmark? {
-        storedBookmarks.first { $0.slot == slot }
-    }
 }

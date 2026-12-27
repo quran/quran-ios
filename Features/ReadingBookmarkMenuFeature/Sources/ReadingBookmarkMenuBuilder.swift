@@ -23,7 +23,7 @@ public struct ReadingBookmarkMenuBuilder {
     }
 
     /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
-    public func build(ayah: AyahNumber, bookmarks: [ReadingBookmark]?) -> UIViewController {
+    public func build(ayah: AyahNumber, bookmarks: ReadingBookmarks?) -> UIViewController {
         build(target: .ayah(ayah), bookmarks: bookmarks)
     }
 
@@ -54,7 +54,7 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func build(
         target: ReadingBookmarkMenuViewModel.Target,
-        bookmarks: [ReadingBookmark]? = nil
+        bookmarks: ReadingBookmarks? = nil
     ) -> UIViewController {
         let viewModel = listViewModel(target: target, bookmarks: bookmarks)
         let view = ReadingBookmarkMenuView(viewModel: viewModel)
@@ -68,7 +68,7 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func listViewModel(
         target: ReadingBookmarkMenuViewModel.Target,
-        bookmarks: [ReadingBookmark]? = nil
+        bookmarks: ReadingBookmarks? = nil
     ) -> ReadingBookmarkMenuViewModel {
         let service = container.readingBookmarkService()
         return ReadingBookmarkMenuViewModel(

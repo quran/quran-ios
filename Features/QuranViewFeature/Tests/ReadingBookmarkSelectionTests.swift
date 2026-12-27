@@ -32,9 +32,9 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
 
     func test_latest_returnsMostRecentlyModifiedBookmarkAtLocation() async throws {
         let page = Quran.hafsMadani1405.pages[2]
-        let older = try await bookmark(slot: .orange, placement: .page(page))
-        let newer = try await bookmark(slot: .teal, placement: .page(page))
-        let unrelated = try await bookmark(slot: .red, placement: .page(Quran.hafsMadani1405.pages[3]))
+        let older = try await bookmark(slot: .orange, place: .page(page))
+        let newer = try await bookmark(slot: .teal, place: .page(page))
+        let unrelated = try await bookmark(slot: .red, place: .page(Quran.hafsMadani1405.pages[3]))
         await observeBookmarks(count: 3)
 
         XCTAssertGreaterThan(newer.modifiedOn, older.modifiedOn)
@@ -44,7 +44,7 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
 
     func test_latest_returnsNilWithoutBookmarkAtLocation() async throws {
         let page = Quran.hafsMadani1405.pages[2]
-        try await bookmark(slot: .teal, placement: .page(Quran.hafsMadani1405.pages[3]))
+        try await bookmark(slot: .teal, place: .page(Quran.hafsMadani1405.pages[3]))
         await observeBookmarks(count: 1)
 
         XCTAssertNil(observer.latestReadingBookmark(at: [.page(page)]))
@@ -53,9 +53,9 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
     func test_latest_returnsMostRecentlyModifiedBookmarkAcrossLocations() async throws {
         let firstPage = Quran.hafsMadani1405.pages[2]
         let secondPage = Quran.hafsMadani1405.pages[3]
-        let older = try await bookmark(slot: .orange, placement: .page(firstPage))
-        let newer = try await bookmark(slot: .teal, placement: .page(secondPage))
-        let unrelated = try await bookmark(slot: .red, placement: .page(Quran.hafsMadani1405.pages[4]))
+        let older = try await bookmark(slot: .orange, place: .page(firstPage))
+        let newer = try await bookmark(slot: .teal, place: .page(secondPage))
+        let unrelated = try await bookmark(slot: .red, place: .page(Quran.hafsMadani1405.pages[4]))
         await observeBookmarks(count: 3)
 
         XCTAssertGreaterThan(newer.modifiedOn, older.modifiedOn)
@@ -64,7 +64,7 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
     }
 
     func test_latest_returnsNilWithoutRequestedPlacements() async throws {
-        try await bookmark(slot: .orange, placement: .page(Quran.hafsMadani1405.pages[2]))
+        try await bookmark(slot: .orange, place: .page(Quran.hafsMadani1405.pages[2]))
         await observeBookmarks(count: 1)
 
         XCTAssertNil(observer.latestReadingBookmark(at: []))
@@ -77,16 +77,16 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
     @discardableResult
     private func bookmark(
         slot: ReadingBookmarkSlot,
-        placement: PlacedReadingBookmark.Placement
+        place: ReadingBookmarkPlace
     ) async throws -> PlacedReadingBookmark {
         // The persistence service timestamps writes in milliseconds; separate the writes to avoid ties.
         try await Task.sleep(nanoseconds: 10_000_000)
-        return try await service.addReadingBookmark(at: placement, slot: slot)
+        return try await service.setReadingBookmark(at: place, slot: slot)
     }
 
     private func observeBookmarks(count: Int) async {
         let observed = expectation(description: "Observes persisted reading bookmarks")
-        let observation = observer.$readingBookmarks.first { $0.count == count }
+        let observation = observer.$readingBookmarks.first { $0?.placed.count == count }
             .sink { _ in observed.fulfill() }
         defer { observation.cancel() }
         observer.start()

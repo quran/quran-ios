@@ -6,6 +6,7 @@
 //
 
 import Analytics
+import AnnotationsService
 import AppIconFeature
 import AudioDownloadsFeature
 import AuthenticationClient
@@ -32,6 +33,7 @@ final class SettingsRootViewModel: ObservableObject {
         authenticationClient: any AuthenticationClient,
         quranDataService: MobileSyncDataService,
         legacyDataImportCoordinator: LegacyDataImportCoordinator,
+        likelyReadingBookmark: LikelyReadingBookmark,
         audioPlaybackBuilder: AudioPlaybackBuilder,
         audioDownloadsBuilder: AudioDownloadsBuilder,
         translationsListBuilder: TranslationsListBuilder,
@@ -50,6 +52,7 @@ final class SettingsRootViewModel: ObservableObject {
         self.authenticationClient = authenticationClient
         self.quranDataService = quranDataService
         self.legacyDataImportCoordinator = legacyDataImportCoordinator
+        self.likelyReadingBookmark = likelyReadingBookmark
         self.audioPlaybackBuilder = audioPlaybackBuilder
         self.audioDownloadsBuilder = audioDownloadsBuilder
         self.translationsListBuilder = translationsListBuilder
@@ -251,6 +254,7 @@ final class SettingsRootViewModel: ObservableObject {
         await legacyDataImportCoordinator.disable()
         do {
             try await authenticationClient.logout()
+            likelyReadingBookmark.signedOut()
             accountState = .signedOut
             logger.info("Quran Sync: sign out succeeded from \(source)")
         } catch {
@@ -265,6 +269,7 @@ final class SettingsRootViewModel: ObservableObject {
     private let quranDataService: MobileSyncDataService
     private var authenticationClient: any AuthenticationClient
     private let legacyDataImportCoordinator: LegacyDataImportCoordinator
+    private let likelyReadingBookmark: LikelyReadingBookmark
 
     /// How many `observeAuthentication()` calls are following the updates. A count, not a flag, because
     /// SwiftUI can start the next `.task` before the cancelled one ends.

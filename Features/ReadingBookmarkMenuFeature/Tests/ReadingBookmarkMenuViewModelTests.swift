@@ -34,20 +34,20 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         defer { startTask.cancel() }
 
         XCTAssertEqual(sut.items.map(\.slot), ReadingBookmarkSlot.allCases)
-        XCTAssertTrue(sut.items.allSatisfy { $0.placement == .unplaced && $0.name == nil })
+        XCTAssertTrue(sut.items.allSatisfy { $0.place == nil && $0.name == nil })
         XCTAssertFalse(sut.isMutating)
     }
 
     func test_showsTheGivenBookmarks_beforeStarting() async throws {
-        let placed = try await ReadingBookmark(service.addReadingBookmark(at: .ayah(ayah(1)), slot: .orange))
+        let placed = try await ReadingBookmark(service.setReadingBookmark(at: .ayah(ayah(1)), slot: .orange))
         let sut = ReadingBookmarkMenuViewModel(
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
             target: .ayah(ayah(1)),
-            bookmarks: [placed]
+            bookmarks: ReadingBookmarks([placed], quran: .hafsMadani1405)
         )
 
-        XCTAssertEqual(sut.items.map(\.placement), [.unplaced, .ayah(ayah(1)), .unplaced])
+        XCTAssertEqual(sut.items.map(\.place), [nil, .ayah(ayah(1)), nil])
     }
 
     func test_isFirstRun_whenEverySlotIsUnplacedAndUnnamed() async {
@@ -80,7 +80,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
-        XCTAssertEqual(sut.items.first { $0.slot == .teal }?.placement, .unplaced)
+        XCTAssertNil(sut.items.first { $0.slot == .teal }?.place)
         XCTAssertFalse(sut.isFirstRun)
     }
 
@@ -96,18 +96,18 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
     func test_start_exposesStoredPlacementsAndTarget() async throws {
         let selectedAyah = ayah(2)
-        try await service.addReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .orange)
+        try await service.setReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .orange)
         let sut = makeSUT(target: .ayah(selectedAyah))
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
         let current = sut.items.first { $0.slot == .teal }
-        XCTAssertEqual(current?.placement, .ayah(selectedAyah))
-        XCTAssertEqual(sut.target.placement, .ayah(selectedAyah))
+        XCTAssertEqual(current?.place, .ayah(selectedAyah))
+        XCTAssertEqual(sut.target.place, .ayah(selectedAyah))
 
         let elsewhere = sut.items.first { $0.slot == .orange }
-        XCTAssertEqual(elsewhere?.placement, .ayah(ayah(3)))
+        XCTAssertEqual(elsewhere?.place, .ayah(ayah(3)))
     }
 
     func test_selectUnsetSlot_persistsBookmarkAtTarget() async throws {
@@ -119,14 +119,14 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let toast = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .ayah(selectedAyah))
+        XCTAssertEqual(storedBookmark?.place, .ayah(selectedAyah))
         XCTAssertNotNil(toast?.action, "Setting offers an undo that clears the slot")
     }
 
     func test_selectSlotPlacedElsewhere_movesOnlyThatSlot() async throws {
         let destination = ayah(2)
-        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
         let sut = makeSUT(target: .ayah(destination))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -135,14 +135,14 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let movedBookmark = try await storedBookmark(in: .red)
         let unchangedBookmark = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(movedBookmark?.placement, .ayah(destination))
-        XCTAssertEqual(unchangedBookmark?.placement, .ayah(ayah(1)))
+        XCTAssertEqual(movedBookmark?.place, .ayah(destination))
+        XCTAssertEqual(unchangedBookmark?.place, .ayah(ayah(1)))
         XCTAssertNotNil(toast?.action)
     }
 
     func test_selectSlotAlreadyAtTarget_removesIt() async throws {
         let selectedAyah = ayah(2)
-        try await service.addReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
         let sut = makeSUT(target: .ayah(selectedAyah))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -151,7 +151,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let storedBookmark = try await storedBookmark(in: .teal)
 
         XCTAssertNotNil(storedBookmark)
-        XCTAssertEqual(storedBookmark?.placement, .unplaced)
+        XCTAssertNil(storedBookmark?.place)
         XCTAssertNotNil(toast?.action)
     }
 
@@ -163,7 +163,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
         _ = await sut.select(.red)
 
-        XCTAssertEqual(likely.slot(among: []), .red)
+        XCTAssertEqual(likely.lastUsed, .red)
     }
 
     func test_firstSave_explainsSavingOnce() async throws {
@@ -180,8 +180,8 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     }
 
     func test_firstMove_explainsMovingOnce() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
         let sut = makeSUT(target: .ayah(ayah(2)))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -196,7 +196,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
     func test_removedBookmarkUndo_restoresPreviousLocation() async throws {
         let selectedAyah = ayah(2)
-        try await service.addReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(selectedAyah), slot: .teal)
         let sut = makeSUT(target: .ayah(selectedAyah))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -204,7 +204,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let restored = bookmarkExpectation(
             description: "Restores removed reading bookmark",
             slot: .teal,
-            placement: .ayah(selectedAyah)
+            place: .ayah(selectedAyah)
         )
 
         toast?.action?.handler()
@@ -215,7 +215,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
     func test_movedBookmarkUndo_restoresPreviousLocation() async throws {
         let previousAyah = ayah(1)
-        try await service.addReadingBookmark(at: .ayah(previousAyah), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(previousAyah), slot: .red)
         let sut = makeSUT(target: .ayah(ayah(2)))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -223,7 +223,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let restored = bookmarkExpectation(
             description: "Restores moved reading bookmark",
             slot: .red,
-            placement: .ayah(previousAyah)
+            place: .ayah(previousAyah)
         )
 
         toast?.action?.handler()
@@ -234,16 +234,16 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
     func test_removedBookmarkUndo_restoresPreviousLocationAfterSlotChanges() async throws {
         let previousAyah = ayah(2)
-        try await service.addReadingBookmark(at: .ayah(previousAyah), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(previousAyah), slot: .teal)
         let sut = makeSUT(target: .ayah(previousAyah))
         let startTask = await start(sut)
         defer { startTask.cancel() }
         let toast = await sut.select(.teal)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .teal)
         let restored = bookmarkExpectation(
-            description: "Restores removed bookmark over a later placement",
+            description: "Restores removed bookmark over a later place",
             slot: .teal,
-            placement: .ayah(previousAyah)
+            place: .ayah(previousAyah)
         )
         defer { restored.task.cancel() }
 
@@ -253,16 +253,16 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
     func test_movedBookmarkUndo_restoresPreviousLocationAfterSlotChanges() async throws {
         let previousPage = Quran.hafsMadani1405.pages[40]
-        try await service.addReadingBookmark(at: .page(previousPage), slot: .red)
+        try await service.setReadingBookmark(at: .page(previousPage), slot: .red)
         let sut = makeSUT(target: .ayah(ayah(2)))
         let startTask = await start(sut)
         defer { startTask.cancel() }
         let toast = await sut.select(.red)
-        try await service.addReadingBookmark(at: .ayah(ayah(3)), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(ayah(3)), slot: .red)
         let restored = bookmarkExpectation(
-            description: "Restores moved bookmark over a later placement",
+            description: "Restores moved bookmark over a later place",
             slot: .red,
-            placement: .page(previousPage)
+            place: .page(previousPage)
         )
         defer { restored.task.cancel() }
 
@@ -280,7 +280,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         let observation = sut.objectWillChange.receive(on: RunLoop.main).sink {
             let bookmarks = sut.items
             guard !didFulfill,
-                  bookmarks.first(where: { $0.slot == .red })?.placement == .ayah(selectedAyah)
+                  bookmarks.first(where: { $0.slot == .red })?.place == .ayah(selectedAyah)
             else {
                 return
             }
@@ -288,24 +288,24 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
             observed.fulfill()
         }
 
-        try await service.addReadingBookmark(at: .ayah(selectedAyah), slot: .red)
+        try await service.setReadingBookmark(at: .ayah(selectedAyah), slot: .red)
         await fulfillment(of: [observed], timeout: 2)
 
         observation.cancel()
     }
 
     func test_clearedPin_isUnplacedAndSettingItIsNotAMove() async throws {
-        try await service.addReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
+        try await service.setReadingBookmark(at: .ayah(ayah(1)), slot: .teal)
         try await service.clearReadingBookmark(in: .teal)
         let sut = makeSUT(target: .ayah(ayah(2)))
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
-        XCTAssertEqual(sut.items.first?.placement, .unplaced)
+        XCTAssertNil(sut.items.first?.place)
 
         let toast = await sut.select(.teal)
         let stored = try await storedBookmark(in: .teal)
-        XCTAssertEqual(stored?.placement, .ayah(ayah(2)))
+        XCTAssertEqual(stored?.place, .ayah(ayah(2)))
         XCTAssertEqual(
             toast?.message.accessibilityText,
             MultipartText.localizedFormat("bookmarks.reading.named.saved", .text(l("highlight.color.teal")), "\(ayah: ayah(2))")
@@ -342,8 +342,8 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
 
         XCTAssertTrue(saved)
         XCTAssertEqual(teal?.name, "Daily reading")
-        XCTAssertEqual(teal?.placement, .unplaced)
-        XCTAssertNil(orange)
+        XCTAssertNil(teal?.place)
+        XCTAssertEqual(orange?.id, "", "Never saved")
         XCTAssertNil(sut.draftNames[.teal])
         XCTAssertEqual(sut.draftNames[.orange], "Review")
         XCTAssertTrue(sut.editMode.isEditing)
@@ -418,7 +418,7 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
         XCTAssertTrue(saved)
         XCTAssertEqual(teal, submitted)
         XCTAssertEqual(orange?.name, "Review")
-        XCTAssertNil(red)
+        XCTAssertEqual(red?.id, "", "Never saved")
     }
 
     func test_saveNames_blankNameClearsCustomName() async throws {
@@ -521,14 +521,14 @@ final class ReadingBookmarkMenuViewModelTests: XCTestCase {
     private func bookmarkExpectation(
         description: String,
         slot: ReadingBookmarkSlot,
-        placement: ReadingBookmark.Placement
+        place: ReadingBookmarkPlace?
     ) -> (expectation: XCTestExpectation, task: Task<Void, Never>) {
         let expectation = expectation(description: description)
         let service = service!
         let task = Task {
             do {
                 for try await bookmarks in service.readingBookmarksSequence(quran: .hafsMadani1405) {
-                    if bookmarks.first(where: { $0.slot == slot })?.placement == placement {
+                    if bookmarks[slot].place == place {
                         expectation.fulfill()
                         return
                     }

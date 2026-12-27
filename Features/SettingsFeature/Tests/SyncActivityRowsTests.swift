@@ -54,7 +54,7 @@ final class SyncActivityRowsTests: XCTestCase {
 
     func test_heldReadingBookmark_withoutAName_usesItsColor() throws {
         let lookup = HeldItemLookup(readingBookmarks: [
-            MobileSyncReadingBookmark(id: "rb", slot: .orange, placement: .unplaced, name: nil, lastUpdated: date(1)),
+            MobileSyncReadingBookmark(id: "rb", slot: .orange, name: nil, place: nil, lastUpdated: date(1)),
         ])
 
         let row = try XCTUnwrap(HeldItemRow.rows(for: [heldItem(.readingBookmark, id: "rb", reason: .tooLong)], lookup: lookup).first)

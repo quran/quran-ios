@@ -13,7 +13,7 @@ struct HeldItemLookup: Equatable {
     enum Change {
         case notes([MobileSyncNote])
         case collections([MobileSyncCollectionWithBookmarks])
-        case readingBookmarks([MobileSyncReadingBookmark])
+        case readingBookmarks(MobileSyncReadingBookmarks)
     }
 
     // MARK: Lifecycle
@@ -56,7 +56,8 @@ struct HeldItemLookup: Equatable {
         case .collections(let collections):
             collectionsByID = Self.byID(collections.map(\.collection), id: \.id)
         case .readingBookmarks(let readingBookmarks):
-            readingBookmarksByID = Self.byID(readingBookmarks, id: \.id)
+            // Never-saved ones have no id.
+            readingBookmarksByID = Self.byID(readingBookmarks.all.filter { !$0.id.isEmpty }, id: \.id)
         }
     }
 

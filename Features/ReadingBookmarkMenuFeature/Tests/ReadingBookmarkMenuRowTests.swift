@@ -9,7 +9,7 @@ import XCTest
 @MainActor
 final class ReadingBookmarkMenuRowTests: XCTestCase {
     func test_unplacedBookmark_offersSetHere() {
-        let row = makeRow(placement: .unplaced, target: .ayah(ayah(2)))
+        let row = makeRow(place: nil, target: .ayah(ayah(2)))
 
         XCTAssertEqual(row.action, .setHere)
         XCTAssertEqual(row.actionStyle, .plain)
@@ -17,7 +17,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
     }
 
     func test_firstRun_suggestsTealWithProminentSetHere() {
-        let row = makeRow(slot: .teal, placement: .unplaced, target: .ayah(ayah(2)), isFirstRun: true)
+        let row = makeRow(slot: .teal, place: nil, target: .ayah(ayah(2)), isFirstRun: true)
 
         XCTAssertEqual(row.action, .setHere)
         XCTAssertEqual(row.actionStyle, .prominent)
@@ -26,7 +26,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
 
     func test_firstRun_otherSlotsStayNotPlacedWithPlainSetHere() {
         for slot in [ReadingBookmarkSlot.orange, .red] {
-            let row = makeRow(slot: slot, placement: .unplaced, target: .ayah(ayah(2)), isFirstRun: true)
+            let row = makeRow(slot: slot, place: nil, target: .ayah(ayah(2)), isFirstRun: true)
 
             XCTAssertEqual(row.action, .setHere, "\(slot)")
             XCTAssertEqual(row.actionStyle, .plain, "\(slot)")
@@ -35,7 +35,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
     }
 
     func test_bookmarkAtCurrentAyah_offersADestructiveRemoveNamingIt() {
-        let row = makeRow(slot: .orange, placement: .ayah(ayah(2)), target: .ayah(ayah(2)))
+        let row = makeRow(slot: .orange, place: .ayah(ayah(2)), target: .ayah(ayah(2)))
 
         XCTAssertEqual(row.action, .remove)
         XCTAssertEqual(row.actionStyle, .destructive)
@@ -44,7 +44,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
     }
 
     func test_bookmarkAtAnotherAyah_offersMoveHere() {
-        let row = makeRow(placement: .ayah(ayah(3)), target: .ayah(ayah(2)))
+        let row = makeRow(place: .ayah(ayah(3)), target: .ayah(ayah(2)))
 
         XCTAssertEqual(row.action, .moveHere)
         XCTAssertEqual(row.actionStyle, .prominent)
@@ -56,7 +56,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
 
     func test_bookmarkAtCurrentPage_offersRemove() {
         let page = Quran.hafsMadani1405.pages[40]
-        let row = makeRow(placement: .page(page), target: .page(page))
+        let row = makeRow(place: .page(page), target: .page(page))
 
         XCTAssertEqual(row.action, .remove)
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
@@ -65,7 +65,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
     func test_bookmarkOnOtherPageOfSpread_offersRemove() {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        let row = makeRow(placement: .page(secondPage), target: .page(firstPage), otherPlacements: [.page(secondPage)])
+        let row = makeRow(place: .page(secondPage), target: .page(firstPage), otherPlaces: [.page(secondPage)])
 
         XCTAssertEqual(row.action, .remove)
         XCTAssertEqual(row.subtitle.accessibilityText, l("bookmarks.reading.saved-here"))
@@ -73,7 +73,7 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
 
     func test_pageBookmarkAtAyahTarget_offersMoveHere() {
         let page = Quran.hafsMadani1405.pages[199]
-        let row = makeRow(placement: .page(page), target: .ayah(ayah(2)))
+        let row = makeRow(place: .page(page), target: .ayah(ayah(2)))
 
         XCTAssertEqual(row.action, .moveHere)
         XCTAssertEqual(
@@ -84,14 +84,14 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
 
     private func makeRow(
         slot: ReadingBookmarkSlot = .teal,
-        placement: ReadingBookmark.Placement,
-        target: PlacedReadingBookmark.Placement,
-        otherPlacements: [PlacedReadingBookmark.Placement] = [],
+        place: ReadingBookmarkPlace?,
+        target: ReadingBookmarkPlace,
+        otherPlaces: [ReadingBookmarkPlace] = [],
         isFirstRun: Bool = false
     ) -> ReadingBookmarkMenuRow {
         ReadingBookmarkMenuRow(
-            item: .init(slot: slot, name: nil, placement: placement),
-            currentPlacements: [target] + otherPlacements,
+            item: .init(slot: slot, name: nil, place: place),
+            currentPlaces: [target] + otherPlaces,
             isFirstRun: isFirstRun,
             name: .constant(""),
             isEnabled: true,

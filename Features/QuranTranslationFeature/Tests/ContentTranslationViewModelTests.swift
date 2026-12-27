@@ -30,9 +30,9 @@ final class ContentTranslationViewModelTests: XCTestCase {
         service.overlays.notedVerses = [verse]
         service.overlays.collectionVerses = [verse]
         service.overlays.readingBookmarks = [
-            .init(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast),
-            .init(id: "orange", slot: .orange, placement: .ayah(verse), modifiedOn: .distantPast),
-            .init(id: "page", slot: .red, placement: .page(verse.page), modifiedOn: .distantPast),
+            .init(id: "teal", slot: .teal, place: .ayah(verse), modifiedOn: .distantPast),
+            .init(id: "orange", slot: .orange, place: .ayah(verse), modifiedOn: .distantPast),
+            .init(id: "page", slot: .red, place: .page(verse.page), modifiedOn: .distantPast),
         ]
 
         let indicatedItem = try verseNumberItem(in: sut)
@@ -56,7 +56,7 @@ final class ContentTranslationViewModelTests: XCTestCase {
         service.overlays.notedVerses = [verse]
         service.overlays.collectionVerses = [verse]
         service.overlays.readingBookmarks = [
-            .init(id: "teal", slot: .teal, placement: .ayah(verse), modifiedOn: .distantPast),
+            .init(id: "teal", slot: .teal, place: .ayah(verse), modifiedOn: .distantPast),
         ]
 
         for visibility in [AyahIndicatorVisibility.none, .readingBookmark] {

@@ -63,7 +63,7 @@ public enum ReadingBookmarkUndoToast {
     }
 
     private static func message(_ bookmark: PlacedReadingBookmark, name: String?, key: String, namedKey: String) -> MultipartText {
-        let location = locationTitle(bookmark.placement)
+        let location = locationTitle(bookmark.place)
         guard let name else {
             return MultipartText.localizedFormat(key, location)
         }
@@ -74,8 +74,8 @@ public enum ReadingBookmarkUndoToast {
         Toast.Icon(style.systemImage, color: bookmark.slot.swiftUIColor)
     }
 
-    private static func locationTitle(_ placement: PlacedReadingBookmark.Placement) -> MultipartText {
-        switch placement {
+    private static func locationTitle(_ place: ReadingBookmarkPlace) -> MultipartText {
+        switch place {
         case .ayah(let ayah):
             return "\(ayah: ayah)"
         case .page(let page):

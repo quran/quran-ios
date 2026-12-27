@@ -25,7 +25,7 @@ public struct AyahMenuInput {
         notes: [QuranAnnotations.Note],
         highlightVerses: [AyahNumber: HighlightColor] = [:],
         bookmarkedVerses: Set<AyahNumber> = [],
-        readingBookmarks: [ReadingBookmark]?
+        readingBookmarks: ReadingBookmarks?
     ) {
         self.sourceView = sourceView
         self.sourceRect = sourceRect
@@ -44,8 +44,8 @@ public struct AyahMenuInput {
     let notes: [QuranAnnotations.Note]
     let highlightVerses: [AyahNumber: HighlightColor]
     let bookmarkedVerses: Set<AyahNumber>
-    /// Every reading bookmark slot, or nil while they're still loading.
-    let readingBookmarks: [ReadingBookmark]?
+    /// The reading bookmarks, or nil while they're still loading.
+    let readingBookmarks: ReadingBookmarks?
 }
 
 @MainActor

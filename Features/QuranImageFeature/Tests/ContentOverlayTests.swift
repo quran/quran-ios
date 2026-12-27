@@ -93,7 +93,7 @@ final class ContentOverlayTests: XCTestCase {
         XCTAssertEqual(pageReadingBookmarks(), [.init(.teal)], file: file, line: line)
     }
 
-    private func bookmark(_ slot: ReadingBookmarkSlot, at placement: PlacedReadingBookmark.Placement) -> PlacedReadingBookmark {
-        PlacedReadingBookmark(id: "\(slot)-\(placement)", slot: slot, placement: placement, modifiedOn: .distantPast)
+    private func bookmark(_ slot: ReadingBookmarkSlot, at place: ReadingBookmarkPlace) -> PlacedReadingBookmark {
+        PlacedReadingBookmark(id: "\(slot)-\(place)", slot: slot, place: place, modifiedOn: .distantPast)
     }
 }

@@ -37,13 +37,13 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         _ = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(storedBookmark?.place, .page(firstPage))
     }
 
     func test_spreadTarget_selectSlotOnOtherVisiblePage_removesItInsteadOfMoving() async throws {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(secondPage), slot: .orange)
+        try await service.setReadingBookmark(at: .page(secondPage), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -51,7 +51,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         let toast = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .unplaced)
+        XCTAssertNil(storedBookmark?.place)
         XCTAssertEqual(
             toast?.message.accessibilityText,
             lFormat("bookmarks.reading.named.removed", l("highlight.color.orange"), "Al-Kahf, Page 300")
@@ -61,7 +61,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
     func test_spreadTarget_selectSlotPlacedElsewhere_movesItToTargetPage() async throws {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(Quran.hafsMadani1405.pages[10]), slot: .orange)
+        try await service.setReadingBookmark(at: .page(Quran.hafsMadani1405.pages[10]), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage, secondPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -69,7 +69,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         _ = await sut.select(.orange)
         let storedBookmark = try await storedBookmark(in: .orange)
 
-        XCTAssertEqual(storedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(storedBookmark?.place, .page(firstPage))
     }
 
     func test_selectUnsetSlotAtPageTarget_toastNamesTheSlotAndPageWithItsFirstSura() async {
@@ -88,22 +88,22 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
 
     func test_pageTarget_exposesBookmarkOnCurrentPage() async throws {
         let page = Quran.hafsMadani1405.pages[40]
-        try await service.addReadingBookmark(at: .page(page), slot: .teal)
+        try await service.setReadingBookmark(at: .page(page), slot: .teal)
         let sut = makeSUT(target: .pages(page, [page]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
 
         let current = sut.items.first { $0.slot == .teal }
-        XCTAssertEqual(current?.placement, .page(page))
-        XCTAssertEqual(sut.target.placement, .page(page))
+        XCTAssertEqual(current?.place, .page(page))
+        XCTAssertEqual(sut.target.place, .page(page))
     }
 
     func test_singlePageTarget_selectSlotOnOtherPageOfSpread_movesItHere() async throws {
         // The ribbon passes only its own page, so it's how a bookmark moves between the pages of a spread.
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
-        try await service.addReadingBookmark(at: .page(firstPage), slot: .teal)
-        try await service.addReadingBookmark(at: .page(secondPage), slot: .orange)
+        try await service.setReadingBookmark(at: .page(firstPage), slot: .teal)
+        try await service.setReadingBookmark(at: .page(secondPage), slot: .orange)
         let sut = makeSUT(target: .pages(firstPage, [firstPage]))
         let startTask = await start(sut)
         defer { startTask.cancel() }
@@ -112,8 +112,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         let movedBookmark = try await storedBookmark(in: .orange)
         let unchangedBookmark = try await storedBookmark(in: .teal)
 
-        XCTAssertEqual(movedBookmark?.placement, .page(firstPage))
-        XCTAssertEqual(unchangedBookmark?.placement, .page(firstPage))
+        XCTAssertEqual(movedBookmark?.place, .page(firstPage))
+        XCTAssertEqual(unchangedBookmark?.place, .page(firstPage))
         XCTAssertNotNil(toast?.action)
     }
 

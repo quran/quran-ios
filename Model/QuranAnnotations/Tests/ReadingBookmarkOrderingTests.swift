@@ -27,7 +27,7 @@ final class ReadingBookmarkOrderingTests: XCTestCase {
         PlacedReadingBookmark(
             id: id,
             slot: slot,
-            placement: .page(Quran.hafsMadani1405.pages[0]),
+            place: .page(Quran.hafsMadani1405.pages[0]),
             modifiedOn: Date(timeIntervalSince1970: timestamp)
         )
     }

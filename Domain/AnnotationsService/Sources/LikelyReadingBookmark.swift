@@ -3,14 +3,12 @@
 //
 
 import Combine
+import MobileCore
 import QuranAnnotations
+import QuranKit
 
-/// Picks the reading bookmark the reader offers first, so one tap moves it.
-///
-/// A reading saved exactly where the reader acts comes first, so it can be removed in one tap: the chosen one if it's
-/// there, else the most recent there. Otherwise, in order: the reading chosen in this launch (opened from, or last
-/// set, moved, or removed in the reader), else the one placed or moved most recently, else teal. Opening the Quran from
-/// elsewhere ends the choice. Memory only, like Android.
+/// Decides which reading bookmark to suggest: keeps, in memory only, what happened since the Quran opened, which
+/// MobileCore's rules go by.
 @MainActor
 public final class LikelyReadingBookmark: ObservableObject {
     // MARK: Lifecycle
@@ -20,34 +18,72 @@ public final class LikelyReadingBookmark: ObservableObject {
 
     // MARK: Public
 
-    /// The reading the person is on in this launch, until they open the Quran from elsewhere.
-    @Published public private(set) var chosenSlot: ReadingBookmarkSlot?
-
-    /// Records how the Quran opened: from `slot`'s reading bookmark, or from anywhere else when it's nil.
-    public func quranOpened(from slot: ReadingBookmarkSlot?) {
-        chosenSlot = slot
+    public struct UndoPoint {
+        fileprivate let session: MobileSyncReadingBookmarkSession
+        fileprivate let openings: Int
     }
 
-    /// A removed reading stays likely, so tapping again puts it back rather than moving another reading.
-    public func choose(_ slot: ReadingBookmarkSlot) {
-        chosenSlot = slot
+    /// The one the Quran opened from, or the reader last picked, set, moved or cleared. Nil until there is one.
+    public var lastUsed: ReadingBookmarkSlot? {
+        session.lastUsed.map(ReadingBookmarkSlot.init)
     }
 
-    /// Puts back the reading chosen before a change that's undone, or none when nothing was.
-    public func restoreChoice(_ slot: ReadingBookmarkSlot?) {
-        chosenSlot = slot
+    /// Fires before the suggestion may change for the same bookmarks.
+    public var changes: AnyPublisher<Void, Never> {
+        $session.dropFirst().map { _ in }.eraseToAnyPublisher()
     }
 
-    /// `here` holds the exact placements the reader acts on: a page bookmark doesn't count for an ayah on that page,
-    /// nor an ayah bookmark for its page. A reading saved here only shows first; it doesn't become the chosen one.
-    public func slot(among bookmarks: [PlacedReadingBookmark], here: [PlacedReadingBookmark.Placement] = []) -> ReadingBookmarkSlot {
-        let savedHere = bookmarks.filter { here.contains($0.placement) }
-        if let chosenSlot, savedHere.contains(where: { $0.slot == chosenSlot }) {
-            return chosenSlot
+    /// Take it before the change saves.
+    public var undoPoint: UndoPoint {
+        UndoPoint(session: session, openings: openings)
+    }
+
+    public func suggested(in bookmarks: ReadingBookmarks, on pages: [Page]) -> ReadingBookmark {
+        bookmarks.suggested(pages: pages, session: session)
+    }
+
+    public func suggested(in bookmarks: ReadingBookmarks, on ayah: AyahNumber) -> ReadingBookmark {
+        bookmarks.suggested(ayah: ayah, session: session)
+    }
+
+    /// - Parameter slot: The reading bookmark the Quran opened from, or nil when it opened from anywhere else.
+    public func quranOpened(at place: ReadingBookmarkPlace, from slot: ReadingBookmarkSlot?) {
+        openings += 1
+        session = session.opened(at: MobileSyncReadingBookmarkPlace(place), from: slot?.mobileSyncSlot)
+    }
+
+    /// The Quran opens at one page and shows two only once laid out. Counting from the later one finds a bookmark on
+    /// either.
+    public func pagesShown(_ pages: [Page]) {
+        let places = pages.sorted().map { MobileSyncReadingBookmarkPlace(.page($0)) }
+        if let openedAt = session.openedAt, places.dropLast().contains(openedAt) {
+            session = MobileSyncReadingBookmarkSession(
+                openedAt: places.last,
+                lastUsed: session.lastUsed,
+                justAdded: session.justAdded
+            )
         }
-        if let mostRecentHere = PlacedReadingBookmark.sortedByDate(savedHere).first {
-            return mostRecentHere.slot
-        }
-        return chosenSlot ?? PlacedReadingBookmark.sortedByDate(bookmarks).first?.slot ?? .teal
     }
+
+    /// For a bookmark picked, set, moved or cleared in the reader.
+    public func use(_ slot: ReadingBookmarkSlot) {
+        session = session.used(slot.mobileSyncSlot)
+    }
+
+    /// Ignored once the Quran opens again or the person signs out: a toast can outlive the reader that showed it.
+    public func undone(to point: UndoPoint) {
+        if point.openings == openings {
+            session = point.session
+        }
+    }
+
+    public func signedOut() {
+        openings += 1
+        session = MobileSyncReadingBookmarkSession(openedAt: session.openedAt)
+    }
+
+    // MARK: Private
+
+    @Published private var session = MobileSyncReadingBookmarkSession()
+    private var openings = 0
 }

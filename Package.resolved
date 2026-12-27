@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/quran/mobile-core.git",
       "state" : {
-        "revision" : "e7429651973874bbb2b2da5db1d7b6aca9e53565",
-        "version" : "0.2.0"
+        "revision" : "1d6b1548da5f2f3cd780698bfb771800ed480520",
+        "version" : "0.3.1"
       }
     },
     {

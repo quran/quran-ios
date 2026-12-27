@@ -65,7 +65,7 @@ public struct QuranBuilder {
             readingBookmarks: ReaderReadingBookmarks(
                 actions: ReadingBookmarkActions(service: readingBookmarkService, likely: container.likelyReadingBookmark),
                 likely: container.likelyReadingBookmark,
-                openedFrom: input.openedReadingBookmark,
+                input: input,
                 annotationsObserver: annotationsObserver,
                 menuBuilder: ReadingBookmarkMenuBuilder(container: container)
             )

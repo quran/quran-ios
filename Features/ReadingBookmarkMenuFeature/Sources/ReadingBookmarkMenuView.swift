@@ -55,7 +55,7 @@ struct ReadingBookmarkMenuContent: View {
     @Binding var editMode: EditMode
 
     let items: [ReadingBookmarkMenuViewModel.Item]
-    let currentPlacements: [PlacedReadingBookmark.Placement]
+    let currentPlaces: [ReadingBookmarkPlace]
     let isFirstRun: Bool
     let isEnabled: Bool
     let saveNames: ([ReadingBookmarkSlot]) async -> Bool
@@ -76,7 +76,7 @@ struct ReadingBookmarkMenuContent: View {
             ForEach(items) { item in
                 ReadingBookmarkMenuRow(
                     item: item,
-                    currentPlacements: currentPlacements,
+                    currentPlaces: currentPlaces,
                     isFirstRun: isFirstRun,
                     name: Binding(
                         get: { draftNames[item.slot] ?? item.name ?? "" },
@@ -151,7 +151,7 @@ extension ReadingBookmarkMenuContent {
             draftNames: Binding(get: { viewModel.draftNames }, set: { viewModel.draftNames = $0 }),
             editMode: viewModel.editModeBinding,
             items: viewModel.items,
-            currentPlacements: viewModel.target.currentPlacements,
+            currentPlaces: viewModel.target.currentPlaces,
             isFirstRun: viewModel.isFirstRun,
             isEnabled: !viewModel.isMutating,
             saveNames: { await viewModel.saveNames(in: $0) },
@@ -168,20 +168,20 @@ extension ReadingBookmarkMenuContent {
             .init(
                 slot: .teal,
                 name: nil,
-                placement: .page(Quran.hafsMadani1405.pages[0])
+                place: .page(Quran.hafsMadani1405.pages[0])
             ),
             .init(
                 slot: .orange,
                 name: nil,
-                placement: .ayah(Quran.hafsMadani1405.suras[1].verses[29])
+                place: .ayah(Quran.hafsMadani1405.suras[1].verses[29])
             ),
             .init(
                 slot: .red,
                 name: nil,
-                placement: .unplaced
+                place: nil
             ),
         ],
-        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
+        currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: false,
         isEnabled: true,
         saveNames: { _ in true },
@@ -193,8 +193,8 @@ extension ReadingBookmarkMenuContent {
     ReadingBookmarkMenuContent(
         draftNames: .constant([:]),
         editMode: .constant(.inactive),
-        items: ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, placement: .unplaced) },
-        currentPlacements: [.page(Quran.hafsMadani1405.pages[0])],
+        items: ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, place: nil) },
+        currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
         isFirstRun: true,
         isEnabled: true,
         saveNames: { _ in true },

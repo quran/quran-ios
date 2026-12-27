@@ -28,6 +28,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         ayahBookmarkCollectionService: AyahBookmarkCollectionService,
         ayahHighlightService: MobileSyncAyahHighlightService,
         readingBookmarkService: MobileSyncReadingBookmarkService,
+        likelyReadingBookmark: LikelyReadingBookmark,
         ayahSetBuilder: AyahSetBuilder,
         signInNudge: SyncSignInNudge,
         navigationController: UINavigationController,
@@ -38,6 +39,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         self.ayahBookmarkCollectionService = ayahBookmarkCollectionService
         self.ayahHighlightService = ayahHighlightService
         self.readingBookmarkService = readingBookmarkService
+        self.likelyReadingBookmark = likelyReadingBookmark
         self.ayahSetBuilder = ayahSetBuilder
         self.signInNudge = signInNudge
         self.navigationController = navigationController
@@ -348,6 +350,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     }
 
     func deleteReadingBookmark(_ bookmark: PlacedReadingBookmark) async -> Toast? {
+        let undoPoint = likelyReadingBookmark.undoPoint
         do {
             try await readingBookmarkService.clearReadingBookmark(in: bookmark.slot)
         } catch {
@@ -358,7 +361,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
         return ReadingBookmarkUndoToast.removed(bookmark, name: bookmark.name) {
             Task { @MainActor in
-                await self.restoreReadingBookmark(bookmark)
+                await self.restoreReadingBookmark(bookmark, to: undoPoint)
             }
         }
     }
@@ -398,6 +401,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     private let ayahBookmarkCollectionService: AyahBookmarkCollectionService
     private let ayahHighlightService: MobileSyncAyahHighlightService
     private let readingBookmarkService: MobileSyncReadingBookmarkService
+    private let likelyReadingBookmark: LikelyReadingBookmark
     private let ayahSetBuilder: AyahSetBuilder
     private let signInNudge: SyncSignInNudge
     private let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
@@ -425,9 +429,11 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
     }
 
-    private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark) async {
+    /// - Parameter undoPoint: From before the delete, for a reader in another tab to offer the same bookmark again.
+    private func restoreReadingBookmark(_ bookmark: PlacedReadingBookmark, to undoPoint: LikelyReadingBookmark.UndoPoint) async {
         do {
-            try await readingBookmarkService.addReadingBookmark(at: bookmark.placement, slot: bookmark.slot)
+            try await readingBookmarkService.setReadingBookmark(at: bookmark.place, slot: bookmark.slot)
+            likelyReadingBookmark.undone(to: undoPoint)
         } catch {
             logger.error("Quran Sync: failed to restore reading bookmark from Bookmarks: \(error)")
             self.error = error

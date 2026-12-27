@@ -29,6 +29,6 @@ extension XCTestCase {
         service: MobileSyncReadingBookmarkService
     ) async throws -> ReadingBookmark? {
         var iterator = service.readingBookmarksSequence(quran: .hafsMadani1405).makeAsyncIterator()
-        return try await iterator.next()?.first { $0.slot == slot }
+        return try await iterator.next()?[slot]
     }
 }

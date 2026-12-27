@@ -19,8 +19,11 @@ public protocol ReciterListListener: AnyObject {
 final class ReciterListViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    init(standalone: Bool) {
+    /// - Parameter currentReciter: The reciter to tick, or `nil` to tick the saved one.
+    init(standalone: Bool, currentReciter: Reciter?, reciterRetriever: ReciterDataRetriever) {
         self.standalone = standalone
+        self.currentReciter = currentReciter
+        self.reciterRetriever = reciterRetriever
     }
 
     // MARK: Internal
@@ -38,7 +41,7 @@ final class ReciterListViewModel: ObservableObject {
     func start() async {
         logger.info("Reciters: loading reciters")
 
-        let allReciters = await reciterRetreiver.getReciters()
+        let allReciters = await reciterRetriever.getReciters()
         logger.info("Reciters: reciters loaded")
 
         recentReciters = recentRecitersService.recentReciters(allReciters)
@@ -47,7 +50,7 @@ final class ReciterListViewModel: ObservableObject {
         englishReciters = allReciters.filter { $0.category != .arabic }
         arabicReciters = allReciters.filter { $0.category == .arabic }
 
-        let selectedReciterId = preferences.lastSelectedReciterId
+        let selectedReciterId = currentReciter?.id ?? preferences.lastSelectedReciterId
         selectedReciter = allReciters.first { $0.id == selectedReciterId }
     }
 
@@ -57,7 +60,8 @@ final class ReciterListViewModel: ObservableObject {
 
     // MARK: Private
 
-    private let reciterRetreiver = ReciterDataRetriever()
+    private let currentReciter: Reciter?
+    private let reciterRetriever: ReciterDataRetriever
     private let recentRecitersService = RecentRecitersService()
     private let downloadedRecitersService = DownloadedRecitersService()
     private let preferences = ReciterPreferences.shared

@@ -46,37 +46,22 @@ private struct ReciterListViewUI: View {
     let selectAction: ItemAction<Reciter>
 
     var body: some View {
-        Group {
-            if standalone {
-                CocoaNavigationView {
-                    content
-                        .background(Color.blue)
-                }
-                .background(Color.yellow)
-            } else {
-                content
-                    .background(Color.green)
-            }
-        }
-        .background(Color.red)
-    }
-
-    // MARK: Private
-
-    @ViewBuilder
-    private var content: some View {
         if standalone {
-            list
-                .toolbar {
-                    CloseToolbarItem {
-                        logger.info("Reciters: close reciters list tapped")
-                        dismiss()
+            CocoaNavigationView {
+                list
+                    .toolbar {
+                        CloseToolbarItem {
+                            logger.info("Reciters: close reciters list tapped")
+                            dismiss()
+                        }
                     }
-                }
+            }
         } else {
             list
         }
     }
+
+    // MARK: Private
 
     private var list: some View {
         NoorList {

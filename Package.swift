@@ -625,10 +625,15 @@ private func featuresTargets() -> [[Target]] {
             "SystemDependenciesFake",
         ]),
 
-        target(type, name: "ReciterListFeature", hasTests: false, dependencies: [
+        target(type, name: "ReciterListFeature", dependencies: [
             "QuranAudio",
             "NoorUI",
             "ReciterService",
+        ], testDependencies: [
+            "QuranAudio",
+            "ReciterService",
+            "ReciterServiceFake",
+            "SystemDependenciesFake",
         ]),
 
         target(type, name: "AyahMenuFeature", dependencies: [

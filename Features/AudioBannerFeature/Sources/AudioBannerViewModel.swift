@@ -587,7 +587,7 @@ extension AudioBannerViewModel: ReciterListListener {
     func presentReciterList() {
         logger.info("AudioBanner: reciters button tapped. State: \(playingState)")
         modalRequest = .present(
-            reciterListBuilder.build(withListener: self, standalone: true),
+            reciterListBuilder.build(withListener: self, standalone: true, selectedReciter: nil),
             owner: "reciter_list",
             kind: "sheet"
         )

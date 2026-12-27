@@ -112,7 +112,7 @@ public struct Toast: Identifiable {
 
     /// Toasts that replace each other rather than queue, so only the latest shows.
     enum ReplacementGroup {
-        /// Saving, moving, or removing a reading bookmark, whose Undo belongs to the latest change.
+        /// Setting, moving, clearing, or deleting a reading bookmark, whose Undo belongs to the latest change.
         case readingBookmark
     }
 

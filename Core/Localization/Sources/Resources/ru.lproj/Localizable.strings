@@ -4,7 +4,6 @@
 "button.more" = "Ещё";
 "button.cancel" = "Отмена";
 "button.ok" = "OK";
-"button.remove" = "Удалить";
 "button.retry" = "Повторить";
 "button.undo" = "Отмена";
 /* VoiceOver label or value while something loads. */
@@ -305,11 +304,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "Выберите один аят";
 "ayah.menu.reading-bookmark.saved" = "Закладка чтения сохранена на %@";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "Перемещайте её по мере чтения. У вас их три, по одной для каждого чтения.";
+"ayah.menu.reading-bookmark.saved.explanation" = "Перемещайте её по мере чтения. Она хранит последнее место.";
 "ayah.menu.reading-bookmark.moved-to" = "Закладка чтения перемещена на %@";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Закладки чтения вы перемещаете, а не добавляете новые. Чтобы сохранить аяты, добавьте их в коллекцию.";
-"ayah.menu.reading-bookmark.removed" = "Закладка чтения на %@ удалена";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "Закладка чтения снята";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Новая";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -418,22 +418,20 @@
 "bookmarks.reading.title" = "Закладки для чтения";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Показать меньше";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "Используйте по одной для каждого чтения, например для хатма или заучивания.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "Сохраняйте место в чтении — до трёх одновременно";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "Рекомендуется для первого чтения";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "Каждая хранит одно место, как закладка в печатном Мусхафе. Поставьте её снова — и она переместится.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Сохранено здесь";
 /* Reading bookmark row subtitle when the bookmark has no position. */
-"bookmarks.reading.not-placed" = "Ещё не установлена";
+"bookmarks.reading.not-placed" = "Не установлена";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "на %@";
 /* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Переместить сюда";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Поставить здесь";
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
+"bookmarks.reading.clear" = "Снять";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Название закладки %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -442,14 +440,22 @@
 "bookmarks.reading.set-named-here" = "Поставить здесь: %@";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "Переместить сюда: %@";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "Удалить: %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "Снять: %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "Закладка «%1$@» сохранена на %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "Закладка «%1$@» перемещена на %2$@";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "Закладка «%1$@» на %2$@ удалена";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "Закладка «%@» снята";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "Закладка «%@» удалена";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "Последнее место: %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "Прежнее место: %@";
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
+"bookmarks.reading.in-use" = "Этот цвет уже использует другая закладка чтения.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Развёрнуто";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

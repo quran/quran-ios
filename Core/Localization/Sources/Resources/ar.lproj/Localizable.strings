@@ -4,7 +4,6 @@
 "button.more" = "المزيد";
 "button.cancel" = "إلغاء";
 "button.ok" = "موافق";
-"button.remove" = "احذف";
 "button.retry" = "أعد المحاولة";
 "button.undo" = "تراجع";
 /* VoiceOver label or value while something loads. */
@@ -313,11 +312,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "حدد آية واحدة";
 "ayah.menu.reading-bookmark.saved" = "تم حفظ علامة موضع القراءة عند %@";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "انقلها كلما تقدّمت في القراءة. لديك ثلاث علامات، واحدة لكل ختمة أو حفظ.";
+"ayah.menu.reading-bookmark.saved.explanation" = "انقلها كلما تقدّمت في القراءة. تحفظ آخر موضع وصلت إليه.";
 "ayah.menu.reading-bookmark.moved-to" = "تم نقل علامة موضع القراءة إلى %@";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "علامات القراءة تتنقّل ولا تتراكم. للاحتفاظ بالآيات، أضفها إلى مجموعة.";
-"ayah.menu.reading-bookmark.removed" = "تمت إزالة علامة موضع القراءة من %@";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "تم مسح علامة موضع القراءة";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "جديد";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -426,12 +426,8 @@
 "bookmarks.reading.title" = "علامات موضع القراءة";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "عرض أقل";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "استخدم علامة لكل قراءة، مثل ختمتك أو حفظك.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "علامة لكل قراءة، حتى ثلاث قراءات";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "اقتراحنا لقراءتك الأولى";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "كل علامة تحفظ موضعًا واحدًا، كالعلامة في المصحف المطبوع. إذا وضعتها في موضع جديد انتقلت إليه.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "محفوظ هنا";
 /* Reading bookmark row subtitle when the bookmark has no position. */
@@ -442,6 +438,8 @@
 "bookmarks.reading.move-here" = "انقل إلى هنا";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "ضع هنا";
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
+"bookmarks.reading.clear" = "امسح";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "اسم العلامة %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -450,14 +448,22 @@
 "bookmarks.reading.set-named-here" = "ضع %@ هنا";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "انقل %@ إلى هنا";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "احذف %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "امسح %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "تم حفظ %1$@ عند %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "تم نقل %1$@ إلى %2$@";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "تمت إزالة %1$@ من %2$@";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "تم مسح %@";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "تم حذف %@";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "كانت عند %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "من %@";
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
+"bookmarks.reading.in-use" = "تستخدم علامة موضع قراءة أخرى هذا اللون بالفعل.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "موسّع";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

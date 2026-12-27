@@ -20,7 +20,11 @@ struct ReadingBookmarkMenuView: View {
     var body: some View {
         PreferredContentSizeMatchesScrollView {
             ScrollView {
-                ReadingBookmarkMenuContent(viewModel: viewModel, select: { slot in await select(slot) })
+                ReadingBookmarkMenuContent(
+                    viewModel: viewModel,
+                    delete: { slot in await delete(slot) },
+                    select: { slot in await select(slot) }
+                )
             }
         }
         .task {
@@ -31,7 +35,8 @@ struct ReadingBookmarkMenuView: View {
 
     /// The size that shows the whole list, known before it's on screen.
     static func contentSize(for viewModel: ReadingBookmarkMenuViewModel) -> CGSize {
-        UIHostingController(rootView: ReadingBookmarkMenuContent(viewModel: viewModel, select: { _ in }))
+        let content = ReadingBookmarkMenuContent(viewModel: viewModel, delete: { _ in }, select: { _ in })
+        return UIHostingController(rootView: content)
             .sizeThatFits(in: CGSize(width: 320, height: CGFloat.greatestFiniteMagnitude))
     }
 
@@ -39,6 +44,13 @@ struct ReadingBookmarkMenuView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.showToast) private var showToast
+
+    /// Stays open, so Edit can go on.
+    private func delete(_ slot: ReadingBookmarkSlot) async {
+        if let toast = await viewModel.delete(slot) {
+            showToast?(toast)
+        }
+    }
 
     private func select(_ slot: ReadingBookmarkSlot) async {
         guard let toast = await viewModel.select(slot) else {
@@ -56,9 +68,9 @@ struct ReadingBookmarkMenuContent: View {
 
     let items: [ReadingBookmarkMenuViewModel.Item]
     let currentPlaces: [ReadingBookmarkPlace]
-    let isFirstRun: Bool
     let isEnabled: Bool
     let saveNames: ([ReadingBookmarkSlot]) async -> Bool
+    let delete: AsyncItemAction<ReadingBookmarkSlot>
     let select: AsyncItemAction<ReadingBookmarkSlot>
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -77,7 +89,6 @@ struct ReadingBookmarkMenuContent: View {
                 ReadingBookmarkMenuRow(
                     item: item,
                     currentPlaces: currentPlaces,
-                    isFirstRun: isFirstRun,
                     name: Binding(
                         get: { draftNames[item.slot] ?? item.name ?? "" },
                         set: { draftNames[item.slot] = $0 }
@@ -85,6 +96,7 @@ struct ReadingBookmarkMenuContent: View {
                     isEnabled: isEnabled,
                     editMode: editMode,
                     save: { await saveNames([item.slot]) },
+                    delete: { await delete(item.slot) },
                     select: { await select(item.slot) }
                 )
             }
@@ -109,52 +121,35 @@ struct ReadingBookmarkMenuContent: View {
                     .foregroundStyle(Color.label)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
-                if !isFirstRun {
-                    EditModeButton(editMode: $editMode)
-                        .buttonStyle(.plain)
-                        .disabled(items.isEmpty || !isEnabled)
-                }
+                EditModeButton(editMode: $editMode)
+                    .buttonStyle(.plain)
+                    .disabled(items.isEmpty || !isEnabled)
             }
             .font(.subheadline.weight(.semibold))
-            // Waits for the bookmarks so the explanation doesn't switch to the first-run copy after it appears.
-            if !items.isEmpty {
-                if isFirstRun {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(l("bookmarks.reading.first-run.title"))
-                            .font(.subheadline.bold())
-                            .foregroundStyle(Color.label)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityAddTraits(.isHeader)
-                        description(l("bookmarks.reading.description"))
-                    }
-                } else {
-                    description(l("bookmarks.reading.description"))
-                }
-            }
+            Text(l("bookmarks.reading.description"))
+                .font(.footnote)
+                .foregroundStyle(Color.secondaryLabel)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding()
-    }
-
-    private func description(_ text: String) -> some View {
-        Text(text)
-            .font(.footnote)
-            .foregroundStyle(Color.secondaryLabel)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
 extension ReadingBookmarkMenuContent {
-    init(viewModel: ReadingBookmarkMenuViewModel, select: @escaping AsyncItemAction<ReadingBookmarkSlot>) {
+    init(
+        viewModel: ReadingBookmarkMenuViewModel,
+        delete: @escaping AsyncItemAction<ReadingBookmarkSlot>,
+        select: @escaping AsyncItemAction<ReadingBookmarkSlot>
+    ) {
         self.init(
             draftNames: Binding(get: { viewModel.draftNames }, set: { viewModel.draftNames = $0 }),
             editMode: viewModel.editModeBinding,
             items: viewModel.items,
             currentPlaces: viewModel.target.currentPlaces,
-            isFirstRun: viewModel.isFirstRun,
             isEnabled: !viewModel.isMutating,
             saveNames: { await viewModel.saveNames(in: $0) },
+            delete: delete,
             select: select
         )
     }
@@ -182,22 +177,26 @@ extension ReadingBookmarkMenuContent {
             ),
         ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
-        isFirstRun: false,
         isEnabled: true,
         saveNames: { _ in true },
+        delete: { _ in },
         select: { _ in }
     )
 }
 
-#Preview("First run") {
+#Preview("Edit") {
     ReadingBookmarkMenuContent(
         draftNames: .constant([:]),
-        editMode: .constant(.inactive),
-        items: ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, place: nil) },
+        editMode: .constant(.active),
+        items: [
+            .init(slot: .teal, name: nil, place: .page(Quran.hafsMadani1405.pages[0])),
+            .init(slot: .orange, name: "Khatmah", place: nil),
+            .init(slot: .red, name: nil, place: nil),
+        ],
         currentPlaces: [.page(Quran.hafsMadani1405.pages[0])],
-        isFirstRun: true,
         isEnabled: true,
         saveNames: { _ in true },
+        delete: { _ in },
         select: { _ in }
     )
 }

@@ -8,7 +8,7 @@ import QuranKit
 import SwiftUI
 import UIx
 
-/// The reading bookmark button, in the ayah menu and the reader bar's popover: its main part sets, moves, or removes
+/// The reading bookmark button, in the ayah menu and the reader bar's popover: its main part sets, moves, or clears
 /// the likely reading, and its trailing chevron opens every reading bookmark.
 public struct AyahMenuReadingBookmarkButton: View {
     // MARK: Lifecycle
@@ -106,7 +106,6 @@ public struct AyahMenuReadingBookmarkButton: View {
                 subtitleLines: row.subtitleLines,
                 subtitlePlacement: .below,
                 horizontalPadding: Self.horizontalPadding,
-                isDestructive: row.location == .here,
                 action: toggle,
                 accessory: row.showsNewBadge
                     ? NoorTagView(NoorTag(title: l("ayah.menu.reading-bookmark.new"), tone: .accent), style: .filled)
@@ -215,9 +214,9 @@ extension AyahMenuUI.ReadingBookmarkRow {
     .frame(width: 320)
 }
 
-#Preview("Remove · Named · XXXL") {
+#Preview("Clear · Named · XXXL") {
     AyahMenuReadingBookmarkButton(
-        state: .available(.init(slot: .orange, title: "Remove", name: "Khatmah", location: .here, showsNewBadge: false)),
+        state: .available(.init(slot: .orange, title: "Clear", name: "Khatmah", location: .here, showsNewBadge: false)),
         toggle: {},
         showAll: {}
     )

@@ -70,6 +70,10 @@ public final class LikelyReadingBookmark: ObservableObject {
         session = session.used(slot.mobileSyncSlot)
     }
 
+    public func deleted(_ slot: ReadingBookmarkSlot) {
+        session = session.deleted(slot.mobileSyncSlot)
+    }
+
     /// Ignored once the Quran opens again or the person signs out: a toast can outlive the reader that showed it.
     public func undone(to point: UndoPoint) {
         if point.openings == openings {

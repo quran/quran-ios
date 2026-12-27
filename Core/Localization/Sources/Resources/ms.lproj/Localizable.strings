@@ -4,7 +4,6 @@
 "button.more" = "Lagi";
 "button.cancel" = "Batal";
 "button.ok" = "OK";
-"button.remove" = "Hapus";
 "button.retry" = "Cuba semula";
 "button.undo" = "Batalkan";
 /* VoiceOver label or value while something loads. */
@@ -305,11 +304,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "Pilih satu ayat sahaja";
 "ayah.menu.reading-bookmark.saved" = "Penanda bacaan disimpan pada %@";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "Alihkannya semasa anda membaca. Anda ada tiga, satu untuk setiap bacaan.";
+"ayah.menu.reading-bookmark.saved.explanation" = "Alihkannya semasa anda membaca. Ia menyimpan tempat terakhir anda.";
 "ayah.menu.reading-bookmark.moved-to" = "Penanda bacaan dialihkan ke %@";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Anda mengalihkan penanda bacaan dan bukannya menambah yang baharu. Untuk menyimpan ayat, simpan ayat itu dalam koleksi.";
-"ayah.menu.reading-bookmark.removed" = "Penanda bacaan pada %@ telah dialih keluar";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "Penanda bacaan dikosongkan";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Baharu";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -418,12 +418,8 @@
 "bookmarks.reading.title" = "Penanda bacaan";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Tunjukkan kurang";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "Gunakan satu untuk setiap bacaan, seperti khatam atau hafazan anda.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "Simpan tempat anda dalam sehingga tiga bacaan";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "Dicadangkan untuk bacaan pertama anda";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "Setiap satu menyimpan satu tempat, seperti penanda dalam Mushaf bercetak. Letakkannya semula dan ia akan beralih.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Disimpan di sini";
 /* Reading bookmark row subtitle when the bookmark has no position. */
@@ -434,6 +430,8 @@
 "bookmarks.reading.move-here" = "Alih ke sini";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Letak di sini";
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
+"bookmarks.reading.clear" = "Kosongkan";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "Nama penanda %@";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -442,14 +440,22 @@
 "bookmarks.reading.set-named-here" = "Letak %@ di sini";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "Alih %@ ke sini";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "Hapus %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "Kosongkan %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "%1$@ disimpan pada %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "%1$@ dialihkan ke %2$@";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "%1$@ pada %2$@ telah dialih keluar";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "%@ dikosongkan";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "%@ dipadamkan";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "Sebelum ini pada %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "Dari %@";
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
+"bookmarks.reading.in-use" = "Penanda bacaan lain sudah menggunakan warna ini.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Dikembangkan";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

@@ -130,7 +130,7 @@ public enum AyahMenuUI {
         // MARK: Public
 
         public enum Location: Equatable {
-            /// At this ayah, so the button removes it.
+            /// At this ayah, so the button clears it.
             case here
             case elsewhere(ReadingBookmarkPlace)
             case unplaced

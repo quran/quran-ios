@@ -18,13 +18,17 @@ public struct ReadingBookmarkMenuBuilder {
 
     // MARK: Public
 
-    public func build(page: Page, pages: [Page]) -> UIViewController {
-        build(target: .pages(page, pages))
+    public func build(page: Page, pages: [Page], undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
+        build(target: .pages(page, pages), undoFailed: undoFailed)
     }
 
     /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
-    public func build(ayah: AyahNumber, bookmarks: ReadingBookmarks?) -> UIViewController {
-        build(target: .ayah(ayah), bookmarks: bookmarks)
+    public func build(
+        ayah: AyahNumber,
+        bookmarks: ReadingBookmarks?,
+        undoFailed: @escaping @MainActor (Error) -> Void
+    ) -> UIViewController {
+        build(target: .ayah(ayah), bookmarks: bookmarks, undoFailed: undoFailed)
     }
 
     /// The reader bar's popover for the likely reading at `pages`, or, with `showsList`, the list of every reading
@@ -37,10 +41,11 @@ public struct ReadingBookmarkMenuBuilder {
         pages: [Page],
         showsList: Bool,
         toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
-        listShown: @escaping @MainActor () -> Void
+        listShown: @escaping @MainActor () -> Void,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) -> ReadingBookmarkBarMenuViewController {
         let viewModel = ReadingBookmarkBarMenuViewModel(
-            list: listViewModel(target: .pages(page, pages)),
+            list: listViewModel(target: .pages(page, pages), undoFailed: undoFailed),
             mode: .init(showsList: showsList),
             toggleLikely: toggleLikely,
             listShown: listShown
@@ -54,9 +59,10 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func build(
         target: ReadingBookmarkMenuViewModel.Target,
-        bookmarks: ReadingBookmarks? = nil
+        bookmarks: ReadingBookmarks? = nil,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) -> UIViewController {
-        let viewModel = listViewModel(target: target, bookmarks: bookmarks)
+        let viewModel = listViewModel(target: target, bookmarks: bookmarks, undoFailed: undoFailed)
         let view = ReadingBookmarkMenuView(viewModel: viewModel)
             .enableToastPresenter()
         let viewController = AutoUpdatingPreferredContentSizeHostingController(rootView: view)
@@ -68,14 +74,16 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func listViewModel(
         target: ReadingBookmarkMenuViewModel.Target,
-        bookmarks: ReadingBookmarks? = nil
+        bookmarks: ReadingBookmarks? = nil,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) -> ReadingBookmarkMenuViewModel {
         let service = container.readingBookmarkService()
         return ReadingBookmarkMenuViewModel(
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: container.likelyReadingBookmark),
             target: target,
-            bookmarks: bookmarks
+            bookmarks: bookmarks,
+            undoFailed: undoFailed
         )
     }
 }

@@ -66,7 +66,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         let sut = try await makeSUT(verses: [ayah(2)])
         let row = try XCTUnwrap(readingBookmarkRow(sut))
 
-        XCTAssertEqual(row.title, l("button.remove"))
+        XCTAssertEqual(row.title, l("bookmarks.reading.clear"))
         XCTAssertEqual(row.location, .here)
     }
 
@@ -78,7 +78,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         let row = try XCTUnwrap(readingBookmarkRow(sut))
 
         XCTAssertEqual(row.slot, .red)
-        XCTAssertEqual(row.title, l("button.remove"))
+        XCTAssertEqual(row.title, l("bookmarks.reading.clear"))
     }
 
     func test_state_readingOnThisAyahsPage_isNotOfferedOverTheOpenedReading() async throws {

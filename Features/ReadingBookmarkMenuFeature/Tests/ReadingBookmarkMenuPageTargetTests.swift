@@ -40,7 +40,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         XCTAssertEqual(storedBookmark?.place, .page(firstPage))
     }
 
-    func test_spreadTarget_selectSlotOnOtherVisiblePage_removesItInsteadOfMoving() async throws {
+    func test_spreadTarget_selectSlotOnOtherVisiblePage_clearsItInsteadOfMoving() async throws {
         let firstPage = Quran.hafsMadani1405.pages[298]
         let secondPage = Quran.hafsMadani1405.pages[299]
         try await service.setReadingBookmark(at: .page(secondPage), slot: .orange)
@@ -54,7 +54,7 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         XCTAssertNil(storedBookmark?.place)
         XCTAssertEqual(
             toast?.message.accessibilityText,
-            lFormat("bookmarks.reading.named.removed", l("highlight.color.orange"), "Al-Kahf, Page 300")
+            lFormat("bookmarks.reading.named.cleared", l("highlight.color.orange"))
         )
     }
 
@@ -128,7 +128,8 @@ final class ReadingBookmarkMenuPageTargetTests: XCTestCase {
         ReadingBookmarkMenuViewModel(
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: LikelyReadingBookmark()),
-            target: target
+            target: target,
+            undoFailed: { XCTFail("Undo failed: \($0)") }
         )
     }
 

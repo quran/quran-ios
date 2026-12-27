@@ -20,7 +20,6 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         subtitlePlacement: SubtitlePlacement = .inline,
         horizontalPadding: CGFloat? = nil,
         isEnabled: Bool = true,
-        isDestructive: Bool = false,
         action: @Sendable @escaping () async -> Void,
         @ViewBuilder symbol: () -> Symbol
     ) where Accessory == EmptyView {
@@ -32,7 +31,6 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         self.subtitlePlacement = subtitlePlacement
         self.horizontalPadding = horizontalPadding
         self.isEnabled = isEnabled
-        self.isDestructive = isDestructive
         self.action = action
     }
 
@@ -43,7 +41,6 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         subtitlePlacement: SubtitlePlacement = .inline,
         horizontalPadding: CGFloat? = nil,
         isEnabled: Bool = true,
-        isDestructive: Bool = false,
         action: @Sendable @escaping () async -> Void,
         accessory: Accessory?,
         @ViewBuilder symbol: () -> Symbol
@@ -56,7 +53,6 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
         self.subtitlePlacement = subtitlePlacement
         self.horizontalPadding = horizontalPadding
         self.isEnabled = isEnabled
-        self.isDestructive = isDestructive
         self.action = action
     }
 
@@ -71,7 +67,6 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     let subtitlePlacement: SubtitlePlacement
     let horizontalPadding: CGFloat?
     let isEnabled: Bool
-    let isDestructive: Bool
     let action: @Sendable () async -> Void
     @ScaledMetric var verticalPadding = 12
 
@@ -114,10 +109,7 @@ struct AyahMenuRow<Symbol: View, Accessory: View>: View {
     }
 
     private var primaryColor: Color {
-        if !isEnabled {
-            return .tertiaryLabel
-        }
-        return isDestructive ? .red : .label
+        isEnabled ? .label : .tertiaryLabel
     }
 
     private var secondaryColor: Color {

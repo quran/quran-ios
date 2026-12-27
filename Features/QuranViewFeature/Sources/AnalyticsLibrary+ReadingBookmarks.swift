@@ -17,7 +17,7 @@ extension AnalyticsLibrary {
         let value = switch action {
         case .setHere: "SetHere"
         case .moveHere: "MoveHere"
-        case .remove: "Remove"
+        case .clear: "Clear"
         }
         logger.info("Analytics=ReaderBarReadingBookmark. Action: \(value)")
         logEvent("ReaderBarReadingBookmark", value: value)

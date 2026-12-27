@@ -37,6 +37,16 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.suggested(in: bookmarks, on: [page(100)]).slot, .red)
     }
 
+    func test_deleted_guessesAgainFromWhereTheQuranOpened() {
+        let teal = bookmark(.teal, page: 9, at: 1)
+        let red = bookmark(.red, page: 200, at: 2)
+        sut.quranOpened(at: .page(page(10)), from: .orange)
+
+        sut.deleted(.orange)
+
+        XCTAssertEqual(sut.suggested(in: bookmarks([teal, red]), on: [page(100)]).slot, .teal)
+    }
+
     // MARK: Undo
 
     func test_undo_offersTheOneBeforeEvenWhenItWasCleared() {

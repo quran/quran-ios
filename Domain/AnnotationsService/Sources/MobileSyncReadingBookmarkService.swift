@@ -75,12 +75,19 @@ public struct MobileSyncReadingBookmarkService {
         )
     }
 
+    /// A nil `name` leaves a bookmark with no place as it is, since it would otherwise disappear with no Undo.
     @discardableResult
     public func renameReadingBookmark(
         in slot: ReadingBookmarkSlot,
         name: String?,
         quran: Quran
     ) async throws -> ReadingBookmark {
+        if name == nil {
+            let current = try await currentReadingBookmarks(quran: quran)[slot]
+            if current.place == nil {
+                return current
+            }
+        }
         let bookmark = try await quranDataService.renameReadingBookmark(
             slot: slot.mobileSyncSlot,
             name: name,
@@ -118,7 +125,38 @@ public struct MobileSyncReadingBookmarkService {
         return ReadingBookmark(bookmark, quran: quran)
     }
 
+    /// - Throws: `ReadingBookmarkInUseError` when its color got a name or a place since, such as on another device.
+    @discardableResult
+    public func restoreDeletedReadingBookmark(_ bookmark: ReadingBookmark, quran: Quran) async throws -> ReadingBookmark {
+        if let name = bookmark.name {
+            do {
+                return try await addReadingBookmark(in: bookmark.slot, name: name, at: bookmark.place, quran: quran)
+            } catch is TextLengthLimitError {
+                // Renaming, below, accepts longer names.
+            }
+        }
+        // Only adding checks and saves in one step, and it needs a name it accepts.
+        guard try await currentReadingBookmarks(quran: quran).slotsToAdd.contains(bookmark.slot) else {
+            throw ReadingBookmarkInUseError(slot: bookmark.slot)
+        }
+        var restored = bookmark
+        if let place = bookmark.place {
+            restored = try await ReadingBookmark(setReadingBookmark(at: place, slot: bookmark.slot))
+        }
+        if let name = bookmark.name {
+            restored = try await renameReadingBookmark(in: bookmark.slot, name: name, quran: quran)
+        }
+        return restored
+    }
+
     // MARK: Private
 
     private let quranDataService: MobileSyncDataService
+
+    private func currentReadingBookmarks(quran: Quran) async throws -> ReadingBookmarks {
+        for try await bookmarks in readingBookmarksSequence(quran: quran) {
+            return bookmarks
+        }
+        throw CancellationError()
+    }
 }

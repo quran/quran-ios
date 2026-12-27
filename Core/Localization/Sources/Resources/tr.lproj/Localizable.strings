@@ -4,7 +4,6 @@
 "button.more" = "Daha fazla";
 "button.cancel" = "İptal";
 "button.ok" = "Tamam";
-"button.remove" = "Kaldır";
 "button.retry" = "Tekrar dene";
 "button.undo" = "Geri alma";
 /* VoiceOver label or value while something loads. */
@@ -305,11 +304,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "Tek bir ayet seçin";
 "ayah.menu.reading-bookmark.saved" = "Okuma yer imi %@ konumuna kaydedildi";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "Okudukça onu taşıyın. Her okuma için bir tane olmak üzere üç taneniz var.";
+"ayah.menu.reading-bookmark.saved.explanation" = "Okudukça onu taşıyın. Son kaldığınız yeri tutar.";
 "ayah.menu.reading-bookmark.moved-to" = "Okuma yer imi %@ konumuna taşındı";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "Okuma yer imlerini yenilerini eklemek yerine taşırsınız. Ayetleri saklamak için onları bir koleksiyona kaydedin.";
-"ayah.menu.reading-bookmark.removed" = "%@ konumundaki okuma yer imi kaldırıldı";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "Okuma yer imi kaldırıldı";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Yeni";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -418,22 +418,20 @@
 "bookmarks.reading.title" = "Okuma yer imleri";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Daha az göster";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "Hatim veya ezber gibi her okuma için birini kullanın.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "En fazla üç okumada yerinizi koruyun";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "İlk okumanız için önerilir";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "Her biri, basılı Mushaf'taki bir yer imi gibi tek bir yeri tutar. Yeniden koyduğunuzda oraya taşınır.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Buraya kaydedildi";
 /* Reading bookmark row subtitle when the bookmark has no position. */
-"bookmarks.reading.not-placed" = "Henüz yerleştirilmedi";
+"bookmarks.reading.not-placed" = "Yerleştirilmedi";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "%@ konumunda";
 /* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Buraya taşı";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Buraya koy";
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
+"bookmarks.reading.clear" = "Kaldır";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@ yer iminin adı";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -442,14 +440,22 @@
 "bookmarks.reading.set-named-here" = "Buraya koy: %@";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "Buraya taşı: %@";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "Kaldır: %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "Kaldır: %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "“%1$@” yer imi %2$@ konumuna kaydedildi";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "“%1$@” yer imi %2$@ konumuna taşındı";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "%2$@ konumundaki “%1$@” yer imi kaldırıldı";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "“%@” yer imi kaldırıldı";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "“%@” yer imi silindi";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "Son konumu: %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "Önceki konumu: %@";
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
+"bookmarks.reading.in-use" = "Bu rengi başka bir okuma yer imi zaten kullanıyor.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Genişletildi";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

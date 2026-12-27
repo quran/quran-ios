@@ -78,7 +78,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
 
         XCTAssertEqual(sut.buttonState, .available(.init(
             slot: .red,
-            title: l("button.remove"),
+            title: l("bookmarks.reading.clear"),
             name: nil,
             location: .here,
             showsNewBadge: false
@@ -95,7 +95,7 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         XCTAssertEqual(sut.list.likelyBookmark?.slot, .orange)
         XCTAssertEqual(sut.buttonState, .available(.init(
             slot: .orange,
-            title: l("button.remove"),
+            title: l("bookmarks.reading.clear"),
             name: nil,
             location: .here,
             showsNewBadge: false
@@ -151,7 +151,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
         let list = ReadingBookmarkMenuViewModel(
             service: service,
             actions: ReadingBookmarkActions(service: service, likely: likely),
-            target: .pages(pages[0], pages)
+            target: .pages(pages[0], pages),
+            undoFailed: { XCTFail("Undo failed: \($0)") }
         )
         return ReadingBookmarkBarMenuViewModel(
             list: list,
@@ -179,7 +180,8 @@ final class ReadingBookmarkBarMenuViewModelTests: XCTestCase {
             pages: pages,
             showsList: showsList,
             toggleLikely: { _, _ in true },
-            listShown: {}
+            listShown: {},
+            undoFailed: { _ in }
         )
     }
 

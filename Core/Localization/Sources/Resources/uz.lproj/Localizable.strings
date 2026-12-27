@@ -4,7 +4,6 @@
 "button.more" = "Ko‘proq";
 "button.cancel" = "Bekor qilish";
 "button.ok" = "OK";
-"button.remove" = "Oʻchirish";
 "button.retry" = "Qayta harakat qilish";
 "button.undo" = "Bekor qilish";
 /* VoiceOver label or value while something loads. */
@@ -305,11 +304,12 @@
 "ayah.menu.reading-bookmark.single-ayah-only" = "Bitta oyatni tanlang";
 "ayah.menu.reading-bookmark.saved" = "O‘qish xatcho‘pi %@ da saqlandi";
 /* Subtitle of the toast shown the first time a reading bookmark is saved */
-"ayah.menu.reading-bookmark.saved.explanation" = "O‘qigan sari uni ko‘chiring. Sizda uchta bor, har bir o‘qish uchun bittadan.";
+"ayah.menu.reading-bookmark.saved.explanation" = "O‘qigan sari uni ko‘chiring. U oxirgi joyingizni saqlaydi.";
 "ayah.menu.reading-bookmark.moved-to" = "O‘qish xatcho‘pi %@ ga ko‘chirildi";
 /* Subtitle of the toast shown the first time a reading bookmark is moved */
 "ayah.menu.reading-bookmark.moved.explanation" = "O‘qish xatcho‘plarini yangisini qo‘shmasdan ko‘chirasiz. Oyatlarni saqlash uchun ularni to‘plamga saqlang.";
-"ayah.menu.reading-bookmark.removed" = "%@ dagi o‘qish xatcho‘pi olib tashlandi";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. */
+"ayah.menu.reading-bookmark.cleared" = "O‘qish xatcho‘pi olib tashlandi";
 /* Badge on the ayah menu's Reading Bookmark row. */
 "ayah.menu.reading-bookmark.new" = "Yangi";
 /* VoiceOver label for a reading bookmark on an ayah, also read first in the VoiceOver value of the Ayah menu's reading bookmark button. %1$@ is "ayah.menu.reading-bookmark.title" and %2$@ is the bookmark's name, or its color when it has none, such as "Teal" */
@@ -418,22 +418,20 @@
 "bookmarks.reading.title" = "Oʻqish xatchoʻplari";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Kamroq koʻrsatish";
-/* Reading bookmarks menu explanation below its title. */
-"bookmarks.reading.description" = "Har bir o‘qish uchun bittasini ishlating, masalan, xatm yoki yodlash uchun.";
-/* Reading bookmarks menu heading above the explanation, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.title" = "Uchtagacha o‘qishda joyingizni saqlang";
-/* Subtitle of the suggested reading bookmark row, shown while no reading bookmark is placed. */
-"bookmarks.reading.first-run.suggested" = "Birinchi o‘qishingiz uchun tavsiya etiladi";
+/* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */
+"bookmarks.reading.description" = "Har biri bitta joyni saqlaydi, bosma Mushafdagi xatcho‘p kabi. Qayta qo‘ysangiz, yangi joyga ko‘chadi.";
 /* Reading bookmark row subtitle when the bookmark is at the current ayah or page. */
 "bookmarks.reading.saved-here" = "Shu yerda saqlangan";
 /* Reading bookmark row subtitle when the bookmark has no position. */
-"bookmarks.reading.not-placed" = "Hali qo‘yilmagan";
+"bookmarks.reading.not-placed" = "Qo‘yilmagan";
 /* Reading bookmark row subtitle with the bookmark's ayah or page. */
 "bookmarks.reading.location" = "%@ da";
 /* Action that moves a reading bookmark to the current ayah or page. */
 "bookmarks.reading.move-here" = "Bu yerga ko‘chirish";
 /* Button that places an unplaced reading bookmark at the current ayah or page. */
 "bookmarks.reading.set-here" = "Shu yerga qo‘yish";
+/* Button that takes a reading bookmark off the current ayah or page but keeps its name. Don't use the word for "button.delete", which also removes the name. */
+"bookmarks.reading.clear" = "Olib tashlash";
 /* A reading bookmark's name field, with the bookmark's color name: the rename alert's placeholder and a VoiceOver label. */
 "bookmarks.reading.name.accessibility-label" = "%@ xatcho‘pi nomi";
 /* Long-press menu action that opens the Quran at a reading bookmark. */
@@ -442,14 +440,22 @@
 "bookmarks.reading.set-named-here" = "Shu yerga qo‘yish: %@";
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "Bu yerga ko‘chirish: %@";
-/* Action that removes a reading bookmark from the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
-"bookmarks.reading.remove-named" = "Oʻchirish: %@";
+/* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.clear-named" = "Olib tashlash: %@";
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "“%1$@” xatcho‘pi %2$@ da saqlandi";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */
 "bookmarks.reading.named.moved-to" = "“%1$@” xatcho‘pi %2$@ ga ko‘chirildi";
-/* Toast after removing a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it was on. */
-"bookmarks.reading.named.removed" = "%2$@ dagi “%1$@” xatcho‘pi olib tashlandi";
+/* Toast after clearing a reading bookmark. Use the same word as "bookmarks.reading.clear", not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.cleared" = "“%@” xatcho‘pi olib tashlandi";
+/* Toast after deleting a reading bookmark, which removes its name and its place. Use the same word as "button.delete". %@ is the bookmark's name, or its color such as "Teal". */
+"bookmarks.reading.named.deleted" = "“%@” xatcho‘pi o‘chirildi";
+/* Second line of the toast after clearing or deleting a reading bookmark: where the bookmark was. %@ is an ayah or a page, such as "Al-Kahf, Page 293". */
+"bookmarks.reading.toast.was-at" = "Oxirgi joyi: %@";
+/* Second line of the toast after moving a reading bookmark: where the bookmark was before. %@ is an ayah or a page, such as "Page 3". */
+"bookmarks.reading.toast.moved-from" = "Avvalgi joyi: %@";
+/* Error when bringing back a deleted reading bookmark whose color another one took meanwhile. */
+"bookmarks.reading.in-use" = "Bu rangni boshqa o‘qish xatcho‘pi ishlatmoqda.";
 /* VoiceOver state when the additional reading bookmarks are visible. */
 "accessibility.expanded" = "Kengaytirilgan";
 /* VoiceOver state when the additional reading bookmarks are hidden. */

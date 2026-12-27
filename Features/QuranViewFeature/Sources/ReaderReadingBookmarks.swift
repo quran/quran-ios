@@ -101,24 +101,32 @@ final class ReaderReadingBookmarks {
         at pages: [Page],
         showsList: Bool,
         toggleLikely: @escaping @MainActor (ReadingBookmark, ReadingBookmarkTarget) -> Bool,
-        listShown: @escaping @MainActor () -> Void
+        listShown: @escaping @MainActor () -> Void,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) -> ReadingBookmarkBarMenuViewController? {
         guard let page = pages.min() else {
             return nil
         }
-        return menuBuilder.buildBar(page: page, pages: pages, showsList: showsList, toggleLikely: toggleLikely, listShown: listShown)
+        return menuBuilder.buildBar(
+            page: page,
+            pages: pages,
+            showsList: showsList,
+            toggleLikely: toggleLikely,
+            listShown: listShown,
+            undoFailed: undoFailed
+        )
     }
 
     /// The list of every reading bookmark, saving to the first of `pages`, where every one counts as "here".
-    func list(at pages: [Page]) -> UIViewController? {
+    func list(at pages: [Page], undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController? {
         guard let page = pages.min() else {
             return nil
         }
-        return menuBuilder.build(page: page, pages: pages)
+        return menuBuilder.build(page: page, pages: pages, undoFailed: undoFailed)
     }
 
-    func list(at ayah: AyahNumber) -> UIViewController {
-        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks)
+    func list(at ayah: AyahNumber, undoFailed: @escaping @MainActor (Error) -> Void) -> UIViewController {
+        menuBuilder.build(ayah: ayah, bookmarks: loadedBookmarks, undoFailed: undoFailed)
     }
 
     // MARK: Private

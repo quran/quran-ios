@@ -155,7 +155,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20)])).slot, .red, "The changed reading becomes likely")
     }
 
-    func test_popoverButton_readingOnTheSpreadsOtherPage_removesIt() async throws {
+    func test_popoverButton_readingOnTheSpreadsOtherPage_clearsIt() async throws {
         try await place(.orange, at: page(21))
         await observe { $0.count == 1 }
 
@@ -163,9 +163,9 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let orange = try await storedBookmark(in: .orange)
 
         XCTAssertNil(orange?.place)
-        XCTAssertEqual(change?.action, .remove)
-        XCTAssertNotNil(change?.toast.action, "Removing offers an undo")
-        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20), page(21)])).slot, .orange, "A removed reading stays likely")
+        XCTAssertEqual(change?.action, .clear)
+        XCTAssertNotNil(change?.toast.action, "Clearing offers an undo")
+        XCTAssertEqual(try XCTUnwrap(sut.button(for: [page(20), page(21)])).slot, .orange, "A cleared reading stays likely")
     }
 
     func test_popoverButton_beforeTheReaderLoadsTheBookmarks_actsOnWhatThePopoverShowed() async throws {
@@ -179,7 +179,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
     }
 
     /// The second change comes before the observer sees the first one's bookmark.
-    func test_actingTwiceQuickly_placesThenRemoves() async throws {
+    func test_actingTwiceQuickly_placesThenClears() async throws {
         await observe { $0.isEmpty }
 
         let first = try await sut.toggle(unplaced(.teal), at: pages([20]))
@@ -188,7 +188,7 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let teal = try await storedBookmark(in: .teal)
 
         XCTAssertTrue(afterFirstChange.isHere)
-        XCTAssertEqual(second?.action, .remove)
+        XCTAssertEqual(second?.action, .clear)
         XCTAssertNil(teal?.place)
     }
 

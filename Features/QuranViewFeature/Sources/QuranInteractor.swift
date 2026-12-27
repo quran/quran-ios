@@ -273,7 +273,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         in sourceView: UIView,
         at rect: CGRect
     ) {
-        let viewController = readingBookmarks.list(at: ayah)
+        let viewController = readingBookmarks.list(at: ayah, undoFailed: readingBookmarkUndoFailed)
         contentViewModel?.removeAyahMenuHighlight()
         presenter?.dismissPresentedViewController { [weak self] in
             self?.presenter?.presentAyahMenu(viewController, in: sourceView, at: rect)

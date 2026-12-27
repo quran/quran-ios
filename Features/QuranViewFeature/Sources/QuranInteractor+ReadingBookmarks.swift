@@ -41,8 +41,16 @@ extension QuranInteractor {
         logger.info("Quran: present reading bookmarks from page \(page.pageNumber) ribbon")
         readingBookmarks.focus(on: .page(page))
         // Only the ribbon's own page is "here", so a bookmark on the other page of a spread offers Move here.
-        if let viewController = readingBookmarks.list(at: [page]) {
+        if let viewController = readingBookmarks.list(at: [page], undoFailed: readingBookmarkUndoFailed) {
             presenter?.presentReadingBookmarkMenu(viewController, in: sourceView, at: rect)
+        }
+    }
+
+    /// Closes the list if it's still open, to show the error.
+    var readingBookmarkUndoFailed: @MainActor (Error) -> Void {
+        { [weak self] error in
+            logger.info("Quran: reading bookmark delete couldn't be undone: \(error)")
+            self?.showError(error)
         }
     }
 
@@ -59,7 +67,8 @@ extension QuranInteractor {
             listShown: { [weak self] in
                 logger.info("Quran: all reading bookmarks selected from the reading bookmark popover")
                 self?.analytics.readerBarReadingBookmarksList(from: .chevron)
-            }
+            },
+            undoFailed: readingBookmarkUndoFailed
         )
         guard let popover else {
             logger.info("Quran: ignore reading bookmark button when no visible pages")

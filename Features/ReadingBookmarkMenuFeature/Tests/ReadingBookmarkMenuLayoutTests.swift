@@ -14,11 +14,11 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         let row = ReadingBookmarkMenuRow(
             item: .init(slot: .orange, name: nil, place: .ayah(Quran.hafsMadani1405.suras[59].verses[12])),
             currentPlaces: [.page(Quran.hafsMadani1405.pages[1])],
-            isFirstRun: false,
             name: .constant(""),
             isEnabled: true,
             editMode: .inactive,
             save: { true },
+            delete: {},
             select: {}
         )
         XCTAssertEqual(row.action, .moveHere)
@@ -45,10 +45,10 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         }
     }
 
-    func test_firstRunMenu_asksForThePopoverWidthAtAccessibilitySizes() {
+    func test_editMenu_asksForThePopoverWidthAtAccessibilitySizes() {
         guard #available(iOS 17.0, *) else { return }
         for size in [UIContentSizeCategory.accessibilityExtraLarge, .accessibilityExtraExtraExtraLarge] {
-            XCTAssertEqual(preferredWidth(at: size, isFirstRun: true), popoverWidth, accuracy: 0.5, "at \(size.rawValue)")
+            XCTAssertEqual(preferredWidth(at: size, editMode: .active), popoverWidth, accuracy: 0.5, "at \(size.rawValue)")
         }
     }
 
@@ -58,7 +58,7 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
 
     /// Hosts the menu like a popover does, then returns the width it asks the popover for.
     @available(iOS 17.0, *)
-    private func preferredWidth(at size: UIContentSizeCategory, isFirstRun: Bool = false) -> CGFloat {
+    private func preferredWidth(at size: UIContentSizeCategory, editMode: EditMode = .inactive) -> CGFloat {
         let container = UIViewController()
         container.traitOverrides.preferredContentSizeCategory = size
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874))
@@ -66,7 +66,7 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 
-        let menu = AutoUpdatingPreferredContentSizeHostingController(rootView: menuContent(isFirstRun: isFirstRun))
+        let menu = AutoUpdatingPreferredContentSizeHostingController(rootView: menuContent(editMode: editMode))
         container.addChild(menu)
         menu.view.frame = CGRect(x: 0, y: 0, width: popoverWidth, height: 600)
         container.view.addSubview(menu.view)
@@ -81,23 +81,20 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
         return menu.preferredContentSize.width
     }
 
-    private func menuContent(isFirstRun: Bool) -> some View {
+    private func menuContent(editMode: EditMode) -> some View {
         let page = Quran.hafsMadani1405.pages[1]
-        let items: [ReadingBookmarkMenuViewModel.Item] = isFirstRun
-            ? ReadingBookmarkSlot.allCases.map { .init(slot: $0, name: nil, place: nil) }
-            : [
+        let content = ReadingBookmarkMenuContent(
+            draftNames: .constant([:]),
+            editMode: .constant(editMode),
+            items: [
                 .init(slot: .teal, name: nil, place: .page(page)),
                 .init(slot: .orange, name: nil, place: .ayah(Quran.hafsMadani1405.suras[17].verses[9])),
                 .init(slot: .red, name: nil, place: nil),
-            ]
-        let content = ReadingBookmarkMenuContent(
-            draftNames: .constant([:]),
-            editMode: .constant(.inactive),
-            items: items,
+            ],
             currentPlaces: [.page(page)],
-            isFirstRun: isFirstRun,
             isEnabled: true,
             saveNames: { _ in true },
+            delete: { _ in },
             select: { _ in }
         )
         return PreferredContentSizeMatchesScrollView {

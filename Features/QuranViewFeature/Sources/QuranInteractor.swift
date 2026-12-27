@@ -68,7 +68,7 @@ protocol QuranPresentable: UIViewController {
     func dismissReadingBookmarkPopover() -> Bool
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect)
     func presentAddReadingBookmark(_ viewController: UIViewController)
-    /// Over the list it's about, if that's still open, so its bookmarks can still be moved here.
+    /// Over the list, if it's still open, so its bookmarks can still be moved here.
     func presentReadingBookmarkLimit(_ alert: UIAlertController)
     func presentBookmarkAyahs(_ viewController: UIViewController)
     func presentAyahNotes(_ viewController: UIViewController)

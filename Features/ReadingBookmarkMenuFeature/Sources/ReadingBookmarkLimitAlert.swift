@@ -5,7 +5,6 @@
 import Localization
 import UIKit
 
-/// The alert that all three reading bookmarks are in use, which offers what has no limit instead.
 @MainActor
 public enum ReadingBookmarkLimitAlert {
     /// The actions run once the alert has closed.

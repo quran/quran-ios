@@ -177,7 +177,6 @@ public final class ContentViewModel: ObservableObject {
         overlays.playingVerses = [ayah].compactMap { $0 }
     }
 
-    /// Selects `ayah` and asks the listener to open its menu, as a press on it does.
     public func presentAyahMenu(for ayah: AyahNumber) {
         onViewLongPressStarted(at: ayah)
         onViewLongPressEnded()

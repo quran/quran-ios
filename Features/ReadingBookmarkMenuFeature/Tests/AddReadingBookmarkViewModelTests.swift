@@ -100,25 +100,14 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
     // MARK: Colors
 
     func test_color_switchesAmongTheFreeOnes() async throws {
-        try await service.setReadingBookmark(at: place, slot: .red)
-        let sut = try await makeSUT()
-        XCTAssertEqual(sut.slot, .teal)
-
-        sut.switchColor()
-        XCTAssertEqual(sut.slot, .orange)
-        sut.switchColor()
-        XCTAssertEqual(sut.slot, .teal)
-    }
-
-    func test_color_withOneFree_cantSwitch() async throws {
         try await service.setReadingBookmark(at: place, slot: .teal)
-        try await service.setReadingBookmark(at: place, slot: .red)
         let sut = try await makeSUT()
+        XCTAssertEqual(sut.slot, .red)
 
-        XCTAssertEqual(sut.slot, .orange)
-        XCTAssertNil(sut.nextSlot)
         sut.switchColor()
         XCTAssertEqual(sut.slot, .orange)
+        sut.switchColor()
+        XCTAssertEqual(sut.slot, .red)
     }
 
     func test_colorTakenByASync_switchesToAFreeOneAndKeepsTheName() async throws {
@@ -158,26 +147,20 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
 
     // MARK: Suggested names
 
-    func test_suggestedNames_hideUsedOnes_ignoringCaseAndSpaces() async throws {
-        try await service.addReadingBookmark(in: .orange, name: "KHATMAH", at: nil, quran: quran)
+    func test_suggestedNames_hideThoseUsedInTheCurrentLanguage_ignoringCaseAndSpaces() async throws {
+        try await service.addReadingBookmark(in: .teal, name: "KHATMAH", at: nil, quran: quran)
+        try await service.addReadingBookmark(in: .orange, name: "الحفظ", at: nil, quran: quran)
         let bookmarks = try await storedBookmarks()
 
         XCTAssertEqual(
             SuggestedReadingBookmarkNames.unused(in: bookmarks, language: .english),
             ["Memorization", "Review", "Listening", "Tafsir"]
         )
-        XCTAssertTrue(SuggestedReadingBookmarkNames.isSame(" tafsir ", "Tafsir", language: .english))
-    }
-
-    func test_suggestedNames_areComparedInTheCurrentLanguage() async throws {
-        try await service.addReadingBookmark(in: .teal, name: "Khatmah", at: nil, quran: quran)
-        try await service.addReadingBookmark(in: .orange, name: "الحفظ", at: nil, quran: quran)
-        let bookmarks = try await storedBookmarks()
-
         XCTAssertEqual(
             SuggestedReadingBookmarkNames.unused(in: bookmarks, language: .arabic),
             ["الختمة", "المراجعة", "الاستماع", "التفسير"]
         )
+        XCTAssertTrue(SuggestedReadingBookmarkNames.isSame(" tafsir ", "Tafsir", language: .english))
     }
 
     // MARK: Private

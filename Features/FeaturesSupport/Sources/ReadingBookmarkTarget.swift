@@ -31,7 +31,7 @@ public enum ReadingBookmarkTarget: Equatable {
         }
     }
 
-    /// The ayah to mark another way: for pages, the first on the page.
+    /// The ayah to mark another way when no reading bookmark is left.
     public var ayah: AyahNumber {
         switch self {
         case .pages(let page, _):

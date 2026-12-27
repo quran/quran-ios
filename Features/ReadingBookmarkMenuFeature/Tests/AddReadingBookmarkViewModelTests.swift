@@ -95,15 +95,16 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
 
     // MARK: Colors
 
-    func test_color_switchesAmongTheFreeOnes() async throws {
+    func test_color_isPickedAmongTheFreeOnes() async throws {
         try await service.setReadingBookmark(at: place, slot: .teal)
         let sut = try await makeSUT()
         XCTAssertEqual(sut.slot, .red)
+        XCTAssertEqual(sut.freeSlots, [.red, .orange])
 
-        sut.switchColor()
+        sut.select(.orange)
         XCTAssertEqual(sut.slot, .orange)
-        sut.switchColor()
-        XCTAssertEqual(sut.slot, .red)
+        sut.select(.teal)
+        XCTAssertEqual(sut.slot, .orange, "A taken color can't be picked")
     }
 
     func test_colorTakenByASync_switchesToAFreeOneAndKeepsTheName() async throws {
@@ -114,7 +115,7 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
         try await service.addReadingBookmark(in: .teal, name: "Theirs", at: nil, quran: quran)
 
         await assertEventually { sut.slot == .red }
-        XCTAssertEqual(sut.nextSlot, .orange)
+        XCTAssertEqual(sut.freeSlots, [.red, .orange])
         XCTAssertEqual(sut.name, "Khatmah")
     }
 
@@ -128,10 +129,10 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
 
         await sut.add()
         XCTAssertEqual(sut.slot, .red)
-        XCTAssertEqual(sut.nextSlot, .orange, "The refused color isn't offered again")
+        XCTAssertEqual(sut.freeSlots, [.red, .orange], "The refused color isn't offered again")
         await sut.add()
         XCTAssertEqual(sut.slot, .orange)
-        XCTAssertNil(sut.nextSlot)
+        XCTAssertEqual(sut.freeSlots, [.orange])
         XCTAssertEqual(limitReachedCount, 0)
         await sut.add()
 

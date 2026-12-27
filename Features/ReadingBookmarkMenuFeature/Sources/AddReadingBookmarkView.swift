@@ -20,12 +20,12 @@ struct AddReadingBookmarkView: View {
             AddReadingBookmarkContent(
                 name: $viewModel.name,
                 slot: viewModel.slot,
-                nextSlot: viewModel.nextSlot,
+                freeSlots: viewModel.freeSlots,
                 suggestedNames: viewModel.suggestedNames,
                 isSelected: { viewModel.isSelected($0) },
                 addsHere: viewModel.place != nil,
                 canAdd: viewModel.canAdd,
-                switchColor: { viewModel.switchColor() },
+                selectSlot: { viewModel.select($0) },
                 add: { await viewModel.add() }
             )
             .background(
@@ -57,12 +57,12 @@ private struct AddReadingBookmarkContent: View {
 
     @Binding var name: String
     let slot: ReadingBookmarkSlot
-    let nextSlot: ReadingBookmarkSlot?
+    let freeSlots: [ReadingBookmarkSlot]
     let suggestedNames: [String]
     let isSelected: (String) -> Bool
     let addsHere: Bool
     let canAdd: Bool
-    let switchColor: () -> Void
+    let selectSlot: (ReadingBookmarkSlot) -> Void
     let add: AsyncAction
 
     var body: some View {
@@ -91,6 +91,7 @@ private struct AddReadingBookmarkContent: View {
     @ScaledMetric private var chipHorizontalPadding = 14.0
     @ScaledMetric private var chipVerticalPadding = 8.0
     @ScaledMetric private var fieldInset = 6.0
+    @ScaledMetric private var dividerHeight = 24.0
     @ScaledMetric private var fieldCornerRadius = Dimensions.cornerRadius
 
     private var nameField: some View {
@@ -109,32 +110,53 @@ private struct AddReadingBookmarkContent: View {
     }
 
     @ViewBuilder private var ribbon: some View {
-        if let nextSlot {
-            Button(action: switchColor) {
-                HStack(spacing: 2) {
-                    ribbonIcon
-                    NoorSystemImage.switchColor.image
-                        .font(.caption)
-                        .foregroundStyle(Color.secondaryLabel)
-                }
-                .minimumTouchTarget()
-                .padding(.horizontal, fieldInset)
-                .background(
-                    Color.tertiarySystemBackground,
-                    in: RoundedRectangle(cornerRadius: fieldCornerRadius - fieldInset, style: .continuous)
-                )
-                .contentShape(Rectangle())
+        if freeSlots.count > 1 {
+            HStack(spacing: fieldInset) {
+                colorMenu
+                // A divider is too faint on the field's fill.
+                Color.tertiaryLabel
+                    .frame(width: 1, height: dividerHeight)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(l("bookmarks.reading.new.color"))
-            .accessibilityValue(slot.displayName)
-            .accessibilityHint(lFormat("bookmarks.reading.new.color.hint", nextSlot.displayName))
         } else {
             ribbonIcon
-                .frame(minWidth: 44, minHeight: 44)
+                .minimumTouchTarget()
                 .accessibilityElement()
                 .accessibilityLabel(l("bookmarks.reading.new.color"))
                 .accessibilityValue(slot.displayName)
+        }
+    }
+
+    private var colorMenu: some View {
+        Menu {
+            ForEach(freeSlots, id: \.self) { freeSlot in
+                Toggle(isOn: Binding(get: { freeSlot == slot }, set: { _ in selectSlot(freeSlot) })) {
+                    Label {
+                        Text(freeSlot.displayName)
+                    } icon: {
+                        menuIcon(freeSlot)
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 2) {
+                ribbonIcon
+                NoorSystemImage.popUpMenu.image
+                    .font(.footnote)
+                    .foregroundStyle(Color.secondaryLabel)
+            }
+            .minimumTouchTarget()
+            .padding(.horizontal, fieldInset)
+            .contentShape(Rectangle())
+        }
+        .accessibilityLabel(l("bookmarks.reading.new.color"))
+        .accessibilityValue(slot.displayName)
+    }
+
+    /// Menus draw symbols in one color unless the image carries its own.
+    @ViewBuilder
+    private func menuIcon(_ slot: ReadingBookmarkSlot) -> some View {
+        if let image = NoorSystemImage.bookmark.uiImage?.withTintColor(slot.color, renderingMode: .alwaysOriginal) {
+            Image(uiImage: image)
         }
     }
 
@@ -179,12 +201,12 @@ private struct AddReadingBookmarkContent: View {
     AddReadingBookmarkContent(
         name: .constant("Khatmah"),
         slot: .red,
-        nextSlot: .orange,
+        freeSlots: [.red, .orange],
         suggestedNames: ["Memorization", "Khatmah", "Review", "Listening", "Tafsir"],
         isSelected: { $0 == "Khatmah" },
         addsHere: true,
         canAdd: true,
-        switchColor: {},
+        selectSlot: { _ in },
         add: {}
     )
 }
@@ -193,12 +215,12 @@ private struct AddReadingBookmarkContent: View {
     AddReadingBookmarkContent(
         name: .constant(""),
         slot: .orange,
-        nextSlot: nil,
+        freeSlots: [.orange],
         suggestedNames: ["Khatmah", "Review", "Listening", "Tafsir"],
         isSelected: { _ in false },
         addsHere: false,
         canAdd: false,
-        switchColor: {},
+        selectSlot: { _ in },
         add: {}
     )
 }

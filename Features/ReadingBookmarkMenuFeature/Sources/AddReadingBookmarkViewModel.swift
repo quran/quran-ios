@@ -37,13 +37,8 @@ final class AddReadingBookmarkViewModel: ObservableObject {
     @Published var error: Error?
     @Published private(set) var slot: ReadingBookmarkSlot
 
-    /// Nil when no other color is free.
-    var nextSlot: ReadingBookmarkSlot? {
-        let slots = bookmarks.all.map(\.slot)
-        guard let index = slots.firstIndex(of: slot) else {
-            return nil
-        }
-        return (slots[(index + 1)...] + slots[..<index]).first { freeSlots.contains($0) }
+    var freeSlots: [ReadingBookmarkSlot] {
+        bookmarks.slotsToAdd.filter { !refusedSlots.contains($0) }
     }
 
     var suggestedNames: [String] {
@@ -70,9 +65,9 @@ final class AddReadingBookmarkViewModel: ObservableObject {
         }
     }
 
-    func switchColor() {
-        if !isAdding, let nextSlot {
-            slot = nextSlot
+    func select(_ slot: ReadingBookmarkSlot) {
+        if !isAdding, freeSlots.contains(slot) {
+            self.slot = slot
         }
     }
 
@@ -118,10 +113,6 @@ final class AddReadingBookmarkViewModel: ObservableObject {
     @Published private var isAdding = false
     private var refusedSlots: Set<ReadingBookmarkSlot> = []
 
-    private var freeSlots: [ReadingBookmarkSlot] {
-        bookmarks.slotsToAdd.filter { !refusedSlots.contains($0) }
-    }
-
     private func finishAdding() {
         isAdding = false
         showLatestBookmarks()
@@ -132,8 +123,8 @@ final class AddReadingBookmarkViewModel: ObservableObject {
             return
         }
         bookmarks = latestBookmarks
-        if !freeSlots.contains(slot), let nextSlot {
-            slot = nextSlot
+        if !freeSlots.contains(slot), let freeSlot = freeSlots.first {
+            slot = freeSlot
         }
     }
 }

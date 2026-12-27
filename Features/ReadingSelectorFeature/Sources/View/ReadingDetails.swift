@@ -14,43 +14,62 @@ struct ReadingDetails<Value: Hashable, ImageView: View>: View {
 
     let reading: ReadingInfo<Value>
     let imageView: ImageView
-    let useAction: () -> Void
-    let closeAction: () -> Void
-
-    @ScaledMetric var cornerRadius = Dimensions.cornerRadius
+    let useAction: @MainActor @Sendable () -> Void
+    let closeAction: @MainActor @Sendable () -> Void
 
     var body: some View {
         NavigationView {
-            ScrollView {
-                VStack {
-                    setCurrentMushafButton
-                        .padding(.top)
-
-                    Text(reading.description)
-                        .padding(.top)
-
-                    propertiesList
-                        .padding(.top)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    ReadingImage(imageView: imageView)
-                        .padding(.top)
-
-                    setCurrentMushafButton
-                        .padding(.top)
+            content
+                .navigationTitle(reading.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    CloseToolbarItem(action: closeAction)
+                    ToolbarItem(placement: .principal) { title }
                 }
-                .padding(.horizontal)
-            }
-            .navigationTitle(reading.title)
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarItems(
-                leading: setCurrentMushafBarButton,
-                trailing: closeButton
-            )
         }
+        .navigationViewStyle(.stack)
     }
 
     // MARK: Private
+
+    /// The system title would cut off the longest titles, such as the Arabic ones, on a 390-point-wide iPhone.
+    private var title: some View {
+        Text(reading.title)
+            .font(.headline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if #available(iOS 26.0, *) {
+            details
+                .safeAreaBar(edge: .bottom) { setCurrentMushafButton }
+        } else {
+            VStack(spacing: 0) {
+                details
+                setCurrentMushafButton
+            }
+        }
+    }
+
+    private var details: some View {
+        ScrollView {
+            VStack {
+                Text(reading.description)
+                    .padding(.top)
+
+                propertiesList
+                    .padding(.top)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                ReadingImage(imageView: imageView)
+                    .padding(.vertical)
+            }
+            .padding(.horizontal)
+        }
+    }
 
     private var propertiesList: some View {
         VStack {
@@ -71,42 +90,11 @@ struct ReadingDetails<Value: Hashable, ImageView: View>: View {
         }
     }
 
-    private var setCurrentMushafBarButton: some View {
-        Button(action: useAction) {
-            Text(l("reading.selector.selectMushaf.short"))
-        }
-    }
-
-    private var closeButton: some View {
-        Button(action: closeAction) {
-            NoorSystemImage.closeCircle.image
-        }
-        .accentColor(.label)
-    }
-
     private var setCurrentMushafButton: some View {
-        Button(action: useAction) {
-            HStack {
-                Spacer()
-                Text(l("reading.selector.selectMushaf.long"))
-                    .foregroundColor(.onAccent)
-                Spacer()
-            }
-            .padding()
-            .background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            gradient: Gradient(
-                                colors: [Color.accentColor, Color.accentColor.opacity(0.7)]
-                            ),
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
-            )
+        ProminentRoundedButton(label: l("reading.selector.selectMushaf.long")) {
+            useAction()
         }
-        .buttonStyle(.plain)
+        .padding()
     }
 }
 

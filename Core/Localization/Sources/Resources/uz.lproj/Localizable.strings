@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Moviy-yashil";
 "highlight.color.orange" = "To‘q sariq";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Tanlash";
 "reading.selector.selectMushaf.long" = "Joriy Mushaf sifatida belgilash";
 "reading.selector.title" = "Mushaf tanlash";
 "reading.selector.group.uthmani" = "Usmoniy";

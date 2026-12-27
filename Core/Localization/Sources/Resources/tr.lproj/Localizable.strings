@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Petrol mavisi";
 "highlight.color.orange" = "Turuncu";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Seç";
 "reading.selector.selectMushaf.long" = "Mevcut Mushaf olarak ayarla";
 "reading.selector.title" = "Mushaf Seç";
 "reading.selector.group.uthmani" = "Osmanî";

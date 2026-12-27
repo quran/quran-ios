@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Verde-azulado";
 "highlight.color.orange" = "Laranja";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Selecionar";
 "reading.selector.selectMushaf.long" = "Definir como Mushaf atual";
 "reading.selector.title" = "Escolher Mushaf";
 "reading.selector.group.uthmani" = "Uthmani";

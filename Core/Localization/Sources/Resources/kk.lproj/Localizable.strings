@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Көкшіл жасыл";
 "highlight.color.orange" = "Қызғылт сары";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Таңдау";
 "reading.selector.selectMushaf.long" = "Ағымдағы Мусхаф ретінде орнату";
 "reading.selector.title" = "Мусхафты таңдау";
 "reading.selector.group.uthmani" = "Османи";

@@ -45,19 +45,20 @@ public struct ReadingBookmarks: Equatable, Sendable {
         return bookmark
     }
 
-    /// One already on `pages`, or else `lastUsed`'s, even when it's empty, or else a guess from the first page.
-    public func suggested(pages: [Page], lastUsed: ReadingBookmarkSlot?) -> ReadingBookmark {
-        let suggested = shared.suggested(pages: pages.map(\.pageNumber), lastUsed: lastUsed?.mobileSyncSlot)
-        return self[ReadingBookmarkSlot(suggested.slot)]
-    }
-
-    public func suggested(ayah: AyahNumber, lastUsed: ReadingBookmarkSlot?) -> ReadingBookmark {
-        let suggested = shared.suggested(sura: ayah.sura.suraNumber, ayah: ayah.ayah, lastUsed: lastUsed?.mobileSyncSlot)
-        return self[ReadingBookmarkSlot(suggested.slot)]
-    }
-
     public func replacing(_ bookmark: ReadingBookmark) -> Self {
         Self(all.map { $0.slot == bookmark.slot ? bookmark : $0 }, quran: quran)
+    }
+
+    // MARK: Internal
+
+    func suggested(pages: [Page], session: MobileSyncReadingBookmarkSession) -> ReadingBookmark {
+        let suggested = shared.suggested(pages: pages.map(\.pageNumber), session: session)
+        return self[ReadingBookmarkSlot(suggested.slot)]
+    }
+
+    func suggested(ayah: AyahNumber, session: MobileSyncReadingBookmarkSession) -> ReadingBookmark {
+        let suggested = shared.suggested(sura: ayah.sura.suraNumber, ayah: ayah.ayah, session: session)
+        return self[ReadingBookmarkSlot(suggested.slot)]
     }
 
     // MARK: Private

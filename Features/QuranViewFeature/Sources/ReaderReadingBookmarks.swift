@@ -33,10 +33,7 @@ final class ReaderReadingBookmarks {
         likely.quranOpened(at: input.openedPlace, from: input.openedReadingBookmark)
         annotationsObserver.$readingBookmarks
             .compactMap { $0 }
-            .sink { [weak self] bookmarks in
-                self?.dropWrites(observedIn: bookmarks)
-                self?.likely.bookmarksChanged(to: bookmarks)
-            }
+            .sink { [weak self] in self?.dropWrites(observedIn: $0) }
             .store(in: &cancellables)
     }
 
@@ -45,7 +42,7 @@ final class ReaderReadingBookmarks {
     /// Fires after the bookmarks or the likely reading change, which can change the button.
     var changes: AnyPublisher<Void, Never> {
         annotationsObserver.$readingBookmarks.map { _ in }
-            .merge(with: likely.$lastUsed.map { _ in }, $pendingWrites.map { _ in })
+            .merge(with: likely.changes, $pendingWrites.map { _ in })
             .eraseToAnyPublisher()
     }
 

@@ -203,7 +203,10 @@ final class ReaderReadingBookmarksTests: XCTestCase {
         let change = try await sut.toggle(stored(.teal), at: pages([20]))
         XCTAssertEqual(likely.lastUsed, .teal)
         let restored = expectation(description: "Offers red again")
-        let observation = likely.$lastUsed.first { $0 == .red }.sink { _ in restored.fulfill() }
+        let observation = likely.changes
+            .receive(on: DispatchQueue.main) // after the last used one is updated
+            .first { self.likely.lastUsed == .red }
+            .sink { restored.fulfill() }
         defer { observation.cancel() }
         try XCTUnwrap(change?.toast.action).handler()
         await fulfillment(of: [restored], timeout: 2)

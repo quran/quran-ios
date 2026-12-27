@@ -7,10 +7,11 @@ import NoorUI
 import QuranKit
 import SwiftUI
 import UIKit
+import UIx
 import VLogging
 
 @MainActor
-final class BookmarkAyahsViewController: UIHostingController<BookmarkAyahsView>, UISearchBarDelegate {
+final class BookmarkAyahsViewController: SheetHostingController<BookmarkAyahsView>, UISearchBarDelegate {
     // MARK: Lifecycle
 
     init(viewModel: BookmarkAyahsViewModel) {

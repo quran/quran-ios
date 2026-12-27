@@ -38,6 +38,8 @@ struct TranslationVerseView: View {
         .themedBackground()
         .themedForeground()
         .populateThemeStyle()
+        // Quiet forces a dark interface style, so without this its sheet is black over the reader's gray page.
+        .appearanceModeThemeColors()
     }
 
     // MARK: Private

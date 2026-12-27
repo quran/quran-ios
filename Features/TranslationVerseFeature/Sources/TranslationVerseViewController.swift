@@ -81,6 +81,17 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
 
     private var firstTime = true
 
+    /// The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
+    private let maximumTitleSizeCategory = UIContentSizeCategory.extraExtraExtraLarge
+
+    /// Bold, at the first line's size.
+    private var secondLineFont: UIFont {
+        let maximumTraits = UITraitCollection(preferredContentSizeCategory: maximumTitleSizeCategory)
+        let current = UIFont.preferredFont(forTextStyle: .subheadline)
+        let maximum = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: maximumTraits)
+        return .boldSystemFont(ofSize: min(current.pointSize, maximum.pointSize))
+    }
+
     private func configureNavigationBar() {
         let overflow = NavigationBarButton.overflow { [weak self] in
             self?.settingsTapped()
@@ -159,13 +170,13 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
     ) {
         let titleView = navigationItem.titleView as? TwoLineNavigationTitleView ?? TwoLineNavigationTitleView(
             firstLineFont: .systemFont(ofSize: 15, weight: .light),
-            secondLineFont: .boldSystemFont(ofSize: 15)
+            secondLineFont: secondLineFont
         )
-        // The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
         titleView.firstLineAttributedText = firstLine.attributedString(
             ofSize: .subheadline,
-            maximumContentSizeCategory: .extraExtraExtraLarge
+            maximumContentSizeCategory: maximumTitleSizeCategory
         )
+        titleView.secondLineFont = secondLineFont
         titleView.secondLine = secondLine
         titleView.isAccessibilityElement = true
         titleView.accessibilityLabel = accessibilityLabel

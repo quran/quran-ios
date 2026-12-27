@@ -38,6 +38,10 @@ public class TwoLineNavigationTitleView: UIView {
         didSet { updateAttributedText() }
     }
 
+    public var secondLineFont: UIFont {
+        didSet { updateAttributedText() }
+    }
+
     override public var intrinsicContentSize: CGSize {
         label.attributedText?.size() ?? .zero
     }
@@ -52,7 +56,6 @@ public class TwoLineNavigationTitleView: UIView {
     private let label = UILabel()
 
     private let firstLineFont: UIFont
-    private let secondLineFont: UIFont
 
     private var isCompressed = false {
         didSet { updateAttributedText() }

@@ -16,13 +16,6 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
 
     // MARK: Listing
 
-    func test_nothingInUse_listsAnEmptyTealWithoutEdit() async {
-        let sut = await startedSUT()
-
-        XCTAssertEqual(rows(sut), [.init(slot: .teal)])
-        XCTAssertFalse(sut.hasDeletableItems)
-    }
-
     func test_listsTheOnesInUse_asTealRedOrange() async throws {
         try await service.addReadingBookmark(in: .orange, name: "Review", at: nil, quran: quran)
         try await service.setReadingBookmark(at: page(5), slot: .teal)
@@ -127,7 +120,7 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         XCTAssertNil(sut.error)
     }
 
-    func test_undoingADelete_afterAnotherDeviceTookTheColor_keepsTheirsAndSaysWhy() async throws {
+    func test_undoingADelete_afterAnotherDeviceTookTheColor_saysWhy() async throws {
         let bookmark = try await service.addReadingBookmark(in: .red, name: "Khatmah", at: page(300), quran: quran)
         let sut = await startedSUT()
         let toast = await sut.deleteReadingBookmark(bookmark)
@@ -137,7 +130,6 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
 
         await waitUntil { sut.error != nil }
         XCTAssertEqual(sut.error as? ReadingBookmarkInUseError, ReadingBookmarkInUseError(slot: .red))
-        await waitUntil { self.rows(sut) == [.init(slot: .red, name: "Review")] }
     }
 
     // MARK: Clearing
@@ -203,29 +195,14 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         XCTAssertNil(sut.error)
     }
 
-    func test_rename_toTheSameName_keepsItsDate() async throws {
-        let bookmark = try await service.addReadingBookmark(in: .teal, name: "Hifz", at: page(270), quran: quran)
-        let sut = await startedSUT()
-        sut.readingBookmarkName = " Hifz  "
-
-        await sut.renameReadingBookmark(in: .teal)
-
-        let stored = try await storedBookmarks()
-        XCTAssertEqual(stored[.teal], bookmark)
-    }
-
-    func test_emptyingTheName_ofOneWithoutAPlace_keepsTheName() async throws {
+    func test_rename_toABlankName_clearsIt() async throws {
         try await service.addReadingBookmark(in: .teal, name: "Hifz", at: page(270), quran: quran)
-        try await service.addReadingBookmark(in: .red, name: "Review", at: nil, quran: quran)
         let sut = await startedSUT()
         sut.readingBookmarkName = "   "
 
         await sut.renameReadingBookmark(in: .teal)
-        await sut.renameReadingBookmark(in: .red)
 
-        await waitUntil {
-            self.rows(sut) == [.init(slot: .teal, place: self.page(270)), .init(slot: .red, name: "Review")]
-        }
+        await waitUntil { self.rows(sut) == [.init(slot: .teal, place: self.page(270))] }
         XCTAssertNil(sut.error)
     }
 

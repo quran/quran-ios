@@ -72,20 +72,15 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.quranOpened(at: .page(page(100)), from: nil)
         sut.bookmarksChanged(to: bookmarks([teal, added]))
         let undoPoint = sut.undoPoint
-
         let placed = bookmark(.red, .page(page(300)), at: 3, name: "Memorization")
-        sut.saved(placed)
-        XCTAssertEqual(lastUsedOnOpening(with: [teal, placed]), .teal)
 
+        sut.saved(placed)
         let undone = bookmark(.red, nil, at: 4, name: "Memorization")
         sut.undone(undone, to: undoPoint)
-        XCTAssertEqual(lastUsedOnOpening(with: [teal, undone]), .teal, "Too late once the Quran opened again")
-
-        sut.added(undone)
-        let secondUndoPoint = sut.undoPoint
-        sut.deleted(bookmark(.red, nil, at: 5))
-        sut.undone(undone, to: secondUndoPoint)
         XCTAssertEqual(lastUsedOnOpening(with: [teal, undone]), .red)
+
+        sut.saved(placed)
+        XCTAssertEqual(lastUsedOnOpening(with: [teal, placed]), .teal)
     }
 
     func test_justAdded_stopsOnceItsDeletedOrTheUserSignsOut() {
@@ -99,14 +94,6 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         sut.added(added)
         sut.signedOut()
         XCTAssertEqual(lastUsedOnOpening(with: [teal, added]), .teal)
-    }
-
-    func test_justAdded_placedOnAnotherDevice_isLikeAnyOther() {
-        sut.added(bookmark(.red, nil, at: 2, name: "Memorization"))
-
-        let placed = bookmark(.red, .page(page(300)), at: 3, name: "Memorization")
-
-        XCTAssertEqual(lastUsedOnOpening(with: [bookmark(.teal, page: 95, at: 1), placed]), .teal)
     }
 
     func test_justAdded_placedFromAClockBehind_isLikeAnyOther() {

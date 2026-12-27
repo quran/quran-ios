@@ -48,6 +48,8 @@ struct AyahNotesView: View {
 
 @MainActor
 private struct AyahNotesContent: View {
+    // MARK: Internal
+
     @Binding var editMode: EditMode
 
     let notes: [Note]
@@ -56,23 +58,43 @@ private struct AyahNotesContent: View {
     let deleteAction: ItemDeletionAction<Note>
 
     var body: some View {
-        VStack {
-            NoorList {
-                NoorSection(notes, onDelete: deleteAction) { note in
-                    NoteItemView(note: note, editAction: editAction)
-                }
-            }
+        content
+            .environment(\.editMode, $editMode)
+    }
 
-            ProminentRoundedButton(label: l("notes.new"), image: .plus) {
-                addAction()
+    // MARK: Private
+
+    @ViewBuilder
+    private var content: some View {
+        if #available(iOS 26.0, *) {
+            // The list's background reaches under the button: clear over the sheet's glass, gray at full height.
+            list
+                .safeAreaBar(edge: .bottom) { newNoteButton }
+        } else {
+            VStack {
+                list
+                newNoteButton
+                    .background(Color.systemGroupedBackground)
             }
-            .padding()
             .background(Color.systemGroupedBackground)
-            // The toast after saving a new note stays above the button.
-            .keepsToastsAbove()
         }
-        .background(Color.systemGroupedBackground)
-        .environment(\.editMode, $editMode)
+    }
+
+    private var list: some View {
+        NoorList {
+            NoorSection(notes, onDelete: deleteAction) { note in
+                NoteItemView(note: note, editAction: editAction)
+            }
+        }
+    }
+
+    private var newNoteButton: some View {
+        ProminentRoundedButton(label: l("notes.new"), image: .plus) {
+            addAction()
+        }
+        .padding()
+        // The toast after saving a new note stays above the button.
+        .keepsToastsAbove()
     }
 }
 

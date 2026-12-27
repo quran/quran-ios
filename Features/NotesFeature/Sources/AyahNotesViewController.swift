@@ -11,7 +11,7 @@ import UIKit
 import UIx
 
 @MainActor
-final class AyahNotesViewController: UIHostingController<AyahNotesView>, NoteEditorListener {
+final class AyahNotesViewController: SheetHostingController<AyahNotesView>, NoteEditorListener {
     // MARK: Lifecycle
 
     init(

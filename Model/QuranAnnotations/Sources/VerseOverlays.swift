@@ -25,7 +25,7 @@ public struct VerseOverlays: Equatable {
     public var dimsOtherAyahs = false
     public var collectionVerses: Set<AyahNumber> = []
     public var readingBookmarks: [PlacedReadingBookmark] = []
-    /// The placed reading bookmark when no other has a name or a place.
+    /// The placed reading bookmark when no other is in use or was just cleared.
     public var onlyReadingBookmark: ReadingBookmarkSlot?
 
     public var pointedWord: Word?

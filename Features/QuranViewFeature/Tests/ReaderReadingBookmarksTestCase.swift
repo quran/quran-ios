@@ -18,16 +18,17 @@ class ReaderReadingBookmarksTestCase: XCTestCase {
         try await super.setUp()
         try await database.reset()
         service = MobileSyncReadingBookmarkService(quranDataService: database.quranDataService)
+        likely = container.likelyReadingBookmark
         observer = QuranAnnotationsObserver(
             noteService: MobileSyncNoteService(quranDataService: database.quranDataService),
             highlightService: MobileSyncAyahHighlightService(quranDataService: database.quranDataService),
             collectionService: AyahBookmarkCollectionService(quranDataService: database.quranDataService),
             readingBookmarkService: service,
+            likelyReadingBookmark: likely,
             quran: .hafsMadani1405,
-            overlayService: VerseOverlayService()
+            overlayService: overlayService
         )
         time = SystemTimeFake()
-        likely = container.likelyReadingBookmark
         sut = makeSUT(openedAt: page(20))
     }
 
@@ -42,6 +43,7 @@ class ReaderReadingBookmarksTestCase: XCTestCase {
 
     let database = MobileSyncTestDatabase.shared
     let container = AppDependenciesFake()
+    let overlayService = VerseOverlayService()
     var service: MobileSyncReadingBookmarkService!
     var observer: QuranAnnotationsObserver!
     var likely: LikelyReadingBookmark!

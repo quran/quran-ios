@@ -75,7 +75,12 @@ final class ReaderReadingBookmarks {
         guard let bookmarks = loadedBookmarks else {
             return ReaderReadingBookmarkButton(loading: likely.lastUsed ?? .teal)
         }
-        return ReaderReadingBookmarkButton(actions.suggested(in: bookmarks, at: target), in: bookmarks, target: target)
+        return ReaderReadingBookmarkButton(
+            actions.suggested(in: bookmarks, at: target),
+            in: bookmarks,
+            lastUsed: likely.lastUsed,
+            target: target
+        )
     }
 
     var isChanging: Bool { isMutating }

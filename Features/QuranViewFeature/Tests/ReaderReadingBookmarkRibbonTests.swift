@@ -134,6 +134,52 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         XCTAssertEqual(button.tap, .choices)
     }
 
+    func test_afterClearingAnUnnamedBookmark_theOneLeftOnThePageWaitsForTheReaderToClose() async throws {
+        try await place(.teal, at: page(20))
+        try await place(.red, at: page(20))
+        await observe { $0.count == 2 }
+        _ = try await sut.toggle(stored(.teal), at: pages([20]), undoFailed: { XCTFail("Undo failed: \($0)") })
+        await observe { $0.map(\.slot) == [.red] }
+
+        XCTAssertEqual(try drawnButton(at: [20]).slot, .red)
+        XCTAssertEqual(try drawnButton(at: [20]).tap, .choices)
+        XCTAssertNil(clearedByPageRibbonTap)
+
+        // Only the last used one changes, as the next reader opens.
+        sut = makeSUT(openedAt: page(20))
+        likely.bookmarksChanged(to: try XCTUnwrap(observer.readingBookmarks))
+
+        guard case .change = try drawnButton(at: [20]).tap else {
+            return XCTFail("The only one left changes at once")
+        }
+        XCTAssertEqual(clearedByPageRibbonTap, .red)
+    }
+
+    func test_undoingAnAdd_leavesOneInUse_soTheNextTapChangesIt() async throws {
+        try await place(.red, at: page(20))
+        await observe { $0.count == 1 }
+        let actions = ReadingBookmarkActions(service: service, likely: likely)
+        let added = try await actions.add(
+            named: "Khatmah",
+            in: .teal,
+            at: .page(page(20)),
+            quran: .hafsMadani1405,
+            undoFailed: { XCTFail("Undo failed: \($0)") }
+        )
+        await observe { $0.count == 2 }
+        XCTAssertNil(clearedByPageRibbonTap)
+
+        try XCTUnwrap(added.toast?.action).handler()
+        try await waitForStoredBookmark(in: .teal) { $0?.place == nil }
+        await observe { $0.map(\.slot) == [.red] }
+
+        XCTAssertEqual(likely.lastUsed, .red)
+        XCTAssertEqual(clearedByPageRibbonTap, .red)
+        guard case .change = try drawnButton(at: [20]).tap else {
+            return XCTFail("The only one left changes at once")
+        }
+    }
+
     func test_aNamedBookmarkWithNoPlace_countsAsASecondOne() async throws {
         _ = try await service.addReadingBookmark(in: .red, name: "Khatmah", at: nil, quran: .hafsMadani1405)
         try await place(.teal, at: page(10))
@@ -161,6 +207,10 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
     }
 
     // MARK: Private
+
+    private var clearedByPageRibbonTap: ReadingBookmarkSlot? {
+        overlayService.overlays.readingBookmarkClearedByTap(on: page(20))?.slot
+    }
 
     private func drawnButton(at numbers: [Int]) throws -> ReaderReadingBookmarkButton {
         try XCTUnwrap(sut.button(for: numbers.map(page)))

@@ -302,6 +302,7 @@ final class QuranAnnotationsObserverTests: XCTestCase {
             highlightService: highlightService,
             collectionService: collectionService,
             readingBookmarkService: readingBookmarkService,
+            likelyReadingBookmark: LikelyReadingBookmark(),
             quran: quran,
             overlayService: overlayService
         )

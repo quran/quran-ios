@@ -68,7 +68,7 @@ final class ReaderReadingBookmarkBarItemTests: XCTestCase {
 
     private func button(teal place: Page?, others: [ReadingBookmark] = []) -> ReaderReadingBookmarkButton {
         let bookmarks = ReadingBookmarks([bookmark(.teal, at: place)] + others, quran: .hafsMadani1405)
-        return ReaderReadingBookmarkButton(bookmarks[.teal], in: bookmarks, target: .pages(page(20), [page(20)]))
+        return ReaderReadingBookmarkButton(bookmarks[.teal], in: bookmarks, lastUsed: nil, target: .pages(page(20), [page(20)]))
     }
 
     private func bookmark(_ slot: ReadingBookmarkSlot, at page: Page?) -> ReadingBookmark {

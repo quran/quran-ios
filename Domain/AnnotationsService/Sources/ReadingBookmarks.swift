@@ -38,9 +38,10 @@ public struct ReadingBookmarks: Equatable, Sendable {
         all.compactMap(PlacedReadingBookmark.init)
     }
 
-    /// Whether no bookmark but `slot`'s has a name or a place.
-    public func isOnlyOneInUse(_ slot: ReadingBookmarkSlot) -> Bool {
-        let unused = slotsToAdd
+    /// Whether no bookmark but `slot`'s has a name or a place, or was just cleared. The reader keeps the one it just
+    /// cleared as `lastUsed`, and it counts as in use until the reader closes, so the next tap can't change another.
+    public func isOnlyOneInUse(_ slot: ReadingBookmarkSlot, lastUsed: ReadingBookmarkSlot?) -> Bool {
+        let unused = slotsToAdd.filter { $0 != lastUsed }
         return all.allSatisfy { $0.slot == slot || unused.contains($0.slot) }
     }
 

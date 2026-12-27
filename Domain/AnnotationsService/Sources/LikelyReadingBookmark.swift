@@ -60,7 +60,7 @@ public final class LikelyReadingBookmark: ObservableObject {
         updateLastUsed(slot)
     }
 
-    /// A cleared bookmark stays the last used, so tapping again puts it back rather than moving another one.
+    /// A cleared bookmark stays the last used, so the next tap can't change another one.
     public func saved(_ bookmark: ReadingBookmark) {
         record(bookmark)
         updateLastUsed(bookmark.slot)

@@ -13,20 +13,25 @@ struct ReaderReadingBookmarkButton: Equatable {
     enum Tap: Equatable {
         /// Sets, moves or clears the bookmark at once.
         case change(ReadingBookmark, ReadingBookmarkTarget)
-        /// Opens the popover, since more than one bookmark is in use.
+        /// Opens the popover, since more than one bookmark is in use, counting one just cleared.
         case choices
     }
 
     // MARK: Lifecycle
 
     /// - Parameter bookmark: The likely reading, one of `bookmarks`.
-    init(_ bookmark: ReadingBookmark, in bookmarks: ReadingBookmarks, target: ReadingBookmarkTarget) {
+    init(
+        _ bookmark: ReadingBookmark,
+        in bookmarks: ReadingBookmarks,
+        lastUsed: ReadingBookmarkSlot?,
+        target: ReadingBookmarkTarget
+    ) {
         let action = ReadingBookmarkTargetAction(bookmark.place, target: target)
         slot = bookmark.slot
         isHere = action == .clear
         self.action = action
         accessibilityValue = AyahMenuUI.ReadingBookmarkRow(bookmark, target: target).nameAndLocationAccessibilityText
-        if bookmarks.isOnlyOneInUse(bookmark.slot) {
+        if bookmarks.isOnlyOneInUse(bookmark.slot, lastUsed: lastUsed) {
             tap = .change(bookmark, target)
             accessibilityHint = action.accessibilityHint
             menuTitle = action.title(for: bookmark)

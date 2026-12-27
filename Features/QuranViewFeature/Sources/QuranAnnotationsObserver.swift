@@ -14,6 +14,7 @@ final class QuranAnnotationsObserver {
         highlightService: MobileSyncAyahHighlightService,
         collectionService: AyahBookmarkCollectionService,
         readingBookmarkService: MobileSyncReadingBookmarkService,
+        likelyReadingBookmark: LikelyReadingBookmark,
         quran: Quran,
         overlayService: VerseOverlayService
     ) {
@@ -21,8 +22,13 @@ final class QuranAnnotationsObserver {
         self.highlightService = highlightService
         self.collectionService = collectionService
         self.readingBookmarkService = readingBookmarkService
+        self.likelyReadingBookmark = likelyReadingBookmark
         self.quran = quran
         self.overlayService = overlayService
+        likelyReadingBookmark.$lastUsed
+            .dropFirst()
+            .sink { [weak self] in self?.updateOnlyReadingBookmark(lastUsed: $0) }
+            .store(in: &cancellables)
     }
 
     deinit {
@@ -99,6 +105,8 @@ final class QuranAnnotationsObserver {
     private let highlightService: MobileSyncAyahHighlightService
     private let collectionService: AyahBookmarkCollectionService
     private let readingBookmarkService: MobileSyncReadingBookmarkService
+    private let likelyReadingBookmark: LikelyReadingBookmark
+    private var cancellables: Set<AnyCancellable> = []
     private var notesTask: Task<Void, Never>?
     private var highlightsTask: Task<Void, Never>?
     private var collectionsTask: Task<Void, Never>?
@@ -152,7 +160,18 @@ final class QuranAnnotationsObserver {
         readingBookmarks = bookmarks
         var overlays = overlayService.overlays
         overlays.readingBookmarks = bookmarks.placed
-        overlays.onlyReadingBookmark = bookmarks.placed.map(\.slot).first(where: bookmarks.isOnlyOneInUse)
+        overlays.onlyReadingBookmark = onlyReadingBookmark(in: bookmarks, lastUsed: likelyReadingBookmark.lastUsed)
         overlayService.overlays = overlays
+    }
+
+    private func updateOnlyReadingBookmark(lastUsed: ReadingBookmarkSlot?) {
+        let only = readingBookmarks.flatMap { onlyReadingBookmark(in: $0, lastUsed: lastUsed) }
+        if only != overlayService.overlays.onlyReadingBookmark {
+            overlayService.overlays.onlyReadingBookmark = only
+        }
+    }
+
+    private func onlyReadingBookmark(in bookmarks: ReadingBookmarks, lastUsed: ReadingBookmarkSlot?) -> ReadingBookmarkSlot? {
+        bookmarks.placed.map(\.slot).first { bookmarks.isOnlyOneInUse($0, lastUsed: lastUsed) }
     }
 }

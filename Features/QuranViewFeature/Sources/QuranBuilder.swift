@@ -46,6 +46,7 @@ public struct QuranBuilder {
             highlightService: container.ayahHighlightService(),
             collectionService: container.ayahBookmarkCollectionService(),
             readingBookmarkService: readingBookmarkService,
+            likelyReadingBookmark: container.likelyReadingBookmark,
             quran: quran,
             overlayService: overlayService
         )

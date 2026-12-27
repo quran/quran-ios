@@ -17,6 +17,7 @@ final class ReadingBookmarkSelectionTests: XCTestCase {
             highlightService: MobileSyncAyahHighlightService(quranDataService: database.quranDataService),
             collectionService: AyahBookmarkCollectionService(quranDataService: database.quranDataService),
             readingBookmarkService: service,
+            likelyReadingBookmark: LikelyReadingBookmark(),
             quran: .hafsMadani1405,
             overlayService: VerseOverlayService()
         )

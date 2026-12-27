@@ -41,7 +41,8 @@ extension BookmarkCollectionsViewModel {
             bookmarks: readingBookmarks,
             place: nil,
             added: { [analytics] _, _ in analytics.bookmarksReadingBookmarkAdded() },
-            limitReached: { [weak self] in self?.presentReadingBookmarkLimit() }
+            limitReached: { [weak self] in self?.presentReadingBookmarkLimit() },
+            undoFailed: { [weak self] in self?.error = $0 }
         )
         navigationController?.present(sheet, animated: true)
     }

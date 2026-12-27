@@ -18,8 +18,7 @@ final class AddReadingBookmarkViewModel: ObservableObject {
         bookmarks: ReadingBookmarks,
         place: ReadingBookmarkPlace?,
         added: @escaping @MainActor (ReadingBookmark, Toast?) -> Void,
-        limitReached: @escaping @MainActor () -> Void,
-        undoFailed: @escaping @MainActor (Error) -> Void
+        limitReached: @escaping @MainActor () -> Void
     ) {
         self.service = service
         self.actions = actions
@@ -28,7 +27,6 @@ final class AddReadingBookmarkViewModel: ObservableObject {
         self.place = place
         self.added = added
         self.limitReached = limitReached
-        self.undoFailed = undoFailed
         slot = bookmarks.slotsToAdd.first ?? .teal
     }
 
@@ -89,13 +87,7 @@ final class AddReadingBookmarkViewModel: ObservableObject {
 
         isAdding = true
         do {
-            let (bookmark, toast) = try await actions.add(
-                named: name,
-                in: slot,
-                at: place,
-                quran: bookmarks.quran,
-                undoFailed: undoFailed
-            )
+            let (bookmark, toast) = try await actions.add(named: name, in: slot, at: place, quran: bookmarks.quran)
             // Stays adding while the sheet closes, so a second tap can't add another.
             added(bookmark, toast)
         } catch is ReadingBookmarkInUseError {
@@ -119,7 +111,6 @@ final class AddReadingBookmarkViewModel: ObservableObject {
     private let actions: ReadingBookmarkActions
     private let added: @MainActor (ReadingBookmark, Toast?) -> Void
     private let limitReached: @MainActor () -> Void
-    private let undoFailed: @MainActor (Error) -> Void
 
     @Published private var bookmarks: ReadingBookmarks
     /// Not shown while adding, or the new bookmark would switch the color as the sheet closes.

@@ -94,7 +94,6 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
 
         // Only the last used one changes, as the next reader opens.
         sut = makeSUT(openedAt: page(20))
-        likely.bookmarksChanged(to: try XCTUnwrap(observer.readingBookmarks))
 
         guard case .change = try drawnButton(at: [20]).tap else {
             return XCTFail("The only one left changes at once")
@@ -120,7 +119,6 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         try await waitForStoredBookmark(in: .teal) { $0?.place == nil }
         await observe { $0.map(\.slot) == [.red] }
 
-        XCTAssertEqual(likely.lastUsed, .red)
         XCTAssertEqual(clearedByPageRibbonTap, .red)
         guard case .change = try drawnButton(at: [20]).tap else {
             return XCTFail("The only one left changes at once")

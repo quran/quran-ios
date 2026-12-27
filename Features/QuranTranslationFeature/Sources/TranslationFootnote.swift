@@ -9,6 +9,7 @@ import Localization
 import NoorUI
 import QuranText
 import SwiftUI
+import UIx
 
 struct TranslationFootnote: View, Identifiable {
     struct Id: Hashable {
@@ -39,6 +40,7 @@ struct TranslationFootnote: View, Identifiable {
                 Text(text)
                     .font(translation.textFont)
                     .readerDynamicTypeSize(translationFontSize)
+                    .textAlignment(follows: translation.characterDirection)
                     .padding()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -52,6 +54,7 @@ struct TranslationFootnote: View, Identifiable {
                 }
             }
         }
+        .navigationViewStyle(.stack)
         .sheetPresentationDetents([.medium, .large])
     }
 }

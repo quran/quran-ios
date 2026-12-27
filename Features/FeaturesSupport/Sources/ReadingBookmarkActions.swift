@@ -52,13 +52,13 @@ public struct ReadingBookmarkActions {
 
         if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
-            likely.saved(cleared)
+            likely.use(slot)
             let toast = ReadingBookmarkUndoToast.cleared(previous, name: naming.toastName(of: previous), undo: undo)
             return ReadingBookmarkChange(bookmark: cleared, toast: toast, action: .clear)
         }
 
         let placed = try await service.setReadingBookmark(at: target.place, slot: slot)
-        likely.saved(ReadingBookmark(placed))
+        likely.use(slot)
         let name = naming.toastName(of: placed)
         let toast: Toast
         let action: ReadingBookmarkTargetAction
@@ -93,12 +93,12 @@ public struct ReadingBookmarkActions {
         guard let placed = PlacedReadingBookmark(added) else {
             return (added, nil)
         }
-        likely.saved(added)
+        likely.use(slot)
         let toast = savedToast(placed, name: placed.name) { [service, likely] in
             Task {
                 do {
-                    let deleted = try await service.deleteReadingBookmark(in: slot, quran: quran)
-                    likely.undone(deleted, to: undoPoint)
+                    try await service.deleteReadingBookmark(in: slot, quran: quran)
+                    likely.undone(to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo adding a reading bookmark")
                     undoFailed(error)
@@ -120,8 +120,8 @@ public struct ReadingBookmarkActions {
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {
                 do {
-                    let restored = try await service.restoreDeletedReadingBookmark(bookmark, quran: quran)
-                    likely.undone(restored, to: undoPoint)
+                    try await service.restoreDeletedReadingBookmark(bookmark, quran: quran)
+                    likely.undone(to: undoPoint)
                 } catch {
                     undoFailed(error)
                 }
@@ -151,12 +151,12 @@ public struct ReadingBookmarkActions {
         { [service, likely] in
             Task {
                 do {
-                    let restored = if let previous {
-                        try await ReadingBookmark(service.setReadingBookmark(at: previous.place, slot: slot))
+                    if let previous {
+                        try await service.setReadingBookmark(at: previous.place, slot: slot)
                     } else {
                         try await service.clearReadingBookmark(in: slot)
                     }
-                    likely.undone(restored, to: undoPoint)
+                    likely.undone(to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo reading bookmark change")
                     failed(error)

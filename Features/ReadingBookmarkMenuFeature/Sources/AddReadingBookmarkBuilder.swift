@@ -26,8 +26,7 @@ public struct AddReadingBookmarkBuilder {
         bookmarks: ReadingBookmarks,
         place: ReadingBookmarkPlace?,
         added: @escaping @MainActor (ReadingBookmark, Toast?) -> Void,
-        limitReached: @escaping @MainActor () -> Void,
-        undoFailed: @escaping @MainActor (Error) -> Void
+        limitReached: @escaping @MainActor () -> Void
     ) -> UIViewController {
         let service = container.readingBookmarkService()
         weak var sheet: UIViewController?
@@ -44,8 +43,7 @@ public struct AddReadingBookmarkBuilder {
             bookmarks: bookmarks,
             place: place,
             added: { bookmark, toast in closeThen { added(bookmark, toast) } },
-            limitReached: { closeThen(limitReached) },
-            undoFailed: undoFailed
+            limitReached: { closeThen(limitReached) }
         )
         let viewController = AddReadingBookmarkViewController(viewModel: viewModel)
         let navigationController = BaseNavigationController(rootViewController: viewController)

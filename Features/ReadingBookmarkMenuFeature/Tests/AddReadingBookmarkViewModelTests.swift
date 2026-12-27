@@ -47,19 +47,15 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
         XCTAssertFalse(sut.canAdd, "A second tap while the sheet closes adds nothing")
     }
 
-    func test_undo_deletesItAndPutsBackTheLastUsed() async throws {
-        try await service.setReadingBookmark(at: place, slot: .orange)
-        likely.use(.orange)
+    func test_add_saysItWasSaved_withoutUndo() async throws {
         let sut = try await makeSUT()
         sut.name = "Khatmah"
+
         await sut.add()
+        let toast = try XCTUnwrap(added.first?.toast)
 
-        try XCTUnwrap(added.first?.toast?.action).handler()
-
-        try await waitUntil { try await self.storedBookmark(in: .teal).name == nil }
-        let stored = try await storedBookmark(in: .teal)
-        XCTAssertNil(stored.place)
-        await assertEventually { self.likely.lastUsed == .orange }
+        XCTAssertTrue(toast.message.accessibilityText.contains("Khatmah"))
+        XCTAssertNil(toast.action)
     }
 
     func test_add_withoutAPlace_onlyCreatesIt() async throws {
@@ -180,8 +176,7 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
             bookmarks: storedBookmarks(),
             place: place,
             added: { [weak self] in self?.added.append(($0, $1)) },
-            limitReached: { [weak self] in self?.limitReachedCount += 1 },
-            undoFailed: { XCTFail("Undo failed: \($0)") }
+            limitReached: { [weak self] in self?.limitReachedCount += 1 }
         )
     }
 

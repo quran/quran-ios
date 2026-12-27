@@ -98,8 +98,7 @@ extension QuranInteractor {
                     self?.presenter?.showToast(toast)
                 }
             },
-            limitReached: { [weak self] in self?.presentReadingBookmarkLimit(at: target) },
-            undoFailed: readingBookmarkUndoFailed
+            limitReached: { [weak self] in self?.presentReadingBookmarkLimit(at: target) }
         )
         guard let sheet else {
             presentReadingBookmarkLimit(at: target)

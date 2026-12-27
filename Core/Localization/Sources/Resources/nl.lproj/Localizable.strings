@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Je bladwijzers op alle apparaten synchroniseren";
 "setting.quran_account.custom_collections" = "Je aangepaste verzamelingen synchroniseren";
 "setting.quran_account.attach_notes" = "Je ayah-notities synchroniseren";
+"menu.mode" = "Leesweergave";
 "menu.arabic" = "Arabisch";
 "menu.translation" = "Vertaling/Tafseer";
 "menu.select_translation" = "Selecteer vertalingen/tafseer";

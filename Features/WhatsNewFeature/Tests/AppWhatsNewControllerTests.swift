@@ -8,6 +8,7 @@
 import Analytics
 import AnalyticsFake
 import AppMigrator
+import Localization
 import NoorUI
 import UIKit
 import XCTest
@@ -179,6 +180,23 @@ final class AppWhatsNewControllerTests: XCTestCase {
         ])
         XCTAssertIdentical(presenter.presentedController, reveal)
         XCTAssertEqual(store.lastSeenVersion, "2.6.2")
+    }
+
+    // MARK: Feature list
+
+    func test_featureList_keepsTheSystemTitleOnScreen() {
+        let view = AppWhatsNewView(items: whatsNew.versions.flatMap(\.items), onContinue: {})
+        let features = AppWhatsNewViewController(rootView: view)
+        let navigationController = UINavigationController(rootViewController: features)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = navigationController
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        // SwiftUI updates the navigation item once the view is on screen.
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+
+        XCTAssertEqual(features.navigationItem.title, l("new.title"))
+        XCTAssertNil(features.navigationItem.titleView)
     }
 
     // MARK: Private

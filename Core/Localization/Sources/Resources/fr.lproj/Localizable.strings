@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Synchroniser vos signets sur tous vos appareils";
 "setting.quran_account.custom_collections" = "Synchroniser vos collections personnalisées";
 "setting.quran_account.attach_notes" = "Synchroniser vos notes d’ayahs";
+"menu.mode" = "Vue de lecture";
 "menu.arabic" = "Arabe";
 "menu.translation" = "Traduction/Tafsir";
 "menu.select_translation" = "Sélectionner des traductions/tafsir";

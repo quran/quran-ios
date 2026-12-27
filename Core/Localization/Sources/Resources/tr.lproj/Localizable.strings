@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Yer imlerinizi tüm cihazlarda eşitleyin";
 "setting.quran_account.custom_collections" = "Özel koleksiyonlarınızı eşitlenmiş tutun";
 "setting.quran_account.attach_notes" = "Ayet notlarınızı eşitlenmiş tutun";
+"menu.mode" = "Okuma görünümü";
 "menu.arabic" = "Arapça";
 "menu.translation" = "Meal";
 "menu.select_translation" = "Meal/Tefsir seç";

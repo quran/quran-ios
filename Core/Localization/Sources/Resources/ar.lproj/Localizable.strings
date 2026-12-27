@@ -103,6 +103,7 @@
 "setting.quran_account.sync_devices" = "مزامنة المرجعيات عبر جميع الأجهزة";
 "setting.quran_account.custom_collections" = "إبقاء مجموعاتك المخصصة متزامنة";
 "setting.quran_account.attach_notes" = "إبقاء ملاحظات الآيات متزامنة";
+"menu.mode" = "وضع القراءة";
 "menu.arabic" = "عربي";
 "menu.translation" = "التفاسير والتراجم";
 "menu.select_translation" = "اختر التفاسير والتراجم";

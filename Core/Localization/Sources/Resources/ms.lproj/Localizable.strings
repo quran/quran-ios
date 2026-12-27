@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Segerakkan penanda halaman pada semua peranti";
 "setting.quran_account.custom_collections" = "Pastikan koleksi tersuai anda disegerakkan";
 "setting.quran_account.attach_notes" = "Pastikan nota ayat anda disegerakkan";
+"menu.mode" = "Paparan bacaan";
 "menu.arabic" = "Arab";
 "menu.translation" = "Terjemahan";
 "menu.select_translation" = "Pilih terjemahan/tafsir";

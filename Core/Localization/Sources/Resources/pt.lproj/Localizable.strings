@@ -97,6 +97,7 @@
 "setting.quran_account.sync_devices" = "Sincronize seus marcadores em todos os dispositivos";
 "setting.quran_account.custom_collections" = "Mantenha suas coleções personalizadas sincronizadas";
 "setting.quran_account.attach_notes" = "Mantenha suas notas de ayahs sincronizadas";
+"menu.mode" = "Visualização de leitura";
 "menu.arabic" = "Árabe";
 "menu.translation" = "Tradução/Tafsir";
 "menu.select_translation" = "Selecionar traduções/tafsir";

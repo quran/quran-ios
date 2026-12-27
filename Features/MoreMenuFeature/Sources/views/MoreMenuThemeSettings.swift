@@ -95,7 +95,12 @@ private struct SectionHeader: View {
 private struct AppearanceModeSelectorButton: View {
     @Binding var selectedAppearance: AppearanceMode
     var body: some View {
-        DropdownButton(items: AppearanceMode.allCases, selectedItem: $selectedAppearance) { appearance in
+        DropdownButton(
+            title: l("theme.appearance"),
+            items: AppearanceMode.allCases,
+            selectedItem: $selectedAppearance,
+            value: selectedAppearance.localizedName
+        ) { appearance in
             Label(appearance.localizedName, systemImage: appearance.systemImage.rawValue)
         }
     }
@@ -113,7 +118,7 @@ private struct FontSizeView: View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading) {
                 Text(label)
-                FontSizeStepper(fontSize: $size)
+                FontSizeStepper(label: label, fontSize: $size)
             }
         } else {
             HStack(spacing: 30) {
@@ -124,7 +129,7 @@ private struct FontSizeView: View {
                     }
                     .frame(width: labelWidth, alignment: .leading)
 
-                FontSizeStepper(fontSize: $size)
+                FontSizeStepper(label: label, fontSize: $size)
             }
         }
     }

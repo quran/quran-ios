@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Cỡ chữ Bản dịch";
 "menu.arabicFontSize" = "Cỡ chữ Quran";
+"menu.fontSize.smaller" = "Nhỏ hơn";
+"menu.fontSize.larger" = "Lớn hơn";
+"menu.fontSize.position" = "%1$d trên %2$d";
 "menu.twoPages" = "2 trang cạnh nhau (xoay ngang)";
 "menu.verticalScrolling" = "Cuộn dọc";
 "menu.linePageDividers" = "Đường phân cách dòng";

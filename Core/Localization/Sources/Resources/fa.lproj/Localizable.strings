@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "اندازه ترجمه";
 "menu.arabicFontSize" = "اندازه قرآن";
+"menu.fontSize.smaller" = "کوچک‌تر";
+"menu.fontSize.larger" = "بزرگ‌تر";
+"menu.fontSize.position" = "%1$d از %2$d";
 "menu.twoPages" = "2 صفحه کنار هم (در حالت افقی)";
 "menu.verticalScrolling" = "اسکرول عمودی";
 "menu.linePageDividers" = "جداکننده‌های سطر";

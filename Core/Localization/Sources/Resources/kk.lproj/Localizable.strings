@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Аударма өлшемі";
 "menu.arabicFontSize" = "Құран өлшемі";
+"menu.fontSize.smaller" = "Кішірек";
+"menu.fontSize.larger" = "Үлкенірек";
+"menu.fontSize.position" = "%2$d ішінен %1$d";
 "menu.twoPages" = "2 бет жанасып (альбомдық бетте)";
 "menu.verticalScrolling" = "Тік жылжыту";
 "menu.linePageDividers" = "Жол бөлгіштері";

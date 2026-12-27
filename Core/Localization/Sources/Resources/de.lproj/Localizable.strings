@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Übersetzung Größe";
 "menu.arabicFontSize" = "Quran-Größe";
+"menu.fontSize.smaller" = "Kleiner";
+"menu.fontSize.larger" = "Größer";
+"menu.fontSize.position" = "%1$d von %2$d";
 "menu.twoPages" = "2 Seiten nebeneinander (im Querformat)";
 "menu.verticalScrolling" = "Vertikales Scrollen";
 "menu.linePageDividers" = "Zeilentrenner";

@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "翻译大小";
 "menu.arabicFontSize" = "古兰经大小";
+"menu.fontSize.smaller" = "更小";
+"menu.fontSize.larger" = "更大";
+"menu.fontSize.position" = "第%1$d级，共%2$d级";
 "menu.twoPages" = "2页并排（横向模式）";
 "menu.verticalScrolling" = "垂直滚动";
 "menu.linePageDividers" = "行分隔线";

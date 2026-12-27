@@ -105,6 +105,9 @@
 "menu.fontSizeLetter" = "A";
 "menu.translationFontSize" = "Çeviri Boyutu";
 "menu.arabicFontSize" = "Kuran Boyutu";
+"menu.fontSize.smaller" = "Daha küçük";
+"menu.fontSize.larger" = "Daha büyük";
+"menu.fontSize.position" = "%2$d üzerinden %1$d";
 "menu.twoPages" = "Yan yana 2 sayfa (yatayda)";
 "menu.verticalScrolling" = "Dikey kaydırma";
 "menu.linePageDividers" = "Satır ayırıcıları";

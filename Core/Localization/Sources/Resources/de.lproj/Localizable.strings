@@ -260,8 +260,11 @@
 "notes.sync.no-data.title" = "Noch keine Notizen";
 "notes.sync.no-data.text" = "Halte beim Lesen eine Ayah gedrückt und tippe dann auf „Notiz hinzufügen“, um deine erste Notiz zu schreiben.";
 "notes.new" = "Neue Notiz";
+"notes.ayah.no-data.text" = "Tippe auf „Neue Notiz“, um eine zu schreiben.";
 "notes.delete-note.alert.title" = "Notiz löschen";
 "notes.delete-note.alert.body" = "Diese Notiz wird gelöscht.";
+"notes.delete-note.alert.permanent" = "Diese Notiz kann nach dem Löschen nicht wiederhergestellt werden.";
+"notes.deleted" = "Notiz gelöscht";
 "notes.editor.edited" = "Bearbeitet %@";
 "notes.editor.delete" = "Notiz löschen";
 "notes.editor.discard.title" = "Änderungen verwerfen?";

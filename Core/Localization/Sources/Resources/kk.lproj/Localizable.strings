@@ -260,8 +260,11 @@
 "notes.sync.no-data.title" = "Әзірге ескертпелер жоқ";
 "notes.sync.no-data.text" = "Оқу кезінде аятты басып тұрыңыз, содан кейін алғашқы ескертпеңізді жазу үшін «Ескертпе қосу» түймесін түртіңіз.";
 "notes.new" = "Жаңа жазба";
+"notes.ayah.no-data.text" = "Жазба жазу үшін «Жаңа жазба» түймесін түртіңіз.";
 "notes.delete-note.alert.title" = "Жазбаны жою";
 "notes.delete-note.alert.body" = "Бұл жазба жойылады.";
+"notes.delete-note.alert.permanent" = "Жойылғаннан кейін бұл жазбаны қалпына келтіру мүмкін емес.";
+"notes.deleted" = "Жазба жойылды";
 "notes.editor.edited" = "%@ өңделді";
 "notes.editor.delete" = "Жазбаны жою";
 "notes.editor.discard.title" = "Өзгерістерді тастау керек пе?";

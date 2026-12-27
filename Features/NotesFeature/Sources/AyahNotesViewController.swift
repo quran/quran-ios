@@ -52,6 +52,7 @@ final class AyahNotesViewController: SheetHostingController<AyahNotesView>, Note
             return
         }
         shouldPresentNewNote = false
+        isFirstNoteEditorOpen = true
         addNote()
     }
 
@@ -64,7 +65,33 @@ final class AyahNotesViewController: SheetHostingController<AyahNotesView>, Note
     }
 
     func dismissNoteEditor() {
-        dismiss(animated: true)
+        guard isFirstNoteEditorOpen else {
+            dismiss(animated: true)
+            return
+        }
+        isFirstNoteEditorOpen = false
+        // The editor stays up while the database answers, and another tap could save the note again.
+        presentedViewController?.view.isUserInteractionEnabled = false
+        Task {
+            if await viewModel.hasStoredNotes() {
+                dismiss(animated: true)
+            } else {
+                // From the presenter, so the editor and this sheet close in one animation.
+                presentingViewController?.dismiss(animated: true)
+            }
+        }
+    }
+
+    func noteEditorDidDismissInteractively() {
+        guard isFirstNoteEditorOpen else {
+            return
+        }
+        isFirstNoteEditorOpen = false
+        Task {
+            if await !viewModel.hasStoredNotes() {
+                presentingViewController?.dismiss(animated: true)
+            }
+        }
     }
 
     // MARK: Private
@@ -72,6 +99,9 @@ final class AyahNotesViewController: SheetHostingController<AyahNotesView>, Note
     private let viewModel: AyahNotesViewModel
     private let noteEditorBuilder: NoteEditorBuilder
     private var shouldPresentNewNote: Bool
+    /// Whether the editor this sheet opened with is showing. Backing out of it closes the sheet too, unless there
+    /// are notes to list.
+    private var isFirstNoteEditorOpen = false
     private var editController: NavigationEditModeController?
 
     private var currentEditMode: EditMode? {
@@ -96,7 +126,9 @@ final class AyahNotesViewController: SheetHostingController<AyahNotesView>, Note
 
         let title: MultipartText = "\(ayahRange: start ... end)"
         let label = UILabel()
-        label.attributedText = title.attributedString(ofSize: .body)
+        // Stops growing past the largest non-accessibility size, like the system's navigation titles, so
+        // accessibility sizes don't truncate it to the sura name.
+        label.attributedText = title.attributedString(ofSize: .body, maximumContentSizeCategory: .extraExtraExtraLarge)
         label.accessibilityLabel = title.accessibilityText
         navigationItem.titleView = label
     }

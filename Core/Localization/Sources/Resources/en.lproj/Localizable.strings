@@ -273,8 +273,14 @@
 "notes.sync.no-data.title" = "No notes yet";
 "notes.sync.no-data.text" = "Tap and hold an ayah while reading, then tap Add Note to write your first note.";
 "notes.new" = "New Note";
+// Text of the empty message in the notes sheet of one or more ayahs, under "No notes yet". New Note is the button below it, "notes.new".
+"notes.ayah.no-data.text" = "Tap New Note to write one.";
 "notes.delete-note.alert.title" = "Delete Note";
 "notes.delete-note.alert.body" = "This note will be deleted.";
+// Body of the "Delete Note" alert for a note Undo can't bring back; other notes are deleted without asking.
+"notes.delete-note.alert.permanent" = "This note can't be restored after it's deleted.";
+// Toast after deleting a note, with an Undo button. The note's text shows under it.
+"notes.deleted" = "Note deleted";
 "notes.editor.edited" = "Edited %@";
 "notes.editor.delete" = "Delete note";
 "notes.editor.discard.title" = "Discard changes?";

@@ -1,4 +1,5 @@
 import AnalyticsFake
+import AppDependenciesFake
 import AuthenticationClientFake
 import FeaturesSupport
 import QuranKit
@@ -32,16 +33,26 @@ final class BookmarkAyahsViewControllerTests: BookmarkCollectionsTestCase {
         XCTAssertFalse(searchController.isActive)
     }
 
-    func test_done_dismissesFromTheSheetsPresenter() throws {
+    func test_close_dismissesFromTheSheetsPresenter() throws {
         let sut = BookmarkAyahsViewController(viewModel: makeViewModel())
         let presenter = PresenterSpy()
         showInWindow(presenter)
         presenter.present(UINavigationController(rootViewController: sut), animated: false)
 
-        let done = try XCTUnwrap(sut.navigationItem.rightBarButtonItems?.first?.primaryAction)
-        done.performWithSender(nil, target: nil)
+        let close = try XCTUnwrap(sut.navigationItem.leftBarButtonItem?.primaryAction)
+        close.performWithSender(nil, target: nil)
 
         XCTAssertEqual(presenter.dismissCount, 1)
+    }
+
+    func test_sheet_optsOutOfTheVerticalBar() throws {
+        guard #available(iOS 27.1, *) else {
+            throw XCTSkip("The vertical bar behavior needs iOS 27.1.")
+        }
+        let sheet = BookmarkAyahsBuilder(container: AppDependenciesFake()).build(verses: [], collections: [])
+
+        XCTAssertEqual(sheet.preferredVerticalBarBehavior, .disabled)
+        XCTAssertNil(sheet.childForPreferredVerticalBarBehavior)
     }
 
     private func showSearching(for term: String, viewModel: BookmarkAyahsViewModel) throws -> UISearchController {

@@ -39,6 +39,8 @@ public struct BookmarkAyahsBuilder {
             )
         )
         let navigationController = navigationController(viewModel: viewModel)
+        // The vertical bar's side column would leave the sheet's content off-center on iPhone Duo.
+        navigationController.disablesVerticalBar = true
         sheet = navigationController
         return navigationController
     }
@@ -47,7 +49,7 @@ public struct BookmarkAyahsBuilder {
 
     private let container: AppDependencies
 
-    private func navigationController(viewModel: BookmarkAyahsViewModel) -> UIViewController {
+    private func navigationController(viewModel: BookmarkAyahsViewModel) -> BaseNavigationController {
         let viewController = BookmarkAyahsViewController(viewModel: viewModel)
         let navigationController = BaseNavigationController(rootViewController: viewController)
         navigationController.modalPresentationStyle = .pageSheet

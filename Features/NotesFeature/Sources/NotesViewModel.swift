@@ -68,6 +68,8 @@ final class NotesViewModel: ObservableObject {
 
     @Published var editMode: EditMode = .inactive
     @Published var error: Error? = nil
+    /// The note to ask about before deleting it, since Undo can't bring it back.
+    @Published var notePendingDeletion: Note?
     @Published var isAuthenticated = false
     @Published private(set) var highlights: [AyahNumber: HighlightColor] = [:]
     @Published private(set) var hadLegacyHighlights: Bool
@@ -162,29 +164,33 @@ final class NotesViewModel: ObservableObject {
         editNoteAction(item.note)
     }
 
-    func deleteItem(_ item: NoteItem) -> AsyncAction? {
-        guard pendingDeletionIDs.insert(item.id).inserted else {
+    /// - Returns: `nil` when the note isn't deleted now, such as one to ask about first.
+    func deleteItem(_ item: NoteItem) -> NoteDeletion? {
+        let note = item.note
+        guard noteService.canRestoreNote(note) else {
+            logger.info("Notes: confirm deleting a note that can't be restored")
+            notePendingDeletion = note
             return nil
         }
-        guard let index = notes.firstIndex(where: { $0.id == item.id }) else {
-            pendingDeletionIDs.remove(item.id)
+        guard let remove = removeNote(note) else {
             return nil
         }
-
-        notes.remove(at: index)
-
-        return { [weak self] in
-            guard let self else { return }
-            logger.info("Quran Sync: deleting note spanning \(item.note.verses.count) ayah(s)")
-            do {
-                try await noteService.removeNote(item.note)
-            } catch {
-                logger.error("Quran Sync: failed to delete note: \(error)")
-                restore(item, at: index)
-                self.error = error
+        return {
+            guard await remove() else {
+                return nil
             }
-            pendingDeletionIDs.remove(item.id)
+            // The toast can outlive this screen, so Undo keeps the view model alive until it restores.
+            return NoteUndoToast.deleted(note) {
+                Task { @MainActor in
+                    await self.restoreDeletedNote(note)
+                }
+            }
         }
+    }
+
+    /// Deletes a note the user confirmed, with no Undo.
+    func deleteConfirmedNote(_ note: Note) async {
+        _ = await removeNote(note)?()
     }
 
     func prepareNotesForSharing() async throws -> String {
@@ -220,6 +226,44 @@ final class NotesViewModel: ObservableObject {
     private let editNoteAction: (Note) -> Void
     private let readingPreferences = ReadingPreferences.shared
     private var pendingDeletionIDs: Set<NoteItem.ID> = []
+
+    /// Hides the note, then returns the operation that deletes it and says whether it did.
+    private func removeNote(_ note: Note) -> (@MainActor @Sendable () async -> Bool)? {
+        guard pendingDeletionIDs.insert(note.id).inserted else {
+            return nil
+        }
+        guard let index = notes.firstIndex(where: { $0.id == note.id }) else {
+            pendingDeletionIDs.remove(note.id)
+            return nil
+        }
+
+        let item = notes.remove(at: index)
+
+        return { [weak self] in
+            guard let self else { return false }
+            defer { pendingDeletionIDs.remove(note.id) }
+            logger.info("Quran Sync: deleting note spanning \(note.verses.count) ayah(s)")
+            do {
+                try await noteService.removeNote(note)
+                return true
+            } catch {
+                logger.error("Quran Sync: failed to delete note: \(error)")
+                restore(item, at: index)
+                self.error = error
+                return false
+            }
+        }
+    }
+
+    private func restoreDeletedNote(_ note: Note) async {
+        logger.info("Quran Sync: undo deleting a note")
+        do {
+            try await noteService.restoreNote(note)
+        } catch {
+            logger.error("Quran Sync: failed to restore a deleted note: \(error)")
+            self.error = error
+        }
+    }
 
     private func observeNotes() async {
         let notesSequence = readingPreferences.readings().flatMapLatest { [noteService] reading in

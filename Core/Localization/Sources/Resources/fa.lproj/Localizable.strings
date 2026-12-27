@@ -260,8 +260,11 @@
 "notes.sync.no-data.title" = "هنوز یادداشتی ندارید";
 "notes.sync.no-data.text" = "هنگام خواندن، یک آیه را لمس کنید و نگه دارید، سپس برای نوشتن اولین یادداشت خود روی «افزودن یادداشت» بزنید.";
 "notes.new" = "یادداشت جدید";
+"notes.ayah.no-data.text" = "برای نوشتن یادداشت، روی «یادداشت جدید» بزنید.";
 "notes.delete-note.alert.title" = "حذف یادداشت";
 "notes.delete-note.alert.body" = "این یادداشت حذف خواهد شد.";
+"notes.delete-note.alert.permanent" = "پس از حذف، این یادداشت قابل بازیابی نیست.";
+"notes.deleted" = "یادداشت حذف شد";
 "notes.editor.edited" = "ویرایش‌شده %@";
 "notes.editor.delete" = "حذف یادداشت";
 "notes.editor.discard.title" = "تغییرات دور ریخته شود؟";

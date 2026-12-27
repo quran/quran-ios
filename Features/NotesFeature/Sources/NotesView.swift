@@ -36,6 +36,8 @@ struct NotesView: View {
             showHighlights: { viewModel.showHighlights() },
             dismissHighlightsTip: { viewModel.dismissHighlightsTip() }
         )
+        .noteDeleteConfirmation(note: $viewModel.notePendingDeletion) { await viewModel.deleteConfirmedNote($0) }
+        .enableToastPresenter()
     }
 }
 
@@ -57,7 +59,7 @@ private struct NotesViewUI: View {
     let start: AsyncAction
     let selectAction: ItemAction<NoteItem>
     let editAction: ItemAction<NoteItem>
-    let deleteAction: ItemDeletionAction<NoteItem>
+    let deleteAction: @MainActor @Sendable (NoteItem) -> NoteDeletion?
     let showHighlights: () -> Void
     let dismissHighlightsTip: () -> Void
 
@@ -82,7 +84,7 @@ private struct NotesViewUI: View {
                                 .tipCardListRow()
                         }
                     }
-                    NoorSection(notes, onDelete: deleteAction) { note in
+                    NoorSection(notes, onDelete: { delete($0) }) { note in
                         listItem(note)
                             .listRowInsets(.init(top: 6, leading: 0, bottom: 6, trailing: 0))
                             .listRowBackground(Color.clear)
@@ -102,6 +104,7 @@ private struct NotesViewUI: View {
     // MARK: Private
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.showToast) private var showToast
 
     @ScaledMetric private var highlightsSpacing = 12.0
     // Scaled with Dynamic Type inside ``HighlightPaletteIcon``.
@@ -208,6 +211,17 @@ private struct NotesViewUI: View {
             selectAction: { selectAction(item) },
             editAction: { editAction(item) }
         )
+    }
+
+    private func delete(_ item: NoteItem) -> AsyncAction? {
+        guard let deletion = deleteAction(item) else {
+            return nil
+        }
+        return {
+            if let toast = await deletion() {
+                showToast?(toast)
+            }
+        }
     }
 
     private func highlightRanges(in text: String) -> [HighlightingRange] {

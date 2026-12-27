@@ -260,8 +260,11 @@
 "notes.sync.no-data.title" = "Заметок пока нет";
 "notes.sync.no-data.text" = "Во время чтения нажмите и удерживайте аят, затем нажмите «Добавить заметку», чтобы написать первую заметку.";
 "notes.new" = "Новая заметка";
+"notes.ayah.no-data.text" = "Нажмите «Новая заметка», чтобы написать заметку.";
 "notes.delete-note.alert.title" = "Удалить заметку";
 "notes.delete-note.alert.body" = "Эта заметка будет удалена.";
+"notes.delete-note.alert.permanent" = "Эту заметку нельзя восстановить после удаления.";
+"notes.deleted" = "Заметка удалена";
 "notes.editor.edited" = "Изменено %@";
 "notes.editor.delete" = "Удалить заметку";
 "notes.editor.discard.title" = "Отказаться от изменений?";

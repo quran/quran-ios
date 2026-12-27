@@ -268,8 +268,11 @@
 "notes.sync.no-data.title" = "لا توجد ملاحظات بعد";
 "notes.sync.no-data.text" = "اضغط مطولًا على آية أثناء القراءة، ثم اضغط على «اضف ملاحظة» لكتابة ملاحظتك الأولى.";
 "notes.new" = "ملاحظة جديدة";
+"notes.ayah.no-data.text" = "اضغط على «ملاحظة جديدة» لكتابة ملاحظة.";
 "notes.delete-note.alert.title" = "حذف الملاحظة";
 "notes.delete-note.alert.body" = "سيتم حذف هذه الملاحظة.";
+"notes.delete-note.alert.permanent" = "لا يمكن استعادة هذه الملاحظة بعد حذفها.";
+"notes.deleted" = "تم حذف الملاحظة";
 "notes.editor.edited" = "تم التعديل %@";
 "notes.editor.delete" = "حذف الملاحظة";
 "notes.editor.discard.title" = "تجاهل التغييرات؟";

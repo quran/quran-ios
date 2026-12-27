@@ -260,8 +260,11 @@
 "notes.sync.no-data.title" = "还没有笔记";
 "notes.sync.no-data.text" = "阅读时长按一节经文，然后轻点“添加笔记”来写下您的第一条笔记。";
 "notes.new" = "新建笔记";
+"notes.ayah.no-data.text" = "轻点“新建笔记”来写一条笔记。";
 "notes.delete-note.alert.title" = "删除笔记";
 "notes.delete-note.alert.body" = "此笔记将被删除。";
+"notes.delete-note.alert.permanent" = "此笔记删除后无法恢复。";
+"notes.deleted" = "已删除笔记";
 "notes.editor.edited" = "编辑于 %@";
 "notes.editor.delete" = "删除笔记";
 "notes.editor.discard.title" = "放弃更改？";

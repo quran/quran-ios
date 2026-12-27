@@ -32,7 +32,21 @@ open class BaseNavigationController: UINavigationController {
         topViewController?.supportedInterfaceOrientations ?? super.supportedInterfaceOrientations
     }
 
+    @available(iOS 27.1, *)
+    override open var preferredVerticalBarBehavior: UIVerticalBarBehavior {
+        disablesVerticalBar ? .disabled : super.preferredVerticalBarBehavior
+    }
+
+    @available(iOS 27.1, *)
+    override open var childForPreferredVerticalBarBehavior: UIViewController? {
+        disablesVerticalBar ? nil : super.childForPreferredVerticalBarBehavior
+    }
+
     // MARK: Public
+
+    /// Keeps the bar items in horizontal bars where iPhone Duo would use its vertical bar, whatever the top screen
+    /// prefers. Set it before presenting.
+    public var disablesVerticalBar = false
 
     override public var shouldAutorotate: Bool {
         topViewController?.shouldAutorotate ?? super.shouldAutorotate

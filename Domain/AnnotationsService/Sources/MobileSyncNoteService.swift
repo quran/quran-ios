@@ -46,6 +46,32 @@ public struct MobileSyncNoteService {
         }
     }
 
+    /// Whether `restoreNote(_:)` can recreate the note, once it's deleted, with the same text, verses, and modified
+    /// date.
+    ///
+    /// A note from Quran.com can cover several separate ranges, and an old imported one can be shorter or longer
+    /// than the server allows. A new note can be neither, so ask before deleting them.
+    public func canRestoreNote(_ note: QuranAnnotations.Note) -> Bool {
+        let length = note.text.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count
+        return Self.bodyLengthLimits.contains(length) && note.verses.consecutiveRanges().count == 1
+    }
+
+    /// Recreates a deleted note with its text, verses, and modified date, for a note that `canRestoreNote(_:)` allows.
+    ///
+    /// It's a new note with a new ID, and its creation date becomes the modified date.
+    public func restoreNote(_ note: QuranAnnotations.Note) async throws {
+        try await mapTextLengthLimit {
+            try await quranDataService.createNote(
+                body: note.text,
+                startSura: note.startAyah.sura.suraNumber,
+                startAyah: note.startAyah.ayah,
+                endSura: note.endAyah.sura.suraNumber,
+                endAyah: note.endAyah.ayah,
+                timestamp: note.modifiedDate
+            )
+        }
+    }
+
     public func removeNote(_ note: QuranAnnotations.Note) async throws {
         try await quranDataService.deleteNote(id: note.id)
     }
@@ -82,6 +108,9 @@ public struct MobileSyncNoteService {
     }
 
     // MARK: Private
+
+    /// The server's limits, in UTF-16 units of the trimmed text. `createNote` throws outside them.
+    private static let bodyLengthLimits = 6 ... 10000
 
     private let quranDataService: MobileSyncDataService
 }

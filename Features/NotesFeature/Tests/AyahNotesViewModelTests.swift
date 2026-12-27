@@ -1,6 +1,8 @@
 import AnnotationsService
 import Combine
+import MobileCore
 import MobileCoreTestSupport
+import NoorUI
 import QuranAnnotations
 import QuranKit
 import XCTest
@@ -63,13 +65,100 @@ final class AyahNotesViewModelTests: XCTestCase {
 
         let operation = try XCTUnwrap(sut.deleteNote(noteToDelete))
         XCTAssertFalse(sut.notes.contains(where: { $0.id == noteToDelete.id }))
-        await operation()
+        _ = await operation()
 
         let remainingNotes = try await storedNotes()
         XCTAssertEqual(remainingNotes.map(\.text), ["Keep this note"])
         XCTAssertNil(sut.error)
         startTask.cancel()
         observation.cancel()
+    }
+
+    func test_undoAfterDeleting_restoresTheNote() async throws {
+        try await noteService.createNote(body: "Delete then undo", startAyah: ayah(1), endAyah: ayah(2))
+        let stored = try await storedNotes()
+        let note = try XCTUnwrap(stored.first)
+        let sut = makeSUT(verses: [ayah(1)])
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+        await waitForNotes(["Delete then undo"], in: sut)
+        let operation = try XCTUnwrap(sut.deleteNote(note))
+        let deletionToast = await operation()
+        let toast = try XCTUnwrap(deletionToast)
+        await waitForNotes([], in: sut)
+
+        toast.action?.handler()
+
+        await waitForNotes(["Delete then undo"], in: sut)
+        XCTAssertEqual(sut.notes.first?.verses, note.verses)
+        XCTAssertEqual(sut.notes.first?.modifiedDate, note.modifiedDate)
+        XCTAssertNil(sut.error)
+    }
+
+    func test_deletingANoteUndoCannotRestore_asksFirst() async throws {
+        // Notes from before sync can be shorter than a new one.
+        _ = try await database.quranDataService.importData(MobileSyncImportData(notes: [
+            MobileSyncImportNote(body: "abc", startSura: 1, startAyah: 1, endSura: 1, endAyah: 1, lastUpdated: Date()),
+        ]))
+        let sut = makeSUT(verses: [ayah(1)])
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+        await waitForNotes(["abc"], in: sut)
+        let note = try XCTUnwrap(sut.notes.first)
+
+        XCTAssertNil(sut.deleteNote(note))
+
+        XCTAssertEqual(sut.notePendingDeletion, note)
+        XCTAssertEqual(sut.notes, [note])
+        let kept = try await storedNotes()
+        XCTAssertEqual(kept, [note])
+
+        await sut.deleteConfirmedNote(note)
+
+        let remaining = try await storedNotes()
+        XCTAssertTrue(remaining.isEmpty)
+        XCTAssertNil(sut.error)
+    }
+
+    func test_hasLoadedNotes_onlyAfterTheDatabaseAnswers() async {
+        let sut = makeSUT(verses: [ayah(1)])
+        XCTAssertFalse(sut.hasLoadedNotes)
+        let loaded = expectation(description: "Loads that there are no notes")
+        let observation = sut.$hasLoadedNotes.filter { $0 }.first().sink { _ in loaded.fulfill() }
+
+        let task = Task { await sut.start() }
+        await fulfillment(of: [loaded], timeout: 2)
+
+        XCTAssertTrue(sut.notes.isEmpty)
+        task.cancel()
+        observation.cancel()
+    }
+
+    /// Backing out of the sheet's first editor closes the sheet too when this is false.
+    func test_hasStoredNotes_readsTheDatabaseRatherThanTheLoadedNotes() async throws {
+        try await noteService.createNote(body: "On another ayah", startAyah: ayah(4), endAyah: ayah(4))
+        let sut = makeSUT(verses: [ayah(1), ayah(2)])
+        let hasNotesBefore = await sut.hasStoredNotes()
+        XCTAssertFalse(hasNotesBefore)
+
+        try await noteService.createNote(body: "Just saved", startAyah: ayah(2), endAyah: ayah(3))
+
+        let hasNotesAfter = await sut.hasStoredNotes()
+        XCTAssertTrue(hasNotesAfter)
+        XCTAssertTrue(sut.notes.isEmpty)
+    }
+
+    private func waitForNotes(
+        _ texts: [String],
+        in sut: AyahNotesViewModel,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) async {
+        let observed = expectation(description: "Shows \(texts)")
+        let observation = sut.$notes.filter { $0.map(\.text) == texts }.first().sink { _ in observed.fulfill() }
+        await fulfillment(of: [observed], timeout: 2)
+        observation.cancel()
+        XCTAssertEqual(sut.notes.map(\.text), texts, file: file, line: line)
     }
 
     private func makeSUT(verses: some Sequence<AyahNumber>) -> AyahNotesViewModel {

@@ -5,13 +5,11 @@
 import AnnotationsService
 import Combine
 import FeaturesSupport
-import Foundation
 import NoorUI
 import QuranAnnotations
 import QuranContentFeature
 import QuranKit
 import ReadingBookmarkMenuFeature
-import SystemDependencies
 import UIKit
 import VLogging
 
@@ -27,15 +25,13 @@ final class ReaderReadingBookmarks {
         input: QuranInput,
         annotationsObserver: QuranAnnotationsObserver,
         menuBuilder: ReadingBookmarkMenuBuilder,
-        addBuilder: AddReadingBookmarkBuilder,
-        time: SystemTime
+        addBuilder: AddReadingBookmarkBuilder
     ) {
         self.actions = actions
         self.likely = likely
         self.annotationsObserver = annotationsObserver
         self.menuBuilder = menuBuilder
         self.addBuilder = addBuilder
-        self.time = time
         likely.quranOpened(at: input.openedPlace, from: input.openedReadingBookmark)
         annotationsObserver.$readingBookmarks
             .compactMap { $0 }
@@ -81,25 +77,6 @@ final class ReaderReadingBookmarks {
     }
 
     var isChanging: Bool { isMutating }
-
-    /// Returns nil for the second tap of a double tap, which would undo the first, and while another change is saving.
-    func changeFromRibbon(
-        _ bookmark: ReadingBookmark,
-        at target: ReadingBookmarkTarget,
-        undoFailed: @escaping @MainActor (Error) -> Void
-    ) async throws -> ReadingBookmarkChange? {
-        if let lastRibbonTap, time.uptime - lastRibbonTap < Self.doubleTapDuration {
-            logger.info("Quran: ignore the second tap on a reading bookmark ribbon")
-            return nil
-        }
-        noteRibbonTap()
-        return try await toggle(bookmark, at: target, undoFailed: undoFailed)
-    }
-
-    /// For a tap that only closed the popover, so a double tap doesn't also change the bookmark.
-    func noteRibbonTap() {
-        lastRibbonTap = time.uptime
-    }
 
     /// Decides from `bookmark` as the popover or the ribbon showed it. Returns nil while another change is saving.
     func toggle(
@@ -193,16 +170,12 @@ final class ReaderReadingBookmarks {
 
     // MARK: Private
 
-    private static let doubleTapDuration: TimeInterval = 0.5
-
     private let actions: ReadingBookmarkActions
     private let likely: LikelyReadingBookmark
     private let annotationsObserver: QuranAnnotationsObserver
     private let menuBuilder: ReadingBookmarkMenuBuilder
     private let addBuilder: AddReadingBookmarkBuilder
-    private let time: SystemTime
     private var isMutating = false
-    private var lastRibbonTap: TimeInterval?
     private var cancellables: Set<AnyCancellable> = []
 
     /// This reader's latest change to each slot, kept until the observer shows it or anything newer.

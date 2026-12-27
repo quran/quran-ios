@@ -953,11 +953,9 @@ private func featuresTargets() -> [[Target]] {
             "ReadingService",
             "QuranLocalization",
             "ReadingBookmarkMenuFeature",
-            "SystemDependencies",
         ], testDependencies: [
             "AnalyticsFake",
             "AppDependenciesFake",
-            "SystemDependenciesFake",
             mobileCore,
             mobileCoreTestSupport,
         ]),

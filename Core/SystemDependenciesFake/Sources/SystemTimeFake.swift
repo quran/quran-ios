@@ -16,5 +16,4 @@ public final class SystemTimeFake: SystemTime {
     // MARK: Public
 
     public var now = Date(timeIntervalSinceReferenceDate: 0)
-    public var uptime: TimeInterval = 0
 }

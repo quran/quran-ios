@@ -7,7 +7,6 @@ import QuranAnnotations
 import QuranContentFeature
 import QuranKit
 import ReadingBookmarkMenuFeature
-import SystemDependenciesFake
 import XCTest
 @testable import QuranViewFeature
 
@@ -28,7 +27,6 @@ class ReaderReadingBookmarksTestCase: XCTestCase {
             quran: .hafsMadani1405,
             overlayService: overlayService
         )
-        time = SystemTimeFake()
         sut = makeSUT(openedAt: page(20))
     }
 
@@ -47,7 +45,6 @@ class ReaderReadingBookmarksTestCase: XCTestCase {
     var service: MobileSyncReadingBookmarkService!
     var observer: QuranAnnotationsObserver!
     var likely: LikelyReadingBookmark!
-    var time: SystemTimeFake!
     var sut: ReaderReadingBookmarks!
 
     func makeSUT(openedAt page: Page) -> ReaderReadingBookmarks {
@@ -61,8 +58,7 @@ class ReaderReadingBookmarksTestCase: XCTestCase {
             input: input,
             annotationsObserver: observer,
             menuBuilder: ReadingBookmarkMenuBuilder(container: container),
-            addBuilder: AddReadingBookmarkBuilder(container: container),
-            time: time
+            addBuilder: AddReadingBookmarkBuilder(container: container)
         )
     }
 

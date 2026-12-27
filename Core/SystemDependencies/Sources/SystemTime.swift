@@ -9,8 +9,6 @@ import Foundation
 
 public protocol SystemTime {
     var now: Date { get }
-    /// Seconds since the device started. Unlike `now`, setting the clock doesn't change it.
-    var uptime: TimeInterval { get }
 }
 
 public struct DefaultSystemTime: SystemTime {
@@ -22,9 +20,5 @@ public struct DefaultSystemTime: SystemTime {
 
     public var now: Date {
         Date()
-    }
-
-    public var uptime: TimeInterval {
-        ProcessInfo.processInfo.systemUptime
     }
 }

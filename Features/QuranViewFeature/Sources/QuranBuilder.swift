@@ -18,7 +18,6 @@ import QuranContentFeature
 import QuranKit
 import ReadingBookmarkMenuFeature
 import ReadingService
-import SystemDependencies
 import TranslationsFeature
 import TranslationVerseFeature
 import UIKit
@@ -70,8 +69,7 @@ public struct QuranBuilder {
                 input: input,
                 annotationsObserver: annotationsObserver,
                 menuBuilder: ReadingBookmarkMenuBuilder(container: container),
-                addBuilder: AddReadingBookmarkBuilder(container: container),
-                time: DefaultSystemTime()
+                addBuilder: AddReadingBookmarkBuilder(container: container)
             )
         )
         let interactor = QuranInteractor(deps: interactorDeps, input: input)

@@ -54,7 +54,6 @@ struct TranslationFootnote: View, Identifiable {
                 }
             }
         }
-        .navigationViewStyle(.stack)
         .sheetPresentationDetents([.medium, .large])
     }
 }

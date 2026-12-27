@@ -453,8 +453,7 @@
 /* Action that moves a reading bookmark to the current ayah or page. %@ is the bookmark's name, or its color such as "Teal". */
 "bookmarks.reading.move-named-here" = "انقل %@ إلى هنا";
 /* VoiceOver label for "bookmarks.reading.clear" that names the bookmark. Use the same word, not the word for Delete. %@ is the bookmark's name, or its color such as "Teal". */
-<<<<<<< HEAD
-"bookmarks.reading.clear-named" = "أزِل %@";
+"bookmarks.reading.clear-named" = "امسح %@";
 /* VoiceOver hint for the reader's reading bookmark button when a tap places the bookmark, which isn't set yet. "It" is the reading bookmark, which VoiceOver has just read. */
 "bookmarks.reading.set-here.hint" = "يضعها في هذه الصفحة.";
 /* VoiceOver hint for the reader's reading bookmark button when a tap moves the bookmark here from another page or ayah. "It" is the reading bookmark, which VoiceOver has just read. */
@@ -463,9 +462,6 @@
 "bookmarks.reading.clear.hint" = "يمسحها من هذه الصفحة.";
 /* VoiceOver hint for the reader's reading bookmark button when a tap changes nothing yet, but shows what can be done with the bookmark. "Its" is the reading bookmark's, which VoiceOver has just read. */
 "bookmarks.reading.choices.hint" = "يفتح خياراتها.";
-=======
-"bookmarks.reading.clear-named" = "امسح %@";
->>>>>>> feat/reading-bookmarks-add
 /* Toast after saving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page. */
 "bookmarks.reading.named.saved" = "تم حفظ %1$@ عند %2$@";
 /* Toast after moving a reading bookmark the action named. %1$@ is its name, or its color such as "Teal", and %2$@ is the ayah or page it moved to. */

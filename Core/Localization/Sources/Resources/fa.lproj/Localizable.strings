@@ -323,7 +323,6 @@
 "highlight.color.teal" = "سبزآبی";
 "highlight.color.orange" = "نارنجی";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "انتخاب کنید";
 "reading.selector.selectMushaf.long" = "تنظیم به عنوان مشاف فعلی";
 "reading.selector.title" = "انتخاب مشاف";
 "reading.selector.group.uthmani" = "عثمانی";

@@ -323,7 +323,6 @@
 "highlight.color.teal" = "كۆكۈش يېشىل";
 "highlight.color.orange" = "قىزغۇچ سېرىق";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "تاللاش";
 "reading.selector.selectMushaf.long" = "نۆۋەتتىكى مۇشاف قىلىپ بەلگىلەش";
 "reading.selector.title" = "مۇشاف تاللاش";
 "reading.selector.group.uthmani" = "ئوسمانى";

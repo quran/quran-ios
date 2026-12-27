@@ -336,7 +336,6 @@
 "highlight.color.teal" = "Teal";
 "highlight.color.orange" = "Orange";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Select";
 "reading.selector.selectMushaf.long" = "Set as current Mushaf";
 "reading.selector.title" = "Choose Mushaf";
 "reading.selector.group.uthmani" = "Uthmani";

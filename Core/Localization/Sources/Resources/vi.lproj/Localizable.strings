@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Xanh mòng két";
 "highlight.color.orange" = "Cam";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Chọn";
 "reading.selector.selectMushaf.long" = "Đặt làm Mushaf hiện tại";
 "reading.selector.title" = "Chọn Mushaf";
 "reading.selector.group.uthmani" = "Uthmani";

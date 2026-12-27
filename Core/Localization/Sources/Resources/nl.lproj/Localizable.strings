@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Blauwgroen";
 "highlight.color.orange" = "Oranje";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Selecteer";
 "reading.selector.selectMushaf.long" = "Stel in als huidige Mushaf";
 "reading.selector.title" = "Kies Musaf";
 "reading.selector.group.uthmani" = "Uthmani";

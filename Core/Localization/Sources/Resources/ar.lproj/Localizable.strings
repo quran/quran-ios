@@ -331,7 +331,6 @@
 "highlight.color.teal" = "أزرق مخضر";
 "highlight.color.orange" = "برتقالي";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "اختر";
 "reading.selector.selectMushaf.long" = "اختر هذا المصحف";
 "reading.selector.title" = "اختر المصحف";
 "reading.selector.group.uthmani" = "العثماني";

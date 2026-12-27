@@ -323,7 +323,6 @@
 "highlight.color.teal" = "Hijau kebiruan";
 "highlight.color.orange" = "Oren";
 /* Selector UI */
-"reading.selector.selectMushaf.short" = "Pilih";
 "reading.selector.selectMushaf.long" = "Tetapkan sebagai Mushaf semasa";
 "reading.selector.title" = "Pilih Mushaf";
 "reading.selector.group.uthmani" = "Uthmani";

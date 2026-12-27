@@ -25,6 +25,8 @@ public struct VerseOverlays: Equatable {
     public var dimsOtherAyahs = false
     public var collectionVerses: Set<AyahNumber> = []
     public var readingBookmarks: [PlacedReadingBookmark] = []
+    /// The placed reading bookmark when no other is in use or was just cleared.
+    public var onlyReadingBookmark: ReadingBookmarkSlot?
 
     public var pointedWord: Word?
 
@@ -101,6 +103,11 @@ extension VerseOverlays {
     /// The reading bookmarks placed on `page` itself, in `ReadingBookmarkSlot.allCases` order.
     public func pageReadingBookmarks(on page: Page) -> [ReadingBookmarkIndicator] {
         Self.ordered(readingBookmarks.filter { $0.place == .page(page) })
+    }
+
+    /// The bookmark a tap on `page`'s ribbon clears at once, or nil when the tap opens the list of them.
+    public func readingBookmarkClearedByTap(on page: Page) -> PlacedReadingBookmark? {
+        readingBookmarks.first { $0.slot == onlyReadingBookmark && $0.place == .page(page) }
     }
 
     /// One bookmark per slot, in `ReadingBookmarkSlot.allCases` order.

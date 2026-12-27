@@ -12,13 +12,25 @@ import UIKit
 import VLogging
 
 extension QuranInteractor {
-    func onReadingBookmarkButtonTapped() {
+    /// - Parameter button: The button as it was drawn when tapped.
+    func onReadingBookmarkButtonTapped(_ button: ReaderReadingBookmarkButton) {
         logger.info("Quran: reading bookmark button tapped")
         if presenter?.dismissReadingBookmarkPopover() == true {
             logger.info("Quran: closed the reading bookmark popover from its button")
+            readingBookmarks.noteRibbonTap()
             return
         }
-        presentReadingBookmarkPopover(showsList: false)
+        switch button.tap {
+        case .change(let bookmark, let target):
+            logger.info("Quran: change reading bookmark from its button")
+            showReadingBookmarkChange(fromBar: true) { [self] in
+                try await readingBookmarks.changeFromRibbon(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
+            }
+        case .choices:
+            presentReadingBookmarkPopover(showsList: false)
+        case nil:
+            logger.info("Quran: ignore reading bookmark button while the bookmarks load")
+        }
     }
 
     /// From the reading bookmark button's long press or VoiceOver action.
@@ -53,10 +65,18 @@ extension QuranInteractor {
         }
     }
 
+    func clearReadingBookmark(_ bookmark: PlacedReadingBookmark, on page: Page) {
+        logger.info("Quran: clear the only reading bookmark from page \(page.pageNumber) ribbon")
+        let target = ReadingBookmarkTarget.pages(page, [page])
+        showReadingBookmarkChange(fromBar: false) { [self] in
+            try await readingBookmarks.changeFromRibbon(ReadingBookmark(bookmark), at: target, undoFailed: readingBookmarkUndoFailed)
+        }
+    }
+
     /// Closes the list if it's still open, to show the error.
     var readingBookmarkUndoFailed: @MainActor (Error) -> Void {
         { [weak self] error in
-            logger.info("Quran: reading bookmark delete couldn't be undone: \(error)")
+            logger.info("Quran: reading bookmark change couldn't be undone: \(error)")
             self?.showError(error)
         }
     }
@@ -79,7 +99,8 @@ extension QuranInteractor {
                     self?.presenter?.showToast(toast)
                 }
             },
-            limitReached: { [weak self] in self?.presentReadingBookmarkLimit(at: target) }
+            limitReached: { [weak self] in self?.presentReadingBookmarkLimit(at: target) },
+            undoFailed: readingBookmarkUndoFailed
         )
         guard let sheet else {
             presentReadingBookmarkLimit(at: target)
@@ -137,11 +158,23 @@ extension QuranInteractor {
             return false
         }
         logger.info("Quran: toggle reading bookmark from the reading bookmark popover")
+        showReadingBookmarkChange(fromBar: true) { [self] in
+            try await readingBookmarks.toggle(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
+        }
+        return true
+    }
+
+    private func showReadingBookmarkChange(
+        fromBar: Bool,
+        _ change: @escaping @MainActor () async throws -> ReadingBookmarkChange?
+    ) {
         Task {
             do {
-                if let change = try await readingBookmarks.toggle(bookmark, at: target) {
+                if let change = try await change() {
                     presenter?.showToast(change.toast)
-                    analytics.readerBarReadingBookmark(change.action)
+                    if fromBar {
+                        analytics.readerBarReadingBookmark(change.action)
+                    }
                 }
             } catch is CancellationError {
             } catch {
@@ -149,6 +182,5 @@ extension QuranInteractor {
                 presenter?.showErrorAlert(error: error)
             }
         }
-        return true
     }
 }

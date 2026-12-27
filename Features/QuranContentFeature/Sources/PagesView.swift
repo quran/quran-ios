@@ -27,8 +27,8 @@ struct PagesView: View {
                     case .arabic:
                         viewModel.deps.imageDataSourceBuilder.build(at: page) {
                             viewModel.onAyahNumberTapped($0)
-                        } onPageReadingBookmarkTap: {
-                            viewModel.onPageReadingBookmarkTapped(page, at: $0)
+                        } onPageReadingBookmarkAction: {
+                            viewModel.onPageReadingBookmarkAction($0, on: page)
                         }
                     case .translation:
                         viewModel.deps.translationDataSourceBuilder.build(at: page) {

@@ -83,6 +83,10 @@ class ContentImageViewModel: ObservableObject {
         overlays.pageReadingBookmarks(on: page)
     }
 
+    var readingBookmarkClearedByTap: PlacedReadingBookmark? {
+        overlays.readingBookmarkClearedByTap(on: page)
+    }
+
     func loadImagePage() async {
         guard ReadingPreferences.shared.reading == reading else {
             return

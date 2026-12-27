@@ -11,6 +11,7 @@ import AnnotationsService
 import Combine
 import CombineSchedulers
 import Crashing
+import NoorUI
 import QuranAnnotations
 import QuranImageFeature
 import QuranKit
@@ -30,6 +31,8 @@ public protocol ContentListener: AnyObject {
     /// `rect` is the visible area of the verses in `sourceView`.
     func presentAyahMenu(in sourceView: UIView, at rect: CGRect, verses: [AyahNumber])
     func presentReadingBookmarkMenu(for page: Page, in sourceView: UIView, at rect: CGRect)
+    /// `bookmark` is as its ribbon on `page` drew it.
+    func clearReadingBookmark(_ bookmark: PlacedReadingBookmark, on page: Page)
     /// An ayah's number or reading bookmark underline was tapped; its reading becomes the one the reader offers first.
     func focusReadingBookmark(at ayah: AyahNumber)
 }
@@ -255,12 +258,17 @@ public final class ContentViewModel: ObservableObject {
         presentAyahMenu(for: ayah)
     }
 
-    func onPageReadingBookmarkTapped(_ page: Page, at globalFrame: CGRect) {
-        guard let sourceView = menuSourceView else {
-            return
+    func onPageReadingBookmarkAction(_ action: PageReadingBookmarkRibbonsAction, on page: Page) {
+        switch action {
+        case .clear(let bookmark):
+            listener?.clearReadingBookmark(bookmark, on: page)
+        case .showAll(let globalFrame):
+            guard let sourceView = menuSourceView else {
+                return
+            }
+            let rect = sourceView.convert(globalFrame, from: nil)
+            listener?.presentReadingBookmarkMenu(for: page, in: sourceView, at: rect)
         }
-        let rect = sourceView.convert(globalFrame, from: nil)
-        listener?.presentReadingBookmarkMenu(for: page, in: sourceView, at: rect)
     }
 
     // MARK: Private

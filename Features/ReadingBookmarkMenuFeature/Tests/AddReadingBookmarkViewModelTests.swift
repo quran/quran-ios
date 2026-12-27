@@ -180,7 +180,8 @@ final class AddReadingBookmarkViewModelTests: XCTestCase {
             bookmarks: storedBookmarks(),
             place: place,
             added: { [weak self] in self?.added.append(($0, $1)) },
-            limitReached: { [weak self] in self?.limitReachedCount += 1 }
+            limitReached: { [weak self] in self?.limitReachedCount += 1 },
+            undoFailed: { XCTFail("Undo failed: \($0)") }
         )
     }
 

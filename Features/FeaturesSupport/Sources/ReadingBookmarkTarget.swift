@@ -96,6 +96,18 @@ public enum ReadingBookmarkTargetAction: Equatable {
             l("bookmarks.reading.clear")
         }
     }
+
+    /// What a tap does, for VoiceOver, where the label doesn't say it.
+    public var accessibilityHint: String {
+        switch self {
+        case .setHere:
+            l("bookmarks.reading.set-here.hint")
+        case .moveHere:
+            l("bookmarks.reading.move-here.hint")
+        case .clear:
+            l("bookmarks.reading.clear.hint")
+        }
+    }
 }
 
 /// How the toast after an action names the reading it changed.

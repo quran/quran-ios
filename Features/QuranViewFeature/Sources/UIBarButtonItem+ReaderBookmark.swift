@@ -13,8 +13,8 @@ import UIKit
 /// The reader's bookmark button, in its own bar and in the rail.
 extension UIBarButtonItem {
     /// The reading bookmark button, disabled until `configureReadingBookmark` gives it the likely reading.
-    static func readingBookmark(tap: @escaping @MainActor () -> Void) -> UIBarButtonItem {
-        let view = ReaderReadingBookmarkButtonView(tap: tap)
+    static func readingBookmark() -> UIBarButtonItem {
+        let view = ReaderReadingBookmarkButtonView()
         view.setRibbon(NoorSystemImage.bookmarkOutline.uiImage, color: .label)
         view.isEnabled = false
         view.accessibilityLabel = l("ayah.menu.reading-bookmark.title")
@@ -38,8 +38,10 @@ extension UIBarButtonItem {
         view.setRibbon(image, color: button.isHere ? button.slot.color : button.slot.outlineColor)
         view.isEnabled = button.isEnabled
         isEnabled = button.isEnabled
+        view.tap = tap
         view.longPress = showAll
         view.accessibilityValue = button.accessibilityValue
+        view.accessibilityHint = button.accessibilityHint
         view.accessibilityCustomActions = button.isEnabled
             ? [UIAccessibilityCustomAction(name: l("bookmarks.reading.title")) { _ in
                 showAll()
@@ -48,7 +50,7 @@ extension UIBarButtonItem {
             : nil
         if #available(iOS 16.0, *) {
             menuRepresentation = UIAction(
-                title: l("ayah.menu.reading-bookmark.title"),
+                title: button.menuTitle,
                 image: image?.withTintColor(button.slot.color, renderingMode: .alwaysOriginal),
                 attributes: button.isEnabled ? [] : .disabled
             ) { _ in tap() }

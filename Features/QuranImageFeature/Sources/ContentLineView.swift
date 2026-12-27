@@ -18,7 +18,7 @@ import UIx
 struct ContentLineView: View {
     @StateObject var viewModel: ContentLineViewModel
     let onAyahReadingBookmarkTap: (AyahNumber) -> Void
-    let onPageReadingBookmarkTap: (CGRect) -> Void
+    let onPageReadingBookmarkAction: (PageReadingBookmarkRibbonsAction) -> Void
 
     var body: some View {
         let content = ContentLineViewBody(
@@ -31,12 +31,13 @@ struct ContentLineView: View {
             undimmedVerses: viewModel.undimmedVerses,
             ayahReadingBookmarks: viewModel.ayahReadingBookmarks,
             pageReadingBookmarks: viewModel.pageReadingBookmarks,
+            readingBookmarkClearedByTap: viewModel.readingBookmarkClearedByTap,
             drawsAyahNumbersAndSuraHeaders: viewModel.drawsAyahNumbersAndSuraHeaders,
             chromeStyle: viewModel.chromeStyle,
             imageForLine: viewModel.lineImage(for:),
             imageForSideline: viewModel.sidelineImage(for:),
             onAyahReadingBookmarkTap: onAyahReadingBookmarkTap,
-            onPageReadingBookmarkTap: onPageReadingBookmarkTap,
+            onPageReadingBookmarkAction: onPageReadingBookmarkAction,
             onGlobalFrameChange: viewModel.updateContentFrame
         )
         return content
@@ -68,12 +69,13 @@ private struct ContentLineViewBody: View {
     let undimmedVerses: Set<AyahNumber>?
     let ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]]
     let pageReadingBookmarks: [ReadingBookmarkIndicator]
+    let readingBookmarkClearedByTap: PlacedReadingBookmark?
     let drawsAyahNumbersAndSuraHeaders: Bool
     let chromeStyle: QuranPageChromeStyle
     let imageForLine: (Int) -> UIImage?
     let imageForSideline: (String) -> UIImage?
     let onAyahReadingBookmarkTap: (AyahNumber) -> Void
-    let onPageReadingBookmarkTap: (CGRect) -> Void
+    let onPageReadingBookmarkAction: (PageReadingBookmarkRibbonsAction) -> Void
     let onGlobalFrameChange: (CGRect) -> Void
 
     var body: some View {
@@ -82,7 +84,12 @@ private struct ContentLineViewBody: View {
                 quarterName: page.localizedQuarterName,
                 suras: page.suras
             )
-            .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
+            .pageReadingBookmarkRibbons(
+                page: page,
+                bookmarks: pageReadingBookmarks,
+                clearedByTap: readingBookmarkClearedByTap,
+                onAction: onPageReadingBookmarkAction
+            )
         } footer: {
             QuranPageFooter(page: page.localizedNumber)
         } content: { availableContentSize in

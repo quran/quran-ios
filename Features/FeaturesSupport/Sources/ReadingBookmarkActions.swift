@@ -38,14 +38,17 @@ public struct ReadingBookmarkActions {
     }
 
     /// Decides whether to clear, move or set from `bookmark` as the caller last saw it.
+    ///
+    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
     public func toggle(
         _ bookmark: ReadingBookmark,
         at target: ReadingBookmarkTarget,
-        naming: ReadingBookmarkNaming
+        naming: ReadingBookmarkNaming,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> ReadingBookmarkChange {
         let slot = bookmark.slot
         let previous = PlacedReadingBookmark(bookmark)
-        let undo = undo(slot, restoring: previous, to: likely.undoPoint)
+        let undo = undo(slot, restoring: previous, to: likely.undoPoint, failed: undoFailed)
 
         if let previous, target.currentPlaces.contains(previous.place) {
             let cleared = try await service.clearReadingBookmark(in: slot)
@@ -77,12 +80,14 @@ public struct ReadingBookmarkActions {
         return ReadingBookmarkChange(bookmark: ReadingBookmark(placed), toast: toast, action: action)
     }
 
+    /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
     /// - Throws: `ReadingBookmarkInUseError` when `slot` has a name or a place, `TextLengthLimitError` for a bad `name`.
     public func add(
         named name: String,
         in slot: ReadingBookmarkSlot,
         at place: ReadingBookmarkPlace?,
-        quran: Quran
+        quran: Quran,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast?) {
         let undoPoint = likely.undoPoint
         let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
@@ -98,6 +103,7 @@ public struct ReadingBookmarkActions {
                     likely.undone(deleted, to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo adding a reading bookmark")
+                    undoFailed(error)
                 }
             }
         }
@@ -141,7 +147,8 @@ public struct ReadingBookmarkActions {
     private func undo(
         _ slot: ReadingBookmarkSlot,
         restoring previous: PlacedReadingBookmark?,
-        to undoPoint: LikelyReadingBookmark.UndoPoint
+        to undoPoint: LikelyReadingBookmark.UndoPoint,
+        failed: @escaping @MainActor (Error) -> Void
     ) -> () -> Void {
         { [service, likely] in
             Task {
@@ -154,6 +161,7 @@ public struct ReadingBookmarkActions {
                     likely.undone(restored, to: undoPoint)
                 } catch {
                     crasher.recordError(error, reason: "Failed to undo reading bookmark change")
+                    failed(error)
                 }
             }
         }

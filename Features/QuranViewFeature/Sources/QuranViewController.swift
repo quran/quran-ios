@@ -387,7 +387,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
 
     func updateReadingBookmark(_ button: ReaderReadingBookmarkButton) {
         let tap: @MainActor () -> Void = { [weak self] in
-            self?.interactor.onReadingBookmarkButtonTapped()
+            self?.interactor.onReadingBookmarkButtonTapped(button)
         }
         let showAll: @MainActor () -> Void = { [weak self] in
             self?.interactor.onAllReadingBookmarksSelected()
@@ -430,9 +430,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }()
 
     /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
-    lazy var readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark { [weak self] in
-        self?.interactor.onReadingBookmarkButtonTapped()
-    }
+    let readingBookmarkNavigationButton: UIBarButtonItem = .readingBookmark()
 
     /// Not private, for the extension in QuranViewController+ReadingBookmarkPopover.swift.
     var lastReadingBookmarkPopover = ReaderReadingBookmarkPopover()
@@ -441,9 +439,6 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     lazy var rail: ReaderRail = .init(
         viewController: self,
         onMore: { [weak self] in self?.interactor.onMoreBarButtonTapped() },
-        onBookmark: { [weak self] in
-            self?.interactor.onReadingBookmarkButtonTapped()
-        },
         onModeChange: { [weak self] isActive in
             self?.quranView?.showsControlsInSystemBars = isActive
             self?.rail.applyVisibility(animated: false)

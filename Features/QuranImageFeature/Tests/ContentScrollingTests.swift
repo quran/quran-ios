@@ -43,7 +43,7 @@ final class ContentScrollingTests: XCTestCase {
             ),
             overlayService: overlayService
         )
-        let view = ContentImageView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkTap: { _ in })
+        let view = ContentImageView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkAction: { _ in })
         let host = host(view)
         defer { host.window.isHidden = true }
         let scrollView = try XCTUnwrap(findScrollView(in: host.controller.view))
@@ -81,7 +81,7 @@ final class ContentScrollingTests: XCTestCase {
             ),
             overlayService: overlayService
         )
-        let view = ContentLineView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkTap: { _ in })
+        let view = ContentLineView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkAction: { _ in })
         let host = host(view)
         defer { host.window.isHidden = true }
         let scrollView = try XCTUnwrap(findScrollView(in: host.controller.view))
@@ -146,7 +146,7 @@ final class ContentScrollingTests: XCTestCase {
             ),
             overlayService: overlayService
         )
-        let view = ContentLineView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkTap: { _ in })
+        let view = ContentLineView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkAction: { _ in })
         let host = host(view)
         defer { host.window.isHidden = true }
         let scrollView = try XCTUnwrap(findScrollView(in: host.controller.view))
@@ -191,7 +191,7 @@ final class ContentScrollingTests: XCTestCase {
             ),
             overlayService: overlayService
         )
-        let view = ContentImageView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkTap: { _ in })
+        let view = ContentImageView(viewModel: model, onAyahReadingBookmarkTap: { _ in }, onPageReadingBookmarkAction: { _ in })
         let host = host(view)
         let scrollView = try XCTUnwrap(findScrollView(in: host.controller.view))
         return ScrolledPageImage(model: model, host: host, scrollView: scrollView, ayah: ayah)

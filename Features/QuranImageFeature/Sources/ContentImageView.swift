@@ -16,7 +16,7 @@ import SwiftUI
 struct ContentImageView: View {
     @StateObject var viewModel: ContentImageViewModel
     let onAyahReadingBookmarkTap: (AyahNumber) -> Void
-    let onPageReadingBookmarkTap: (CGRect) -> Void
+    let onPageReadingBookmarkAction: (PageReadingBookmarkRibbonsAction) -> Void
 
     var body: some View {
         VStack {
@@ -24,8 +24,9 @@ struct ContentImageView: View {
                 decorations: viewModel.decorations,
                 ayahReadingBookmarks: viewModel.ayahReadingBookmarks,
                 pageReadingBookmarks: viewModel.pageReadingBookmarks,
+                readingBookmarkClearedByTap: viewModel.readingBookmarkClearedByTap,
                 onAyahReadingBookmarkTap: onAyahReadingBookmarkTap,
-                onPageReadingBookmarkTap: onPageReadingBookmarkTap,
+                onPageReadingBookmarkAction: onPageReadingBookmarkAction,
                 image: viewModel.imagePage?.image,
                 page: viewModel.page,
                 scrollToVerse: viewModel.scrollToVerse,
@@ -55,8 +56,9 @@ private struct ContentImageViewBody: View {
     let decorations: ImageDecorations
     var ayahReadingBookmarks: [AyahNumber: [ReadingBookmarkIndicator]] = [:]
     var pageReadingBookmarks: [ReadingBookmarkIndicator] = []
+    var readingBookmarkClearedByTap: PlacedReadingBookmark?
     var onAyahReadingBookmarkTap: (AyahNumber) -> Void = { _ in }
-    var onPageReadingBookmarkTap: (CGRect) -> Void = { _ in }
+    var onPageReadingBookmarkAction: (PageReadingBookmarkRibbonsAction) -> Void = { _ in }
     let image: UIImage?
     let page: Page
     let scrollToVerse: AyahNumber?
@@ -90,7 +92,12 @@ private struct ContentImageViewBody: View {
 
     private var header: some View {
         QuranPageHeader(quarterName: page.localizedQuarterName, suras: page.suras)
-            .pageReadingBookmarkRibbons(page: page, bookmarks: pageReadingBookmarks, onTap: onPageReadingBookmarkTap)
+            .pageReadingBookmarkRibbons(
+                page: page,
+                bookmarks: pageReadingBookmarks,
+                clearedByTap: readingBookmarkClearedByTap,
+                onAction: onPageReadingBookmarkAction
+            )
     }
 }
 

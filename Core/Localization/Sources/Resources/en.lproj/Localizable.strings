@@ -616,7 +616,7 @@
 "sync.runs.empty.body" = "Each sync with Quran.com shows here.";
 /* A sync in the list of syncs: %1$@ is when it ran, such as "Today, 10:42", and %2$@ is what started it, such as "Sync now". */
 "sync.run.title" = "%1$@ · %2$@";
-/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", and a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5". */
+/* Separates the parts of a sync's details, such as "Sent 3 · Received 1", a reading bookmark's name from where it is on the Ayah menu's reading bookmark button, such as "Khatmah · at Al-Fātihah, Ayah 5", and when a note was edited from its word count in the note editor, such as "Edited 2 hours ago · 12 words". */
 "sync.separator" = " · ";
 /* What started a sync: the user tapped Sync now. */
 "sync.run.trigger.manual" = "Sync now";
@@ -666,6 +666,8 @@
 "sync.sign-out.review" = "Review";
 /* Button on an item that doesn't sync: opens its note editor or renames its collection. */
 "sync.held.edit" = "Edit";
+/* Error after tapping Edit on a note that doesn't sync, when the note is no longer on this device. */
+"sync.held.note-not-found" = "This note is no longer on this device. It may have been deleted on another one.";
 /* How VoiceOver reads ayahs across surahs: %1$@ is the start and %2$@ is the end ayah, such as "Al-Baqarah, Ayah 286 to Āli-ʿImrān, Ayah 10". Translators may reorder the placeholders. */
 "quran.range.spoken" = "%1$@ to %2$@";
 /* How VoiceOver reads ayahs in one surah: %1$@ is the first and %2$@ is the last localized ayah number, such as "Ayahs 1 to 10" in "Al-Baqarah, Ayahs 1 to 10". Translators may reorder the placeholders. */

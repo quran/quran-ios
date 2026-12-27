@@ -54,8 +54,18 @@ final class NoteEditorViewModel {
     weak var listener: NoteEditorListener?
     @Published private(set) var reading: Reading
     @Published private(set) var textLengthLimitError: TextLengthLimitError?
-    /// Whether Done is saving, so Cancel waits for it.
+    /// Why saving or deleting failed, other than the note's length.
+    @Published private(set) var error: Error?
+    /// Whether Done or Delete is changing the stored note, so everything else waits for it.
     @Published private(set) var isSaving = false
+    /// The note being edited, or nil until it loads.
+    @Published private(set) var editableNote: EditableNote?
+
+    /// Whether the note is being saved or deleted, or was and the editor is closing, so nothing else may start.
+    var isBusy: Bool { isSaving || isFinished }
+
+    /// The note's verses as runs of consecutive verses, known before the note loads.
+    var ayahRanges: [ClosedRange<AyahNumber>] { verses.consecutiveRanges() }
 
     var minimumNoteBodyLength: Int { Self.minimumNoteBodyLength }
 
@@ -79,7 +89,7 @@ final class NoteEditorViewModel {
 
     /// Unsaved changes block swipe-to-dismiss so the swipe asks to discard them, like Cancel.
     var allowsInteractiveDismissal: Bool {
-        !hasChanges
+        !hasChanges && !isSaving
     }
 
     /// A new note is backed out of with Cancel, so only a saved note offers Delete.
@@ -93,7 +103,7 @@ final class NoteEditorViewModel {
     func fetchNote() async throws -> EditableNote {
         do {
             let versesText = try await getTextForVerses(verses)
-            let ayahRanges = verses.consecutiveRanges()
+            let ayahRanges = ayahRanges
             guard !ayahRanges.isEmpty else {
                 throw NoteEditorError.noVerses
             }
@@ -116,6 +126,9 @@ final class NoteEditorViewModel {
     @discardableResult
     func commitEditsAndExit(dismissOnSave: Bool) async -> Bool {
         logger.info("NoteEditor: done tapped")
+        guard !isBusy else {
+            return false
+        }
         guard hasNoteText else {
             if dismissOnSave {
                 listener?.dismissNoteEditor()
@@ -152,6 +165,7 @@ final class NoteEditorViewModel {
                 showToast(toast)
             }
             if dismissOnSave {
+                isFinished = true
                 listener?.dismissNoteEditor()
             }
             return true
@@ -161,6 +175,7 @@ final class NoteEditorViewModel {
             return false
         } catch {
             crasher.recordError(error, reason: "Failed to set note")
+            show(error)
             return false
         }
     }
@@ -185,16 +200,20 @@ final class NoteEditorViewModel {
     func forceDelete() async {
         logger.info("NoteEditor: force delete note")
         // Delete shows only for a saved note.
-        guard case .edit(let note) = mode else {
+        guard case .edit(let note) = mode, !isBusy else {
             return
         }
 
+        isSaving = true
+        defer { isSaving = false }
         do {
             try await noteService.removeNote(note)
             logger.info("NoteEditor: notes removed")
+            isFinished = true
             listener?.dismissNoteEditor()
         } catch {
             crasher.recordError(error, reason: "Failed to delete note")
+            show(error)
         }
     }
 
@@ -209,8 +228,16 @@ final class NoteEditorViewModel {
     private let textService: QuranTextDataService
     private let readingPreferences = ReadingPreferences.shared
 
-    private var editableNote: EditableNote?
+    /// Whether the note was saved or deleted, so the editor is closing.
+    private var isFinished = false
     private var cancellables: Set<AnyCancellable> = []
+
+    private func show(_ error: Error) {
+        guard !error.isCancelled else {
+            return
+        }
+        self.error = error
+    }
 
     private func observeReadingChanges() {
         readingPreferences.$reading

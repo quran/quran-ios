@@ -15,12 +15,13 @@ import UIx
 public struct NoteEditorView: View {
     // MARK: Lifecycle
 
+    /// A nil `note` shows only the background, until the note loads.
     public init(
-        note: EditableNote,
+        note: EditableNote?,
         done: @escaping () -> Void,
         delete: AsyncAction?
     ) {
-        _note = StateObject(wrappedValue: note)
+        self.note = note
         self.done = done
         self.delete = delete
     }
@@ -28,20 +29,32 @@ public struct NoteEditorView: View {
     // MARK: Public
 
     public var body: some View {
-        NoteEditorContent(
-            note: note,
-            delete: delete
-        )
+        ZStack {
+            NoteEditorBackground()
+            if let note {
+                NoteEditorContent(note: note, delete: delete)
+            }
+        }
         .populateThemeStyle()
+        // Like the Quran pages, the Quiet theme keeps its light colors here though its interface style is dark.
+        .appearanceModeThemeColors()
     }
 
     // MARK: Internal
 
-    @StateObject var note: EditableNote
+    let note: EditableNote?
 
     let done: () -> Void
     /// Nil hides Delete note, like for a note that was never saved.
     let delete: AsyncAction?
+}
+
+private struct NoteEditorBackground: View {
+    @Environment(\.themeColors) private var themeColors
+
+    var body: some View {
+        themeColors.background.ignoresSafeArea()
+    }
 }
 
 @MainActor
@@ -51,9 +64,9 @@ private struct NoteEditorContent: View {
     let delete: AsyncAction?
 
     @Environment(\.locale) private var locale
-    @Environment(\.themeStyle) private var themeStyle
     @Environment(\.themeColors) private var themeColors
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -69,7 +82,7 @@ private struct NoteEditorContent: View {
             TextView(
                 $note.note,
                 editing: $note.editing,
-                textColor: themeStyle.textColor
+                textColor: UIColor(themeColors.text)
             )
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding()
@@ -79,7 +92,6 @@ private struct NoteEditorContent: View {
             footer
         }
         .foregroundColor(themeColors.text)
-        .background(themeColors.background.ignoresSafeArea())
         .contentShape(Rectangle())
         .onTapGesture {
             note.editing = false
@@ -122,30 +134,49 @@ private struct NoteEditorContent: View {
     }
 
     private var footer: some View {
-        HStack(alignment: .firstTextBaseline) {
-            metadata
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            if let delete {
-                AsyncButton(action: delete) {
-                    Text(l("notes.editor.delete"))
-                        .foregroundColor(.red)
-                        .fixedSize(horizontal: true, vertical: false)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                // Side by side, the metadata would wrap at almost every word.
+                VStack(alignment: .leading, spacing: 0) {
+                    metadata
+                        .padding(.top)
+                        .padding(.bottom, delete == nil ? nil : 0)
+                    deleteButton
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline) {
+                    metadata
+                        .padding(.vertical)
+                    deleteButton
                 }
             }
         }
         .font(.footnote)
-        .padding()
+        .padding(.horizontal)
         .background(themeColors.background)
         .overlay(alignment: .top) {
             thinDivider
         }
     }
 
+    @ViewBuilder private var deleteButton: some View {
+        if let delete {
+            AsyncButton(tapPolicy: .ignoreWhileRunning, action: delete) {
+                Text(l("notes.editor.delete"))
+                    .foregroundColor(.red)
+                    .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
+                    // The footer's own padding, inside the button, makes it tall enough to tap.
+                    .padding(.vertical)
+                    .contentShape(Rectangle())
+            }
+        }
+    }
+
     private var metadata: some View {
         metadataText
             .foregroundColor(themeColors.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(Text(note.metadataAccessibilityLabel))
     }
 
@@ -155,7 +186,7 @@ private struct NoteEditorContent: View {
             return wordsCount
         }
 
-        return Text(lFormat("notes.editor.edited", note.editedSince)) + Text(" · ") + wordsCount
+        return Text(lFormat("notes.editor.edited", note.editedSince)) + Text(l("sync.separator")) + wordsCount
     }
 
     private var thinDivider: some View {

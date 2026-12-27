@@ -41,7 +41,8 @@ class NoteEditorTestCase: XCTestCase {
     }
 
     func makeSUT(
-        mode: NoteEditorMode
+        mode: NoteEditorMode,
+        quranFileURL: URL = QuranResources.quranUthmaniV2Database
     ) -> (
         viewModel: NoteEditorViewModel,
         noteService: MobileSyncNoteService,
@@ -57,7 +58,7 @@ class NoteEditorTestCase: XCTestCase {
             noteService: noteService,
             analytics: analytics,
             mode: mode,
-            textService: textService,
+            textService: textService(quranFileURL: quranFileURL),
             signInNudge: makeSignInNudge(),
             showToast: { toasts.shown.append($0) }
         )
@@ -109,10 +110,10 @@ class NoteEditorTestCase: XCTestCase {
         return try await iterator.next() ?? []
     }
 
-    var textService: QuranTextDataService {
+    private func textService(quranFileURL: URL) -> QuranTextDataService {
         QuranTextDataService(
             databasesURL: URL(fileURLWithPath: "/tmp/unavailable-translations-database"),
-            quranFileURL: QuranResources.quranUthmaniV2Database
+            quranFileURL: quranFileURL
         )
     }
 }

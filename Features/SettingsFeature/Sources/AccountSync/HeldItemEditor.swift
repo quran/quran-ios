@@ -7,6 +7,7 @@
 
 import AnnotationsService
 import Foundation
+import Localization
 import NoorUI
 import NoteEditorFeature
 import QuranAnnotations
@@ -19,7 +20,9 @@ import VLogging
 @MainActor
 final class HeldItemEditor: ObservableObject, NoteEditorListener {
     /// The held item is no longer on this device, such as a note deleted on another device since the list showed it.
-    struct ItemNotFoundError: Error {}
+    struct ItemNotFoundError: LocalizedError {
+        var errorDescription: String? { l("sync.held.note-not-found") }
+    }
 
     // MARK: Lifecycle
 

@@ -18,8 +18,8 @@ final class QuranTextViewTests: XCTestCase {
     func test_ayahNumber_withoutIndicators_keepsTheSameTouchTargetHeight() async {
         let sizes = await MainActor.run {
             let verse = Quran.hafsMadani1405.firstVerse
-            let plain = QuranVerseNumber(verse: verse, indicators: [], onTapped: { _ in })
-            let indicated = QuranVerseNumber(verse: verse, indicators: [.note], onTapped: { _ in })
+            let plain = QuranVerseNumber(verse: verse, indicators: [], onTapped: {})
+            let indicated = QuranVerseNumber(verse: verse, indicators: [.note], onTapped: {})
             return (fittingSize(plain), fittingSize(indicated))
         }
         XCTAssertEqual(sizes.0.height, sizes.1.height, accuracy: 1)

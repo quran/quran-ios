@@ -40,7 +40,7 @@ final class AyahMenuListenerSpy: AyahMenuListener {
         bookmarkedVerses = verses
     }
 
-    func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at point: CGPoint) {
+    func showReadingBookmarkMenu(for ayah: AyahNumber, in sourceView: UIView, at rect: CGRect) {
         readingBookmarkMenuAyah = ayah
     }
 }

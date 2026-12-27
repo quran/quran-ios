@@ -234,6 +234,13 @@ final class ContentLineViewModel: ObservableObject {
         return currentLayout.verse(at: localPoint)
     }
 
+    func globalFrame(of ayahs: [AyahNumber]) -> CGRect {
+        ayahs
+            .compactMap { currentLayout?.selectionAnchors(for: $0) }
+            .reduce(CGRect.null) { $0.union($1.start).union($1.end) }
+            .offsetBy(dx: contentFrame.minX, dy: contentFrame.minY)
+    }
+
     // MARK: Private
 
     private let reading: Reading

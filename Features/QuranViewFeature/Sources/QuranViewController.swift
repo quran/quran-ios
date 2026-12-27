@@ -272,15 +272,9 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
         quranView?.setAudioBarHidden(false)
     }
 
-    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at point: CGPoint) {
+    func presentAyahMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect) {
         ayahMenuViewController = viewController
-        popoverPresenter.present(
-            presenting: self,
-            presented: viewController,
-            pointingTo: sourceView,
-            at: CGRect(x: point.x, y: point.y, width: 1, height: 1),
-            permittedArrowDirections: []
-        )
+        popoverPresenter.present(presenting: self, presented: viewController, beside: rect, in: sourceView)
     }
 
     func showToast(_ toast: Toast) {

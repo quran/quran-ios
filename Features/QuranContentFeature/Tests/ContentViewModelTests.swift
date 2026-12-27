@@ -34,7 +34,7 @@ final class ContentViewModelTests: XCTestCase {
         let sut = makeSUT()
         sut.onPageContentAppear(pagingStrategy: .singlePage)
 
-        sut.onViewLongPressStarted(at: .zero, sourceView: UIView(), verse: verse(5))
+        sut.onViewLongPressStarted(at: verse(5))
         scheduler.advance()
 
         XCTAssertEqual(service.overlays.selectedVerses, [verse(5)])
@@ -51,7 +51,7 @@ final class ContentViewModelTests: XCTestCase {
         let sut = makeSUT(initialPage: page(4))
         let pressed = page(3).verses[0]
 
-        sut.onViewLongPressStarted(at: .zero, sourceView: UIView(), verse: pressed)
+        sut.onViewLongPressStarted(at: pressed)
         scheduler.advance()
 
         XCTAssertEqual(service.overlays.selectedVerses, [pressed])

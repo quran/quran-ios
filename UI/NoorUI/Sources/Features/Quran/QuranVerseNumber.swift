@@ -21,11 +21,10 @@ public struct QuranVerseNumber: View {
     let verse: AyahNumber
 
     private let indicators: Set<AyahIndicator>
-    private let onTapped: ((CGPoint) -> Void)?
-    @State private var capsuleFrame: CGRect = .zero
+    private let onTapped: (() -> Void)?
 
     /// A `nil` `onTapped` shows the capsule as a plain label.
-    public init(verse: AyahNumber, indicators: Set<AyahIndicator>, onTapped: ((CGPoint) -> Void)?) {
+    public init(verse: AyahNumber, indicators: Set<AyahIndicator>, onTapped: (() -> Void)?) {
         self.verse = verse
         self.indicators = indicators
         self.onTapped = onTapped
@@ -41,11 +40,8 @@ public struct QuranVerseNumber: View {
     @ViewBuilder
     private var content: some View {
         if let onTapped {
-            Button {
-                onTapped(CGPoint(x: capsuleFrame.midX, y: capsuleFrame.midY))
-            } label: {
+            Button(action: onTapped) {
                 capsule
-                    .onGlobalFrameChanged { capsuleFrame = $0 }
                     .minimumTouchTarget()
             }
             .buttonStyle(.plain)
@@ -90,7 +86,7 @@ public struct QuranVerseNumber: View {
             QuranVerseNumber(
                 verse: verse,
                 indicators: indicators,
-                onTapped: { _ in }
+                onTapped: {}
             )
         }
     }

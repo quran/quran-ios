@@ -16,10 +16,10 @@ import Utilities
 public struct ContentTranslationView: View {
     @StateObject var viewModel: ContentTranslationViewModel
 
-    private let onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?
+    private let onAyahNumberTapped: ((AyahNumber) -> Void)?
 
     /// A `nil` `onAyahNumberTapped` shows the verse numbers without making them tappable.
-    public init(viewModel: @autoclosure @escaping () -> ContentTranslationViewModel, onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?) {
+    public init(viewModel: @autoclosure @escaping () -> ContentTranslationViewModel, onAyahNumberTapped: ((AyahNumber) -> Void)?) {
         _viewModel = StateObject(wrappedValue: viewModel())
         self.onAyahNumberTapped = onAyahNumberTapped
     }
@@ -46,7 +46,8 @@ public struct ContentTranslationView: View {
                 PageGeometryActions(
                     id: ObjectIdentifier(viewModel),
                     word: { _ in nil },
-                    verse: { point in viewModel.ayahAtPoint(point) }
+                    verse: { point in viewModel.ayahAtPoint(point) },
+                    frame: { ayahs in viewModel.globalFrame(of: ayahs) }
                 )
             )
             .onAppear { viewModel.onAppear() }
@@ -70,7 +71,7 @@ private struct ContentTranslationViewBody: View {
     @Binding var footnote: TranslationFootnote?
 
     let openURL: (TranslationURL) -> Void
-    let onAyahNumberTapped: ((AyahNumber, CGPoint) -> Void)?
+    let onAyahNumberTapped: ((AyahNumber) -> Void)?
 
     var body: some View {
         List {

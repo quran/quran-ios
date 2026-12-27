@@ -8,6 +8,7 @@
 
 import Localization
 import QuranAnnotations
+import QuranKit
 import SwiftUI
 import UIx
 
@@ -27,6 +28,12 @@ public struct AyahMenuView: View {
         .preferredContentSizeMatchesScrollView()
     }
 
+    /// The size that shows the whole menu, known before it's on screen.
+    @MainActor public var contentSize: CGSize {
+        UIHostingController(rootView: AyahMenuViewList(dataObject: dataObject))
+            .sizeThatFits(in: CGSize(width: AyahMenuViewList.width, height: .greatestFiniteMagnitude))
+    }
+
     // MARK: Internal
 
     let dataObject: AyahMenuUI.DataObject
@@ -34,6 +41,9 @@ public struct AyahMenuView: View {
 
 private struct AyahMenuViewList: View {
     // MARK: Internal
+
+    /// The menu's width, or the popover's when it offers less.
+    static let width = 320.0
 
     let dataObject: AyahMenuUI.DataObject
 
@@ -51,6 +61,7 @@ private struct AyahMenuViewList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            title
             AyahMenuTiles(tiles: dataObject.tiles)
                 .padding(.horizontal, Self.contentHorizontalPadding)
                 .padding(.vertical, tilesVerticalPadding)
@@ -62,9 +73,6 @@ private struct AyahMenuViewList: View {
 
     // MARK: Private
 
-    /// The menu's width, or the popover's when it offers less.
-    private static let width = 320.0
-
     /// Shared so the tiles, highlight colors, and reading bookmark button line up. Fixed, so large text sizes keep the
     /// width for the tiles.
     private static let contentHorizontalPadding = 12.0
@@ -73,6 +81,15 @@ private struct AyahMenuViewList: View {
 
     @ScaledMetric private var colorsVerticalPadding = 4.0
     @ScaledMetric private var readingBookmarkVerticalPadding = 6.0
+
+    private var title: some View {
+        dataObject.title.view(ofSize: .body, alignment: .center, wrapsWideReferences: true)
+            .semibold()
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Self.contentHorizontalPadding)
+            .padding(.top, tilesVerticalPadding)
+            .accessibilityAddTraits(.isHeader)
+    }
 
     @ViewBuilder private var annotations: some View {
         NoteCircles(
@@ -109,6 +126,17 @@ private struct AyahMenuViewList: View {
 
     private var noteIcon: some View {
         NoorSystemImage.notes.image
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func semibold() -> some View {
+        if #available(iOS 16.0, *) {
+            fontWeight(.semibold)
+        } else {
+            self
+        }
     }
 }
 
@@ -199,7 +227,9 @@ private func previewDataObject(
     state: AyahMenuUI.NoteState,
     isTranslationView: Bool
 ) -> AyahMenuUI.DataObject {
+    let ayahs = Quran.hafsMadani1405.suras[1].verses
     return AyahMenuUI.DataObject(
+        title: "\(ayahRange: ayahs[16] ... ayahs[17])",
         state: state,
         notesTitle: "Notes (3)",
         isInCollection: state == .noted,

@@ -83,8 +83,7 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
 
     private func menuContent(editMode: EditMode) -> some View {
         let page = Quran.hafsMadani1405.pages[1]
-        return ReadingBookmarkMenuContent(
-            error: .constant(nil),
+        let content = ReadingBookmarkMenuContent(
             draftNames: .constant([:]),
             editMode: .constant(editMode),
             items: [
@@ -94,11 +93,13 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
             ],
             currentPlaces: [.page(page)],
             isEnabled: true,
-            start: {},
             saveNames: { _ in true },
             delete: { _ in },
             select: { _ in }
         )
+        return PreferredContentSizeMatchesScrollView {
+            ScrollView { content }
+        }
         .environment(\.locale, Locale(identifier: "en-CA"))
     }
 }

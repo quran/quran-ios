@@ -16,14 +16,13 @@ extension QuranInteractor {
         logger.info("Quran: reading bookmark button tapped")
         if presenter?.dismissReadingBookmarkPopover() == true {
             logger.info("Quran: closed the reading bookmark popover from its button")
-            readingBookmarks.noteRibbonTap()
             return
         }
         switch button.tap {
         case .change(let bookmark, let target):
             logger.info("Quran: change reading bookmark from its button")
             showReadingBookmarkChange(log: analytics.readerBarReadingBookmark) { [self] in
-                try await readingBookmarks.changeFromRibbon(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
+                try await readingBookmarks.toggle(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
             }
         case .choices:
             presentReadingBookmarkPopover(showsList: false)
@@ -68,7 +67,7 @@ extension QuranInteractor {
         logger.info("Quran: clear the only reading bookmark from page \(page.pageNumber) ribbon")
         let target = ReadingBookmarkTarget.pages(page, [page])
         showReadingBookmarkChange(log: analytics.readerPageReadingBookmark) { [self] in
-            try await readingBookmarks.changeFromRibbon(ReadingBookmark(bookmark), at: target, undoFailed: readingBookmarkUndoFailed)
+            try await readingBookmarks.toggle(ReadingBookmark(bookmark), at: target, undoFailed: readingBookmarkUndoFailed)
         }
     }
 

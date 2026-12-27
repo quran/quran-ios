@@ -28,39 +28,16 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
 
     // MARK: Quick taps
 
-    func test_secondTap_withinHalfASecond_isIgnored() async throws {
+    func test_secondTap_rightAfterTheFirst_clearsIt() async throws {
         await observe { $0.isEmpty }
 
-        try await tap(drawnButton(at: [20]))
-        time.uptime += 0.49
+        let first = try await tap(drawnButton(at: [20]))
         let second = try await tap(drawnButton(at: [20]))
         let teal = try await stored(.teal)
-        XCTAssertNil(second)
-        XCTAssertEqual(teal.place, .page(page(20)))
 
-        time.uptime += 0.01
-        let third = try await tap(drawnButton(at: [20]))
-        XCTAssertEqual(third?.action, .clear)
-    }
-
-    func test_secondTap_afterTheClockIsSet_isStillIgnored() async throws {
-        await observe { $0.isEmpty }
-
-        try await tap(drawnButton(at: [20]))
-        time.now += 3600
-        time.uptime += 0.2
-        let second = try await tap(drawnButton(at: [20]))
-
-        XCTAssertNil(second)
-    }
-
-    func test_tap_rightAfterOneThatClosedThePopover_isIgnored() async throws {
-        await observe { $0.isEmpty }
-
-        sut.noteRibbonTap()
-        let change = try await tap(drawnButton(at: [20]))
-
-        XCTAssertNil(change)
+        XCTAssertEqual(first?.action, .setHere)
+        XCTAssertEqual(second?.action, .clear)
+        XCTAssertNil(teal.place)
     }
 
     func test_tap_whileTheFirstIsSaving_isIgnored() async throws {
@@ -71,7 +48,6 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
         while !sut.isChanging {
             await Task.yield()
         }
-        time.uptime += 10
         let second = try await tap(button)
         let firstChange = try await first.value
 
@@ -165,7 +141,7 @@ final class ReaderReadingBookmarkRibbonTests: ReaderReadingBookmarksTestCase {
             XCTFail("A tap changes nothing at once")
             return nil
         }
-        return try await sut.changeFromRibbon(bookmark, at: target, undoFailed: { XCTFail("Undo failed: \($0)") })
+        return try await sut.toggle(bookmark, at: target, undoFailed: { XCTFail("Undo failed: \($0)") })
     }
 
     private func undo(_ change: ReadingBookmarkChange?) throws {

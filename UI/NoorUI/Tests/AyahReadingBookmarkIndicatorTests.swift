@@ -200,7 +200,7 @@ final class AyahReadingBookmarkIndicatorTests: XCTestCase {
         let red = indicator(.red)
         let indicators: Set<AyahIndicator> = [.note, red, teal, orange]
 
-        XCTAssertEqual(indicators.ordered, [teal, orange, red, .note])
+        XCTAssertEqual(indicators.ordered, [teal, red, orange, .note])
         XCTAssertEqual(Set(indicators.ordered.map(\.accessibilityLabel)).count, 4)
         XCTAssertTrue(orange.accessibilityLabel.contains(ReadingBookmarkSlot.orange.displayName))
     }

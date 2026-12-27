@@ -12,26 +12,19 @@ public struct ContinueReadingSection: View {
         readingBookmarks: [PlacedReadingBookmark],
         lastPages: [LastPage],
         selectReadingBookmark: @escaping (PlacedReadingBookmark) -> Void,
-        selectLastPage: @escaping (LastPage) -> Void,
-        deleteReadingBookmark: ItemDeletionAction<PlacedReadingBookmark>? = nil,
-        renameReadingBookmark: ((PlacedReadingBookmark) -> Void)? = nil
+        selectLastPage: @escaping (LastPage) -> Void
     ) {
         self.title = title
         self.readingBookmarks = readingBookmarks
         self.lastPages = lastPages
         self.selectReadingBookmark = selectReadingBookmark
         self.selectLastPage = selectLastPage
-        self.deleteReadingBookmark = deleteReadingBookmark
-        self.renameReadingBookmark = renameReadingBookmark
     }
 
     private let title: String
     private let readingBookmarks: [PlacedReadingBookmark]
     private let lastPages: [LastPage]
     private let selectReadingBookmark: (PlacedReadingBookmark) -> Void
-    private let deleteReadingBookmark: ItemDeletionAction<PlacedReadingBookmark>?
-    private let renameReadingBookmark: ((PlacedReadingBookmark) -> Void)?
-    @Environment(\.editMode) private var editMode
     private let selectLastPage: (LastPage) -> Void
 
     @State private var bookmarksExpanded = false
@@ -68,36 +61,18 @@ public struct ContinueReadingSection: View {
         !readingBookmarks.isEmpty || !lastPages.isEmpty
     }
 
-    /// Editing shows every bookmark, so each one can be deleted.
-    private var isEditingBookmarks: Bool {
-        deleteReadingBookmark != nil && editMode?.wrappedValue.isEditing == true
-    }
-
     private var visibleBookmarks: [SlotIdentifiedBookmark] {
-        let showsAll = bookmarksExpanded || isEditingBookmarks
-        return readingBookmarks.prefix(showsAll ? readingBookmarks.count : 1).map(SlotIdentifiedBookmark.init)
-    }
-
-    private var deleteVisibleBookmark: ItemDeletionAction<SlotIdentifiedBookmark>? {
-        guard let deleteReadingBookmark else {
-            return nil
-        }
-        return { deleteReadingBookmark($0.bookmark) }
+        readingBookmarks.prefix(bookmarksExpanded ? readingBookmarks.count : 1).map(SlotIdentifiedBookmark.init)
     }
 
     @ViewBuilder
     private var bookmarks: some View {
-        NoorListRows(visibleBookmarks, onDelete: deleteVisibleBookmark) { item in
+        ForEach(visibleBookmarks) { item in
             ContinueReadingBookmarkRow(bookmark: item.bookmark) {
                 selectReadingBookmark(item.bookmark)
             }
-            .noorItemContextMenu(
-                isEnabled: !isEditingBookmarks,
-                open: { selectReadingBookmark(item.bookmark) },
-                rename: renameReadingBookmark.map { rename in { rename(item.bookmark) } }
-            )
         }
-        if readingBookmarks.count > 1, !isEditingBookmarks {
+        if readingBookmarks.count > 1 {
             Button {
                 withAnimation(reduceMotion ? nil : NoorAnimation.standard) {
                     bookmarksExpanded.toggle()

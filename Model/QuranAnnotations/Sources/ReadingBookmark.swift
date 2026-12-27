@@ -5,10 +5,11 @@
 import Foundation
 import QuranKit
 
+/// In the order they're shown, the same as `ReadingBookmarks.all`.
 public enum ReadingBookmarkSlot: CaseIterable, Sendable {
     case teal
-    case orange
     case red
+    case orange
 }
 
 public enum ReadingBookmarkPlace: Hashable, Sendable {
@@ -45,6 +46,10 @@ public struct ReadingBookmark: Equatable, Sendable {
     public let place: ReadingBookmarkPlace?
     public let modifiedOn: Date
     public let name: String?
+
+    public var isInUse: Bool {
+        name != nil || place != nil
+    }
 }
 
 /// Adding a reading bookmark in a slot that already has a name or a place.

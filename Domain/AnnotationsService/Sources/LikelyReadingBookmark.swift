@@ -74,6 +74,16 @@ public final class LikelyReadingBookmark: ObservableObject {
         session = session.used(slot.mobileSyncSlot)
     }
 
+    /// For a bookmark added without a place.
+    public func added(_ slot: ReadingBookmarkSlot) {
+        session = session.added(slot.mobileSyncSlot)
+    }
+
+    /// For a bookmark cleared outside the reader.
+    public func cleared(_ slot: ReadingBookmarkSlot) {
+        session = session.cleared(slot.mobileSyncSlot)
+    }
+
     public func deleted(_ slot: ReadingBookmarkSlot) {
         session = session.deleted(slot.mobileSyncSlot)
     }

@@ -4,7 +4,7 @@ import XCTest
 @testable import NoorUI
 
 @MainActor
-final class ContinueReadingBookmarkRowTests: XCTestCase {
+final class ReadingBookmarkListItemTests: XCTestCase {
     private let locale = Locale(identifier: "en")
     private let quran = Quran.hafsMadani1405
     private var timeAgo: String { Date.distantPast.timeAgo() }
@@ -54,10 +54,15 @@ final class ContinueReadingBookmarkRowTests: XCTestCase {
         XCTAssertEqual(text(row.subtitle), text("\(ayah: ayah) · Page 563 · \(timeAgo)"))
     }
 
-    private func makeRow(place: ReadingBookmarkPlace, name: String? = nil) -> ContinueReadingBookmarkRow {
-        ContinueReadingBookmarkRow(
-            bookmark: PlacedReadingBookmark(id: "row", slot: .teal, place: place, modifiedOn: .distantPast, name: name),
-            action: {}
+    func test_unsetBookmark_showsItsNameOrColor() {
+        XCTAssertEqual(text(makeRow(place: nil).title), "Teal")
+        XCTAssertEqual(text(makeRow(place: nil, name: "Hifz").title), "Hifz")
+        XCTAssertEqual(text(makeRow(place: nil).subtitle), "Not set")
+    }
+
+    private func makeRow(place: ReadingBookmarkPlace?, name: String? = nil) -> ReadingBookmarkListItem {
+        ReadingBookmarkListItem(
+            bookmark: ReadingBookmark(id: "row", slot: .teal, place: place, modifiedOn: .distantPast, name: name)
         )
     }
 

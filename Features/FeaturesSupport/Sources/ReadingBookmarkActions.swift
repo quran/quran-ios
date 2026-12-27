@@ -11,7 +11,7 @@ public struct ReadingBookmarkChange {
     public let action: ReadingBookmarkTargetAction
 }
 
-/// Changes reading bookmarks from the reader. All but deleting, and adding without a place, make the reading the likely one.
+/// All but deleting make the bookmark the likely one, though one added without a place only once the Quran opens again.
 @MainActor
 public struct ReadingBookmarkActions {
     // MARK: Lifecycle
@@ -89,6 +89,7 @@ public struct ReadingBookmarkActions {
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast?) {
         let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
         guard let placed = PlacedReadingBookmark(added) else {
+            likely.added(slot)
             return (added, nil)
         }
         likely.use(slot)

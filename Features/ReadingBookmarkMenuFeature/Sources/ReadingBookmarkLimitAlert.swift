@@ -22,4 +22,15 @@ public enum ReadingBookmarkLimitAlert {
         alert.addAction(UIAlertAction(title: l("button.cancel"), style: .cancel))
         return alert
     }
+
+    /// For a screen without an ayah to highlight or save.
+    public static func make() -> UIAlertController {
+        let alert = UIAlertController(
+            title: l("bookmarks.reading.limit.title"),
+            message: l("bookmarks.reading.limit.message-outside-reader"),
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: l("button.ok"), style: .default))
+        return alert
+    }
 }

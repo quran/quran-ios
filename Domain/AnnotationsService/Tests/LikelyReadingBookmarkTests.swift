@@ -47,6 +47,24 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.suggested(in: bookmarks([teal, red]), on: [page(100)]).slot, .teal)
     }
 
+    func test_justAdded_isSuggestedUntilItsUsedOrTheUserSignsOut() {
+        let teal = bookmark(.teal, page: 95, at: 1)
+        let added = ReadingBookmark(id: "red", slot: .red, place: nil, modifiedOn: .distantPast, name: "Memorization")
+        let bookmarks = bookmarks([teal, added])
+        sut.added(.red)
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        XCTAssertEqual(sut.suggested(in: bookmarks, on: [page(100)]).slot, .red)
+
+        let undoPoint = sut.undoPoint
+        sut.use(.red)
+        sut.undone(to: undoPoint)
+        sut.quranOpened(at: .page(page(100)), from: nil)
+        XCTAssertEqual(sut.suggested(in: bookmarks, on: [page(100)]).slot, .red, "Setting it was undone")
+
+        sut.signedOut()
+        XCTAssertEqual(sut.suggested(in: bookmarks, on: [page(100)]).slot, .teal)
+    }
+
     // MARK: Undo
 
     func test_undo_offersTheOneBeforeEvenWhenItWasCleared() {

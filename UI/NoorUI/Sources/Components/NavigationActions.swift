@@ -43,13 +43,6 @@ public enum NavigationBarButton {
         return button
     }
 
-    public static func add(
-        accessibilityLabel: String,
-        action: @escaping @MainActor @Sendable () -> Void
-    ) -> UIBarButtonItem {
-        button(image: NoorSystemImage.plus.uiImage, title: accessibilityLabel, tintColor: nil, action: action)
-    }
-
     /// The destructive Delete All shown while editing a list. Its action gets the button, so a confirmation
     /// can anchor its popover to it.
     public static func deleteAll(action: @escaping @MainActor (UIBarButtonItem) -> Void) -> UIBarButtonItem {

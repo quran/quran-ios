@@ -22,7 +22,7 @@ extension QuranInteractor {
         switch button.tap {
         case .change(let bookmark, let target):
             logger.info("Quran: change reading bookmark from its button")
-            showReadingBookmarkChange(fromBar: true) { [self] in
+            showReadingBookmarkChange(log: analytics.readerBarReadingBookmark) { [self] in
                 try await readingBookmarks.changeFromRibbon(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
             }
         case .choices:
@@ -67,7 +67,7 @@ extension QuranInteractor {
     func clearReadingBookmark(_ bookmark: PlacedReadingBookmark, on page: Page) {
         logger.info("Quran: clear the only reading bookmark from page \(page.pageNumber) ribbon")
         let target = ReadingBookmarkTarget.pages(page, [page])
-        showReadingBookmarkChange(fromBar: false) { [self] in
+        showReadingBookmarkChange(log: analytics.readerPageReadingBookmark) { [self] in
             try await readingBookmarks.changeFromRibbon(ReadingBookmark(bookmark), at: target, undoFailed: readingBookmarkUndoFailed)
         }
     }
@@ -156,23 +156,21 @@ extension QuranInteractor {
             return false
         }
         logger.info("Quran: toggle reading bookmark from the reading bookmark popover")
-        showReadingBookmarkChange(fromBar: true) { [self] in
+        showReadingBookmarkChange(log: analytics.readerBarReadingBookmark) { [self] in
             try await readingBookmarks.toggle(bookmark, at: target, undoFailed: readingBookmarkUndoFailed)
         }
         return true
     }
 
     private func showReadingBookmarkChange(
-        fromBar: Bool,
+        log: @escaping (ReadingBookmarkTargetAction) -> Void,
         _ change: @escaping @MainActor () async throws -> ReadingBookmarkChange?
     ) {
         Task {
             do {
                 if let change = try await change() {
                     presenter?.showToast(change.toast)
-                    if fromBar {
-                        analytics.readerBarReadingBookmark(change.action)
-                    }
+                    log(change.action)
                 }
             } catch is CancellationError {
             } catch {

@@ -14,13 +14,14 @@ enum ReaderBarReadingBookmarksListSource: String {
 
 extension AnalyticsLibrary {
     func readerBarReadingBookmark(_ action: ReadingBookmarkTargetAction) {
-        let value = switch action {
-        case .setHere: "SetHere"
-        case .moveHere: "MoveHere"
-        case .clear: "Clear"
-        }
-        logger.info("Analytics=ReaderBarReadingBookmark. Action: \(value)")
-        logEvent("ReaderBarReadingBookmark", value: value)
+        logger.info("Analytics=ReaderBarReadingBookmark. Action: \(action.analyticsValue)")
+        logEvent("ReaderBarReadingBookmark", value: action.analyticsValue)
+    }
+
+    /// From tapping the ribbon on the page itself.
+    func readerPageReadingBookmark(_ action: ReadingBookmarkTargetAction) {
+        logger.info("Analytics=ReaderPageReadingBookmark. Action: \(action.analyticsValue)")
+        logEvent("ReaderPageReadingBookmark", value: action.analyticsValue)
     }
 
     func readerBarReadingBookmarksList(from source: ReaderBarReadingBookmarksListSource) {
@@ -40,5 +41,15 @@ extension AnalyticsLibrary {
     func readerReadingBookmarkLimitReached() {
         logger.info("Analytics=ReaderReadingBookmarkLimitReached")
         logEvent("ReaderReadingBookmarkLimitReached", value: "true")
+    }
+}
+
+private extension ReadingBookmarkTargetAction {
+    var analyticsValue: String {
+        switch self {
+        case .setHere: "SetHere"
+        case .moveHere: "MoveHere"
+        case .clear: "Clear"
+        }
     }
 }

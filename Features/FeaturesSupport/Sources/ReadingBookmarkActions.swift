@@ -25,15 +25,15 @@ public struct ReadingBookmarkActions {
 
     /// Fires before `suggested(in:at:)` may change for the same bookmarks.
     public var suggestionChanges: AnyPublisher<Void, Never> {
-        likely.$lastUsed.dropFirst().map { _ in }.eraseToAnyPublisher()
+        likely.changes
     }
 
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
         switch target {
         case .pages(_, let pages):
-            bookmarks.suggested(pages: pages.sorted(), lastUsed: likely.lastUsed)
+            likely.suggested(in: bookmarks, on: pages)
         case .ayah(let ayah):
-            bookmarks.suggested(ayah: ayah, lastUsed: likely.lastUsed)
+            likely.suggested(in: bookmarks, on: ayah)
         }
     }
 
@@ -111,7 +111,7 @@ public struct ReadingBookmarkActions {
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
         let undoPoint = likely.undoPoint
         let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
-        likely.deleted(deleted)
+        likely.deleted(bookmark.slot)
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {
                 do {

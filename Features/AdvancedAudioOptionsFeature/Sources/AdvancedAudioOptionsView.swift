@@ -56,7 +56,7 @@ private struct AdvancedAudioOptionsRootView: View {
             repetitionDelay: $viewModel.repetitionDelay,
             playbackRate: viewModel.playbackRate,
             dimsOtherAyahs: $viewModel.dimsOtherAyahs,
-            dismiss: { viewModel.dismiss() },
+            dismiss: { viewModel.close() },
             play: { viewModel.play() },
             updateFromVerseTo: { viewModel.updateFromVerseTo($0) },
             updateToVerseTo: { viewModel.updateToVerseTo($0) },

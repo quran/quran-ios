@@ -48,6 +48,11 @@ public struct ModalPresentationRequest: Identifiable {
     let kind: String
 }
 
+/// Presents and dismisses modals one at a time.
+///
+/// It is the presentation controller's delegate. A presented view controller that conforms to
+/// `UIAdaptivePresentationControllerDelegate` still decides whether it can be dismissed interactively, and hears
+/// about blocked attempts.
 @MainActor
 public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIAdaptivePresentationControllerDelegate {
     // MARK: Public
@@ -69,12 +74,17 @@ public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIA
         }
     }
 
+    public func presentationControllerShouldDismiss(_ presentationController: UIPresentationController) -> Bool {
+        presentedDelegate(of: presentationController)?.presentationControllerShouldDismiss?(presentationController) ?? true
+    }
+
     public func presentationControllerWillDismiss(_ presentationController: UIPresentationController) {
         recordCurrentPresentation(phase: "interactive_dismissing", interactive: true)
     }
 
     public func presentationControllerDidAttemptToDismiss(_ presentationController: UIPresentationController) {
         recordCurrentPresentation(phase: "interactive_dismissal_blocked", interactive: false)
+        presentedDelegate(of: presentationController)?.presentationControllerDidAttemptToDismiss?(presentationController)
     }
 
     public func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
@@ -89,6 +99,10 @@ public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIA
     private var presentationMetadata: [ObjectIdentifier: (owner: String, kind: String)] = [:]
     private var currentOwner: String?
     private var currentKind: String?
+
+    private func presentedDelegate(of presentationController: UIPresentationController) -> UIAdaptivePresentationControllerDelegate? {
+        presentationController.presentedViewController as? UIAdaptivePresentationControllerDelegate
+    }
 
     private func perform(_ action: ModalPresentationStateMachine<UIViewController>.Action?) {
         guard let action else { return }
@@ -154,9 +168,25 @@ public final class ModalPresentationCoordinator: NSObject, ObservableObject, UIA
             perform(action)
             return
         }
-        presentedViewController.dismiss(animated: true) { [weak self, weak presentedViewController] in
-            guard let presentedViewController else { return }
-            self?.didDismiss(presentedViewController)
+        dismiss(presentedViewController)
+    }
+
+    private func dismiss(_ viewController: UIViewController) {
+        // After waiting below, it may have been dismissed, or replaced, already.
+        guard presentedViewController === viewController else { return }
+        guard let presenter = viewController.presentingViewController else {
+            didDismiss(viewController)
+            return
+        }
+        // UIKit may refuse to dismiss it while something it presents is still opening or closing.
+        if viewController.isPresentedViewControllerInTransition,
+           viewController.afterPresentedTransition({ self.dismiss(viewController) })
+        {
+            return
+        }
+        // Dismissed from its presenter, so anything it presents goes with it. Asked itself, it would close only that.
+        presenter.dismiss(animated: true) { [weak self] in
+            self?.didDismiss(viewController)
         }
     }
 

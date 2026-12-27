@@ -30,28 +30,37 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
         options: AdvancedAudioOptions,
         reciterListBuilder: ReciterListBuilder
     ) {
-        let normalizedEnd = max(options.end, options.start)
-        self.options = options
+        var options = options
+        options.end = max(options.end, options.start)
+        let playbackRate = AudioPreferences.shared.playbackRate
+        let endAt = Self.deduceEndAt(
+            from: options.start,
+            to: options.end,
+            preferred: AudioPreferences.shared.audioEnd
+        )
+
+        openingOptions = options
+        openingPlaybackRate = playbackRate
+        openingEndAt = endAt
         self.reciterListBuilder = reciterListBuilder
         reciter = options.reciter
         fromVerse = options.start
-        toVerse = normalizedEnd
+        toVerse = options.end
         verseRuns = options.verseRuns
         listRuns = options.listRuns
         verseDelay = options.verseDelay
         repetitionDelay = options.repetitionDelay
-        playbackRate = AudioPreferences.shared.playbackRate
+        self.playbackRate = playbackRate
         dimsOtherAyahs = QuranContentStatePreferences.shared.dimsOtherAyahs
-        endAt = Self.deduceEndAt(
-            from: options.start,
-            to: normalizedEnd,
-            preferred: AudioPreferences.shared.audioEnd
-        )
+        self.endAt = endAt
     }
 
     // MARK: Internal
 
     weak var listener: AdvancedAudioOptionsListener?
+
+    /// Asks before discarding the changes. The view controller sets it.
+    var confirmDiscard: () -> Void = {}
 
     @Published var fromVerse: AyahNumber
     @Published var toVerse: AyahNumber
@@ -69,6 +78,14 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
     @Published var repetitionDelay: RepetitionDelay
     @Published var verseDelay: VerseDelay
 
+    /// Whether closing would lose a choice that applies on Play.
+    var hasChanges: Bool {
+        currentOptions() != openingOptions
+            || playbackRate != openingPlaybackRate
+            // Editing To picks Custom, which Play doesn't save, so only the range matters then.
+            || (endAt != .custom && endAt != openingEndAt)
+    }
+
     func play() {
         AudioPreferences.shared.playbackRate = playbackRate
         // Only an End at the user picked here becomes the Play up to
@@ -80,7 +97,21 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
         dismiss()
     }
 
+    /// Closes the sheet, asking first when that would lose changes.
+    func close() {
+        guard !isDismissed else {
+            return
+        }
+        if hasChanges {
+            confirmDiscard()
+        } else {
+            dismiss()
+        }
+    }
+
+    /// Closes the sheet without asking.
     func dismiss() {
+        isDismissed = true
         listener?.dismissAudioOptions()
     }
 
@@ -128,9 +159,13 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
 
     // MARK: Private
 
-    private let options: AdvancedAudioOptions
+    private let openingOptions: AdvancedAudioOptions
+    private let openingPlaybackRate: Float
+    private let openingEndAt: EndAtChoice
     private let reciterListBuilder: ReciterListBuilder
     private var didChooseEndAt = false
+    /// The sheet is still up for a moment after it's told to close.
+    private var isDismissed = false
 
     // The saved Play up to preference wins when it explains the range, so the
     // sheet opens on the choice the banner used to fill it.

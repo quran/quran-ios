@@ -723,6 +723,8 @@ private func featuresTargets() -> [[Target]] {
             "ReciterListFeature",
             "QuranAudioKit",
             "QuranLocalization",
+            "UIx",
+            "VLogging",
         ]),
 
         target(type, name: "AudioBannerFeature", dependencies: [

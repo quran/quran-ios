@@ -70,7 +70,10 @@ class AppViewController: UITabBarController, UITabBarControllerDelegate, AppPres
             logger.error("Deep link: home tab is unavailable")
             return
         }
-        presentedViewController?.dismiss(animated: false)
+        if presentedViewController != nil {
+            // Closes everything on top. Asked itself, the presented view controller would close only what it presents.
+            dismiss(animated: false)
+        }
         selectedIndex = 0
         homeTab.popToRootViewController(animated: false)
 

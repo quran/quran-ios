@@ -7,7 +7,7 @@
 //
 
 import ReciterListFeature
-import SwiftUI
+import UIKit
 
 @MainActor
 public struct AdvancedAudioOptionsBuilder {
@@ -21,8 +21,6 @@ public struct AdvancedAudioOptionsBuilder {
         )
         viewModel.listener = listener
 
-        let view = AdvancedAudioOptionsView(viewModel: viewModel)
-        let viewController = UIHostingController(rootView: view)
-        return viewController
+        return AdvancedAudioOptionsViewController(viewModel: viewModel)
     }
 }

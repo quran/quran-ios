@@ -10,7 +10,7 @@ import QueuePlayer
 import QuranAudio
 import QuranKit
 
-public struct AdvancedAudioOptions {
+public struct AdvancedAudioOptions: Equatable {
     // MARK: Lifecycle
 
     public init(reciter: Reciter, start: AyahNumber, end: AyahNumber, verseRuns: Runs, listRuns: Runs, verseDelay: VerseDelay = .none, repetitionDelay: RepetitionDelay = .oneSecond) {

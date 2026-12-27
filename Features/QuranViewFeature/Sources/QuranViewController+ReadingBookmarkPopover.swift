@@ -81,12 +81,13 @@ extension QuranViewController {
     }
 
     func presentReadingBookmarkLimit(_ alert: UIAlertController) {
-        let presenting = presentedViewController ?? self
-        guard !presenting.isBeingPresented, !presenting.isBeingDismissed else {
-            logger.info("Quran: drop the reading bookmark limit while its list opens or closes")
+        // Tapped while its list was still opening or closing.
+        if isPresentedViewControllerInTransition,
+           afterPresentedTransition({ [weak self] in self?.presentReadingBookmarkLimit(alert) })
+        {
             return
         }
-        presenting.present(alert, animated: true)
+        (presentedViewController ?? self).present(alert, animated: true)
     }
 
     // MARK: Private

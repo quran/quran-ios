@@ -788,6 +788,7 @@ private func featuresTargets() -> [[Target]] {
             "QuranLocalization",
             "ReadingBookmarkMenuFeature",
             "ReadingService",
+            "UIx",
             "Utilities",
             mobileCore,
         ], testDependencies: [
@@ -892,6 +893,7 @@ private func featuresTargets() -> [[Target]] {
             "NoorUI",
             "QuranLocalization",
             "NoteEditorFeature",
+            "UIx",
             mobileCore,
         ], testDependencies: [
             "AuthenticationClientFake",

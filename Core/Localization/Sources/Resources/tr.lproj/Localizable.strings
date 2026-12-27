@@ -480,8 +480,6 @@
 "bookmarks.reading.new.add" = "Ekle";
 /* VoiceOver label for the new reading bookmark's color. VoiceOver then reads the color, such as "Red". */
 "bookmarks.reading.new.color" = "Renk";
-/* VoiceOver hint for the button that changes the new reading bookmark's color. %@ is the color a tap changes it to, such as "Orange". */
-"bookmarks.reading.new.color.hint" = "Rengi değiştirir: %@.";
 /* Suggested name for a reading bookmark that keeps the place in the new ayahs someone is memorizing. */
 "bookmarks.reading.suggested-name.memorization" = "Ezber";
 /* Suggested name for a reading bookmark that keeps the place in a khatmah: reading the whole Quran, from start to end. */

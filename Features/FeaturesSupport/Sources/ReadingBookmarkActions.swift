@@ -84,23 +84,12 @@ public struct ReadingBookmarkActions {
         at place: ReadingBookmarkPlace?,
         quran: Quran
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast?) {
-        let undoPoint = likely.undoPoint
         let added = try await service.addReadingBookmark(in: slot, name: name, at: place, quran: quran)
         guard let placed = PlacedReadingBookmark(added) else {
             return (added, nil)
         }
         likely.use(slot)
-        let toast = savedToast(placed, name: placed.name) { [service, likely] in
-            Task {
-                do {
-                    try await service.deleteReadingBookmark(in: slot, quran: quran)
-                    likely.undone(to: undoPoint)
-                } catch {
-                    crasher.recordError(error, reason: "Failed to undo adding a reading bookmark")
-                }
-            }
-        }
-        return (added, toast)
+        return (added, savedToast(placed, name: placed.name, undo: nil))
     }
 
     /// - Parameter undoFailed: Tells the user why Undo changed nothing. The toast can outlive the screen that shows it.
@@ -131,7 +120,7 @@ public struct ReadingBookmarkActions {
     private let likely: LikelyReadingBookmark
     private let explanationPreferences = ReadingBookmarkExplanationPreferences.shared
 
-    private func savedToast(_ bookmark: PlacedReadingBookmark, name: String?, undo: @escaping () -> Void) -> Toast {
+    private func savedToast(_ bookmark: PlacedReadingBookmark, name: String?, undo: (() -> Void)?) -> Toast {
         let showsExplanation = !explanationPreferences.hasExplainedSave
         explanationPreferences.hasExplainedSave = true
         return ReadingBookmarkUndoToast.saved(bookmark, name: name, showsExplanation: showsExplanation, undo: undo)

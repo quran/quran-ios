@@ -117,7 +117,7 @@ build:
 
 build-mobile-core:
 	@test -d "$(MOBILE_CORE_DIR)" || { echo "mobile-core not found at $(MOBILE_CORE_DIR)" >&2; exit 1; }
-	@test -f "$(MOBILE_CORE_DIR)/Package.swift" || { echo "$(MOBILE_CORE_DIR) has no Package.swift; check out mobile-core 0.3.0 or later" >&2; exit 1; }
+	@test -f "$(MOBILE_CORE_DIR)/Package.swift" || { echo "$(MOBILE_CORE_DIR) has no Package.swift; check out mobile-core 0.3.1 or later" >&2; exit 1; }
 	@test -n "$(MOBILE_CORE_XCFRAMEWORK_PATH)" || { echo "MOBILE_CORE_XCFRAMEWORK_PATH is required" >&2; exit 1; }
 	cd "$(MOBILE_CORE_DIR)" && ./gradlew :umbrella:assembleSharedDebugXCFramework
 	@test -d "$(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" || { echo "XCFramework not found at $(MOBILE_CORE_DIR)/$(MOBILE_CORE_XCFRAMEWORK_PATH)" >&2; exit 1; }

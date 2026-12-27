@@ -25,9 +25,9 @@ public struct ReadingBookmarkActions {
     public func suggested(in bookmarks: ReadingBookmarks, at target: ReadingBookmarkTarget) -> ReadingBookmark {
         switch target {
         case .pages(_, let pages):
-            bookmarks.suggested(pages: pages.sorted(), lastUsed: likely.lastUsed)
+            likely.suggested(in: bookmarks, on: pages)
         case .ayah(let ayah):
-            bookmarks.suggested(ayah: ayah, lastUsed: likely.lastUsed)
+            likely.suggested(in: bookmarks, on: ayah)
         }
     }
 

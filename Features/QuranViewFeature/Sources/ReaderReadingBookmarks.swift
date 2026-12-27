@@ -177,7 +177,8 @@ final class ReaderReadingBookmarks {
         for bookmarks: ReadingBookmarks,
         at target: ReadingBookmarkTarget,
         added: @escaping @MainActor (Toast?) -> Void,
-        limitReached: @escaping @MainActor () -> Void
+        limitReached: @escaping @MainActor () -> Void,
+        undoFailed: @escaping @MainActor (Error) -> Void
     ) -> UIViewController? {
         guard !bookmarks.slotsToAdd.isEmpty else {
             return nil
@@ -186,7 +187,8 @@ final class ReaderReadingBookmarks {
             bookmarks: bookmarks,
             place: target.place,
             added: { _, toast in added(toast) },
-            limitReached: limitReached
+            limitReached: limitReached,
+            undoFailed: undoFailed
         )
     }
 

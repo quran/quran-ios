@@ -110,6 +110,10 @@ final class TranslationsListViewModel: ObservableObject {
 
     func startDownloading(_ item: TranslationItem) async {
         let translation = item.info
+        // The list can lag behind a download that has already started, like one still running from the last time it opened.
+        guard progress[translation.id] == nil, downloadsObserver?.runningDownloads.firstMatches(translation) == nil else {
+            return
+        }
         logger.info("Translations: start downloading translation \(translation.id)")
         analytics.downloading(translation: translation)
         downloadStarted(translation)

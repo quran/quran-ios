@@ -69,6 +69,7 @@ private struct TranslationsListViewUI: View {
                     listItem(item, downloaded: true, image: .init(.checkmark_checked)) {
                         await deselectAction(item)
                     }
+                    .accessibilityAddTraits(.isSelected)
                 },
                 onDelete: { item in deleteAction(item) },
                 onMove: moveSelectedItemsAction
@@ -91,7 +92,10 @@ private struct TranslationsListViewUI: View {
                     title: Locale.localizedLanguage(forCode: languageCode),
                     items: translations,
                     listItem: { item in
-                        listItem(item, downloaded: false)
+                        // Only starts the download: once it's running, the accessory cancels it.
+                        listItem(item, downloaded: false, action: item.progress == .notDownloading ? {
+                            await downloadAction(item)
+                        } : nil)
                     },
                     onDelete: nil,
                     onMove: nil

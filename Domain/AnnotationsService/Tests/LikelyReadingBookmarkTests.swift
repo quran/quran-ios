@@ -37,14 +37,14 @@ final class LikelyReadingBookmarkTests: XCTestCase {
         XCTAssertEqual(sut.suggested(in: bookmarks, on: [page(100)]).slot, .red)
     }
 
-    func test_deletedHere_suggestsAnotherFromWhereTheQuranOpened() {
-        let red = bookmark(.red, page: 200, at: 1)
-        sut.quranOpened(at: .page(page(10)), from: .teal)
-        sut.bookmarksChanged(to: bookmarks([bookmark(.teal, page: 10, at: 2), red]))
+    func test_deleted_guessesAgainFromWhereTheQuranOpened() {
+        let teal = bookmark(.teal, page: 9, at: 1)
+        let red = bookmark(.red, page: 200, at: 2)
+        sut.quranOpened(at: .page(page(10)), from: .orange)
 
-        sut.deleted(bookmark(.teal, nil, at: 3))
+        sut.deleted(.orange)
 
-        XCTAssertEqual(sut.lastUsed, .red)
+        XCTAssertEqual(sut.suggested(in: bookmarks([teal, red]), on: [page(100)]).slot, .teal)
     }
 
     // MARK: Undo

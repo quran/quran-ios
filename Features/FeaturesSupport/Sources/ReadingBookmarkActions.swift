@@ -81,7 +81,7 @@ public struct ReadingBookmarkActions {
     ) async throws -> (bookmark: ReadingBookmark, toast: Toast) {
         let undoPoint = likely.undoPoint
         let deleted = try await service.deleteReadingBookmark(in: bookmark.slot, quran: quran)
-        likely.deleted(deleted)
+        likely.deleted(bookmark.slot)
         let toast = ReadingBookmarkUndoToast.deleted(bookmark) { [service, likely] in
             Task {
                 do {

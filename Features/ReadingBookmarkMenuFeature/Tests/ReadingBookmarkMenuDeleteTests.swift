@@ -82,17 +82,16 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         try await service.setReadingBookmark(at: page(5), slot: .teal)
         try await service.addReadingBookmark(in: .orange, name: "Khatmah", at: page(300), quran: quran)
         likely.quranOpened(at: page(300), from: .orange)
-        try await updateLikely()
         await startEditing()
 
         let toast = await sut.delete(.orange)
-        try await updateLikely()
-        XCTAssertEqual(likely.lastUsed, .teal)
+        let suggested = try await suggestedSlot()
+        XCTAssertEqual(suggested, .teal)
 
         try XCTUnwrap(toast?.action).handler()
         await waitUntil { self.likely.lastUsed == .orange }
-        try await updateLikely()
-        XCTAssertEqual(likely.lastUsed, .orange)
+        let restored = try await suggestedSlot()
+        XCTAssertEqual(restored, .orange)
     }
 
     // MARK: Private
@@ -109,11 +108,10 @@ final class ReadingBookmarkMenuDeleteTests: XCTestCase {
         sut.beginEditing()
     }
 
-    /// Passes on what the open reader would observe.
-    private func updateLikely() async throws {
+    private func suggestedSlot() async throws -> ReadingBookmarkSlot {
         var iterator = service.readingBookmarksSequence(quran: quran).makeAsyncIterator()
         let bookmarks = try await iterator.next()
-        likely.bookmarksChanged(to: try XCTUnwrap(bookmarks))
+        return likely.suggested(in: try XCTUnwrap(bookmarks), on: [Page(quran: quran, pageNumber: 100)!]).slot
     }
 
     private func storedBookmark(in slot: ReadingBookmarkSlot) async throws -> ReadingBookmark {

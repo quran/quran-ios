@@ -40,6 +40,7 @@ struct ToastView: View {
             }
         }
         .padding()
+        .frame(maxWidth: maxWidth)
         .toastBackground()
         .padding(.horizontal)
         .onChange(of: voiceOverFocus) { voiceOverFocusChange($0 != nil) }
@@ -58,6 +59,8 @@ struct ToastView: View {
     @ScaledMetric(relativeTo: .subheadline) private var actionHorizontalPadding = 14.0
     @ScaledMetric(relativeTo: .subheadline) private var actionVerticalPadding = 7.0
     @ScaledMetric private var contentSpacing = 12.0
+    /// The same as the audio banner's, which stops growing at accessibility 2.
+    @ScaledMetric private var maxWidth = 500
     @ScaledMetric(relativeTo: .title3) private var iconSlotWidth = 30.0
     @ScaledMetric private var titleSpacing = 2.0
 
@@ -152,9 +155,10 @@ private extension View {
         let shadowOffset: CGFloat = 6
         let shadowRadius: CGFloat = 16
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        // Matches the audio banner: glassEffect can fail at runtime on iOS 26.0.
+        // Matches the audio banner's version check: glassEffect can fail at runtime on iOS 26.0.
         if #available(iOS 26.1, *) {
-            glassEffect(in: shape)
+            // Tinted because plain glass is as white as the page in light mode.
+            glassEffect(.regular.tint(Color.gray.opacity(0.12)), in: shape)
         } else {
             background(
                 shape

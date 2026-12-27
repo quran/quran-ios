@@ -90,18 +90,19 @@ final class ReadingBookmarkMenuLayoutTests: XCTestCase {
                 .init(slot: .orange, name: nil, placement: .ayah(Quran.hafsMadani1405.suras[17].verses[9])),
                 .init(slot: .red, name: nil, placement: .unplaced),
             ]
-        return ReadingBookmarkMenuContent(
-            error: .constant(nil),
+        let content = ReadingBookmarkMenuContent(
             draftNames: .constant([:]),
             editMode: .constant(.inactive),
             items: items,
             currentPlacements: [.page(page)],
             isFirstRun: isFirstRun,
             isEnabled: true,
-            start: {},
             saveNames: { _ in true },
             select: { _ in }
         )
+        return PreferredContentSizeMatchesScrollView {
+            ScrollView { content }
+        }
         .environment(\.locale, Locale(identifier: "en-CA"))
     }
 }

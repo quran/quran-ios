@@ -20,10 +20,18 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     // MARK: Lifecycle
 
-    init(service: MobileSyncReadingBookmarkService, actions: ReadingBookmarkActions, target: Target) {
+    /// - Parameter bookmarks: The bookmarks the caller already has, shown until `start` reads them, or nil.
+    init(
+        service: MobileSyncReadingBookmarkService,
+        actions: ReadingBookmarkActions,
+        target: Target,
+        bookmarks: [ReadingBookmark]? = nil
+    ) {
         self.service = service
         self.actions = actions
         self.target = target
+        storedBookmarks = bookmarks ?? []
+        isLoading = bookmarks == nil
     }
 
     // MARK: Internal
@@ -161,8 +169,8 @@ final class ReadingBookmarkMenuViewModel: ObservableObject {
 
     private let service: MobileSyncReadingBookmarkService
     private let actions: ReadingBookmarkActions
-    @Published private var storedBookmarks: [ReadingBookmark] = []
-    @Published private var isLoading = true
+    @Published private var storedBookmarks: [ReadingBookmark]
+    @Published private var isLoading: Bool
     @Published private(set) var isMutating = false
 
     private func bookmark(in slot: ReadingBookmarkSlot) -> ReadingBookmark? {

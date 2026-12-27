@@ -90,7 +90,7 @@ private struct AyahReadingBookmarkUnderlinesPreview: View {
             .frame(width: 300, height: 260)
             .allowsHitTesting(false)
             .overlay {
-                AyahReadingBookmarkTargets(markers: markers, bookmarks: bookmarks, pressedAyah: $pressedAyah) { ayah, _ in
+                AyahReadingBookmarkTargets(markers: markers, bookmarks: bookmarks, pressedAyah: $pressedAyah) { ayah in
                     tappedAyah = ayah
                 }
             }

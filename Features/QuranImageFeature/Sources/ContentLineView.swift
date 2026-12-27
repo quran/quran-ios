@@ -17,7 +17,7 @@ import UIx
 
 struct ContentLineView: View {
     @StateObject var viewModel: ContentLineViewModel
-    let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
+    let onAyahReadingBookmarkTap: (AyahNumber) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
 
     var body: some View {
@@ -44,7 +44,8 @@ struct ContentLineView: View {
                 PageGeometryActions(
                     id: ObjectIdentifier(viewModel),
                     word: { _ in nil },
-                    verse: { point in viewModel.verseAtGlobalPoint(point) }
+                    verse: { point in viewModel.verseAtGlobalPoint(point) },
+                    frame: { ayahs in viewModel.globalFrame(of: ayahs) }
                 )
             )
             .onAppear { viewModel.onAppear() }
@@ -71,7 +72,7 @@ private struct ContentLineViewBody: View {
     let chromeStyle: QuranPageChromeStyle
     let imageForLine: (Int) -> UIImage?
     let imageForSideline: (String) -> UIImage?
-    let onAyahReadingBookmarkTap: (AyahNumber, CGPoint) -> Void
+    let onAyahReadingBookmarkTap: (AyahNumber) -> Void
     let onPageReadingBookmarkTap: (CGRect) -> Void
     let onGlobalFrameChange: (CGRect) -> Void
 

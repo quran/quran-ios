@@ -17,6 +17,17 @@ import XCTest
 final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     private let oldPageBookmarksCollectionName = AyahBookmarkCollection.oldPageBookmarksName
 
+    func test_start_loadsOnceEverySourceHasArrived() async {
+        let sut = makeSUT()
+        XCTAssertFalse(sut.hasLoaded)
+
+        let task = Task { await sut.start() }
+        defer { task.cancel() }
+
+        await waitUntil { sut.hasLoaded }
+        XCTAssertNotNil(sut.readingBookmarks)
+    }
+
     func test_sorted_sortsCollectionsByName() {
         let collections = BookmarkCollectionsViewModel.sorted([
             collection(name: "Z Collection"),
@@ -167,23 +178,12 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         _ = try await service.createCollection(named: oldPageBookmarksCollectionName)
         let sut = makeSUT(collectionService: service)
         let viewController = BookmarkCollectionsViewController(viewModel: sut)
-        var cancellable: AnyCancellable?
-        let collections = AsyncStream<[AyahBookmarkCollection]> { continuation in
-            cancellable = sut.$collections.sink { continuation.yield($0) }
-        }
-        var iterator = collections.makeAsyncIterator()
 
         let task = Task { await sut.start() }
-        defer {
-            task.cancel()
-            cancellable?.cancel()
-        }
+        defer { task.cancel() }
 
-        while let collections = await iterator.next() {
-            if !BookmarkCollectionsViewModel.deletableCollections(from: collections).isEmpty {
-                break
-            }
-        }
+        // The button waits for the list, which waits for every source.
+        await waitUntil { viewController.navigationItem.rightBarButtonItems?.count == 1 }
 
         let systemEditTitle = UIBarButtonItem(barButtonSystemItem: .edit, target: nil, action: nil).title
         XCTAssertNil(viewController.navigationItem.leftBarButtonItem)

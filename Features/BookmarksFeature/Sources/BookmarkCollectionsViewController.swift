@@ -22,8 +22,14 @@ final class BookmarkCollectionsViewController: UIHostingController<BookmarkColle
         fatalError("init(coder:) has not been implemented")
     }
 
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Shows behind the page until its list has loaded.
+        view.backgroundColor = .systemGroupedBackground
+    }
+
     private var currentEditMode: EditMode? {
-        viewModel.hasDeletableItems ? viewModel.editMode : nil
+        viewModel.hasLoaded && viewModel.hasDeletableItems ? viewModel.editMode : nil
     }
 
     private let viewModel: BookmarkCollectionsViewModel

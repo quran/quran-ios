@@ -237,7 +237,7 @@
 "bookmarks.collections.add" = "إضافة مجموعة";
 "bookmarks.highlights" = "التحديدات";
 /* Line under the Highlights title. Keep it short. */
-"bookmarks.highlights.section-description" = "لوِّن الآية لتبرز في الصفحة.";
+"bookmarks.highlights.section-description" = "ظلِّل الآيات بلون يميّزها في الصفحة.";
 "bookmarks.collections.favorites" = "المفضلة";
 "bookmarks.collections.new" = "مجموعة جديدة...";
 "bookmarks.collections.new.placeholder" = "اسم المجموعة";
@@ -434,7 +434,7 @@
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "علامات موضع القراءة";
 /* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
-"bookmarks.reading.section-description" = "تنتقل معك أثناء القراءة، كالعلامة في المصحف المطبوع.";
+"bookmarks.reading.section-description" = "تنتقل معك أثناء القراءة، كالعلامة المرجعية في المصحف المطبوع.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "عرض أقل";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

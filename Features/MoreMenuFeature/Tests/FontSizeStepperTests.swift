@@ -1,3 +1,4 @@
+import AccessibilityTestSupport
 import Localization
 import QuranText
 import SwiftUI
@@ -84,20 +85,8 @@ final class FontSizeStepperTests: XCTestCase {
 
     @MainActor
     private func accessibilityElements(of view: some View) -> [NSObject] {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
-        window.rootViewController = UIHostingController(rootView: view)
-        window.makeKeyAndVisible()
-        defer { window.isHidden = true }
-        window.layoutIfNeeded()
-        return accessibilityElements(in: window)
-    }
-
-    @MainActor
-    private func accessibilityElements(in object: NSObject) -> [NSObject] {
-        if object.isAccessibilityElement {
-            return [object]
-        }
-        let children = object.accessibilityElements as? [NSObject] ?? (object as? UIView)?.subviews ?? []
-        return children.flatMap { accessibilityElements(in: $0) }
+        let hosted = HostedAccessibilityElements(view)
+        defer { hosted.close() }
+        return hosted.elements
     }
 }

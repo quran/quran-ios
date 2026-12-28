@@ -7,22 +7,24 @@ import UIKit
 
 /// A SwiftUI view in a window, to read what VoiceOver reads. Elements inside a scroll view aren't exposed to tests.
 @MainActor
-final class HostedAccessibilityElements {
+public final class HostedAccessibilityElements {
     // MARK: Lifecycle
 
-    init(_ view: some View) {
+    public init(_ view: some View, width: CGFloat = 390) {
+        SimulatorAccessibility.enable()
+        window = UIWindow(frame: CGRect(x: 0, y: 0, width: width, height: 844))
         window.rootViewController = UIHostingController(rootView: view)
         window.makeKeyAndVisible()
         window.layoutIfNeeded()
     }
 
-    // MARK: Internal
+    // MARK: Public
 
-    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    public let window: UIWindow
 
-    var elements: [NSObject] { elements(in: window) }
+    public var elements: [NSObject] { elements(in: window) }
 
-    func close() {
+    public func close() {
         window.isHidden = true
     }
 

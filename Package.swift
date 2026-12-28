@@ -180,6 +180,7 @@ private func uiTargets() -> [[Target]] {
             "ViewConstrainer",
             "VLogging",
         ]),
+        target(type, name: "AccessibilityTestSupport", hasTests: false),
         target(type, name: "NoorFont", hasTests: false, resources: [
             .process("Resources"),
         ]),
@@ -203,6 +204,7 @@ private func uiTargets() -> [[Target]] {
             .process("Colors/Colors.xcassets"),
             .process("Images/Images.xcassets"),
         ], testDependencies: [
+            "AccessibilityTestSupport",
             "Localization",
             "QuranAudio",
             "QuranKit",
@@ -760,6 +762,8 @@ private func featuresTargets() -> [[Target]] {
             "NoorUI",
             "QuranTextKit",
             "WordTextService",
+        ], testDependencies: [
+            "AccessibilityTestSupport",
         ]),
 
         target(type, name: "NoteEditorFeature", dependencies: [
@@ -841,6 +845,7 @@ private func featuresTargets() -> [[Target]] {
             "QuranGeometry",
             "QuranKit",
         ], testDependencies: [
+            "AccessibilityTestSupport",
             "BatchDownloaderFake",
             "QuranKit",
             "SystemDependenciesFake",

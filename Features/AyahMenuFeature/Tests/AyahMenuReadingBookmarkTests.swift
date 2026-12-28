@@ -134,6 +134,30 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
         XCTAssertFalse(listener.didDismiss)
     }
 
+    func test_loadReadingBookmarks_whenOpenedBeforeTheyLoad_enablesTheButton() async throws {
+        try await place(.teal, at: ayah(5))
+        let sut = makeSUT(verses: [ayah(2)], readingBookmarks: nil)
+        XCTAssertEqual(sut.readingBookmarkState, .loading)
+
+        let changed = await sut.loadReadingBookmarks()
+
+        XCTAssertTrue(changed)
+        XCTAssertEqual(readingBookmarkRow(sut)?.location, .elsewhere(.ayah(ayah(5))))
+        await sut.toggleReadingBookmark()
+        let teal = try await storedBookmark(in: .teal)
+        XCTAssertEqual(teal?.place, .ayah(ayah(2)))
+    }
+
+    func test_loadReadingBookmarks_whenAlreadyLoaded_changesNothing() async throws {
+        let sut = try await makeSUT(verses: [ayah(2)])
+        let state = sut.readingBookmarkState
+
+        let changed = await sut.loadReadingBookmarks()
+
+        XCTAssertFalse(changed)
+        XCTAssertEqual(sut.readingBookmarkState, state)
+    }
+
     func test_toggleToast_callsAnUnnamedLikelyReadingAReadingBookmark() async throws {
         var toasts: [Toast] = []
         let sut = try await makeSUT(verses: [ayah(2)]) { toasts.append($0) }
@@ -239,6 +263,7 @@ final class AyahMenuReadingBookmarkTests: XCTestCase {
             highlightVerses: [:],
             bookmarkedVerses: [],
             readingBookmarks: readingBookmarks,
+            readingBookmarkService: service,
             readingBookmarkActions: ReadingBookmarkActions(service: service, likely: likely),
             showToast: showToast
         ))

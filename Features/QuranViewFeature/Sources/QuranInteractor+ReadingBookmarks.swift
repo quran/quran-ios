@@ -74,7 +74,7 @@ extension QuranInteractor {
     /// Closes the list if it's still open, to show the error.
     var readingBookmarkUndoFailed: @MainActor (Error) -> Void {
         { [weak self] error in
-            logger.info("Quran: reading bookmark change couldn't be undone: \(error)")
+            logger.info("Quran: reading bookmark change or its undo failed: \(error)")
             self?.showError(error)
         }
     }

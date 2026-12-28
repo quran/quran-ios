@@ -18,13 +18,15 @@ public struct ReadingBookmarkMenuBuilder {
 
     // MARK: Public
 
+    /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
     public func build(
         page: Page,
         pages: [Page],
+        bookmarks: ReadingBookmarks?,
         add: @escaping @MainActor (ReadingBookmarks, ReadingBookmarkTarget) -> Void,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) -> UIViewController {
-        build(target: .pages(page, pages), add: add, undoFailed: undoFailed)
+        build(target: .pages(page, pages), bookmarks: bookmarks, add: add, undoFailed: undoFailed)
     }
 
     /// - Parameter bookmarks: The reader's bookmarks, so the list opens at its full height, or nil while they load.
@@ -66,7 +68,7 @@ public struct ReadingBookmarkMenuBuilder {
 
     private func build(
         target: ReadingBookmarkMenuViewModel.Target,
-        bookmarks: ReadingBookmarks? = nil,
+        bookmarks: ReadingBookmarks?,
         add: @escaping ReadingBookmarkMenuViewModel.Add,
         undoFailed: @escaping @MainActor (Error) -> Void
     ) -> UIViewController {

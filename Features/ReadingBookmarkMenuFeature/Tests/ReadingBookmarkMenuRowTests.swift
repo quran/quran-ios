@@ -67,9 +67,9 @@ final class ReadingBookmarkMenuRowTests: XCTestCase {
     func test_edit_offersDeleteOnlyForABookmarkInUse() {
         let here = ReadingBookmarkPlace.ayah(ayah(2))
 
-        XCTAssertTrue(makeRow(place: here, target: here).canDelete)
-        XCTAssertTrue(makeRow(name: "Khatmah", place: nil, target: here).canDelete)
-        XCTAssertFalse(makeRow(place: nil, target: here).canDelete)
+        XCTAssertTrue(makeRow(place: here, target: here).item.canDelete)
+        XCTAssertTrue(makeRow(name: "Khatmah", place: nil, target: here).item.canDelete)
+        XCTAssertFalse(makeRow(place: nil, target: here).item.canDelete)
     }
 
     private func makeRow(

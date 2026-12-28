@@ -139,7 +139,7 @@ final class ReaderReadingBookmarks {
         guard let page = pages.min() else {
             return nil
         }
-        return menuBuilder.build(page: page, pages: pages, add: add, undoFailed: undoFailed)
+        return menuBuilder.build(page: page, pages: pages, bookmarks: loadedBookmarks, add: add, undoFailed: undoFailed)
     }
 
     func list(

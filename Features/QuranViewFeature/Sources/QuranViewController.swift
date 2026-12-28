@@ -282,13 +282,7 @@ class QuranViewController: BaseViewController, QuranViewDelegate,
     }
 
     func presentReadingBookmarkMenu(_ viewController: UIViewController, in sourceView: UIView, at rect: CGRect) {
-        popoverPresenter.present(
-            presenting: self,
-            presented: viewController,
-            pointingTo: sourceView,
-            at: rect,
-            permittedArrowDirections: []
-        )
+        popoverPresenter.present(presenting: self, presented: viewController, beside: rect, in: sourceView)
     }
 
     func presentBookmarkAyahs(_ viewController: UIViewController) {

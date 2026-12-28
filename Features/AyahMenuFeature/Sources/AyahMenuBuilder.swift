@@ -63,6 +63,7 @@ public struct AyahMenuBuilder {
             databasesURL: container.databasesURL,
             quranFileURL: container.quranUthmaniV2Database
         )
+        let readingBookmarkService = container.readingBookmarkService()
         let deps = AyahMenuViewModel.Deps(
             sourceView: input.sourceView,
             sourceRect: input.sourceRect,
@@ -74,8 +75,9 @@ public struct AyahMenuBuilder {
             highlightVerses: input.highlightVerses,
             bookmarkedVerses: input.bookmarkedVerses,
             readingBookmarks: input.readingBookmarks,
+            readingBookmarkService: readingBookmarkService,
             readingBookmarkActions: ReadingBookmarkActions(
-                service: container.readingBookmarkService(),
+                service: readingBookmarkService,
                 likely: container.likelyReadingBookmark
             ),
             showToast: { [weak sourceView = input.sourceView] toast in

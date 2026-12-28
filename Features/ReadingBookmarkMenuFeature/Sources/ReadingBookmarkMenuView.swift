@@ -30,6 +30,9 @@ struct ReadingBookmarkMenuView: View {
         .task {
             await viewModel.start()
         }
+        .onDisappear {
+            Task { await viewModel.saveNamesOnClose() }
+        }
         .errorAlert(error: $viewModel.error)
     }
 
@@ -80,6 +83,13 @@ struct ReadingBookmarkMenuContent: View {
     @ScaledMetric private var addVerticalPadding = 12.0
     @ScaledMetric private var iconLength = 24.0
 
+    /// Extends the Edit button's tap target past its text, to 44 points, without moving the text.
+    private let editTapInset = 15.0
+
+    private var canEdit: Bool {
+        !items.isEmpty && isEnabled
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             header
@@ -99,6 +109,7 @@ struct ReadingBookmarkMenuContent: View {
                     ),
                     isEnabled: isEnabled,
                     editMode: editMode,
+                    reservesDeleteSpace: items.contains(where: \.canDelete),
                     save: { await saveNames([item.slot]) },
                     delete: { await delete(item.slot) },
                     select: { await select(item.slot) }
@@ -151,8 +162,14 @@ struct ReadingBookmarkMenuContent: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                 EditModeButton(editMode: $editMode)
-                    .buttonStyle(.plain)
-                    .disabled(items.isEmpty || !isEnabled)
+                    .buttonStyle(CustomButtonStyle { button in
+                        button.label
+                            .opacity(button.isPressed || !canEdit ? 0.4 : 1)
+                            .padding(editTapInset)
+                            .contentShape(Rectangle())
+                    })
+                    .padding(-editTapInset)
+                    .disabled(!canEdit)
             }
             .font(.subheadline.weight(.semibold))
             Text(l("bookmarks.reading.description"))

@@ -124,6 +124,23 @@ class DatabaseConnectionTests: XCTestCase {
         XCTAssertFalse(testURL.isReachable)
     }
 
+    func test_failingToOpenKeepsTheFile() async throws {
+        // Opening a file without read permission fails with SQLITE_CANTOPEN.
+        try Data().write(to: testURL)
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: testURL.path)
+
+        let connection = DatabaseConnection(url: testURL)
+        do {
+            _ = try await connection.readNames()
+            XCTFail("Expected an error")
+        } catch {
+            guard case .badFile? = error as? SQLitePersistence.PersistenceError else { return XCTFail("\(error)") }
+        }
+
+        // The contents weren't read, so they may be good.
+        XCTAssertTrue(testURL.isReachable)
+    }
+
     func test_persistenceErrorThrownWhileReadingIsKept() async throws {
         let connection = DatabaseConnection(url: testURL, readonly: false)
         try await connection.createNamesTable()

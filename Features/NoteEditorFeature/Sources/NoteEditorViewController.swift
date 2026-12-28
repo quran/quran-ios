@@ -35,17 +35,25 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         super.viewDidLoad()
 
         presentationController?.delegate = self
+        addFullScreenChild(buildNavigationController())
+        observeErrors()
         observeTextLengthLimitErrors()
-        observeSaving()
+        observeBarButtonStates()
 
         Task {
             do {
-                let note = try await viewModel.fetchNote()
-                setNote(note)
+                editorController.rootView = editorView(note: try await viewModel.fetchNote())
             } catch {
-                showErrorAlert(error: error)
+                loadError = error
+                showLoadErrorIfPossible()
             }
         }
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        hasAppeared = true
+        showLoadErrorIfPossible()
     }
 
     func presentationControllerShouldDismiss(_ presentationController: UIPresentationController) -> Bool {
@@ -68,10 +76,38 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
         self?.cancel()
     }
 
-    private func observeSaving() {
+    private lazy var doneButton = NavigationBarButton.done { [weak self] in
+        self?.done()
+    }
+
+    private lazy var editorController = UIHostingController(rootView: editorView(note: nil))
+    private var hasAppeared = false
+    private var loadError: Error?
+
+    /// UIKit drops an alert presented while the sheet is still opening, so an early failure waits for it.
+    private func showLoadErrorIfPossible() {
+        guard hasAppeared, let loadError else {
+            return
+        }
+        self.loadError = nil
+        showErrorAlert(error: loadError)
+    }
+
+    private func observeBarButtonStates() {
         viewModel.$isSaving
-            .sink { [weak self] isSaving in
+            .combineLatest(viewModel.$editableNote)
+            .sink { [weak self] isSaving, editableNote in
                 self?.cancelButton.isEnabled = !isSaving
+                self?.doneButton.isEnabled = editableNote != nil && !isSaving
+            }
+            .store(in: &cancellables)
+    }
+
+    private func observeErrors() {
+        viewModel.$error
+            .compactMap { $0 }
+            .sink { [weak self] error in
+                self?.showErrorAlert(error: error)
             }
             .store(in: &cancellables)
     }
@@ -85,47 +121,42 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
             .store(in: &cancellables)
     }
 
-    private func setNote(_ note: EditableNote) {
+    private func editorView(note: EditableNote?) -> NoteEditorView {
         let delete: @MainActor @Sendable () async -> Void = { [weak self] in await self?.delete() }
-        let noteEditor = NoteEditorView(
+        return NoteEditorView(
             note: note,
             done: { [weak self] in self?.done() },
             delete: viewModel.canDeleteNote ? delete : nil
         )
-        let viewController = UIHostingController(rootView: noteEditor)
-        let navigationController = buildNavigationController(rootViewController: viewController, note: note)
-        addFullScreenChild(navigationController)
     }
 
-    private func buildNavigationController(rootViewController: UIViewController, note: EditableNote) -> UINavigationController {
-        let doneButton = NavigationBarButton.done { [weak self] in
-            self?.done()
-        }
-
-        let title: MultipartText = "\(ayahRanges: note.ayahRanges)"
-        let titleLabel = UILabel()
-        titleLabel.attributedText = title.attributedString(ofSize: .body)
-        titleLabel.accessibilityLabel = title.accessibilityText
-        titleLabel.adjustsFontForContentSizeCategory = true
-
-        rootViewController.navigationItem.largeTitleDisplayMode = .never
-        rootViewController.navigationItem.titleView = titleLabel
+    private func buildNavigationController() -> UINavigationController {
+        let navigationItem = editorController.navigationItem
+        navigationItem.largeTitleDisplayMode = .never
+        navigationItem.titleView = buildTitleLabel()
         // iPhone Duo's vertical bar stacks the leading item above the trailing one: Cancel above Done.
-        rootViewController.navigationItem.leftBarButtonItem = cancelButton
-        rootViewController.navigationItem.rightBarButtonItem = doneButton
+        navigationItem.leftBarButtonItem = cancelButton
+        navigationItem.rightBarButtonItem = doneButton
 
-        let navigationController = UINavigationController(rootViewController: rootViewController)
-        let themeStyle = ThemeService.shared.themeStyle
+        let navigationController = UINavigationController(rootViewController: editorController)
+        // The editor's background shows through the bar.
         let appearance = UINavigationBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = themeStyle.backgroundColor
-        appearance.shadowColor = .clear
+        appearance.configureWithTransparentBackground()
 
         navigationController.navigationBar.standardAppearance = appearance
         navigationController.navigationBar.scrollEdgeAppearance = appearance
         navigationController.navigationBar.compactAppearance = appearance
-        navigationController.view.backgroundColor = themeStyle.backgroundColor
         return navigationController
+    }
+
+    private func buildTitleLabel() -> UILabel {
+        let title: MultipartText = "\(ayahRanges: viewModel.ayahRanges)"
+        let label = UILabel()
+        // Stops growing past the largest non-accessibility size, like the system's navigation titles. The bar doesn't
+        // make room for a label that grows while the editor is open, so it would cut the title off.
+        label.attributedText = title.attributedString(ofSize: .body, maximumContentSizeCategory: .extraExtraExtraLarge)
+        label.accessibilityLabel = title.accessibilityText
+        return label
     }
 
     private func done() {
@@ -140,7 +171,7 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     private func cancel() {
-        guard !viewModel.isSaving else {
+        guard !viewModel.isBusy else {
             return
         }
         if viewModel.cancel() {
@@ -153,6 +184,9 @@ final class NoteEditorViewController: BaseViewController, UIAdaptivePresentation
     }
 
     private func delete() async {
+        guard !viewModel.isBusy else {
+            return
+        }
         logger.info("NoteEditor: delete note")
         if viewModel.hasNoteText {
             logger.info("NoteEditor: confirm note deletion")

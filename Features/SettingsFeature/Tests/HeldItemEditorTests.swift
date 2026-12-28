@@ -2,6 +2,7 @@
 import AnnotationsService
 import AppDependenciesFake
 import Foundation
+import Localization
 import MobileCore
 import MobileCoreTestSupport
 import NoorUI
@@ -60,6 +61,7 @@ final class HeldItemEditorTests: XCTestCase {
         await sut.edit(.note(id: "deleted-on-another-device"))
 
         XCTAssertTrue(sut.error is HeldItemEditor.ItemNotFoundError)
+        XCTAssertEqual((sut.error as? LocalizedError)?.errorDescription, l("sync.held.note-not-found"))
     }
 
     /// A cancelled task usually reads no notes rather than throwing, which must not read as a missing note.

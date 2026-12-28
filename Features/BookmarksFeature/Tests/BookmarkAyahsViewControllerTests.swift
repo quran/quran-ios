@@ -55,6 +55,39 @@ final class BookmarkAyahsViewControllerTests: BookmarkCollectionsTestCase {
         XCTAssertNil(sheet.childForPreferredVerticalBarBehavior)
     }
 
+    /// By default a sheet covers the whole screen on an iPhone in landscape.
+    func test_sheet_keepsItsOwnWidthInLandscape_whileSearching() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sut = try XCTUnwrap(
+            BookmarkAyahsBuilder(container: AppDependenciesFake()).build(verses: [], collections: []) as? UINavigationController
+        )
+        let sheet = try XCTUnwrap(sut.sheetPresentationController)
+        showInWindow(sut, size: CGSize(width: 844, height: 390), verticalSizeClass: .compact)
+        XCTAssertTrue(sheet.prefersEdgeAttachedInCompactHeight)
+        XCTAssertTrue(sheet.widthFollowsPreferredContentSizeWhenEdgeAttached)
+        XCTAssertFalse(sheet.prefersPageSizing)
+        XCTAssertEqual(sut.preferredContentSize.width, 400)
+
+        let searchController = try XCTUnwrap(sut.topViewController?.navigationItem.searchController)
+        searchController.isActive = true
+        sut.view.layoutIfNeeded()
+
+        XCTAssertTrue(searchController.isActive)
+        XCTAssertEqual(sut.preferredContentSize.width, 400)
+    }
+
+    func test_sheet_inPortrait_staysAPageSheet() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sut = BookmarkAyahsBuilder(container: AppDependenciesFake()).build(verses: [], collections: [])
+        let sheet = try XCTUnwrap(sut.sheetPresentationController)
+
+        showInWindow(sut, verticalSizeClass: .regular)
+
+        XCTAssertEqual(sut.modalPresentationStyle, .pageSheet)
+        XCTAssertTrue(sheet.prefersPageSizing)
+        XCTAssertEqual(sut.preferredContentSize, .zero)
+    }
+
     private func showSearching(for term: String, viewModel: BookmarkAyahsViewModel) throws -> UISearchController {
         let sut = BookmarkAyahsViewController(viewModel: viewModel)
         showInWindow(UINavigationController(rootViewController: sut))
@@ -69,8 +102,15 @@ final class BookmarkAyahsViewControllerTests: BookmarkCollectionsTestCase {
         return searchController
     }
 
-    private func showInWindow(_ viewController: UIViewController) {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+    private func showInWindow(
+        _ viewController: UIViewController,
+        size: CGSize = CGSize(width: 390, height: 844),
+        verticalSizeClass: UIUserInterfaceSizeClass? = nil
+    ) {
+        let window = UIWindow(frame: CGRect(origin: .zero, size: size))
+        if #available(iOS 17.0, *), let verticalSizeClass {
+            window.traitOverrides.verticalSizeClass = verticalSizeClass
+        }
         window.rootViewController = viewController
         window.makeKeyAndVisible()
         window.layoutIfNeeded()

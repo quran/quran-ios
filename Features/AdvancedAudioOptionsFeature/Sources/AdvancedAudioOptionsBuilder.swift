@@ -8,6 +8,7 @@
 
 import ReciterListFeature
 import UIKit
+import UIx
 
 @MainActor
 public struct AdvancedAudioOptionsBuilder {
@@ -21,6 +22,8 @@ public struct AdvancedAudioOptionsBuilder {
         )
         viewModel.listener = listener
 
-        return AdvancedAudioOptionsViewController(viewModel: viewModel)
+        let viewController = AdvancedAudioOptionsViewController(viewModel: viewModel)
+        viewController.limitSheetWidthInCompactHeight()
+        return viewController
     }
 }

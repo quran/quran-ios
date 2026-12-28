@@ -9,6 +9,7 @@ import NoorUI
 import QuranAnnotations
 import QuranKit
 import UIKit
+import UIx
 
 @MainActor
 public struct BookmarkAyahsBuilder {
@@ -54,6 +55,7 @@ public struct BookmarkAyahsBuilder {
         let navigationController = BaseNavigationController(rootViewController: viewController)
         // iPhone keeps the page sheet, since a form sheet is also smaller on the unfolded iPhone Duo.
         navigationController.modalPresentationStyle = UIDevice.current.userInterfaceIdiom == .pad ? .formSheet : .pageSheet
+        navigationController.limitSheetWidthInCompactHeight()
         return navigationController
     }
 }

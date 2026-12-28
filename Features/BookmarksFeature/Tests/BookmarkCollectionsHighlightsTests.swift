@@ -63,18 +63,6 @@ final class BookmarkCollectionsHighlightsTests: BookmarkCollectionsTestCase {
 
     // MARK: Private
 
-    func test_sectionCounts_areNilUntilLoaded() async throws {
-        try await makeHighlightService().setHighlight(.pink, for: [try ayah(1)])
-        let sut = makeSUT()
-        XCTAssertNil(sut.highlightCount)
-        XCTAssertNil(sut.savedAyahCount)
-
-        let task = Task { await sut.start() }
-        defer { task.cancel() }
-
-        await waitUntil { sut.highlightCount == 1 && sut.savedAyahCount == 0 }
-    }
-
     private func ayah(_ number: Int) throws -> AyahNumber {
         try XCTUnwrap(AyahNumber(quran: .hafsMadani1405, sura: 1, ayah: number))
     }

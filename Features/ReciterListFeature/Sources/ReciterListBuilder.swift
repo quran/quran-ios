@@ -9,6 +9,7 @@
 import QuranAudio
 import ReciterService
 import UIKit
+import UIx
 
 public struct ReciterListBuilder {
     // MARK: Lifecycle
@@ -17,8 +18,10 @@ public struct ReciterListBuilder {
 
     // MARK: Public
 
-    /// - Parameter selectedReciter: The reciter the list ticks. Pass it when the current choice isn't saved yet;
-    ///   `nil` ticks the saved reciter.
+    /// - Parameters:
+    ///   - standalone: Whether the list is presented as its own sheet, rather than pushed.
+    ///   - selectedReciter: The reciter the list ticks. Pass it when the current choice isn't saved yet;
+    ///     `nil` ticks the saved reciter.
     @MainActor
     public func build(
         withListener listener: ReciterListListener,
@@ -32,6 +35,9 @@ public struct ReciterListBuilder {
         )
         let viewController = ReciterListViewController(viewModel: viewModel)
         viewModel.listener = listener
+        if standalone {
+            viewController.limitSheetWidthInCompactHeight()
+        }
         return viewController
     }
 }

@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Құранды оқыған кезде, ағымдағы бетті белгілеу үшін бетбелгі түймесін басыңыз.";
 "bookmarks.delete-all" = "Барлығын жою";
 "bookmarks.collections" = "Жинақтар";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Аят бетбелгілерін тақырып бойынша реттеңіз, мысалы, Дұғалар.";
 "bookmarks.collections.add" = "Жинақ қосу";
 "bookmarks.highlights" = "Бөлектеулер";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Аят бетте көзге түсуі үшін оны түспен бөлектеңіз.";
 "bookmarks.collections.favorites" = "Таңдаулылар";
-"bookmarks.collections.mine" = "Бетбелгі жинақтары";
 "bookmarks.collections.new" = "Жаңа жинақ...";
 "bookmarks.collections.new.placeholder" = "Жинақ атауы";
 "bookmarks.collections.name.empty" = "Жинақ атауы бос болмауы керек.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Оқуды жалғастыру";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Оқу бетбелгілері";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Оқыған сайын жылжиды, кәдімгі бетбелгі сияқты.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Азырақ көрсету";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

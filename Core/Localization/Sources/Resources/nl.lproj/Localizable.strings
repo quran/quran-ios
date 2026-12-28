@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Tik tijdens het lezen van de Koran op de knop Bladwijzer om de huidige pagina te markeren.";
 "bookmarks.delete-all" = "Alles verwijderen";
 "bookmarks.collections" = "Verzamelingen";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Orden je ayah-bladwijzers op thema, zoals Dua's.";
 "bookmarks.collections.add" = "Verzameling toevoegen";
 "bookmarks.highlights" = "Markeringen";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Kleur een ayah zodat die opvalt op de pagina.";
 "bookmarks.collections.favorites" = "Favorieten";
-"bookmarks.collections.mine" = "Bladwijzerverzamelingen";
 "bookmarks.collections.new" = "Nieuwe verzameling...";
 "bookmarks.collections.new.placeholder" = "Naam van verzameling";
 "bookmarks.collections.name.empty" = "De naam van een verzameling mag niet leeg zijn.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Verder lezen";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Leesbladwijzers";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Schuift mee terwijl je leest, zoals een boekenlegger.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Minder tonen";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

@@ -22,7 +22,13 @@ struct ReadingBookmarksSection: View {
     let add: @MainActor () -> Void
 
     var body: some View {
-        NoorBasicSection(title: l("bookmarks.reading.title")) {
+        NoorBasicSection(
+            title: l("bookmarks.reading.title"),
+            description: BookmarkSectionDescription.text(
+                l("bookmarks.reading.section-description"),
+                itemCount: bookmarks.count(where: \.isInUse)
+            )
+        ) {
             NoorListRows(
                 bookmarks.map(Row.init),
                 canDelete: { $0.bookmark.isInUse },

@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Когда вы читаете Коран, нажмите на кнопку закладки, чтобы отметить текущую страницу.";
 "bookmarks.delete-all" = "Удалить все";
 "bookmarks.collections" = "Коллекции";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Храните закладки аятов по темам, как «Дуа».";
 "bookmarks.collections.add" = "Добавить коллекцию";
 "bookmarks.highlights" = "Выделения";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Выделите аят цветом, чтобы он был заметен.";
 "bookmarks.collections.favorites" = "Избранное";
-"bookmarks.collections.mine" = "Коллекции закладок";
 "bookmarks.collections.new" = "Новая коллекция...";
 "bookmarks.collections.new.placeholder" = "Название коллекции";
 "bookmarks.collections.name.empty" = "Название коллекции не может быть пустым.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Продолжить чтение";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Закладки для чтения";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Движется по мере чтения, как обычная закладка.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Показать меньше";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

@@ -42,7 +42,7 @@ private struct BookmarkAyahsContent: View {
                 }
             }
 
-            NoorBasicSection(title: l("bookmarks.collections.mine")) {
+            NoorBasicSection(title: l("bookmarks.collections")) {
                 // First, so a long list keeps it in reach.
                 NoorListItem(
                     image: .init(.plusCircle, color: .accentColor),

@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Qur'onni o'qiyotganda, joriy sahifani belgilash uchun xatcho'p tugmasini bosing.";
 "bookmarks.delete-all" = "Hammasini o‘chirish";
 "bookmarks.collections" = "To‘plamlar";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Oyat xatcho‘plarini Duolar kabi mavzularga ajrating.";
 "bookmarks.collections.add" = "To‘plam qo‘shish";
 "bookmarks.highlights" = "Ajratilganlar";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Oyatni rang bilan ajrating, sahifada ko‘zga tashlansin.";
 "bookmarks.collections.favorites" = "Sevimlilar";
-"bookmarks.collections.mine" = "Xatcho‘p to‘plamlari";
 "bookmarks.collections.new" = "Yangi to‘plam...";
 "bookmarks.collections.new.placeholder" = "To‘plam nomi";
 "bookmarks.collections.name.empty" = "To‘plam nomi bo‘sh bo‘lishi mumkin emas.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Oʻqishni davom ettirish";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Oʻqish xatchoʻplari";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "O‘qiganingiz sari siljiydi, xuddi kitob xatcho‘pi kabi.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Kamroq koʻrsatish";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

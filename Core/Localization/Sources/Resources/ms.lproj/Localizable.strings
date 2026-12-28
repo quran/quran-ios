@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Ketika anda membaca Al-Quran, tekan butang penanda buku untuk menandakan halaman semasa.";
 "bookmarks.delete-all" = "Padam semua";
 "bookmarks.collections" = "Koleksi";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Susun penanda ayat mengikut tema, seperti Doa.";
 "bookmarks.collections.add" = "Tambah koleksi";
 "bookmarks.highlights" = "Sorotan";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Warnakan ayat supaya ia menonjol pada halaman.";
 "bookmarks.collections.favorites" = "Kegemaran";
-"bookmarks.collections.mine" = "Koleksi penanda halaman";
 "bookmarks.collections.new" = "Koleksi baharu...";
 "bookmarks.collections.new.placeholder" = "Nama koleksi";
 "bookmarks.collections.name.empty" = "Nama koleksi tidak boleh kosong.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Teruskan membaca";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Penanda bacaan";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Beralih mengikut bacaan anda, seperti penanda buku.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Tunjukkan kurang";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

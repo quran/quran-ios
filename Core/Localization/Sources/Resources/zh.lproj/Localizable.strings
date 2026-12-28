@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "阅读古兰经时，点击书签按钮以标记当前页面。";
 "bookmarks.delete-all" = "全部删除";
 "bookmarks.collections" = "收藏集";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "按主题整理你的经文书签，例如杜阿。";
 "bookmarks.collections.add" = "添加收藏集";
 "bookmarks.highlights" = "高亮";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "给经文上色，让它在页面上更醒目。";
 "bookmarks.collections.favorites" = "收藏";
-"bookmarks.collections.mine" = "书签收藏集";
 "bookmarks.collections.new" = "新建收藏集…";
 "bookmarks.collections.new.placeholder" = "收藏集名称";
 "bookmarks.collections.name.empty" = "收藏集名称不能为空。";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "继续阅读";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "阅读书签";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "随你的阅读移动，就像纸质书签。";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "收起";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

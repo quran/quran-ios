@@ -141,6 +141,30 @@ final class TranslationsListViewModelTests: XCTestCase {
         XCTAssertEqual(preferences.selectedTranslationIds, [other.id])
     }
 
+    // MARK: - Starting downloads
+
+    func test_startingTwice_downloadsOnce() async throws {
+        let translation = try await makeTranslation(id: 1, version: TextVersion.new, installedVersion: nil)
+        let viewModel = try await startViewModel()
+        let item = try XCTUnwrap(item(translation, in: viewModel))
+
+        async let first: Void = viewModel.startDownloading(item)
+        async let second: Void = viewModel.startDownloading(item)
+        _ = await (first, second)
+
+        XCTAssertEqual(downloadSession.downloads.count, 1)
+    }
+
+    func test_startingDownloadRunningOnOpen_downloadsOnce() async throws {
+        let translation = try await makeTranslation(id: 1, version: TextVersion.new, installedVersion: nil)
+        _ = try await startDownloadingWithoutViewModel(translation)
+        let viewModel = try await startViewModel()
+
+        try await viewModel.startDownloading(XCTUnwrap(item(translation, in: viewModel)))
+
+        XCTAssertEqual(downloadSession.downloads.count, 1)
+    }
+
     // MARK: - Auto-selection
 
     func test_completedNewDownload_selectsTranslation() async throws {

@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Khi bạn đang đọc Kinh Quran, hãy nhấn vào nút Đánh dấu trang để đánh dấu trang hiện tại.";
 "bookmarks.delete-all" = "Xóa tất cả";
 "bookmarks.collections" = "Bộ sưu tập";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Sắp xếp dấu trang ayah theo chủ đề, như Dua.";
 "bookmarks.collections.add" = "Thêm bộ sưu tập";
 "bookmarks.highlights" = "Tô sáng";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Tô màu một ayah để nó nổi bật trên trang.";
 "bookmarks.collections.favorites" = "Yêu thích";
-"bookmarks.collections.mine" = "Bộ sưu tập dấu trang";
 "bookmarks.collections.new" = "Bộ sưu tập mới…";
 "bookmarks.collections.new.placeholder" = "Tên bộ sưu tập";
 "bookmarks.collections.name.empty" = "Tên bộ sưu tập không được để trống.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Đọc tiếp";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Dấu trang đọc";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Di chuyển theo khi bạn đọc, như dấu trang thật.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Hiển thị ít hơn";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

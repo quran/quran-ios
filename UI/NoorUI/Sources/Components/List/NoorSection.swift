@@ -14,11 +14,13 @@ public struct NoorBasicSection<Content: View>: View {
 
     public init(
         title: String? = nil,
+        description: String? = nil,
         footer: String? = nil,
         isExpanded: Binding<Bool>? = nil,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
+        self.description = description
         self.footer = footer
         self.isExpanded = isExpanded
         self.content = content()
@@ -51,7 +53,7 @@ public struct NoorBasicSection<Content: View>: View {
                 Section {
                     content
                 } header: {
-                    Text(title)
+                    header(title)
                 } footer: {
                     Text(footer)
                 }
@@ -66,7 +68,7 @@ public struct NoorBasicSection<Content: View>: View {
             Section {
                 content
             } header: {
-                Text(title)
+                header(title)
             }
         } else {
             Section {
@@ -78,6 +80,8 @@ public struct NoorBasicSection<Content: View>: View {
     // MARK: Internal
 
     let title: String?
+    /// A line under the title that says what the section is for.
+    let description: String?
     let footer: String?
     let isExpanded: Binding<Bool>?
     let content: Content
@@ -89,6 +93,24 @@ public struct NoorBasicSection<Content: View>: View {
     private let headerHitSlop: CGFloat = 10
 
     @ViewBuilder
+    private func header(_ title: String) -> some View {
+        if let description {
+            VStack(alignment: .leading) {
+                Text(title)
+                Text(description)
+                    .font(.footnote)
+                    .fontWeight(.regular)
+                    .foregroundStyle(Color.secondaryLabel)
+                    .textCase(nil)
+                    // Only the title is a heading.
+                    .accessibilityRemoveTraits(.isHeader)
+            }
+        } else {
+            Text(title)
+        }
+    }
+
+    @ViewBuilder
     private func collapsibleHeader(isExpanded: Binding<Bool>) -> some View {
         Button {
             withAnimation(NoorAnimation.standard) {
@@ -97,7 +119,7 @@ public struct NoorBasicSection<Content: View>: View {
         } label: {
             HStack {
                 if let title {
-                    Text(title)
+                    header(title)
                 }
                 Spacer()
                 NoorSystemImage.expand.image
@@ -107,7 +129,8 @@ public struct NoorBasicSection<Content: View>: View {
             .contentShape(Rectangle().inset(by: -headerHitSlop))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title ?? "")
+        // The label replaces the content, so it carries the description too.
+        .accessibilityLabel([title, description].compactMap { $0 }.joined(separator: ", "))
         .accessibilityHint(l(isExpanded.wrappedValue ? "accessibility.section.collapse" : "accessibility.section.expand"))
     }
 }

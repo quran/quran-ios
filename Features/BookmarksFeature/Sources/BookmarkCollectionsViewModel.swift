@@ -126,6 +126,16 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         Self.displayedCollections(from: collections)
     }
 
+    /// Nil while they load.
+    var highlightCount: Int? {
+        hasLoadedHighlights ? highlights.count : nil
+    }
+
+    /// The ayahs saved across the displayed collections. Nil while they load.
+    var savedAyahCount: Int? {
+        hasLoadedCollections ? displayedCollections.reduce(0) { $0 + $1.bookmarks.count } : nil
+    }
+
     var deletableCollections: [AyahBookmarkCollection] {
         Self.deletableCollections(from: collections)
     }
@@ -365,6 +375,10 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     // MARK: Private
 
+    /// False until the first values arrive, so loading isn't taken for an empty section.
+    @Published private var hasLoadedCollections = false
+    @Published private var hasLoadedHighlights = false
+
     private let authenticationClient: any AuthenticationClient
     private let quranDataService: MobileSyncDataService
     private let ayahBookmarkCollectionService: AyahBookmarkCollectionService
@@ -401,6 +415,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         do {
             for try await highlightedAyahs in highlightsSequence {
                 self.highlightedAyahs = highlightedAyahs
+                hasLoadedHighlights = true
             }
         } catch {
             guard !Task.isCancelled else { return }
@@ -417,6 +432,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             for try await collections in collectionsSequence {
                 let collections = Self.sorted(collections)
                 self.collections = collections
+                hasLoadedCollections = true
                 exitEditModeIfNothingIsDeletable()
             }
         } catch {

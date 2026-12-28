@@ -226,10 +226,13 @@
 "bookmarks.no-data.text" = "Kur'an okurken, bulunduğunuz sayfayı işaretlemek için Ayraç butonuna basın.";
 "bookmarks.delete-all" = "Tümünü sil";
 "bookmarks.collections" = "Koleksiyonlar";
+/* Line under the Collections title. Keep it short. */
+"bookmarks.collections.section-description" = "Ayet yer imlerinizi Dualar gibi konulara ayırın.";
 "bookmarks.collections.add" = "Koleksiyon ekle";
 "bookmarks.highlights" = "Vurgular";
+/* Line under the Highlights title. Keep it short. */
+"bookmarks.highlights.section-description" = "Bir ayeti renklendirerek sayfada öne çıkarın.";
 "bookmarks.collections.favorites" = "Favoriler";
-"bookmarks.collections.mine" = "Yer imi koleksiyonları";
 "bookmarks.collections.new" = "Yeni koleksiyon...";
 "bookmarks.collections.new.placeholder" = "Koleksiyon adı";
 "bookmarks.collections.name.empty" = "Koleksiyon adı boş olamaz.";
@@ -422,6 +425,8 @@
 "home.continue-reading.title" = "Okumaya devam et";
 /* Heading for saved reading positions, and the name of the button that opens their list. */
 "bookmarks.reading.title" = "Okuma yer imleri";
+/* Line under the Reading Bookmarks title. It says what a reading bookmark does. Keep it short. */
+"bookmarks.reading.section-description" = "Siz okudukça ilerler, tıpkı bir kitap ayracı gibi.";
 /* Button that collapses the additional reading bookmarks. */
 "bookmarks.reading.show-less" = "Daha az göster";
 /* Reading bookmarks menu explanation below its title. "Each one" is a reading bookmark. A mushaf is a physical copy of the Quran. */

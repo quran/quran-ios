@@ -51,7 +51,10 @@ private struct BookmarkCollectionsContent: View {
                 )
             }
 
-            NoorBasicSection(title: l("bookmarks.highlights")) {
+            NoorBasicSection(
+                title: l("bookmarks.highlights"),
+                description: highlightsDescription
+            ) {
                 HighlightColorsView(
                     items: highlightColors,
                     selectColor: { viewModel.showHighlights($0) },
@@ -120,7 +123,7 @@ private struct BookmarkCollectionsContent: View {
     }
 
     private var collectionsSection: some View {
-        NoorBasicSection(title: l("bookmarks.collections.mine")) {
+        NoorBasicSection(title: l("bookmarks.collections"), description: collectionsDescription) {
             // First, so a long list keeps it in reach.
             NoorListItem(
                 image: .init(.plusCircle, color: .accentColor),
@@ -160,6 +163,21 @@ private struct BookmarkCollectionsContent: View {
                 )
             }
         }
+    }
+
+    private var highlightsDescription: String? {
+        BookmarkSectionDescription.text(
+            l("bookmarks.highlights.section-description"),
+            itemCount: viewModel.highlightCount
+        )
+    }
+
+    /// Counts saved ayahs, not collections: Favorites is there from the start.
+    private var collectionsDescription: String? {
+        BookmarkSectionDescription.text(
+            l("bookmarks.collections.section-description"),
+            itemCount: viewModel.savedAyahCount
+        )
     }
 
     private var highlightColors: [HighlightColorsView.Item] {

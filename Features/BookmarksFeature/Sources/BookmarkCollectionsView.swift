@@ -31,42 +31,13 @@ private struct BookmarkCollectionsContent: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        NoorList {
-            if viewModel.showsOldPageBookmarksTip {
-                Section {
-                    oldPageBookmarksTip
-                        .tipCardListRow()
-                }
+        VStack {
+            // Not while loading: the list would look like one with nothing saved.
+            if viewModel.hasLoaded {
+                list
             }
-
-            if let readingBookmarks = viewModel.readingBookmarks {
-                ReadingBookmarksSection(
-                    bookmarks: readingBookmarks.enabled,
-                    isEditing: viewModel.editMode.isEditing,
-                    select: { viewModel.selectReadingBookmark($0) },
-                    rename: { viewModel.presentRenameReadingBookmark($0) },
-                    clear: { await show(viewModel.clearReadingBookmark($0)) },
-                    delete: { await show(viewModel.deleteReadingBookmark($0)) },
-                    add: { viewModel.addReadingBookmark() }
-                )
-            }
-
-            NoorBasicSection(
-                title: l("bookmarks.highlights"),
-                description: highlightsDescription
-            ) {
-                HighlightColorsView(
-                    items: highlightColors,
-                    selectColor: { viewModel.showHighlights($0) },
-                    removeAll: { viewModel.requestRemoveAllHighlights($0) }
-                )
-            }
-
-            collectionsSection
         }
-        .noorListIconColumn()
-        .animation(reduceMotion ? nil : NoorAnimation.standard, value: viewModel.showsOldPageBookmarksTip)
-        .refreshable(isEnabled: viewModel.canRefresh) { await viewModel.refresh() }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task { await viewModel.start() }
         .collectionNameAlert(
             l("bookmarks.collections.add"),
@@ -105,6 +76,45 @@ private struct BookmarkCollectionsContent: View {
         )
         .errorAlert(error: $viewModel.error)
         .environment(\.editMode, $viewModel.editMode)
+    }
+
+    private var list: some View {
+        NoorList {
+            if viewModel.showsOldPageBookmarksTip {
+                Section {
+                    oldPageBookmarksTip
+                        .tipCardListRow()
+                }
+            }
+
+            if let readingBookmarks = viewModel.readingBookmarks {
+                ReadingBookmarksSection(
+                    bookmarks: readingBookmarks.enabled,
+                    isEditing: viewModel.editMode.isEditing,
+                    select: { viewModel.selectReadingBookmark($0) },
+                    rename: { viewModel.presentRenameReadingBookmark($0) },
+                    clear: { await show(viewModel.clearReadingBookmark($0)) },
+                    delete: { await show(viewModel.deleteReadingBookmark($0)) },
+                    add: { viewModel.addReadingBookmark() }
+                )
+            }
+
+            NoorBasicSection(
+                title: l("bookmarks.highlights"),
+                description: highlightsDescription
+            ) {
+                HighlightColorsView(
+                    items: highlightColors,
+                    selectColor: { viewModel.showHighlights($0) },
+                    removeAll: { viewModel.requestRemoveAllHighlights($0) }
+                )
+            }
+
+            collectionsSection
+        }
+        .noorListIconColumn()
+        .animation(reduceMotion ? nil : NoorAnimation.standard, value: viewModel.showsOldPageBookmarksTip)
+        .refreshable(isEnabled: viewModel.canRefresh) { await viewModel.refresh() }
     }
 
     /// The release whose page bookmarks became Old Page Bookmarks.
@@ -168,7 +178,7 @@ private struct BookmarkCollectionsContent: View {
     private var highlightsDescription: String? {
         BookmarkSectionDescription.text(
             l("bookmarks.highlights.section-description"),
-            itemCount: viewModel.highlightCount
+            itemCount: viewModel.highlights.count
         )
     }
 

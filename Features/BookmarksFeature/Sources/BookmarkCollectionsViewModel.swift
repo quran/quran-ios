@@ -126,14 +126,14 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         Self.displayedCollections(from: collections)
     }
 
-    /// Nil while they load.
-    var highlightCount: Int? {
-        hasLoadedHighlights ? highlights.count : nil
+    /// False until the collections, highlights and reading bookmarks have each arrived or failed.
+    var hasLoaded: Bool {
+        loadingSources.isEmpty
     }
 
-    /// The ayahs saved across the displayed collections. Nil while they load.
-    var savedAyahCount: Int? {
-        hasLoadedCollections ? displayedCollections.reduce(0) { $0 + $1.bookmarks.count } : nil
+    /// The ayahs saved across the displayed collections.
+    var savedAyahCount: Int {
+        displayedCollections.reduce(0) { $0 + $1.bookmarks.count }
     }
 
     var deletableCollections: [AyahBookmarkCollection] {
@@ -375,9 +375,13 @@ final class BookmarkCollectionsViewModel: ObservableObject {
 
     // MARK: Private
 
-    /// False until the first values arrive, so loading isn't taken for an empty section.
-    @Published private var hasLoadedCollections = false
-    @Published private var hasLoadedHighlights = false
+    private enum Source: CaseIterable {
+        case collections
+        case highlights
+        case readingBookmarks
+    }
+
+    @Published private var loadingSources = Set(Source.allCases)
 
     private let authenticationClient: any AuthenticationClient
     private let quranDataService: MobileSyncDataService
@@ -415,12 +419,13 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         do {
             for try await highlightedAyahs in highlightsSequence {
                 self.highlightedAyahs = highlightedAyahs
-                hasLoadedHighlights = true
+                loadingSources.remove(.highlights)
             }
         } catch {
             guard !Task.isCancelled else { return }
             logger.error("Quran Sync: failed to observe highlights in Bookmarks: \(error)")
             self.error = error
+            loadingSources.remove(.highlights)
         }
     }
 
@@ -432,13 +437,14 @@ final class BookmarkCollectionsViewModel: ObservableObject {
             for try await collections in collectionsSequence {
                 let collections = Self.sorted(collections)
                 self.collections = collections
-                hasLoadedCollections = true
+                loadingSources.remove(.collections)
                 exitEditModeIfNothingIsDeletable()
             }
         } catch {
             guard !Task.isCancelled else { return }
             logger.error("Quran Sync: failed to observe collections in Bookmarks: \(error)")
             self.error = error
+            loadingSources.remove(.collections)
         }
     }
 
@@ -449,12 +455,14 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         do {
             for try await bookmarks in bookmarksSequence {
                 readingBookmarks = bookmarks
+                loadingSources.remove(.readingBookmarks)
                 exitEditModeIfNothingIsDeletable()
             }
         } catch {
             guard !Task.isCancelled else { return }
             logger.error("Quran Sync: failed to observe reading bookmark in Bookmarks: \(error)")
             self.error = error
+            loadingSources.remove(.readingBookmarks)
         }
     }
 }

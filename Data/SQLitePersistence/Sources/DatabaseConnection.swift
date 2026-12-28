@@ -160,18 +160,17 @@ public final class DatabaseConnection: Sendable {
 
 private extension PersistenceError {
     init(_ error: Error, databaseURL: URL) {
-        let dbFileIssueCodes: [ResultCode] = [
-            .SQLITE_PERM,
-            .SQLITE_NOTADB,
-            .SQLITE_CORRUPT,
-            .SQLITE_CANTOPEN,
-        ]
+        let badContentsCodes: [ResultCode] = [.SQLITE_NOTADB, .SQLITE_CORRUPT]
+        // The contents weren't read, so they may be good. The file may even have been put in place after opening it failed.
+        let cannotOpenCodes: [ResultCode] = [.SQLITE_PERM, .SQLITE_CANTOPEN]
 
         if let error = error as? PersistenceError {
             self = error
-        } else if let error = error as? DatabaseError, dbFileIssueCodes.contains(error.extendedResultCode) {
-            // remove the db file as sometimes, the download is completed with error.
-            try? FileManager.default.removeItem(at: databaseURL)
+        } else if let error = error as? DatabaseError, (badContentsCodes + cannotOpenCodes).contains(error.extendedResultCode) {
+            if badContentsCodes.contains(error.extendedResultCode) {
+                // remove the db file as sometimes, the download is completed with error.
+                try? FileManager.default.removeItem(at: databaseURL)
+            }
             logger.error("Bad file error while executing query. Error: \(error).")
             self = PersistenceError.badFile(error)
         } else {

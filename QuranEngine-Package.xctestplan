@@ -430,6 +430,13 @@
     {
       "target" : {
         "containerPath" : "container:",
+        "identifier" : "TranslationVerseFeatureTests",
+        "name" : "TranslationVerseFeatureTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
         "identifier" : "WhatsNewFeatureTests",
         "name" : "WhatsNewFeatureTests"
       }

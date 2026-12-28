@@ -916,7 +916,7 @@ private func featuresTargets() -> [[Target]] {
             mobileCoreTestSupport,
         ]),
 
-        target(type, name: "TranslationVerseFeature", hasTests: false, dependencies: [
+        target(type, name: "TranslationVerseFeature", dependencies: [
             "AppDependencies",
             "Localization",
             "NoorUI",

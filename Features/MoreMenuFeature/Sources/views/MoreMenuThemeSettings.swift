@@ -77,9 +77,29 @@ final class ThemeSettingsController: UIHostingController<MoreMenuThemeSettingsVi
 
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
+        isTransitioning = true
         // The sheet has its new width and bar only once the transition ends.
         coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            self?.isTransitioning = false
             self?.updateSheetSize(animated: true)
+        }
+    }
+
+    /// Moving iPhone Duo's hinge can change the sheet's width without a transition.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard hasNewWidth, !isUpdateScheduled else {
+            return
+        }
+        isUpdateScheduled = true
+        // The detents can't change during the layout. By the time this runs, a transition may have started or the
+        // width may be back.
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            isUpdateScheduled = false
+            if hasNewWidth {
+                updateSheetSize(animated: true)
+            }
         }
     }
 
@@ -142,6 +162,19 @@ final class ThemeSettingsController: UIHostingController<MoreMenuThemeSettingsVi
     /// sheet gets it back.
     private var floatingWidth: CGFloat?
     private var isLaidOut = false
+    private var isTransitioning = false
+    private var isUpdateScheduled = false
+    /// The content's width when the sheet was last measured.
+    private var measuredWidth: CGFloat = 0
+
+    private var contentWidth: CGFloat {
+        view.bounds.width - view.safeAreaInsets.left - view.safeAreaInsets.right
+    }
+
+    /// Whether the width changed, other than in a transition, which measures the sheet when it ends.
+    private var hasNewWidth: Bool {
+        isLaidOut && !isTransitioning && contentWidth != measuredWidth
+    }
 
     private func updateSheetSize(animated: Bool) {
         guard isLaidOut, let window = view.window else {
@@ -153,10 +186,10 @@ final class ThemeSettingsController: UIHostingController<MoreMenuThemeSettingsVi
         if floatingWidth == nil, traits.horizontalSizeClass == .regular, !isCompactHeight {
             floatingWidth = view.bounds.width
         }
-        let insets = view.safeAreaInsets
+        measuredWidth = contentWidth
         let size = SheetSize(
-            height: insets.top + rootView.contentHeight(
-                width: view.bounds.width - insets.left - insets.right,
+            height: view.safeAreaInsets.top + rootView.contentHeight(
+                width: measuredWidth,
                 contentSizeCategory: traitCollection.preferredContentSizeCategory
             ),
             preferredWidth: isCompactHeight ? window.bounds.size.shorterSide : floatingWidth

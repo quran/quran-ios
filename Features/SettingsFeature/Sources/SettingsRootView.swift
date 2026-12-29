@@ -37,6 +37,7 @@ struct SettingsRootView: View {
             observeAuthentication: { await viewModel.observeAuthentication() },
             observeSyncActivity: { await viewModel.observeSyncActivity() },
             syncNow: { viewModel.syncNow() },
+            learnAboutSignIn: { viewModel.openSignInHelp() },
             loginAction: { await viewModel.loginToQuranCom() }
         )
     }
@@ -76,6 +77,7 @@ private struct SettingsRootViewUI: View {
     let observeAuthentication: AsyncAction
     let observeSyncActivity: AsyncAction
     let syncNow: Action
+    let learnAboutSignIn: Action
     let loginAction: AsyncAction
 
     var body: some View {
@@ -88,7 +90,8 @@ private struct SettingsRootViewUI: View {
                         status: SyncStatusSummary(syncActivity, style: .card),
                         openAccountAction: { navigateToAccountSync() },
                         syncNowAction: { syncNow() },
-                        signInAction: { await loginAction() }
+                        signInAction: { await loginAction() },
+                        learnAboutSignInAction: { learnAboutSignIn() }
                     )
                 }
                 .listRowInsets(.zero)
@@ -234,6 +237,7 @@ private struct SettingsRootViewUI: View {
                 observeAuthentication: {},
                 observeSyncActivity: {},
                 syncNow: {},
+                learnAboutSignIn: {},
                 loginAction: {}
             )
         }

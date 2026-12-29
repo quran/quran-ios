@@ -20,6 +20,7 @@ struct QuranComAccountCard: View {
     @ScaledMetric private var entryVerticalPadding = 24.0
     @ScaledMetric private var signInTopPadding = 4.0
     @ScaledMetric private var footnoteVerticalPadding = 12.0
+    @ScaledMetric private var footnoteLinkSpacing = 6.0
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -28,6 +29,8 @@ struct QuranComAccountCard: View {
     let openAccountAction: Action
     let syncNowAction: Action
     let signInAction: AsyncAction
+    /// Opens the help page about signing in, from the signed-out card.
+    let learnAboutSignInAction: Action
 
     var body: some View {
         Group {
@@ -80,11 +83,16 @@ struct QuranComAccountCard: View {
 
             Divider()
 
-            Text(l("quran_id.footnote"))
-                .font(.footnote)
-                .foregroundStyle(Color.secondaryLabel)
-                .padding(.horizontal, cardPadding)
-                .padding(.vertical, footnoteVerticalPadding)
+            VStack(spacing: footnoteLinkSpacing) {
+                Text(l("quran_id.footnote"))
+                    .font(.footnote)
+                    .foregroundStyle(Color.secondaryLabel)
+
+                // For someone who hesitates: what a Quran ID is, and what happens to what is on the device.
+                QuietLinkButton(l("link.learn-more"), font: .footnote, action: learnAboutSignInAction)
+            }
+            .padding(.horizontal, cardPadding)
+            .padding(.vertical, footnoteVerticalPadding)
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
@@ -286,7 +294,8 @@ struct QuranComAccountCard: View {
             status: SyncStatusSummary(SyncActivity(), style: .card),
             openAccountAction: {},
             syncNowAction: {},
-            signInAction: {}
+            signInAction: {},
+            learnAboutSignInAction: {}
         )
         .listRowInsets(.zero)
         .listRowBackground(Color.clear)
@@ -301,7 +310,8 @@ struct QuranComAccountCard: View {
             status: SyncStatusSummary(SyncActivity(), style: .card),
             openAccountAction: {},
             syncNowAction: {},
-            signInAction: {}
+            signInAction: {},
+            learnAboutSignInAction: {}
         )
         .listRowInsets(.zero)
         .listRowBackground(Color.clear)
@@ -316,7 +326,8 @@ struct QuranComAccountCard: View {
             status: SyncStatusSummary(SyncActivity(status: .succeeded(at: Date().addingTimeInterval(-120))), style: .card),
             openAccountAction: {},
             syncNowAction: {},
-            signInAction: {}
+            signInAction: {},
+            learnAboutSignInAction: {}
         )
         .listRowInsets(.zero)
         .listRowBackground(Color.clear)

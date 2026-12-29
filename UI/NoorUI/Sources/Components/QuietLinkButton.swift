@@ -9,8 +9,10 @@ import SwiftUI
 public struct QuietLinkButton: View {
     // MARK: Lifecycle
 
-    public init(_ title: String, action: @escaping () -> Void) {
+    /// - Parameter font: The font of the text the link sits under, when it isn't the card text's subheadline.
+    public init(_ title: String, font: Font = .subheadline, action: @escaping () -> Void) {
         self.title = title
+        self.font = font
         self.action = action
     }
 
@@ -19,7 +21,7 @@ public struct QuietLinkButton: View {
     public var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.subheadline)
+                .font(font)
                 .foregroundStyle(Color.accentColor)
                 .padding(.vertical, touchPadding)
                 .contentShape(Rectangle())
@@ -34,5 +36,6 @@ public struct QuietLinkButton: View {
     @ScaledMetric private var touchPadding = 10.0
 
     private let title: String
+    private let font: Font
     private let action: () -> Void
 }

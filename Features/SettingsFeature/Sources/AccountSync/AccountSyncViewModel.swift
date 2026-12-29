@@ -7,6 +7,7 @@
 
 import AuthenticationClient
 import Foundation
+import HelpFeature
 import MobileCore
 import UIKit
 import VLogging
@@ -24,6 +25,7 @@ final class AccountSyncViewModel: ObservableObject {
         editor: HeldItemEditor,
         signOut: @escaping @MainActor () async throws -> Void,
         openWebPage: @escaping @MainActor (URL, UIWindow, @escaping @MainActor (_ wasShown: Bool) -> Void) -> Void,
+        openHelp: @escaping (HelpTopic) -> Void,
         navigationController: UINavigationController?
     ) {
         self.user = user
@@ -34,6 +36,7 @@ final class AccountSyncViewModel: ObservableObject {
         self.editor = editor
         self.signOut = signOut
         self.openWebPage = openWebPage
+        self.openHelp = openHelp
         self.navigationController = navigationController
     }
 
@@ -92,6 +95,12 @@ final class AccountSyncViewModel: ObservableObject {
     }
 
     /// Opens every held item and every recent sync.
+    /// The link under the items that aren't syncing: the help page has a fix for each reason.
+    func openNotSyncingHelp() {
+        logger.info("Account & Sync: open help about items that aren't syncing")
+        openHelp(.notSyncing)
+    }
+
     func showActivity() {
         logger.info("Account & Sync: show Sync activity")
         navigationController?.pushViewController(
@@ -163,6 +172,7 @@ final class AccountSyncViewModel: ObservableObject {
     private let syncActivityBuilder: SyncActivityBuilder
     private let signOut: @MainActor () async throws -> Void
     /// Opens a page over a window, signed in to Quran.com, and calls back once it closes, saying whether it was shown.
+    private let openHelp: (HelpTopic) -> Void
     private let openWebPage: @MainActor (URL, UIWindow, @escaping @MainActor (_ wasShown: Bool) -> Void) -> Void
     private weak var navigationController: UINavigationController?
     private var isQuranComProfileOpen = false

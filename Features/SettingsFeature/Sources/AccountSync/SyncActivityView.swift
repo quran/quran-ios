@@ -20,7 +20,8 @@ struct SyncActivityView: View {
             runs: viewModel.runs,
             start: { await viewModel.start() },
             syncNow: { viewModel.syncNow() },
-            edit: { await viewModel.editor.edit($0) }
+            edit: { await viewModel.editor.edit($0) },
+            openNotSyncingHelp: { viewModel.openNotSyncingHelp() }
         )
         .heldItemEditing(viewModel.editor)
     }
@@ -33,6 +34,7 @@ private struct SyncActivityViewUI: View {
     let start: AsyncAction
     let syncNow: Action
     let edit: @MainActor (HeldItemRow.Edit) async -> Void
+    let openNotSyncingHelp: Action
 
     var body: some View {
         NoorList {
@@ -46,7 +48,9 @@ private struct SyncActivityViewUI: View {
             if !heldRows.isEmpty {
                 NoorBasicSection(
                     title: lFormat("sync.held.header", NumberFormatter.shared.format(heldRows.count)),
-                    footer: l("sync.held.footer")
+                    footer: l("sync.held.footer"),
+                    // The help page has one fix per reason these rows give.
+                    footerLink: NoorTextLink(l("sync.held.footer.help"), action: openNotSyncingHelp)
                 ) {
                     ForEach(heldRows) { row in
                         HeldItemRowView(row: row) {
@@ -97,6 +101,7 @@ private struct SyncActivityViewUI: View {
         ],
         start: {},
         syncNow: {},
-        edit: { _ in }
+        edit: { _ in },
+        openNotSyncingHelp: {}
     )
 }

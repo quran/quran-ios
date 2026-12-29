@@ -2,6 +2,7 @@
 import AppDependenciesFake
 import Combine
 import Foundation
+import HelpFeature
 import MobileCore
 import MobileCoreTestSupport
 import XCTest
@@ -55,15 +56,25 @@ final class SyncActivityViewModelTests: XCTestCase {
         recording.cancel()
     }
 
+    func test_howToFixThese_opensTheHelpPageAboutItemsThatAreNotSyncing() {
+        var opened: [HelpTopic] = []
+        let sut = makeSUT(openHelp: { opened.append($0) })
+
+        sut.openNotSyncingHelp()
+
+        XCTAssertEqual(opened, [.notSyncing])
+    }
+
     // MARK: Private
 
     private let database = MobileSyncTestDatabase.shared
 
-    private func makeSUT() -> SyncActivityViewModel {
+    private func makeSUT(openHelp: @escaping (HelpTopic) -> Void = { _ in }) -> SyncActivityViewModel {
         SyncActivityViewModel(
             quranDataService: database.quranDataService,
             showsEveryHeldItem: false,
-            editor: SyncActivityBuilder(container: AppDependenciesFake()).heldItemEditor(navigationController: nil)
+            editor: SyncActivityBuilder(container: AppDependenciesFake()).heldItemEditor(navigationController: nil),
+            openHelp: openHelp
         )
     }
 }

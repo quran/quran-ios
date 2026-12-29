@@ -24,6 +24,7 @@ struct AccountSyncView: View {
             start: { await viewModel.start() },
             syncNow: { viewModel.syncNow() },
             edit: { await viewModel.editor.edit($0) },
+            openNotSyncingHelp: { viewModel.openNotSyncingHelp() },
             showActivity: { viewModel.showActivity() },
             openProfile: { viewModel.openQuranComProfile() },
             signOut: { await viewModel.requestSignOut() }
@@ -50,6 +51,7 @@ private struct AccountSyncViewUI: View {
     let start: AsyncAction
     let syncNow: Action
     let edit: @MainActor (HeldItemRow.Edit) async -> Void
+    let openNotSyncingHelp: Action
     let showActivity: Action
     let openProfile: Action
     let signOut: AsyncAction
@@ -94,7 +96,9 @@ private struct AccountSyncViewUI: View {
             if !heldRows.isEmpty {
                 NoorBasicSection(
                     title: lFormat("sync.held.header", NumberFormatter.shared.format(heldRows.count)),
-                    footer: l("sync.held.footer")
+                    footer: l("sync.held.footer"),
+                    // The help page has one fix per reason these rows give.
+                    footerLink: NoorTextLink(l("sync.held.footer.help"), action: openNotSyncingHelp)
                 ) {
                     ForEach(heldRows.prefix(AccountSyncViewModel.previewCount)) { row in
                         HeldItemRowView(row: row) {
@@ -205,6 +209,7 @@ private struct AccountSyncViewUI: View {
         start: {},
         syncNow: {},
         edit: { _ in },
+        openNotSyncingHelp: {},
         showActivity: {},
         openProfile: {},
         signOut: {}

@@ -8,6 +8,8 @@
 "button.undo" = "Undo";
 /* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
 "button.learn-more" = "Learn More";
+/* A link that opens the help page about the text before it. It ends a line or sits under it, such as under "quran_id.footnote" on the Settings sign-in card and after "menu.theme_settings.text-size-hint". Only the first word is capitalized, since it follows a sentence. */
+"link.learn-more" = "Learn more";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Loading…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -596,6 +598,8 @@
 "sync.held.header" = "Not syncing · %@";
 /* Footer under the list of items that don't sync. */
 "sync.held.footer" = "These stay on this device until you fix them. Everything else keeps syncing.";
+/* A link at the end of "sync.held.footer", under the items that are not syncing in Account & Sync and Sync activity. It opens the help page with a fix for each reason. */
+"sync.held.footer.help" = "How to fix these";
 /* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Note on %@";
 /* An item that doesn't sync: a collection, where %@ is its name. */

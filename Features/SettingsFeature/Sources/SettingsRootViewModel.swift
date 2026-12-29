@@ -165,6 +165,15 @@ final class SettingsRootViewModel: ObservableObject {
         helpBuilder.present(from: navigationController)
     }
 
+    /// The signed-out card's Learn more: what a Quran ID is, and what signing in does with what is on the device.
+    func openSignInHelp() {
+        guard let navigationController else {
+            return
+        }
+        logger.info("Settings: open help about signing in")
+        helpBuilder.present(.signIn, from: navigationController)
+    }
+
     func contactUs() {
         logger.info("Settings: presentContactUs")
         let viewController = contactUsService.contactUsController()

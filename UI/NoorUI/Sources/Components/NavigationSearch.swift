@@ -64,8 +64,33 @@ public final class NavigationSearch {
     /// Adds the search controller to the navigation item on iPhone and iPad.
     /// On a Mac it adds nothing; place `barButtonItem` in the trailing items instead.
     public func install(in navigationItem: UINavigationItem, hidesSearchBarWhenScrolling: Bool) {
+        isRemoving = false
         navigationItem.searchController = searchController
         navigationItem.hidesSearchBarWhenScrolling = hidesSearchBarWhenScrolling
+    }
+
+    /// Takes the search controller out of the navigation item, for a screen that cannot search for now.
+    /// On a Mac it removes nothing; take `barButtonItem` out of the trailing items instead.
+    ///
+    /// A search that is still closing finishes closing first. Before iOS 26 an open search is a screen shown
+    /// over this one, and taking its controller away halfway can leave that screen or the bar's space behind.
+    public func remove(from navigationItem: UINavigationItem) {
+        guard let searchController, navigationItem.searchController === searchController else {
+            return
+        }
+        guard let closing = searchController.transitionCoordinator else {
+            navigationItem.searchController = nil
+            return
+        }
+        isRemoving = true
+        closing.animate(alongsideTransition: nil) { [weak self, weak navigationItem] _ in
+            // Installed again in the meantime: the bar stays.
+            guard let self, isRemoving, let navigationItem, navigationItem.searchController === searchController else {
+                return
+            }
+            isRemoving = false
+            navigationItem.searchController = nil
+        }
     }
 
     public func deactivate() {
@@ -79,6 +104,11 @@ public final class NavigationSearch {
     // MARK: Internal
 
     let searchController: UISearchController?
+
+    // MARK: Private
+
+    /// A removal that waits for the search to finish closing.
+    private var isRemoving = false
 }
 
 /// A search bar for a Mac toolbar. Its width follows Dynamic Type and gives way in narrow windows.

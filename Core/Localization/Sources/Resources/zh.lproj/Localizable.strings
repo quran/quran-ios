@@ -87,6 +87,8 @@
 "help.title" = "帮助";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "返回";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "搜索帮助";
 "setting.contact_us" = "联系我们";
 "setting.donate" = "捐赠";
 "setting.share_app" = "分享应用...";

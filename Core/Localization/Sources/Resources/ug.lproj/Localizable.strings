@@ -87,6 +87,8 @@
 "help.title" = "ياردەم";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "قايتىش";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "ياردەمدىن ئىزدەش";
 "setting.contact_us" = "بىز بىلەن ئالاقىلىشىڭ";
 "setting.donate" = "ئىئانە قىلىش";
 "setting.share_app" = "ئەپنى ھەمبەھىرلەڭ...";

@@ -22,6 +22,29 @@ final class NavigationSearchTests: XCTestCase {
         assertConfigured(search.searchBar)
     }
 
+    func test_iPhoneAndIPad_remove_takesTheSearchControllerOutOfTheNavigationItem() {
+        let search = makeSearch(isiOSAppOnMac: false)
+        let navigationItem = UINavigationItem()
+        search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
+
+        search.remove(from: navigationItem)
+        XCTAssertNil(navigationItem.searchController)
+
+        search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
+        XCTAssertIdentical(navigationItem.searchController?.searchBar, search.searchBar)
+    }
+
+    func test_remove_leavesAnotherScreensSearchControllerAlone() {
+        let navigationItem = UINavigationItem()
+        let other = UISearchController(searchResultsController: nil)
+        navigationItem.searchController = other
+
+        makeSearch(isiOSAppOnMac: false).remove(from: navigationItem)
+        makeSearch(isiOSAppOnMac: true).remove(from: navigationItem)
+
+        XCTAssertIdentical(navigationItem.searchController, other)
+    }
+
     // Regression: activating a navigation bar search controller in an iOS app on a Mac throws
     // "Accessing the focus system through UIScreen is no longer supported."
     func test_iOSAppOnMac_searchesWithoutASearchController() {

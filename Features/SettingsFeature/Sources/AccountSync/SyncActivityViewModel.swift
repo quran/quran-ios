@@ -66,6 +66,7 @@ final class SyncActivityViewModel: ObservableObject {
 
     // MARK: Private
 
+    /// Opens a help page over this screen.
     private let openHelp: (HelpTopic) -> Void
     private let quranDataService: MobileSyncDataService
 

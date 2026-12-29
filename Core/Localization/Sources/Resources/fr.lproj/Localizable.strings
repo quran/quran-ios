@@ -299,7 +299,7 @@
 "notes.highlights-tip.text" = "Notes ne garde que ce que vous écrivez. Vos ayahs surlignées sont dans l'onglet Favoris, par couleur.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Afficher les surlignages";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Vos surlignages sont dans l'onglet Favoris.";
 "ayah.menu.copy" = "Copier";
 "ayah.menu.share" = "Partager…";

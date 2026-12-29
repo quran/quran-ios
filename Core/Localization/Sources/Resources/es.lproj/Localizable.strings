@@ -299,7 +299,7 @@
 "notes.highlights-tip.text" = "Notas guarda solo lo que escribes. Tus aleyas resaltadas están en la pestaña Favoritos, por color.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Mostrar resaltados";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Tus resaltados están en la pestaña Favoritos.";
 "ayah.menu.copy" = "Copiar";
 "ayah.menu.share" = "Compartir…";

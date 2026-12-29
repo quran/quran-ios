@@ -299,7 +299,7 @@
 "notes.highlights-tip.text" = "Notizen enthält nur noch, was du schreibst. Deine hervorgehobenen Ayahs findest du nach Farbe im Tab „Lesezeichen“.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Hervorhebungen anzeigen";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Deine Hervorhebungen findest du im Tab „Lesezeichen“.";
 "ayah.menu.copy" = "Kopieren";
 "ayah.menu.share" = "Teilen …";

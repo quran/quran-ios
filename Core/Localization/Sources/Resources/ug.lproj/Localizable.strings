@@ -299,7 +299,7 @@
 "notes.highlights-tip.text" = "ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ. يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "يورۇتۇشلارنى كۆرسىتىش";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
 "ayah.menu.copy" = "كۆچۈرۈش";
 "ayah.menu.share" = "ھەمبەھرلەش...";

@@ -299,7 +299,7 @@
 "notes.highlights-tip.text" = "Жазбалар тек өзіңіз жазғанды сақтайды. Бөлектеген аяттарыңыз Бетбелгілер қойындысында түсі бойынша тұр.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Бөлектеулерді көрсету";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Бөлектеулеріңіз Бетбелгілер қойындысында.";
 "ayah.menu.copy" = "Көшіру";
 "ayah.menu.share" = "Бөлісу...";

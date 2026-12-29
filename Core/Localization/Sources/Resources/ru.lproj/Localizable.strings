@@ -172,6 +172,7 @@
 "tab.settings" = "Настройки";
 "update.filesystem.title" = "Обновление баз данных...";
 "downloading_title" = "Загрузка …";
+"downloading.waiting-for-connection" = "Ожидание подключения…";
 "reciters.title" = "Выберите чтеца для прослушивания";
 "reciters.recent" = "Недавние";
 "reciters.downloaded" = "Загруженные";

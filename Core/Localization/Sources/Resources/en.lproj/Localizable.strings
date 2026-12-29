@@ -187,6 +187,7 @@
 "tab.settings" = "Settings";
 "update.filesystem.title" = "Upgrading databases...";
 "downloading_title" = "Downloading…";
+"downloading.waiting-for-connection" = "Waiting for connection…";
 "reciters.title" = "Select the reciter to listen to";
 "reciters.recent" = "Recent";
 "reciters.downloaded" = "Downloaded";

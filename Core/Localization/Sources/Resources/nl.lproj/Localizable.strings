@@ -172,6 +172,7 @@
 "tab.settings" = "Instellingen";
 "update.filesystem.title" = "Databases bijwerken...";
 "downloading_title" = "Downloaden…";
+"downloading.waiting-for-connection" = "Wachten op verbinding…";
 "reciters.title" = "Selecteer de reciteerder om naar te luisteren";
 "reciters.recent" = "Recent";
 "reciters.downloaded" = "Gedownload";

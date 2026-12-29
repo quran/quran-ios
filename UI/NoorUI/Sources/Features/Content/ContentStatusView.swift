@@ -11,6 +11,7 @@ import SwiftUI
 public struct ContentStatusView: View {
     public enum State {
         case downloading(progress: Double)
+        case waitingForConnection(progress: Double)
         case error(_ error: Error, retry: () -> Void)
     }
 
@@ -27,7 +28,9 @@ public struct ContentStatusView: View {
             Spacer()
             switch state {
             case .downloading(let progress):
-                downloadingView(progress)
+                downloadingView(progress, title: l("downloading_title"))
+            case .waitingForConnection(let progress):
+                downloadingView(progress, title: l("downloading.waiting-for-connection"))
             case let .error(error, retry):
                 errorView(error, retry: retry)
             }
@@ -41,10 +44,10 @@ public struct ContentStatusView: View {
 
     private let state: State
 
-    private func downloadingView(_ progress: Double) -> some View {
+    private func downloadingView(_ progress: Double, title: String) -> some View {
         VStack {
             ProgressView(value: progress, total: 1)
-            Text(l("downloading_title"))
+            Text(title)
         }
     }
 
@@ -67,6 +70,7 @@ struct PreparingContent_Previews: PreviewProvider {
     static var previews: some View {
         Group {
             ContentStatusView(state: .downloading(progress: 0.4))
+            ContentStatusView(state: .waitingForConnection(progress: 0.4))
             ContentStatusView(state: .error(URLError(.notConnectedToInternet) as NSError, retry: {}))
         }
         .preferredColorScheme(.light)

@@ -160,6 +160,8 @@ final class QuranInteractor: WordPointerListener, ContentListener,
                 switch status {
                 case .downloading(let progress):
                     self?.contentStatus = .downloading(progress: progress)
+                case .waitingForConnection(let progress):
+                    self?.contentStatus = .waitingForConnection(progress: progress)
                 case .error(let error):
                     self?.contentStatus = .error(error, retry: { [weak self] in
                         guard let self else { return }

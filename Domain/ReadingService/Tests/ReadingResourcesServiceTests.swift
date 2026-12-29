@@ -9,6 +9,7 @@ import AsyncAlgorithms
 import AsyncUtilitiesForTesting
 import BatchDownloader
 import BatchDownloaderFake
+import Combine
 import CombineSchedulers
 import NetworkSupport
 import NetworkSupportFake
@@ -45,7 +46,8 @@ final class ReadingResourcesServiceTests: XCTestCase {
             preferencesObservingStarted: preferencesObservingStarted,
             preferenceLoadingCompleted: preferenceLoadingCompleted,
             downloader: downloader,
-            remoteResources: remoteResources
+            remoteResources: remoteResources,
+            isConnected: Just(true).eraseToAnyPublisher()
         )
         collector = PublisherCollector(service.publisher)
     }
@@ -191,7 +193,7 @@ final class ReadingResourcesServiceTests: XCTestCase {
                 XCTAssertGreaterThanOrEqual(progress, lastProgress)
                 XCTAssertLessThanOrEqual(progress, 1)
                 lastProgress = progress
-            case .ready, .error:
+            case .waitingForConnection, .ready, .error:
                 XCTFail("Unexpected statuses: \(collector.items)")
             }
         }
@@ -671,6 +673,7 @@ final class ReadingResourcesServiceTests: XCTestCase {
             preferenceLoadingCompleted: preferenceLoadingCompleted,
             downloader: downloader,
             remoteResources: remoteResources,
+            isConnected: Just(true).eraseToAnyPublisher(),
             bundledReadings: bundledReadings
         )
     }

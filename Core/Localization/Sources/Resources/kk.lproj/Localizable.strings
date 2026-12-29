@@ -172,6 +172,7 @@
 "tab.settings" = "Баптау";
 "update.filesystem.title" = "Дерекқорларды жаңарту...";
 "downloading_title" = "Жүктеу…";
+"downloading.waiting-for-connection" = "Қосылым күтілуде…";
 "reciters.title" = "Тыңдау үшін қариды таңдаңыз";
 "reciters.recent" = "Жуырда";
 "reciters.downloaded" = "Жүктелген";

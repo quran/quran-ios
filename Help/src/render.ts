@@ -34,6 +34,7 @@ const rich = (site: Build, text: string) => inline(text, draw(site));
 /** A sentence drawn inside a link, such as a row in a list: its own links stay plain words. */
 const flat = (site: Build, text: string) => inline(text, draw(site), false);
 
+const CLOSE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const SEARCH_ICON = (size: number) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg>`;
 
@@ -133,12 +134,14 @@ interface Page {
   unlisted?: boolean;
   /** More lines for the head, such as the page's place in the site for search engines. */
   head?: string;
+  /** The page has a search box of its own, so its top bar has none: the home page. */
+  ownSearch?: boolean;
 }
 
 /** The page color in light and in dark, for the browser's own bars. They match --bg in styles.css. */
 const BAR_COLORS = { light: '#fafafa', dark: '#000000' };
 
-function page(build: Build, { title, description, path, body, article, unlisted, head }: Page): string {
+function page(build: Build, { title, description, path, body, article, unlisted, head, ownSearch }: Page): string {
   const { content, base } = build;
   const root = rootOf(build);
   const { site, themes, lang } = content;
@@ -196,11 +199,15 @@ ${meta.filter(Boolean).join('\n')}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="${base}"><img id="appIcon" src="${root}img/${standard.icon}" width="28" height="28" alt="" data-icons="${icons}">${escapeHtml(site.name)}</a>
-  <nav aria-label="${escapeHtml(s.search!)}"><a class="tab" href="${base}?find=1" id="find" role="button" aria-expanded="false" aria-controls="finder">${SEARCH_ICON(16)}<span>${escapeHtml(s.search!)}</span></a></nav>
-  <div class="finder" id="finder" hidden>
-    <label class="search">${SEARCH_ICON(20)}<input id="fq" type="search" autocomplete="off" placeholder="${escapeHtml(s.searchHelp!)}" aria-label="${escapeHtml(s.searchHelp!)}"></label>
-    <div class="found" id="found" aria-live="polite"></div>
-  </div>
+  ${
+    ownSearch
+      ? ''
+      : `<form class="find" id="find" role="search" action="${base}">
+    <label class="findbox">${SEARCH_ICON(16)}<input id="fq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${escapeHtml(s.search!)}" data-short="${escapeHtml(s.search!)}" data-long="${escapeHtml(s.searchHelp!)}" aria-label="${escapeHtml(s.searchHelp!)}" aria-controls="found"></label>
+    <button class="findclose" id="findclose" type="button" aria-label="${escapeHtml(s.close!)}" hidden>${CLOSE_ICON}</button>
+  </form>
+  <div class="found" id="found" aria-live="polite"></div>`
+  }
 </div></header>
 
 ${body}
@@ -332,7 +339,7 @@ export function homePage(site: Build): string {
 ${mapsHtml(site)}
 ${sections}
 </div></div></main>`;
-  return page(site, { title: s.homeTitle!, description: s.description!, path: '', body });
+  return page(site, { title: s.homeTitle!, description: s.description!, path: '', body, ownSearch: true });
 }
 
 /** Shown for an address that has no page. It offers search, the list of topics and the most asked topics. */

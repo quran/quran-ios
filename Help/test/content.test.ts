@@ -149,6 +149,15 @@ describe('the pages', () => {
     test('the home page has a title that says what the site is', () => {
       expect(homePage(site)).toContain(`<title>${content.site.strings.homeTitle}</title>`);
     });
+
+    test('every page but the home page has a search field in its top bar', () => {
+      const field = '<form class="find" id="find" role="search"';
+      expect(topicPage(site, content.byId.get('sign-in')!)).toContain(field);
+      expect(notFoundPage(site)).toContain(field);
+      // The home page has its own large search box, and 2 fields would be 1 too many.
+      expect(homePage(site)).not.toContain(field);
+      expect(homePage(site)).toContain('<input id="q" type="search"');
+    });
   });
 
   test('the built folder mirrors the addresses the host serves', async () => {

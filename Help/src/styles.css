@@ -49,18 +49,43 @@ button,input{font:inherit;color:inherit}
 /* top bar */
 .top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}}
-.top .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:8px}
+.top .wrap{display:flex;align-items:center;gap:12px 16px;padding-block:8px;min-height:58px}
 .brand{font:600 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);padding-block:6px}
 .brand img{width:28px;height:28px;border-radius:7px;display:block}
-.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tab{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .tab:hover{background:var(--wash)}
 .tab[aria-current=page],.tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
 
 /* search from any page: a panel under the top bar */
-.finder{flex:1 1 100%;padding-bottom:6px}
-.finder .search{margin-top:0;max-width:none}
-.found{margin-top:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-height:min(62vh,520px);overflow:auto;overscroll-behavior:contain}
+/* Search from any page: a small field at the end of the bar that grows in place when it has the cursor. */
+.top .wrap{position:relative}
+.brand{flex:none}
+.find{margin-inline-start:auto;flex:0 1 10rem;min-width:0;display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding-inline:13px 4px;min-height:42px;color:var(--ink);transition:flex-basis .16s ease}
+.findbox{flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:text}
+.findbox svg{flex:none;opacity:.55}
+/* 16px or more: Safari on iPhone zooms the page for a field with smaller text. */
+.find input{flex:1;min-width:0;width:100%;border:0;background:none;padding:8px 0;font:inherit;font-size:16px;outline:none;color:var(--ink);-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--soft)}
+.find input::-webkit-search-cancel-button{display:none}
+.find:focus-within{outline:3px solid var(--accent);outline-offset:-1px}
+.findclose{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--soft);display:grid;place-items:center;cursor:pointer}
+.findclose[hidden]{display:none}
+.findclose:hover{background:var(--wash);color:var(--ink)}
+.finding .find{flex-basis:24rem}
+.found{position:absolute;z-index:30;inset-inline:max(16px,4vw);top:calc(100% + 6px);margin-inline-start:auto;max-width:34rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgb(0 0 0/.16);max-height:min(var(--room,62vh),520px);overflow:auto;overscroll-behavior:contain}
+/* On a phone the field takes the whole bar while it is in use, and the results the whole width. */
+@media (max-width:640px){
+  .find{transition:none}
+  .finding .brand{display:none}
+  .finding .find{flex:1 1 100%}
+  .found{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.find{transition:none}}
+/* On the narrowest phones the Arabic site name leaves no room for the word in the field, so the field rests as its icon. */
+@media (max-width:359px){
+  html:lang(ar):not([data-app]) .top:not(.finding) .find{flex:0 0 44px;padding-inline:13px 0}
+  html:lang(ar):not([data-app]) .top:not(.finding) .find input::placeholder{color:transparent}
+}
 .found:empty{display:none}
 .found a{display:block;padding:12px 16px;text-decoration:none;border-bottom:1px solid var(--line)}
 .found a:last-child{border-bottom:0}
@@ -271,8 +296,9 @@ html[data-app] body:has(#q) .top{display:none}
 .stuck .inapp,[data-app] .stuck .inweb{display:none}
 [data-app] .stuck .inapp{display:inline}
 html[data-app]{scroll-padding-top:12px}
-[data-app] .top nav{margin-inline-start:0;flex:1}
-[data-app] .top .tab{flex:1;justify-content:flex-start;border-radius:12px;padding:11px 14px;color:var(--soft)}
+/* Inside the app nothing sits beside the field, so it is the whole row from the start. */
+[data-app] .find{flex:1 1 100%;border-radius:12px;min-height:46px;transition:none}
+[data-app] .found{max-width:none}
 /* The link to the same page in another language. */
 .langs{display:flex;gap:10px}
 .lang{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--surface)}

@@ -40,7 +40,11 @@ private struct TrackingTargetModifier<Item: Hashable>: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(TrackingTargetViewRepresentable(item: item))
+            .background(
+                TrackingTargetViewRepresentable(item: item)
+                    // On iOS 17, a hit-testable UIKit view behind a Text keeps its links from receiving taps.
+                    .allowsHitTesting(false)
+            )
     }
 }
 

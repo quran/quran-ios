@@ -1,6 +1,6 @@
 // The parts of a page around its text: the share button, the Contact Us links, the app icon and light or dark.
 
-import { base, byId, contactUrl, words } from './dom.ts';
+import { byId, contactUrl, root, words } from './dom.ts';
 
 // ---- Share or copy the page's link. On a phone the button opens the share sheet; elsewhere it copies.
 const copy = byId<HTMLButtonElement>('copy');
@@ -47,7 +47,7 @@ const appIcon = byId<HTMLImageElement>('appIcon');
 const chosen = document.documentElement.dataset.icon;
 if (appIcon && chosen) {
   const icons = JSON.parse(appIcon.dataset.icons ?? '{}') as Record<string, string>;
-  if (Object.hasOwn(icons, chosen)) appIcon.src = `${base}img/${icons[chosen]}`;
+  if (Object.hasOwn(icons, chosen)) appIcon.src = `${root}img/${icons[chosen]}`;
 }
 
 // ---- Light and dark. The footer switch sets the look and remembers it on this device; Auto follows the device.

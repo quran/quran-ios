@@ -2,6 +2,9 @@
 
 export const base = document.body.dataset.base ?? '/';
 
+/** Where the files every language shares are: pictures, styles and this script. */
+export const root = document.body.dataset.root ?? base;
+
 export const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
 
 /** The words the script shows or reads out, written into the page by the build. */

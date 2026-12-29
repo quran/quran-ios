@@ -1,0 +1,37 @@
+# الكلمات المكتوبة بخط عريض في مواضيع المساعدة العربية وليست في نصوص التطبيق العربية، كلمة في كل سطر.
+# الأمر `bun run labels` يتجاوزها. لا تُضَف هنا كلمة إلا إذا كانت تظهر فعلًا على شاشة.
+
+# أزرار على شكل رمز، وقيم يبنيها التطبيق من أجزاء
+•••
+١×
+السور / الأجزاء
+لا تتم مزامنتها
+الصفحات الأخيرة
+
+# أمثلة على ما تعرضه الشاشة
+2:255
+112:2
+٢:٢٥٥
+١١٢:٢
+
+# كلمات iPhone و iPad نفسها، وتكتبها Apple وتترجمها
+تعديل
+تم
+التطبيقات
+اللغة
+عام
+اللغة والمنطقة
+متابعة
+تحديث
+
+# نموذج «اتصل بنا»، وهو نموذج Google بالإنجليزية
+Next
+Back
+Submit
+Clear form
+Please write your detailed feedback
+Issue: Mistake in text
+Other (topic not listed)
+New feature request: New mushaf
+New feature request: New reciter
+New feature request: New translation/tafseer

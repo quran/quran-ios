@@ -1,6 +1,16 @@
 {
   "name": "Quran iOS help",
   "url": "https://ios.quran.app/help/",
+  "languages": {
+    "en": {
+      "name": "English",
+      "dir": "ltr"
+    },
+    "ar": {
+      "name": "العربية",
+      "dir": "rtl"
+    }
+  },
   "contact": {
     "form": "https://docs.google.com/forms/d/e/1FAIpQLSduPT6DFmx2KGOS0I7khpww4FuvLGEDBlzKBhdw6dgIPU_6sg/viewform",
     "appField": "entry.1440014003"
@@ -51,6 +61,7 @@
     "warning": "Warning",
     "related": "Related",
     "stuck": "**If this page did not solve the problem**, [write to us]({contact}). The same form opens in the app from **Settings › Contact Us**, and there it already includes your app version and device.",
+    "stuckApp": "**If this page did not solve the problem**, [write to us]({contact}). The form already includes your app version and device.",
     "search": "Search",
     "searchHelp": "Search help",
     "allResults": "See all {n} results",
@@ -62,7 +73,9 @@
     "notFound": "This page does not exist",
     "notFoundHint": "The link may be old or mistyped. Search for what you need, or choose a topic.",
     "homeTitle": "Quran iOS help: how to use the Quran app on iPhone and iPad",
-    "cardAlt": "The Quran app icon beside the words Quran iOS help."
+    "cardAlt": "The Quran app icon beside the words Quran iOS help.",
+    "language": "Language",
+    "tags": "Tags"
   },
   "tags": [
     {

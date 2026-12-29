@@ -30,7 +30,10 @@ export const isWebLink = (target: string) => /^https:\/\/\S+$/.test(target);
 
 /** What a sentence needs to be drawn: the path the site is served under, and the file of each button picture. */
 export interface Draw {
+  /** Where this language's pages are, such as /help/ar/. Links to topics start here. */
   base: string;
+  /** Where the files every language shares are, such as /help/. Pictures come from here. */
+  root: string;
   buttons: Record<string, string>;
 }
 
@@ -38,7 +41,7 @@ export interface Draw {
  * A sentence as HTML. With `links` off, a link stays plain words, for a sentence that is drawn inside a link of
  * its own, such as a row in a list.
  */
-export function inline(text: string, { base, buttons }: Draw, links = true): string {
+export function inline(text: string, { base, root, buttons }: Draw, links = true): string {
   return escapeHtml(text)
     .replace(LEAD_IN, '<span class="leadin">$1</span>')
     .replace(LINK, (whole: string, words: string, target: string) => {
@@ -54,7 +57,7 @@ export function inline(text: string, { base, buttons }: Draw, links = true): str
     // the words already name the button.
     .replace(BUTTON_IN_HTML, (whole: string, word: string | undefined, name: string, after: string) => {
       if (!Object.hasOwn(buttons, name)) return whole;
-      const picture = `<img class="bp" src="${base}img/${buttons[name]}" width="26" height="26" alt="">`;
+      const picture = `<img class="bp" src="${root}img/${buttons[name]}" width="26" height="26" alt="">`;
       return word ? `<span class="nb">${word}&nbsp;${picture}${after}</span>` : `${picture}${after}`;
     });
 }

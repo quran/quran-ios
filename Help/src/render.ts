@@ -2,18 +2,33 @@
 // the tag filter, the map tabs, the share button, a full-size view of a picture, the clips' play button and the
 // app icon's colors.
 
-import { isClip, stillOf, topicWords, type Content } from './content.ts';
+import { isClip, localFile, stillOf, topicWords, type Content } from './content.ts';
 import { escapeHtml, inline, plain, type Draw } from './inline.ts';
 import type { SearchDoc } from './search.ts';
 import type { Block, Media, ScreenMap, Theme, Topic } from './types.ts';
 
 export interface Build {
   content: Content;
-  /** The path the site is served under, starting and ending with a slash, such as /help/. */
+  /** The path this content's pages are served under, starting and ending with a slash: /help/, or /help/ar/. */
   base: string;
+  /** The path of the files every language shares (pictures, styles, the script), such as /help/. Without it, `base`. */
+  root?: string;
+  /** Every language the site is built in, with the address of its home page, for the links between languages. */
+  languages?: { code: string; name: string; url: string; base: string }[];
 }
 
-const draw = ({ content, base }: Build): Draw => ({ base, buttons: content.site.buttons });
+/** The path of the shared files. */
+const rootOf = (site: Build) => site.root ?? site.base;
+
+/** A number as the language writes it: 3, or ٣ in Arabic, which is what the app shows on its own screens. */
+export const digits = (lang: Content['lang'], value: number) => (lang.code === 'ar' ? new Intl.NumberFormat('ar-u-nu-arab', { useGrouping: false }).format(value) : String(value));
+
+// A button picture can have its own file in a language, as any picture can: the back arrow points the other way in Arabic.
+const draw = (site: Build): Draw => ({
+  base: site.base,
+  root: rootOf(site),
+  buttons: Object.fromEntries(Object.entries(site.content.site.buttons).map(([name, file]) => [name, localFile(site.content, file)])),
+});
 /** A sentence of a topic as HTML. */
 const rich = (site: Build, text: string) => inline(text, draw(site));
 /** A sentence drawn inside a link, such as a row in a list: its own links stay plain words. */
@@ -25,9 +40,10 @@ const SEARCH_ICON = (size: number) =>
 /**
  * Runs before the page is drawn, so the app icon's colors and a chosen light or dark look show without a flash.
  * ?icon=<id> and ?theme=light|dark|auto come from the app and last for the visit. The switch in the footer is
- * remembered on the device.
+ * remembered on the device. ?app=<version and device> says the page is shown inside the app, which has its own
+ * bar, share button and appearance setting, so the page hides its own.
  */
-const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),p=q.get('icon');if(p)sessionStorage.setItem('help-icon',p);var i=p||sessionStorage.getItem('help-icon');if(i)d.dataset.icon=i;var t=q.get('theme');if(t)sessionStorage.setItem('help-theme',t);t=t||sessionStorage.getItem('help-theme')||localStorage.getItem('help-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}d.classList.add('js')})()`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),p=q.get('icon');if(p)sessionStorage.setItem('help-icon',p);var i=p||sessionStorage.getItem('help-icon');if(i)d.dataset.icon=i;var t=q.get('theme');if(t)sessionStorage.setItem('help-theme',t);t=t||sessionStorage.getItem('help-theme')||localStorage.getItem('help-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=q.get('app');if(a)sessionStorage.setItem('help-app',a);if(a||sessionStorage.getItem('help-app'))d.dataset.app='1'}catch(e){}d.classList.add('js')})()`;
 
 const ICON = (paths: string, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const LINK_ICON = ICON('<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>', 'i-link');
@@ -39,17 +55,20 @@ const DONE_ICON = ICON('<path d="m4 10.5 4 4 8-9"/>', 'i-done');
  * page. A clip carries the browser's own controls for readers without the script, which swaps them for a button.
  */
 function figure(site: Build, media: Media): string {
-  const { content, base } = site;
-  const clip = isClip(media.file);
-  const file = content.media.files[clip ? stillOf(media.file) : media.file];
+  const { content } = site;
+  const root = rootOf(site);
+  // The language's own picture when it has one, else the English one.
+  const name = localFile(content, media.file);
+  const clip = isClip(name);
+  const file = content.media.files[clip ? stillOf(name) : name];
   const size = file ? ` width="${file.w}" height="${file.h}"` : '';
   const wide = !!file && file.w > file.h * 1.25;
   // With a focus, the frame is short and shows only the top or the bottom of the screenshot.
   const cls = `phone${wide ? ' wide' : ''}${media.focus ? ` ${media.focus}` : ''}`;
   const alt = escapeHtml(media.alt);
-  const src = `${base}img/${media.file}`;
+  const src = `${root}img/${name}`;
   const tag = clip
-    ? `<div class="clip"><video class="${cls}" src="${src}" poster="${base}img/${stillOf(media.file)}"${size} muted loop playsinline controls preload="metadata" aria-label="${alt}"></video></div>`
+    ? `<div class="clip"><video class="${cls}" src="${src}" poster="${root}img/${stillOf(name)}"${size} muted loop playsinline controls preload="metadata" aria-label="${alt}"></video></div>`
     : `<a class="zoom" href="${src}"><img class="${cls}" src="${src}"${size} loading="lazy" alt="${alt}"></a>`;
   return `<figure${wide ? ' class="w"' : ''}>${tag}${media.caption ? `<figcaption>${rich(site, media.caption)}</figcaption>` : ''}</figure>`;
 }
@@ -99,7 +118,7 @@ function block(site: Build, item: Block, next: Block | undefined): string {
     return `<div class="table${item.head.length > 2 ? ' cards' : ''}"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   // role="list": Safari stops reading a list as a list once its markers are removed in CSS.
-  const steps = item.items.map((step, index) => `<li class="step"><span class="n" aria-hidden="true">${item.numbered ? index + 1 : ''}</span><p>${rich(site, step.text)}</p>${shots(site, step.media)}</li>`).join('');
+  const steps = item.items.map((step, index) => `<li class="step"><span class="n" aria-hidden="true">${item.numbered ? digits(site.content.lang, index + 1) : ''}</span><p>${rich(site, step.text)}</p>${shots(site, step.media)}</li>`).join('');
   return item.numbered ? `<ol class="steps" role="list">${steps}</ol>` : `<ul class="steps plain" role="list">${steps}</ul>`;
 }
 
@@ -119,10 +138,18 @@ interface Page {
 /** The page color in light and in dark, for the browser's own bars. They match --bg in styles.css. */
 const BAR_COLORS = { light: '#fafafa', dark: '#000000' };
 
-function page({ content, base }: Build, { title, description, path, body, article, unlisted, head }: Page): string {
-  const { site, themes } = content;
+function page(build: Build, { title, description, path, body, article, unlisted, head }: Page): string {
+  const { content, base } = build;
+  const root = rootOf(build);
+  const { site, themes, lang } = content;
   const s = site.strings;
-  const url = site.url + path;
+  const url = content.url + path;
+  // The same page in each language, for search engines and for the link in the footer that switches language.
+  const others = (build.languages ?? []).filter(other => other.code !== lang.code);
+  const alternates = others.length
+    ? [...(build.languages ?? []), { code: 'x-default', url: build.languages![0]!.url }].map(other => `<link rel="alternate" hreflang="${other.code}" href="${other.url}${path}">`)
+    : [];
+  const switches = others.map(other => `<a class="lang" href="${other.base}${path}" lang="${other.code}" hreflang="${other.code}">${escapeHtml(other.name)}</a>`).join('');
   const standard = themes.find(theme => theme.default)!;
   const icons = escapeHtml(JSON.stringify(Object.fromEntries(themes.map(theme => [theme.id, theme.icon]))));
   // The words the browser script shows or reads out.
@@ -130,6 +157,7 @@ function page({ content, base }: Build, { title, description, path, body, articl
   const meta = [
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<link rel="canonical" href="${url}">`,
+    ...alternates,
     `<meta property="og:type" content="${article ? 'article' : 'website'}">`,
     `<meta property="og:site_name" content="${escapeHtml(site.name)}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
@@ -141,7 +169,7 @@ function page({ content, base }: Build, { title, description, path, body, articl
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
     `<meta property="og:image:alt" content="${escapeHtml(s.cardAlt!)}">`,
-    `<meta property="og:locale" content="en_US">`,
+    `<meta property="og:locale" content="${lang.code === 'ar' ? 'ar_AR' : 'en_US'}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     unlisted || site.temporary ? `<meta name="robots" content="noindex">` : '',
     // Safari on an iPhone offers the app in a bar at the top of the page.
@@ -150,24 +178,24 @@ function page({ content, base }: Build, { title, description, path, body, articl
     `<meta name="theme-color" content="${BAR_COLORS.dark}" media="(prefers-color-scheme: dark)">`,
     `<link rel="icon" href="/favicon.ico" sizes="32x32">`,
     // The app icon with round corners, as it looks on a phone. The larger one is for sharp screens.
-    `<link rel="icon" type="image/png" sizes="32x32" href="${base}assets/favicon-32.png">`,
-    `<link rel="icon" type="image/png" sizes="96x96" href="${base}assets/favicon-96.png">`,
-    `<link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">`,
+    `<link rel="icon" type="image/png" sizes="32x32" href="${root}assets/favicon-32.png">`,
+    `<link rel="icon" type="image/png" sizes="96x96" href="${root}assets/favicon-96.png">`,
+    `<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">`,
     head ?? '',
   ];
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="${lang.code}" dir="${lang.dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
 ${meta.filter(Boolean).join('\n')}
-<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/fonts/readex-pro-latin.woff2">
-<link rel="stylesheet" href="${base}assets/styles.css">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="${root}assets/fonts/readex-pro-${lang.code === 'ar' ? 'arabic' : 'latin'}.woff2">
+<link rel="stylesheet" href="${root}assets/styles.css">
 <script>${THEME_SCRIPT}</script>
-<script type="module" src="${base}assets/app.js"></script>
-</head><body data-base="${base}" data-bar-light="${BAR_COLORS.light}" data-bar-dark="${BAR_COLORS.dark}" data-contact="${escapeHtml(site.contact.form)}" data-contact-field="${escapeHtml(site.contact.appField)}" data-words="${words}">
+<script type="module" src="${root}assets/app.js"></script>
+</head><body data-base="${base}" data-root="${root}" data-bar-light="${BAR_COLORS.light}" data-bar-dark="${BAR_COLORS.dark}" data-contact="${escapeHtml(site.contact.form)}" data-contact-field="${escapeHtml(site.contact.appField)}" data-words="${words}">
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="${base}"><img id="appIcon" src="${base}img/${standard.icon}" width="28" height="28" alt="" data-icons="${icons}">${escapeHtml(site.name)}</a>
+  <a class="brand" href="${base}"><img id="appIcon" src="${root}img/${standard.icon}" width="28" height="28" alt="" data-icons="${icons}">${escapeHtml(site.name)}</a>
   <nav aria-label="${escapeHtml(s.search!)}"><a class="tab" href="${base}?find=1" id="find" role="button" aria-expanded="false" aria-controls="finder">${SEARCH_ICON(16)}<span>${escapeHtml(s.search!)}</span></a></nav>
   <div class="finder" id="finder" hidden>
     <label class="search">${SEARCH_ICON(20)}<input id="fq" type="search" autocomplete="off" placeholder="${escapeHtml(s.searchHelp!)}" aria-label="${escapeHtml(s.searchHelp!)}"></label>
@@ -179,6 +207,7 @@ ${body}
 
 <footer><div class="wrap">
   <span>${escapeHtml(s.footer!)}</span>
+  ${switches ? `<nav class="langs" aria-label="${escapeHtml(s.language!)}">${switches}</nav>` : ''}
   <div class="looks" role="group" aria-labelledby="looksLabel"><span id="looksLabel">${escapeHtml(s.appearance!)}</span><div>${(['auto', 'light', 'dark'] as const).map(look => `<button type="button" data-look="${look}" aria-pressed="${look === 'auto'}">${escapeHtml(s[`look-${look}`]!)}</button>`).join('')}</div></div>
 </div></footer>
 </body></html>
@@ -186,7 +215,12 @@ ${body}
 }
 
 /** "If this page did not solve the problem", with a link straight to the Contact Us form. */
-const stuck = (site: Build) => `<p class="stuck">${rich(site, site.content.site.strings.stuck!.replace('{contact}', site.content.site.contact.form))}</p>`;
+const stuck = (site: Build) => {
+  const { strings, contact } = site.content.site;
+  const words = (key: string) => rich(site, strings[key]!.replace('{contact}', contact.form));
+  // In a browser the line also says where the form is in the app. Inside the app it says what the form already knows.
+  return `<p class="stuck"><span class="inweb">${words('stuck')}</span><span class="inapp">${words('stuckApp')}</span></p>`;
+};
 
 const NEED_ICONS: Record<string, string> = {
   internet: ICON('<path d="M2.5 8a11 11 0 0 1 15 0M5 11a7.2 7.2 0 0 1 10 0M7.6 13.8a3.6 3.6 0 0 1 4.8 0"/><circle cx="10" cy="16.3" r=".6" fill="currentColor"/>'),
@@ -207,16 +241,17 @@ function needs({ content }: Build, topic: Topic): string {
  */
 function mapPanel(site: Build, map: ScreenMap, inTopic?: Topic): string {
   const { content, base } = site;
-  const file = content.media.files[map.image];
+  const image = localFile(content, map.image);
+  const file = content.media.files[image];
   const at = (n: number) => `map-${map.id}-${n + 1}`;
   const links = (ids: string[]) => ids.filter(id => id !== inTopic?.id).map(id => `<a href="${base}${id}">${escapeHtml(content.byId.get(id)!.title)}</a>`).join('');
   const spots = map.spots
-    .map((spot, n) => `<a class="spot" href="${inTopic ? `#${at(n)}` : `${base}${spot.topics[0]}`}" style="left:${((spot.x / (file?.w ?? 1)) * 100).toFixed(2)}%;top:${((spot.y / (file?.h ?? 1)) * 100).toFixed(2)}%" aria-label="${escapeHtml(spot.label)}">${n + 1}</a>`)
+    .map((spot, n) => `<a class="spot" href="${inTopic ? `#${at(n)}` : `${base}${spot.topics[0]}`}" style="left:${((spot.x / (file?.w ?? 1)) * 100).toFixed(2)}%;top:${((spot.y / (file?.h ?? 1)) * 100).toFixed(2)}%" aria-label="${escapeHtml(spot.label)}">${digits(content.lang, n + 1)}</a>`)
     .join('');
   const list = map.spots
-    .map((spot, n) => `<li${inTopic ? ` id="${at(n)}"` : ''}><span class="n" aria-hidden="true">${n + 1}</span><div><b class="spotname">${escapeHtml(spot.label)}</b>${inTopic && spot.does ? `<p>${rich(site, spot.does)}</p>` : ''}${links(spot.topics)}</div></li>`)
+    .map((spot, n) => `<li${inTopic ? ` id="${at(n)}"` : ''}><span class="n" aria-hidden="true">${digits(content.lang, n + 1)}</span><div><b class="spotname">${escapeHtml(spot.label)}</b>${inTopic && spot.does ? `<p>${rich(site, spot.does)}</p>` : ''}${links(spot.topics)}</div></li>`)
     .join('');
-  return `<div class="mapfig"><img class="phone" src="${base}img/${map.image}" width="${file?.w}" height="${file?.h}" loading="lazy" alt="${escapeHtml(map.alt)}">${spots}</div><ol class="maplist" role="list">${list}</ol>`;
+  return `<div class="mapfig"><img class="phone" src="${rootOf(site)}img/${image}" width="${file?.w}" height="${file?.h}" loading="lazy" alt="${escapeHtml(map.alt)}">${spots}</div><ol class="maplist" role="list">${list}</ol>`;
 }
 
 export function topicPage(site: Build, topic: Topic): string {
@@ -225,8 +260,8 @@ export function topicPage(site: Build, topic: Topic): string {
   const section = content.site.sections.find(item => item.id === content.sectionOf.get(topic.id))!;
   // Where the page sits in the site, for search engines: Help, then its section, then the topic.
   const trail = [
-    { name: content.site.name, item: content.site.url },
-    { name: section.title, item: `${content.site.url}#sec-${section.id}` },
+    { name: content.site.name, item: content.url },
+    { name: section.title, item: `${content.url}#sec-${section.id}` },
     { name: topic.title },
   ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry }));
   const crumbs = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail }).replace(/</g, '\\u003c')}</script>`;
@@ -274,7 +309,7 @@ export function homePage(site: Build): string {
   const { content, base } = site;
   const s = content.site.strings;
   const inSection = (id: string) => content.topics.filter(topic => content.sectionOf.get(topic.id) === id);
-  const rail = content.site.sections.map(section => `<a href="#sec-${section.id}">${escapeHtml(section.title)}<span>${inSection(section.id).length}</span></a>`).join('');
+  const rail = content.site.sections.map(section => `<a href="#sec-${section.id}">${escapeHtml(section.title)}<span>${digits(content.lang, inSection(section.id).length)}</span></a>`).join('');
   const browse = content.site.tags
     .filter(tag => content.topics.some(topic => topic.tags.includes(tag.id)))
     .map(tag => `<a href="${base}?tag=${tag.id}" data-tag="${tag.id}" aria-current="false">${escapeHtml(tag.title)}</a>`)
@@ -290,7 +325,7 @@ export function homePage(site: Build): string {
   <h1>${escapeHtml(s.heading!)}</h1>
   <p>${escapeHtml(s.intro!)}</p>
   <label class="search">${SEARCH_ICON(20)}<input id="q" type="search" placeholder="${escapeHtml(s.searchHelp!)}" autocomplete="off" aria-label="${escapeHtml(s.searchHelp!)}"></label>
-  <nav class="browse" aria-label="Tags">${browse}</nav>
+  <nav class="browse" aria-label="${escapeHtml(s.tags!)}">${browse}</nav>
 </div></section>
 <main><div class="wrap cols"><nav class="rail" aria-label="${escapeHtml(s.sections!)}"><h2>${escapeHtml(s.sections!)}</h2>${rail}</nav><div id="lists">
 <section class="sec"><h2>${escapeHtml(s.mostAsked!)}</h2><div class="picks">${picks}</div></section>
@@ -346,8 +381,8 @@ export function themeCss(themes: Theme[]): string {
     .join('\n');
 }
 
-/** The address of every page a search engine should know: the home page and each topic that is not a draft. */
-export function siteMap({ content }: Build): string {
-  const pages = [content.site.url, ...content.topics.filter(topic => !topic.draft).map(topic => content.site.url + topic.id)];
+/** The address of every page a search engine should know, in every language: the home page and each topic that is not a draft. */
+export function siteMap(contents: Content[]): string {
+  const pages = contents.flatMap(content => [content.url, ...content.topics.filter(topic => !topic.draft).map(topic => content.url + topic.id)]);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(url => `  <url><loc>${escapeHtml(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
 }

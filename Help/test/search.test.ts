@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { loadContent } from '../src/content.ts';
+import { HELP_DIR, loadContent } from '../src/content.ts';
 import { searchData } from '../src/render.ts';
 import { buildIndex, lettersApart, search, tokens } from '../src/search.ts';
+import arabicQuestions from './questions.ar.json';
 import questions from './questions.json';
 
 // The tests describe the site at its own address, whatever address this machine or CI builds it for.
@@ -89,4 +90,23 @@ test('other forms of a verb find the same topic, and the exact form comes first'
   expect(first('signin')).toBe('sign-in');
   // "grayed" is a keyword of one topic; "gray" is a theme in another.
   expect(first('grayed')).toBe('missing-option');
+});
+
+test('Arabic is read with one spelling per letter, without its marks, article and small words', () => {
+  expect(tokens('كيف أضيف علامة مرجعية؟')).toEqual(['اضيف', 'علامه', 'مرجعيه']);
+  expect(tokens('تكبير الخطّ في الترجمة')).toEqual(['تكبير', 'خط', 'ترجمه']);
+  expect(tokens('للقارئ والتلاوة')).toEqual(['قاري', 'تلاوه']);
+  expect(tokens('الصفحة ٤٢')).toEqual(['صفحه', '42']);
+  expect(tokens('إلى أين')).toEqual([]);
+});
+
+test('every Arabic question finds its topic among the first 3 Arabic results', () => {
+  const arabic = searchData({ content: loadContent(HELP_DIR, 'ar'), base: '/help/ar/', root: '/help/' });
+  const arabicIndex = buildIndex(arabic.docs, arabic.tags);
+  const misses: string[] = [];
+  for (const question of arabicQuestions as Question[]) {
+    const top = search(arabicIndex, question.q).slice(0, 3).map(doc => doc.id);
+    if (!top.some(id => question.want.includes(id))) misses.push(`${question.q} → ${top.join(', ') || 'nothing'} (want ${question.want.join(' or ')})`);
+  }
+  expect(misses).toEqual([]);
 });

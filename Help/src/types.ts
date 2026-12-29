@@ -85,8 +85,19 @@ export interface ScreenMap {
   spots: MapSpot[];
 }
 
+/** A language the help center is written in. English is the base; every other one translates it. */
+export interface Lang {
+  /** The language's code, such as "ar". It is also its folder in content/ and in the built site. */
+  code: string;
+  /** The language's own name, shown in the link that switches to it. */
+  name: string;
+  dir: 'ltr' | 'rtl';
+}
+
 export interface Site {
   name: string;
+  /** Every language the site can be built in, by code. One is built when it is "en" or has a folder in content/. */
+  languages: Record<string, Omit<Lang, 'code'>>;
   /** Where the help center is served, ending in a slash. A topic's link is this plus its id. */
   url: string;
   /** True when a build serves the site at an address it only stays at for a while. Search engines are kept out there. */

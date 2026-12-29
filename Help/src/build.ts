@@ -10,7 +10,7 @@
 
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { HELP_DIR, checkContent, loadContent, usedMedia } from './content.ts';
+import { HELP_DIR, checkContent, checkTranslation, languages, loadContent, usedMedia, type Content } from './content.ts';
 import { MEDIA_DIR, missingMedia } from './media.ts';
 import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage, type Build } from './render.ts';
 
@@ -20,57 +20,66 @@ function option(name: string): string | undefined {
 }
 
 export async function build(out: string, base: string | undefined, skipMedia: boolean): Promise<void> {
-  const content = loadContent();
-  const problems = checkContent(content);
+  const contents = languages().map(code => loadContent(HELP_DIR, code));
+  const english = contents[0]!;
+  const problems = [...contents.flatMap(content => checkContent(content).map(problem => (content === english ? problem : `${content.lang.code}/${problem}`))), ...contents.slice(1).flatMap(content => checkTranslation(english, content))];
   if (problems.length) throw new Error(`The content has ${problems.length} problems:\n  ${problems.join('\n  ')}`);
 
-  const site: Build = { content, base: base ?? new URL(content.site.url).pathname };
-  if (!site.base.startsWith('/') || !site.base.endsWith('/')) throw new Error('--base starts and ends with a slash, such as /help/.');
+  // The path the site is served under. Every language shares the files in it; a translation's pages are in a folder of their own.
+  const root = base ?? new URL(english.site.url).pathname;
+  if (!root.startsWith('/') || !root.endsWith('/')) throw new Error('--base starts and ends with a slash, such as /help/.');
+  const pathOf = (content: Content) => (content === english ? root : `${root}${content.lang.code}/`);
+  const shown = contents.map(content => ({ code: content.lang.code, name: content.lang.name, url: content.url, base: pathOf(content) }));
+  const sites: Build[] = contents.map(content => ({ content, base: pathOf(content), root, languages: shown }));
 
-  const used = [...usedMedia(content)].sort();
+  const used = [...new Set(contents.flatMap(content => [...usedMedia(content)]))].sort();
   if (!skipMedia) {
-    const missing = missingMedia(content.media, used);
+    const missing = missingMedia(english.media, used);
     if (missing.length) throw new Error(`${missing.length} pictures are not in Help/.media, such as ${missing[0]}. Run: bun run media pull`);
   }
 
   rmSync(out, { recursive: true, force: true });
-  // Where the pages go: the base path inside the output folder.
-  const pages = join(out, site.base);
-  mkdirSync(join(pages, 'assets'), { recursive: true });
+  // Where the shared files go: the base path inside the output folder.
+  const shared = join(out, root);
+  mkdirSync(join(shared, 'assets'), { recursive: true });
   const writeTo = (folder: string) => (path: string, text: string) => {
     mkdirSync(join(folder, path, '..'), { recursive: true });
     writeFileSync(join(folder, path), text);
   };
-  const write = writeTo(pages);
   const writeRoot = writeTo(out);
 
-  write('index.html', homePage(site));
-  write('404.html', notFoundPage(site));
-  for (const topic of content.topics) write(`${topic.id}.html`, topicPage(site, topic));
-  write('sitemap.xml', siteMap(site));
+  for (const site of sites) {
+    const write = writeTo(join(out, site.base));
+    write('index.html', homePage(site));
+    write('404.html', notFoundPage(site));
+    for (const topic of site.content.topics) write(`${topic.id}.html`, topicPage(site, topic));
+    write('search.json', JSON.stringify(searchData(site)));
+  }
+  const write = writeTo(shared);
+  write('sitemap.xml', siteMap(contents));
   // The icons, the picture a shared link shows, and the font: small files that live in git, in Help/static.
-  cpSync(join(HELP_DIR, 'static'), join(pages, 'assets'), { recursive: true });
+  cpSync(join(HELP_DIR, 'static'), join(shared, 'assets'), { recursive: true });
 
   // For the whole hostname. Browsers and search engines ask for these at the top, whatever the base is.
   // At a temporary address every search engine is asked to stay out.
-  writeRoot('robots.txt', content.site.temporary ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${content.site.url}sitemap.xml\n`);
+  writeRoot('robots.txt', english.site.temporary ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${english.site.url}sitemap.xml\n`);
   copyFileSync(join(HELP_DIR, 'static/favicon.ico'), join(out, 'favicon.ico'));
-  if (site.base !== '/') {
-    writeRoot('404.html', notFoundPage(site));
-    writeRoot('_redirects', `/ ${site.base} 302\n`);
+  if (root !== '/') {
+    writeRoot('404.html', notFoundPage(sites[0]!));
+    writeRoot('_redirects', `/ ${root} 302\n`);
   }
-  write('assets/styles.css', readFileSync(join(HELP_DIR, 'src/styles.css'), 'utf8') + '\n/* App icon themes, from content/themes.json. */\n' + themeCss(content.themes) + '\n');
-  write('assets/search.json', JSON.stringify(searchData(site)));
+  write('assets/styles.css', readFileSync(join(HELP_DIR, 'src/styles.css'), 'utf8') + '\n/* App icon themes, from content/themes.json. */\n' + themeCss(english.themes) + '\n');
 
-  const script = await Bun.build({ entrypoints: [join(HELP_DIR, 'src/client/app.ts')], outdir: join(pages, 'assets'), naming: 'app.js', target: 'browser', minify: true });
+  const script = await Bun.build({ entrypoints: [join(HELP_DIR, 'src/client/app.ts')], outdir: join(shared, 'assets'), naming: 'app.js', target: 'browser', minify: true });
   if (!script.success) throw new Error(`The browser script did not build:\n${script.logs.join('\n')}`);
 
   if (!skipMedia) {
-    mkdirSync(join(pages, 'img'), { recursive: true });
-    for (const name of used) copyFileSync(join(MEDIA_DIR, name), join(pages, 'img', name));
+    mkdirSync(join(shared, 'img'), { recursive: true });
+    for (const name of used) copyFileSync(join(MEDIA_DIR, name), join(shared, 'img', name));
   }
-  const megabytes = (used.reduce((sum, name) => sum + content.media.files[name]!.bytes, 0) / 1e6).toFixed(1);
-  console.log(`Built ${content.topics.length} topics into ${out}, served under ${site.base}. ${skipMedia ? `Skipped ${used.length} pictures` : `Copied ${used.length} pictures`} (${megabytes} MB).`);
+  const megabytes = (used.reduce((sum, name) => sum + english.media.files[name]!.bytes, 0) / 1e6).toFixed(1);
+  const count = contents.map(content => `${content.topics.length} ${content.lang.name}`).join(' and ');
+  console.log(`Built ${count} topics into ${out}, served under ${root}. ${skipMedia ? `Skipped ${used.length} pictures` : `Copied ${used.length} pictures`} (${megabytes} MB).`);
 }
 
 if (import.meta.main) {

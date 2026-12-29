@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { HELP_DIR, loadContent, usedMedia } from './content.ts';
+import { HELP_DIR, languages, loadContent, usedMedia } from './content.ts';
 import type { MediaFile, MediaManifest } from './types.ts';
 
 export const MEDIA_DIR = join(HELP_DIR, '.media');
@@ -104,7 +104,8 @@ async function pull() {
 function check() {
   const content = loadContent();
   const manifest = content.media;
-  const used = usedMedia(content);
+  // A picture is used when a page shows it in any language: an Arabic page shows ar-<name> where one exists.
+  const used = new Set(languages().flatMap(code => [...usedMedia(loadContent(HELP_DIR, code))]));
   const missing = missingMedia(manifest);
   const wrong = Object.keys(manifest.files).filter(name => !missing.includes(name) && sha256(readFileSync(join(MEDIA_DIR, name))) !== manifest.files[name]!.sha256);
   const unused = Object.keys(manifest.files).filter(name => !used.has(name));

@@ -12,7 +12,8 @@
     "test": "bun test",
     "check": "tsc --noEmit && bun test && bun src/labels.ts && bun src/build.ts --skip-media --out .check",
     "deploy:check": "cf deploy dist --dry-run",
-    "deploy": "cf deploy dist"
+    "deploy": "cf deploy dist",
+    "translation": "bun src/translation.ts"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",

@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../src/build.ts';
-import { HELP_DIR, checkContent, loadContent, topicMedia, topicText } from '../src/content.ts';
+import { HELP_DIR, checkContent, checkTranslation, languages, loadContent, localFile, topicMedia, topicText, type Content } from '../src/content.ts';
 import { inline, plain } from '../src/inline.ts';
 import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage } from '../src/render.ts';
 import { formatTopic } from '../src/topic.ts';
@@ -14,7 +14,7 @@ delete process.env.HELP_URL;
 
 const content = loadContent();
 const site = { content, base: '/help/' };
-const draw = { base: '/help/', buttons: { ribbon: 'btn-ribbon.png' } };
+const draw = { base: '/help/', root: '/help/', buttons: { ribbon: 'btn-ribbon.png' } };
 
 describe('the help content', () => {
   test('has nothing wrong with it', () => {
@@ -132,14 +132,14 @@ describe('the pages', () => {
       expect(notFoundPage(site)).toContain(hidden);
       expect(html).not.toContain(hidden);
       expect(homePage(site)).not.toContain(hidden);
-      const map = siteMap({ content: { ...content, topics: [draft, content.byId.get('sign-out')!] }, base: '/help/' });
+      const map = siteMap([{ ...content, topics: [draft, content.byId.get('sign-out')!] }]);
       expect(map).toContain(`<loc>${content.site.url}</loc>`);
       expect(map).toContain(`<loc>${content.site.url}sign-out</loc>`);
       expect(map).not.toContain('sign-in');
     });
 
     test('at a temporary address every page is kept out of search engines', () => {
-      const moved = { content: { ...content, site: { ...content.site, url: 'https://quran-ios-help.example.workers.dev/help/', temporary: true } }, base: '/help/' };
+      const moved = { content: { ...content, url: 'https://quran-ios-help.example.workers.dev/help/', site: { ...content.site, url: 'https://quran-ios-help.example.workers.dev/help/', temporary: true } }, base: '/help/' };
       const page = topicPage(moved, content.byId.get('sign-in')!);
       expect(page).toContain('<meta name="robots" content="noindex">');
       expect(page).toContain('<link rel="canonical" href="https://quran-ios-help.example.workers.dev/help/sign-in">');
@@ -158,7 +158,7 @@ describe('the pages', () => {
     try {
       await build(out, undefined, true);
       // /help/ is a folder's page, and a topic is a page with no slash at the end.
-      for (const file of ['help/index.html', 'help/sign-in.html', 'help/404.html', 'help/sitemap.xml', 'help/assets/styles.css', 'help/assets/app.js', 'help/assets/card.jpg', 'help/assets/fonts/readex-pro-latin.woff2']) {
+      for (const file of ['help/index.html', 'help/sign-in.html', 'help/404.html', 'help/sitemap.xml', 'help/search.json', 'help/assets/styles.css', 'help/assets/app.js', 'help/assets/card.jpg', 'help/assets/fonts/readex-pro-latin.woff2']) {
         expect(`${file}: ${existsSync(join(out, file))}`).toBe(`${file}: true`);
       }
       // What belongs to the whole hostname sits beside the help folder.
@@ -344,6 +344,8 @@ describe('the pages', () => {
   test('the end of a topic links to the Contact Us form, and Related is short rows', () => {
     const html = topicPage(site, content.byId.get('sign-in')!);
     expect(html).toContain(`<a class="ln" href="${content.site.contact.form}" rel="noopener">`);
+    // One wording for a browser and one for inside the app; the page shows the one that fits.
+    expect(html).toMatch(/<p class="stuck"><span class="inweb">.*Settings › Contact Us.*<\/span><span class="inapp">.*<\/span><\/p>/);
     expect(html).toContain('<a class="row slim" href="/help/new-phone">');
     expect(html.indexOf('class="rel"')).toBeLessThan(html.indexOf('class="tags"'));
   });
@@ -381,4 +383,84 @@ describe('the pages', () => {
     const css = themeCss(content.themes);
     for (const theme of content.themes) expect(css.includes(`[data-icon="${theme.id}"]`)).toBe(!theme.default);
   });
+});
+
+describe('a translation', () => {
+  /** English content dressed as another language: the same topics, so every difference a test makes is its own. */
+  const pretend = (change: (topics: Map<string, Topic>) => void): Content => {
+    const byId = new Map([...content.byId].map(([id, topic]) => [id, structuredClone(topic)]));
+    change(byId);
+    return { ...content, lang: { code: 'xx', name: 'Pretend', dir: 'rtl' }, url: `${content.site.url}xx/`, byId, topics: content.topics.map(topic => byId.get(topic.id)!).filter(Boolean) };
+  };
+  const problems = (change: (topics: Map<string, Topic>) => void) => checkTranslation(content, pretend(change)).filter(problem => problem.includes('/topics/'));
+
+  test('that keeps everything but the words has no problems', () => {
+    expect(
+      problems(topics => {
+        const topic = topics.get('sign-in')!;
+        topic.title = 'Other words';
+        topic.answer = topic.answer.replace(/[a-z]+ /, 'word ');
+        topic.keywords = ['other'];
+      }),
+    ).toEqual([]);
+  });
+
+  test('is told about a step that was dropped, a picture that was changed and a link that was lost', () => {
+    const found = problems(topics => {
+      const steps = topics.get('reading-bookmark')!.blocks.find(block => block.kind === 'steps') as Extract<Topic['blocks'][number], { kind: 'steps' }>;
+      steps.items.pop();
+      steps.items[1]!.media[0]!.file = 'other.jpg';
+      const note = topics.get('new-phone')!.blocks.flatMap(block => (block.kind === 'steps' ? block.items : [])).find(step => step.text.includes('(not-syncing.md)'))!;
+      note.text = note.text.replace(/\[(.+?)\]\(not-syncing\.md\)/, '$1');
+      topics.delete('sign-out');
+      topics.get('notes')!.tags = ['basics'];
+    }).join('\n');
+    expect(found).toContain('xx/topics/reading-bookmark.md: block 1, the number of items differs from English. English: 4. Here: 3.');
+    expect(found).toContain('pictures differs from English');
+    expect(found).toContain('xx/topics/new-phone.md');
+    expect(found).toContain('links and button pictures differs from English');
+    expect(found).toContain('xx/topics/sign-out.md is missing');
+    expect(found).toContain('xx/topics/notes.md: the tags differs from English');
+  });
+
+  test('shows a picture retaken in its language when the media list has one, and the English one otherwise', () => {
+    const [file] = Object.keys(content.media.files);
+    const other = pretend(() => {});
+    expect(localFile(other, file!)).toBe(file!);
+    const retaken = { ...other, media: { ...other.media, files: { ...other.media.files, [`xx-${file}`]: other.media.files[file!]! } } };
+    expect(localFile(retaken, file!)).toBe(`xx-${file}`);
+    expect(localFile({ ...retaken, lang: content.lang }, file!)).toBe(file!);
+  });
+
+  test('has pages in its own language and direction that point to the same page in English', () => {
+    const other = pretend(() => {});
+    const shown = [
+      { code: 'en', name: 'English', url: content.url, base: '/help/' },
+      { code: 'xx', name: 'Pretend', url: other.url, base: '/help/xx/' },
+    ];
+    const html = topicPage({ content: other, base: '/help/xx/', root: '/help/', languages: shown }, other.byId.get('sign-in')!);
+    expect(html).toContain('<html lang="xx" dir="rtl">');
+    expect(html).toContain(`<link rel="canonical" href="${content.site.url}xx/sign-in">`);
+    expect(html).toContain(`<link rel="alternate" hreflang="en" href="${content.site.url}sign-in">`);
+    expect(html).toContain(`<link rel="alternate" hreflang="xx" href="${content.site.url}xx/sign-in">`);
+    expect(html).toContain('<a class="lang" href="/help/sign-in" lang="en" hreflang="en">English</a>');
+    // Links between topics stay in the language; pictures and styles are shared.
+    expect(html).toContain('href="/help/xx/new-phone"');
+    expect(html).toContain('<link rel="stylesheet" href="/help/assets/styles.css">');
+    expect(html).toMatch(/<img class="phone[^"]*" src="\/help\/img\//);
+  });
+
+  for (const code of languages().slice(1)) {
+    const translated = loadContent(HELP_DIR, code);
+
+    test(`${code}: has nothing wrong with it and still matches English`, () => {
+      expect(checkContent(translated)).toEqual([]);
+      expect(checkTranslation(content, translated)).toEqual([]);
+    });
+
+    test(`${code}: is written in the one form the tools write`, () => {
+      const heading = translated.site.strings.know;
+      for (const topic of translated.topics) expect(formatTopic(topic, heading)).toBe(readFileSync(join(HELP_DIR, 'content', code, 'topics', `${topic.id}.md`), 'utf8'));
+    });
+  }
 });

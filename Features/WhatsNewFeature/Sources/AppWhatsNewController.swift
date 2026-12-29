@@ -10,6 +10,7 @@ import Analytics
 import AppMigrator
 import AuthenticationClient
 import FeaturesSupport
+import HelpFeature
 import NoorUI
 import UIKit
 import VLogging
@@ -23,16 +24,19 @@ public class AppWhatsNewController {
     ///     captured before the launch commits the current app version.
     ///   - appIconCatalog: The app's icons. The app icon reveal shows its default icon.
     ///   - authenticationClient: Signed-in users skip the sync reveal; its Sign In signs in with it.
+    ///   - openHelp: Opens a help page over the feature list, for a card with a Learn More button.
     public init(
         analytics: AnalyticsLibrary,
         launchVersion: LaunchVersionUpdate,
         appIconCatalog: AppIconCatalog,
-        authenticationClient: any AuthenticationClient
+        authenticationClient: any AuthenticationClient,
+        openHelp: @escaping @MainActor (HelpTopic, UIViewController) -> Void
     ) {
         self.analytics = analytics
         self.launchVersion = launchVersion
         self.appIconCatalog = appIconCatalog
         self.authenticationClient = authenticationClient
+        self.openHelp = openHelp
     }
 
     // MARK: Public
@@ -119,6 +123,7 @@ public class AppWhatsNewController {
     private let analytics: AnalyticsLibrary
     private let launchVersion: LaunchVersionUpdate
     private let appIconCatalog: AppIconCatalog
+    private let openHelp: @MainActor (HelpTopic, UIViewController) -> Void
     private let store = AppWhatsNewVersionStore()
 
     /// Records `version` as seen. It never moves back, such as when an older reveal
@@ -257,6 +262,12 @@ public class AppWhatsNewController {
         let navigationController = UINavigationController()
         let view = AppWhatsNewView(
             items: items,
+            // Help opens over the list, so closing it comes back to what's new.
+            openHelp: { [openHelp, weak navigationController] topic in
+                guard let navigationController else { return }
+                logger.info("WhatsNew: learn more about \(topic.rawValue)")
+                openHelp(topic, navigationController)
+            },
             onContinue: { [weak navigationController] in
                 navigationController?.dismiss(animated: true)
                 logger.info("WhatsNew continue button tapped")

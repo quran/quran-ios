@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Аударма жаңартуы";
 "new.translation_update.details" = "* «Мұсхаф» сөзінің орысша аудармасы түзетілді — @pulatovpro-ға рақмет.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Бетбелгілер өзгерді";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Бетбелгі түймесі бетіңізді бұрынғыдай бір түртумен сақтайды. Енді ол — оқу бетбелгісі, оқыған сайын жылжиды.\n* Бұрын бетбелгі қойған әр бет енді «Ескі бет бетбелгілері» ішінде сол беттің алғашқы аяты ретінде тұр.\n* Бөлектеген аяттарыңыз Бетбелгілер қойындысында түсі бойынша тұр. Жазбалар тек өзіңіз жазғанды сақтайды.";
 "bookmarks.old-page-bookmarks" = "Ескі бет бетбелгілері";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Бет бетбелгілеріңізден сақталды. Әр бет енді оның алғашқы аяты болды.";

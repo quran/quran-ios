@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "به‌روزرسانی ترجمه";
 "new.translation_update.details" = "* ترجمهٔ روسی «مصحف» اصلاح شد - با تشکر از @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "نشانک‌ها تغییر کرده‌اند";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* دکمهٔ نشانک همچنان صفحهٔ شما را با یک ضربه ذخیره می‌کند. اکنون نام آن «نشانک مطالعه» است و همراه با خواندن شما جابه‌جا می‌شود.\n* هر صفحه‌ای که پیش‌تر نشانک‌گذاری کرده بودید، اکنون به‌صورت نخستین آیهٔ آن در «نشانک‌های قدیمی صفحات» است.\n* آیات برجسته‌شدهٔ شما بر اساس رنگ در زبانهٔ نشانک‌ها هستند. یادداشت‌ها فقط چیزهایی را که می‌نویسید نگه می‌دارد.";
 "bookmarks.old-page-bookmarks" = "نشانک‌های قدیمی صفحات";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "از نشانک‌های صفحات شما ذخیره شده است. هر صفحه اکنون نخستین آیهٔ آن است.";

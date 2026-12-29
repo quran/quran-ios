@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Cập nhật bản dịch";
 "new.translation_update.details" = "* Đã sửa bản dịch tiếng Nga của “mushaf” — cảm ơn @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Dấu trang đã thay đổi";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Nút dấu trang vẫn lưu trang của bạn chỉ với một lần nhấn. Giờ đó là dấu trang đọc, và nó di chuyển theo khi bạn đọc.\n* Mỗi trang bạn đánh dấu trước đây giờ là ayah đầu tiên của trang đó, trong Dấu trang trang cũ.\n* Các ayah bạn tô sáng nằm trong tab Đánh dấu, theo màu. Ghi chú chỉ giữ những gì bạn viết.";
 "bookmarks.old-page-bookmarks" = "Dấu trang trang cũ";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Được lưu từ các dấu trang theo trang của bạn. Mỗi trang giờ là ayah đầu tiên của trang đó.";

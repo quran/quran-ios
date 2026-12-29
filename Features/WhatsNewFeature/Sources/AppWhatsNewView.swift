@@ -3,6 +3,7 @@
 //  Quran
 //
 
+import HelpFeature
 import Localization
 import NoorUI
 import SwiftUI
@@ -23,6 +24,7 @@ struct AppWhatsNewView: View {
     @ScaledMetric(relativeTo: .body) private var iconLength = 48.0
 
     let items: [WhatsNewItem]
+    let openHelp: (HelpTopic) -> Void
     let onContinue: () -> Void
 
     var body: some View {
@@ -31,6 +33,7 @@ struct AppWhatsNewView: View {
                 ForEach(items.indices, id: \.self) { index in
                     AppWhatsNewCard(
                         item: items[index],
+                        openHelp: openHelp,
                         cardCornerRadius: cardCornerRadius,
                         detailSpacing: detailSpacing,
                         headerSpacing: headerSpacing,
@@ -70,6 +73,7 @@ struct AppWhatsNewView: View {
 @MainActor
 private struct AppWhatsNewCard: View {
     let item: WhatsNewItem
+    let openHelp: (HelpTopic) -> Void
     let cardCornerRadius: CGFloat
     let detailSpacing: CGFloat
     let headerSpacing: CGFloat
@@ -77,6 +81,22 @@ private struct AppWhatsNewCard: View {
     let iconLength: CGFloat
 
     var body: some View {
+        VStack(alignment: .leading, spacing: headerSpacing) {
+            // VoiceOver reads the card as one element, and its button after it.
+            content
+                .accessibilityElement(children: .combine)
+
+            if let topic = item.helpTopic {
+                AccentCapsuleButton(l("button.learn-more")) { openHelp(topic) }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(Color(.secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous))
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: headerSpacing) {
             HStack(spacing: headerSpacing) {
                 Image(systemName: item.image)
@@ -106,11 +126,6 @@ private struct AppWhatsNewCard: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(Color(.secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: cardCornerRadius, style: .continuous))
-        .accessibilityElement(children: .combine)
     }
 
     private func detail(_ text: String) -> some View {
@@ -151,7 +166,15 @@ final class AppWhatsNewViewController: UIHostingController<AppWhatsNewView> {
                 image: "paintpalette.fill",
                 tags: nil
             ),
+            WhatsNewItem(
+                title: "new.bookmarks_changed",
+                subtitle: "new.bookmarks_changed.details",
+                image: "bookmark",
+                tags: nil,
+                help: "bookmarks-in-3-1"
+            ),
         ],
+        openHelp: { _ in },
         onContinue: {}
     )
 }

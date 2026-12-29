@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Tarjima yangilanishi";
 "new.translation_update.details" = "* “Mushaf” so‘zining ruscha tarjimasi tuzatildi — @pulatovpro ga rahmat.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Xatchoʻplar oʻzgardi";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Xatchoʻp tugmasi sahifangizni avvalgidek bir bosishda saqlaydi. Endi u oʻqish xatchoʻpi boʻlib, oʻqiganingiz sari siljiydi.\n* Avval xatchoʻp qoʻygan har bir sahifangiz endi Eski sahifa xatcho‘plari ichida oʻsha sahifaning birinchi oyati sifatida turibdi.\n* Ajratgan oyatlaringiz rang boʻyicha Xatchoʻplar boʻlimida. Eslatmalarda faqat siz yozgan narsalar qoladi.";
 "bookmarks.old-page-bookmarks" = "Eski sahifa xatcho‘plari";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Sahifa xatcho‘plaringizdan saqlangan. Endi har bir sahifa uning birinchi oyatiga aylandi.";

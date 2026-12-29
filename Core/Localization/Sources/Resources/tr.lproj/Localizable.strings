@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Çeviri Güncellemesi";
 "new.translation_update.details" = "* “Mushaf” sözcüğünün Rusça çevirisi düzeltildi — @pulatovpro sayesinde.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Yer İmleri Değişti";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Yer imi düğmesi sayfanızı yine tek dokunuşla kaydeder. Artık bu bir okuma yer imi ve siz okudukça ilerler.\n* Daha önce yer imi eklediğiniz her sayfa artık Eski sayfa yer imleri içinde o sayfanın ilk ayeti olarak duruyor.\n* Vurguladığınız ayetler, renklerine göre Sayfa işaretleri sekmesinde. Notlar yalnızca yazdıklarınızı tutar.";
 "bookmarks.old-page-bookmarks" = "Eski sayfa yer imleri";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Sayfa yer imlerinizden kaydedildi. Her sayfa artık o sayfanın ilk ayeti oldu.";

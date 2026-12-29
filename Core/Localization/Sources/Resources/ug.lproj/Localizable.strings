@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "تەرجىمە يېڭىلىنىشى";
 "new.translation_update.details" = "* «مۇشاپ» سۆزىنىڭ رۇسچە تەرجىمىسى تۈزىتىلدى — @pulatovpro غا رەھمەت.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "خەتكۈچلەر ئۆزگەردى";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* خەتكۈچ توپچىسى بېتىڭىزنى يەنىلا بىر قېتىم بېسىش بىلەن ساقلايدۇ. ئەمدى ئۇ ئوقۇش خەتكۈچى بولۇپ، ئوقۇغانسېرى يۆتكىلىدۇ.\n* ئىلگىرى خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ.\n* يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە. ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ.";
 "bookmarks.old-page-bookmarks" = "كونا بەت خەتكۈچلىرى";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "بەت خەتكۈچلىرىڭىزدىن ساقلانغان. ھەر بىر بەت ئەمدى ئۇنىڭ تۇنجى ئايىتى بولدى.";

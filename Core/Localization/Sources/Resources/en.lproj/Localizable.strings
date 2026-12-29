@@ -431,6 +431,10 @@
 /* Translation */
 "new.translation_update" = "Translation Update";
 "new.translation_update.details" = "* Corrected the Russian translation of “mushaf” - thanks to @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Bookmarks Have Changed";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* The bookmark button still saves your page with one tap. It is now a reading bookmark, and it moves as you read.\n* Each page you bookmarked before is now its first ayah, in Old Page Bookmarks.\n* Your highlighted ayahs are in the Bookmarks tab, by color. Notes keeps only what you write.";
 "bookmarks.old-page-bookmarks" = "Old Page Bookmarks";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Saved from your page bookmarks. Each page is now its first ayah.";

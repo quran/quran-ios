@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Vertaalupdate";
 "new.translation_update.details" = "* De Russische vertaling van ‘mushaf’ is gecorrigeerd — met dank aan @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Bladwijzers zijn veranderd";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* De knop Bladwijzer bewaart je pagina nog steeds met één tik. Het is nu een leesbladwijzer, die meeschuift terwijl je leest.\n* Elke pagina waarvoor je eerder een bladwijzer had, is nu de eerste ayah van die pagina, in Oude paginabladwijzers.\n* Je gemarkeerde ayahs staan per kleur op het tabblad Bladwijzers. Notities bewaart alleen wat je schrijft.";
 "bookmarks.old-page-bookmarks" = "Oude paginabladwijzers";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Overgenomen uit je paginabladwijzers. Elke pagina is nu de eerste ayah ervan.";

@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Atualização de tradução";
 "new.translation_update.details" = "* A tradução russa de “mushaf” foi corrigida, graças a @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Os marcadores mudaram";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* O botão de marcador continua salvando sua página com um toque. Agora ele é um marcador de leitura e acompanha a sua leitura.\n* Cada página que você marcou antes agora é a primeira ayah dela, em Marcadores de páginas antigos.\n* Suas ayahs destacadas estão na aba Favoritos, por cor. Notas guarda apenas o que você escreve.";
 "bookmarks.old-page-bookmarks" = "Marcadores de páginas antigos";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Salvas a partir dos seus marcadores de páginas. Cada página agora é a sua primeira ayah.";

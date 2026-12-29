@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Übersetzungsupdate";
 "new.translation_update.details" = "* Die russische Übersetzung von „Mushaf“ wurde korrigiert – dank @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Lesezeichen haben sich geändert";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Die Lesezeichen-Taste speichert deine Seite weiterhin mit einem Tippen. Das ist jetzt eine Leseposition, und sie wandert beim Lesen mit.\n* Jede Seite, die du früher mit einem Lesezeichen versehen hast, ist jetzt ihre erste Ayah in „Alte Seitenlesezeichen“.\n* Deine hervorgehobenen Ayahs findest du nach Farbe im Tab „Lesezeichen“. Notizen enthält nur noch, was du schreibst.";
 "bookmarks.old-page-bookmarks" = "Alte Seitenlesezeichen";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Aus deinen Seitenlesezeichen übernommen. Jede Seite ist jetzt ihre erste Ayah.";

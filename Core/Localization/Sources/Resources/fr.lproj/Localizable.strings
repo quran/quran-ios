@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Mise à jour de traduction";
 "new.translation_update.details" = "* Correction de la traduction russe de « mushaf », grâce à @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Les signets ont changé";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Le bouton signet enregistre toujours votre page d’un seul toucher. C’est maintenant un marque-page de lecture, qui suit votre lecture.\n* Chaque page que vous aviez mise en signet est désormais sa première ayah, dans Anciens signets de page.\n* Vos ayahs surlignées sont dans l’onglet Favoris, par couleur. Notes ne garde que ce que vous écrivez.";
 "bookmarks.old-page-bookmarks" = "Anciens signets de page";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Enregistrées depuis vos signets de page. Chaque page correspond désormais à sa première ayah.";

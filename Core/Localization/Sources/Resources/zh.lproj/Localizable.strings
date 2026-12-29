@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "翻译更新";
 "new.translation_update.details" = "* 修正了“穆沙夫”的俄语翻译 — 感谢 @pulatovpro。";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "书签有变化";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* 书签按钮仍然只需点一下即可保存当前页面。它现在是阅读书签，会随你的阅读移动。\n* 你以前加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。\n* 你高亮的经文按颜色列在“收藏”标签页中。笔记只保留你写下的内容。";
 "bookmarks.old-page-bookmarks" = "旧页面书签";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "保存自你的页面书签。每一页现在都对应该页的第一节经文。";

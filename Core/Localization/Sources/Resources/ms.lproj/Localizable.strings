@@ -410,6 +410,10 @@
 /* Translation */
 "new.translation_update" = "Kemas Kini Terjemahan";
 "new.translation_update.details" = "* Terjemahan bahasa Rusia bagi “mushaf” telah dibetulkan — terima kasih kepada @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Penanda Telah Berubah";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Butang penanda buku masih menyimpan halaman anda dengan satu ketikan. Kini ia ialah penanda bacaan, dan ia beralih mengikut bacaan anda.\n* Setiap halaman yang anda tandai sebelum ini kini menjadi ayat pertamanya, dalam Penanda halaman lama.\n* Ayat yang anda serlahkan berada dalam tab Penanda, mengikut warna. Nota hanya menyimpan apa yang anda tulis.";
 "bookmarks.old-page-bookmarks" = "Penanda halaman lama";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Disimpan daripada penanda halaman anda. Setiap halaman kini menjadi ayat pertamanya.";

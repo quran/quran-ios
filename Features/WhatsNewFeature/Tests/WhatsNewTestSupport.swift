@@ -10,6 +10,7 @@ import AnalyticsFake
 import AppMigrator
 import AuthenticationClient
 import AuthenticationClientFake
+import HelpFeature
 import NoorUI
 import UIKit
 @testable import WhatsNewFeature
@@ -22,13 +23,15 @@ enum WhatsNewControllerFactory {
     static func make(
         analytics: AnalyticsLibrary = AnalyticsLibrarySpy(),
         authenticationClient: any AuthenticationClient = AuthenticationClientFake(),
-        launchVersion: LaunchVersionUpdate
+        launchVersion: LaunchVersionUpdate,
+        openHelp: @escaping @MainActor (HelpTopic, UIViewController) -> Void = { _, _ in }
     ) -> AppWhatsNewController {
         AppWhatsNewController(
             analytics: analytics,
             launchVersion: launchVersion,
             appIconCatalog: appIconCatalog,
-            authenticationClient: authenticationClient
+            authenticationClient: authenticationClient,
+            openHelp: openHelp
         )
     }
 

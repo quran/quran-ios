@@ -31,9 +31,6 @@ jobs:
     timeout-minutes: 15
     env:
       CF_SEND_TELEMETRY: "false"
-      # Set this repository variable to serve the site at a temporary address, such as
-      # https://help.example.com/help/. Without it the site is built for the address in Help/content/site.json.
-      HELP_URL: ${{ vars.HELP_URL }}
     defaults:
       run:
         working-directory: Help
@@ -57,11 +54,18 @@ jobs:
       - run: bun run check
 
       # Every picture a topic names is in the media release, and the site builds with them.
+      # The repository variable HELP_URL serves the site at a temporary address, such as
+      # https://help.example.com/help/. Without it the site is built for the address in Help/content/site.json.
+      # Only the build and the deploy read it: the checks above always test the site at its own address.
       - run: bun run media pull
       - run: bun run build
+        env:
+          HELP_URL: ${{ vars.HELP_URL }}
 
       # Checks the Worker settings and the built files. Uploads nothing and needs no Cloudflare account.
       - run: bun run deploy:check
+        env:
+          HELP_URL: ${{ vars.HELP_URL }}
 
       # Only this step sees the Cloudflare token, and only for a push to main in this repository.
       - name: Deploy
@@ -70,3 +74,4 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          HELP_URL: ${{ vars.HELP_URL }}

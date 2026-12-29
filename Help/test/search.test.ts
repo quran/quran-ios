@@ -4,6 +4,9 @@ import { searchData } from '../src/render.ts';
 import { buildIndex, lettersApart, search, tokens } from '../src/search.ts';
 import questions from './questions.json';
 
+// The tests describe the site at its own address, whatever address this machine or CI builds it for.
+delete process.env.HELP_URL;
+
 // Real questions from Contact Us messages, with the topic each should find. `n` is how often it is asked.
 // A question with `src` came from a reviewer and must be the first result; the others must be in the first 3.
 interface Question {

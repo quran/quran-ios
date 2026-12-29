@@ -761,11 +761,13 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "MoreMenuFeature", dependencies: [
+            "HelpFeature",
             "NoorUI",
             "QuranTextKit",
             "WordTextService",
         ], testDependencies: [
             "AccessibilityTestSupport",
+            "HelpFeature",
         ]),
 
         target(type, name: "NoteEditorFeature", dependencies: [
@@ -961,6 +963,7 @@ private func featuresTargets() -> [[Target]] {
 
         target(type, name: "QuranViewFeature", dependencies: [
             "Crashing",
+            "HelpFeature",
             "UIx",
             "AudioBannerFeature",
             "QuranContentFeature",

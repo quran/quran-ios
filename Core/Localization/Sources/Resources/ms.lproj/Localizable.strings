@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Putar ke potret";
 "menu.rotate_to_landscape" = "Putar ke landskap";
 "menu.theme_settings" = "Tema & Tetapan";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Untuk menukar saiz teks, beralih ke %@.";
 "theme.light" = "Cerah";
 "theme.dark" = "Gelap";
 "theme.match_device" = "Ikut peranti";

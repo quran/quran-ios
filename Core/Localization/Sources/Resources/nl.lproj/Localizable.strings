@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Draaien naar staand";
 "menu.rotate_to_landscape" = "Draaien naar liggend";
 "menu.theme_settings" = "Thema's en instellingen";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Schakel over naar %@ om de tekstgrootte te wijzigen.";
 "theme.light" = "Licht";
 "theme.dark" = "Donker";
 "theme.match_device" = "Zoals apparaat";

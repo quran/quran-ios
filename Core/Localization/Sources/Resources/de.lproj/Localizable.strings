@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Ins Hochformat drehen";
 "menu.rotate_to_landscape" = "Ins Querformat drehen";
 "menu.theme_settings" = "Themen & Einstellungen";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Um die Textgröße zu ändern, wechsle zu „%@“.";
 "theme.light" = "Hell";
 "theme.dark" = "Dunkel";
 "theme.match_device" = "Wie Gerät";

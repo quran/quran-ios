@@ -146,6 +146,8 @@
 "menu.rotate_to_portrait" = "Rotate to portrait";
 "menu.rotate_to_landscape" = "Rotate to landscape";
 "menu.theme_settings" = "Themes & Settings";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "To change the text size, switch to %@.";
 "theme.light" = "Light";
 "theme.dark" = "Dark";
 "theme.match_device" = "Match Device";

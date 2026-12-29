@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Кітаптық бағдарға бұру";
 "menu.rotate_to_landscape" = "Альбомдық бағдарға бұру";
 "menu.theme_settings" = "Тақырыптар мен параметрлер";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Мәтін өлшемін өзгерту үшін «%@» режиміне ауысыңыз.";
 "theme.light" = "Жарық";
 "theme.dark" = "Қараңғы";
 "theme.match_device" = "Құрылғыға сәйкес";

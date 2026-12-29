@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "旋转为竖屏";
 "menu.rotate_to_landscape" = "旋转为横屏";
 "menu.theme_settings" = "主题和设置";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "要更改文字大小，请切换到“%@”。";
 "theme.light" = "浅色";
 "theme.dark" = "深色";
 "theme.match_device" = "跟随设备";

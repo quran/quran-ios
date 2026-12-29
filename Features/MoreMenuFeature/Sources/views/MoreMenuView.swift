@@ -60,6 +60,7 @@ private struct MoreMenuRootView: View {
         case twoPages
         case verticalScrolling
         case theme
+        case help
     }
 
     private var state: MoreMenuControlsState {
@@ -138,8 +139,21 @@ private struct MoreMenuRootView: View {
         case .theme:
             MoreMenuThemeSettingsMenuItem(
                 showFontSize: isVisible(state.fontSize, customCondition: store.mode == .translation),
-                showArabicFontSize: store.showArabicText
+                showArabicFontSize: store.showArabicText,
+                openTextSizeHelp: store.canOpenHelp ? { store.openHelp(.textSize) } : nil
             )
+
+        case .help:
+            // The page with the numbered picture of a Quran page, which leads to every reader topic.
+            Button {
+                store.openHelp(.buttonsOnAPage)
+            } label: {
+                // Like Themes & Settings above it, which also opens a sheet.
+                NoorListItem(title: .text(l("help.title")), accessory: .disclosureIndicator)
+                    .padding()
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(BackgroundHighlightingStyle())
         }
     }
 
@@ -154,6 +168,7 @@ private struct MoreMenuRootView: View {
         case .twoPages: isVisible(state.twoPages)
         case .verticalScrolling: isVisible(state.verticalScrolling)
         case .theme: isVisible(state.theme)
+        case .help: store.canOpenHelp
         }
     }
 

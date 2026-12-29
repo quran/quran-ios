@@ -137,6 +137,8 @@
 "menu.rotate_to_portrait" = "تدوير إلى الوضع الرأسي";
 "menu.rotate_to_landscape" = "تدوير إلى الوضع الأفقي";
 "menu.theme_settings" = "المظهر والإعدادات";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "لتغيير حجم الخط، انتقل إلى وضع «%@».";
 "theme.light" = "فاتح";
 "theme.dark" = "داكن";
 "theme.match_device" = "مطابقة الجهاز";

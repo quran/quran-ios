@@ -5,13 +5,23 @@
 //  Created by Afifi, Mohamed on 8/29/21.
 //
 
+import HelpFeature
+
 public struct MoreMenuModel {
     // MARK: Lifecycle
 
-    public init(isWordPointerActive: Bool, state: MoreMenuControlsState, isRegularHeight: Bool) {
+    /// - Parameter openHelp: Opens a help page once the menu, or the sheet it opened, has closed. With it, the
+    ///   menu ends with a Help row, and Themes & Settings says where text size is when its size rows are hidden.
+    public init(
+        isWordPointerActive: Bool,
+        state: MoreMenuControlsState,
+        isRegularHeight: Bool,
+        openHelp: ((HelpTopic) -> Void)? = nil
+    ) {
         self.isWordPointerActive = isWordPointerActive
         self.state = state
         self.isRegularHeight = isRegularHeight
+        self.openHelp = openHelp
     }
 
     // MARK: Public
@@ -23,6 +33,7 @@ public struct MoreMenuModel {
 
     /// Decides two pages until the person chooses.
     let isRegularHeight: Bool
+    let openHelp: ((HelpTopic) -> Void)?
 }
 
 public enum ConfigState {

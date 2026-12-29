@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Повернуть в портретный режим";
 "menu.rotate_to_landscape" = "Повернуть в альбомный режим";
 "menu.theme_settings" = "Темы и настройки";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Чтобы изменить размер текста, переключитесь на «%@».";
 "theme.light" = "Светлая";
 "theme.dark" = "Темная";
 "theme.match_device" = "Как на устройстве";

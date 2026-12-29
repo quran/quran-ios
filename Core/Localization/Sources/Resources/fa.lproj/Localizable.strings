@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "چرخش به حالت عمودی";
 "menu.rotate_to_landscape" = "چرخش به حالت افقی";
 "menu.theme_settings" = "پوسته‌ها و تنظیمات";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "برای تغییر اندازهٔ متن، به «%@» بروید.";
 "theme.light" = "روشن";
 "theme.dark" = "تاریک";
 "theme.match_device" = "مطابق دستگاه";

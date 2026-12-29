@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "تىك ھالەتكە ئايلاندۇرۇش";
 "menu.rotate_to_landscape" = "توغرا ھالەتكە ئايلاندۇرۇش";
 "menu.theme_settings" = "ئۆرنەك ۋە تەڭشەك";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "تېكىست چوڭلۇقىنى ئۆزگەرتىش ئۈچۈن «%@» گە ئالمىشىڭ.";
 "theme.light" = "يورۇق";
 "theme.dark" = "قاراڭغۇ";
 "theme.match_device" = "ئۈسكۈنىگە ماس";

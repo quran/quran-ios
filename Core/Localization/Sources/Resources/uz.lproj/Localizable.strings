@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Vertikal holatga burish";
 "menu.rotate_to_landscape" = "Gorizontal holatga burish";
 "menu.theme_settings" = "Mavzular va sozlamalar";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Matn hajmini oʻzgartirish uchun “%@” rejimiga oʻting.";
 "theme.light" = "Yorug'";
 "theme.dark" = "Qorong'u";
 "theme.match_device" = "Qurilmaga mos";

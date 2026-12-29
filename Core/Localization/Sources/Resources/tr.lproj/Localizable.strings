@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Dikey konuma döndür";
 "menu.rotate_to_landscape" = "Yatay konuma döndür";
 "menu.theme_settings" = "Temalar ve ayarlar";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Metin boyutunu değiştirmek için %@ görünümüne geçin.";
 "theme.light" = "Açık";
 "theme.dark" = "Koyu";
 "theme.match_device" = "Cihazla aynı";

@@ -131,6 +131,8 @@
 "menu.rotate_to_portrait" = "Girar a vertical";
 "menu.rotate_to_landscape" = "Girar a horizontal";
 "menu.theme_settings" = "Temas y configuraciones";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Para cambiar el tamaño del texto, cambia a %@.";
 "theme.light" = "Claro";
 "theme.dark" = "Oscuro";
 "theme.match_device" = "Igual que el dispositivo";

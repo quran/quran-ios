@@ -13,6 +13,7 @@ import AyahMenuFeature
 import BookmarksFeature
 import Combine
 import FeaturesSupport
+import HelpFeature
 import MoreMenuFeature
 import NoorUI
 import NotesFeature
@@ -90,6 +91,7 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         let overlayService: VerseOverlayService
         let ayahMenuBuilder: AyahMenuBuilder
         let moreMenuBuilder: MoreMenuBuilder
+        let helpBuilder: HelpBuilder
         let audioBannerBuilder: AudioBannerBuilder
         let wordPointerBuilder: WordPointerBuilder
         let contentBuilder: ContentBuilder
@@ -194,7 +196,12 @@ final class QuranInteractor: WordPointerListener, ContentListener,
         let windowOptions = MoreMenuWindowOptions(window: presenter?.readerWindow)
         state.twoPages = windowOptions.twoPages
         state.orientation = windowOptions.orientation
-        let model = MoreMenuModel(isWordPointerActive: isWordPointerActive, state: state, isRegularHeight: windowOptions.isRegularHeight)
+        let model = MoreMenuModel(
+            isWordPointerActive: isWordPointerActive,
+            state: state,
+            isRegularHeight: windowOptions.isRegularHeight,
+            openHelp: { [weak self] topic in self?.openHelp(topic) }
+        )
         let viewController = deps.moreMenuBuilder.build(withListener: self, model: model)
         presenter?.presentMoreMenu(viewController)
     }
@@ -413,6 +420,17 @@ final class QuranInteractor: WordPointerListener, ContentListener,
             return
         }
         showWordPointer(referenceView: presenter.pagesView)
+    }
+
+    /// Help opens over the page, so what asked for it closes first: the ••• menu, which is a popover, or
+    /// Themes & Settings.
+    private func openHelp(_ topic: HelpTopic) {
+        presenter?.dismissPresentedViewController { [weak self] in
+            guard let self, let presenter else {
+                return
+            }
+            deps.helpBuilder.present(topic, from: presenter)
+        }
     }
 
     private func presentTranslationsSelection() {

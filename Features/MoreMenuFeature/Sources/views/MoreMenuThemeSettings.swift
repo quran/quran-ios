@@ -20,11 +20,14 @@ import UIx
 final class ThemeSettingsController: UIHostingController<MoreMenuThemeSettingsView> {
     // MARK: Lifecycle
 
-    init(showFontSize: Bool, showArabicFontSize: Bool) {
+    /// - Parameter openTextSizeHelp: Opens the help page about text size. With it, the sheet says where text
+    ///   size is when its size rows are hidden, as in Arabic view.
+    init(showFontSize: Bool, showArabicFontSize: Bool, openTextSizeHelp: (() -> Void)? = nil) {
         super.init(rootView: MoreMenuThemeSettingsView(
             viewModel: MoreMenuThemeSettingsViewModel(),
             showFontSize: showFontSize,
-            showArabicFontSize: showArabicFontSize
+            showArabicFontSize: showArabicFontSize,
+            openTextSizeHelp: openTextSizeHelp
         ))
         navigationItem.title = l("menu.theme_settings")
         navigationItem.leftBarButtonItem = NavigationBarButton.close { [weak self] in
@@ -242,6 +245,7 @@ private extension CGSize {
 struct MoreMenuThemeSettingsMenuItem: View {
     let showFontSize: Bool
     let showArabicFontSize: Bool
+    let openTextSizeHelp: (() -> Void)?
 
     @Environment(\.navigator) private var navigator
     @State private var viewController: UIViewController?
@@ -256,7 +260,8 @@ struct MoreMenuThemeSettingsMenuItem: View {
                 }
                 let controller = ThemeSettingsController(
                     showFontSize: showFontSize,
-                    showArabicFontSize: showArabicFontSize
+                    showArabicFontSize: showArabicFontSize,
+                    openTextSizeHelp: openTextSizeHelp
                 )
                 presenter.present(controller.sheet(presentedFrom: presenter), animated: true)
             }
@@ -329,6 +334,7 @@ struct MoreMenuThemeSettingsView: View {
     let viewModel: MoreMenuThemeSettingsViewModel
     let showFontSize: Bool
     let showArabicFontSize: Bool
+    var openTextSizeHelp: (() -> Void)?
 
     var body: some View {
         ScrollView {
@@ -350,7 +356,8 @@ struct MoreMenuThemeSettingsView: View {
         MoreMenuThemeSettingsContent(
             viewModel: viewModel,
             showFontSize: showFontSize,
-            showArabicFontSize: showArabicFontSize
+            showArabicFontSize: showArabicFontSize,
+            openTextSizeHelp: openTextSizeHelp
         )
     }
 }
@@ -360,6 +367,7 @@ private struct MoreMenuThemeSettingsContent: View {
 
     let showFontSize: Bool
     let showArabicFontSize: Bool
+    let openTextSizeHelp: (() -> Void)?
 
     @State private var arabicLabelSize: CGSize = .zero
     @State private var translationLabelSize: CGSize = .zero
@@ -367,6 +375,7 @@ private struct MoreMenuThemeSettingsContent: View {
 
     /// Leaves room for the font size stepper's level dots, which show below the stepper.
     @ScaledMetric var fontSizeRowSpacing = 22.0
+    @ScaledMetric var textSizeHintTopPadding = 8.0
 
     var fontSizeLabelWidth: CGFloat {
         max(arabicLabelSize.width, translationLabelSize.width)
@@ -416,6 +425,19 @@ private struct MoreMenuThemeSettingsContent: View {
 
                 ThemeStyleSelector(selectedStyle: $viewModel.themeStyle)
             }
+
+            // People open this sheet to make the text bigger. Where the size rows are hidden, say where they are.
+            if !showFontSize, let openTextSizeHelp {
+                NoorLinkedText(
+                    lFormat("menu.theme_settings.text-size-hint", l("menu.translation")),
+                    link: NoorTextLink(l("link.learn-more"), action: openTextSizeHelp)
+                )
+                .font(.footnote)
+                .foregroundStyle(Color.secondaryLabel)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, textSizeHintTopPadding)
+            }
         }
         .padding()
     }
@@ -436,7 +458,7 @@ private extension View {
 #Preview {
     VStack {
         Section {
-            MoreMenuThemeSettingsMenuItem(showFontSize: true, showArabicFontSize: true)
+            MoreMenuThemeSettingsMenuItem(showFontSize: true, showArabicFontSize: true, openTextSizeHelp: nil)
         }
 
         MoreMenuThemeSettingsView(

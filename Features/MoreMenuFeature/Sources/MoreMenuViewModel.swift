@@ -7,6 +7,7 @@
 //
 
 import Combine
+import HelpFeature
 import NoorUI
 import QuranText
 import QuranTextKit
@@ -176,6 +177,16 @@ final class MoreMenuViewModel: ObservableObject {
     @Published var indicatorVisibility: AyahIndicatorVisibility
 
     @Published var appearanceMode: AppearanceMode
+
+    /// Whether the menu can open help: on a Quran page, not in the sheet of one ayah's translation.
+    var canOpenHelp: Bool {
+        model.openHelp != nil
+    }
+
+    func openHelp(_ topic: HelpTopic) {
+        logger.info("More Menu: open help \(topic.rawValue)")
+        model.openHelp?(topic)
+    }
 
     func selectTranslations() {
         logger.info("More Menu: translations selections tapped")

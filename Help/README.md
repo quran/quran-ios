@@ -133,6 +133,8 @@ To add a picture: take it, run `media add`, name it in a topic, run `media push 
 
 The build copies the pictures into `dist/img`, so readers load them from the help host, never from GitHub.
 
+A page names a picture with the start of its checksum after the name, such as `sign-in-1.jpg?v=9f4698da`. The checksum is the one in `media.json`. A picture that is taken again keeps its file name and gets a new address, so a browser can keep each picture for a year and still show the new one at once. See "What a browser keeps" under Hosting.
+
 All pictures come from one build of the app: one iPhone size, English, light appearance, with a red box on the control a step names. No picture shows a real account name or email.
 
 ## Colors, app icons, light and dark
@@ -175,7 +177,16 @@ Every page has a title, a description (the topic's answer), its one address (`re
 
 The site is a Cloudflare Worker that serves the files in `dist/` and runs no code. `cloudflare.config.ts` holds its settings: the Worker's name and the hostname. The hostname and the path come from `"url"` in `content/site.json`, so the address is written in one place.
 
-`dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, and `_redirects`, which sends `/` to `/help/`. `bun run preview` follows the same rules.
+`dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, `_redirects`, which sends `/` to `/help/`, and `_headers`. `bun run preview` follows the same rules.
+
+**What a browser keeps.** The host sends every file with `Cache-Control: public, max-age=0, must-revalidate`: a browser keeps the file and asks the host whether it changed before each use. `_headers` is a list of addresses and the headers the host adds to them; the host reads it and does not serve it. The build writes it (`src/headers.ts`) with two kinds of rule:
+
+- Pictures and clips (`/help/img/*`) and the fonts (`/help/assets/fonts/*.woff2`) get `Cache-Control: public, max-age=31536000, immutable`: a browser keeps them for a year and does not ask again. That is safe only because their addresses change when their contents do. The build adds `?v=` and the start of the file's checksum to each address, in the pages and in the stylesheet. The file names stay as they are, so an address from an older page still finds its file.
+- `search.json`, in each language, gets `X-Robots-Tag: noindex`. It holds every topic's text a second time, and a search engine should list the pages, not that file.
+
+The pages, `search.json`, the stylesheet and the script keep the host's own header, because their addresses stay the same when they change. Do not give them a long life unless the build also gives them an address that changes.
+
+The host adds a rule's headers to every answer at a matching address, also to the page for an address that does not exist. So an address under `/help/img/` that has no file is remembered as missing for a year by the browser that asked. No page names such an address: the build fails when a picture a topic names is not there.
 
 ```sh
 bun run deploy:check   # checks the settings and the built files; uploads nothing, needs no account

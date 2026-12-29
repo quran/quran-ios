@@ -81,6 +81,17 @@ export function localFile({ lang, media }: Content, file: string): string {
   return lang.code !== BASE_LANGUAGE && media.files[own] ? own : file;
 }
 
+/**
+ * The address of a picture or a clip, after img/: its name, then ?v= and the start of its checksum from media.json,
+ * such as sign-in-1.jpg?v=3f2a9c1b. A picture that is taken again keeps its name and gets a new address, so a
+ * browser can keep a picture for a year and still show the new one. The name of the file itself does not change:
+ * an address from an older page still finds the picture.
+ */
+export function servedFile({ media }: Content, file: string): string {
+  const sum = media.files[file]?.sha256;
+  return sum ? `${file}?v=${sum.slice(0, 8)}` : file;
+}
+
 /** Every file the built site needs from the media folder for this content. */
 export function usedMedia(content: Content): Set<string> {
   const files = new Set<string>();

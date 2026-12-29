@@ -2,7 +2,7 @@
 // the tag filter, the map tabs, the share button, a full-size view of a picture, the clips' play button and the
 // app icon's colors.
 
-import { BASE_LANGUAGE, isClip, localFile, stillOf, topicWords, type Content } from './content.ts';
+import { BASE_LANGUAGE, isClip, localFile, servedFile, stillOf, topicWords, type Content } from './content.ts';
 import { escapeHtml, inline, plain, type Draw } from './inline.ts';
 import type { SearchDoc } from './search.ts';
 import type { Block, Media, ScreenMap, Theme, Topic } from './types.ts';
@@ -15,6 +15,8 @@ export interface Build {
   root?: string;
   /** Every language the site is built in, with the address of its home page, for the links between languages. */
   languages?: { code: string; name: string; url: string; base: string }[];
+  /** The address of each font file after assets/fonts/, by its name: the name, then ?v= and the start of its checksum. */
+  fonts?: Record<string, string>;
 }
 
 /** The path of the shared files. */
@@ -40,7 +42,7 @@ export function dayText(lang: Content['lang'], date: string): string {
 const draw = (site: Build): Draw => ({
   base: site.base,
   root: rootOf(site),
-  buttons: Object.fromEntries(Object.entries(site.content.site.buttons).map(([name, file]) => [name, localFile(site.content, file)])),
+  buttons: Object.fromEntries(Object.entries(site.content.site.buttons).map(([name, file]) => [name, servedFile(site.content, localFile(site.content, file))])),
 });
 /** A sentence of a topic as HTML. */
 const rich = (site: Build, text: string) => inline(text, draw(site));
@@ -92,9 +94,9 @@ function figure(site: Build, media: Media): string {
   // With a focus, the frame is short and shows only the top or the bottom of the screenshot.
   const cls = `phone${wide ? ' wide' : ''}${media.focus ? ` ${media.focus}` : ''}`;
   const alt = escapeHtml(media.alt);
-  const src = `${root}img/${name}`;
+  const src = `${root}img/${servedFile(content, name)}`;
   const tag = clip
-    ? `<div class="clip"><video class="${cls}" src="${src}" poster="${root}img/${stillOf(name)}"${size} muted loop playsinline controls preload="metadata" aria-label="${alt}"></video></div>`
+    ? `<div class="clip"><video class="${cls}" src="${src}" poster="${root}img/${servedFile(content, stillOf(name))}"${size} muted loop playsinline controls preload="metadata" aria-label="${alt}"></video></div>`
     : `<a class="zoom" href="${src}"><img class="${cls}" src="${src}"${size} loading="lazy" alt="${alt}"></a>`;
   return `<figure${wide ? ' class="w"' : ''}>${tag}${media.caption ? `<figcaption>${rich(site, media.caption)}</figcaption>` : ''}</figure>`;
 }
@@ -181,7 +183,8 @@ function page(build: Build, { title, description, path, body, article, unlisted,
     : [];
   const switches = others.map(other => `<a class="lang" href="${other.base}${path}" lang="${other.code}" hreflang="${other.code}">${escapeHtml(other.name)}</a>`).join('');
   const standard = themes.find(theme => theme.default)!;
-  const icons = escapeHtml(JSON.stringify(Object.fromEntries(themes.map(theme => [theme.id, theme.icon]))));
+  const icons = escapeHtml(JSON.stringify(Object.fromEntries(themes.map(theme => [theme.id, servedFile(content, theme.icon)]))));
+  const font = `readex-pro-${lang.code === 'ar' ? 'arabic' : 'latin'}.woff2`;
   // The words the browser script shows or reads out.
   const words = escapeHtml(JSON.stringify(Object.fromEntries(['share', 'copied', 'copyFail', 'close', 'play', 'pause', 'seek'].map(key => [key, s[key]!]))));
   const meta = [
@@ -218,14 +221,14 @@ function page(build: Build, { title, description, path, body, article, unlisted,
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
 ${meta.filter(Boolean).join('\n')}
-<link rel="preload" as="font" type="font/woff2" crossorigin href="${root}assets/fonts/readex-pro-${lang.code === 'ar' ? 'arabic' : 'latin'}.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="${root}assets/fonts/${build.fonts?.[font] ?? font}">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>${THEME_SCRIPT}</script>
 <script type="module" src="${root}assets/app.js"></script>
 </head><body data-base="${base}" data-root="${root}" data-bar-light="${BAR_COLORS.light}" data-bar-dark="${BAR_COLORS.dark}" data-contact="${escapeHtml(site.contact.form)}" data-contact-field="${escapeHtml(site.contact.appField)}" data-words="${words}">
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="${base}"><img id="appIcon" src="${root}img/${standard.icon}" width="28" height="28" alt="" data-icons="${icons}">${escapeHtml(site.name)}</a>
+  <a class="brand" href="${base}"><img id="appIcon" src="${root}img/${servedFile(content, standard.icon)}" width="28" height="28" alt="" data-icons="${icons}">${escapeHtml(site.name)}</a>
   ${
     ownSearch
       ? ''
@@ -288,7 +291,7 @@ function mapPanel(site: Build, map: ScreenMap, inTopic?: Topic): string {
   const list = map.spots
     .map((spot, n) => `<li${inTopic ? ` id="${at(n)}"` : ''}><span class="n" aria-hidden="true">${digits(content.lang, n + 1)}</span><div><b class="spotname">${escapeHtml(spot.label)}</b>${inTopic && spot.does ? `<p>${rich(site, spot.does)}</p>` : ''}${links(spot.topics)}</div></li>`)
     .join('');
-  return `<div class="mapfig"><img class="phone" src="${rootOf(site)}img/${image}" width="${file?.w}" height="${file?.h}" loading="lazy" alt="${escapeHtml(map.alt)}">${spots}</div><ol class="maplist" role="list">${list}</ol>`;
+  return `<div class="mapfig"><img class="phone" src="${rootOf(site)}img/${servedFile(content, image)}" width="${file?.w}" height="${file?.h}" loading="lazy" alt="${escapeHtml(map.alt)}">${spots}</div><ol class="maplist" role="list">${list}</ol>`;
 }
 
 export function topicPage(site: Build, topic: Topic): string {

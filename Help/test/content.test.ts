@@ -433,7 +433,7 @@ describe('the pages', () => {
     });
 
     test('each open full size with a tap', () => {
-      expect(html.match(new RegExp(`<a class="zoom" href="/help/img/${file}"><img class="phone`, 'g'))?.length).toBe(8);
+      expect(html.match(new RegExp(`<a class="zoom" href="/help/img/${file}\\?v=[0-9a-f]{8}"><img class="phone`, 'g'))?.length).toBe(8);
     });
 
     test('a clip can be played and paused without the script', () => {

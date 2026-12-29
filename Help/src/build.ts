@@ -7,12 +7,15 @@
 // --base is the path the site is served under; it defaults to the path of "url" in content/site.json.
 // The folder mirrors the addresses: with the base /help/, the home page is help/index.html and a topic is
 // help/<id>.html, which the host serves as /help/<id>. Beside that folder are the files that belong to the whole
-// hostname: robots.txt, favicon.ico, a page for addresses that do not exist, and the rule that sends / to the base.
+// hostname: robots.txt, favicon.ico, a page for addresses that do not exist, the rule that sends / to the base, and
+// _headers, which tells the host what a browser may keep and what a search engine should not list (headers.ts).
 // --skip-media builds the pages without copying pictures, for checks on a machine that has not pulled them.
 
-import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileDates, withDates } from './dates.ts';
+import { headerRules, headersFile } from './headers.ts';
 import { HELP_DIR, checkContent, checkTranslation, languages, loadContent, usedMedia, type Content } from './content.ts';
 import { MEDIA_DIR, missingMedia } from './media.ts';
 import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage, type Build } from './render.ts';
@@ -34,7 +37,10 @@ export async function build(out: string, base: string | undefined, skipMedia: bo
   if (!root.startsWith('/') || !root.endsWith('/')) throw new Error('--base starts and ends with a slash, such as /help/.');
   const pathOf = (content: Content) => (content === english ? root : `${root}${content.lang.code}/`);
   const shown = contents.map(content => ({ code: content.lang.code, name: content.lang.name, url: content.url, base: pathOf(content) }));
-  const sites: Build[] = contents.map(content => ({ content, base: pathOf(content), root, languages: shown }));
+  // A font's address carries the start of its checksum, as a picture's does, so a browser can keep it for a year.
+  const fontsDir = join(HELP_DIR, 'static/fonts');
+  const fonts = Object.fromEntries(readdirSync(fontsDir).filter(name => name.endsWith('.woff2')).map(name => [name, `${name}?v=${createHash('sha256').update(readFileSync(join(fontsDir, name))).digest('hex').slice(0, 8)}`]));
+  const sites: Build[] = contents.map(content => ({ content, base: pathOf(content), root, languages: shown, fonts }));
 
   const used = [...new Set(contents.flatMap(content => [...usedMedia(content)]))].sort();
   if (!skipMedia) {
@@ -68,11 +74,13 @@ export async function build(out: string, base: string | undefined, skipMedia: bo
   // At a temporary address every search engine is asked to stay out.
   writeRoot('robots.txt', english.site.temporary ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${english.site.url}sitemap.xml\n`);
   copyFileSync(join(HELP_DIR, 'static/favicon.ico'), join(out, 'favicon.ico'));
+  writeRoot('_headers', headersFile(headerRules(root, sites.map(site => site.base))));
   if (root !== '/') {
     writeRoot('404.html', notFoundPage(sites[0]!));
     writeRoot('_redirects', `/ ${root} 302\n`);
   }
-  write('assets/styles.css', readFileSync(join(HELP_DIR, 'src/styles.css'), 'utf8') + '\n/* App icon themes, from content/themes.json. */\n' + themeCss(english.themes) + '\n');
+  const styles = readFileSync(join(HELP_DIR, 'src/styles.css'), 'utf8').replace(/url\(fonts\/([^)]+)\)/g, (whole, name: string) => (fonts[name] ? `url(fonts/${fonts[name]})` : whole));
+  write('assets/styles.css', styles + '\n/* App icon themes, from content/themes.json. */\n' + themeCss(english.themes) + '\n');
 
   const script = await Bun.build({ entrypoints: [join(HELP_DIR, 'src/client/app.ts')], outdir: join(shared, 'assets'), naming: 'app.js', target: 'browser', minify: true });
   if (!script.success) throw new Error(`The browser script did not build:\n${script.logs.join('\n')}`);

@@ -201,6 +201,7 @@ export function checkContent(content: Content): string[] {
   if (site.strings.stuckApp && plain(site.strings.stuckApp) !== site.strings.stuckApp) problems.push('site.json: "stuckApp" is plain words, with no bold label, link or button picture.');
   if (!site.appName) problems.push('site.json: "appName" is the name of the app as the App Store writes it.');
   if (!site.publisher?.name || !isWebLink(site.publisher.url ?? '')) problems.push('site.json: "publisher" needs "name", who publishes the app, and "url", their address.');
+  if (site.indexNowKey !== undefined && !/^[A-Za-z0-9-]{8,128}$/.test(site.indexNowKey)) problems.push('site.json: "indexNowKey" is 8 to 128 letters, digits and hyphens.');
   for (const [id, sections] of sectionOf) {
     if (!byId.has(id)) problems.push(`site.json: section "${sections}" lists "${id}", which has no file in content/topics.`);
     else if (sections.includes(',')) problems.push(`site.json: "${id}" is listed in more than one section: ${sections}.`);

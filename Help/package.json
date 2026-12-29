@@ -13,6 +13,7 @@
     "check": "tsc --noEmit && bun test && bun src/labels.ts && bun src/build.ts --skip-media --out .check",
     "deploy:check": "cf deploy dist --dry-run",
     "deploy": "cf deploy dist",
+    "indexnow": "bun src/indexnow.ts",
     "translation": "bun src/translation.ts"
   },
   "devDependencies": {

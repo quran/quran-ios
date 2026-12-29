@@ -73,6 +73,15 @@ jobs:
         env:
           HELP_URL: ${{ vars.HELP_URL }}
 
+      # IndexNow tells Bing and other search engines which pages changed, so they read them again soon. What changed
+      # is the difference between the sitemap that is live now and the one just built, so this step saves the live
+      # one before the deploy replaces it. Never for a temporary address (HELP_URL), and a failure here does not
+      # stop the deploy. See Help/src/indexnow.ts.
+      - name: Note what is live
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios' && vars.HELP_URL == ''
+        run: bun run indexnow note
+        continue-on-error: true
+
       # Only this step sees the Cloudflare token, and only for a push to main in this repository.
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios'
@@ -81,3 +90,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           HELP_URL: ${{ vars.HELP_URL }}
+
+      # One request with the addresses of the pages that are new, changed or gone. It runs only after a deploy
+      # that worked, only for the site's own address, and the job passes whatever IndexNow answers.
+      - name: Tell search engines what changed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios' && vars.HELP_URL == ''
+        run: bun run indexnow --send
+        continue-on-error: true

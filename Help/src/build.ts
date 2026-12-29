@@ -8,7 +8,8 @@
 // The folder mirrors the addresses: with the base /help/, the home page is help/index.html and a topic is
 // help/<id>.html, which the host serves as /help/<id>. Beside that folder are the files that belong to the whole
 // hostname: robots.txt, favicon.ico, a page for addresses that do not exist, the rule that sends / to the base, and
-// _headers, which tells the host what a browser may keep and what a search engine should not list (headers.ts).
+// _headers, which tells the host what a browser may keep and what a search engine should not list (headers.ts), and
+// the IndexNow key file (indexnow.ts).
 // --skip-media builds the pages without copying pictures, for checks on a machine that has not pulled them.
 
 import { createHash } from 'node:crypto';
@@ -16,6 +17,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, readdirSync, rmSync, wri
 import { join } from 'node:path';
 import { fileDates, withDates } from './dates.ts';
 import { headerRules, headersFile } from './headers.ts';
+import { keyFile } from './indexnow.ts';
 import { HELP_DIR, checkContent, checkTranslation, languages, loadContent, usedMedia, type Content } from './content.ts';
 import { MEDIA_DIR, missingMedia } from './media.ts';
 import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage, type Build } from './render.ts';
@@ -74,6 +76,9 @@ export async function build(out: string, base: string | undefined, skipMedia: bo
   // At a temporary address every search engine is asked to stay out.
   writeRoot('robots.txt', english.site.temporary ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${english.site.url}sitemap.xml\n`);
   copyFileSync(join(HELP_DIR, 'static/favicon.ico'), join(out, 'favicon.ico'));
+  // The IndexNow key file, which lets a search engine check that a list of changed pages comes from this site.
+  // Not at a temporary address: nothing is sent to search engines from there.
+  if (english.site.indexNowKey && !english.site.temporary) writeRoot(keyFile(english.site), english.site.indexNowKey);
   writeRoot('_headers', headersFile(headerRules(root, sites.map(site => site.base))));
   if (root !== '/') {
     writeRoot('404.html', notFoundPage(sites[0]!));

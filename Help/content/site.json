@@ -21,6 +21,7 @@
     "name": "Quran.com",
     "url": "https://quran.com"
   },
+  "indexNowKey": "fa8673dd931a45ec4851c8215af8e5c4",
   "needs": {
     "internet": "Needs an internet connection",
     "download": "Needs an internet connection for the download",

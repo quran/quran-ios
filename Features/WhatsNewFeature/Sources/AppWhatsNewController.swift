@@ -102,13 +102,16 @@ public class AppWhatsNewController {
         analytics.presentWhatsNew(versions: versions.map(\.version))
 
         let items = versions.flatMap(\.items)
-        if versions.contains(where: { $0.reveal == .sync }) {
-            presentSyncReveal(version: latestVersion, items: items, from: parent)
+        // A reveal is counted under its own entry's version, so its numbers stay comparable when a newer
+        // entry, such as a card, shows along with it. What is marked as seen is the newest entry shown.
+        if let syncVersion = versions.filter({ $0.reveal == .sync }).latestVersion {
+            presentSyncReveal(version: syncVersion, seenVersion: latestVersion, items: items, from: parent)
             return
         }
-        if versions.contains(where: { $0.reveal == .appIcon }) {
+        if let appIconVersion = versions.filter({ $0.reveal == .appIcon }).latestVersion {
             presentAppIconReveal(
-                version: latestVersion,
+                version: appIconVersion,
+                seenVersion: latestVersion,
                 items: items,
                 from: parent,
                 onChooseAnotherIcon: onChooseAnotherIcon
@@ -169,6 +172,7 @@ public class AppWhatsNewController {
 
     private func presentAppIconReveal(
         version: String,
+        seenVersion: String,
         items: [WhatsNewItem],
         from parent: UIViewController,
         onChooseAnotherIcon: (() -> Void)?
@@ -183,7 +187,7 @@ public class AppWhatsNewController {
             isDismissing = true
             logger.info("WhatsNew: app icon reveal \(action.rawValue) tapped")
             analytics.appIconReveal(action, version: version)
-            markSeen(version)
+            markSeen(seenVersion)
             parent?.dismiss(animated: true, completion: completion)
         }
 
@@ -193,7 +197,7 @@ public class AppWhatsNewController {
                 dismiss(.continue) { [weak self, weak parent] in
                     // Older unseen versions keep their feature list.
                     guard let self, let parent, !items.isEmpty else { return }
-                    presentFeatureList(items, version: version, from: parent)
+                    presentFeatureList(items, version: seenVersion, from: parent)
                 }
             },
             onChooseAnotherIcon: onChooseAnotherIcon.map { chooseAnotherIcon in
@@ -208,7 +212,7 @@ public class AppWhatsNewController {
     }
 
     /// The sync reveal replaces older reveals; "Not now" still shows older feature items.
-    private func presentSyncReveal(version: String, items: [WhatsNewItem], from parent: UIViewController) {
+    private func presentSyncReveal(version: String, seenVersion: String, items: [WhatsNewItem], from parent: UIViewController) {
         analytics.presentSyncReveal(version: version)
 
         // Either action dismisses the reveal, so only the first tap counts.
@@ -218,7 +222,7 @@ public class AppWhatsNewController {
             isDismissing = true
             logger.info("WhatsNew: sync reveal \(action.rawValue) tapped")
             analytics.syncReveal(action, version: version)
-            store.lastSeenVersion = version
+            store.lastSeenVersion = seenVersion
             parent?.dismiss(animated: true) { [weak parent] in
                 guard let parent else { return }
                 completion(parent)
@@ -235,7 +239,7 @@ public class AppWhatsNewController {
                 dismiss(.notNow) { parent in
                     // Older unseen versions keep their feature list.
                     guard !items.isEmpty else { return }
-                    self?.presentFeatureList(items, version: version, from: parent)
+                    self?.presentFeatureList(items, version: seenVersion, from: parent)
                 }
             }
         )

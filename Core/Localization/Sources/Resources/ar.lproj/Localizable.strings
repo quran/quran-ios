@@ -98,7 +98,7 @@
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "رجوع";
 /* Placeholder of the search field on the screen that shows the help pages. */
-"help.search" = "ابحث في المساعدة";
+"help.search" = "البحث في مركز المساعدة";
 "setting.contact_us" = "اتصل بنا";
 "setting.donate" = "تبرع";
 "setting.share_app" = "مشاركة التطبيق...";

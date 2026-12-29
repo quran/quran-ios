@@ -42,9 +42,10 @@ const SEARCH_ICON = (size: number) =>
  * Runs before the page is drawn, so the app icon's colors and a chosen light or dark look show without a flash.
  * ?icon=<id> and ?theme=light|dark|auto come from the app and last for the visit. The switch in the footer is
  * remembered on the device. ?app=<version and device> says the page is shown inside the app, which has its own
- * bar, share button and appearance setting, so the page hides its own.
+ * bar, share button and appearance setting, so the page hides its own. ?search=app says the app has a search bar
+ * too: the page hides its search fields, and the app passes what is typed to window.helpSearch.
  */
-const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),p=q.get('icon');if(p)sessionStorage.setItem('help-icon',p);var i=p||sessionStorage.getItem('help-icon');if(i)d.dataset.icon=i;var t=q.get('theme');if(t)sessionStorage.setItem('help-theme',t);t=t||sessionStorage.getItem('help-theme')||localStorage.getItem('help-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=q.get('app');if(a)sessionStorage.setItem('help-app',a);if(a||sessionStorage.getItem('help-app'))d.dataset.app='1'}catch(e){}d.classList.add('js')})()`;
+const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),p=q.get('icon');if(p)sessionStorage.setItem('help-icon',p);var i=p||sessionStorage.getItem('help-icon');if(i)d.dataset.icon=i;var t=q.get('theme');if(t)sessionStorage.setItem('help-theme',t);t=t||sessionStorage.getItem('help-theme')||localStorage.getItem('help-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=q.get('app');if(a)sessionStorage.setItem('help-app',a);if(a||sessionStorage.getItem('help-app'))d.dataset.app='1';var f=q.get('search');if(f)sessionStorage.setItem('help-search',f);if((f||sessionStorage.getItem('help-search'))==='app')d.dataset.search='app'}catch(e){}d.classList.add('js')})()`;
 
 const ICON = (paths: string, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const LINK_ICON = ICON('<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>', 'i-link');
@@ -205,9 +206,9 @@ ${meta.filter(Boolean).join('\n')}
       : `<form class="find" id="find" role="search" action="${base}">
     <label class="findbox">${SEARCH_ICON(16)}<input id="fq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="${escapeHtml(s.search!)}" data-short="${escapeHtml(s.search!)}" data-long="${escapeHtml(s.searchHelp!)}" aria-label="${escapeHtml(s.searchHelp!)}" aria-controls="found"></label>
     <button class="findclose" id="findclose" type="button" aria-label="${escapeHtml(s.close!)}" hidden>${CLOSE_ICON}</button>
-  </form>
-  <div class="found" id="found" aria-live="polite"></div>`
+  </form>`
   }
+  <div class="found" id="found" aria-live="polite"></div>
 </div></header>
 
 ${body}

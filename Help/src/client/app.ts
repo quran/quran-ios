@@ -19,7 +19,12 @@ let loading: Promise<{ data: Data; index: SearchIndex }> | undefined;
 const load = () =>
   (loading ??= fetch(`${base}search.json`)
     .then(response => response.json() as Promise<Data>)
-    .then(data => ({ data, index: buildIndex(data.docs, data.tags) })));
+    .then(data => ({ data, index: buildIndex(data.docs, data.tags) }))
+    .catch(error => {
+      // A fetch that failed, such as with no connection, is tried again by the next search.
+      loading = undefined;
+      throw error;
+    }));
 
 const rowHtml = (doc: SearchDoc, data: Data) =>
   `<a class="row" href="${base}${doc.id}"><h3>${escapeHtml(doc.title)}</h3><p>${doc.answerHtml}</p><span class="tags">${doc.tags.map(tag => `<span class="tag">${escapeHtml(data.tags[tag] ?? tag)}</span>`).join('')}</span><span class="go sep" aria-hidden="true">›</span></a>`;
@@ -37,6 +42,8 @@ const findClose = byId<HTMLButtonElement>('findclose');
 const homeBox = byId<HTMLInputElement>('q');
 const MOST = 6;
 const inApp = 'app' in document.documentElement.dataset;
+/** The app has its own search bar, so the page shows no field of its own. */
+const appSearches = document.documentElement.dataset.search === 'app';
 
 /** The field says "Search" while it is small, and "Search help" once it has the room. */
 function nameField(open: boolean) {
@@ -77,6 +84,17 @@ function focusSearch() {
   } else fq?.focus();
 }
 
+/** The results for `text`, as the list under the field. `most` is how many to show before a link to the rest. */
+async function foundFor(text: string, most: number): Promise<string> {
+  const { data, index } = await load();
+  const hits = search(index, text);
+  const more = hits.length > most ? `<a class="all" href="${base}?q=${encodeURIComponent(text)}">${fill(data.strings.allResults!, { n: hits.length })}</a>` : '';
+  // A search that finds nothing still offers the most asked topics and a way to write to us.
+  return hits.length
+    ? hits.slice(0, most).map(foundHtml).join('') + more
+    : `<p class="none">${escapeHtml(data.strings.none!)}</p>${writeLink(data, 'all')}<p class="foundhead">${escapeHtml(data.strings.mostAsked!)}</p>${popular(data).map(foundHtml).join('')}`;
+}
+
 async function showFound() {
   if (!fq || !found) return;
   const text = fq.value.trim();
@@ -84,16 +102,88 @@ async function showFound() {
     found.innerHTML = '';
     return;
   }
-  const { data, index } = await load();
+  const html = await foundFor(text, MOST);
   if (fq.value.trim() !== text) return;
-  const hits = search(index, text);
-  const more = hits.length > MOST ? `<a class="all" href="${base}?q=${encodeURIComponent(text)}">${fill(data.strings.allResults!, { n: hits.length })}</a>` : '';
-  // A search that finds nothing still offers the most asked topics and a way to write to us.
-  found.innerHTML = hits.length
-    ? hits.slice(0, MOST).map(foundHtml).join('') + more
-    : `<p class="none">${escapeHtml(data.strings.none!)}</p>${writeLink(data, 'all')}<p class="foundhead">${escapeHtml(data.strings.mostAsked!)}</p>${popular(data).map(foundHtml).join('')}`;
+  found.innerHTML = html;
   fitFound();
 }
+
+// ---- Search from the app's own search bar. The app opens a page with ?search=app, the page then shows no field
+// of its own, and the app passes what is typed to this function. The results take the place of the page, as a
+// list, and an empty text puts the page back where the reader was. An app that is already in people's hands
+// keeps calling this, so its name and what it does have to stay.
+let asked = '';
+let before: number | undefined;
+// Where the reader last left the page, noted as they scroll. A search starts from this, not from where the page
+// says it is when the first letter arrives: in the app that reading was at times 90 to 230 px too far down, on
+// the first search of a long page, and the reader came back from the search that much lower.
+let settled = scrollY;
+let noting = true;
+window.addEventListener('scroll', () => noting && before === undefined && (settled = scrollY), { passive: true });
+
+/**
+ * Where the reader was before the results took the page's place, kept with the page's entry in the browser's
+ * history. Opening a result and coming back shows the page again, and the browser would then scroll it to where
+ * the results list was. So from the first result on, the page says it restores its own position, and does.
+ */
+function remember(position: number | undefined) {
+  const { helpScroll: _, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+  if (position !== undefined) history.scrollRestoration = 'manual';
+  history.replaceState(position === undefined ? rest : { ...rest, helpScroll: position }, '');
+}
+// The browser gets the job back when the reader next touches the page or leaves it, with no results showing.
+// Sooner is too soon: Safari scrolls a page that comes back about 50 ms after it has told the page so, and
+// would undo ours. Later is too late: Back from a link to a place on the same page needs the browser's scroll.
+const handBack = () => {
+  if (before === undefined) history.scrollRestoration = 'auto';
+};
+for (const type of ['pointerdown', 'keydown', 'pagehide']) window.addEventListener(type, handBack, { capture: true });
+
+async function helpSearch(text: unknown): Promise<void> {
+  if (!found) return;
+  const page = document.documentElement;
+  asked = typeof text === 'string' ? text.trim() : '';
+  const wanted = asked;
+  if (!wanted) {
+    if (before === undefined) return;
+    page.classList.remove('searching');
+    found.innerHTML = '';
+    scrollTo({ top: before, behavior: 'instant' });
+    settled = before;
+    before = undefined;
+    remember(undefined);
+    // The results list's last scroll can still be on its way, and is not where the reader left the page.
+    noting = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => (noting = true)));
+    return;
+  }
+  const html = await foundFor(wanted, Infinity);
+  if (asked !== wanted) return;
+  if (before === undefined) {
+    before = settled;
+    remember(before);
+    // A picture open at full size would stay on top of the results, and keep them out of reach.
+    document.querySelector<HTMLDialogElement>('dialog.viewer[open]')?.close();
+  }
+  found.innerHTML = html;
+  page.classList.add('searching');
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+// The whole list changes with every letter, which is too much to read out each time.
+if (appSearches) found?.removeAttribute('aria-live');
+// A page the reader left through a result and came back to: put it where it was before the search.
+const left = (history.state as { helpScroll?: unknown } | null)?.helpScroll;
+if (typeof left === 'number') {
+  scrollTo({ top: left, behavior: 'instant' });
+  settled = left;
+  // A page that was still too short to scroll that far gets a second try once everything has loaded, unless
+  // the reader has moved it since.
+  const reached = scrollY;
+  if (reached !== left)
+    window.addEventListener('load', () => before === undefined && scrollY === reached && scrollTo({ top: left, behavior: 'instant' }), { once: true });
+  remember(undefined);
+}
+(window as unknown as { helpSearch: typeof helpSearch }).helpSearch = helpSearch;
 
 nameField(false);
 fq?.addEventListener('focus', openFinder);
@@ -123,7 +213,9 @@ window.visualViewport?.addEventListener('resize', () => {
 });
 // A page that comes back with the browser's back button starts with its field closed.
 window.addEventListener('pageshow', event => {
-  if (event.persisted) closeFinder();
+  if (!event.persisted) return;
+  closeFinder();
+  void helpSearch('');
 });
 // Any other "Search help" link on a page, such as the one on the page for an address that does not exist.
 for (const link of document.querySelectorAll('[data-find]'))
@@ -134,7 +226,7 @@ for (const link of document.querySelectorAll('[data-find]'))
 document.addEventListener('keydown', event => {
   const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement as HTMLElement | null)?.tagName ?? '');
   if (event.key === 'Escape') closeFinder();
-  else if (event.key === '/' && !typing) {
+  else if (event.key === '/' && !typing && !appSearches) {
     event.preventDefault();
     focusSearch();
   }

@@ -157,6 +157,8 @@ The button beside the breadcrumb copies the topic's link, at the host where the 
 
 Every page has a search field in its top bar, which grows in place when it gets the cursor and lists the results under it. The home page has a large search box of its own, so its bar has none. Search runs in the reader's browser over `assets/search.json`, which the build writes. Words in the title and the keywords count most. A misspelled word stands for the known word closest to it: 1 wrong letter, or 2 in a word of 8 letters or more. A search that finds nothing shows the most asked topics and a link to the Contact Us form. `test/questions.json` holds real questions with the topic each should find; when a title changes and a question stops finding its topic, add the missing word to that topic's `keywords`.
 
+**Search from the app.** The Help screen in the app has its own search bar. It opens pages with `?search=app`, which lasts for the visit: the page then shows no search field of its own. The app passes what is typed to `window.helpSearch(text)`. The results take the place of the page as a list, and an empty text puts the page back where the reader was. A released app keeps calling that function, so keep its name and what it does. An app that finds no such function on a page shows no search bar.
+
 ## Search engines and shared links
 
 Every page has a title, a description (the topic's answer), its one address (`rel="canonical"`), and the tags a shared link's preview is built from. The preview picture is the same for every page: `static/card.jpg`. A topic also says where it sits in the site (Help, its section, the topic), which search engines show as a path. `sitemap.xml` lists the home page and every topic, and `robots.txt` at the top of the hostname points to it. A topic with `draft: true` and the page for a missing address ask search engines not to list them. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
@@ -180,8 +182,7 @@ To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && b
 
 ## Not done yet
 
-- The site is live at a temporary address for review, not at the address in `content/site.json`. CI deploys only once the two secrets are set; until then the deploy step fails on `main`.
+- The site is live at a temporary address for review, not at the address in `content/site.json`.
 - The host does not answer requests for part of a file. Clips still played and could be moved through in Safari on an iPhone simulator.
-- The app does not open `/help/` links yet, so nothing passes `?icon=`, `?theme=` or `?app=`.
-- Arabic pages use the English pictures until they are retaken in Arabic.
-- Inside the app the pages hide their own title, share button and appearance switch when the address carries `?app=…`.
+- The app opens the help center from Settings only; no screen links to the page about itself yet.
+- 15 pictures on Arabic pages are still the English ones: those that need a signed-in app, an iPad or version 3.0, the Diagnostics screen and the Contact Us form.

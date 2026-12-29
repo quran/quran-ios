@@ -22,6 +22,7 @@ private struct ReadableInsetsKey: EnvironmentKey {
 
 struct ReadableInsetsModifier: ViewModifier {
     @State var windowSafeAreaInsets: EdgeInsets = .zero
+    @Environment(\.isPageInsideSafeArea) var isPageInsideSafeArea
     @Environment(\.pageInnerSide) var pageInnerSide
     @Environment(\.layoutDirection) var layoutDirection
 
@@ -29,12 +30,18 @@ struct ReadableInsetsModifier: ViewModifier {
     /// window's edge. That side would otherwise take the inset of a window edge, like the Dynamic Island's or the
     /// vertical bar's, in the spread's middle.
     ///
+    /// Zero for a page already laid out inside the safe area, which would otherwise be inset by it twice.
+    ///
     /// - Parameter windowSafeAreaInsets: The window's safe area, with leading and trailing in `layoutDirection`.
     static func pageSafeAreaInsets(
         windowSafeAreaInsets: EdgeInsets,
+        isPageInsideSafeArea: Bool,
         pageInnerSide: PageInnerSide?,
         layoutDirection: LayoutDirection
     ) -> EdgeInsets {
+        guard !isPageInsideSafeArea else {
+            return .zero
+        }
         guard let pageInnerSide else {
             return windowSafeAreaInsets
         }
@@ -58,6 +65,7 @@ struct ReadableInsetsModifier: ViewModifier {
     private var pageSafeAreaInsets: EdgeInsets {
         Self.pageSafeAreaInsets(
             windowSafeAreaInsets: windowSafeAreaInsets,
+            isPageInsideSafeArea: isPageInsideSafeArea,
             pageInnerSide: pageInnerSide,
             layoutDirection: layoutDirection
         )

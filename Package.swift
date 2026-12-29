@@ -927,6 +927,14 @@ private func featuresTargets() -> [[Target]] {
             "QuranLocalization",
             "QuranTextKit",
             "Caching",
+            "UIx",
+        ], testDependencies: [
+            "NoorUI",
+            "QuranKit",
+            "QuranResources",
+            "QuranTextKit",
+            "TranslationService",
+            "UIx",
         ]),
 
         target(type, name: "SearchFeature", dependencies: [

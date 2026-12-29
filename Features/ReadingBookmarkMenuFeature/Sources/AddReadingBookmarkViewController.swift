@@ -50,6 +50,22 @@ final class AddReadingBookmarkViewController: SheetHostingController<AddReadingB
         }
     }
 
+    /// The title before iOS 26. The bar doesn't grow with the text, so the title doesn't grow past its default size
+    /// either: it ended up under the sheet's grabber.
+    static func titleView(
+        firstLine: String,
+        secondLine: String,
+        compatibleWith traits: UITraitCollection? = nil
+    ) -> TwoLineNavigationTitleView {
+        let titleView = TwoLineNavigationTitleView(
+            firstLineFont: titleFont(.headline, compatibleWith: traits),
+            secondLineFont: titleFont(.footnote, compatibleWith: traits)
+        )
+        titleView.firstLine = firstLine
+        titleView.secondLine = secondLine
+        return titleView
+    }
+
     // MARK: Private
 
     private static let regularWidth: CGFloat = 400
@@ -58,6 +74,20 @@ final class AddReadingBookmarkViewController: SheetHostingController<AddReadingB
 
     private var sheetHeight: CGFloat {
         contentHeight + (navigationController?.navigationBar.frame.maxY ?? 0)
+    }
+
+    private static func titleFont(
+        _ textStyle: UIFont.TextStyle,
+        compatibleWith traits: UITraitCollection?
+    ) -> UIFont {
+        // Only the size changes, to keep Bold Text, which `withSize` drops.
+        let maximumTraits = UITraitCollection(traitsFrom: [
+            traits ?? .current,
+            UITraitCollection(preferredContentSizeCategory: .large),
+        ])
+        let current = UIFont.preferredFont(forTextStyle: textStyle, compatibleWith: traits)
+        let maximum = UIFont.preferredFont(forTextStyle: textStyle, compatibleWith: maximumTraits)
+        return current.pointSize <= maximum.pointSize ? current : maximum
     }
 
     private func contentHeightChanged(to height: CGFloat) {
@@ -94,12 +124,7 @@ final class AddReadingBookmarkViewController: SheetHostingController<AddReadingB
             label.accessibilityLabel = place.accessibilityText
             navigationItem.subtitleView = label
         } else {
-            let titleView = TwoLineNavigationTitleView(
-                firstLineFont: .preferredFont(forTextStyle: .headline),
-                secondLineFont: .preferredFont(forTextStyle: .footnote)
-            )
-            titleView.firstLine = title
-            titleView.secondLine = place.accessibilityText
+            let titleView = Self.titleView(firstLine: title, secondLine: place.accessibilityText)
             titleView.isAccessibilityElement = true
             titleView.accessibilityLabel = [title, place.accessibilityText].joined(separator: l("list.separator.comma"))
             navigationItem.titleView = titleView

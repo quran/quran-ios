@@ -86,6 +86,8 @@ A clip is the same line with an `.mp4` file; it needs a still picture named `<cl
 
 **Then list the topic** in a section in `content/site.json`. The build says so if you forget. Add the questions a person would type to `test/questions.json`, so search keeps finding the topic.
 
+**When a feature changes for people who already use it,** write a topic with `type: changed` that says where each old thing went, such as `bookmarks-in-3-1`.
+
 **To remove a topic,** delete its file and its entry in `content/site.json`, and remove the links and `related` lines in other topics that point to it. The build fails while one is left. Its address then shows the page for a missing address.
 
 ### Wording

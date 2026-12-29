@@ -29,15 +29,19 @@ extension MultipartText {
 
     /// The text at `size`, stopping its growth at `maximumContentSizeCategory`, for titles in bars that don't grow
     /// with the text, like the system's navigation titles.
+    ///
+    /// - Parameter traits: The traits whose text size the text follows, or `nil` for the current text size.
     public func attributedString(
         ofSize size: FontSize,
-        maximumContentSizeCategory: UIContentSizeCategory
+        maximumContentSizeCategory: UIContentSizeCategory,
+        compatibleWith traits: UITraitCollection? = nil
     ) -> NSAttributedString {
         Self.cappingFontSizes(
             of: attributedString(ofSize: size),
             textStyle: size.uiTextStyle,
             currentPointSize: size.plainUIFont.pointSize,
-            maximumContentSizeCategory: maximumContentSizeCategory
+            maximumContentSizeCategory: maximumContentSizeCategory,
+            compatibleWith: traits
         )
     }
 
@@ -46,14 +50,17 @@ extension MultipartText {
         of text: NSAttributedString,
         textStyle: UIFont.TextStyle,
         currentPointSize: CGFloat,
-        maximumContentSizeCategory: UIContentSizeCategory
+        maximumContentSizeCategory: UIContentSizeCategory,
+        compatibleWith traits: UITraitCollection? = nil
     ) -> NSAttributedString {
         let maximumPointSize = UIFont.preferredFont(
             forTextStyle: textStyle,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: maximumContentSizeCategory)
         ).pointSize
-        let scale = maximumPointSize / currentPointSize
-        guard scale < 1 else {
+        let pointSize = traits.map { UIFont.preferredFont(forTextStyle: textStyle, compatibleWith: $0).pointSize }
+            ?? currentPointSize
+        let scale = min(pointSize, maximumPointSize) / currentPointSize
+        guard scale != 1 else {
             return text
         }
         let result = NSMutableAttributedString(attributedString: text)

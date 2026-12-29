@@ -39,7 +39,7 @@ final class HelpViewController: UIViewController, UISearchBarDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = HelpPageColors.background
         // Keeps the search inside this screen, so the web view stays in reach under it.
         definesPresentationContext = true
         addWebView()
@@ -254,7 +254,9 @@ final class HelpViewController: UIViewController, UISearchBarDelegate {
         hideError()
         let statusView = ContentStatusView(state: .error(error) { [weak self] in self?.retry() })
         let controller = UIHostingController(rootView: statusView)
-        controller.view.backgroundColor = .systemBackground
+        // The same color as the empty screen before it and the page after it, so a failed load and a retry
+        // do not flip between two backgrounds.
+        controller.view.backgroundColor = HelpPageColors.background
         controller.view.translatesAutoresizingMaskIntoConstraints = false
         addChild(controller)
         view.insertSubview(controller.view, belowSubview: progressView)

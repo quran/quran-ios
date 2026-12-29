@@ -172,6 +172,7 @@
 "tab.settings" = "تەڭشەكلەر";
 "update.filesystem.title" = "سانلىق مەلۇمات بازىسىنى يېڭىلاۋاتىدۇ...";
 "downloading_title" = "چۈشۈرۈۋاتىدۇ…";
+"downloading.waiting-for-connection" = "ئۇلىنىشنى كۈتۈۋاتىدۇ…";
 "reciters.title" = "ئاڭلاش ئۈچۈن قارىنى تاللاڭ";
 "reciters.recent" = "يېقىندا";
 "reciters.downloaded" = "چۈشۈرۈلگەن";

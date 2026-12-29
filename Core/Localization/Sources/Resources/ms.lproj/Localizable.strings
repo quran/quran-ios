@@ -172,6 +172,7 @@
 "tab.settings" = "Tetapan";
 "update.filesystem.title" = "Mengemas kini pangkalan data...";
 "downloading_title" = "Sedang memuat turun…";
+"downloading.waiting-for-connection" = "Menunggu sambungan…";
 "reciters.title" = "Pilih qari untuk didengar";
 "reciters.recent" = "Baru-baru ini";
 "reciters.downloaded" = "Dimuat turun";

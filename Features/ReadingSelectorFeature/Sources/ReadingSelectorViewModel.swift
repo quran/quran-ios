@@ -26,6 +26,7 @@ class ReadingSelectorViewModel: ObservableObject {
 
     @Published var selectedReading: Reading?
     @Published var progress: Double?
+    @Published var isWaitingForConnection = false
     @Published var error: Error?
     /// The readings this app can load.
     let availableReadings: Set<Reading>
@@ -88,9 +89,14 @@ class ReadingSelectorViewModel: ObservableObject {
     private func listenToResourcesEvents() async {
         let resourceStatuses = resources.publisher.values()
         for await status in resourceStatuses {
+            isWaitingForConnection = false
             switch status {
             case .downloading(let progress):
                 self.progress = progress
+                error = nil
+            case .waitingForConnection(let progress):
+                self.progress = progress
+                isWaitingForConnection = true
                 error = nil
             case .error(let error):
                 progress = nil

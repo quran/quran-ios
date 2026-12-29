@@ -172,6 +172,7 @@
 "tab.settings" = "تنظیمات";
 "update.filesystem.title" = "به‌روزرسانی پایگاه‌های داده...";
 "downloading_title" = "بارگذاری…";
+"downloading.waiting-for-connection" = "در انتظار اتصال…";
 "reciters.title" = "قاری را برای شنیدن انتخاب کنید";
 "reciters.recent" = "اخیر";
 "reciters.downloaded" = "دانلود شده";

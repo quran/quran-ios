@@ -172,6 +172,7 @@
 "tab.settings" = "Cài đặt";
 "update.filesystem.title" = "Nâng cấp cơ sở dữ liệu...";
 "downloading_title" = "Đang tải xuống…";
+"downloading.waiting-for-connection" = "Đang chờ kết nối…";
 "reciters.title" = "Chọn người xướng đọc để nghe";
 "reciters.recent" = "Gần đây";
 "reciters.downloaded" = "Đã tải";

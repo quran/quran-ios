@@ -21,6 +21,7 @@ public actor ReadingResourcesService {
     /// - Parameters:
     ///   - removeOtherReadings: Whether loading a reading deletes other readings' downloaded resources.
     ///     Integration tests pass `false` to retain resources while checking multiple mushafs.
+    ///   - isConnected: Whether the device has a network connection. Defaults to the system's network status.
     ///   - bundledReadings: The readings the app bundles. Defaults to the readings found in the main bundle.
     public init(
         fileManager: FileSystem = DefaultFileSystem(),
@@ -32,6 +33,7 @@ public actor ReadingResourcesService {
         downloader: DownloadManager,
         remoteResources: ReadingRemoteResources?,
         removeOtherReadings: Bool = true,
+        isConnected: AnyPublisher<Bool, Never> = NetworkConnectivity.isConnected,
         bundledReadings: Set<Reading>? = nil
     ) {
         self.bundledReadings = bundledReadings ?? Set(Reading.allReadings.filter { $0.bundleURL != nil })
@@ -41,6 +43,7 @@ public actor ReadingResourcesService {
         self.preferenceLoadingCompleted = preferenceLoadingCompleted
         self.remoteResources = remoteResources
         self.removeOtherReadings = removeOtherReadings
+        self.isConnected = isConnected
         self.downloader = ReadingResourceDownloader(downloader: downloader, remoteResources: remoteResources)
         self.scheduler = scheduler
         self.throttleInterval = throttleInterval
@@ -50,12 +53,14 @@ public actor ReadingResourcesService {
 
     public enum ResourceStatus: Equatable {
         case downloading(progress: Double)
+        /// The download is paused until the connection is back, then it resumes by itself.
+        case waitingForConnection(progress: Double)
         case ready
         case error(NSError)
     }
 
     public nonisolated var publisher: AnyPublisher<ResourceStatus, Never> {
-        let base = subject.compactMap { $0 }
+        let base = subject.compactMap { $0 }.waitingForConnection(isConnected)
         guard throttleInterval > .zero else {
             return base.eraseToAnyPublisher()
         }
@@ -121,6 +126,7 @@ public actor ReadingResourcesService {
     private let downloader: ReadingResourceDownloader
     private let remoteResources: ReadingRemoteResources?
     private let removeOtherReadings: Bool
+    private let isConnected: AnyPublisher<Bool, Never>
     private let bundledReadings: Set<Reading>
 
     private nonisolated func isAvailable(_ reading: Reading) -> Bool {

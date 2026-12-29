@@ -5,6 +5,7 @@
 //  Created by Mohamed Afifi on 2023-02-18.
 //
 
+import Localization
 import NoorUI
 import SwiftUI
 import UIx
@@ -16,6 +17,7 @@ struct ReadingItem<Value: Hashable, ImageView: View>: View {
     let imageView: ImageView
     let selected: Bool
     let progress: Double?
+    let isWaitingForConnection: Bool
     let action: () -> Void
 
     @ScaledMetric var cornerRadius = Dimensions.cornerRadius
@@ -28,6 +30,10 @@ struct ReadingItem<Value: Hashable, ImageView: View>: View {
                         VStack(alignment: .leading) {
                             if let progress {
                                 ProgressView(value: progress, total: 1)
+                                if isWaitingForConnection {
+                                    Text(l("downloading.waiting-for-connection"))
+                                        .font(.footnote)
+                                }
                             }
                             if !reading.tags.isEmpty {
                                 tagsView

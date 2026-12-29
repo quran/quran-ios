@@ -172,6 +172,7 @@
 "tab.settings" = "Einstellungen";
 "update.filesystem.title" = "Datenbanken aktualisieren...";
 "downloading_title" = "Dateien werden heruntergeladen…";
+"downloading.waiting-for-connection" = "Warten auf Verbindung…";
 "reciters.title" = "Wählen Sie den Rezitator zum Zuhören";
 "reciters.recent" = "Kürzlich";
 "reciters.downloaded" = "Heruntergeladen";

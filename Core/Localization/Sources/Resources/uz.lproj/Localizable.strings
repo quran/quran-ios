@@ -172,6 +172,7 @@
 "tab.settings" = "Sozlamalar";
 "update.filesystem.title" = "Ma'lumotlar bazasini yangilamoqda...";
 "downloading_title" = "Saqlanmoqda…";
+"downloading.waiting-for-connection" = "Ulanish kutilmoqda…";
 "reciters.title" = "Eshitish uchun qori tanlang";
 "reciters.recent" = "Yaqinda";
 "reciters.downloaded" = "Yuklab olingan";

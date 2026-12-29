@@ -172,6 +172,7 @@
 "tab.settings" = "Configurações";
 "update.filesystem.title" = "Atualizando bancos de dados...";
 "downloading_title" = "Baixando…";
+"downloading.waiting-for-connection" = "Aguardando conexão…";
 "reciters.title" = "Selecione o recitador para ouvir";
 "reciters.recent" = "Recente";
 "reciters.downloaded" = "Baixado";

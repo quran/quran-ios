@@ -172,6 +172,7 @@
 "tab.settings" = "Ayarlar";
 "update.filesystem.title" = "Veritabanı güncelleniyor...";
 "downloading_title" = "Yükleniyor…";
+"downloading.waiting-for-connection" = "Bağlantı bekleniyor…";
 "reciters.title" = "Dinlemek istediğiniz hafızı seçiniz";
 "reciters.recent" = "Son";
 "reciters.downloaded" = "İndirilenler";

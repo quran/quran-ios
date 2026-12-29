@@ -20,6 +20,7 @@ struct ReadingSelector: View {
         ReadingSelectorUI(
             error: $viewModel.error,
             progress: viewModel.progress,
+            isWaitingForConnection: viewModel.isWaitingForConnection,
             selectedValue: viewModel.selectedReading,
             groups: viewModel.readingGroups,
             imageView: imageView,
@@ -45,6 +46,7 @@ private struct ReadingSelectorUI<Value: Hashable, ImageView: View>: View {
     @Binding var error: Error?
 
     let progress: Double?
+    let isWaitingForConnection: Bool
     let selectedValue: Value?
     let groups: [ReadingGroup<Value>]
     let imageView: (ReadingInfo<Value>) -> ImageView
@@ -74,7 +76,8 @@ private struct ReadingSelectorUI<Value: Hashable, ImageView: View>: View {
                             reading: reading,
                             imageView: imageView(reading),
                             selected: selected,
-                            progress: selected ? progress : nil
+                            progress: selected ? progress : nil,
+                            isWaitingForConnection: isWaitingForConnection
                         ) {
                             readingInfoDetails = reading
                         }
@@ -125,6 +128,7 @@ private struct ReadingSelectorUI<Value: Hashable, ImageView: View>: View {
     init(
         error: Binding<Error?>,
         progress: Double?,
+        isWaitingForConnection: Bool,
         selectedValue: Value?,
         groups: [ReadingGroup<Value>],
         imageView: @escaping (ReadingInfo<Value>) -> ImageView,
@@ -134,6 +138,7 @@ private struct ReadingSelectorUI<Value: Hashable, ImageView: View>: View {
     ) {
         _error = error
         self.progress = progress
+        self.isWaitingForConnection = isWaitingForConnection
         self.selectedValue = selectedValue
         self.groups = groups
         self.imageView = imageView
@@ -167,6 +172,7 @@ struct ReadingSelector_Previews: PreviewProvider {
                 ReadingSelectorUI(
                     error: $error,
                     progress: 0.3,
+                    isWaitingForConnection: false,
                     selectedValue: selectedValue,
                     groups: ReadingInfoTestData.groups,
                     imageView: imageView,

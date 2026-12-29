@@ -178,6 +178,7 @@
 "tab.settings" = "الإعدادات";
 "update.filesystem.title" = "جاري تحديث قواعد البيانات ...";
 "downloading_title" = "جاري التحميل....";
+"downloading.waiting-for-connection" = "في انتظار الاتصال…";
 "reciters.title" = "اختر القارئ";
 "reciters.recent" = "الأخيرة";
 "reciters.downloaded" = "التنزيلات";

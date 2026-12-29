@@ -94,9 +94,14 @@ final class NotesViewModel: ObservableObject {
 
     /// The line under the list that says where highlights are, with a link to what changed. It takes over from
     /// the card once the card is retired, so an upgrader who comes back for their colored ayahs still finds a
-    /// trace of them. While the card shows, it already says so.
+    /// trace of them. While the card shows, it already says so. Like the card, it leaves search results alone.
     var showsHighlightsMovedLine: Bool {
-        hadLegacyHighlights && !highlights.isEmpty && isHighlightsTipDismissed
+        hadLegacyHighlights && !highlights.isEmpty && isHighlightsTipDismissed && !isSearching
+    }
+
+    /// Whether the list shows search results.
+    var isSearching: Bool {
+        !searchTerm.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     /// Where the user's highlights went, for the empty state.

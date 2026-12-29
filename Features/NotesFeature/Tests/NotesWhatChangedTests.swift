@@ -89,6 +89,22 @@ final class NotesWhatChangedTests: XCTestCase {
         await waitUntil { !sut.showsHighlightsMovedLine }
     }
 
+    func test_line_leavesSearchResultsAlone() async throws {
+        LegacyImportPreferences.shared.hadHighlights = true
+        NotesPreferences.shared.isHighlightsTipDismissed = true
+        try await highlightService.setHighlight(.yellow, for: [ayah(2, 255)])
+        let sut = makeSUT()
+        let task = await start(sut, untilHighlightCount: 1)
+        defer { task.cancel() }
+        XCTAssertTrue(sut.showsHighlightsMovedLine)
+
+        sut.searchTerm = "mercy"
+        XCTAssertFalse(sut.showsHighlightsMovedLine, "Search results end without the line")
+
+        sut.searchTerm = "  "
+        XCTAssertTrue(sut.showsHighlightsMovedLine, "Spaces are not a search")
+    }
+
     // MARK: The empty state
 
     func test_emptyState_linksToWhatChanged_onlyForAnUpgrader() async throws {

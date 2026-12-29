@@ -169,6 +169,65 @@ final class ThemeSettingsControllerTests: XCTestCase {
         XCTAssertEqual(sheet.preferredContentSize.width, iPad.width)
     }
 
+    /// Half opening iPhone Duo cut off the last theme.
+    func testSheetHeight_narrowedWithoutATransition_coversTheContent() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sheet = makeSheet(size: openDuo)
+        show(sheet, size: openDuo, horizontal: .regular)
+        let openHeight = try sheetHeight(sheet)
+
+        window?.frame.size = halfOpenDuo
+        settle()
+
+        XCTAssertEqual(try sheetHeight(sheet), try fullHeight(sheet), accuracy: 0.5)
+        XCTAssertGreaterThan(try sheetHeight(sheet), openHeight)
+    }
+
+    /// Fully opening iPhone Duo from half open widens the sheet, which then needs one row of themes.
+    func testSheetHeight_widenedWithoutATransition_coversTheContent() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sheet = makeSheet(size: halfOpenDuo)
+        show(sheet, size: halfOpenDuo, horizontal: .regular)
+        let halfOpenHeight = try sheetHeight(sheet)
+
+        window?.frame.size = openDuo
+        settle()
+
+        XCTAssertEqual(try sheetHeight(sheet), try fullHeight(sheet), accuracy: 0.5)
+        XCTAssertLessThan(try sheetHeight(sheet), halfOpenHeight)
+    }
+
+    /// iPhone Duo's sheet is 9 points narrower closed than half open, which fits one theme fewer in a row.
+    func testSheetHeight_slightlyNarrowedToFewerColumns_coversTheContent() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sheet = makeSheet(size: halfOpenDuo)
+        show(sheet, size: halfOpenDuo, horizontal: .regular)
+        let halfOpenHeight = try sheetHeight(sheet)
+
+        window?.frame.size.width = 450
+        settle()
+
+        XCTAssertEqual(try sheetHeight(sheet), try fullHeight(sheet), accuracy: 0.5)
+        XCTAssertGreaterThan(try sheetHeight(sheet), halfOpenHeight + 20)
+    }
+
+    /// Closing iPhone Duo lays out the sheet at passing widths, before the transition and in it.
+    func testSheetHeight_resizedWithATransition_staysUntilItEnds() throws {
+        guard #available(iOS 17.0, *) else { throw XCTSkip("Trait overrides need iOS 17") }
+        let sheet = makeSheet(size: openDuo)
+        show(sheet, size: openDuo, horizontal: .regular)
+        let openHeight = try sheetHeight(sheet)
+
+        window?.frame.size = halfOpenDuo
+        window?.layoutIfNeeded()
+        try resizeWindow(to: iPhone, beforeCompletion: {
+            XCTAssertEqual(try sheetHeight(sheet), openHeight)
+        })
+
+        XCTAssertEqual(try sheetHeight(sheet), try fullHeight(sheet), accuracy: 0.5)
+        XCTAssertGreaterThan(try sheetHeight(sheet), openHeight)
+    }
+
     func testBar_hasTheTitleAndClose() throws {
         let item = try XCTUnwrap(makeSheet().viewControllers.first).navigationItem
         XCTAssertNotNil(item.title)
@@ -193,6 +252,8 @@ final class ThemeSettingsControllerTests: XCTestCase {
     private let iPhone = CGSize(width: 390, height: 844)
     private let landscape = CGSize(width: 844, height: 390)
     private let iPad = CGSize(width: 580, height: 620)
+    private let openDuo = CGSize(width: 653, height: 669)
+    private let halfOpenDuo = CGSize(width: 459, height: 669)
     private let availableHeight: CGFloat = 750
 
     private func makeSheet(
@@ -236,7 +297,8 @@ final class ThemeSettingsControllerTests: XCTestCase {
         to size: CGSize,
         horizontal: UIUserInterfaceSizeClass = .compact,
         vertical: UIUserInterfaceSizeClass = .regular,
-        midway: () -> Void = {}
+        midway: () -> Void = {},
+        beforeCompletion: () throws -> Void = {}
     ) throws {
         let window = try XCTUnwrap(window)
         let sheet = try XCTUnwrap(window.rootViewController)
@@ -252,6 +314,7 @@ final class ThemeSettingsControllerTests: XCTestCase {
         window.traitOverrides.verticalSizeClass = vertical
         window.frame.size = size
         settle()
+        try beforeCompletion()
         coordinator.complete()
         settle()
     }

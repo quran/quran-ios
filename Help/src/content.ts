@@ -22,6 +22,12 @@ export interface Content {
   sectionOf: Map<string, string>;
   /** For a translation: the words of its own site.json, as written, to see what it has not translated yet. */
   words?: SiteWords;
+  /**
+   * When each page last changed, from git, by the page's path after this language's address: a topic's id, or ""
+   * for the home page. The date is as git writes it, such as 2026-12-29T10:00:00+02:00. A page git has no
+   * history for is not in it. See dates.ts.
+   */
+  updated?: Map<string, string>;
 }
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;

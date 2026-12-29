@@ -2,6 +2,8 @@
 //
 //   bun run build [--out dist] [--base /help/] [--skip-media]
 //
+// Each page's date comes from git: the last commit that touched the topic's file. See dates.ts.
+//
 // --base is the path the site is served under; it defaults to the path of "url" in content/site.json.
 // The folder mirrors the addresses: with the base /help/, the home page is help/index.html and a topic is
 // help/<id>.html, which the host serves as /help/<id>. Beside that folder are the files that belong to the whole
@@ -10,6 +12,7 @@
 
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileDates, withDates } from './dates.ts';
 import { HELP_DIR, checkContent, checkTranslation, languages, loadContent, usedMedia, type Content } from './content.ts';
 import { MEDIA_DIR, missingMedia } from './media.ts';
 import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage, type Build } from './render.ts';
@@ -19,8 +22,9 @@ function option(name: string): string | undefined {
   return at < 0 ? undefined : process.argv[at + 1];
 }
 
-export async function build(out: string, base: string | undefined, skipMedia: boolean): Promise<void> {
-  const contents = languages().map(code => loadContent(HELP_DIR, code));
+/** `dates` is when each content file last changed, by its path from Help/. Without it, git is asked. */
+export async function build(out: string, base: string | undefined, skipMedia: boolean, dates = fileDates(HELP_DIR)): Promise<void> {
+  const contents = languages().map(code => withDates(loadContent(HELP_DIR, code), dates));
   const english = contents[0]!;
   const problems = [...contents.flatMap(content => checkContent(content).map(problem => (content === english ? problem : `${content.lang.code}/${problem}`))), ...contents.slice(1).flatMap(content => checkTranslation(english, content))];
   if (problems.length) throw new Error(`The content has ${problems.length} problems:\n  ${problems.join('\n  ')}`);
@@ -80,6 +84,9 @@ export async function build(out: string, base: string | undefined, skipMedia: bo
   const megabytes = (used.reduce((sum, name) => sum + english.media.files[name]!.bytes, 0) / 1e6).toFixed(1);
   const count = contents.map(content => `${content.topics.length} ${content.lang.name}`).join(' and ');
   console.log(`Built ${count} topics into ${out}, served under ${root}. ${skipMedia ? `Skipped ${used.length} pictures` : `Copied ${used.length} pictures`} (${megabytes} MB).`);
+  const all = contents.reduce((sum, content) => sum + content.topics.length, 0);
+  const dated = contents.reduce((sum, content) => sum + content.topics.filter(topic => content.updated?.has(topic.id)).length, 0);
+  if (dated < all) console.log(`${all - dated} of ${all} topics show no date: git has no history for their files here${dated ? '' : ', as in a shallow clone'}.`);
 }
 
 if (import.meta.main) {

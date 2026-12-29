@@ -38,6 +38,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The whole history: a page's date is the last commit that touched its topic's file. With only the
+          # newest commit, which is the default, the build finds no dates and the pages and the sitemap show none.
+          # The filter leaves out the contents of old files, which the dates do not need. Without it the clone
+          # is about 670 MB; with it, about 150 MB, the same as the newest commit alone.
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:

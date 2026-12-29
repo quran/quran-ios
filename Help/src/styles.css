@@ -237,6 +237,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
 th,td{text-align:start;padding:11px 14px;vertical-align:top;border-top:1px solid var(--line)}
 thead th{border-top:0;font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
 tbody th{font-weight:500}
+/* When the topic last changed: the last line of the topic, and a quiet one. */
+.updated{margin-top:26px;font-size:14px;color:var(--soft)}
 .rel{margin-top:38px}
 .row.slim{padding-block:13px}
 .row.slim p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}

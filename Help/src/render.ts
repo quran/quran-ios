@@ -23,6 +23,19 @@ const rootOf = (site: Build) => site.root ?? site.base;
 /** A number as the language writes it: 3, or ٣ in Arabic, which is what the app shows on its own screens. */
 export const digits = (lang: Content['lang'], value: number) => (lang.code === 'ar' ? new Intl.NumberFormat('ar-u-nu-arab', { useGrouping: false }).format(value) : String(value));
 
+/**
+ * A day as the page's language writes it: 29 December 2026, or ٢٩ ديسمبر ٢٠٢٦. `date` is a date as git writes it, and
+ * the day is the one on the calendar where the change was made, whatever the time zone of the machine that builds.
+ * Only the month's name comes from the language's own data; the order and the digits are set here, so every
+ * machine writes the same line.
+ */
+export function dayText(lang: Content['lang'], date: string): string {
+  const [year, month, day] = date.slice(0, 10).split('-').map(Number) as [number, number, number];
+  const locale = lang.code === 'ar' ? 'ar-u-ca-gregory' : lang.code === 'en' ? 'en-GB' : lang.code;
+  const name = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, day)));
+  return `${digits(lang, day)} ${name} ${digits(lang, year)}`;
+}
+
 // A button picture can have its own file in a language, as any picture can: the back arrow points the other way in Arabic.
 const draw = (site: Build): Draw => ({
   base: site.base,
@@ -276,6 +289,9 @@ export function topicPage(site: Build, topic: Topic): string {
   ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry }));
   const crumbs = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail }).replace(/</g, '\\u003c')}</script>`;
   const related = topic.related.map(id => content.byId.get(id)!);
+  // When the topic's own file last changed. A quiet line, for a reader who wonders whether the steps are current.
+  const changed = content.updated?.get(topic.id);
+  const updated = changed ? `<p class="updated">${escapeHtml(s.updated!).replace('{date}', `<time datetime="${changed.slice(0, 10)}">${dayText(content.lang, changed)}</time>`)}</p>` : '';
   const map = content.site.maps.find(item => item.id === topic.map);
   const note = (item: Topic['know'][number]) => (item.warning ? `<li class="warn">${warning(site, item.text)}</li>` : `<li>${rich(site, item.text)}${shots(site, item.media)}</li>`);
   // The share button needs the script, so it shows once the script has run. On a phone it opens the share sheet.
@@ -289,6 +305,7 @@ export function topicPage(site: Build, topic: Topic): string {
   ${map ? `<div class="map inmap">${mapPanel(site, map, topic)}</div>` : ''}
   ${topic.blocks.map((item, index) => block(site, item, topic.blocks[index + 1])).join('\n  ')}
   ${topic.know.length ? `<section class="know"><h2>${escapeHtml(s.know!)}</h2><ul role="list">${topic.know.map(note).join('')}</ul></section>` : ''}
+  ${updated}
   ${related.length ? `<section class="rel"><h2>${escapeHtml(s.related!)}</h2><div class="list">${related.map(other => slimRow(site, other)).join('')}</div></section>` : ''}
   ${tagsHtml(site, topic, true)}
   ${stuck(site)}
@@ -392,8 +409,12 @@ export function themeCss(themes: Theme[]): string {
     .join('\n');
 }
 
-/** The address of every page a search engine should know, in every language: the home page and each topic that is not a draft. */
+/**
+ * The address of every page a search engine should know, in every language: the home page and each topic that is
+ * not a draft. A page says when it last changed where git knows; search engines use that to choose what to read again.
+ */
 export function siteMap(contents: Content[]): string {
-  const pages = contents.flatMap(content => [content.url, ...content.topics.filter(topic => !topic.draft).map(topic => content.url + topic.id)]);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(url => `  <url><loc>${escapeHtml(url)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const pages = contents.flatMap(content => [{ url: content.url, date: content.updated?.get('') }, ...content.topics.filter(topic => !topic.draft).map(topic => ({ url: content.url + topic.id, date: content.updated?.get(topic.id) }))]);
+  const lines = pages.map(({ url, date }) => `  <url><loc>${escapeHtml(url)}</loc>${date ? `<lastmod>${escapeHtml(date)}</lastmod>` : ''}</url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${lines.join('\n')}\n</urlset>\n`;
 }

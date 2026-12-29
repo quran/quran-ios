@@ -67,6 +67,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - `Help/` holds the users' help pages as Markdown topics. `Help/README.md` has the format, the wording rules and the commands.
 - Keep the topics true to the app: a change a user can see updates its topics in the same pull request. Bold text in a topic is the app's exact English label.
 - Add a topic for a new feature, a `type: changed` topic when a feature changes for existing users, and remove the topic of a removed feature.
+- Each topic has a translation with the same file name in `Help/content/ar/topics`. Change both together; the check fails where a translation no longer matches English in steps, pictures or links.
 - Run `bun run check` in `Help` after changing a topic or an English string. Pictures are not in git; say in the pull request when a screen they show has changed.
 
 ## Concurrency

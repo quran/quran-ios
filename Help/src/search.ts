@@ -28,16 +28,35 @@ export interface SearchIndex {
   words: string[];
 }
 
-const STOP = new Set(
-  'a an the i my me we you your it its is are was be do does did can could how to in on of at for from with and or not no this that there here what where why when which app quran please want need get have has make use'.split(' '),
-);
+/** Arabic letters that are written in more than one way become one, and the marks over and under letters go. */
+const arabic = (text: string) =>
+  text
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660));
+
+/** "الترجمة", "والترجمة" and "للترجمة" are the word "ترجمة". A word keeps at least 2 letters. */
+const bare = (word: string) => word.replace(/^(?:وال|بال|فال|كال|لل|ال)(?=.{2})/, '');
 
 const norm = (text: string) =>
-  text
-    .toLowerCase()
+  arabic(text.toLowerCase())
     .replace(/[’']/g, '')
     .replace(/[^\p{L}\p{N}:×]+/gu, ' ')
-    .trim();
+    .trim()
+    .split(' ')
+    .map(bare)
+    .join(' ');
+
+const STOP = new Set(
+  norm(
+    'a an the i my me we you your it its is are was be do does did can could how to in on of at for from with and or not no this that there here what where why when which app quran please want need get have has make use ' +
+      'في من على إلى عن مع هل ما ماذا كيف أين لماذا متى هذا هذه ذلك التي الذي أن أو لا لم لن قد كل أي أنا أنت هو هي نحن تطبيق القرآن برنامج أريد ممكن لو سمحت',
+  ).split(' '),
+);
 
 /** Cuts a plural's ending: "bookmarks" is "bookmark", "crashes" is "crash", "copies" is "copy". */
 function stem(word: string): string {

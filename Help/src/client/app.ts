@@ -17,7 +17,7 @@ interface Data {
 
 let loading: Promise<{ data: Data; index: SearchIndex }> | undefined;
 const load = () =>
-  (loading ??= fetch(`${base}assets/search.json`)
+  (loading ??= fetch(`${base}search.json`)
     .then(response => response.json() as Promise<Data>)
     .then(data => ({ data, index: buildIndex(data.docs, data.tags) })));
 

@@ -1,14 +1,18 @@
 // Loads everything the help center is made of and checks that it fits together.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { buttonNames, isWebLink, labels, linkTargets, linkedTopic } from './inline.ts';
 import { parseTopic } from './topic.ts';
-import { TOPIC_TYPES, type Media, type MediaManifest, type Site, type Theme, type Topic } from './types.ts';
+import { TOPIC_TYPES, type Lang, type Media, type MediaManifest, type Site, type Theme, type Topic } from './types.ts';
 
 export const HELP_DIR = join(import.meta.dirname, '..');
 
 export interface Content {
+  /** The language of this content. English is the base that the others translate. */
+  lang: Lang;
+  /** The address of this language's home page: the site's address, then the language's folder if it has one. */
+  url: string;
   site: Site;
   themes: Theme[];
   media: MediaManifest;
@@ -16,6 +20,8 @@ export interface Content {
   topics: Topic[];
   byId: Map<string, Topic>;
   sectionOf: Map<string, string>;
+  /** For a translation: the words of its own site.json, as written, to see what it has not translated yet. */
+  words?: SiteWords;
 }
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -59,10 +65,21 @@ export function topicWords({ site }: Content, topic: Topic): string[] {
   return [...topicText(topic), ...topic.needs.map(id => site.needs[id] ?? ''), ...(map?.spots.flatMap(spot => [spot.label, spot.does ?? '']) ?? [])].filter(Boolean);
 }
 
-/** Every file the built site needs from the media folder. */
+/**
+ * The file to show for a picture in this content's language. A translation names the same files as English;
+ * when the media list has the file with the language's code in front, such as ar-sign-in-1.jpg, that one is
+ * shown. So pictures can be retaken in a language one at a time, with no change to its topics.
+ */
+export function localFile({ lang, media }: Content, file: string): string {
+  const own = `${lang.code}-${file}`;
+  return lang.code !== BASE_LANGUAGE && media.files[own] ? own : file;
+}
+
+/** Every file the built site needs from the media folder for this content. */
 export function usedMedia(content: Content): Set<string> {
   const files = new Set<string>();
-  const add = (file: string) => {
+  const add = (name: string) => {
+    const file = localFile(content, name);
     files.add(file);
     if (isClip(file)) files.add(stillOf(file));
   };
@@ -73,23 +90,68 @@ export function usedMedia(content: Content): Set<string> {
   return files;
 }
 
-export function loadContent(dir = HELP_DIR): Content {
+/** The language the topics are written in first. Its files are in content/ itself, and its pages at the site's address. */
+export const BASE_LANGUAGE = 'en';
+
+/** The words of a translation's site.json: the same things as content/site.json, by id, in that language. */
+interface SiteWords {
+  name?: string;
+  typeLabels?: Site['typeLabels'];
+  strings?: Record<string, string>;
+  needs?: Record<string, string>;
+  tags?: Record<string, string>;
+  sections?: Record<string, { title: string; blurb: string }>;
+  /** A map can also name its own picture and its own places for the numbers, because a screen flips in Arabic. */
+  maps?: Record<string, { title: string; alt: string; image?: string; spots: { label: string; does?: string; x?: number; y?: number }[] }>;
+}
+
+/** The languages that can be built: English, then each language of site.json that has a folder in content/. */
+export function languages(dir = HELP_DIR): string[] {
   const site = readJson<Site>(join(dir, 'content/site.json'));
+  return [BASE_LANGUAGE, ...Object.keys(site.languages).filter(code => code !== BASE_LANGUAGE && existsSync(join(dir, 'content', code, 'site.json')))];
+}
+
+/** content/site.json with a translation's words put in place of the English ones. What a translation lacks stays English. */
+function translateSite(site: Site, words: SiteWords): Site {
+  return {
+    ...site,
+    name: words.name ?? site.name,
+    typeLabels: { ...site.typeLabels, ...words.typeLabels },
+    strings: { ...site.strings, ...words.strings },
+    needs: { ...site.needs, ...words.needs },
+    tags: site.tags.map(tag => ({ ...tag, title: words.tags?.[tag.id] ?? tag.title })),
+    sections: site.sections.map(section => ({ ...section, ...words.sections?.[section.id] })),
+    maps: site.maps.map(map => {
+      const own = words.maps?.[map.id];
+      if (!own) return map;
+      return { ...map, title: own.title, alt: own.alt, image: own.image ?? map.image, spots: map.spots.map((spot, index) => ({ ...spot, ...own.spots[index] })) };
+    }),
+  };
+}
+
+export function loadContent(dir = HELP_DIR, code = BASE_LANGUAGE): Content {
+  const english = readJson<Site>(join(dir, 'content/site.json'));
   // HELP_URL serves the site at another address for one build, to show it to the team before it has its own
   // address. Search engines are kept out there, so they do not list pages at an address that will go away.
   // cloudflare.config.ts reads HELP_URL too.
   if (process.env.HELP_URL) {
-    site.url = process.env.HELP_URL;
-    site.temporary = true;
+    english.url = process.env.HELP_URL;
+    english.temporary = true;
   }
+  const base = code === BASE_LANGUAGE;
+  const folder = base ? join(dir, 'content') : join(dir, 'content', code);
+  const words = base ? undefined : readJson<SiteWords>(join(folder, 'site.json'));
+  const site = words ? translateSite(english, words) : english;
+  const lang: Lang = { code, ...(english.languages[code] ?? { name: code, dir: 'ltr' }) };
   const themes = readJson<Theme[]>(join(dir, 'content/themes.json'));
   const media = readJson<MediaManifest>(join(dir, 'media.json'));
-  const topicsDir = join(dir, 'content/topics');
+  const topicsDir = join(folder, 'topics');
   const parsed = new Map<string, Topic>();
-  for (const file of readdirSync(topicsDir).sort()) {
+  for (const file of existsSync(topicsDir) ? readdirSync(topicsDir).sort() : []) {
     if (!file.endsWith('.md')) continue;
     const id = file.slice(0, -3);
-    parsed.set(id, parseTopic(id, readFileSync(join(topicsDir, file), 'utf8')));
+    // The one heading of a topic is this language's "Good to know".
+    parsed.set(id, parseTopic(id, readFileSync(join(topicsDir, file), 'utf8'), site.strings.know));
   }
   const sectionOf = new Map<string, string>();
   const topics: Topic[] = [];
@@ -100,7 +162,7 @@ export function loadContent(dir = HELP_DIR): Content {
       sectionOf.set(id, sectionOf.has(id) ? `${sectionOf.get(id)}, ${section.id}` : section.id);
     }
   }
-  return { site, themes, media, topics, byId: parsed, sectionOf };
+  return { lang, url: base ? site.url : `${site.url}${code}/`, site, themes, media, topics, byId: parsed, sectionOf, ...(words ? { words } : {}) };
 }
 
 /** Returns what is wrong with the content, one line per problem. An empty list means it is ready to build. */
@@ -173,6 +235,81 @@ export function checkContent(content: Content): string[] {
       }
       if (/\*\*\s|\s\*\*(?=[\s.,;:)]|$)/.test(text) && labels(text).some(label => label !== label.trim())) problems.push(`${at}: a bold label has a space inside its marks: "${text.slice(0, 60)}…"`);
       if ((text.match(/\*\*/g)?.length ?? 0) % 2) problems.push(`${at}: a bold mark ** is not closed: "${text.slice(0, 60)}…"`);
+    }
+  }
+  return problems;
+}
+
+/** What a sentence carries besides its words: its links and its button pictures, in order. */
+const marks = (text: string) => [...linkTargets(text), ...buttonNames(text).map(name => `{${name}}`)].join(' ');
+
+/** The parts of a topic that a translation must keep: everything but the words. */
+function skeleton(topic: Topic): Record<string, string> {
+  const media = (items: Media[]) => items.map(item => `${item.file}${item.focus ? `#${item.focus}` : ''}${item.caption ? ' with a caption' : ''}`).join(', ') || 'none';
+  const parts: Record<string, string> = {
+    'the type': topic.type,
+    'the tags': topic.tags.join(', '),
+    'the related topics': topic.related.join(', '),
+    'what it needs': topic.needs.join(', '),
+    'its map': topic.map ?? 'none',
+    'draft': String(topic.draft),
+    'the blocks, in order': topic.blocks.map(block => (block.kind === 'steps' ? (block.numbered ? 'numbered steps' : 'bulleted list') : block.kind)).join(', '),
+    'the links and button pictures in the answer': marks(topic.answer),
+    'the number of notes under Good to know': String(topic.know.length),
+  };
+  topic.blocks.forEach((block, index) => {
+    const at = `block ${index + 1}`;
+    if (block.kind === 'media') parts[`${at}, pictures`] = media(block.items);
+    if (block.kind === 'text' || block.kind === 'warning') parts[`${at}, links and button pictures`] = marks(block.text);
+    if (block.kind === 'table') {
+      parts[`${at}, the table's size`] = `${block.rows.length} rows of ${block.head.length}`;
+      parts[`${at}, links and button pictures`] = block.rows.flat().map(marks).join(' | ');
+    }
+    if (block.kind === 'steps') {
+      parts[`${at}, the number of items`] = String(block.items.length);
+      block.items.forEach((step, n) => {
+        parts[`${at}, item ${n + 1}, pictures`] = media(step.media);
+        parts[`${at}, item ${n + 1}, links and button pictures`] = marks(step.text);
+      });
+    }
+  });
+  topic.know.forEach((note, n) => {
+    parts[`note ${n + 1}, warning or note`] = note.warning ? 'warning' : 'note';
+    parts[`note ${n + 1}, pictures`] = media(note.media);
+    parts[`note ${n + 1}, links and button pictures`] = marks(note.text);
+  });
+  return parts;
+}
+
+/**
+ * Returns where a translation no longer matches English. A translated topic keeps everything but the words: the
+ * header's ids, the blocks in the same order, the same steps, pictures, links and button pictures. So a step that
+ * was dropped, or a link that was lost in translation, is caught here.
+ */
+export function checkTranslation(english: Content, translated: Content): string[] {
+  const problems: string[] = [];
+  const code = translated.lang.code;
+  const words = translated.words ?? {};
+  const lacks = (part: string, ids: string[], has: (id: string) => unknown) => {
+    for (const id of ids) if (!has(id)) problems.push(`${code}/site.json: "${part}" has no "${id}".`);
+  };
+  lacks('strings', Object.keys(english.site.strings), id => words.strings?.[id]);
+  lacks('typeLabels', Object.keys(english.site.typeLabels), id => words.typeLabels?.[id as keyof Site['typeLabels']]);
+  lacks('needs', Object.keys(english.site.needs), id => words.needs?.[id]);
+  lacks('tags', english.site.tags.map(tag => tag.id), id => words.tags?.[id]);
+  lacks('sections', english.site.sections.map(section => section.id), id => words.sections?.[id]?.title && words.sections[id]!.blurb);
+  lacks('maps', english.site.maps.map(map => map.id), id => words.maps?.[id]?.spots.length === english.site.maps.find(map => map.id === id)!.spots.length);
+  for (const id of translated.byId.keys()) if (!english.byId.has(id)) problems.push(`${code}/topics/${id}.md: there is no English topic "${id}". A translation keeps the English file name.`);
+  for (const [id, topic] of english.byId) {
+    const other = translated.byId.get(id);
+    if (!other) {
+      problems.push(`${code}/topics/${id}.md is missing: every English topic needs its translation.`);
+      continue;
+    }
+    const want = skeleton(topic);
+    const have = skeleton(other);
+    for (const part of new Set([...Object.keys(want), ...Object.keys(have)])) {
+      if (want[part] !== have[part]) problems.push(`${code}/topics/${id}.md: ${part} differs from English. English: ${want[part] ?? 'nothing'}. Here: ${have[part] ?? 'nothing'}.`);
     }
   }
   return problems;

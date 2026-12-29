@@ -1,0 +1,150 @@
+[
+ {
+  "q": "تكبير الخط",
+  "n": 1,
+  "want": [
+   "text-size"
+  ]
+ },
+ {
+  "q": "علامة مرجعية",
+  "n": 1,
+  "want": [
+   "bookmark-highlight-collection-or-note",
+   "reading-bookmark",
+   "more-reading-bookmarks",
+   "manage-reading-bookmarks"
+  ]
+ },
+ {
+  "q": "كيف احفظ الصفحة",
+  "n": 1,
+  "want": [
+   "reading-bookmark"
+  ]
+ },
+ {
+  "q": "تفسير",
+  "n": 1,
+  "want": [
+   "translation",
+   "one-ayah-translation",
+   "manage-translations"
+  ]
+ },
+ {
+  "q": "القارئ",
+  "n": 1,
+  "want": [
+   "choose-reciter",
+   "play-recitation"
+  ]
+ },
+ {
+  "q": "تكرار الآيات",
+  "n": 1,
+  "want": [
+   "repeat-ayahs"
+  ]
+ },
+ {
+  "q": "المزامنة لا تعمل",
+  "n": 1,
+  "want": [
+   "not-syncing"
+  ]
+ },
+ {
+  "q": "حذف الحساب",
+  "n": 1,
+  "want": [
+   "delete-account"
+  ]
+ },
+ {
+  "q": "التطبيق يغلق",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ]
+ },
+ {
+  "q": "الوضع الليلي",
+  "n": 1,
+  "want": [
+   "themes"
+  ]
+ },
+ {
+  "q": "تحميل الصوت",
+  "n": 1,
+  "want": [
+   "audio-downloads",
+   "audio-wont-play"
+  ]
+ },
+ {
+  "q": "مرجعيات قديمة",
+  "n": 1,
+  "want": [
+   "bookmarks-in-3-1"
+  ]
+ },
+ {
+  "q": "تسجيل الدخول",
+  "n": 1,
+  "want": [
+   "sign-in"
+  ]
+ },
+ {
+  "q": "اين علاماتي",
+  "n": 1,
+  "want": [
+   "bookmarks-in-3-1"
+  ]
+ },
+ {
+  "q": "مشاركه ايه",
+  "n": 1,
+  "want": [
+   "share-ayah"
+  ]
+ },
+ {
+  "q": "ترجمه",
+  "n": 1,
+  "want": [
+   "translation",
+   "manage-translations"
+  ]
+ },
+ {
+  "q": "تغيير المصحف",
+  "n": 1,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "سرعة التلاوة",
+  "n": 1,
+  "want": [
+   "recitation-speed"
+  ]
+ },
+ {
+  "q": "ملاحظة على آية",
+  "n": 1,
+  "want": [
+   "notes"
+  ]
+ },
+ {
+  "q": "راسلنا",
+  "n": 1,
+  "want": [
+   "contact-us"
+  ]
+ }
+]

@@ -12,7 +12,8 @@ export class TopicError extends Error {
   }
 }
 
-const KNOW_HEADING = 'Good to know';
+/** The one heading a topic can have, in English. Another language passes its own, from "know" in its site strings. */
+export const KNOW_HEADING = 'Good to know';
 /** The line GitHub also draws as a warning box. The warning's text follows on lines that start with "> ". */
 const WARNING = '> [!WARNING]';
 const IMAGE = /^!\[(.*)\]\((\S+?)(?:\s+"(.*)")?\)$/;
@@ -21,7 +22,7 @@ const BULLET = /^-\s+(.*)$/;
 const LIST_KEYS = new Set(['tags', 'keywords', 'related', 'needs']);
 const KEYS = new Set(['title', 'type', 'map', 'draft', ...LIST_KEYS]);
 
-export function parseTopic(id: string, source: string): Topic {
+export function parseTopic(id: string, source: string, heading = KNOW_HEADING): Topic {
   const lines = source.replace(/\r\n/g, '\n').split('\n');
   const fail = (index: number, message: string): never => {
     throw new TopicError(id, index + 1, message);
@@ -77,8 +78,8 @@ export function parseTopic(id: string, source: string): Topic {
       // A list reads its own indented lines, so one that gets here has no step or note above it.
       fail(i, 'A line that starts with spaces belongs to the step or note right above it. Put it directly under that step or note, or remove the spaces.');
     } else if (line.startsWith('#')) {
-      if (line !== `## ${KNOW_HEADING}`) fail(i, `The only heading a topic can have is "## ${KNOW_HEADING}".`);
-      if (inKnow) fail(i, `"## ${KNOW_HEADING}" is in the topic twice.`);
+      if (line !== `## ${heading}`) fail(i, `The only heading a topic can have is "## ${heading}".`);
+      if (inKnow) fail(i, `"## ${heading}" is in the topic twice.`);
       inKnow = true;
       i++;
     } else if (line.startsWith('>')) {
@@ -92,12 +93,12 @@ export function parseTopic(id: string, source: string): Topic {
       if (inKnow) know.push({ text, media: [], warning: true });
       else blocks.push({ kind: 'warning', text });
     } else if (line.startsWith('![')) {
-      if (inKnow) fail(i, `Under "## ${KNOW_HEADING}", indent a picture under the note it belongs to.`);
+      if (inKnow) fail(i, `Under "## ${heading}", indent a picture under the note it belongs to.`);
       const items: Media[] = [];
       while (i < lines.length && lines[i]!.startsWith('![')) items.push(image(i, lines[i++]!));
       blocks.push({ kind: 'media', items });
     } else if (line.startsWith('|')) {
-      if (inKnow) fail(i, `A table goes before "## ${KNOW_HEADING}".`);
+      if (inKnow) fail(i, `A table goes before "## ${heading}".`);
       const start = i;
       const rows: string[][] = [];
       while (i < lines.length && lines[i]!.startsWith('|')) {
@@ -137,13 +138,13 @@ export function parseTopic(id: string, source: string): Topic {
         i++;
       }
       if (inKnow) {
-        if (numbered) fail(i - 1, `"## ${KNOW_HEADING}" takes a bulleted list.`);
+        if (numbered) fail(i - 1, `"## ${heading}" takes a bulleted list.`);
         know.push(...items);
       } else {
         blocks.push({ kind: 'steps', numbered, items });
       }
     } else {
-      if (inKnow) fail(i, `"## ${KNOW_HEADING}" takes a bulleted list.`);
+      if (inKnow) fail(i, `"## ${heading}" takes a bulleted list.`);
       const parts: string[] = [];
       while (i < lines.length && lines[i]!.trim() && !/^(#|>|!\[|\||-\s|\d+\.\s)/.test(lines[i]!)) parts.push(lines[i++]!.trim());
       blocks.push({ kind: 'text', text: parts.join(' ') });
@@ -152,7 +153,7 @@ export function parseTopic(id: string, source: string): Topic {
 
   const first = blocks.shift();
   if (!first || first.kind !== 'text') fail(end + 1, 'The body starts with the answer: a paragraph that answers the title.');
-  if (inKnow && !know.length) fail(lines.length - 1, `"## ${KNOW_HEADING}" has no lines.`);
+  if (inKnow && !know.length) fail(lines.length - 1, `"## ${heading}" has no lines.`);
   return {
     id,
     title,
@@ -177,7 +178,7 @@ const warningLines = (text: string) => [WARNING, `> ${text}`];
 const imageLine = (media: Media) => `![${media.alt}](${media.file}${media.focus ? `#${media.focus}` : ''}${media.caption ? ` "${media.caption}"` : ''})`;
 
 /** Writes a topic in the one form `parseTopic` reads back unchanged. */
-export function formatTopic(topic: Topic): string {
+export function formatTopic(topic: Topic, heading = KNOW_HEADING): string {
   const out: string[] = ['---', `title: ${topic.title}`, `type: ${topic.type}`, `tags: ${topic.tags.join(', ')}`];
   if (topic.keywords.length) out.push(`keywords: ${topic.keywords.join(', ')}`);
   if (topic.related.length) out.push(`related: ${topic.related.join(', ')}`);
@@ -200,7 +201,7 @@ export function formatTopic(topic: Topic): string {
       block.items.forEach((step, index) => out.push(...stepLines(block.numbered ? `${index + 1}.` : '-', step)));
     }
   }
-  if (topic.know.length) out.push('', `## ${KNOW_HEADING}`);
+  if (topic.know.length) out.push('', `## ${heading}`);
   topic.know.forEach((note, index) => {
     // A warning stands apart from the list. Notes that follow each other are one list.
     if (note.warning || index === 0 || topic.know[index - 1]!.warning) out.push('');

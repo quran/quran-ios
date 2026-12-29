@@ -42,9 +42,13 @@ Bun.serve({
     if (path.endsWith('.html') && isFile(file)) return to(path.slice(0, -5), 307);
     if (isFile(file)) return send(file, request);
     if (isFile(`${join(dist, normalize(bare))}.html`)) return path.endsWith('/') ? to(bare, 307) : send(`${join(dist, normalize(bare))}.html`, request);
-    // An address with no page gets the nearest page for that: the help center's own, or the one at the top.
-    const missing = path.startsWith(base) && isFile(join(dist, base, '404.html')) ? join(dist, base, '404.html') : join(dist, '404.html');
-    return isFile(missing) ? send(missing, request, 404) : new Response('Not found', { status: 404 });
+    // An address with no page gets the nearest page for that, looking up from its folder: a language's own,
+    // then the help center's, then the one at the top.
+    for (let folder = normalize(path).replace(/\/[^/]*$/, ''); ; folder = folder.replace(/\/[^/]*$/, '')) {
+      const missing = join(dist, folder, '404.html');
+      if (isFile(missing)) return send(missing, request, 404);
+      if (!folder) return new Response('Not found', { status: 404 });
+    }
   },
 });
 console.log(`Help center at http://localhost:${port}${base}`);

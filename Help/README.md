@@ -25,6 +25,7 @@ bun run check          # types, tests, labels, and a build without pictures (int
 | `static/` | Small files that live in git and are served under `assets/`: the favicons, the picture a shared link shows (`card.jpg`, drawn from `src/card.html`), and the font with its license. |
 | `media.json` | The pictures and clips: which GitHub Release holds them, and each file's size and checksum. |
 | `src/` | The build, in TypeScript. `src/client/` is the one script a reader's browser runs: search, the full-size view of a picture, the clips' play button and the share button. |
+| `content/<code>/` | A translation: its `site.json`, `topics/` and `labels-other.txt`. See Languages below. |
 | `test/` | Tests, and `questions.json`: real questions from Contact Us with the topic each should find. |
 
 ## Writing a topic
@@ -101,6 +102,21 @@ The topics are read on a phone, often through machine translation, and will be t
 - One name per thing: "reading bookmark", "Arabic view", "Translation view", "the audio bar", "the account card".
 - Follow the steps on a running app before you remove `draft: true`.
 
+## Languages
+
+English is the base. Another language is a folder in `content/` named by its code, such as `content/ar`, with its own `site.json` (the site's words), `topics/` (one file per English topic, with the same file name) and `labels-other.txt`. `content/ar/README.md` is the guide for Arabic. A language is listed under `languages` in `content/site.json` with its own name and its direction.
+
+- **Addresses.** English pages are at `/help/<topic>`, and a translation's at `/help/<code>/<topic>`. Pictures, styles and the script are shared. Every page links to the same page in the other languages.
+- **A translation keeps everything but the words.** Same header ids, same blocks in the same order, same steps, pictures, links and button pictures. The build fails where one differs, so a change to an English topic has to be made in each translation too.
+- **Bold labels** are checked against the app's strings in that language (`<code>.lproj`).
+- **Pictures.** A translation names the same picture files as English. When the media list has the file with the language's code in front, such as `ar-sign-in-1.jpg`, that one is shown; otherwise the English picture is. So pictures can be retaken in a language a few at a time.
+- **Search** reads Arabic with one spelling per letter and without marks or the leading article.
+
+```sh
+bun run translation ar sign-in         # is this topic well formed, and does it still match English?
+bun run labels -- --terms ar sign-in   # the app's own Arabic for each bold label of the English topic
+```
+
 ## Pictures and clips
 
 Pictures are not in git: every re-record would add about 25 MB to the history, and Xcode downloads this whole repository as a package. They are files in a GitHub Release of this repository, and `media.json` lists each file with its size and checksum.
@@ -167,4 +183,5 @@ To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && b
 - The site is live at a temporary address for review, not at the address in `content/site.json`. CI deploys only once the two secrets are set; until then the deploy step fails on `main`.
 - The host does not answer requests for part of a file. Clips still played and could be moved through in Safari on an iPhone simulator.
 - The app does not open `/help/` links yet, so nothing passes `?icon=`, `?theme=` or `?app=`.
-- English only.
+- Arabic pages use the English pictures until they are retaken in Arabic.
+- Inside the app the pages hide their own title, share button and appearance switch when the address carries `?app=…`.

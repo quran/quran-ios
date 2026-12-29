@@ -254,6 +254,29 @@ a.tag:hover{border-color:var(--accent);color:var(--ink)}
 .maplist li:target .n{background:var(--accent);color:var(--on-accent);box-shadow:none}
 @media (max-width:620px){.map{grid-template-columns:minmax(0,1fr)}.mapfig{max-width:260px;margin-inline:auto;width:100%}}
 [dir=rtl] .sep{display:inline-block;transform:scaleX(-1)}
+/* Arabic letters join, so they take no letter spacing, and they need a little more room between lines. */
+:lang(ar){letter-spacing:0!important}
+html:lang(ar) body{line-height:1.75}
+html:lang(ar) h1,html:lang(ar) h2,html:lang(ar) h3{line-height:1.35}
+/* A screenshot and a clip keep their own direction, whatever the page's is. */
+.phone,.viewer img{direction:ltr}
+/* Inside the app, the app draws the title bar, the share button and the appearance setting. The page keeps search. */
+html[data-app] .brand,html[data-app] .sharebtn,html[data-app] .looks,html[data-app] .langs{display:none}
+/* The app's bar stays on top, so the page's own does not: it scrolls away with the page. */
+[data-app] .top{position:static;border-bottom:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-app] .top .wrap{padding-block:10px 0}
+/* The home page has its own large search box, so inside the app its search row would be a second one. */
+html[data-app] body:has(#q) .top{display:none}
+/* The line at the end of a topic has a wording for the app and one for a browser. */
+.stuck .inapp,[data-app] .stuck .inweb{display:none}
+[data-app] .stuck .inapp{display:inline}
+html[data-app]{scroll-padding-top:12px}
+[data-app] .top nav{margin-inline-start:0;flex:1}
+[data-app] .top .tab{flex:1;justify-content:flex-start;border-radius:12px;padding:11px 14px;color:var(--soft)}
+/* The link to the same page in another language. */
+.langs{display:flex;gap:10px}
+.lang{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--surface)}
+.lang:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 /* Light and dark switch. It needs the script, so it only shows once the script has run. */

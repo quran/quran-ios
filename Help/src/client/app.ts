@@ -28,34 +28,53 @@ const popular = (data: Data) => data.popular.flatMap(id => data.docs.find(doc =>
 const writeLink = (data: Data, cls: string) => `<a class="${cls}" href="${escapeHtml(contactUrl())}">${escapeHtml(data.strings.write!)}</a>`;
 const foundHtml = (doc: SearchDoc) => `<a href="${base}${doc.id}"><h3>${escapeHtml(doc.title)}</h3><p>${doc.answerHtml}</p></a>`;
 
-// ---- Search from any page. On the home page the button moves to the large search box.
-const find = byId<HTMLAnchorElement>('find');
-const finder = byId('finder');
+// ---- Search from any page: a field in the top bar that grows in place. The home page has its own large box.
+const bar = document.querySelector<HTMLElement>('.top');
+const find = byId<HTMLFormElement>('find');
 const fq = byId<HTMLInputElement>('fq');
 const found = byId('found');
+const findClose = byId<HTMLButtonElement>('findclose');
 const homeBox = byId<HTMLInputElement>('q');
 const MOST = 6;
+const inApp = 'app' in document.documentElement.dataset;
 
-function closeFinder(returnFocus = false) {
-  if (!finder || !find || !fq || !found || finder.hidden) return;
-  finder.hidden = true;
-  find.setAttribute('aria-expanded', 'false');
-  fq.value = '';
-  found.innerHTML = '';
-  if (returnFocus) find.focus();
+/** The field says "Search" while it is small, and "Search help" once it has the room. */
+function nameField(open: boolean) {
+  if (fq) fq.placeholder = (open || inApp ? fq.dataset.long : fq.dataset.short) ?? fq.placeholder;
+}
+
+/** Keeps the results above the keyboard: the room is what the screen shows under the field. */
+function fitFound() {
+  if (!found || !find) return;
+  const shown = window.visualViewport?.height ?? innerHeight;
+  found.style.setProperty('--room', `${Math.max(160, Math.round(shown - find.getBoundingClientRect().bottom - 18))}px`);
 }
 
 function openFinder() {
+  if (!bar || !fq || bar.classList.contains('finding')) return;
+  bar.classList.add('finding');
+  if (findClose) findClose.hidden = false;
+  nameField(true);
+  fitFound();
+  void load();
+}
+
+function closeFinder() {
+  if (!bar || !fq || !found || !bar.classList.contains('finding')) return;
+  bar.classList.remove('finding');
+  if (findClose) findClose.hidden = true;
+  fq.value = '';
+  found.innerHTML = '';
+  nameField(false);
+  fq.blur();
+}
+
+/** Puts the cursor in the search field: the page's own large box where it has one. */
+function focusSearch() {
   if (homeBox) {
     scrollTo(0, 0);
     homeBox.focus();
-    return;
-  }
-  if (!finder || !find || !fq) return;
-  finder.hidden = false;
-  find.setAttribute('aria-expanded', 'true');
-  fq.focus();
-  void load();
+  } else fq?.focus();
 }
 
 async function showFound() {
@@ -73,29 +92,51 @@ async function showFound() {
   found.innerHTML = hits.length
     ? hits.slice(0, MOST).map(foundHtml).join('') + more
     : `<p class="none">${escapeHtml(data.strings.none!)}</p>${writeLink(data, 'all')}<p class="foundhead">${escapeHtml(data.strings.mostAsked!)}</p>${popular(data).map(foundHtml).join('')}`;
+  fitFound();
 }
 
-find?.addEventListener('click', event => {
-  event.preventDefault();
-  if (finder?.hidden === false) closeFinder(true);
-  else openFinder();
+nameField(false);
+fq?.addEventListener('focus', openFinder);
+fq?.addEventListener('input', () => {
+  // Text can arrive without the cursor, such as from dictation or a password manager.
+  openFinder();
+  void showFound();
+});
+findClose?.addEventListener('click', closeFinder);
+// Return opens the first result. Before the results are in, the form goes to the home page, which searches.
+find?.addEventListener('submit', event => {
+  const first = found?.querySelector<HTMLAnchorElement>('a');
+  if (first || !fq?.value.trim()) event.preventDefault();
+  first?.click();
+});
+// The field closes when the reader moves on: to another part of the page, or away from an empty field. A tap
+// on a result takes the cursor out of the field too, so a field with text stays open for that tap to land.
+bar?.addEventListener('focusout', event => {
+  const next = event.relatedTarget as Node | null;
+  if (next ? !bar.contains(next) : !fq?.value.trim()) closeFinder();
+});
+document.addEventListener('pointerdown', event => {
+  if (!bar?.contains(event.target as Node)) closeFinder();
+});
+window.visualViewport?.addEventListener('resize', () => {
+  if (bar?.classList.contains('finding')) fitFound();
+});
+// A page that comes back with the browser's back button starts with its field closed.
+window.addEventListener('pageshow', event => {
+  if (event.persisted) closeFinder();
 });
 // Any other "Search help" link on a page, such as the one on the page for an address that does not exist.
 for (const link of document.querySelectorAll('[data-find]'))
   link.addEventListener('click', event => {
     event.preventDefault();
-    openFinder();
+    focusSearch();
   });
-fq?.addEventListener('input', () => void showFound());
-fq?.addEventListener('keydown', event => {
-  if (event.key === 'Enter') found?.querySelector('a')?.click();
-});
 document.addEventListener('keydown', event => {
   const typing = /^(INPUT|TEXTAREA)$/.test((document.activeElement as HTMLElement | null)?.tagName ?? '');
-  if (event.key === 'Escape') closeFinder(true);
+  if (event.key === 'Escape') closeFinder();
   else if (event.key === '/' && !typing) {
     event.preventDefault();
-    openFinder();
+    focusSearch();
   }
 });
 

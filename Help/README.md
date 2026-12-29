@@ -155,7 +155,7 @@ The button beside the breadcrumb copies the topic's link, at the host where the 
 
 ## Search
 
-Search runs in the reader's browser over `assets/search.json`, which the build writes. Words in the title and the keywords count most. A misspelled word stands for the known word closest to it: 1 wrong letter, or 2 in a word of 8 letters or more. A search that finds nothing shows the most asked topics and a link to the Contact Us form. `test/questions.json` holds real questions with the topic each should find; when a title changes and a question stops finding its topic, add the missing word to that topic's `keywords`.
+Every page has a search field in its top bar, which grows in place when it gets the cursor and lists the results under it. The home page has a large search box of its own, so its bar has none. Search runs in the reader's browser over `assets/search.json`, which the build writes. Words in the title and the keywords count most. A misspelled word stands for the known word closest to it: 1 wrong letter, or 2 in a word of 8 letters or more. A search that finds nothing shows the most asked topics and a link to the Contact Us form. `test/questions.json` holds real questions with the topic each should find; when a title changes and a question stops finding its topic, add the missing word to that topic's `keywords`.
 
 ## Search engines and shared links
 

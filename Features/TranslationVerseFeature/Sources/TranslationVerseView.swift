@@ -31,6 +31,8 @@ struct TranslationVerseView: View {
             ForEach(pages) { page in
                 content(for: page.verse)
                     .environment(\.layoutDirection, layoutDirection)
+                    // Unlike the reader's pager, this one doesn't ignore the safe area.
+                    .pageInsideSafeArea()
             }
         }
         // Page through verses in Quran reading order, like the reader.

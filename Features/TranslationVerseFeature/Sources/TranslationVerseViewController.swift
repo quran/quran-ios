@@ -65,21 +65,45 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
         firstTime = false
     }
 
-    /// Bold, at the first line's size up to its own maximum.
-    static func secondLineFont(compatibleWith traits: UITraitCollection? = nil) -> UIFont {
-        let maximumTraits = UITraitCollection(preferredContentSizeCategory: maximumSecondLineSizeCategory)
-        let current = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traits)
-        let maximum = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: maximumTraits)
-        return .boldSystemFont(ofSize: min(current.pointSize, maximum.pointSize))
+    /// Updates `titleView`, or creates the title.
+    static func titleView(
+        updating titleView: TwoLineNavigationTitleView? = nil,
+        firstLine: MultipartText,
+        secondLine: String,
+        compatibleWith traits: UITraitCollection? = nil
+    ) -> TwoLineNavigationTitleView {
+        let secondLineFont = secondLineFont(compatibleWith: traits)
+        let titleView = titleView ?? TwoLineNavigationTitleView(
+            firstLineFont: .systemFont(ofSize: 15, weight: .light),
+            secondLineFont: secondLineFont
+        )
+        titleView.firstLineAttributedText = firstLine.attributedString(
+            ofSize: .subheadline,
+            maximumContentSizeCategory: maximumTitleSizeCategory,
+            compatibleWith: traits
+        )
+        titleView.secondLineFont = secondLineFont
+        titleView.secondLine = secondLine
+        return titleView
     }
 
     // MARK: Private
 
-    /// Before iOS 26 the bar is too short for both lines to grow: the sura name ended up under the sheet's grabber.
-    private static let maximumSecondLineSizeCategory: UIContentSizeCategory = if #available(iOS 26.0, *) {
+    /// The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar. Before
+    /// iOS 26 the bar is too short for either line to grow, as Arabic among the device's languages makes them taller:
+    /// the sura name ended up under the sheet's grabber.
+    private static let maximumTitleSizeCategory: UIContentSizeCategory = if #available(iOS 26.0, *) {
         .extraExtraExtraLarge
     } else {
         .large
+    }
+
+    /// Bold, at the first line's size.
+    private static func secondLineFont(compatibleWith traits: UITraitCollection?) -> UIFont {
+        let maximumTraits = UITraitCollection(preferredContentSizeCategory: maximumTitleSizeCategory)
+        let current = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: traits)
+        let maximum = UIFont.preferredFont(forTextStyle: .subheadline, compatibleWith: maximumTraits)
+        return .boldSystemFont(ofSize: min(current.pointSize, maximum.pointSize))
     }
 
     private let viewModel: TranslationVerseViewModel
@@ -95,9 +119,6 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
     private let selectedTranslationsPreferences = SelectedTranslationsPreferences.shared
 
     private var firstTime = true
-
-    /// The navigation bar doesn't grow with the text, so the title stops growing before it overflows the bar.
-    private let maximumTitleSizeCategory = UIContentSizeCategory.extraExtraExtraLarge
 
     private func configureNavigationBar() {
         let overflow = NavigationBarButton.overflow { [weak self] in
@@ -175,16 +196,11 @@ class TranslationVerseViewController: UIHostingController<TranslationVerseView> 
         secondLine: String,
         accessibilityLabel: String
     ) {
-        let titleView = navigationItem.titleView as? TwoLineNavigationTitleView ?? TwoLineNavigationTitleView(
-            firstLineFont: .systemFont(ofSize: 15, weight: .light),
-            secondLineFont: Self.secondLineFont()
+        let titleView = Self.titleView(
+            updating: navigationItem.titleView as? TwoLineNavigationTitleView,
+            firstLine: firstLine,
+            secondLine: secondLine
         )
-        titleView.firstLineAttributedText = firstLine.attributedString(
-            ofSize: .subheadline,
-            maximumContentSizeCategory: maximumTitleSizeCategory
-        )
-        titleView.secondLineFont = Self.secondLineFont()
-        titleView.secondLine = secondLine
         titleView.isAccessibilityElement = true
         titleView.accessibilityLabel = accessibilityLabel
         if navigationItem.titleView == nil {

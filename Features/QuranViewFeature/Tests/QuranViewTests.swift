@@ -1,6 +1,6 @@
-import NoorUI
 import UIKit
 import XCTest
+@testable import NoorUI
 @testable import QuranViewFeature
 
 @MainActor
@@ -88,14 +88,8 @@ final class QuranViewTests: XCTestCase {
             throw XCTSkip("UIScrollEdgeElementContainerInteraction requires iOS 26.")
         }
         let context = makeSut()
-        let newPageViewController = UIViewController()
-        let newContentScrollView = UIScrollView(frame: context.sut.bounds)
-        newPageViewController.view.addSubview(newContentScrollView)
-        context.pageViewController.setViewControllers(
-            [newPageViewController],
-            direction: .forward,
-            animated: false
-        )
+        let newContentScrollView = context.contentScrollViews[1]
+        context.showPage(1)
 
         context.sut.refreshScrollEdgeInteractions()
 
@@ -264,9 +258,27 @@ final class QuranViewTests: XCTestCase {
     private struct TestContext {
         let retainedHostViewController: UIViewController
         let sut: QuranView
-        let pageViewController: UIPageViewController
-        let contentScrollView: UIScrollView
+        let pagingViewController: PagingViewController
+        /// The scroll view of each page.
+        let contentScrollViews: [UIScrollView]
         let audioView: UIView
+
+        /// The scroll view of the page shown first.
+        var contentScrollView: UIScrollView { contentScrollViews[0] }
+
+        @MainActor
+        func showPage(_ page: Int) {
+            pagingViewController.update(
+                pageIDs: Array(contentScrollViews.indices),
+                selection: page,
+                isRightToLeft: true,
+                animated: false
+            ) { index in
+                let page = UIViewController()
+                page.view.addSubview(contentScrollViews[index])
+                return page
+            }
+        }
     }
 
     private final class QuranViewDelegateSpy: QuranViewDelegate {
@@ -300,35 +312,30 @@ final class QuranViewTests: XCTestCase {
         sut.addContentView(contentViewController.view)
         contentViewController.didMove(toParent: hostViewController)
 
-        let pageContentViewController = UIViewController()
-        let contentScrollView = UIScrollView(frame: sut.bounds)
-        contentScrollView.contentSize = CGSize(width: sut.bounds.width, height: sut.bounds.height * 2)
-        pageContentViewController.view.addSubview(contentScrollView)
-
-        let pageViewController = UIPageViewController(
-            transitionStyle: .scroll,
-            navigationOrientation: .horizontal
-        )
-        pageViewController.setViewControllers(
-            [pageContentViewController],
-            direction: .forward,
-            animated: false
-        )
-        contentViewController.addChild(pageViewController)
-        contentViewController.view.addSubview(pageViewController.view)
-        pageViewController.view.frame = sut.bounds
-        pageViewController.didMove(toParent: contentViewController)
+        let contentScrollViews = (0 ..< 2).map { _ in
+            let scrollView = UIScrollView(frame: sut.bounds)
+            scrollView.contentSize = CGSize(width: sut.bounds.width, height: sut.bounds.height * 2)
+            return scrollView
+        }
+        let pagingViewController = PagingViewController(interPageSpacing: 0, selection: 0)
+        contentViewController.addChild(pagingViewController)
+        contentViewController.view.addSubview(pagingViewController.view)
+        pagingViewController.view.frame = sut.bounds
+        pagingViewController.didMove(toParent: contentViewController)
 
         let audioView = UIView()
         sut.addAudioBannerView(audioView)
-        sut.layoutSubviews()
-        return TestContext(
+        let context = TestContext(
             retainedHostViewController: hostViewController,
             sut: sut,
-            pageViewController: pageViewController,
-            contentScrollView: contentScrollView,
+            pagingViewController: pagingViewController,
+            contentScrollViews: contentScrollViews,
             audioView: audioView
         )
+        context.showPage(0)
+        pagingViewController.view.layoutIfNeeded()
+        sut.layoutSubviews()
+        return context
     }
 
     private func spaceCommand(of quranView: QuranView) -> UIKeyCommand? {

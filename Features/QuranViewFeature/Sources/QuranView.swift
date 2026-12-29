@@ -275,8 +275,8 @@ class QuranView: UIView, UIGestureRecognizerDelegate, UINavigationBarDelegate {
 
     private func contentScrollView() -> UIScrollView? {
         guard let contentViewController = contentView?.nearestViewController,
-              let pageViewController = contentViewController.findViewController(ofType: UIPageViewController.self),
-              let pageView = pageViewController.mostVisibleViewController?.viewIfLoaded
+              let pagingViewController = contentViewController.findViewController(ofType: PagingViewController.self),
+              let pageView = pagingViewController.mostVisibleViewController?.viewIfLoaded
         else {
             return nil
         }

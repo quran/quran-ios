@@ -5,13 +5,16 @@
 //  Created by Mohamed Afifi on 2023-12-23.
 //
 
-// Most of the code is copied from https://github.com/benjaminsage/iPages
-
 import SwiftUI
 import UIKit
-import UIx
-import VLogging
 
+/// Pages horizontally through the elements of a `ForEach`, in the environment's layout direction.
+///
+/// A loaded page keeps its content until its element changes: SwiftUI updates of the pager don't build it again. The
+/// content has to observe whatever else it depends on.
+///
+/// `transitionStyle` and `navigationOrientation` are part of the API for other styles; only horizontal scrolling is
+/// implemented.
 public struct PageViewController<Element, Content>: View
     where Element: Identifiable,
     Element: Equatable,
@@ -28,8 +31,7 @@ public struct PageViewController<Element, Content>: View
         onVisiblePageChanged: @escaping () -> Void = {},
         @ViewBuilder forEach: () -> ForEach<[Element], Element.ID, Content>
     ) {
-        self.transitionStyle = transitionStyle
-        self.navigationOrientation = navigationOrientation
+        assert(transitionStyle == .scroll && navigationOrientation == .horizontal, "Only horizontal scrolling is supported")
         self.interPageSpacing = interPageSpacing
         self.animated = animated
         self.onVisiblePageChanged = onVisiblePageChanged
@@ -41,8 +43,6 @@ public struct PageViewController<Element, Content>: View
 
     public var body: some View {
         _PageViewController<Element, Content>(
-            transitionStyle: transitionStyle,
-            navigationOrientation: navigationOrientation,
             interPageSpacing: interPageSpacing,
             animated: animated,
             forEach: forEach,
@@ -53,8 +53,6 @@ public struct PageViewController<Element, Content>: View
 
     // MARK: Internal
 
-    let transitionStyle: UIPageViewController.TransitionStyle
-    let navigationOrientation: UIPageViewController.NavigationOrientation
     let interPageSpacing: CGFloat
     let animated: Bool
     let onVisiblePageChanged: () -> Void
@@ -69,8 +67,6 @@ private struct _PageViewController<Element, Content>: UIViewControllerRepresenta
     Element: Equatable,
     Content: View
 {
-    let transitionStyle: UIPageViewController.TransitionStyle
-    let navigationOrientation: UIPageViewController.NavigationOrientation
     let interPageSpacing: CGFloat
     let animated: Bool
 
@@ -78,251 +74,154 @@ private struct _PageViewController<Element, Content>: UIViewControllerRepresenta
     let onVisiblePageChanged: () -> Void
     @Binding var selection: Element
 
-    @State var userDraggingStartedTransitionInProgress = false
-
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
 
-    func makeUIViewController(context: Context) -> UIPageViewController {
-        let options: [UIPageViewController.OptionsKey: Any] = [
-            .interPageSpacing: interPageSpacing,
-        ]
-        let pageViewController = UIPageViewController(
-            transitionStyle: transitionStyle,
-            navigationOrientation: navigationOrientation,
-            options: options
+    func makeUIViewController(context: Context) -> PagingViewController {
+        let coordinator = context.coordinator
+        let viewController = PagingViewController(interPageSpacing: interPageSpacing, selection: selection.id)
+        viewController.onSelectionOutdated = { [weak coordinator] in coordinator?.select($0) }
+        viewController.onVisiblePageChanged = { [weak coordinator] in coordinator?.parent.onVisiblePageChanged() }
+        return viewController
+    }
+
+    func updateUIViewController(_ viewController: PagingViewController, context: Context) {
+        let changedPages = context.coordinator.update(self)
+        viewController.update(
+            pageIDs: context.coordinator.pageIDs,
+            changedPages: changedPages,
+            selection: selection.id,
+            isRightToLeft: context.environment.layoutDirection == .rightToLeft,
+            animated: animated,
+            makePage: makePage
         )
-
-        pageViewController.dataSource = context.coordinator
-        pageViewController.delegate = context.coordinator
-
-        pageViewController.view.backgroundColor = .clear
-
-        for view in pageViewController.view.subviews {
-            if let scrollView = view as? UIScrollView {
-                scrollView.delegate = context.coordinator
-                break
-            }
-        }
-
-        // Trigger an update.
-        updateUIViewController(pageViewController, context: context)
-
-        return pageViewController
     }
 
-    func updateUIViewController(_ pageViewController: UIPageViewController, context: Context) {
-        let previousSelection = context.coordinator.parent.selection
-        context.coordinator.parent = self
-
-        // Early return if showing selection's view controller.
-        if let visibleController = pageViewController.mostVisibleViewController as? PageContentController {
-            if visibleController.element == selection {
-                return
-            }
-        }
-
-        if userDraggingStartedTransitionInProgress {
-            logger.info("Cannot change page while user dragging in progress")
-
-            // when user dragging initiated transition is still in progress,
-            // prevent the app from starting simultaneous transitions to avoid assertion failure and crash
-            // reference: https://github.com/hons82/THSegmentedPager/blob/master/THSegmentedPager/THSegmentedPager.m#L233
-
-            // failure type 1: Assertion failure in
-            // -[UIPageViewController queuingScrollView:didEndManualScroll:toRevealView:direction:animated:didFinish:didComplete:],
-            // /SourceCache/UIKit_Sim/UIKit-2935.137/UIPageViewController.m:1866
-            // Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'No view controller managing visible view
-
-            // failure type 2: Assertion failure in -[_UIQueuingScrollView _enqueueCompletionState:],
-            // /SourceCache/UIKit_Sim/UIKit-2935.137/_UIQueuingScrollView.m:499
-            // Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Duplicate states in queue'
-            return
-        }
-
-        let viewController = makeController(selection)
-
-        let previousIndex = forEach.data.firstIndex { $0 == previousSelection }
-        let currentIndex = forEach.data.firstIndex { $0 == selection }
-        let direction: UIPageViewController.NavigationDirection = if let previousIndex, let currentIndex {
-            currentIndex < previousIndex ? .forward : .reverse
-        } else {
-            .forward
-        }
-
-        pageViewController.setViewControllers([viewController], direction: direction, animated: animated) {
-            [weak coordinator = context.coordinator] completed in
-            if completed {
-                coordinator?.visiblePageDidChange()
-            }
-        }
+    static func dismantleUIViewController(_ viewController: PagingViewController, coordinator: Coordinator) {
+        // The selection may already belong to a new pager. This also silences reports that are already queued.
+        viewController.onSelectionOutdated = nil
+        viewController.onVisiblePageChanged = nil
     }
 
-    func makeController(_ element: Element) -> UIViewController {
-        let view = forEach.content(element)
-        return PageContentController(rootView: view, element: element)
+    private func makePage(at index: Int) -> UIViewController {
+        PageHostingController(content: forEach.content(forEach.data[index]))
+    }
+}
+
+/// Hosts a page's content until the pager unloads the page.
+private final class PageHostingController<Content: View>: UIHostingController<PageRoot<Content>> {
+    // MARK: Lifecycle
+
+    init(content: Content) {
+        super.init(rootView: PageRoot(content: content))
+        view.backgroundColor = .clear
+        _disableSafeArea = true
+    }
+
+    @available(*, unavailable)
+    @objc
+    dynamic required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: Internal
+
+    override func willMove(toParent parent: UIViewController?) {
+        super.willMove(toParent: parent)
+        if parent == nil {
+            // UIKit can keep the last touched page's view until the next touch. The preferences its content sets,
+            // such as the actions that find the verse at a point, would stay in effect after the page is gone.
+            rootView.content = nil
+            view.layoutIfNeeded()
+        }
+    }
+}
+
+private struct PageRoot<Content: View>: View {
+    var content: Content?
+
+    var body: some View {
+        content
     }
 }
 
 // MARK: - Coordinator
 
 extension _PageViewController {
-    class Coordinator: NSObject, UIPageViewControllerDataSource, UIPageViewControllerDelegate, UIScrollViewDelegate {
+    final class Coordinator {
         // MARK: Lifecycle
 
-        init(_ pageViewController: _PageViewController) {
-            parent = pageViewController
+        init(_ parent: _PageViewController) {
+            self.parent = parent
+            pageIDs = parent.forEach.data.map(\.id)
         }
 
         // MARK: Internal
 
-        var parent: _PageViewController
+        private(set) var parent: _PageViewController
+        /// Kept across updates, since there can be thousands of pages.
+        private(set) var pageIDs: [AnyHashable]
 
-        func pageViewController(
-            _ pageViewController: UIPageViewController,
-            viewControllerBefore viewController: UIViewController
-        ) -> UIViewController? {
-            guard let contentController = viewController as? PageContentController else {
-                return nil
+        /// Returns the pages whose elements changed but kept their IDs.
+        func update(_ parent: _PageViewController) -> Set<AnyHashable> {
+            let oldElements = self.parent.forEach.data
+            let elements = parent.forEach.data
+            self.parent = parent
+            guard elements != oldElements else {
+                return []
             }
-
-            guard let index = parent.forEach.data.firstIndex(of: contentController.element) else {
-                return nil
-            }
-
-            let newIndex = index - 1
-            if newIndex < 0 {
-                return nil
-            }
-            let element = parent.forEach.data[newIndex]
-            return parent.makeController(element)
+            let oldElementsByID = Dictionary(zip(pageIDs, oldElements), uniquingKeysWith: { first, _ in first })
+            pageIDs = elements.map(\.id)
+            return Set(zip(pageIDs, elements).filter { id, element in
+                oldElementsByID[id].map { $0 != element } ?? false
+            }.map(\.0))
         }
 
-        func pageViewController(
-            _ pageViewController: UIPageViewController,
-            viewControllerAfter viewController: UIViewController
-        ) -> UIViewController? {
-            guard let contentController = viewController as? PageContentController else {
-                return nil
+        func select(_ index: Int) {
+            let elements = parent.forEach.data
+            guard elements.indices.contains(index), elements[index] != parent.selection else {
+                return
             }
-
-            guard let index = parent.forEach.data.firstIndex(of: contentController.element) else {
-                return nil
-            }
-
-            let newIndex = index + 1
-
-            if newIndex >= parent.forEach.data.count {
-                return nil
-            }
-            let element = parent.forEach.data[newIndex]
-            return parent.makeController(element)
-        }
-
-        func pageViewController(
-            _ pageViewController: UIPageViewController,
-            didFinishAnimating finished: Bool,
-            previousViewControllers: [UIViewController],
-            transitionCompleted completed: Bool
-        ) {
-            if completed,
-               let visibleViewController = pageViewController.mostVisibleViewController,
-               let contentController = visibleViewController as? PageContentController
-            {
-                parent.selection = contentController.element
-                visiblePageDidChange()
-            }
-        }
-
-        func visiblePageDidChange() {
-            DispatchQueue.main.async { [weak self] in
-                self?.parent.onVisiblePageChanged()
-            }
-        }
-
-        // MARK: - UIScrollViewDelegate
-
-        func scrollViewDidScroll(_ scrollView: UIScrollView) {
-            if scrollView.isTracking || scrollView.isDecelerating {
-                parent.userDraggingStartedTransitionInProgress = true
-            }
-        }
-
-        func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
-            // A drag released without momentum never decelerates, so end the transition here.
-            if !decelerate {
-                parent.userDraggingStartedTransitionInProgress = false
-            }
-        }
-
-        func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-            parent.userDraggingStartedTransitionInProgress = false
+            parent.selection = elements[index]
         }
     }
 }
 
-extension _PageViewController {
-    private class PageContentController: UIHostingController<Content> {
-        // MARK: Lifecycle
-
-        init(rootView: Content, element: Element) {
-            self.element = element
-            super.init(rootView: rootView)
-            view.backgroundColor = .clear
-            _disableSafeArea = true
-        }
-
-        @available(*, unavailable)
-        @objc
-        dynamic required init?(coder aDecoder: NSCoder) {
-            fatalError("init(coder:) has not been implemented")
-        }
-
-        // MARK: Internal
-
-        let element: Element
-    }
-}
-
-struct PaginationView_Previews: PreviewProvider {
-    struct PaginationViewPreview: View {
-        struct Page: Identifiable, Equatable { let id: Int }
-
-        // MARK: Internal
-
-        let pages = (0 ..< 604).map(Page.init)
-        @State var currentPage = Page(id: 45)
-
-        var body: some View {
-            PageViewController(
-                transitionStyle: .scroll,
-                navigationOrientation: .horizontal,
-                interPageSpacing: 10,
-                animated: true,
-                selection: $currentPage
-            ) {
-                ForEach(pages) { page in
-                    VStack {
-                        Text("Top")
-                        Spacer()
-                        Text("Page: \(page.id)")
-                        Spacer()
-                        Text("Top")
-                    }
-                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                    .background(page.id % 2 == 0 ? Color.red : Color.green)
-                }
-            }
-            .ignoresSafeArea()
-            .background(Color.blue)
-            .border(Color.purple)
-        }
-    }
+private struct PagerPreview: View {
+    struct Page: Identifiable, Equatable { let id: Int }
 
     // MARK: Internal
 
-    static var previews: some View {
-        PaginationViewPreview()
+    let pages = (0 ..< 604).map(Page.init)
+    @State var currentPage = Page(id: 45)
+
+    var body: some View {
+        PageViewController(
+            transitionStyle: .scroll,
+            navigationOrientation: .horizontal,
+            interPageSpacing: 10,
+            animated: true,
+            selection: $currentPage
+        ) {
+            ForEach(pages) { page in
+                VStack {
+                    Text("Top")
+                    Spacer()
+                    Text("Page: \(page.id)")
+                    Spacer()
+                    Text("Top")
+                }
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+                .background(page.id % 2 == 0 ? Color.red : Color.green)
+            }
+        }
+        .ignoresSafeArea()
+        .background(Color.blue)
+        .border(Color.purple)
     }
+}
+
+#Preview {
+    PagerPreview()
 }

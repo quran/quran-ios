@@ -110,7 +110,9 @@ export interface Site {
   contact: { form: string; appField: string };
   /** The app's id in the App Store. Safari on an iPhone uses it to offer the app at the top of a page. */
   appStoreId: string;
-  /** Who publishes the app. The footer of every page links the name to this address. */
+  /** The app's name as the App Store writes it. The page data of a topic says the topic is about this app. */
+  appName: string;
+  /** Who publishes the app. The footer of every page links the name to this address, and the page data names it. */
   publisher: { name: string; url: string };
   /** What a topic can need before its first step: an id a topic's header names, and the sentence the page shows. */
   needs: Record<string, string>;

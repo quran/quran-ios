@@ -119,6 +119,75 @@ describe('the pages', () => {
       expect(data.itemListElement[0]!.item).toBe(content.site.url);
     });
 
+    describe('the page data', () => {
+      /** Every block of page data in a page, read the way a search engine reads it: the text up to the end of the script element. */
+      const blocks = (page: string) => [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]!) as Record<string, unknown>);
+      const publisher = { '@type': 'Organization', name: 'Quran.com', url: 'https://quran.com' };
+      const topic = content.byId.get('sign-in')!;
+
+      test('of a topic says it is an article about the app, from its publisher, and when it changed', () => {
+        const dated = { content: { ...content, updated: new Map([['sign-in', '2026-12-29T07:05:00+03:00']]) }, base: '/help/' };
+        const [crumbs, article, ...more] = blocks(topicPage(dated, topic));
+        expect(crumbs!['@type']).toBe('BreadcrumbList');
+        expect(more).toEqual([]);
+        expect(article).toEqual({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: topic.title,
+          description: plain(topic.answer),
+          dateModified: '2026-12-29T07:05:00+03:00',
+          inLanguage: 'en',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://ios.quran.app/help/sign-in' },
+          author: publisher,
+          publisher,
+          // A plain Thing: a software app would need a price and a rating.
+          about: { '@type': 'Thing', name: 'Quran - by Quran.com - قرآن', url: 'https://apps.apple.com/app/id1118663303' },
+        });
+      });
+
+      test('of a topic has no date where git has none', () => {
+        const article = blocks(html)[1]!;
+        expect(article['@type']).toBe('Article');
+        expect(article).not.toHaveProperty('dateModified');
+      });
+
+      test('of a translated topic names its own language and address', () => {
+        const translated = loadContent(HELP_DIR, 'ar');
+        const article = blocks(topicPage({ content: translated, base: '/help/ar/', root: '/help/' }, translated.byId.get('sign-in')!))[1]!;
+        expect(article.inLanguage).toBe('ar');
+        expect(article.headline).toBe(translated.byId.get('sign-in')!.title);
+        expect(article.mainEntityOfPage).toEqual({ '@type': 'WebPage', '@id': 'https://ios.quran.app/help/ar/sign-in' });
+      });
+
+      test('of the home page gives the site its name, at the top of the hostname', () => {
+        const shown = [
+          { code: 'en', name: 'English', url: content.url, base: '/help/' },
+          { code: 'ar', name: 'العربية', url: `${content.url}ar/`, base: '/help/ar/' },
+        ];
+        expect(blocks(homePage({ ...site, languages: shown }))).toEqual([
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Quran iOS help', alternateName: 'ios.quran.app', url: 'https://ios.quran.app/', inLanguage: ['en', 'ar'], publisher },
+        ]);
+        // One name for the whole site: a translation's home page does not offer another.
+        const translated = loadContent(HELP_DIR, 'ar');
+        expect(blocks(homePage({ content: translated, base: '/help/ar/', root: '/help/', languages: shown }))).toEqual([]);
+        expect(blocks(notFoundPage(site))).toEqual([]);
+      });
+
+      test('cannot end its script element or start markup, whatever a title says', () => {
+        const nasty = structuredClone(topic);
+        nasty.title = 'A </script><script>alert(1)</script> <!-- & <b>title</b>\u2028';
+        nasty.answer = 'An answer with </SCRIPT > and <!-- in it.';
+        const page = topicPage(site, nasty);
+        const [crumbs, article] = blocks(page);
+        expect((crumbs!.itemListElement as { name: string }[])[2]!.name).toBe(nasty.title);
+        expect(article!.headline).toBe(nasty.title);
+        expect(article!.description).toBe(nasty.answer);
+        // Between the tags of each block there is no "<", ">" or "&" at all.
+        for (const match of page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) expect(match[1]).not.toMatch(/[<>&\u2028]/);
+        expect(page).not.toContain('<script>alert(1)</script>');
+      });
+    });
+
     test('every page names its icons, the app, and loads its font from the site itself', () => {
       for (const page of [html, homePage(site), notFoundPage(site)]) {
         expect(page).toContain('<link rel="icon" href="/favicon.ico" sizes="32x32">');

@@ -186,6 +186,7 @@ export function checkContent(content: Content): string[] {
   if (!site.url.endsWith('/')) problems.push('site.json: "url" ends with a slash.');
   if (!isWebLink(site.contact?.form ?? '') || !site.contact.appField) problems.push('site.json: "contact" needs "form", the address of the Contact Us form, and "appField", the form field the app fills in.');
   if (!/^\d+$/.test(site.appStoreId ?? '')) problems.push('site.json: "appStoreId" is the number of the app in the App Store, such as 1118663303.');
+  if (!site.appName) problems.push('site.json: "appName" is the name of the app as the App Store writes it.');
   if (!site.publisher?.name || !isWebLink(site.publisher.url ?? '')) problems.push('site.json: "publisher" needs "name", who publishes the app, and "url", their address.');
   for (const [id, sections] of sectionOf) {
     if (!byId.has(id)) problems.push(`site.json: section "${sections}" lists "${id}", which has no file in content/topics.`);

@@ -2,7 +2,7 @@
 // the tag filter, the map tabs, the share button, a full-size view of a picture, the clips' play button and the
 // app icon's colors.
 
-import { isClip, localFile, stillOf, topicWords, type Content } from './content.ts';
+import { BASE_LANGUAGE, isClip, localFile, stillOf, topicWords, type Content } from './content.ts';
 import { escapeHtml, inline, plain, type Draw } from './inline.ts';
 import type { SearchDoc } from './search.ts';
 import type { Block, Media, ScreenMap, Theme, Topic } from './types.ts';
@@ -46,6 +46,15 @@ const draw = (site: Build): Draw => ({
 const rich = (site: Build, text: string) => inline(text, draw(site));
 /** The app's page in the App Store, in the reader's own country. */
 export const appStoreUrl = (site: Content['site']) => `https://apps.apple.com/app/id${site.appStoreId}`;
+/**
+ * A block of page data: JSON that tells a search engine what the page is, in schema.org's words. The characters
+ * that mean something to the HTML around it are written as escapes, so no title or sentence can end the script
+ * element, start a comment or be read as markup. JSON reads an escape as the character itself.
+ */
+const pageData = (data: Record<string, unknown>) =>
+  `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/[<>&\u2028\u2029]/g, char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`)}</script>`;
+/** Who publishes the app and these pages, for the page data. */
+const publisherData = ({ publisher }: Content['site']) => ({ '@type': 'Organization', name: publisher.name, url: publisher.url });
 /** A sentence drawn inside a link, such as a row in a list: its own links stay plain words. */
 const flat = (site: Build, text: string) => inline(text, draw(site), false);
 
@@ -287,10 +296,24 @@ export function topicPage(site: Build, topic: Topic): string {
     { name: section.title, item: `${content.url}#sec-${section.id}` },
     { name: topic.title },
   ].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry }));
-  const crumbs = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail }).replace(/</g, '\\u003c')}</script>`;
+  const crumbs = pageData({ '@type': 'BreadcrumbList', itemListElement: trail });
   const related = topic.related.map(id => content.byId.get(id)!);
   // When the topic's own file last changed. A quiet line, for a reader who wonders whether the steps are current.
   const changed = content.updated?.get(topic.id);
+  // What the page is, for search engines and answer engines: an article about this app, from this publisher.
+  // "about" is a plain Thing. Typed as a software app, Google would expect a price and a rating that a help page
+  // does not have.
+  const article = pageData({
+    '@type': 'Article',
+    headline: topic.title,
+    description: plain(topic.answer),
+    ...(changed ? { dateModified: changed } : {}),
+    inLanguage: content.lang.code,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': content.url + topic.id },
+    author: publisherData(content.site),
+    publisher: publisherData(content.site),
+    about: { '@type': 'Thing', name: content.site.appName, url: appStoreUrl(content.site) },
+  });
   const updated = changed ? `<p class="updated">${escapeHtml(s.updated!).replace('{date}', `<time datetime="${changed.slice(0, 10)}">${dayText(content.lang, changed)}</time>`)}</p>` : '';
   const map = content.site.maps.find(item => item.id === topic.map);
   const note = (item: Topic['know'][number]) => (item.warning ? `<li class="warn">${warning(site, item.text)}</li>` : `<li>${rich(site, item.text)}${shots(site, item.media)}</li>`);
@@ -319,7 +342,7 @@ export function topicPage(site: Build, topic: Topic): string {
     article: true,
     // A draft has not been checked in the app, so it is not offered to search engines yet.
     unlisted: topic.draft,
-    head: crumbs,
+    head: `${crumbs}\n${article}`,
   });
 }
 
@@ -360,7 +383,22 @@ export function homePage(site: Build): string {
 ${mapsHtml(site)}
 ${sections}
 </div></div></main>`;
-  return page(site, { title: s.homeTitle!, description: s.description!, path: '', body, ownSearch: true });
+  // The site's name, for the line a search engine shows above a result. Google reads it from the home page of
+  // the hostname only, which is this page: / is sent here. "url" is that top address, as Google asks, and the
+  // hostname is offered as a second name. A translation's home page has no block, so the site has one name.
+  const address = new URL(content.site.url);
+  const website =
+    content.lang.code === BASE_LANGUAGE
+      ? pageData({
+          '@type': 'WebSite',
+          name: content.site.name,
+          alternateName: address.hostname,
+          url: `${address.origin}/`,
+          inLanguage: site.languages?.map(other => other.code) ?? content.lang.code,
+          publisher: publisherData(content.site),
+        })
+      : undefined;
+  return page(site, { title: s.homeTitle!, description: s.description!, path: '', body, ownSearch: true, head: website });
 }
 
 /** Shown for an address that has no page. It offers search, the list of topics and the most asked topics. */

@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Bir sonuç bulunamadı \"%@\"";
 "setting.write_review" = "Uygulamamızı AppStore'de değerlendirin...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Yardım";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Geri";
 "setting.contact_us" = "Bizimle iletişime geçin!";
 "setting.donate" = "Bağış Yap";
 "setting.share_app" = "Uygulamayı paylaşın...";

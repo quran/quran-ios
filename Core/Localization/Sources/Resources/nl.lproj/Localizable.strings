@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Geen resultaten gevonden voor \"%@\"";
 "setting.write_review" = "Schrijf een app store-recensie...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Help";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Terug";
 "setting.contact_us" = "Contacteer ons";
 "setting.donate" = "Doneren";
 "setting.share_app" = "Deel de app...";

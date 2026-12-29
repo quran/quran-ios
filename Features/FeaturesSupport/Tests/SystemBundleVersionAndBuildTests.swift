@@ -7,7 +7,7 @@
 
 import SystemDependenciesFake
 import XCTest
-@testable import SettingsFeature
+@testable import FeaturesSupport
 
 final class SystemBundleVersionAndBuildTests: XCTestCase {
     // MARK: Internal

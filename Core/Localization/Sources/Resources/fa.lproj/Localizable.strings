@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "جستجوی «%@» هیچ نتیجه‌ای دربرنداشت.";
 "setting.write_review" = "نوشتن نظر در فروشگاه برنامه...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "راهنما";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "بازگشت";
 "setting.contact_us" = "تماس با ما";
 "setting.donate" = "کمک مالی";
 "setting.share_app" = "اشتراک‌گذاری برنامه...";

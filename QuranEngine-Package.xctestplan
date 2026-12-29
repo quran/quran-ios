@@ -374,6 +374,13 @@
     {
       "target" : {
         "containerPath" : "container:",
+        "identifier" : "HelpFeatureTests",
+        "name" : "HelpFeatureTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
         "identifier" : "SettingsFeatureTests",
         "name" : "SettingsFeatureTests"
       }

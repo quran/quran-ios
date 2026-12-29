@@ -6,6 +6,7 @@
 //
 
 import Combine
+import FeaturesSupport
 import Localization
 import SystemDependencies
 import UIKit

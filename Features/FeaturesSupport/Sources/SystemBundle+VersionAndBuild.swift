@@ -7,7 +7,7 @@
 
 import SystemDependencies
 
-extension SystemBundle {
+public extension SystemBundle {
     /// The version and build, such as `2.4.0 (310)`, so a bug report can name the exact build.
     /// `nil` when the bundle has no version.
     var versionAndBuild: String? {

@@ -93,6 +93,7 @@ final class ThemedColorInvertTests: XCTestCase {
 
     // MARK: Private
 
+    @available(iOS 16.4, *)
     private func drawnWithoutGPU(_ image: QuranThemedImage) throws -> [Int] {
         let view = image
             .frame(width: 40, height: 40)
@@ -100,7 +101,10 @@ final class ThemedColorInvertTests: XCTestCase {
             .environment(\.colorScheme, .light)
             .environment(\.themeColorSchemeOverride, .light)
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 40, height: 40))
-        window.rootViewController = UIHostingController(rootView: view.ignoresSafeArea())
+        let viewController = UIHostingController(rootView: view)
+        // A tall top safe area would push the page out of this small window.
+        viewController.safeAreaRegions = []
+        window.rootViewController = viewController
         window.makeKeyAndVisible()
         defer { window.isHidden = true }
 

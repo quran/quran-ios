@@ -35,6 +35,38 @@ final class EditControllerTests: XCTestCase {
         withExtendedLifetime(controller) {}
     }
 
+    func test_idleItems_showUntilEditingStarts() async {
+        let navigationItem = UINavigationItem()
+        let reload = PassthroughSubject<Void, Never>()
+        let state = EditModeState()
+        let help = UIBarButtonItem(systemItem: .bookmarks)
+        let search = UIBarButtonItem(systemItem: .search)
+        let controller = EditController(
+            navigationItem: navigationItem,
+            reload: reload.eraseToAnyPublisher(),
+            editMode: Binding(get: { state.editMode }, set: { state.editMode = $0 }),
+            idleItems: [help],
+            customItems: [search]
+        )
+        XCTAssertEqual(navigationItem.rightBarButtonItems, [help, search], "With nothing to edit")
+
+        state.editMode = .inactive
+        reload.send()
+        await drainMainQueue()
+        XCTAssertEqual(navigationItem.rightBarButtonItems?.dropFirst(), [help, search], "Beside Edit")
+
+        state.editMode = .active
+        reload.send()
+        await drainMainQueue()
+        XCTAssertEqual(navigationItem.rightBarButtonItems?.dropFirst(), [search], "Done has the bar without Help")
+
+        state.editMode = .inactive
+        reload.send()
+        await drainMainQueue()
+        XCTAssertEqual(navigationItem.rightBarButtonItems?.dropFirst(), [help, search])
+        withExtendedLifetime(controller) {}
+    }
+
     func test_editing_letsTheVerticalBarCompressTheTabBarFirst() async throws {
         guard #available(iOS 27.1, *) else {
             throw XCTSkip("The vertical bar compression behavior needs iOS 27.1.")

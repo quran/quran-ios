@@ -12,13 +12,10 @@ import UIx
 public struct NoorBasicSection<Content: View>: View {
     // MARK: Lifecycle
 
-    /// - Parameters:
-    ///   - descriptionLink: Ends the description with a link, such as "Learn more".
-    ///   - footerLink: Ends the footer with a link.
+    /// - Parameter footerLink: Ends the footer with a link, such as "Learn more".
     public init(
         title: String? = nil,
         description: String? = nil,
-        descriptionLink: NoorTextLink? = nil,
         footer: String? = nil,
         footerLink: NoorTextLink? = nil,
         isExpanded: Binding<Bool>? = nil,
@@ -26,7 +23,6 @@ public struct NoorBasicSection<Content: View>: View {
     ) {
         self.title = title
         self.description = description
-        self.descriptionLink = descriptionLink
         self.footer = footer
         self.footerLink = footerLink
         self.isExpanded = isExpanded
@@ -89,7 +85,6 @@ public struct NoorBasicSection<Content: View>: View {
     let title: String?
     /// A line under the title that says what the section is for.
     let description: String?
-    let descriptionLink: NoorTextLink?
     let footer: String?
     let footerLink: NoorTextLink?
     let isExpanded: Binding<Bool>?
@@ -115,8 +110,9 @@ public struct NoorBasicSection<Content: View>: View {
         if let description {
             VStack(alignment: .leading) {
                 Text(title)
-                descriptionLine(description)
-                    .font(.footnote.weight(.regular))
+                Text(description)
+                    .font(.footnote)
+                    .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryLabel)
                     .textCase(nil)
                     // Only the title is a heading.
@@ -124,16 +120,6 @@ public struct NoorBasicSection<Content: View>: View {
             }
         } else {
             Text(title)
-        }
-    }
-
-    /// A collapsible header is one button already, so there the description shows without its link.
-    @ViewBuilder
-    private func descriptionLine(_ description: String) -> some View {
-        if let descriptionLink, isExpanded == nil {
-            NoorLinkedText(description, link: descriptionLink)
-        } else {
-            Text(description)
         }
     }
 

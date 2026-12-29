@@ -9,6 +9,9 @@ import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage } from
 import { formatTopic } from '../src/topic.ts';
 import type { Topic } from '../src/types.ts';
 
+// The tests describe the site at its own address, whatever address this machine or CI builds it for.
+delete process.env.HELP_URL;
+
 const content = loadContent();
 const site = { content, base: '/help/' };
 const draw = { base: '/help/', buttons: { ribbon: 'btn-ribbon.png' } };

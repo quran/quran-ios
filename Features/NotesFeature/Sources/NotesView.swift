@@ -28,13 +28,15 @@ struct NotesView: View {
             searchTerm: viewModel.searchTerm,
             quranFont: viewModel.reading.quranFont,
             showsHighlightsTip: viewModel.showsHighlightsTip,
+            showsHighlightsMovedLine: viewModel.showsHighlightsMovedLine,
             highlightsSummary: viewModel.highlightsSummary,
             start: { await viewModel.start() },
             selectAction: { viewModel.navigateTo($0) },
             editAction: { viewModel.editNote($0) },
             deleteAction: { viewModel.deleteItem($0) },
             showHighlights: { viewModel.showHighlights() },
-            dismissHighlightsTip: { viewModel.dismissHighlightsTip() }
+            dismissHighlightsTip: { viewModel.dismissHighlightsTip() },
+            openWhatChanged: { viewModel.openWhatChanged() }
         )
         .noteDeleteConfirmation(note: $viewModel.notePendingDeletion) { await viewModel.deleteConfirmedNote($0) }
         .enableToastPresenter()
@@ -54,6 +56,7 @@ private struct NotesViewUI: View {
     let searchTerm: String
     let quranFont: QuranFont
     let showsHighlightsTip: Bool
+    let showsHighlightsMovedLine: Bool
     let highlightsSummary: NotesHighlightsSummary?
 
     let start: AsyncAction
@@ -62,6 +65,7 @@ private struct NotesViewUI: View {
     let deleteAction: @MainActor @Sendable (NoteItem) -> NoteDeletion?
     let showHighlights: () -> Void
     let dismissHighlightsTip: () -> Void
+    let openWhatChanged: () -> Void
 
     var body: some View {
         content
@@ -84,7 +88,12 @@ private struct NotesViewUI: View {
                                 .tipCardListRow()
                         }
                     }
-                    NoorSection(notes, onDelete: { delete($0) }) { note in
+                    NoorSection(
+                        footer: showsHighlightsMovedLine ? l("notes.no-data.highlights.text") : nil,
+                        footerLink: NoorTextLink(l("bookmarks.what-changed"), action: openWhatChanged),
+                        notes,
+                        onDelete: { delete($0) }
+                    ) { note in
                         listItem(note)
                             .listRowInsets(.init(top: 6, leading: 0, bottom: 6, trailing: 0))
                             .listRowBackground(Color.clear)
@@ -141,6 +150,7 @@ private struct NotesViewUI: View {
             title: l("notes.highlights-tip.title"),
             text: l("notes.highlights-tip.text"),
             action: TipCard.Action(l("notes.highlights.show"), perform: showHighlights),
+            link: TipCard.Action(l("bookmarks.what-changed"), perform: openWhatChanged),
             dismiss: dismissHighlightsTip
         ) {
             // The palette upgraders remember from the 3.0 ayah menu, not their own colors.
@@ -159,6 +169,10 @@ private struct NotesViewUI: View {
                 .multilineTextAlignment(.center)
 
             AccentCapsuleButton(l("notes.highlights.show"), action: showHighlights)
+
+            if summary.wereListedInNotes {
+                QuietLinkButton(l("bookmarks.what-changed"), action: openWhatChanged)
+            }
         }
         .padding()
         .frame(maxWidth: highlightsMaxWidth)
@@ -280,13 +294,15 @@ private struct NotesEmptyPreview: View {
                 searchTerm: "",
                 quranFont: .uthmanicHafs,
                 showsHighlightsTip: false,
+                showsHighlightsMovedLine: false,
                 highlightsSummary: highlightsSummary,
                 start: {},
                 selectAction: { _ in },
                 editAction: { _ in },
                 deleteAction: { _ in nil },
                 showHighlights: {},
-                dismissHighlightsTip: {}
+                dismissHighlightsTip: {},
+                openWhatChanged: {}
             )
             .navigationTitle(l("tab.notes"))
         }
@@ -298,5 +314,7 @@ private struct NotesEmptyPreview: View {
 }
 
 #Preview("Empty with highlights") {
-    NotesEmptyPreview(highlightsSummary: NotesHighlightsSummary(colors: [.yellow, .green, .blue]))
+    NotesEmptyPreview(
+        highlightsSummary: NotesHighlightsSummary(colors: [.yellow, .green, .blue], wereListedInNotes: true)
+    )
 }

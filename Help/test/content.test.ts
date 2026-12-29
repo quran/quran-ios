@@ -1,0 +1,381 @@
+import { describe, expect, test } from 'bun:test';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { build } from '../src/build.ts';
+import { HELP_DIR, checkContent, loadContent, topicMedia, topicText } from '../src/content.ts';
+import { inline, plain } from '../src/inline.ts';
+import { homePage, notFoundPage, searchData, siteMap, themeCss, topicPage } from '../src/render.ts';
+import { formatTopic } from '../src/topic.ts';
+import type { Topic } from '../src/types.ts';
+
+const content = loadContent();
+const site = { content, base: '/help/' };
+const draw = { base: '/help/', buttons: { ribbon: 'btn-ribbon.png' } };
+
+describe('the help content', () => {
+  test('has nothing wrong with it', () => {
+    expect(checkContent(content)).toEqual([]);
+  });
+
+  test('is written in the one form the tools write', () => {
+    for (const topic of content.topics) expect(formatTopic(topic)).toBe(readFileSync(join(HELP_DIR, 'content/topics', `${topic.id}.md`), 'utf8'));
+  });
+
+  test('reports a topic that names a missing topic, tag or picture', () => {
+    const broken = structuredClone(content.topics[0]!);
+    broken.related = ['no-such-topic'];
+    broken.tags = ['no-such-tag'];
+    broken.blocks.push({ kind: 'media', items: [{ file: 'no-such.jpg', alt: '' }] });
+    const byId = new Map(content.byId).set(broken.id, broken);
+    const problems = checkContent({ ...content, byId }).join('\n');
+    expect(problems).toContain('there is no topic "no-such-topic"');
+    expect(problems).toContain('there is no tag "no-such-tag"');
+    expect(problems).toContain('"no-such.jpg" is not in media.json');
+    expect(problems).toContain('"no-such.jpg" has no description');
+  });
+
+  test('reports a link that goes nowhere', () => {
+    const broken = structuredClone(content.topics[0]!);
+    broken.know.push({ text: `See [a topic](no-such-topic.md), [this page](${broken.id}.md), [a site](http://example.com) and [a file](notes.txt).`, media: [] });
+    const problems = checkContent({ ...content, byId: new Map(content.byId).set(broken.id, broken) }).join('\n');
+    expect(problems).toContain('link: there is no topic "no-such-topic"');
+    expect(problems).toContain('a topic cannot link to itself');
+    expect(problems).toContain('This one does not: "http://example.com"');
+    expect(problems).toContain('This one does not: "notes.txt"');
+  });
+
+  test('reports a need, a map, a button picture or a picture focus that cannot be drawn', () => {
+    const broken = structuredClone(content.topics[0]!);
+    const clip = Object.keys(content.media.files).find(name => name.endsWith('.mp4'))!;
+    broken.needs = ['a-fast-phone'];
+    broken.map = 'no-such-map';
+    broken.know.push({ text: 'Tap the gear button {gear}.', media: [{ file: clip, alt: 'A clip.', focus: 'top' }] });
+    const problems = checkContent({ ...content, byId: new Map(content.byId).set(broken.id, broken) }).join('\n');
+    expect(problems).toContain('there is no "a-fast-phone" under "needs" in site.json');
+    expect(problems).toContain('there is no map "no-such-map" in site.json');
+    expect(problems).toContain('there is no button picture "{gear}" in site.json');
+    expect(problems).toContain(`"${clip}#top" shows one end of a tall screenshot`);
+  });
+
+  describe('pictures side by side', () => {
+    const [file] = Object.keys(content.media.files);
+    const captioned = { file: file!, alt: 'One.', caption: 'Before.' };
+    const bare = { file: file!, alt: 'Two.' };
+    const problemsWith = (change: (topic: Topic) => void) => {
+      const changed = structuredClone(content.topics[0]!);
+      change(changed);
+      return checkContent({ ...content, byId: new Map(content.byId).set(changed.id, changed) }).join('\n');
+    };
+    const missing = `pictures side by side each need a caption that says which picture is which, such as ![what it shows](file.jpg "Caption."). No caption: ${file}.`;
+
+    test('each need a caption in a row of their own', () => {
+      expect(problemsWith(topic => topic.blocks.push({ kind: 'media', items: [captioned, bare] }))).toContain(missing);
+    });
+
+    test('each need a caption under 1 step', () => {
+      expect(problemsWith(topic => topic.blocks.push({ kind: 'steps', numbered: true, items: [{ text: 'Step.', media: [bare, captioned] }] }))).toContain(missing);
+    });
+
+    test('each need a caption under 1 note', () => {
+      expect(problemsWith(topic => topic.know.push({ text: 'Note.', media: [captioned, bare] }))).toContain(missing);
+    });
+
+    test('a picture alone needs none, in a row, under a step or under a note', () => {
+      const alone = problemsWith(topic => {
+        topic.blocks.push({ kind: 'media', items: [bare] }, { kind: 'media', items: [bare] });
+        topic.blocks.push({ kind: 'steps', numbered: true, items: [{ text: 'One.', media: [bare] }, { text: 'Two.', media: [bare] }] });
+        topic.know.push({ text: 'Note.', media: [bare] }, { text: 'Another note.', media: [bare] });
+      });
+      expect(alone).not.toContain('side by side');
+    });
+  });
+});
+
+describe('the pages', () => {
+  test('a topic page carries its own title, description and link', () => {
+    const topic = content.byId.get('sign-in')!;
+    const html = topicPage(site, topic);
+    expect(html).toContain(`<title>${topic.title} · ${content.site.name}</title>`);
+    expect(html).toContain(`<link rel="canonical" href="${content.site.url}sign-in">`);
+    expect(html).toContain('<meta property="og:image" content="https://ios.quran.app/help/assets/card.jpg">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html.match(/<li class="step">/g)?.length).toBe(topic.blocks.flatMap(block => (block.kind === 'steps' ? block.items : [])).length);
+  });
+
+  describe('for search engines and browsers', () => {
+    const html = topicPage(site, content.byId.get('sign-in')!);
+
+    test('a topic says where it sits in the site', () => {
+      const data = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)![1]!) as { itemListElement: { name: string; item?: string }[] };
+      expect(data.itemListElement.map(entry => entry.name)).toEqual([content.site.name, 'Account and sync', content.byId.get('sign-in')!.title]);
+      expect(data.itemListElement[0]!.item).toBe(content.site.url);
+    });
+
+    test('every page names its icons, the app, and loads its font from the site itself', () => {
+      for (const page of [html, homePage(site), notFoundPage(site)]) {
+        expect(page).toContain('<link rel="icon" href="/favicon.ico" sizes="32x32">');
+        expect(page).toContain('<link rel="apple-touch-icon" href="/help/assets/apple-touch-icon.png">');
+        expect(page).toContain(`<meta name="apple-itunes-app" content="app-id=${content.site.appStoreId}">`);
+        expect(page).toContain('href="/help/assets/fonts/readex-pro-latin.woff2"');
+        expect(page).not.toContain('fonts.googleapis.com');
+      }
+    });
+
+    test('a draft and the page for a missing address are kept out of search engines, and other pages are not', () => {
+      const draft = { ...content.byId.get('sign-in')!, draft: true };
+      const hidden = '<meta name="robots" content="noindex">';
+      expect(topicPage(site, draft)).toContain(hidden);
+      expect(notFoundPage(site)).toContain(hidden);
+      expect(html).not.toContain(hidden);
+      expect(homePage(site)).not.toContain(hidden);
+      const map = siteMap({ content: { ...content, topics: [draft, content.byId.get('sign-out')!] }, base: '/help/' });
+      expect(map).toContain(`<loc>${content.site.url}</loc>`);
+      expect(map).toContain(`<loc>${content.site.url}sign-out</loc>`);
+      expect(map).not.toContain('sign-in');
+    });
+
+    test('at a temporary address every page is kept out of search engines', () => {
+      const moved = { content: { ...content, site: { ...content.site, url: 'https://quran-ios-help.example.workers.dev/help/', temporary: true } }, base: '/help/' };
+      const page = topicPage(moved, content.byId.get('sign-in')!);
+      expect(page).toContain('<meta name="robots" content="noindex">');
+      expect(page).toContain('<link rel="canonical" href="https://quran-ios-help.example.workers.dev/help/sign-in">');
+      expect(homePage(moved)).toContain('<meta name="robots" content="noindex">');
+    });
+
+    test('the home page has a title that says what the site is', () => {
+      expect(homePage(site)).toContain(`<title>${content.site.strings.homeTitle}</title>`);
+    });
+  });
+
+  test('the built folder mirrors the addresses the host serves', async () => {
+    const out = mkdtempSync(join(tmpdir(), 'help-build-'));
+    const log = console.log;
+    console.log = () => {};
+    try {
+      await build(out, undefined, true);
+      // /help/ is a folder's page, and a topic is a page with no slash at the end.
+      for (const file of ['help/index.html', 'help/sign-in.html', 'help/404.html', 'help/sitemap.xml', 'help/assets/styles.css', 'help/assets/app.js', 'help/assets/card.jpg', 'help/assets/fonts/readex-pro-latin.woff2']) {
+        expect(`${file}: ${existsSync(join(out, file))}`).toBe(`${file}: true`);
+      }
+      // What belongs to the whole hostname sits beside the help folder.
+      expect(readFileSync(join(out, 'robots.txt'), 'utf8')).toContain(`Sitemap: ${content.site.url}sitemap.xml`);
+      expect(readFileSync(join(out, '_redirects'), 'utf8')).toBe('/ /help/ 302\n');
+      expect(existsSync(join(out, 'favicon.ico'))).toBe(true);
+      expect(existsSync(join(out, '404.html'))).toBe(true);
+    } finally {
+      console.log = log;
+      rmSync(out, { recursive: true, force: true });
+    }
+  });
+
+  describe('a warning', () => {
+    const topic = structuredClone(content.byId.get('sign-in')!);
+    topic.blocks = [{ kind: 'warning', text: 'Tapping **Zzyzx** cannot be undone.' }];
+    topic.know = [
+      { text: 'A note.', media: [] },
+      { text: 'The qwfp list is deleted at once.', media: [], warning: true },
+    ];
+    const head = `<p class="warnhead"><svg[^>]* aria-hidden="true">.*?</svg>${content.site.strings.warning}</p>`;
+
+    test('before Good to know is a box that starts with the word Warning', () => {
+      expect(topicPage(site, topic)).toMatch(new RegExp(`<aside class="warn" role="note">${head}<p>Tapping <b>Zzyzx</b> cannot be undone\\.</p></aside>`));
+    });
+
+    test('under Good to know is a box in the list, in its place among the notes', () => {
+      expect(topicPage(site, topic)).toMatch(new RegExp(`<ul role="list"><li>A note\\.</li><li class="warn">${head}<p>The qwfp list is deleted at once\\.</p></li></ul>`));
+    });
+
+    test('is part of the text that search and the label check read', () => {
+      const text = topicText(topic);
+      expect(text).toContain('Tapping **Zzyzx** cannot be undone.');
+      expect(text).toContain('The qwfp list is deleted at once.');
+      const withWarning = { ...content, topics: [topic] };
+      expect(searchData({ content: withWarning, base: '/help/' }).docs[0]!.body).toContain('Tapping Zzyzx cannot be undone. A note. The qwfp list is deleted at once.');
+    });
+  });
+
+  describe('a link in a sentence', () => {
+    const text = 'If the card says something else, see [Something is **not** syncing](not-syncing.md) or [Quran.com](https://quran.com/?a=1&b=2).';
+
+    test('goes to the topic or to the web page', () => {
+      expect(inline(text, draw)).toBe(
+        'If the card says something else, see <a class="ln" href="/help/not-syncing">Something is <b>not</b> syncing</a> or <a class="ln" href="https://quran.com/?a=1&amp;b=2" rel="noopener">Quran.com</a>.',
+      );
+    });
+
+    test('is plain words in search, and in a row that is itself a link', () => {
+      expect(plain(text)).toBe('If the card says something else, see Something is not syncing or Quran.com.');
+      expect(inline(text, draw, false)).toBe('If the card says something else, see Something is <b>not</b> syncing or Quran.com.');
+      const topic = structuredClone(content.byId.get('sign-in')!);
+      topic.answer = text;
+      const home = homePage({ content: { ...content, topics: [topic] }, base: '/help/' });
+      expect(home).not.toContain('class="ln"');
+    });
+
+    test('that is not a topic file or an https address stays as written', () => {
+      expect(inline('[x](javascript:alert(1))', draw)).not.toContain('<a');
+      expect(inline('[x](http://example.com)', draw)).not.toContain('<a');
+    });
+  });
+
+  describe('a button picture in a sentence', () => {
+    const text = 'Tap the ribbon button {ribbon} at the top, then the gear {gear}.';
+
+    test('follows the words that name the button, and stays on their line', () => {
+      expect(inline(text, draw)).toBe('Tap the ribbon <span class="nb">button&nbsp;<img class="bp" src="/help/img/btn-ribbon.png" width="26" height="26" alt=""></span> at the top, then the gear {gear}.');
+      // Punctuation right after the picture stays with it, and a bold word before it is left whole.
+      expect(inline('Tap (three sliders) {ribbon}.', draw)).toBe('Tap (three <span class="nb">sliders)&nbsp;<img class="bp" src="/help/img/btn-ribbon.png" width="26" height="26" alt="">.</span>');
+      expect(inline('Tap **Edit** {ribbon} now.', draw)).toBe('Tap <b>Edit</b> <img class="bp" src="/help/img/btn-ribbon.png" width="26" height="26" alt=""> now.');
+    });
+
+    test('is left out of search and of the page description', () => {
+      expect(plain(text)).toBe('Tap the ribbon button at the top, then the gear.');
+    });
+  });
+
+  describe('what a topic needs', () => {
+    const topic = structuredClone(content.byId.get('reading-bookmark')!);
+    topic.needs = ['internet', 'account'];
+    const html = topicPage(site, topic);
+
+    test('is a line for each need, between the answer and the first step', () => {
+      const line = html.indexOf('<ul class="needs" role="list">');
+      expect(line).toBeGreaterThan(html.indexOf('class="lead"'));
+      expect(line).toBeLessThan(html.indexOf('class="steps"'));
+      for (const id of topic.needs) expect(html).toContain(`</svg>${content.site.needs[id]}</li>`);
+      expect(topicPage(site, content.byId.get('reading-bookmark')!)).not.toContain('class="needs"');
+    });
+
+    test('is found by search', () => {
+      expect(searchData({ content: { ...content, topics: [topic] }, base: '/help/' }).docs[0]!.body).toContain(content.site.needs.account!);
+    });
+  });
+
+  describe('a screen map in a topic', () => {
+    const map = content.site.maps[0]!;
+    const topic = structuredClone(content.byId.get('sign-in')!);
+    topic.map = map.id;
+    const html = topicPage(site, topic);
+
+    test('is drawn under the answer, and each number goes to its line in the list', () => {
+      expect(html.indexOf('class="map inmap"')).toBeGreaterThan(html.indexOf('class="lead"'));
+      map.spots.forEach((spot, n) => {
+        expect(html).toContain(`<a class="spot" href="#map-${map.id}-${n + 1}"`);
+        expect(html).toContain(`<li id="map-${map.id}-${n + 1}">`);
+        if (spot.does) expect(html).toContain(`<p>${inline(spot.does, draw)}</p>`);
+      });
+    });
+
+    test('does not link a spot back to the topic it is drawn in', () => {
+      const own = structuredClone(content.byId.get(map.spots[0]!.topics[0]!)!);
+      own.map = map.id;
+      const list = topicPage(site, own).split('class="maplist"')[1]!.split('</ol>')[0]!;
+      expect(list).not.toContain(`href="/help/${own.id}"`);
+    });
+
+    test('lends its words to search', () => {
+      const body = searchData({ content: { ...content, topics: [topic] }, base: '/help/' }).docs[0]!.body;
+      for (const spot of map.spots) expect(body).toContain(plain(spot.does ?? spot.label));
+    });
+
+    test('on the home page still opens each spot’s first topic', () => {
+      expect(homePage(site)).toContain(`<a class="spot" href="/help/${map.spots[0]!.topics[0]}"`);
+    });
+  });
+
+  describe('pictures', () => {
+    const [file] = Object.keys(content.media.files).filter(name => name.endsWith('.jpg'));
+    const shot = (caption: string) => ({ file: file!, alt: 'A screen.', caption });
+    const topic = structuredClone(content.byId.get('sign-in')!);
+    topic.know = [];
+    topic.blocks = [
+      { kind: 'media', items: [shot('One.')] },
+      { kind: 'media', items: [shot('Before.'), shot('After.')] },
+      { kind: 'media', items: [shot('One.'), shot('Two.'), shot('Three.')] },
+      { kind: 'steps', numbered: true, items: [{ text: 'A step.', media: [shot('Before.'), shot('After.')] }] },
+    ];
+    const html = topicPage(site, topic);
+
+    test('are a row to swipe on a phone, except 2 on lines of their own', () => {
+      expect(html.match(/<div class="shots[^"]*">/g)).toEqual(['<div class="shots">', '<div class="shots pair">', '<div class="shots swipe">', '<div class="shots swipe">']);
+    });
+
+    test('with a focus show only the top or the bottom of the screenshot', () => {
+      const focused = structuredClone(topic);
+      focused.blocks = [{ kind: 'media', items: [{ ...shot('Top.'), focus: 'top' }, { ...shot('Bottom.'), focus: 'bottom' }] }];
+      const page = topicPage(site, focused);
+      expect(page).toContain('<img class="phone top"');
+      expect(page).toContain('<img class="phone bottom"');
+    });
+
+    test('each open full size with a tap', () => {
+      expect(html.match(new RegExp(`<a class="zoom" href="/help/img/${file}"><img class="phone`, 'g'))?.length).toBe(8);
+    });
+
+    test('a clip can be played and paused without the script', () => {
+      const clips = content.topics.map(item => topicPage(site, item)).join('').match(/<video[^>]*>/g) ?? [];
+      expect(clips.length).toBeGreaterThan(0);
+      for (const clip of clips) expect(clip).toContain(' controls ');
+    });
+  });
+
+  test('a table names each cell’s column, for the cards a phone draws', () => {
+    const topic = structuredClone(content.byId.get('sign-in')!);
+    topic.blocks = [
+      { kind: 'table', head: ['Kind', '**How** many', 'Where'], rows: [['Highlight', 'No limit', 'The **Bookmarks** tab']] },
+      { kind: 'table', head: ['In 3.0', 'In 3.1'], rows: [['A', 'B']] },
+    ];
+    const html = topicPage(site, topic);
+    expect(html).toContain('<div class="table cards">');
+    expect(html).toContain('<tr><th scope="row">Highlight</th><td data-label="How many">No limit</td><td data-label="Where">The <b>Bookmarks</b> tab</td></tr>');
+    expect(html).toContain('<div class="table"><table>');
+  });
+
+  test('steps and notes are read out as lists', () => {
+    const html = topicPage(site, content.byId.get('reading-bookmark')!);
+    expect(html).toContain('<ol class="steps" role="list">');
+    expect(html).toContain('<ul role="list">');
+  });
+
+  test('the end of a topic links to the Contact Us form, and Related is short rows', () => {
+    const html = topicPage(site, content.byId.get('sign-in')!);
+    expect(html).toContain(`<a class="ln" href="${content.site.contact.form}" rel="noopener">`);
+    expect(html).toContain('<a class="row slim" href="/help/new-phone">');
+    expect(html.indexOf('class="rel"')).toBeLessThan(html.indexOf('class="tags"'));
+  });
+
+  test('the page for an address that does not exist offers search, all topics and the most asked topics', () => {
+    const html = notFoundPage(site);
+    expect(html).toContain('href="/help/?find=1" data-find');
+    expect(html).toContain('<a class="btn ghost" href="/help/">');
+    for (const id of content.site.popular) expect(html).toContain(`<a class="row slim" href="/help/${id}">`);
+  });
+
+  test('every picture is sized, so the page does not jump while it loads', () => {
+    for (const topic of content.topics) {
+      const html = topicPage(site, topic);
+      const pictures = html.match(/<(img class="phone|video)[^>]*>/g) ?? [];
+      // A topic that draws a screen map has that map's picture too.
+      expect(pictures.length).toBe(topicMedia(topic).length + (topic.map ? 1 : 0));
+      for (const picture of pictures) expect(picture).toMatch(/ width="\d+" height="\d+"/);
+    }
+  });
+
+  test('the home page links every topic', () => {
+    const html = homePage(site);
+    for (const topic of content.topics) expect(html).toContain(`href="/help/${topic.id}"`);
+  });
+
+  test('the search data has every topic, and the most asked ones for a search that finds nothing', () => {
+    const data = searchData(site);
+    expect(data.docs.map(doc => doc.id)).toEqual(content.topics.map(topic => topic.id));
+    expect(data.popular).toEqual(content.site.popular);
+    expect(data.strings.write).toBeTruthy();
+  });
+
+  test('each app icon but the default one gets its colors', () => {
+    const css = themeCss(content.themes);
+    for (const theme of content.themes) expect(css.includes(`[data-icon="${theme.id}"]`)).toBe(!theme.default);
+  });
+});

@@ -1,0 +1,35 @@
+# Bold labels in help topics that are not in the app's English strings, one per line.
+# `bun run labels` skips them. Add a label here only when it is really on a screen somewhere.
+
+# Buttons that are a symbol, and values the app builds from parts
+•••
+1×
+Surahs / Juz’
+Not syncing
+Recent pages
+1 more bookmark
+2 more bookmarks
+3 verses are waiting on it
+Select
+
+# Examples of what a screen shows
+2:255
+112:2
+
+# iPhone and iPad labels, which Apple writes and translates
+Update
+Done
+Apps
+General
+Language
+Language & Region
+
+# The Contact Us form, a Google Form
+Next
+Back
+Submit
+Please write your detailed feedback
+Issue: Mistake in text
+New feature request: New mushaf
+New feature request: New reciter
+New feature request: New translation/tafseer

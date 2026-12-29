@@ -1,0 +1,170 @@
+# Help center
+
+Short help topics for the Quran app on iPhone and iPad. Each topic answers one thing a person is trying to do, and has a link the team can paste into a reply: `https://ios.quran.app/help/<topic>`.
+
+Topics are Markdown files. A build turns them into plain web pages: one page per topic, a home page with search, and nothing that needs a server.
+
+```sh
+cd Help
+bun install
+bun run media pull     # download the pictures (once, and after media.json changes)
+bun run build          # writes Help/dist
+bun run preview        # http://localhost:4173/help/
+bun run check          # types, tests, labels, and a build without pictures (into .check, not dist)
+```
+
+## What is where
+
+| Path | What it holds |
+| --- | --- |
+| `content/topics/<id>.md` | One topic. The file name is the end of its link. |
+| `content/site.json` | Sections and the order of their topics, tags, the "Most asked" list, the screen maps, and every sentence the pages themselves show. |
+| `content/themes.json` | The colors and the icon each app icon lends the pages. |
+| `content/labels-other.txt` | Bold labels that are not the app's own: iPhone's labels, the Contact Us form. |
+| `cloudflare.config.ts` | How the site is hosted. See Hosting below. |
+| `static/` | Small files that live in git and are served under `assets/`: the favicons, the picture a shared link shows (`card.jpg`, drawn from `src/card.html`), and the font with its license. |
+| `media.json` | The pictures and clips: which GitHub Release holds them, and each file's size and checksum. |
+| `src/` | The build, in TypeScript. `src/client/` is the one script a reader's browser runs: search, the full-size view of a picture, the clips' play button and the share button. |
+| `test/` | Tests, and `questions.json`: real questions from Contact Us with the topic each should find. |
+
+## Writing a topic
+
+```markdown
+---
+title: Repeat ayahs to memorize them
+type: how
+tags: audio, memorization
+keywords: hifz, loop, repeat verses
+related: audio-options, play-from-ayah
+---
+
+Tap and hold an ayah, then tap **Repeat** to play the ayah again and again.
+
+For a set number of repeats, follow these steps.
+
+1. Tap the audio options button (three sliders) at the end of the audio bar.
+   ![Page 604 with the audio bar showing a play button and the audio options button.](repeat-ayahs-2.jpg)
+2. Tap **From** and choose the surah and ayah where you start.
+
+## Good to know
+
+- The counts you set stay for the next time you play.
+```
+
+**The header** has `title`, `type` (`how`, `explain`, `fix` or `changed`) and `tags`. `keywords` are words people search for that the topic itself does not use. `related` lists other topics by file name. `needs` says what the reader must have before step 1: `internet`, `download` (a connection for a download) or `account` (a Quran ID), and the page shows a quiet line for each under the answer; the sentences are under `needs` in `content/site.json`. `map` names a screen map from `content/site.json`, such as `map: page`, and the page draws that numbered picture under the answer with a line for each number that says what the control does (the `does` text of each spot). `draft: true` shows a Draft line until someone has followed the steps on a running app.
+
+**The first paragraph is the answer.** It should work alone: a person who reads nothing else can still do the thing.
+
+**After that, the page shows blocks in the order you write them:**
+
+- A paragraph.
+- Pictures. Lines that follow each other sit side by side on a wide screen. On a phone they are one row that the reader swipes, and 2 pictures on lines of their own stay side by side. A tap on a picture shows it full size.
+- A table. On a phone, a table of 3 columns or more is drawn as 1 card per row: the first cell is the card's title, and each other cell shows its column heading as a small label. So the first column names the thing, and every heading is short.
+- A numbered list for steps. A picture indented under a step belongs to that step and lines up with its text.
+- A bulleted list for alternatives: ways to do something, where the order does not matter.
+- A warning: a line `> [!WARNING]`, then the warning on the next line after `> `. The page draws a box, and so does GitHub's preview. Use it only where the reader can lose something for good: writing that has not synced, or a collection and its list. Something the reader can do again with a tap, or download again, is a note under `## Good to know`, not a warning. Do not indent it under a step. Put it before or after the steps, because steps that follow a warning start again from 1.
+- `## Good to know`, last, with a bulleted list of notes. It is the only heading a topic can have. A picture that shows what a note says goes under that note, indented, the same way as under a step. A warning can sit between the notes, with an empty line before and after it.
+
+**Inside a sentence:**
+
+| You write | It means |
+| --- | --- |
+| `**Sync now**` | The exact words on a button or a screen. Nothing else is bold. |
+| `` `2:255` `` | Something the reader types, or a link. |
+| `_To download:_` | A lead-in, only at the start of a step or a line. |
+| `[Something is not syncing](not-syncing.md)` | A link to another topic, by its file name. The build fails when that topic does not exist. |
+| `[Quran.com](https://quran.com)` | A link to a web page. The address starts with `https://`. |
+| `the ribbon button {ribbon}` | A small picture of that button, after the words that name it. The names are under `buttons` in `content/site.json`. |
+
+Keep the words when you add a button picture: the picture helps a reader who cannot read the words well, and the words are what a screen reader and a translator get. Use it once in a step or an answer, where the sentence tells the reader to tap that button. Do not add one after **•••** or (▶), which already show the button.
+
+Write a link where a sentence sends the reader to another topic, in place of the topic's name in quotation marks. The first cell of a table row can be a link. A link in the answer shows as plain words in lists, because a whole row there is already a link.
+
+**A picture line** is `![what the picture shows](file.jpg)`, or `![what it shows](file.jpg "A caption under the picture.")`. A picture alone under a step or a note needs a caption only when the sentence above it does not already say what the picture shows. Pictures side by side each need a short caption that says which picture is which, and the build says so when one is missing. Put them in the order the sentence above names them. The description is for people who cannot see the picture, so write what is on the screen. **Picture focus.** Most pictures are a whole screen, and the part that matters is often one button at the top or one message at the bottom. Add `#top` or `#bottom` after the file name, as in `![what it shows](file.jpg#top "caption")`, and the page shows only that end of the screenshot in a short frame; a tap still shows the whole picture. Use it only when everything the sentence points at is inside that end. Pictures that sit side by side read best with the same focus.
+
+A clip is the same line with an `.mp4` file; it needs a still picture named `<clip>-still.jpg`. A clip plays while it is on screen and has a button to pause it, and a drag along the line under it moves through it. For a reader who asked their device for less motion, it waits for a tap and plays once.
+
+**Then list the topic** in a section in `content/site.json`. The build says so if you forget. Add the questions a person would type to `test/questions.json`, so search keeps finding the topic.
+
+**When a feature changes for people who already use it,** write a topic with `type: changed` that says where each old thing went, such as `bookmarks-in-3-1`.
+
+**To remove a topic,** delete its file and its entry in `content/site.json`, and remove the links and `related` lines in other topics that point to it. The build fails while one is left. Its address then shows the page for a missing address.
+
+### Wording
+
+The topics are read on a phone, often through machine translation, and will be translated.
+
+- Use the app's own label, in bold, and no other name for it. `bun run labels` fails when a bold label is not in the app's English strings.
+- Describe an icon in plain words and do not make it bold: "the ribbon button", "the play button (▶)", "the audio options button (three sliders)".
+- "Tap and hold", never "long-press". No "left" or "right": the layout flips in Arabic.
+- Digits for numbers. No contractions. "Such as", not "like". No comma before the last "and" in a list.
+- One name per thing: "reading bookmark", "Arabic view", "Translation view", "the audio bar", "the account card".
+- Follow the steps on a running app before you remove `draft: true`.
+
+## Pictures and clips
+
+Pictures are not in git: every re-record would add about 25 MB to the history, and Xcode downloads this whole repository as a package. They are files in a GitHub Release of this repository, and `media.json` lists each file with its size and checksum.
+
+```sh
+bun run media add <files or folders>   # copy new pictures into Help/.media and list them in media.json
+bun run media check                    # compare Help/.media with media.json, and list unused files
+bun run media push                     # say what the release lacks
+bun run media push --yes               # create the release if needed and upload
+bun run media pull                     # download what media.json lists
+```
+
+To add a picture: take it, run `media add`, name it in a topic, run `media push --yes`, and commit `media.json` with the topic. For a re-record of everything, change `release` in `media.json` to a new tag, such as `help-media-3.2.0`, so the old release keeps serving older builds.
+
+The build copies the pictures into `dist/img`, so readers load them from the help host, never from GitHub.
+
+All pictures come from one build of the app: one iPhone size, English, light appearance, with a red box on the control a step names. No picture shows a real account name or email.
+
+## Colors, app icons, light and dark
+
+The page, card and text colors are plain neutrals: an off-white page with white cards and hairlines, and in dark a black page with near-black cards. They are at the top of `src/styles.css`. The only color on a page is the app icon's accent, which is also the color of selected text. A warning box is the exception: it is amber under every icon.
+
+Each app icon lends one accent, used the way the app uses it: for step numbers, lead-ins, filled buttons and the focus ring. `content/themes.json` holds each icon's id, picture and three colors: `light` is the accent in light, `dark` the accent in dark, and `onDark` the color of text drawn on the dark accent. They mirror the app's icon catalog; when an icon is added there, add it here and add its picture with `media add`.
+
+A reader who opens help inside the app sees their own icon's accent. The app adds `?icon=<id>` to the address, such as `?icon=teal-white`; the page then uses that icon's colors and shows the icon in the top bar, and keeps doing so while the reader moves between pages. A link opened anywhere else uses the default, Navy & Gold. The copied link never carries the icon.
+
+The pages follow the device's light or dark setting. The switch in the footer overrides that and is remembered on the device. The app can also pass `?theme=light`, `?theme=dark` or `?theme=auto`, which lasts for the visit.
+
+## The end of a page, and writing to us
+
+Every topic ends with Related, its tags, and a line that links straight to the Contact Us form. The form's address is `contact.form` in `content/site.json`.
+
+The app fills one field of that form with its version, device and iOS version. A web page cannot know those. When the app opens a help page it can pass them as `?app=<the same text>`; the page keeps them for the visit and adds them to every link to the form. `contact.appField` names the form field.
+
+The button beside the breadcrumb copies the topic's link, at the host where the reader has the page open and without what the app added to the address. On a phone it opens the share sheet.
+
+## Search
+
+Search runs in the reader's browser over `assets/search.json`, which the build writes. Words in the title and the keywords count most. A misspelled word stands for the known word closest to it: 1 wrong letter, or 2 in a word of 8 letters or more. A search that finds nothing shows the most asked topics and a link to the Contact Us form. `test/questions.json` holds real questions with the topic each should find; when a title changes and a question stops finding its topic, add the missing word to that topic's `keywords`.
+
+## Search engines and shared links
+
+Every page has a title, a description (the topic's answer), its one address (`rel="canonical"`), and the tags a shared link's preview is built from. The preview picture is the same for every page: `static/card.jpg`. A topic also says where it sits in the site (Help, its section, the topic), which search engines show as a path. `sitemap.xml` lists the home page and every topic, and `robots.txt` at the top of the hostname points to it. A topic with `draft: true` and the page for a missing address ask search engines not to list them. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
+
+## Hosting
+
+The site is a Cloudflare Worker that serves the files in `dist/` and runs no code. `cloudflare.config.ts` holds its settings: the Worker's name and the hostname. The hostname and the path come from `"url"` in `content/site.json`, so the address is written in one place.
+
+`dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, and `_redirects`, which sends `/` to `/help/`. `bun run preview` follows the same rules.
+
+```sh
+bun run deploy:check   # checks the settings and the built files; uploads nothing, needs no account
+bun run deploy         # uploads dist/ and makes it live
+```
+
+To show the site at a temporary address, such as a Worker's own `workers.dev` address or a hostname in another account, set `HELP_URL` for the build and the deploy: `HELP_URL=https://<worker>.<subdomain>.workers.dev/help/ bun run build`, then the same for `bun run deploy`, with `CLOUDFLARE_ACCOUNT_ID` set to that account. The pages then use that address for links and previews, and ask search engines to stay out, because the address will go away. The first deploy to a new account prints the address; build and deploy again with it.
+
+Deploys happen in CI: a push to `main` that changes `Help/` runs the checks, downloads the pictures, builds, and deploys. That step reads two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the repository variable `HELP_URL` when the site is at a temporary address. The token needs to edit Workers and DNS records for the zone of the hostname, and nothing else.
+
+To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && bun run deploy`. The `cf` tool runs on Node.js, not Bun, so both have to be installed.
+
+## Not done yet
+
+- The site is live at a temporary address for review, not at the address in `content/site.json`. CI deploys only once the two secrets are set; until then the deploy step fails on `main`.
+- The host does not answer requests for part of a file. Clips still played and could be moved through in Safari on an iPhone simulator.
+- The app does not open `/help/` links yet, so nothing passes `?icon=`, `?theme=` or `?app=`.
+- English only.

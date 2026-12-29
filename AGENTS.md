@@ -62,6 +62,13 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Run `make test TARGET=LocalizationTests` after localization catalog changes.
 - Format user-facing numbers with `NumberFormatter.shared`, `lFormat`, or `MultipartText`, or give the formatter `Locale.fixedCurrentLocaleNumbers`, so every screen uses the same digits. Do not use `.formatted()`, `Locale.current`, or `.autoupdatingCurrent` for displayed numbers. A number passed to `lFormat` as `%@` must already be formatted one of these ways.
 
+## Help center
+
+- `Help/` holds the users' help pages as Markdown topics. `Help/README.md` has the format, the wording rules and the commands.
+- Keep the topics true to the app: a change a user can see updates its topics in the same pull request. Bold text in a topic is the app's exact English label.
+- Add a topic for a new feature, a `type: changed` topic when a feature changes for existing users, and remove the topic of a removed feature.
+- Run `bun run check` in `Help` after changing a topic or an English string. Pictures are not in git; say in the pull request when a screen they show has changed.
+
 ## Concurrency
 
 - Prefer `Sendable` on models/services crossing concurrency boundaries.

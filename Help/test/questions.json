@@ -1,0 +1,897 @@
+[
+ {
+  "q": "make font bigger",
+  "n": 110,
+  "want": [
+   "text-size"
+  ]
+ },
+ {
+  "q": "how to zoom the quran page",
+  "n": 110,
+  "want": [
+   "text-size"
+  ]
+ },
+ {
+  "q": "english tafsir",
+  "n": 87,
+  "want": [
+   "translation",
+   "manage-translations"
+  ]
+ },
+ {
+  "q": "where is tafsir",
+  "n": 87,
+  "want": [
+   "translation",
+   "one-ayah-translation"
+  ]
+ },
+ {
+  "q": "how to login",
+  "n": 60,
+  "want": [
+   "sign-in"
+  ]
+ },
+ {
+  "q": "sign in with my quran.com account",
+  "n": 60,
+  "want": [
+   "sign-in"
+  ]
+ },
+ {
+  "q": "sync bookmarks with my other phone",
+  "n": 30,
+  "want": [
+   "sign-in",
+   "what-syncs"
+  ]
+ },
+ {
+  "q": "indo pak script",
+  "n": 75,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "how to change to indopak",
+  "n": 75,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "13 line quran",
+  "n": 18,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "repeat verses",
+  "n": 60,
+  "want": [
+   "repeat-ayahs"
+  ]
+ },
+ {
+  "q": "play from ayah to ayah",
+  "n": 60,
+  "want": [
+   "repeat-ayahs",
+   "play-from-ayah",
+   "audio-options"
+  ]
+ },
+ {
+  "q": "loop",
+  "n": 60,
+  "want": [
+   "repeat-ayahs"
+  ]
+ },
+ {
+  "q": "repeat a whole surah",
+  "n": 12,
+  "want": [
+   "repeat-ayahs",
+   "audio-options"
+  ]
+ },
+ {
+  "q": "repeat only repeats first verse",
+  "n": 8,
+  "want": [
+   "repeat-ayahs"
+  ]
+ },
+ {
+  "q": "tajweed mushaf not showing colours",
+  "n": 45,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "coloured quran gone",
+  "n": 45,
+  "want": [
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "word by word",
+  "n": 26,
+  "want": [
+   "word-by-word"
+  ]
+ },
+ {
+  "q": "I tap a word and nothing happens",
+  "n": 26,
+  "want": [
+   "word-by-word"
+  ]
+ },
+ {
+  "q": "word pronunciation",
+  "n": 14,
+  "want": [
+   "word-by-word"
+  ]
+ },
+ {
+  "q": "listen to urdu translation",
+  "n": 35,
+  "want": [
+   "listen-to-english-translation"
+  ]
+ },
+ {
+  "q": "arabic then english audio",
+  "n": 35,
+  "want": [
+   "listen-to-english-translation"
+  ]
+ },
+ {
+  "q": "add reciter",
+  "n": 277,
+  "want": [
+   "request-reciter-or-translation"
+  ]
+ },
+ {
+  "q": "reciter not in list",
+  "n": 277,
+  "want": [
+   "request-reciter-or-translation",
+   "choose-reciter"
+  ]
+ },
+ {
+  "q": "warsh mushaf",
+  "n": 49,
+  "want": [
+   "request-reciter-or-translation",
+   "choose-mushaf"
+  ]
+ },
+ {
+  "q": "recitation speed",
+  "n": 28,
+  "want": [
+   "recitation-speed",
+   "audio-options"
+  ]
+ },
+ {
+  "q": "slow down reciter",
+  "n": 28,
+  "want": [
+   "recitation-speed",
+   "audio-options"
+  ]
+ },
+ {
+  "q": "transliteration",
+  "n": 26,
+  "want": [
+   "word-by-word",
+   "translation"
+  ]
+ },
+ {
+  "q": "how to show translation under arabic",
+  "n": 20,
+  "want": [
+   "translation"
+  ]
+ },
+ {
+  "q": "go back to normal quran page",
+  "n": 20,
+  "want": [
+   "translation"
+  ]
+ },
+ {
+  "q": "bookmarks gone after update",
+  "n": 21,
+  "want": [
+   "bookmarks-in-3-1"
+  ]
+ },
+ {
+  "q": "my notes disappeared",
+  "n": 21,
+  "want": [
+   "bookmarks-in-3-1",
+   "sign-in"
+  ]
+ },
+ {
+  "q": "only 3 bookmarks",
+  "n": 15,
+  "want": [
+   "more-reading-bookmarks",
+   "bookmark-highlight-collection-or-note"
+  ]
+ },
+ {
+  "q": "bookmark keeps moving",
+  "n": 15,
+  "want": [
+   "reading-bookmark",
+   "bookmark-highlight-collection-or-note"
+  ]
+ },
+ {
+  "q": "bookmark an ayah not the page",
+  "n": 14,
+  "want": [
+   "reading-bookmark",
+   "collections"
+  ]
+ },
+ {
+  "q": "delete all bookmarks",
+  "n": 13,
+  "want": [
+   "manage-collections",
+   "manage-reading-bookmarks"
+  ]
+ },
+ {
+  "q": "can't download audio",
+  "n": 19,
+  "want": [
+   "audio-wont-play",
+   "audio-downloads"
+  ]
+ },
+ {
+  "q": "listen without internet",
+  "n": 19,
+  "want": [
+   "audio-downloads"
+  ]
+ },
+ {
+  "q": "play surah from the beginning",
+  "n": 12,
+  "want": [
+   "play-from-ayah",
+   "play-recitation"
+  ]
+ },
+ {
+  "q": "delete recent pages",
+  "n": 12,
+  "want": [
+   "continue-reading"
+  ]
+ },
+ {
+  "q": "last read",
+  "n": 12,
+  "want": [
+   "continue-reading",
+   "reading-bookmark"
+  ]
+ },
+ {
+  "q": "continue where I stopped",
+  "n": 12,
+  "want": [
+   "continue-reading",
+   "reading-bookmark"
+  ]
+ },
+ {
+  "q": "scroll down instead of turning pages",
+  "n": 15,
+  "want": [
+   "buttons-on-a-page",
+   "text-size"
+  ]
+ },
+ {
+  "q": "two pages in landscape",
+  "n": 13,
+  "want": [
+   "one-or-two-pages"
+  ]
+ },
+ {
+  "q": "only one page when I turn the phone",
+  "n": 13,
+  "want": [
+   "one-or-two-pages"
+  ]
+ },
+ {
+  "q": "hide the top bar",
+  "n": 19,
+  "want": [
+   "buttons-on-a-page"
+  ]
+ },
+ {
+  "q": "change app language to arabic",
+  "n": 14,
+  "want": [
+   "app-language"
+  ]
+ },
+ {
+  "q": "full black night mode",
+  "n": 16,
+  "want": [
+   "themes"
+  ]
+ },
+ {
+  "q": "sepia",
+  "n": 16,
+  "want": [
+   "themes"
+  ]
+ },
+ {
+  "q": "search an english word",
+  "n": 20,
+  "want": [
+   "search"
+  ]
+ },
+ {
+  "q": "go to page number",
+  "n": 9,
+  "want": [
+   "go-to-surah-page-or-ayah"
+  ]
+ },
+ {
+  "q": "highlight one word",
+  "n": 21,
+  "want": [
+   "highlight"
+  ]
+ },
+ {
+  "q": "blank page after update",
+  "n": 11,
+  "want": [
+   "page-wont-load"
+  ]
+ },
+ {
+  "q": "surah won't open",
+  "n": 11,
+  "want": [
+   "page-wont-load"
+  ]
+ },
+ {
+  "q": "old app icon",
+  "n": 18,
+  "want": [
+   "app-icon"
+  ]
+ },
+ {
+  "q": "copy translation",
+  "n": 4,
+  "want": [
+   "share-ayah"
+  ]
+ },
+ {
+  "q": "sign out",
+  "n": 1,
+  "want": [
+   "sign-out"
+  ]
+ },
+ {
+  "q": "why quran account instead of icloud",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1",
+   "sign-in"
+  ]
+ },
+ {
+  "q": "wrong word in translation",
+  "n": 130,
+  "want": [
+   "report-mistake"
+  ]
+ },
+ {
+  "q": "mistake in recitation",
+  "n": 120,
+  "want": [
+   "report-mistake"
+  ]
+ },
+ {
+  "q": "tafseer",
+  "n": 87,
+  "want": [
+   "translation"
+  ]
+ },
+ {
+  "q": "qari",
+  "n": 50,
+  "want": [
+   "choose-reciter"
+  ]
+ },
+ {
+  "q": "night mode",
+  "n": 16,
+  "want": [
+   "themes"
+  ]
+ },
+ {
+  "q": "khatmah",
+  "n": 32,
+  "want": [
+   "more-reading-bookmarks",
+   "reading-bookmark"
+  ]
+ },
+ {
+  "q": "app uses too much storage",
+  "n": 1,
+  "want": [
+   "audio-downloads"
+  ]
+ },
+ {
+  "q": "new iphone bookmarks not there",
+  "n": 10,
+  "want": [
+   "new-phone",
+   "sign-in"
+  ]
+ },
+ {
+  "q": "transfer to another phone",
+  "n": 10,
+  "want": [
+   "new-phone",
+   "sign-in"
+  ]
+ },
+ {
+  "q": "update",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "missing",
+  "n": 3,
+  "want": [
+   "missing-option"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "sign up",
+  "n": 3,
+  "want": [
+   "sign-in"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "not playing",
+  "n": 3,
+  "want": [
+   "audio-wont-play"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "no audio",
+  "n": 3,
+  "want": [
+   "audio-wont-play"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "can't find",
+  "n": 3,
+  "want": [
+   "missing-option"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "bookmark page",
+  "n": 3,
+  "want": [
+   "reading-bookmark"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "airplane mode",
+  "n": 3,
+  "want": [
+   "audio-downloads"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "highlight",
+  "n": 3,
+  "want": [
+   "highlight"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "surat",
+  "n": 3,
+  "want": [
+   "go-to-surah-page-or-ayah"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "sipara",
+  "n": 3,
+  "want": [
+   "go-to-surah-page-or-ayah"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "khatam",
+  "n": 3,
+  "want": [
+   "more-reading-bookmarks"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "hifdh",
+  "n": 3,
+  "want": [
+   "repeat-ayahs"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "hafiz",
+  "n": 3,
+  "want": [
+   "repeat-ayahs"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "recitor",
+  "n": 3,
+  "want": [
+   "choose-reciter"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "imam",
+  "n": 3,
+  "want": [
+   "choose-reciter"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "tajwid",
+  "n": 3,
+  "want": [
+   "choose-mushaf"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "tilawat",
+  "n": 3,
+  "want": [
+   "play-recitation"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "tarjuma",
+  "n": 3,
+  "want": [
+   "translation"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "register",
+  "n": 3,
+  "want": [
+   "sign-in"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "password",
+  "n": 3,
+  "want": [
+   "sign-in"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "mp3",
+  "n": 3,
+  "want": [
+   "audio-downloads",
+   "play-recitation"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "screenshot",
+  "n": 3,
+  "want": [
+   "share-ayah"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "increase",
+  "n": 3,
+  "want": [
+   "text-size"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "grayed",
+  "n": 3,
+  "want": [
+   "missing-option"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "koran",
+  "n": 3,
+  "want": [
+   "go-to-surah-page-or-ayah"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "soorah",
+  "n": 3,
+  "want": [
+   "go-to-surah-page-or-ayah"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "moshaf",
+  "n": 3,
+  "want": [
+   "choose-mushaf"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "wbw",
+  "n": 3,
+  "want": [
+   "word-by-word"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "autoplay",
+  "n": 3,
+  "want": [
+   "how-far-recitation-plays"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "sleep timer",
+  "n": 3,
+  "want": [
+   "how-far-recitation-plays"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "tag",
+  "n": 3,
+  "want": [
+   "collections"
+  ],
+  "src": "wording review"
+ },
+ {
+  "q": "unlimited bookmarks",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "bookmark many pages",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "bookmark every page",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "too many taps to bookmark",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "where are my page bookmarks",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "bring back page bookmarks",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "can only bookmark 3 pages",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1",
+   "more-reading-bookmarks"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "bookmark takes two taps",
+  "n": 3,
+  "want": [
+   "bookmarks-in-3-1"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "multiple bookmarks",
+  "n": 3,
+  "want": [
+   "more-reading-bookmarks"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "add another bookmark",
+  "n": 3,
+  "want": [
+   "more-reading-bookmarks"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "save my place",
+  "n": 3,
+  "want": [
+   "reading-bookmark"
+  ],
+  "src": "3.1 feedback"
+ },
+ {
+  "q": "delete account",
+  "n": 1,
+  "want": [
+   "delete-account"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "delete my account",
+  "n": 1,
+  "want": [
+   "delete-account"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "how to remove my account",
+  "n": 1,
+  "want": [
+   "delete-account"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "the app crashes",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "app keeps closing",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "app freezes",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ],
+  "src": "review"
+ },
+ {
+  "q": "quran app not opening",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "name": "quran-ios-help",
+  "private": true,
+  "type": "module",
+  "description": "Help center for the Quran app on iPhone and iPad: Markdown topics built into static pages.",
+  "scripts": {
+    "build": "bun src/build.ts",
+    "preview": "bun src/preview.ts",
+    "media": "bun src/media.ts",
+    "labels": "bun src/labels.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "tsc --noEmit && bun test && bun src/labels.ts && bun src/build.ts --skip-media --out .check",
+    "deploy:check": "cf deploy dist --dry-run",
+    "deploy": "cf deploy dist"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "cf": "1.4.0",
+    "typescript": "7.1.2"
+  }
+}

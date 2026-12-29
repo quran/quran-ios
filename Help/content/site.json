@@ -1,0 +1,469 @@
+{
+  "name": "Quran iOS help",
+  "url": "https://ios.quran.app/help/",
+  "contact": {
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLSduPT6DFmx2KGOS0I7khpww4FuvLGEDBlzKBhdw6dgIPU_6sg/viewform",
+    "appField": "entry.1440014003"
+  },
+  "appStoreId": "1118663303",
+  "needs": {
+    "internet": "Needs an internet connection",
+    "download": "Needs an internet connection for the download",
+    "account": "Needs a Quran ID"
+  },
+  "buttons": {
+    "ribbon": "btn-ribbon.png",
+    "audio-options": "btn-audio-options.png",
+    "back": "btn-back.png",
+    "books": "btn-books.png",
+    "cloud": "btn-cloud.png"
+  },
+  "typeLabels": {
+    "how": "How to",
+    "explain": "Overview",
+    "fix": "Fix",
+    "changed": "What changed"
+  },
+  "strings": {
+    "heading": "What are you trying to do?",
+    "intro": "Short answers for the Quran app on iPhone and iPad, with the steps and pictures.",
+    "description": "Short how-to answers for the Quran app on iPhone and iPad: reading, listening, bookmarks, notes, search and sync.",
+    "mostAsked": "Most asked",
+    "sections": "Sections",
+    "results": "Results for “{q}”",
+    "resultsTag": "Results for “{q}” tagged {tag}",
+    "tagged": "Topics tagged {tag}",
+    "none": "No topic matches. Try 1 word, such as bookmark, reciter or sync.",
+    "maps": "Find it on the screen",
+    "mapsHint": "Each number sits beside a control. Tap a number, or choose from the list.",
+    "draft": "Draft. These steps have not been checked in the app yet.",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "copyFail": "Could not copy the link",
+    "share": "Share",
+    "close": "Close",
+    "play": "Play the clip",
+    "pause": "Pause the clip",
+    "seek": "Position in the clip",
+    "write": "Write to us",
+    "allTopics": "All topics",
+    "know": "Good to know",
+    "warning": "Warning",
+    "related": "Related",
+    "stuck": "**If this page did not solve the problem**, [write to us]({contact}). The same form opens in the app from **Settings › Contact Us**, and there it already includes your app version and device.",
+    "search": "Search",
+    "searchHelp": "Search help",
+    "allResults": "See all {n} results",
+    "appearance": "Appearance",
+    "look-auto": "Auto",
+    "look-light": "Light",
+    "look-dark": "Dark",
+    "footer": "For the Quran app on iPhone and iPad, version 3.1.4 and later.",
+    "notFound": "This page does not exist",
+    "notFoundHint": "The link may be old or mistyped. Search for what you need, or choose a topic.",
+    "homeTitle": "Quran iOS help: how to use the Quran app on iPhone and iPad",
+    "cardAlt": "The Quran app icon beside the words Quran iOS help."
+  },
+  "tags": [
+    {
+      "id": "basics",
+      "title": "Basics"
+    },
+    {
+      "id": "bookmarks",
+      "title": "Bookmarks"
+    },
+    {
+      "id": "highlights",
+      "title": "Highlights"
+    },
+    {
+      "id": "collections",
+      "title": "Collections"
+    },
+    {
+      "id": "notes",
+      "title": "Notes"
+    },
+    {
+      "id": "translation",
+      "title": "Translation"
+    },
+    {
+      "id": "audio",
+      "title": "Audio"
+    },
+    {
+      "id": "memorization",
+      "title": "Memorization"
+    },
+    {
+      "id": "mushaf",
+      "title": "Mushaf"
+    },
+    {
+      "id": "search",
+      "title": "Search"
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing"
+    },
+    {
+      "id": "sync",
+      "title": "Sync"
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance"
+    },
+    {
+      "id": "offline",
+      "title": "Offline"
+    },
+    {
+      "id": "ipad",
+      "title": "iPad"
+    },
+    {
+      "id": "support",
+      "title": "Support"
+    }
+  ],
+  "popular": [
+    "text-size",
+    "translation",
+    "sign-in",
+    "choose-mushaf",
+    "repeat-ayahs",
+    "word-by-word"
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "blurb": "Open the Quran, learn the buttons, and find or share an ayah.",
+      "topics": [
+        "go-to-surah-page-or-ayah",
+        "buttons-on-a-page",
+        "ayah-menu",
+        "continue-reading",
+        "search",
+        "share-ayah",
+        "ayah-links"
+      ]
+    },
+    {
+      "id": "read",
+      "title": "Read",
+      "blurb": "Choose a mushaf, a look and a translation.",
+      "topics": [
+        "translation",
+        "one-ayah-translation",
+        "manage-translations",
+        "word-by-word",
+        "text-size",
+        "themes",
+        "choose-mushaf",
+        "one-or-two-pages",
+        "app-icon",
+        "app-language"
+      ]
+    },
+    {
+      "id": "listen",
+      "title": "Listen",
+      "blurb": "Play a recitation, repeat ayahs and listen offline.",
+      "topics": [
+        "play-recitation",
+        "choose-reciter",
+        "listen-to-english-translation",
+        "play-from-ayah",
+        "how-far-recitation-plays",
+        "repeat-ayahs",
+        "recitation-speed",
+        "dim-other-ayahs",
+        "audio-options",
+        "audio-downloads",
+        "stream-audio"
+      ]
+    },
+    {
+      "id": "save",
+      "title": "Keep your place and save ayahs",
+      "blurb": "Reading bookmarks, highlights, collections and notes.",
+      "topics": [
+        "bookmark-highlight-collection-or-note",
+        "reading-bookmark",
+        "more-reading-bookmarks",
+        "manage-reading-bookmarks",
+        "highlight",
+        "collections",
+        "manage-collections",
+        "notes"
+      ]
+    },
+    {
+      "id": "account",
+      "title": "Account and sync",
+      "blurb": "Sign in with Quran ID and see your bookmarks and notes on every device.",
+      "topics": [
+        "sign-in",
+        "new-phone",
+        "what-syncs",
+        "sign-out",
+        "delete-account"
+      ]
+    },
+    {
+      "id": "fix",
+      "title": "Fix a problem or contact us",
+      "blurb": "When something is missing or does not work, and how to reach the team.",
+      "topics": [
+        "missing-option",
+        "audio-wont-play",
+        "page-wont-load",
+        "app-crashes",
+        "not-syncing",
+        "bookmarks-in-3-1",
+        "contact-us",
+        "report-mistake",
+        "request-reciter-or-translation",
+        "send-logs"
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "id": "page",
+      "title": "On a page",
+      "image": "map-page.jpg",
+      "alt": "A page of the Quran with the top bar and the audio bar showing. Numbers mark the back arrow, the ribbon button, the three-dot button, an ayah, the play button, the reciter’s name and the audio options button.",
+      "spots": [
+        {
+          "x": 67,
+          "y": 228,
+          "label": "Back arrow",
+          "does": "Returns to the tabs: **Surahs / Juz’**, **Notes**, **Bookmarks**, **Search** and **Settings**.",
+          "topics": [
+            "buttons-on-a-page"
+          ]
+        },
+        {
+          "x": 545,
+          "y": 228,
+          "label": "Ribbon button",
+          "does": "Saves your place on this page. This is your reading bookmark.",
+          "topics": [
+            "reading-bookmark",
+            "more-reading-bookmarks",
+            "manage-reading-bookmarks"
+          ]
+        },
+        {
+          "x": 650,
+          "y": 228,
+          "label": "••• button",
+          "does": "Opens the menu for translation, themes and page options.",
+          "topics": [
+            "translation",
+            "themes",
+            "text-size",
+            "word-by-word",
+            "missing-option"
+          ]
+        },
+        {
+          "x": 360,
+          "y": 720,
+          "label": "An ayah",
+          "does": "Tap and hold an ayah to see everything you can do with that ayah.",
+          "topics": [
+            "ayah-menu"
+          ]
+        },
+        {
+          "x": 75,
+          "y": 1378,
+          "label": "Play button",
+          "does": "Plays the recitation.",
+          "topics": [
+            "play-recitation"
+          ]
+        },
+        {
+          "x": 352,
+          "y": 1378,
+          "label": "Reciter’s name",
+          "does": "Changes the reciter.",
+          "topics": [
+            "choose-reciter",
+            "listen-to-english-translation"
+          ]
+        },
+        {
+          "x": 638,
+          "y": 1378,
+          "label": "Audio options button",
+          "does": "Opens the audio options.",
+          "topics": [
+            "repeat-ayahs",
+            "audio-options",
+            "dim-other-ayahs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": "On the first screen",
+      "image": "map-tabs.jpg",
+      "alt": "The Surahs / Juz’ tab with the list of surahs and the tab bar. Numbers mark the Surahs and Juz’ switch, the books button, Continue reading, and the Notes, Bookmarks, Search and Settings tabs.",
+      "spots": [
+        {
+          "x": 360,
+          "y": 228,
+          "label": "Surahs and Juz’ at the top",
+          "topics": [
+            "go-to-surah-page-or-ayah"
+          ]
+        },
+        {
+          "x": 652,
+          "y": 228,
+          "label": "Books button",
+          "topics": [
+            "choose-mushaf"
+          ]
+        },
+        {
+          "x": 352,
+          "y": 338,
+          "label": "Continue reading",
+          "topics": [
+            "continue-reading"
+          ]
+        },
+        {
+          "x": 263,
+          "y": 1388,
+          "label": "Notes tab",
+          "topics": [
+            "notes"
+          ]
+        },
+        {
+          "x": 381,
+          "y": 1388,
+          "label": "Bookmarks tab",
+          "topics": [
+            "bookmark-highlight-collection-or-note",
+            "manage-reading-bookmarks",
+            "manage-collections"
+          ]
+        },
+        {
+          "x": 499,
+          "y": 1388,
+          "label": "Search tab",
+          "topics": [
+            "search",
+            "go-to-surah-page-or-ayah"
+          ]
+        },
+        {
+          "x": 604,
+          "y": 1388,
+          "label": "Settings tab",
+          "topics": [
+            "sign-in",
+            "audio-downloads",
+            "manage-translations",
+            "contact-us",
+            "themes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ayah",
+      "title": "In the ayah menu",
+      "image": "map-ayah.jpg",
+      "alt": "The ayah menu open over a page. Numbers mark Play, Repeat, Translation, Share, the highlight colors, the reading bookmark row and its arrow, Save to Bookmark Collection and Add Note.",
+      "spots": [
+        {
+          "x": 118,
+          "y": 222,
+          "label": "Play",
+          "topics": [
+            "play-from-ayah"
+          ]
+        },
+        {
+          "x": 253,
+          "y": 222,
+          "label": "Repeat",
+          "topics": [
+            "repeat-ayahs"
+          ]
+        },
+        {
+          "x": 388,
+          "y": 222,
+          "label": "Translation",
+          "topics": [
+            "one-ayah-translation"
+          ]
+        },
+        {
+          "x": 523,
+          "y": 222,
+          "label": "Share",
+          "topics": [
+            "share-ayah"
+          ]
+        },
+        {
+          "x": 360,
+          "y": 368,
+          "label": "Highlight colors",
+          "topics": [
+            "highlight"
+          ]
+        },
+        {
+          "x": 385,
+          "y": 535,
+          "label": "Reading bookmark row",
+          "topics": [
+            "reading-bookmark"
+          ]
+        },
+        {
+          "x": 632,
+          "y": 484,
+          "label": "Arrow at the end of the row",
+          "topics": [
+            "more-reading-bookmarks"
+          ]
+        },
+        {
+          "x": 628,
+          "y": 647,
+          "label": "Save to Bookmark Collection...",
+          "topics": [
+            "collections"
+          ]
+        },
+        {
+          "x": 345,
+          "y": 728,
+          "label": "Add Note",
+          "topics": [
+            "notes"
+          ]
+        }
+      ]
+    }
+  ]
+}

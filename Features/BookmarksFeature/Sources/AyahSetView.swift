@@ -61,7 +61,7 @@ private struct AyahSetContentView: View {
             } header: {
                 if let header = viewModel.content.header {
                     Label {
-                        Text(header.text)
+                        headerText(header)
                     } icon: {
                         header.image.image
                     }
@@ -78,6 +78,18 @@ private struct AyahSetContentView: View {
                     .padding(.top)
                     .textCase(nil)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func headerText(_ header: AyahSetHeader) -> some View {
+        if header.helpTopic != nil {
+            NoorLinkedText(
+                header.text,
+                link: NoorTextLink(l("bookmarks.what-changed")) { viewModel.openHeaderHelp() }
+            )
+        } else {
+            Text(header.text)
         }
     }
 

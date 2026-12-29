@@ -1,4 +1,5 @@
 import AnnotationsService
+import HelpFeature
 import QuranAnnotations
 import QuranKit
 import QuranTextKit
@@ -10,12 +11,14 @@ struct AyahSetBuilder {
         ayahBookmarkCollectionService: AyahBookmarkCollectionService,
         ayahHighlightService: MobileSyncAyahHighlightService,
         quranTextDataService: QuranTextDataService,
-        navigateToAyah: @escaping (AyahNumber) -> Void
+        navigateToAyah: @escaping (AyahNumber) -> Void,
+        openHelp: @escaping (HelpTopic) -> Void
     ) {
         self.ayahBookmarkCollectionService = ayahBookmarkCollectionService
         self.ayahHighlightService = ayahHighlightService
         self.quranTextDataService = quranTextDataService
         self.navigateToAyah = navigateToAyah
+        self.openHelp = openHelp
     }
 
     func buildCollection(
@@ -46,6 +49,7 @@ struct AyahSetBuilder {
     private let ayahHighlightService: MobileSyncAyahHighlightService
     private let quranTextDataService: QuranTextDataService
     private let navigateToAyah: (AyahNumber) -> Void
+    private let openHelp: (HelpTopic) -> Void
 
     private func build(
         dataSource: any AyahSetDataSource,
@@ -55,6 +59,7 @@ struct AyahSetBuilder {
             dataSource: dataSource,
             quranTextDataService: quranTextDataService,
             navigateToAyah: navigateToAyah,
+            openHelp: openHelp,
             dataSourceDeleted: dataSourceDeleted
         )
         return AyahSetViewController(viewModel: viewModel)

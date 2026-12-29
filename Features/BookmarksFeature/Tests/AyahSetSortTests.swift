@@ -83,6 +83,7 @@ final class AyahSetSortTests: XCTestCase {
             dataSource: BookmarkCollectionAyahSetDataSource(collection: duas, service: service),
             quranTextDataService: makeQuranTextDataService(),
             navigateToAyah: { _ in },
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
 
@@ -131,6 +132,7 @@ final class AyahSetSortTests: XCTestCase {
             ),
             quranTextDataService: makeQuranTextDataService(),
             navigateToAyah: { _ in },
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
     }
@@ -149,6 +151,7 @@ final class AyahSetSortTests: XCTestCase {
             ),
             quranTextDataService: makeQuranTextDataService(),
             navigateToAyah: { _ in },
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
     }

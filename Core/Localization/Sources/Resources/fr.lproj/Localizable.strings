@@ -6,6 +6,8 @@
 "button.ok" = "Ok";
 "button.retry" = "Réessayer";
 "button.undo" = "Annuler";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "En savoir plus";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Chargement…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "Chaque page que vous aviez mise en signet dans la version %@ est désormais sa première ayah, dans Anciens signets de page. Pour garder votre place pendant la lecture, utilisez les marque-pages de lecture.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Ouvrir Anciens signets de page";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "Ce qui a changé";
 "notes.minimum-length.alert.title" = "La note est trop courte";
 "notes.minimum-length.alert.body" = "Les notes doivent comporter au moins %d caractères.";
 "notes.maximum-length.alert.title" = "La note est trop longue";

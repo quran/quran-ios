@@ -169,8 +169,9 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
     func test_collectionsViewController_hidesEditButtonWithoutDeletableCollections() {
         let viewController = BookmarkCollectionsViewController(viewModel: makeSUT())
 
+        // Only the Help button, which doesn't need a list.
         XCTAssertNil(viewController.navigationItem.leftBarButtonItem)
-        XCTAssertEqual(viewController.navigationItem.rightBarButtonItems ?? [], [])
+        XCTAssertEqual(viewController.navigationItem.rightBarButtonItems?.map(\.accessibilityLabel), [l("help.title")])
     }
 
     func test_collectionsViewController_showsEditButtonForOldPageBookmarks() async throws {
@@ -183,12 +184,12 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
         defer { task.cancel() }
 
         // The button waits for the list, which waits for every source.
-        await waitUntil { viewController.navigationItem.rightBarButtonItems?.count == 1 }
+        await waitUntil { viewController.navigationItem.rightBarButtonItems?.count == 2 }
 
         let systemEditTitle = UIBarButtonItem(barButtonSystemItem: .edit, target: nil, action: nil).title
         XCTAssertNil(viewController.navigationItem.leftBarButtonItem)
-        XCTAssertEqual(viewController.navigationItem.rightBarButtonItems?.count, 1)
         XCTAssertEqual(viewController.navigationItem.rightBarButtonItems?.first?.title, systemEditTitle)
+        XCTAssertEqual(viewController.navigationItem.rightBarButtonItems?.last?.accessibilityLabel, l("help.title"))
     }
 
     func test_start_setsAuthenticatedState_whenRestoreSucceeds() async {
@@ -686,6 +687,7 @@ final class BookmarkCollectionsViewModelTests: BookmarkCollectionsTestCase {
             ),
             quranTextDataService: makeQuranTextDataService(),
             navigateToAyah: { _ in },
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
     }

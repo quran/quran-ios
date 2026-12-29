@@ -1,4 +1,5 @@
 import Combine
+import HelpFeature
 import NoorUI
 import QuranKit
 import QuranText
@@ -15,6 +16,7 @@ final class AyahSetViewModel: ObservableObject {
         dataSource: any AyahSetDataSource,
         quranTextDataService: QuranTextDataService,
         navigateToAyah: @escaping (AyahNumber) -> Void,
+        openHelp: @escaping (HelpTopic) -> Void,
         dataSourceDeleted: @escaping () -> Void
     ) {
         self.dataSource = dataSource
@@ -25,6 +27,7 @@ final class AyahSetViewModel: ObservableObject {
         self.quranTextDataService = quranTextDataService
         reading = ReadingPreferences.shared.reading
         self.navigateToAyah = navigateToAyah
+        self.openHelp = openHelp
         self.dataSourceDeleted = dataSourceDeleted
         readingPreferences.$reading
             .assign(to: &$reading)
@@ -76,6 +79,15 @@ final class AyahSetViewModel: ObservableObject {
     func navigateTo(_ ayah: AyahNumber) {
         logger.info("Bookmarks: select ayah set entry at \(ayah.nonLocalizedDescription)")
         navigateToAyah(ayah)
+    }
+
+    /// Opens the help page the header's link points to.
+    func openHeaderHelp() {
+        guard let topic = content.header?.helpTopic else {
+            return
+        }
+        logger.info("Bookmarks: open help from the ayah set header")
+        openHelp(topic)
     }
 
     func removeAyah(_ ayah: AyahNumber) async {
@@ -172,6 +184,7 @@ final class AyahSetViewModel: ObservableObject {
     private let readingPreferences = ReadingPreferences.shared
     private let preferences: BookmarksPreferences
     private let navigateToAyah: (AyahNumber) -> Void
+    private let openHelp: (HelpTopic) -> Void
     private let dataSourceDeleted: () -> Void
     private var isDataSourceDeleted = false
 

@@ -128,6 +128,7 @@ private struct BookmarkCollectionsContent: View {
             text: lFormat("bookmarks.old-page-bookmarks-tip.text", pageBookmarksVersion),
             image: .book,
             action: TipCard.Action(l("bookmarks.old-page-bookmarks.open")) { viewModel.openOldPageBookmarks() },
+            link: TipCard.Action(l("bookmarks.what-changed")) { viewModel.openWhatChanged() },
             dismiss: { viewModel.dismissOldPageBookmarksTip() }
         )
     }

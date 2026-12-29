@@ -6,6 +6,8 @@
 "button.ok" = "OK";
 "button.retry" = "Қайталау";
 "button.undo" = "Болдырмау";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "Толығырақ";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Жүктеу…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "%@ нұсқасында бетбелгі қойған әр бет енді «Ескі бет бетбелгілері» ішінде сол беттің алғашқы аяты ретінде тұр. Оқу кезінде орныңызды сақтау үшін оқу бетбелгілерін пайдаланыңыз.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Ескі бет бетбелгілерін ашу";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "Не өзгерді";
 "notes.minimum-length.alert.title" = "Жазба тым қысқа";
 "notes.minimum-length.alert.body" = "Жазба кемінде %d таңбадан тұруы керек.";
 "notes.maximum-length.alert.title" = "Жазба тым ұзын";

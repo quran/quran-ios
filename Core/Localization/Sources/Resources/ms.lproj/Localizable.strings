@@ -6,6 +6,8 @@
 "button.ok" = "OK";
 "button.retry" = "Cuba semula";
 "button.undo" = "Batalkan";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "Ketahui Lebih Lanjut";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Memuat…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "Setiap halaman yang anda tandai dalam versi %@ kini menjadi ayat pertamanya, dalam Penanda halaman lama. Untuk menyimpan tempat anda semasa membaca, gunakan penanda bacaan.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Buka Penanda halaman lama";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "Apa yang berubah";
 "notes.minimum-length.alert.title" = "Nota terlalu pendek";
 "notes.minimum-length.alert.body" = "Nota mestilah sekurang-kurangnya %d aksara.";
 "notes.maximum-length.alert.title" = "Nota terlalu panjang";

@@ -6,6 +6,8 @@
 "button.ok" = "确认";
 "button.retry" = "重试";
 "button.undo" = "撤销";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "了解更多";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "正在载入…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "您在 %@ 版中加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。要在阅读时记住位置，请使用阅读书签。";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "打开旧页面书签";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "有哪些变化";
 "notes.minimum-length.alert.title" = "笔记太短";
 "notes.minimum-length.alert.body" = "笔记至少需要 %d 个字符。";
 "notes.maximum-length.alert.title" = "笔记太长";

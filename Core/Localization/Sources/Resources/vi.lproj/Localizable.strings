@@ -6,6 +6,8 @@
 "button.ok" = "OK";
 "button.retry" = "Thử lại";
 "button.undo" = "Hoàn tác";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "Tìm hiểu thêm";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Đang tải…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "Mỗi trang bạn đánh dấu trong phiên bản %@ giờ là ayah đầu tiên của trang đó, trong Dấu trang trang cũ. Để giữ vị trí khi đọc, hãy dùng dấu trang đọc.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Mở Dấu trang trang cũ";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "Có gì thay đổi";
 "notes.minimum-length.alert.title" = "Ghi chú quá ngắn";
 "notes.minimum-length.alert.body" = "Ghi chú phải có ít nhất %d ký tự.";
 "notes.maximum-length.alert.title" = "Ghi chú quá dài";

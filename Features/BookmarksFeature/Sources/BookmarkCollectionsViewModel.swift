@@ -8,6 +8,7 @@ import AuthenticationClient
 import Combine
 import FeaturesSupport
 import Foundation
+import HelpFeature
 import LegacyDataMigration
 import MobileCore
 import NoorUI
@@ -36,7 +37,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         signInNudge: SyncSignInNudge,
         analytics: AnalyticsLibrary,
         navigationController: UINavigationController,
-        navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void
+        navigateToReadingBookmark: @escaping (PlacedReadingBookmark) -> Void,
+        openHelp: @escaping (HelpTopic) -> Void
     ) {
         self.authenticationClient = authenticationClient
         self.quranDataService = quranDataService
@@ -50,6 +52,7 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         self.analytics = analytics
         self.navigationController = navigationController
         self.navigateToReadingBookmark = navigateToReadingBookmark
+        self.openHelp = openHelp
         hadLegacyPageBookmarks = legacyImportPreferences.hadPageBookmarks
         isOldPageBookmarksTipDismissed = bookmarksPreferences.isOldPageBookmarksTipDismissed
         // Follow sign-in and sign-out elsewhere, such as in Settings.
@@ -96,6 +99,8 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     let addReadingBookmarkBuilder: AddReadingBookmarkBuilder
     let analytics: AnalyticsLibrary
     let navigateToReadingBookmark: (PlacedReadingBookmark) -> Void
+    /// Opens a page of the help center over the tab.
+    let openHelp: (HelpTopic) -> Void
     private(set) weak var navigationController: UINavigationController?
 
     /// Pull-to-refresh, when signed in. Not tied to edit mode: toggling it rebuilds the list.
@@ -116,6 +121,15 @@ final class BookmarkCollectionsViewModel: ObservableObject {
         }
         // Android names a collection Old Page Bookmarks too, so only a 3.0 import shows the card.
         return hadLegacyPageBookmarks && !isOldPageBookmarksTipDismissed && !editMode.isEditing
+    }
+
+    /// The page the tab's Help button opens. Someone whose 3.0 page bookmarks or highlights were imported
+    /// on this device gets what changed in 3.1; everyone else gets which kind of bookmark to use, since a page
+    /// that starts with 3.0 says nothing to them.
+    var helpTopic: HelpTopic {
+        legacyImportPreferences.hadPageBookmarks || legacyImportPreferences.hadHighlights
+            ? .bookmarksIn3_1
+            : .bookmarkHighlightCollectionOrNote
     }
 
     var highlights: [AyahNumber: HighlightColor] {
@@ -364,6 +378,19 @@ final class BookmarkCollectionsViewModel: ObservableObject {
     func dismissOldPageBookmarksTip() {
         bookmarksPreferences.isOldPageBookmarksTipDismissed = true
         isOldPageBookmarksTipDismissed = true
+    }
+
+    /// The tab's Help button.
+    func openTabHelp() {
+        let topic = helpTopic
+        logger.info("Bookmarks: open help from the navigation bar. Topic: \(topic.rawValue)")
+        openHelp(topic)
+    }
+
+    /// The card's "What changed" link. The card stays: it goes once its collection has been opened.
+    func openWhatChanged() {
+        logger.info("Bookmarks: open what changed from the old page bookmarks card")
+        openHelp(.bookmarksIn3_1)
     }
 
     func showHighlights(_ color: HighlightColor) {

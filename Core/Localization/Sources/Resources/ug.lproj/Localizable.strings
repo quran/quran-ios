@@ -6,6 +6,8 @@
 "button.ok" = "جەزملە";
 "button.retry" = "قايتا سىنا";
 "button.undo" = "يېنىۋال";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "تەپسىلاتى";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "يۈكلەۋاتىدۇ…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -417,6 +419,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "%@ نەشرىدە خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ. ئوقۇۋاتقاندا ئورنىڭىزنى ساقلاش ئۈچۈن ئوقۇش خەتكۈچلىرىنى ئىشلىتىڭ.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "كونا بەت خەتكۈچلىرىنى ئېچىش";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "نېمە ئۆزگەردى";
 "notes.minimum-length.alert.title" = "خاتىرە بەك قىسقا";
 "notes.minimum-length.alert.body" = "خاتىرە كەم دېگەندە %d ھەرپ بولۇشى كېرەك.";
 "notes.maximum-length.alert.title" = "خاتىرە بەك ئۇزۇن";

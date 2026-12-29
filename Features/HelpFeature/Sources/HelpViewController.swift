@@ -15,8 +15,11 @@ import WebKit
 ///
 /// Only help pages load here. A link to any other web page opens in the in-app Safari sheet, and a link that
 /// is not a web page, such as `mailto:`, goes to the system.
+///
+/// The search bar is the app's, and the results are the page's: the bar hands each text to the page's
+/// `helpSearch` function, and the page shows the results in place of its content.
 @MainActor
-final class HelpViewController: UIViewController {
+final class HelpViewController: UIViewController, UISearchBarDelegate {
     // MARK: Lifecycle
 
     init(viewModel: HelpViewModel) {
@@ -37,11 +40,39 @@ final class HelpViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
+        // Keeps the search inside this screen, so the web view stays in reach under it.
+        definesPresentationContext = true
         addWebView()
         addProgressView()
         observeWebView()
         observeViewModel()
         load(viewModel.startURL)
+    }
+
+    // MARK: - Search bar
+
+    func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
+        // A page still coasting from a swipe would carry on under the results, and they would open part way down.
+        let scrollView = webView.scrollView
+        scrollView.setContentOffset(scrollView.contentOffset, animated: false)
+    }
+
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        // What the reader types stays out of the logs.
+        logger.debug("Help: search text changed, \(searchText.count) characters")
+        viewModel.search(for: searchText)
+    }
+
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        logger.info("Help: search key")
+        // The results are already on the page. The key only gets the keyboard out of their way.
+        searchBar.endEditing(true)
+    }
+
+    func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
+        logger.info("Help: search cancel")
+        // UIKit empties the bar without saying the text changed.
+        viewModel.search(for: "")
     }
 
     // MARK: Private
@@ -74,7 +105,8 @@ final class HelpViewController: UIViewController {
     }()
 
     private lazy var closeButton = NavigationBarButton.close { [weak self] in
-        self?.dismiss(animated: true)
+        // While searching, `self.dismiss` would close only the search.
+        self?.presentingViewController?.dismiss(animated: true)
     }
 
     private lazy var backButton = NavigationBarButton.secondary(
@@ -87,6 +119,28 @@ final class HelpViewController: UIViewController {
     private lazy var shareButton = NavigationBarButton.share(accessibilityLabel: l("ayah.menu.share")) { [weak self] in
         self?.share()
     }
+
+    /// Answers whether the page has the `helpSearch` function.
+    ///
+    /// WebKit can say that a page has finished loading before the page's script has run, and the script is
+    /// what adds the function. So an answer of no waits until the script has had its turn: it runs before
+    /// `DOMContentLoaded`, or at the latest before `load`.
+    private static let canSearchScript = """
+    const canSearch = () => typeof window.helpSearch === 'function';
+    if (!canSearch() && document.readyState !== 'complete') {
+        await new Promise(resolve => {
+            document.addEventListener('DOMContentLoaded', resolve, { once: true });
+            window.addEventListener('load', resolve, { once: true });
+        });
+    }
+    return canSearch();
+    """
+
+    private lazy var search = NavigationSearch(
+        placeholder: l("help.search"),
+        delegate: self,
+        hidesNavigationBarDuringPresentation: false
+    )
 
     private func addWebView() {
         view.addSubview(webView)
@@ -130,10 +184,53 @@ final class HelpViewController: UIViewController {
         viewModel.$phase
             .sink { [weak self] phase in self?.show(phase) }
             .store(in: &cancellables)
+        viewModel.$canSearch
+            .removeDuplicates()
+            .sink { [weak self] canSearch in self?.showSearchBar(canSearch) }
+            .store(in: &cancellables)
+        viewModel.showResults = { [weak self] text in self?.showResults(for: text) }
+        viewModel.endSearch = { [weak self] in
+            self?.search.searchBar.text = ""
+            self?.search.deactivate()
+        }
     }
 
     private func showBackButton(_ canGoBack: Bool) {
         navigationItem.leftBarButtonItems = canGoBack ? [closeButton, backButton] : [closeButton]
+    }
+
+    private func showSearchBar(_ canSearch: Bool) {
+        if canSearch {
+            // The bar stays while the page scrolls: a reader far down a long page can still search.
+            search.install(in: navigationItem, hidesSearchBarWhenScrolling: false)
+        } else {
+            search.remove(from: navigationItem)
+        }
+        // On a Mac the bar is an item beside Share.
+        navigationItem.rightBarButtonItems = [shareButton] + (canSearch ? [search.barButtonItem].compactMap { $0 } : [])
+    }
+
+    /// Asks the page on screen whether it can search. The screen asks whenever a load ends: the page that
+    /// loaded, or the page that stays when a load is cancelled. WebKit reports some pages that come back from
+    /// the history as cancelled loads.
+    private func checkSearch() {
+        let page = viewModel.pageNumber
+        webView.callAsyncJavaScript(Self.canSearchScript, arguments: [:], in: nil, in: .page) { [weak self] result in
+            // A page that cannot answer, such as one that failed to load, cannot search either.
+            let found = (try? result.get()) as? Bool ?? false
+            self?.viewModel.checkedSearch(found: found, page: page)
+        }
+    }
+
+    /// Hands a text to the page, which shows the results for it, or its own content again for an empty text.
+    private func showResults(for text: String) {
+        // The text goes as an argument, never inside the script, so nothing typed can run as code.
+        webView.callAsyncJavaScript("window.helpSearch(text)", arguments: ["text": text], in: nil, in: .page) { result in
+            if case .failure(let error) = result {
+                // Without the error's details, which could carry the search text to Crashlytics.
+                logger.error("Help: the page did not search: \(error.localizedDescription)")
+            }
+        }
     }
 
     private func show(_ phase: HelpViewModel.Phase) {
@@ -196,7 +293,13 @@ final class HelpViewController: UIViewController {
         logger.info("Help: share \(url)")
         let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
         controller.popoverPresentationController?.barButtonItem = shareButton
-        present(controller, animated: true)
+        presentOverSearch(controller)
+    }
+
+    /// Shows a screen over this one. UIKit can show an open search as a screen over this one, and a screen
+    /// that already has one over it cannot show another, so the new screen then goes over the search.
+    private func presentOverSearch(_ controller: UIViewController) {
+        (presentedViewController ?? self).present(controller, animated: true)
     }
 
     private func openOutside(_ link: HelpLink) {
@@ -205,7 +308,7 @@ final class HelpViewController: UIViewController {
             break
         case .web(let url):
             logger.info("Help: open \(url) in the Safari sheet")
-            present(SFSafariViewController(url: url), animated: true)
+            presentOverSearch(SFSafariViewController(url: url))
         case .system(let url):
             logger.info("Help: hand \(url) to the system")
             UIApplication.shared.open(url)
@@ -239,14 +342,17 @@ extension HelpViewController: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         viewModel.finishedLoading(webView.url, canGoBack: webView.canGoBack)
+        checkSearch()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         viewModel.failedLoading(error)
+        checkSearch()
     }
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         viewModel.failedLoading(error)
+        checkSearch()
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

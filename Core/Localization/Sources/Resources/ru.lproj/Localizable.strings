@@ -91,6 +91,8 @@
 "help.title" = "Справка";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "Назад";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "Поиск по справке";
 "setting.contact_us" = "Свяжитесь с нами";
 "setting.donate" = "Пожертвовать";
 "setting.share_app" = "Поделиться приложением...";

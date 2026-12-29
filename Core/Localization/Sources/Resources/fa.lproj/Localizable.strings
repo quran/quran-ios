@@ -91,6 +91,8 @@
 "help.title" = "راهنما";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "بازگشت";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "جستجو در راهنما";
 "setting.contact_us" = "تماس با ما";
 "setting.donate" = "کمک مالی";
 "setting.share_app" = "اشتراک‌گذاری برنامه...";

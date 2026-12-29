@@ -91,6 +91,8 @@
 "help.title" = "Yardım";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "Geri";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "Yardımda arayın";
 "setting.contact_us" = "Bizimle iletişime geçin!";
 "setting.donate" = "Bağış Yap";
 "setting.share_app" = "Uygulamayı paylaşın...";

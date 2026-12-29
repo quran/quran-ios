@@ -91,6 +91,8 @@
 "help.title" = "Yordam";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "Orqaga";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "Yordamdan qidiring";
 "setting.contact_us" = "Biz bilan bog'laning";
 "setting.donate" = "Xayriya qilish";
 "setting.share_app" = "Ilovani ulashing...";

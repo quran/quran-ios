@@ -78,6 +78,11 @@ final class HelpAddressTests: XCTestCase {
         XCTAssertEqual(query(of: url)["app"], details.text)
     }
 
+    func test_page_saysTheAppHasItsOwnSearchBar() {
+        XCTAssertEqual(query(of: page(nil))["search"], "app")
+        XCTAssertEqual(query(of: page(.signIn, languageCode: "ar"))["search"], "app")
+    }
+
     // MARK: - The address to share
 
     func test_shareable_dropsWhatTheAppAdded() {
@@ -87,7 +92,7 @@ final class HelpAddressTests: XCTestCase {
     }
 
     func test_shareable_keepsWhatThePageAdded() {
-        let url = URL(string: "https://help.example.com/help/?q=bookmark&icon=blue&theme=auto&app=x#sec-read")!
+        let url = URL(string: "https://help.example.com/help/?q=bookmark&icon=blue&theme=auto&app=x&search=app#sec-read")!
 
         XCTAssertEqual(address.shareable(url).absoluteString, "https://help.example.com/help/?q=bookmark#sec-read")
     }

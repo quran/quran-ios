@@ -91,6 +91,8 @@
 "help.title" = "Trợ giúp";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "Quay lại";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "Tìm trong Trợ giúp";
 "setting.contact_us" = "Liên hệ";
 "setting.donate" = "Quyên góp";
 "setting.share_app" = "Chia sẻ ứng dụng...";

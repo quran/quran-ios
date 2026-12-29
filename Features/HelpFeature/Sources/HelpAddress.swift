@@ -69,6 +69,8 @@ struct HelpAddress: Equatable {
         }
         items.append(URLQueryItem(name: QueryName.theme, value: Self.theme(for: appearance)))
         items.append(URLQueryItem(name: QueryName.app, value: appDetails.text))
+        // The help screen has its own search bar, so the pages leave out their search fields.
+        items.append(URLQueryItem(name: QueryName.search, value: "app"))
 
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
             return url
@@ -120,7 +122,8 @@ struct HelpAddress: Equatable {
         static let icon = "icon"
         static let theme = "theme"
         static let app = "app"
-        static let addedByTheApp: Set<String> = [icon, theme, app]
+        static let search = "search"
+        static let addedByTheApp: Set<String> = [icon, theme, app, search]
     }
 
     /// The path as written, with the slash at its end when it has one.

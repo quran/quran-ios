@@ -94,12 +94,206 @@ final class HelpViewModelTests: XCTestCase {
         XCTAssertEqual(sut.link(for: form), .web(form))
     }
 
+    // MARK: - Search
+
+    func test_search_showsOnceAPageSaysItCanSearch() {
+        let sut = makeSUT()
+        XCTAssertFalse(sut.canSearch)
+
+        sut.finishedLoading(startURL, canGoBack: false)
+        XCTAssertFalse(sut.canSearch)
+
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        XCTAssertTrue(sut.canSearch)
+    }
+
+    func test_search_staysHiddenForAPageThatCannotSearch() {
+        let sut = makeSUT()
+        sut.finishedLoading(startURL, canGoBack: false)
+
+        sut.checkedSearch(found: false, page: sut.pageNumber)
+        sut.search(for: "bookmark")
+
+        XCTAssertFalse(sut.canSearch)
+        XCTAssertEqual(textsSent, [])
+    }
+
+    func test_search_handsThePageEachText_andAnEmptyOneWhenCancelled() {
+        let sut = makeSearchingSUT()
+
+        sut.search(for: "b")
+        sut.search(for: "bokmark")
+        sut.search(for: "")
+
+        XCTAssertEqual(textsSent, ["b", "bokmark", ""])
+        XCTAssertEqual(searchesEnded, 0)
+    }
+
+    func test_startedLoading_endsTheSearch_andKeepsTheBar() {
+        let sut = makeSearchingSUT()
+        sut.search(for: "bokmark")
+
+        sut.startedLoading(nextURL)
+
+        XCTAssertEqual(searchesEnded, 1)
+        XCTAssertEqual(sut.searchText, "")
+        XCTAssertTrue(sut.canSearch)
+        // The page that is leaving is not asked for anything more.
+        XCTAssertEqual(textsSent, ["bokmark"])
+    }
+
+    func test_search_whileAPageLoads_reachesItOnceItCanSearch() {
+        let sut = makeSearchingSUT()
+        sut.startedLoading(nextURL)
+
+        sut.search(for: "sign")
+        XCTAssertEqual(textsSent, [])
+
+        sut.finishedLoading(nextURL, canGoBack: true)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        XCTAssertEqual(textsSent, ["sign"])
+        XCTAssertEqual(sut.searchText, "sign")
+    }
+
+    // A page that comes back from the history can still show the results it had when the reader left it.
+    func test_aPageThatFinishedLoading_isToldTheBarIsEmpty() {
+        let sut = makeSearchingSUT()
+        sut.search(for: "bokmark")
+        sut.startedLoading(nextURL)
+        sut.finishedLoading(nextURL, canGoBack: true)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        textsSent = []
+
+        sut.startedLoading(startURL)
+        sut.finishedLoading(startURL, canGoBack: false)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+
+        XCTAssertEqual(textsSent, [""])
+    }
+
+    func test_aPageThatCannotSearch_afterOneThatCould_endsTheSearchAndHidesTheBar() {
+        let sut = makeSearchingSUT()
+        sut.startedLoading(nextURL)
+        sut.search(for: "sign")
+        sut.finishedLoading(nextURL, canGoBack: true)
+        searchesEnded = 0
+
+        sut.checkedSearch(found: false, page: sut.pageNumber)
+
+        XCTAssertFalse(sut.canSearch)
+        XCTAssertEqual(searchesEnded, 1)
+        XCTAssertEqual(sut.searchText, "")
+        XCTAssertEqual(textsSent, [])
+    }
+
+    func test_aFailedPage_endsTheSearchAndHidesTheBar() {
+        let sut = makeSearchingSUT()
+        sut.search(for: "bokmark")
+        sut.startedLoading(nextURL)
+        searchesEnded = 0
+
+        sut.failedLoading(URLError(.notConnectedToInternet))
+
+        XCTAssertFalse(sut.canSearch)
+        XCTAssertEqual(searchesEnded, 1)
+
+        // The page that loads on a retry brings the bar back.
+        sut.startedLoading(sut.retryURL)
+        sut.finishedLoading(sut.retryURL, canGoBack: true)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        XCTAssertTrue(sut.canSearch)
+    }
+
+    func test_anAnswerThatComesAfterThePageWasLeft_isIgnored() {
+        let sut = makeSUT()
+        sut.finishedLoading(startURL, canGoBack: false)
+        sut.startedLoading(nextURL)
+
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+
+        XCTAssertFalse(sut.canSearch)
+        XCTAssertEqual(textsSent, [])
+    }
+
+    // Regression: a page that is torn down before it answers, answers no. That answer can arrive after the
+    // next page has loaded and said yes, and it used to take the search bar away from that page.
+    func test_aNoFromAPageThatWasLeft_doesNotTakeTheBarFromTheNextPage() {
+        let sut = makeSUT()
+        sut.finishedLoading(startURL, canGoBack: false)
+        let asked = sut.pageNumber
+        sut.startedLoading(nextURL)
+        sut.finishedLoading(nextURL, canGoBack: true)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        sut.search(for: "sign")
+
+        sut.checkedSearch(found: false, page: asked)
+
+        XCTAssertTrue(sut.canSearch)
+        XCTAssertEqual(sut.searchText, "sign")
+        XCTAssertEqual(searchesEnded, 0)
+    }
+
+    func test_aCancelledLoad_handsThePageThatStaysWhatWasTypedMeanwhile() {
+        let sut = makeSearchingSUT()
+        sut.startedLoading(nextURL)
+        sut.search(for: "sign")
+
+        sut.failedLoading(URLError(.cancelled))
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+
+        XCTAssertTrue(sut.canSearch)
+        XCTAssertEqual(textsSent, ["sign"])
+    }
+
+    // Regression: WebKit reports some pages that come back from the history as cancelled loads, and the bar
+    // stayed hidden on a page that could search.
+    func test_aPageThatComesBackAsACancelledLoad_showsTheBarAgain() {
+        let sut = makeSearchingSUT()
+        sut.startedLoading(nextURL)
+        sut.finishedLoading(nextURL, canGoBack: true)
+        sut.checkedSearch(found: false, page: sut.pageNumber)
+        XCTAssertFalse(sut.canSearch)
+
+        sut.startedLoading(startURL)
+        sut.failedLoading(URLError(.cancelled))
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+
+        XCTAssertTrue(sut.canSearch)
+    }
+
+    func test_aFailedPage_keepsTheBarHiddenWhateverItAnswers() {
+        let sut = makeSearchingSUT()
+        sut.startedLoading(nextURL)
+        sut.failedLoading(URLError(.timedOut))
+
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+
+        XCTAssertFalse(sut.canSearch)
+        XCTAssertEqual(textsSent, [])
+    }
+
     // MARK: Private
 
-    private let startURL = URL(string: "https://help.example.com/help/reading-bookmark?icon=blue&theme=auto&app=3.1.4%20(1)%7CiPhone18,3%7C27.2")!
+    private var textsSent: [String] = []
+    private var searchesEnded = 0
+
+    private let nextURL = URL(string: "https://help.example.com/help/sign-in?theme=auto&search=app")!
+    private let startURL = URL(string: "https://help.example.com/help/reading-bookmark?icon=blue&theme=auto&app=3.1.4%20(1)%7CiPhone18,3%7C27.2&search=app")!
 
     private func makeSUT() -> HelpViewModel {
-        HelpViewModel(address: HelpAddress(base: URL(string: "https://help.example.com/help/")!), startURL: startURL)
+        let sut = HelpViewModel(address: HelpAddress(base: URL(string: "https://help.example.com/help/")!), startURL: startURL)
+        sut.showResults = { [weak self] text in self?.textsSent.append(text) }
+        sut.endSearch = { [weak self] in self?.searchesEnded += 1 }
+        return sut
+    }
+
+    /// A screen whose first page has loaded and can search, with nothing typed yet.
+    private func makeSearchingSUT() -> HelpViewModel {
+        let sut = makeSUT()
+        sut.finishedLoading(startURL, canGoBack: false)
+        sut.checkedSearch(found: true, page: sut.pageNumber)
+        textsSent = []
+        return sut
     }
 }
 

@@ -91,6 +91,8 @@
 "help.title" = "Ayuda";
 /* Accessibility label of the button that goes back to the previous help page. */
 "help.back" = "Atrás";
+/* Placeholder of the search field on the screen that shows the help pages. */
+"help.search" = "Busca en la ayuda";
 "setting.contact_us" = "Contáctanos";
 "setting.donate" = "Donar";
 "setting.share_app" = "Comparte la aplicación...";

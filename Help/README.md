@@ -2,6 +2,8 @@
 
 Short help topics for the Quran app on iPhone and iPad. Each topic answers one thing a person is trying to do, and has a link the team can paste into a reply: `https://ios.quran.app/help/<topic>`.
 
+The site is live at https://ios.quran.app/help/. It is still hidden from search engines; see Hosting.
+
 Topics are Markdown files. A build turns them into plain web pages: one page per topic, a home page with search, and nothing that needs a server.
 
 ```sh
@@ -187,6 +189,10 @@ bun run indexnow --send   # after a deploy: send the addresses that changed
 
 The site is a Cloudflare Worker that serves the files in `dist/` and runs no code. `cloudflare.config.ts` holds its settings: the Worker's name and the hostname. The hostname and the path come from `"url"` in `content/site.json`, so the address is written in one place.
 
+**Where the site is now.** The help center answers at its own address, https://ios.quran.app/help/. The Worker is in the Cloudflare account that holds the `quran.app` zone, with `ios.quran.app` as its own domain. It is still hidden from search engines there. It was built with `HELP_URL` set to that same address, and a build with `HELP_URL` treats its address as one that will go away. Hidden means four things: every page says `noindex`, `robots.txt` says `Disallow: /`, there is no IndexNow key file, and nothing is sent to search engines. Hiding ends with a build and a deploy without `HELP_URL`. That is a separate step, for when the site is ready to be found.
+
+CI has not moved yet. A push to `main` still deploys to the review site, through the repository variable `HELP_URL`. So `ios.quran.app` is deployed by hand for now; see "To deploy by hand" below.
+
 `dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, `_redirects`, which sends `/` to `/help/`, and `_headers`. `bun run preview` follows the same rules.
 
 **What a browser keeps.** The host sends every file with `Cache-Control: public, max-age=0, must-revalidate`: a browser keeps the file and asks the host whether it changed before each use. `_headers` is a list of addresses and the headers the host adds to them; the host reads it and does not serve it. The build writes it (`src/headers.ts`) with two kinds of rule:
@@ -203,15 +209,18 @@ bun run deploy:check   # checks the settings and the built files; uploads nothin
 bun run deploy         # uploads dist/ and makes it live
 ```
 
-To show the site at a temporary address, such as a Worker's own `workers.dev` address or a hostname in another account, set `HELP_URL` for the build and the deploy: `HELP_URL=https://<worker>.<subdomain>.workers.dev/help/ bun run build`, then the same for `bun run deploy`, with `CLOUDFLARE_ACCOUNT_ID` set to that account. The pages then use that address for links and previews, and ask search engines to stay out, because the address will go away. The first deploy to a new account prints the address; build and deploy again with it.
+To show the site at a temporary address, such as a Worker's own `workers.dev` address or a hostname in another account, set `HELP_URL` for the build and the deploy: `HELP_URL=https://<worker>.<subdomain>.workers.dev/help/ bun run build`, then the same for `bun run deploy`, with `CLOUDFLARE_ACCOUNT_ID` set to that account. The pages then use that address for links and previews, and ask search engines to stay out, because the address will go away. `HELP_URL` can also name the site's own address: the site is then at its address, and hidden. The first deploy to a new account prints the address; build and deploy again with it.
 
 Deploys happen in CI: a push to `main` that changes `Help/` runs the checks, downloads the pictures, builds, and deploys. When the site is built for its own address, with no `HELP_URL`, CI then tells IndexNow which pages changed. The deploy step reads two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the repository variable `HELP_URL` when the site is at a temporary address. The token needs to edit Workers and DNS records for the zone of the hostname, and nothing else.
 
-To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && bun run deploy`. The `cf` tool runs on Node.js, not Bun, so both have to be installed.
+To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && bun run deploy`. While the site is hidden, set `HELP_URL=https://ios.quran.app/help/` for both commands. The `cf` tool runs on Node.js, not Bun, so both have to be installed.
 
 ## Not done yet
 
-- The site is live at a temporary address for review, not at the address in `content/site.json`.
+- The site is live at its own address, `https://ios.quran.app/help/`, and still hidden from search engines. Hosting says what hidden means and how it ends.
+- CI still deploys to the review site. `ios.quran.app` is deployed by hand until the repository variable `HELP_URL` is removed and the two Cloudflare secrets are those of the account that holds the `quran.app` zone.
+- Before the site is opened to search engines: check that Cloudflare does not block search engines' and AI assistants' crawlers for the `quran.app` zone. After it is opened: add the site and its sitemap to Google Search Console and Bing Webmaster Tools, and link to it from the App Store page, Quran.com and this repository's README. Until something links to the site, search engines find it slowly.
+- The page data was checked by reading schema.org and Google's documentation. It has not been run through Google's Rich Results Test, which needs pages that Google can reach.
 - The host does not answer requests for part of a file. Clips still played and could be moved through in Safari on an iPhone simulator.
 - The app opens the help center from Settings only; no screen links to the page about itself yet.
 - 15 pictures on Arabic pages are still the English ones: those that need a signed-in app, an iPad or version 3.0, the Diagnostics screen and the Contact Us form.

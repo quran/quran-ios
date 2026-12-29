@@ -158,6 +158,36 @@ describe('the pages', () => {
       expect(homePage(site)).not.toContain(field);
       expect(homePage(site)).toContain('<input id="q" type="search"');
     });
+
+    test('every page has the list that search results go in, for the app\'s own search bar', () => {
+      for (const page of [topicPage(site, content.byId.get('sign-in')!), homePage(site), notFoundPage(site)]) {
+        expect(page).toContain('<div class="found" id="found" aria-live="polite"></div>');
+      }
+    });
+
+    test('a page learns from its address that the app has a search bar, and keeps it for the visit', () => {
+      // The script in the page's head, run here with stand-ins for what the browser gives it.
+      const script = topicPage(site, content.byId.get('sign-in')!).match(/<script>(\(function\(\)\{.*?\}\)\(\))<\/script>/s)![1]!;
+      const kept = new Map<string, string>();
+      const open = (query: string) => {
+        const dataset: Record<string, string> = {};
+        const storage = { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => void kept.set(key, value) };
+        new Function('document', 'location', 'sessionStorage', 'localStorage', script)(
+          { documentElement: { dataset, classList: { add() {} } } },
+          { search: query },
+          storage,
+          { getItem: () => null },
+        );
+        return dataset;
+      };
+      expect(open('').search).toBeUndefined();
+      expect(open('?search=app&app=3.1.4').search).toBe('app');
+      // The next page of the visit has no such address, and still knows.
+      expect(open('').search).toBe('app');
+      expect(open('').app).toBe('1');
+      // Any other value says the app has no search bar after all.
+      expect(open('?search=page').search).toBeUndefined();
+    });
   });
 
   test('the built folder mirrors the addresses the host serves', async () => {

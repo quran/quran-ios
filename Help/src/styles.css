@@ -291,7 +291,15 @@ html[data-app] .brand,html[data-app] .sharebtn,html[data-app] .looks,html[data-a
 [data-app] .top{position:static;border-bottom:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-app] .top .wrap{padding-block:10px 0}
 /* The home page has its own large search box, so inside the app its search row would be a second one. */
-html[data-app] body:has(#q) .top{display:none}
+html[data-app]:not(.searching) body:has(#q) .top{display:none}
+/* The app has its own search bar: the page shows no field, and the results take the place of the page. */
+[data-search=app] .find,[data-search=app] .hero .search,[data-search=app] [data-find]{display:none}
+[data-search=app] .top .wrap{min-height:0;padding-block:0}
+html.searching body>:not(.top){display:none}
+/* The app's search bar floats over the bottom of the page: a picture at full size stays clear of it. */
+[data-search=app] .viewer[open]{padding-bottom:84px}
+[data-search=app] .viewer img{max-height:calc(100dvh - 92px - var(--cap,0px))}
+html.searching .found{position:static;flex:1 1 100%;max-width:none;max-height:none;overflow:visible;margin:8px 0 24px;box-shadow:none}
 /* The line at the end of a topic has a wording for the app and one for a browser. */
 .stuck .inapp,[data-app] .stuck .inweb{display:none}
 [data-app] .stuck .inapp{display:inline}

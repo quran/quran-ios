@@ -35,7 +35,9 @@ public struct SettingsBuilder {
             quranDataService: container.quranDataService,
             legacyDataImportCoordinator: container.legacyDataImportCoordinator,
             likelyReadingBookmark: container.likelyReadingBookmark,
-            audioPlaybackBuilder: AudioPlaybackBuilder(),
+            audioPlaybackBuilder: AudioPlaybackBuilder(openHelp: { [container] topic, presenter in
+                HelpBuilder(container: container).present(topic, from: presenter)
+            }),
             audioDownloadsBuilder: AudioDownloadsBuilder(container: container),
             translationsListBuilder: TranslationsListBuilder(container: container),
             readingSelectorBuilder: ReadingSelectorBuilder(container: container),

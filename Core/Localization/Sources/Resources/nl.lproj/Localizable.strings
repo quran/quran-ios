@@ -176,6 +176,8 @@
 "reciters.all" = "Alle";
 /* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Alle (%@)";
+/* A line at the end of the reciter list, for someone who scrolled to the end without finding their reciter. "link.learn-more" follows it and opens the help page about asking for a reciter. */
+"reciters.not-found" = "Kun je een reciteerder niet vinden?";
 "audio.playing.action.modify" = "Wijzigen";
 /* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "%@ wordt afgespeeld";

@@ -7,6 +7,7 @@
 //
 
 import Combine
+import HelpFeature
 import NoorUI
 import QueuePlayer
 import QuranAudio
@@ -61,6 +62,19 @@ final class AdvancedAudioOptionsViewModel: ObservableObject {
 
     /// Asks before discarding the changes. The view controller sets it.
     var confirmDiscard: () -> Void = {}
+
+    /// Opens a help page over the sheet. The builder sets it, since the page opens over the sheet's screen.
+    var openHelp: ((HelpTopic) -> Void)?
+
+    /// Whether the sheet links to its help page.
+    var canOpenHelp: Bool {
+        openHelp != nil
+    }
+
+    /// The link under Playback ayah range: the page that explains every group of options on the sheet.
+    func openAudioOptionsHelp() {
+        openHelp?(.audioOptions)
+    }
 
     @Published var fromVerse: AyahNumber
     @Published var toVerse: AyahNumber

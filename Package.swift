@@ -628,10 +628,12 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "ReciterListFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "NoorUI",
             "ReciterService",
         ], testDependencies: [
+            "HelpFeature",
             "QuranAudio",
             "ReciterService",
             "ReciterServiceFake",
@@ -722,6 +724,7 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "AdvancedAudioOptionsFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "NoorUI",
             "ReciterListFeature",
@@ -729,9 +732,12 @@ private func featuresTargets() -> [[Target]] {
             "QuranLocalization",
             "UIx",
             "VLogging",
+        ], testDependencies: [
+            "HelpFeature",
         ]),
 
         target(type, name: "AudioBannerFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "Caching",
             "AppDependencies",

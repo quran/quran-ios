@@ -6,6 +6,7 @@
 //
 
 import Combine
+import HelpFeature
 import QuranAudio
 import ReciterService
 import VLogging
@@ -30,6 +31,13 @@ final class ReciterListViewModel: ObservableObject {
 
     let standalone: Bool
     weak var listener: ReciterListListener?
+    /// Opens a help page over the list. The builder sets it, since the page opens over the list's screen.
+    var openHelp: ((HelpTopic) -> Void)?
+
+    /// Whether the list ends with the line for someone who can't find their reciter.
+    var canOpenHelp: Bool {
+        openHelp != nil
+    }
 
     @Published var recentReciters: [Reciter] = []
     @Published var downloadedReciters: [Reciter] = []
@@ -52,6 +60,13 @@ final class ReciterListViewModel: ObservableObject {
 
         let selectedReciterId = currentReciter?.id ?? preferences.lastSelectedReciterId
         selectedReciter = allReciters.first { $0.id == selectedReciterId }
+    }
+
+    /// The line at the end of the list: the help page says to look under the first name, then how to ask for
+    /// a reciter.
+    func openMissingReciterHelp() {
+        logger.info("Reciters: open help about a missing reciter")
+        openHelp?(.requestReciterOrTranslation)
     }
 
     func selectReciter(_ reciter: Reciter) {

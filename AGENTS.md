@@ -62,6 +62,13 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Run `make test TARGET=LocalizationTests` after localization catalog changes.
 - Format user-facing numbers with `NumberFormatter.shared`, `lFormat`, or `MultipartText`, or give the formatter `Locale.fixedCurrentLocaleNumbers`, so every screen uses the same digits. Do not use `.formatted()`, `Locale.current`, or `.autoupdatingCurrent` for displayed numbers. A number passed to `lFormat` as `%@` must already be formatted one of these ways.
 
+## Help center
+
+- `Help/` is the help center: one Markdown topic per task in `Help/content/topics`, built into a static site with Bun. `Help/README.md` has the topic format, the wording rules and the commands.
+- Bold text in a topic is the app's exact English label. When you rename or remove an English string, or change the steps of a flow, update the topics that describe it in the same pull request. Search `Help/content/topics` for the label.
+- Run `bun run check` in `Help` after changing a topic or an English string that topics quote. It fails when a bold label is no longer in `Core/Localization/Sources/Resources/en.lproj`.
+- Pictures and clips are not in git. They are files in a GitHub Release, listed in `Help/media.json`. When a screen a picture shows has changed, say so in the pull request; do not commit pictures.
+
 ## Concurrency
 
 - Prefer `Sendable` on models/services crossing concurrency boundaries.

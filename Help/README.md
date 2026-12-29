@@ -84,7 +84,9 @@ Write a link where a sentence sends the reader to another topic, in place of the
 
 A clip is the same line with an `.mp4` file; it needs a still picture named `<clip>-still.jpg`. A clip plays while it is on screen and has a button to pause it, and a drag along the line under it moves through it. For a reader who asked their device for less motion, it waits for a tap and plays once.
 
-**Then list the topic** in a section in `content/site.json`. The build says so if you forget.
+**Then list the topic** in a section in `content/site.json`. The build says so if you forget. Add the questions a person would type to `test/questions.json`, so search keeps finding the topic.
+
+**To remove a topic,** delete its file and its entry in `content/site.json`, and remove the links and `related` lines in other topics that point to it. The build fails while one is left. Its address then shows the page for a missing address.
 
 ### Wording
 

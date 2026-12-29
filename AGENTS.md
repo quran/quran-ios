@@ -65,7 +65,10 @@ Keeping these commands green locally should keep the CI workflow green as well.
 ## Help center
 
 - `Help/` is the help center: one Markdown topic per task in `Help/content/topics`, built into a static site with Bun. `Help/README.md` has the topic format, the wording rules and the commands.
-- Bold text in a topic is the app's exact English label. When you rename or remove an English string, or change the steps of a flow, update the topics that describe it in the same pull request. Search `Help/content/topics` for the label.
+- Keep the topics true to the app. A change a user can see belongs in the same pull request as its help text: a renamed or removed string, a moved button, a changed step or a changed limit. Search `Help/content/topics` for the label or the feature's name. Bold text in a topic is the app's exact English label.
+- A new feature that a user has to find or learn gets a new topic: add the file, list it in a section in `Help/content/site.json`, and add the questions a user would type to `Help/test/questions.json`. Mark it `draft: true` until the steps were followed on a running app.
+- A feature that changed for existing users is explained in a "what changed" topic (`type: changed`), such as `bookmarks-in-3-1`, which says where each old thing went.
+- When a feature is removed, remove its topic, its entry in `site.json`, and the links and `related` lines that point to it. The build fails while one is left. If the topic's link was shared with users, say so in the pull request, because that address stops working.
 - Run `bun run check` in `Help` after changing a topic or an English string that topics quote. It fails when a bold label is no longer in `Core/Localization/Sources/Resources/en.lproj`.
 - Pictures and clips are not in git. They are files in a GitHub Release, listed in `Help/media.json`. When a screen a picture shows has changed, say so in the pull request; do not commit pictures.
 

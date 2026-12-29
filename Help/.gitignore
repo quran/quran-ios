@@ -1,0 +1,11 @@
+# The repo's root .gitignore ignores package.json; this folder needs its own.
+!package.json
+node_modules/
+dist/
+# Pictures and clips live in a GitHub Release, not in git. `bun run media pull` fills this folder.
+.media/
+# The pages `bun run check` builds without pictures, kept apart so the check never empties dist/.
+.check/
+# Written by the `cf` tool. A .env file can hold a Cloudflare token.
+.cloudflare/
+.env*

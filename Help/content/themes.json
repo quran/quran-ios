@@ -1,0 +1,10 @@
+[
+  { "id": "navy-gold", "name": "Navy & Gold", "icon": "app-icon-navy-gold.png", "accent": { "light": "#000066", "dark": "#E2AF56", "onDark": "#000A3D" }, "default": true },
+  { "id": "teal-white", "name": "Teal & White", "icon": "app-icon-teal-white.png", "accent": { "light": "#1B6B71", "dark": "#2BA9B2", "onDark": "#00292D" } },
+  { "id": "black-gold", "name": "Black & Gold", "icon": "app-icon-black-gold.png", "accent": { "light": "#7A5503", "dark": "#E2AF56", "onDark": "#161616" } },
+  { "id": "blue", "name": "Blue", "icon": "app-icon-blue.png", "accent": { "light": "#025F9D", "dark": "#56B1FE", "onDark": "#00163D" } },
+  { "id": "purple", "name": "Purple", "icon": "app-icon-purple.png", "accent": { "light": "#8D19CB", "dark": "#CE90FE", "onDark": "#330066" } },
+  { "id": "red", "name": "Red", "icon": "app-icon-red.png", "accent": { "light": "#BA0120", "dark": "#FE8881", "onDark": "#3D0000" } },
+  { "id": "orange", "name": "Orange", "icon": "app-icon-orange.png", "accent": { "light": "#9B3F01", "dark": "#FF8B52", "onDark": "#3A1400" } },
+  { "id": "green", "name": "Green", "icon": "app-icon-green.png", "accent": { "light": "#03694E", "dark": "#1EC192", "onDark": "#011B11" } }
+]

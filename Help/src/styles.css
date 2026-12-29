@@ -1,0 +1,328 @@
+/* Layout idea: one reading column built for a phone web view; a section rail joins it on wide screens.
+   Step numbers sit in a double ring, like the ayah markers on a mushaf page. */
+:root{
+  /* Page colors: plain neutrals. An off-white page with white cards and hairlines; in dark, black with
+     near-black cards. The only colors on a page are the app icon's accent and the amber of a warning box. */
+  --bg:#fafafa; --surface:#ffffff; --ink:#171717; --soft:#666666; --line:#e8e8e8; --wash:#f2f2f2; --frame:#171717;
+  --team:#fff6dd; --team-line:#e2c477; --team-ink:#7a5510;
+  --warn:#fff8eb; --warn-line:#f0d49b; --warn-ink:#8a5200;
+  /* The app icon's accent, and the color of text drawn on it. The build appends the real values for each
+     icon from content/themes.json; these only show if that part is missing. */
+  --accent:#000066; --on-accent:#ffffff;
+  --display:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000; --surface:#0a0a0a; --ink:#ededed; --soft:#a1a1a1; --line:#2a2a2a; --wash:#1a1a1a; --frame:#3a3a3a;
+  --team:#2a2410; --team-line:#6d5a22; --team-ink:#f0c97a;
+  --warn:#1c1500; --warn-line:#4a3a0c; --warn-ink:#f5b944;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#0a0a0a; --ink:#ededed; --soft:#a1a1a1; --line:#2a2a2a; --wash:#1a1a1a; --frame:#3a3a3a;
+  --team:#2a2410; --team-line:#6d5a22; --team-ink:#f0c97a;
+  --warn:#1c1500; --warn-line:#4a3a0c; --warn-ink:#f5b944;
+  color-scheme:dark}
+/* The font is served with the site. Each file holds one script, and a browser loads only the ones a page uses. */
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/readex-pro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/readex-pro-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/readex-pro-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}b{font-weight:600}
+.leadin{font-weight:500;color:var(--accent)}
+code{font:.86em var(--mono);background:var(--wash);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+::selection{background:var(--accent);color:var(--on-accent)}
+a{color:inherit}
+/* A link inside a sentence. */
+.ln{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ln:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+
+/* top bar */
+.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}}
+.top .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:8px}
+.brand{font:600 18px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px;color:var(--ink);padding-block:6px}
+.brand img{width:28px;height:28px;border-radius:7px;display:block}
+.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tab{background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:400;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.tab:hover{background:var(--wash)}
+.tab[aria-current=page],.tab[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
+
+/* search from any page: a panel under the top bar */
+.finder{flex:1 1 100%;padding-bottom:6px}
+.finder .search{margin-top:0;max-width:none}
+.found{margin-top:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;max-height:min(62vh,520px);overflow:auto;overscroll-behavior:contain}
+.found:empty{display:none}
+.found a{display:block;padding:12px 16px;text-decoration:none;border-bottom:1px solid var(--line)}
+.found a:last-child{border-bottom:0}
+.found a:hover,.found a:focus-visible{background:var(--wash)}
+.found h3{font-size:16px;line-height:1.3}
+.found p{font-size:14px;color:var(--soft);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.found .none{padding:14px 16px;font-size:15px;color:var(--soft)}
+.found .all{font-weight:500;color:var(--accent)}
+html{scroll-padding-top:72px}
+
+/* hero */
+.hero{color:var(--ink);border-bottom:1px solid var(--line);padding-block:clamp(20px,4vw,44px) clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;max-width:16ch;letter-spacing:-.02em}
+.hero p{color:var(--soft);margin-top:12px;max-width:52ch}
+.search{margin-top:24px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;max-width:620px;color:var(--ink)}
+.search svg{flex:none;opacity:.55}
+.search input{flex:1;border:0;background:none;padding:13px 0;font-size:18px;outline:none;color:var(--ink)}
+.search input::placeholder{color:var(--soft)}
+.search:focus-within{outline:3px solid var(--accent)}
+.tries{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft);align-items:center}
+.tries button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);cursor:pointer;font-weight:400}
+.tries button:hover{background:var(--wash)}
+
+/* home lists */
+main{padding-block:clamp(24px,4vw,48px) 72px}
+.cols{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rail{position:sticky;top:88px;display:grid;gap:2px;font-size:15px}
+.rail a{text-decoration:none;padding:7px 12px;border-radius:10px;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+.rail a:hover{background:var(--wash);color:var(--ink)}
+.rail a span{font-variant-numeric:tabular-nums;opacity:.7}
+.rail h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:500;padding:0 12px 8px}
+.sec{scroll-margin-top:16px}.sec+.sec{margin-top:44px}
+.sec>h2{font-size:26px;line-height:1.15}
+.sec>p{color:var(--soft);margin-top:4px}
+.list{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:15px 18px;text-decoration:none;align-items:center}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{background:var(--wash)}
+.row h3{font-size:17px;font-weight:500;line-height:1.3}
+.row p{grid-column:1;color:var(--soft);font-size:15px;line-height:1.4}
+.row .go{grid-row:1/span 3;grid-column:2;color:var(--soft);font-size:20px}
+.chip{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:var(--wash);border:1px solid var(--line);color:var(--soft);vertical-align:2px;white-space:nowrap}
+.none{padding:28px 18px;color:var(--soft)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:grid;gap:6px;align-content:start}
+.pick:hover{border-color:var(--accent)}
+.pick h3{font-size:17px;font-weight:500;line-height:1.3}.pick p{font-size:15px;color:var(--soft);line-height:1.4}
+
+/* topic */
+.crumbrow{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:40px;margin-top:-6px}
+.crumb{font-size:14px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Share or copy the page's link. Quiet, because it is for the person who sends the page, not the one who reads it. */
+.sharebtn{display:none;flex:none;align-items:center;gap:7px;min-width:40px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--soft);font-size:14px;cursor:pointer}
+.js .sharebtn{display:inline-flex}
+.sharebtn:hover{background:var(--wash);color:var(--ink)}
+.sharebtn svg{display:none;flex:none}
+.sharebtn:not(.share):not(.done) .i-link,.sharebtn.share:not(.done) .i-share,.sharebtn.done .i-done{display:block}
+.sharebtn.done{color:var(--accent);border-color:var(--accent)}
+.crumb a{display:inline-block;padding-block:9px;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
+.topic{max-width:760px}
+.topic h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;margin-top:10px;letter-spacing:-.02em}
+.lead{font-size:20px;line-height:1.45;margin-top:14px}
+.btn{border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.steps{margin-top:34px;display:grid;gap:30px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.n{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font:500 16px/1 var(--display);color:var(--accent);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--accent);font-variant-numeric:tabular-nums}
+.step p{padding-top:7px}
+.intro{margin-top:22px;max-width:62ch}
+.ways{margin-top:30px;font-weight:500}.ways+.steps{margin-top:18px}
+.steps.plain .n{width:14px;height:14px;margin:13px 13px 0;box-shadow:none;border-width:2px}
+.shots{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.topic>.shots{margin-top:24px}
+.step .shots{grid-column:2;margin-top:12px}
+/* A row of pictures right after the steps lines up with the steps' text, not with their numbers. */
+.steps+.shots{margin-inline-start:58px}
+.shots figure{flex:0 1 240px}.shots figure.w{flex-basis:330px}
+video.phone{object-fit:cover}
+/* A picture is a link to itself: a tap shows it full size. */
+.zoom{display:block;cursor:zoom-in;border-radius:30px}
+/* A clip, with the button and the line the script adds over it. */
+.clip{position:relative}
+.clip video{cursor:pointer}
+/* The play button and the line sit under the clip, so they never cover what the clip shows. */
+/* A drag along the line must move through the clip, not start selecting text, which is what Safari does with a
+   slow drag unless told otherwise. */
+.clipctl{display:flex;align-items:center;gap:10px;margin-top:8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.clipbtn{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.clipbtn:hover{border-color:var(--accent)}
+.clipbtn svg{display:block}
+.clipline{position:relative;flex:1;height:26px}
+.clipbar{position:absolute;inset-inline:0;top:11px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;pointer-events:none;transition:height .12s,top .12s}
+.clipbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+/* The line is also a slider: drag along it to move through the clip. The slider itself is not drawn; it lies
+   over the line with a taller area to touch. */
+.clipseek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}
+.clipseek:hover+.clipbar,.clipseek:active+.clipbar,.clipseek:focus-visible+.clipbar{height:8px;top:9px}
+.clipseek:active+.clipbar i{transition:none}
+.clipseek:focus-visible+.clipbar{outline:3px solid var(--accent);outline-offset:2px}
+/* The full-size view of a picture. The picture is as large as the screen allows, with the close button on
+   its top corner at the start side. A tap anywhere closes the view. */
+.viewer{border:0;padding:0;margin:0;background:none;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;cursor:zoom-out;color:#f2f2f2}
+.viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px}
+.viewer::backdrop{background:rgb(0 0 0/.9)}
+.viewer figure{display:contents}
+.viewpic{position:relative;flex:none;line-height:0}
+/* --cap is the height the caption takes, which the script measures, so the picture gets all the rest. */
+.viewer img{display:block;width:auto;height:auto;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px - var(--cap,0px));border-radius:22px;background:#ececec}
+.viewclose{position:absolute;top:10px;inset-inline-start:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgb(0 0 0/.62);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1.5px rgb(255 255 255/.55)}
+.viewclose:hover{background:rgb(0 0 0/.8)}
+.viewer:focus-visible{outline:none}
+.viewclose:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.viewer figcaption{flex:none;color:#d9d9d9;max-width:46ch;margin:0;padding-bottom:4px}
+.viewer figcaption:empty{display:none}
+html:has(.viewer[open]){overflow:hidden}
+.phone{display:block;width:100%;height:auto;border:4px solid var(--frame);border-radius:30px;background:#ececec}
+.phone.wide{border-radius:20px}
+/* A caption sits centered under its picture, like the picture's own label. */
+figcaption{font-size:14px;line-height:1.4;color:var(--soft);margin-top:8px;text-align:center;text-wrap:balance}
+/* Picture focus: a short frame that shows the top or the bottom of a tall screenshot, fading at the cut. */
+.phone.top,.phone.bottom{aspect-ratio:9/8;object-fit:cover}
+.phone.top{object-position:top;border-bottom-width:0;border-end-start-radius:0;border-end-end-radius:0;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.phone.bottom{object-position:bottom;border-top-width:0;border-start-start-radius:0;border-start-end-radius:0;-webkit-mask-image:linear-gradient(transparent,#000 20%);mask-image:linear-gradient(transparent,#000 20%)}
+/* A small picture of a button, inside a sentence. */
+.bp{display:inline-block;width:26px;height:26px;vertical-align:-7px;border-radius:7px;border:1px solid var(--line);background:#f2f2f2}
+.lead .bp{vertical-align:-6px}
+.nb{white-space:nowrap}
+/* In dark, a button picture is turned dark with its colors kept, so it does not glare. The border is given as
+   its opposite, because the filter turns it too. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bp{filter:invert(1) hue-rotate(180deg);border-color:#d5d5d5}}
+:root[data-theme="dark"] .bp{filter:invert(1) hue-rotate(180deg);border-color:#d5d5d5}
+/* What a topic needs before step 1. */
+.needs{margin-top:14px;display:grid;gap:5px;color:var(--soft);font-size:15px}
+.needs li{display:flex;gap:9px;align-items:flex-start}
+.needs svg{flex:none;color:var(--accent);margin-top:3px}
+.know{margin-top:38px;border-top:1px solid var(--line);padding-top:16px}
+.know h2,.rel h2{font-size:20px}
+.know ul{margin-top:10px;display:grid;gap:9px}
+.know li{padding-inline-start:20px;position:relative}
+.know li .shots{margin-block:12px 14px}
+.know li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.warn{margin-top:22px;padding:12px 16px 13px;border:1px solid var(--warn-line);border-radius:12px;background:var(--warn);overflow-wrap:break-word}
+.warnhead{display:flex;align-items:center;gap:7px;font:600 14px/1.3 var(--display);color:var(--warn-ink);margin-bottom:3px}
+.warnhead svg{flex:none}
+.know li.warn{margin-block:5px;padding-inline-start:16px}
+.know li.warn::before{content:none}
+.table{margin-top:28px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:start;padding:11px 14px;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+tbody th{font-weight:500}
+.rel{margin-top:38px}
+.row.slim{padding-block:13px}
+.row.slim p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.row.slim .go{grid-row:1/span 2}
+.stuck{margin-top:38px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:16px}
+
+/* tags, drafts and pictures still to add */
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;font-weight:400;line-height:1;padding:5px 10px;border-radius:999px;background:var(--wash);color:var(--soft);text-decoration:none;border:1px solid var(--line);white-space:nowrap}
+a.tag{padding:12px 13px;font-size:13px}
+a.tag:hover{border-color:var(--accent);color:var(--ink)}
+.row .tags,.pick .tags{grid-column:1;margin-top:6px}
+.browse{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.browse a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:400}
+.browse a:hover{background:var(--wash)}
+.browse a[aria-current=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.draft{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;padding:6px 12px;border-radius:10px;background:var(--team);border:1px dashed var(--team-line);color:var(--team-ink)}
+.todo{flex:0 1 240px;border:1.5px dashed var(--team-line);border-radius:14px;background:var(--team);padding:12px 14px;font-size:14px;line-height:1.4;color:var(--team-ink)}
+.todo b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.topic .tags{margin-top:16px}
+/* screen maps */
+.maptabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.maptabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;font-size:15px;cursor:pointer;font-weight:400}
+.maptabs button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
+.map{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,40px);margin-top:18px;align-items:start}
+.mapfig{position:relative}
+/* A number sits beside its control, not on it, and is small so it hides little. Its area to tap is larger. */
+.spot{position:absolute;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:600 12.5px/1 var(--display);display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 2px var(--on-accent),0 1px 6px #0006;font-variant-numeric:tabular-nums}
+.spot::after{content:"";position:absolute;inset:-9px}
+.spot:hover{background:var(--on-accent);color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 1px 6px #0006}
+.maplist{display:grid;gap:14px}
+.maplist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.maplist .n{width:32px;height:32px;font-size:14px;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3px var(--accent)}
+.maplist .spotname{display:block;font-weight:500}
+.maplist a{display:block;color:var(--soft);font-size:15px;width:fit-content;padding-block:7px;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
+.maplist a:hover{color:var(--ink);text-decoration-color:var(--accent)}
+.inmap{margin-top:26px}
+.maplist p{color:var(--soft);font-size:15px;line-height:1.45}
+.maplist li{scroll-margin-top:84px}
+.maplist li:target .n{background:var(--accent);color:var(--on-accent);box-shadow:none}
+@media (max-width:620px){.map{grid-template-columns:minmax(0,1fr)}.mapfig{max-width:260px;margin-inline:auto;width:100%}}
+[dir=rtl] .sep{display:inline-block;transform:scaleX(-1)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+/* Light and dark switch. It needs the script, so it only shows once the script has run. */
+.looks{display:none;align-items:center;gap:10px}
+.js .looks{display:flex}
+.looks div{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--surface)}
+.looks button{border:0;background:none;border-radius:999px;padding:10px 14px;font-size:13.5px;color:var(--soft);cursor:pointer}
+.looks button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:500}
+
+/* On a narrow screen the list of sections is a row of chips that jump down the page. */
+@media (max-width:820px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:22px}
+  .rail{position:static;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw)}
+  .rail::-webkit-scrollbar{display:none}
+  .rail h2,.rail a span{display:none}
+  .rail a{flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:8px 14px}
+}
+/* On a phone a row in a list is its title and 2 lines of its answer, so a list of topics can be scanned. */
+@media (max-width:600px){
+  .list .row p,.pick p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .list .row.slim p{-webkit-line-clamp:1}
+  .list .row .tags,.pick .tags{display:none}
+  .picks{grid-template-columns:minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .pick{border:0;border-radius:0;padding:14px}
+  .pick+.pick{border-top:1px solid var(--line)}
+}
+/* On a phone, a table of 3 columns or more is 1 card per row. Each cell shows its column heading as a label. */
+@media (max-width:600px){
+  .table.cards{border:0;background:none;overflow:visible}
+  .table.cards table,.table.cards tbody,.table.cards tr,.table.cards th,.table.cards td{display:block}
+  .table.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.cards tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 16px 14px}
+  .table.cards tr+tr{margin-top:10px}
+  .table.cards th,.table.cards td{border:0;padding:0}
+  .table.cards tbody th{font-size:17px}
+  .table.cards td{margin-top:9px}
+  .table.cards td::before{content:attr(data-label);display:block;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-bottom:1px}
+  thead th{white-space:normal}
+  th,td{overflow-wrap:break-word}
+  /* Pictures that belong together are one row to swipe. It runs to the edge of the screen, and the next
+     picture shows a little, which is what says there is more. */
+  /* The row runs to both edges of the screen, so a picture that is scrolled away slides off the screen and is
+     not cut at the text's edge. --in is how far the row's place is from the page's own edge. */
+  .topic .shots.swipe{--in:0px;--edge:max(16px,4vw);flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1*(var(--in) + var(--edge))) calc(-1*var(--edge));padding-inline:calc(var(--in) + var(--edge)) var(--edge);scroll-padding-inline-start:calc(var(--in) + var(--edge))}
+  .step .shots.swipe,.steps+.shots.swipe{--in:58px}
+  .know li .shots.swipe{--in:20px}
+  .shots.swipe::-webkit-scrollbar{display:none}
+  .shots.swipe figure{flex:0 0 240px;scroll-snap-align:start}
+  .shots.swipe figure.w{flex-basis:300px}
+  .shots.pair{flex-wrap:nowrap}
+  .shots.pair figure{flex:1 1 0}
+  .shots.pair .phone{border-width:3px;border-radius:22px}
+  .sharebtn{padding:0;justify-content:center}
+  .sharebtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sharebtn.say{padding:0 12px}
+  .sharebtn.say span{position:static;width:auto;height:auto;clip-path:none}
+}
+@media (max-width:520px){.browse{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.browse a{flex:none}body{font-size:16px}.step{grid-template-columns:36px minmax(0,1fr);gap:4px 10px}.steps+.shots{margin-inline-start:46px}.step .shots.swipe,.steps+.shots.swipe{--in:46px}.n{width:34px;height:34px;font-size:14px}.steps.plain .n{width:12px;height:12px;margin:11px 11px 0}.step p{padding-top:5px}.lead{font-size:18px}.row{padding:14px}}
+
+/* Added for the built site. */
+.js .mappanel:not(.on){display:none}
+.found .row,.list .row{cursor:pointer}
+video.phone{background:#000}
+.notfound{padding-block:48px}
+.notfound h1{font-size:clamp(26px,4vw,36px)}
+.notfound>p{margin-top:12px;color:var(--soft)}
+.notfound .ways2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.notfound .rel{max-width:760px}
+/* A search that found nothing still offers the most asked topics and a way to write to us. */
+.found .foundhead{font:500 12px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.found .foundhead{padding:12px 16px 4px}
+.nonewrite{margin-top:16px}

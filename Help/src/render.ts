@@ -157,6 +157,8 @@ interface Page {
   article?: boolean;
   /** Keeps the page out of search engines: a page that is not an answer yet, or not a page at all. */
   unlisted?: boolean;
+  /** The page is shown at any address that has no page, so it has no address of its own to name. */
+  missing?: boolean;
   /** More lines for the head, such as the page's place in the site for search engines. */
   head?: string;
   /** The page has a search box of its own, so its top bar has none: the home page. */
@@ -166,7 +168,7 @@ interface Page {
 /** The page color in light and in dark, for the browser's own bars. They match --bg in styles.css. */
 const BAR_COLORS = { light: '#fafafa', dark: '#000000' };
 
-function page(build: Build, { title, description, path, body, article, unlisted, head, ownSearch }: Page): string {
+function page(build: Build, { title, description, path, body, article, unlisted, missing, head, ownSearch }: Page): string {
   const { content, base } = build;
   const root = rootOf(build);
   const { site, themes, lang } = content;
@@ -174,7 +176,7 @@ function page(build: Build, { title, description, path, body, article, unlisted,
   const url = content.url + path;
   // The same page in each language, for search engines and for the link in the footer that switches language.
   const others = (build.languages ?? []).filter(other => other.code !== lang.code);
-  const alternates = others.length
+  const alternates = others.length && !missing
     ? [...(build.languages ?? []), { code: 'x-default', url: build.languages![0]!.url }].map(other => `<link rel="alternate" hreflang="${other.code}" href="${other.url}${path}">`)
     : [];
   const switches = others.map(other => `<a class="lang" href="${other.base}${path}" lang="${other.code}" hreflang="${other.code}">${escapeHtml(other.name)}</a>`).join('');
@@ -184,13 +186,13 @@ function page(build: Build, { title, description, path, body, article, unlisted,
   const words = escapeHtml(JSON.stringify(Object.fromEntries(['share', 'copied', 'copyFail', 'close', 'play', 'pause', 'seek'].map(key => [key, s[key]!]))));
   const meta = [
     `<meta name="description" content="${escapeHtml(description)}">`,
-    `<link rel="canonical" href="${url}">`,
+    missing ? '' : `<link rel="canonical" href="${url}">`,
     ...alternates,
     `<meta property="og:type" content="${article ? 'article' : 'website'}">`,
     `<meta property="og:site_name" content="${escapeHtml(site.name)}">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
     `<meta property="og:description" content="${escapeHtml(description)}">`,
-    `<meta property="og:url" content="${url}">`,
+    missing ? '' : `<meta property="og:url" content="${url}">`,
     // One picture for every shared link: the app icon and the site's name. The title and description above
     // say what the page is.
     `<meta property="og:image" content="${site.url}assets/card.jpg">`,
@@ -246,12 +248,15 @@ ${body}
 `;
 }
 
-/** "If this page did not solve the problem", with a link straight to the Contact Us form. */
+/**
+ * "If this page did not solve the problem", with a link straight to the Contact Us form. In a browser a second
+ * sentence says where the form is in the app. Inside the app the page shows another one in its place, which says
+ * what the form already knows. That one is true only inside the app, so it is not in the page's text, where a
+ * search engine would read it: it waits in an attribute, and the stylesheet draws it when the page is in the app.
+ */
 const stuck = (site: Build) => {
   const { strings, contact } = site.content.site;
-  const words = (key: string) => rich(site, strings[key]!.replace('{contact}', contact.form));
-  // In a browser the line also says where the form is in the app. Inside the app it says what the form already knows.
-  return `<p class="stuck"><span class="inweb">${words('stuck')}</span><span class="inapp">${words('stuckApp')}</span></p>`;
+  return `<p class="stuck" data-inapp="${escapeHtml(strings.stuckApp!)}">${rich(site, strings.stuck!.replace('{contact}', contact.form))} <span class="inweb">${rich(site, strings.stuckWeb!)}</span></p>`;
 };
 
 const NEED_ICONS: Record<string, string> = {
@@ -319,6 +324,8 @@ export function topicPage(site: Build, topic: Topic): string {
   const note = (item: Topic['know'][number]) => (item.warning ? `<li class="warn">${warning(site, item.text)}</li>` : `<li>${rich(site, item.text)}${shots(site, item.media)}</li>`);
   // The share button needs the script, so it shows once the script has run. On a phone it opens the share sheet.
   const share = `<button class="sharebtn" type="button" id="copy">${LINK_ICON}${SHARE_ICON}${DONE_ICON}<span>${escapeHtml(s.copy!)}</span></button>`;
+  // The article is the topic alone. What follows it is in an aside: other topics' answers, the tags and the line
+  // about writing to us are not part of this topic's answer, and a search engine should not quote them as such.
   const body = `<main><div class="wrap"><article class="topic">
   <div class="crumbrow"><p class="crumb"><a href="${base}">${escapeHtml(content.site.name)}</a> <span class="sep" aria-hidden="true">›</span> <a href="${base}#sec-${section.id}">${escapeHtml(section.title)}</a> <span class="chip">${escapeHtml(content.site.typeLabels[topic.type])}</span></p>${share}</div>
   <h1>${escapeHtml(topic.title)}</h1>
@@ -329,10 +336,12 @@ export function topicPage(site: Build, topic: Topic): string {
   ${topic.blocks.map((item, index) => block(site, item, topic.blocks[index + 1])).join('\n  ')}
   ${topic.know.length ? `<section class="know"><h2>${escapeHtml(s.know!)}</h2><ul role="list">${topic.know.map(note).join('')}</ul></section>` : ''}
   ${updated}
+</article>
+<aside class="more">
   ${related.length ? `<section class="rel"><h2>${escapeHtml(s.related!)}</h2><div class="list">${related.map(other => slimRow(site, other)).join('')}</div></section>` : ''}
   ${tagsHtml(site, topic, true)}
   ${stuck(site)}
-</article></div></main>`;
+</aside></div></main>`;
   return page(site, {
     // People search for "iPhone" and "Quran app", so a topic's title ends with those words, not with the site's name.
     title: `${topic.title} · ${s.titleSuffix}`,
@@ -410,7 +419,7 @@ export function notFoundPage(site: Build): string {
   <p class="ways2"><a class="btn" href="${base}?find=1" data-find>${SEARCH_ICON(16)}${escapeHtml(s.searchHelp!)}</a><a class="btn ghost" href="${base}">${escapeHtml(s.allTopics!)}</a></p>
   <section class="rel"><h2>${escapeHtml(s.mostAsked!)}</h2><div class="list">${picks}</div></section>
 </div></main>`;
-  return page(site, { title: `${s.notFound} · ${content.site.name}`, description: s.notFoundHint!, path: '', body, unlisted: true });
+  return page(site, { title: `${s.notFound} · ${content.site.name}`, description: s.notFoundHint!, path: '', body, unlisted: true, missing: true });
 }
 
 /** What the browser needs to search and to draw results. */

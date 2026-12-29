@@ -461,13 +461,53 @@ describe('the pages', () => {
     expect(html).toContain('<ul role="list">');
   });
 
-  test('the end of a topic links to the Contact Us form, and Related is short rows', () => {
+  describe('the end of a topic', () => {
     const html = topicPage(site, content.byId.get('sign-in')!);
-    expect(html).toContain(`<a class="ln" href="${content.site.contact.form}" rel="noopener">`);
-    // One wording for a browser and one for inside the app; the page shows the one that fits.
-    expect(html).toMatch(/<p class="stuck"><span class="inweb">.*Settings › Contact Us.*<\/span><span class="inapp">.*<\/span><\/p>/);
-    expect(html).toContain('<a class="row slim" href="/help/new-phone">');
-    expect(html.indexOf('class="rel"')).toBeLessThan(html.indexOf('class="tags"'));
+    const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
+    const after = html.slice(html.indexOf('<aside class="more">'), html.indexOf('</aside></div></main>'));
+    /** What a page says, as a search engine reads it: the text, without the tags and what they carry. */
+    const textOf = (markup: string) => markup.replace(/<[^>]*>/g, ' ');
+
+    test('links to the Contact Us form, and Related is short rows', () => {
+      expect(after).toContain(`<a class="ln" href="${content.site.contact.form}" rel="noopener">`);
+      expect(after).toContain('<a class="row slim" href="/help/new-phone">');
+      expect(after.indexOf('class="rel"')).toBeLessThan(after.indexOf('class="tags"'));
+      expect(after.indexOf('class="tags"')).toBeLessThan(after.indexOf('class="stuck"'));
+    });
+
+    test('is outside the article, so the article is the topic alone', () => {
+      expect(html.indexOf('</article>')).toBeLessThan(html.indexOf('<aside class="more">'));
+      // Still inside <main>, which the app's search hides as a whole while its results show.
+      expect(html.indexOf('</aside>', html.indexOf('<aside class="more">'))).toBeLessThan(html.indexOf('</main>'));
+      expect(article).toContain('<h1>');
+      expect(article).toContain('class="know"');
+      for (const part of ['class="rel"', 'class="row slim"', 'class="tags"', 'class="stuck"']) expect(article).not.toContain(part);
+      // No other topic's answer is in the article for a search engine to quote as this topic's.
+      for (const id of content.byId.get('sign-in')!.related) expect(textOf(article)).not.toContain(content.byId.get(id)!.title);
+    });
+
+    test('says once where to write, and its text says nothing that is true only inside the app', () => {
+      expect(after).toContain(
+        `<p class="stuck" data-inapp="The form already includes your app version and device."><b>If this page did not solve the problem</b>, <a class="ln" href="${content.site.contact.form}" rel="noopener">write to us</a>. <span class="inweb">The same form opens in the app from <b>Settings › Contact Us</b>, and there it already includes your app version and device.</span></p>`,
+      );
+      const text = textOf(html);
+      expect(text.match(/If this page did not solve the problem/g)?.length).toBe(1);
+      expect(text).not.toContain('The form already includes');
+      expect(html).not.toContain('class="inapp"');
+    });
+
+    test('inside the app shows the app\'s sentence in place of the browser\'s, from the first paint', () => {
+      // The page knows it is in the app before it is drawn (the script in its head sets data-app), and the
+      // stylesheet does the rest: it hides one sentence and draws the other from the attribute.
+      const css = readFileSync(join(HELP_DIR, 'src/styles.css'), 'utf8');
+      expect(css).toContain('[data-app] .stuck .inweb{display:none}');
+      expect(css).toContain('[data-app] .stuck::after{content:attr(data-inapp)}');
+    });
+
+    test('an in-app sentence with a bold label or a link is reported, because an attribute holds plain words', () => {
+      const marked = { ...content, site: { ...content.site, strings: { ...content.site.strings, stuckApp: 'The form has your **version**.' } } };
+      expect(checkContent(marked).join('\n')).toContain('"stuckApp" is plain words');
+    });
   });
 
   test('the page for an address that does not exist offers search, all topics and the most asked topics', () => {
@@ -475,6 +515,25 @@ describe('the pages', () => {
     expect(html).toContain('href="/help/?find=1" data-find');
     expect(html).toContain('<a class="btn ghost" href="/help/">');
     for (const id of content.site.popular) expect(html).toContain(`<a class="row slim" href="/help/${id}">`);
+  });
+
+  test('the page for an address that does not exist names no address of its own', () => {
+    const shown = [
+      { code: 'en', name: 'English', url: content.url, base: '/help/' },
+      { code: 'ar', name: 'العربية', url: `${content.url}ar/`, base: '/help/ar/' },
+    ];
+    const all = { ...site, languages: shown };
+    const missing = notFoundPage(all);
+    for (const tag of ['rel="canonical"', 'rel="alternate"', 'property="og:url"']) expect(missing).not.toContain(tag);
+    expect(missing).toContain('<meta name="robots" content="noindex">');
+    // It still offers the other language, as a link for the reader.
+    expect(missing).toContain('<a class="lang" href="/help/ar/" lang="ar" hreflang="ar">العربية</a>');
+    // Every real page keeps all three.
+    for (const real of [homePage(all), topicPage(all, content.byId.get('sign-in')!)]) {
+      expect(real).toContain('<link rel="canonical" href="https://ios.quran.app/help/');
+      expect(real.match(/<link rel="alternate" hreflang="/g)?.length).toBe(3);
+      expect(real).toContain('<meta property="og:url" content="https://ios.quran.app/help/');
+    }
   });
 
   test('every picture is sized, so the page does not jump while it loads', () => {

@@ -2,7 +2,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { buttonNames, isWebLink, labels, linkTargets, linkedTopic } from './inline.ts';
+import { buttonNames, isWebLink, labels, linkTargets, linkedTopic, plain } from './inline.ts';
 import { parseTopic } from './topic.ts';
 import { TOPIC_TYPES, type Lang, type Media, type MediaManifest, type Site, type Theme, type Topic } from './types.ts';
 
@@ -186,6 +186,8 @@ export function checkContent(content: Content): string[] {
   if (!site.url.endsWith('/')) problems.push('site.json: "url" ends with a slash.');
   if (!isWebLink(site.contact?.form ?? '') || !site.contact.appField) problems.push('site.json: "contact" needs "form", the address of the Contact Us form, and "appField", the form field the app fills in.');
   if (!/^\d+$/.test(site.appStoreId ?? '')) problems.push('site.json: "appStoreId" is the number of the app in the App Store, such as 1118663303.');
+  // The page draws this sentence from an attribute, which holds plain words only.
+  if (site.strings.stuckApp && plain(site.strings.stuckApp) !== site.strings.stuckApp) problems.push('site.json: "stuckApp" is plain words, with no bold label, link or button picture.');
   if (!site.appName) problems.push('site.json: "appName" is the name of the app as the App Store writes it.');
   if (!site.publisher?.name || !isWebLink(site.publisher.url ?? '')) problems.push('site.json: "publisher" needs "name", who publishes the app, and "url", their address.');
   for (const [id, sections] of sectionOf) {

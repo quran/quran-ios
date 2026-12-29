@@ -147,7 +147,9 @@ The pages follow the device's light or dark setting. The switch in the footer ov
 
 ## The end of a page, and writing to us
 
-Every topic ends with Related, its tags, and a line that links straight to the Contact Us form. The form's address is `contact.form` in `content/site.json`.
+Every topic ends with Related, its tags, and a line that links straight to the Contact Us form. The form's address is `contact.form` in `content/site.json`. These three sit after the topic, outside its `<article>`, so a search engine does not quote another topic's answer as this one's.
+
+The last line says one thing more in a browser, and another inside the app: `stuckWeb` says where the form is in the app, and `stuckApp` says the form already includes the app version and device. That second sentence is true only inside the app, so it is not in the page's text. It waits in an attribute, and the stylesheet draws it in place of the first when the page is inside the app. It is plain words: no bold label and no link.
 
 The app fills one field of that form with its version, device and iOS version. A web page cannot know those. When the app opens a help page it can pass them as `?app=<the same text>`; the page keeps them for the visit and adds them to every link to the form. `contact.appField` names the form field.
 
@@ -167,7 +169,7 @@ Every page has a title, a description (the topic's answer), its one address (`re
  `sitemap.xml` lists the home page and every topic, and `robots.txt` at the top of the hostname points to it.
 
 **When a topic was updated.** A topic ends with a quiet line, "Updated 29 December 2026". The date is the last commit that touched the topic's own file, so an English topic and its translation each have their own. The same date is in `sitemap.xml`, which is how a search engine chooses what to read again. The home page's date is the newest of its topics' and of `site.json`. The build reads the dates from git (`src/dates.ts`). Where git cannot say, there is no date and nothing fails: a file that was never committed, a folder that is not a git repository, and a shallow clone, where the one commit git has seems to have written every file. A wrong date is worse than none, because a search engine that sees every page change on every build stops reading the dates. So CI fetches the whole history (`fetch-depth: 0` in `.github/workflows/help.yml`).
- A topic with `draft: true` and the page for a missing address ask search engines not to list them. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
+ A topic with `draft: true` and the page for a missing address ask search engines not to list them. The page for a missing address names no address of its own: it has no `rel="canonical"` and no links to itself in other languages. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
 
 ## Hosting
 

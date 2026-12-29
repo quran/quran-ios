@@ -145,7 +145,7 @@ main{padding-block:clamp(24px,4vw,48px) 72px}
 .sharebtn:not(.share):not(.done) .i-link,.sharebtn.share:not(.done) .i-share,.sharebtn.done .i-done{display:block}
 .sharebtn.done{color:var(--accent);border-color:var(--accent)}
 .crumb a{display:inline-block;padding-block:9px;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
-.topic{max-width:760px}
+.topic,.more{max-width:760px}
 .topic h1{font-size:clamp(28px,4.6vw,40px);line-height:1.1;margin-top:10px;letter-spacing:-.02em}
 .lead{font-size:20px;line-height:1.45;margin-top:14px}
 .btn{border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -258,7 +258,7 @@ a.tag:hover{border-color:var(--accent);color:var(--ink)}
 .draft{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;padding:6px 12px;border-radius:10px;background:var(--team);border:1px dashed var(--team-line);color:var(--team-ink)}
 .todo{flex:0 1 240px;border:1.5px dashed var(--team-line);border-radius:14px;background:var(--team);padding:12px 14px;font-size:14px;line-height:1.4;color:var(--team-ink)}
 .todo b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
-.topic .tags{margin-top:16px}
+.more .tags{margin-top:16px}
 /* screen maps */
 .maptabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .maptabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 15px;font-size:15px;cursor:pointer;font-weight:400}
@@ -302,9 +302,10 @@ html.searching body>:not(.top){display:none}
 [data-search=app] .viewer[open]{padding-bottom:84px}
 [data-search=app] .viewer img{max-height:calc(100dvh - 92px - var(--cap,0px))}
 html.searching .found{position:static;flex:1 1 100%;max-width:none;max-height:none;overflow:visible;margin:8px 0 24px;box-shadow:none}
-/* The line at the end of a topic has a wording for the app and one for a browser. */
-.stuck .inapp,[data-app] .stuck .inweb{display:none}
-[data-app] .stuck .inapp{display:inline}
+/* The line at the end of a topic ends with a sentence for a browser. Inside the app another sentence takes its
+   place. It is true only there, so it is not in the page's text: it is drawn from the data-inapp attribute. */
+[data-app] .stuck .inweb{display:none}
+[data-app] .stuck::after{content:attr(data-inapp)}
 html[data-app]{scroll-padding-top:12px}
 /* Inside the app nothing sits beside the field, so it is the whole row from the start. */
 [data-app] .find{flex:1 1 100%;border-radius:12px;min-height:46px;transition:none}

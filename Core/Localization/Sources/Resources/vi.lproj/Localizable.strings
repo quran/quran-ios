@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Không kết quả cho \"%@\"";
 "setting.write_review" = "Đánh giá ứng dụng trên Appstore...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Trợ giúp";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Quay lại";
 "setting.contact_us" = "Liên hệ";
 "setting.donate" = "Quyên góp";
 "setting.share_app" = "Chia sẻ ứng dụng...";

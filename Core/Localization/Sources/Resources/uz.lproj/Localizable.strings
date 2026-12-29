@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "\"%@\" boʻyicha natija topilmadi";
 "setting.write_review" = "Ilovalar do'konida sharh yozing...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Yordam";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Orqaga";
 "setting.contact_us" = "Biz bilan bog'laning";
 "setting.donate" = "Xayriya qilish";
 "setting.share_app" = "Ilovani ulashing...";

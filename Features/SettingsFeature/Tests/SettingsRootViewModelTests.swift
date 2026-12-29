@@ -13,6 +13,7 @@ import CoreDataPersistence
 import CoreDataPersistenceTestSupport
 import FeaturesSupport
 import Foundation
+import HelpFeature
 import LegacyDataPersistence
 import MobileCore
 import MobileCoreTestSupport
@@ -488,6 +489,7 @@ final class SettingsRootViewModelTests: XCTestCase {
             appIconService: container.appIconService(),
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
+            helpBuilder: HelpBuilder(container: container),
             navigationController: navigationController
         )
     }

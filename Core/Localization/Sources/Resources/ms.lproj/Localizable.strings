@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Tidak dijumpai \"%@\"";
 "setting.write_review" = "Tinggalkan ulasan di App Store...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Bantuan";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Kembali";
 "setting.contact_us" = "Hubungi Kami";
 "setting.donate" = "Sumbang";
 "setting.share_app" = "Kongi aplikasi ini...";

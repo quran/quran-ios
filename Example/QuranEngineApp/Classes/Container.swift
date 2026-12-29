@@ -76,6 +76,9 @@ class Container: AppDependencies {
     var wordsDatabase: URL { Constant.wordsDatabase }
     var filesAppHost: URL { Constant.filesAppHost }
     var quranProfileURL: URL { Self.quranProfileURL() }
+    /// A temporary address for reviewing the help center. Replace it with `https://ios.quran.app/help/`
+    /// before a release.
+    var helpURL: URL { URL(validURL: "https://quran.mafifi.dev/help/") }
     var appHost: URL { Constant.appHost }
     var databasesDirectory: URL { Constant.databasesURL }
     var logsDirectory: URL { FileManager.documentsURL.appendingPathComponent("logs") }

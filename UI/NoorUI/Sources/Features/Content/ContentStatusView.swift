@@ -58,6 +58,8 @@ public struct ContentStatusView: View {
                 Text(l("button.retry"))
             }
         }
+        // An error that wraps onto a second line stays centered under the first.
+        .multilineTextAlignment(.center)
     }
 }
 

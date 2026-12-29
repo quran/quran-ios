@@ -27,6 +27,7 @@ struct SettingsRootView: View {
             donate: { viewModel.donate() },
             shareApp: { viewModel.shareApp() },
             writeReview: { viewModel.writeReview() },
+            openHelp: { viewModel.openHelp() },
             contactUs: { viewModel.contactUs() },
             openPrivacyPolicy: { viewModel.openPrivacyPolicy() },
             navigateToDiagnotics: { viewModel.navigateToDiagnotics() },
@@ -64,6 +65,7 @@ private struct SettingsRootViewUI: View {
     let donate: Action
     let shareApp: Action
     let writeReview: Action
+    let openHelp: Action
     let contactUs: Action
     let openPrivacyPolicy: Action
     let navigateToDiagnotics: Action
@@ -164,6 +166,13 @@ private struct SettingsRootViewUI: View {
                 )
 
                 NoorListItem(
+                    image: .init(.help),
+                    title: .text(l("help.title")),
+                    accessory: .disclosureIndicator,
+                    action: .sync { openHelp() }
+                )
+
+                NoorListItem(
                     image: .init(.mail),
                     title: .text(l("setting.contact_us")),
                     accessory: .disclosureIndicator,
@@ -215,6 +224,7 @@ private struct SettingsRootViewUI: View {
                 donate: {},
                 shareApp: {},
                 writeReview: {},
+                openHelp: {},
                 contactUs: {},
                 openPrivacyPolicy: {},
                 navigateToDiagnotics: {},

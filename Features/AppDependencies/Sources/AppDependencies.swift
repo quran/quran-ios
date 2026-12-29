@@ -27,6 +27,8 @@ public protocol AppDependencies {
     var appHost: URL { get }
     var filesAppHost: URL { get }
     var quranProfileURL: URL { get }
+    /// Where the help center is served, ending in a slash, such as `https://ios.quran.app/help/`.
+    var helpURL: URL { get }
     var logsDirectory: URL { get }
     var isDebugLoggingAlwaysEnabled: Bool { get }
     var databasesDirectory: URL { get }

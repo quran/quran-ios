@@ -9,6 +9,7 @@
 import AppDependencies
 import AppIconFeature
 import AudioDownloadsFeature
+import HelpFeature
 import Localization
 import ReadingSelectorFeature
 import SettingsService
@@ -42,6 +43,7 @@ public struct SettingsBuilder {
             appIconService: container.appIconService(),
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
+            helpBuilder: HelpBuilder(container: container),
             navigationController: navigationController
         )
         let view = SettingsRootView(viewModel: viewModel)

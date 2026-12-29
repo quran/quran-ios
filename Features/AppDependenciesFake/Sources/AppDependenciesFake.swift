@@ -57,6 +57,7 @@ public final class AppDependenciesFake: AppDependencies {
     public var appHost: URL { URL(string: "https://quran.com")! }
     public var filesAppHost: URL { URL(string: "https://files.quran.com")! }
     public var quranProfileURL: URL { URL(string: "https://quran.com/profile")! }
+    public var helpURL: URL { URL(string: "https://help.example.com/help/")! }
     public var logsDirectory: URL { URL(fileURLWithPath: "/tmp/logs") }
     public var isDebugLoggingAlwaysEnabled: Bool { false }
     public var databasesDirectory: URL { URL(fileURLWithPath: "/tmp") }

@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Nenhum resultado encontrado para \"%@\"";
 "setting.write_review" = "Escrever uma avaliação na loja de aplicativos...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Ajuda";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Voltar";
 "setting.contact_us" = "Entre em contato conosco";
 "setting.donate" = "Doar";
 "setting.share_app" = "Compartilhar o aplicativo...";

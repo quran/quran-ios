@@ -12,6 +12,7 @@ import AudioDownloadsFeature
 import AuthenticationClient
 import Combine
 import FeaturesSupport
+import HelpFeature
 import LegacyDataMigration
 import MobileCore
 import NoorUI
@@ -42,6 +43,7 @@ final class SettingsRootViewModel: ObservableObject {
         appIconService: AppIconService,
         appIconBuilder: AppIconBuilder,
         accountSyncBuilder: AccountSyncBuilder,
+        helpBuilder: HelpBuilder,
         navigationController: UINavigationController
     ) {
         appearanceMode = themeService.appearanceMode
@@ -60,6 +62,7 @@ final class SettingsRootViewModel: ObservableObject {
         self.diagnosticsBuilder = diagnosticsBuilder
         self.appIconBuilder = appIconBuilder
         self.accountSyncBuilder = accountSyncBuilder
+        self.helpBuilder = helpBuilder
         self.navigationController = navigationController
 
         themeService.appearanceModePublisher.assign(to: &$appearanceMode)
@@ -76,6 +79,7 @@ final class SettingsRootViewModel: ObservableObject {
     let readingSelectorBuilder: ReadingSelectorBuilder
     let diagnosticsBuilder: DiagnosticsBuilder
     let appIconBuilder: AppIconBuilder
+    let helpBuilder: HelpBuilder
 
     /// Whether the app can change its Home Screen icon. The App Icon row hides otherwise.
     let isAppIconAvailable: Bool
@@ -152,6 +156,13 @@ final class SettingsRootViewModel: ObservableObject {
     func writeReview() {
         logger.info("Settings: Navigate to app store to write a review.")
         reviewService.openAppReview()
+    }
+
+    func openHelp() {
+        guard let navigationController else {
+            return
+        }
+        helpBuilder.present(from: navigationController)
     }
 
     func contactUs() {

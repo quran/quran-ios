@@ -94,6 +94,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "No results found for \"%@\"";
 "setting.write_review" = "Write an app store review...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Help";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Back";
 "setting.contact_us" = "Contact Us";
 "setting.donate" = "Donate";
 "setting.share_app" = "Share the app...";

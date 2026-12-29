@@ -992,11 +992,24 @@ private func featuresTargets() -> [[Target]] {
             "SystemDependenciesFake",
         ]),
 
+        target(type, name: "HelpFeature", dependencies: [
+            "AppDependencies",
+            "FeaturesSupport",
+            "Localization",
+            "NoorUI",
+            "SystemDependencies",
+            "VLogging",
+        ], testDependencies: [
+            "FeaturesSupport",
+            "NoorUI",
+        ]),
+
         target(type, name: "SettingsFeature", dependencies: [
             "AppDependencies",
             "AppIconFeature",
             "AuthenticationClient",
             "FeaturesSupport",
+            "HelpFeature",
             "LegacyDataMigration",
             "SettingsService",
             "NoorUI",

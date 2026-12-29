@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "Результатов для \"%@\" не найдено";
 "setting.write_review" = "Написать отзыв в магазине приложений...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Справка";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Назад";
 "setting.contact_us" = "Свяжитесь с нами";
 "setting.donate" = "Пожертвовать";
 "setting.share_app" = "Поделиться приложением...";

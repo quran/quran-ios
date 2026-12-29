@@ -83,6 +83,10 @@
 /* Search with no results: %@ is the search term. */
 "search.no-results" = "\"%@\" бойынша нәтиже табылмады";
 "setting.write_review" = "App Store-да пікір жазыңыз...";
+/* Settings row, and the title of the screen that shows the help pages. */
+"help.title" = "Анықтама";
+/* Accessibility label of the button that goes back to the previous help page. */
+"help.back" = "Артқа";
 "setting.contact_us" = "Бізбен хабарласыңыз";
 "setting.donate" = "Қайырымдылық жасау";
 "setting.share_app" = "Бағдарламаны бөлісіңіз...";

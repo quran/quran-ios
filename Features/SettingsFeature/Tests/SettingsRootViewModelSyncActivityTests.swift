@@ -8,7 +8,6 @@ import AuthenticationClient
 import AuthenticationClientFake
 import Combine
 import Foundation
-import HelpFeature
 import MobileCore
 import MobileCoreTestSupport
 import ReadingSelectorFeature
@@ -82,7 +81,7 @@ final class SettingsRootViewModelSyncActivityTests: XCTestCase {
             appIconService: container.appIconService(),
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
-            helpBuilder: HelpBuilder(container: container),
+            openHelpPage: { _ in },
             navigationController: UINavigationController()
         )
     }

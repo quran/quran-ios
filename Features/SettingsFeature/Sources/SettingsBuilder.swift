@@ -45,7 +45,12 @@ public struct SettingsBuilder {
             appIconService: container.appIconService(),
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
-            helpBuilder: HelpBuilder(container: container),
+            openHelpPage: { [container, weak navigationController] topic in
+                guard let navigationController else {
+                    return
+                }
+                HelpBuilder(container: container).present(topic, from: navigationController)
+            },
             navigationController: navigationController
         )
         let view = SettingsRootView(viewModel: viewModel)

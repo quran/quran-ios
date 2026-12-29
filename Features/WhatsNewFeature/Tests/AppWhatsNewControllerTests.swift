@@ -81,19 +81,21 @@ final class AppWhatsNewControllerTests: XCTestCase {
         let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
             .filter { $0.reveal != .sync }
 
-        XCTAssertEqual(versions.map(\.version), ["3.0.1"])
-        XCTAssertEqual(versions.map(\.reveal), [.appIcon])
-        XCTAssertEqual(versions.flatMap(\.items).count, 0)
+        // The bookmarks card of 3.1.4 comes along; it shows after the reveal.
+        XCTAssertEqual(versions.map(\.version), ["3.1.4", "3.0.1"])
+        XCTAssertEqual(versions.map(\.reveal), [nil, .appIcon])
+        XCTAssertEqual(versions.flatMap(\.items).map(\.title), ["new.bookmarks_changed"])
     }
 
     func test_bundledWhatsNew_showsSyncRevealForUpdatesFrom3_0() async {
         store.lastSeenVersion = "3.0.1"
-        let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1"))
+        let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1.4"))
 
         let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
 
-        XCTAssertEqual(versions.map(\.version), ["3.1"])
-        XCTAssertEqual(versions.map(\.reveal), [.sync])
+        // The sync reveal shows first; the bookmarks card of 3.1.4 follows "Not Now".
+        XCTAssertEqual(versions.map(\.version), ["3.1.4", "3.1"])
+        XCTAssertEqual(versions.map(\.reveal), [nil, .sync])
     }
 
     // MARK: Reveal actions

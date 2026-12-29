@@ -426,17 +426,9 @@ private struct MoreMenuThemeSettingsContent: View {
                 ThemeStyleSelector(selectedStyle: $viewModel.themeStyle)
             }
 
-            // People open this sheet to make the text bigger. Where the size rows are hidden, say where they are.
             if !showFontSize, let openTextSizeHelp {
-                NoorLinkedText(
-                    lFormat("menu.theme_settings.text-size-hint", l("menu.translation")),
-                    link: NoorTextLink(l("link.learn-more"), action: openTextSizeHelp)
-                )
-                .font(.footnote)
-                .foregroundStyle(Color.secondaryLabel)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, textSizeHintTopPadding)
+                ThemeSettingsTextSizeHint(learnMore: openTextSizeHelp)
+                    .padding(.top, textSizeHintTopPadding)
             }
         }
         .padding()

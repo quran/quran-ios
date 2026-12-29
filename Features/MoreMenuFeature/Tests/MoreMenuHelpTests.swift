@@ -2,7 +2,9 @@
 //  MoreMenuHelpTests.swift
 //
 
+import AccessibilityTestSupport
 import HelpFeature
+import Localization
 import SwiftUI
 import XCTest
 @testable import MoreMenuFeature
@@ -12,14 +14,51 @@ import XCTest
 final class MoreMenuHelpTests: XCTestCase {
     // MARK: Internal
 
-    func test_menuWithAWayToHelp_opensTheTopicItIsAskedFor() {
+    func test_helpRow_opensThePageAboutTheButtonsOnAPage() {
         var opened: [HelpTopic] = []
         let sut = makeViewModel(openHelp: { opened.append($0) })
 
         XCTAssertTrue(sut.canOpenHelp)
-        sut.openHelp(.buttonsOnAPage)
+        sut.openPageHelp()
 
         XCTAssertEqual(opened, [.buttonsOnAPage])
+    }
+
+    func test_textSizeLine_opensThePageAboutTextSize() {
+        var opened: [HelpTopic] = []
+        let sut = makeViewModel(openHelp: { opened.append($0) })
+
+        sut.openTextSizeHelp()
+
+        XCTAssertEqual(opened, [.textSize])
+    }
+
+    func test_helpRow_isOneButtonNamedHelp_thatOpensHelp() throws {
+        var taps = 0
+        let hosted = HostedAccessibilityElements(MoreMenuHelp { taps += 1 })
+        defer { hosted.close() }
+
+        let row = try XCTUnwrap(hosted.elements.first)
+        XCTAssertEqual(hosted.elements.count, 1)
+        XCTAssertEqual(row.accessibilityLabel, l("help.title"))
+        XCTAssertTrue(row.accessibilityTraits.contains(.button))
+
+        XCTAssertTrue(row.accessibilityActivate())
+        XCTAssertEqual(taps, 1)
+    }
+
+    func test_textSizeLine_namesTheOtherReadingView_andItsLinkOpensHelp() throws {
+        var taps = 0
+        let hosted = HostedAccessibilityElements(ThemeSettingsTextSizeHint { taps += 1 })
+        defer { hosted.close() }
+
+        let line = try XCTUnwrap(hosted.elements.first)
+        let label = try XCTUnwrap(line.accessibilityLabel)
+        XCTAssertTrue(label.contains(l("menu.translation")), label)
+        XCTAssertTrue(label.hasSuffix(l("link.learn-more")), label)
+
+        XCTAssertTrue(line.accessibilityActivate())
+        XCTAssertEqual(taps, 1)
     }
 
     func test_menuWithoutAWayToHelp_hasNoHelp() {

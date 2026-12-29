@@ -140,20 +140,11 @@ private struct MoreMenuRootView: View {
             MoreMenuThemeSettingsMenuItem(
                 showFontSize: isVisible(state.fontSize, customCondition: store.mode == .translation),
                 showArabicFontSize: store.showArabicText,
-                openTextSizeHelp: store.canOpenHelp ? { store.openHelp(.textSize) } : nil
+                openTextSizeHelp: store.canOpenHelp ? { store.openTextSizeHelp() } : nil
             )
 
         case .help:
-            // The page with the numbered picture of a Quran page, which leads to every reader topic.
-            Button {
-                store.openHelp(.buttonsOnAPage)
-            } label: {
-                // Like Themes & Settings above it, which also opens a sheet.
-                NoorListItem(title: .text(l("help.title")), accessory: .disclosureIndicator)
-                    .padding()
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(BackgroundHighlightingStyle())
+            MoreMenuHelp { store.openPageHelp() }
         }
     }
 

@@ -183,9 +183,14 @@ final class MoreMenuViewModel: ObservableObject {
         model.openHelp != nil
     }
 
-    func openHelp(_ topic: HelpTopic) {
-        logger.info("More Menu: open help \(topic.rawValue)")
-        model.openHelp?(topic)
+    /// The Help row: the page with the numbered picture of a Quran page, which leads to every reader topic.
+    func openPageHelp() {
+        openHelp(.buttonsOnAPage)
+    }
+
+    /// The line in Themes & Settings that says where text size is.
+    func openTextSizeHelp() {
+        openHelp(.textSize)
     }
 
     func selectTranslations() {
@@ -202,4 +207,9 @@ final class MoreMenuViewModel: ObservableObject {
     private let fontSizePreferences = FontSizePreferences.shared
 
     private var cancellables: Set<AnyCancellable> = []
+
+    private func openHelp(_ topic: HelpTopic) {
+        logger.info("More Menu: open help \(topic.rawValue)")
+        model.openHelp?(topic)
+    }
 }

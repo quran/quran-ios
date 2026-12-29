@@ -16,6 +16,10 @@
     "appField": "entry.1440014003"
   },
   "appStoreId": "1118663303",
+  "publisher": {
+    "name": "Quran.com",
+    "url": "https://quran.com"
+  },
   "needs": {
     "internet": "Needs an internet connection",
     "download": "Needs an internet connection for the download",
@@ -36,8 +40,8 @@
   },
   "strings": {
     "heading": "What are you trying to do?",
-    "intro": "Short answers for the Quran app on iPhone and iPad, with the steps and pictures.",
-    "description": "Short how-to answers for the Quran app on iPhone and iPad: reading, listening, bookmarks, notes, search and sync.",
+    "intro": "Short answers for the Quran app by Quran.com on iPhone and iPad, with the steps and pictures.",
+    "description": "Short how-to answers for the Quran app by Quran.com on iPhone and iPad: reading, listening, bookmarks, notes, search and sync.",
     "mostAsked": "Most asked",
     "sections": "Sections",
     "results": "Results for “{q}”",
@@ -69,10 +73,11 @@
     "look-auto": "Auto",
     "look-light": "Light",
     "look-dark": "Dark",
-    "footer": "For the Quran app on iPhone and iPad, version 3.1.4 and later.",
+    "footer": "For the [Quran app]({appStore}) by [Quran.com]({publisher}) on iPhone and iPad, version 3.1.4 and later.",
     "notFound": "This page does not exist",
     "notFoundHint": "The link may be old or mistyped. Search for what you need, or choose a topic.",
     "homeTitle": "Quran iOS help: how to use the Quran app on iPhone and iPad",
+    "titleSuffix": "Quran app for iPhone help",
     "cardAlt": "The Quran app icon beside the words Quran iOS help.",
     "language": "Language",
     "tags": "Tags"

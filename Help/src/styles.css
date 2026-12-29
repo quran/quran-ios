@@ -313,6 +313,8 @@ html[data-app]{scroll-padding-top:12px}
 .lang:hover{border-color:var(--accent)}
 footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+/* The app's and the publisher's names are links, and stay as quiet as the line they are in. */
+footer .ln{color:inherit}
 /* Light and dark switch. It needs the script, so it only shows once the script has run. */
 .looks{display:none;align-items:center;gap:10px}
 .js .looks{display:flex}

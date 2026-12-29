@@ -99,7 +99,11 @@ describe('the pages', () => {
   test('a topic page carries its own title, description and link', () => {
     const topic = content.byId.get('sign-in')!;
     const html = topicPage(site, topic);
-    expect(html).toContain(`<title>${topic.title} · ${content.site.name}</title>`);
+    // The title ends with the words people search for. The top bar keeps the site's own name.
+    expect(html).toContain(`<title>${topic.title} · Quran app for iPhone help</title>`);
+    expect(html).toContain(`<meta property="og:title" content="${topic.title} · Quran app for iPhone help">`);
+    expect(html).toContain(`<meta property="og:site_name" content="${content.site.name}">`);
+    expect(html).toMatch(new RegExp(`<a class="brand" href="/help/"><img [^>]*>${content.site.name}</a>`));
     expect(html).toContain(`<link rel="canonical" href="${content.site.url}sign-in">`);
     expect(html).toContain('<meta property="og:image" content="https://ios.quran.app/help/assets/card.jpg">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
@@ -123,6 +127,13 @@ describe('the pages', () => {
         expect(page).toContain('href="/help/assets/fonts/readex-pro-latin.woff2"');
         expect(page).not.toContain('fonts.googleapis.com');
       }
+    });
+
+    test('every page names the app and who publishes it, with a link to each', () => {
+      const line = '<span>For the <a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">Quran app</a> by <a class="ln" href="https://quran.com" rel="noopener">Quran.com</a> on iPhone and iPad, version 3.1.4 and later.</span>';
+      for (const page of [html, homePage(site), notFoundPage(site)]) expect(page).toContain(line);
+      expect(homePage(site)).toContain('<p>Short answers for the Quran app by Quran.com on iPhone and iPad, with the steps and pictures.</p>');
+      expect(homePage(site)).toContain('<meta name="description" content="Short how-to answers for the Quran app by Quran.com on iPhone and iPad:');
     });
 
     test('a draft and the page for a missing address are kept out of search engines, and other pages are not', () => {
@@ -252,7 +263,8 @@ describe('the pages', () => {
       const topic = structuredClone(content.byId.get('sign-in')!);
       topic.answer = text;
       const home = homePage({ content: { ...content, topics: [topic] }, base: '/help/' });
-      expect(home).not.toContain('class="ln"');
+      // The footer has links of its own, so this looks at the page above it.
+      expect(home.split('<footer>')[0]).not.toContain('class="ln"');
     });
 
     test('that is not a topic file or an https address stays as written', () => {
@@ -495,6 +507,18 @@ describe('a translation', () => {
     test(`${code}: has nothing wrong with it and still matches English`, () => {
       expect(checkContent(translated)).toEqual([]);
       expect(checkTranslation(content, translated)).toEqual([]);
+    });
+
+    test(`${code}: names the app and who publishes it in its own words`, () => {
+      const html = topicPage({ content: translated, base: `/help/${code}/`, root: '/help/' }, translated.byId.get('sign-in')!);
+      const own = translated.words!.strings!;
+      expect(html).toContain(`<title>${translated.byId.get('sign-in')!.title} · ${own.titleSuffix}</title>`);
+      const footer = html.split('<footer>')[1]!;
+      expect(footer).toContain('href="https://apps.apple.com/app/id1118663303"');
+      expect(footer).toContain('<a class="ln" href="https://quran.com" rel="noopener">Quran.com</a>');
+      expect(own.footer).not.toBe(content.site.strings.footer);
+      expect(homePage({ content: translated, base: `/help/${code}/`, root: '/help/' })).toContain(`<p>${own.intro}</p>`);
+      expect(own.intro).toContain('Quran.com');
     });
 
     test(`${code}: is written in the one form the tools write`, () => {

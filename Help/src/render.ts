@@ -31,6 +31,8 @@ const draw = (site: Build): Draw => ({
 });
 /** A sentence of a topic as HTML. */
 const rich = (site: Build, text: string) => inline(text, draw(site));
+/** The app's page in the App Store, in the reader's own country. */
+export const appStoreUrl = (site: Content['site']) => `https://apps.apple.com/app/id${site.appStoreId}`;
 /** A sentence drawn inside a link, such as a row in a list: its own links stay plain words. */
 const flat = (site: Build, text: string) => inline(text, draw(site), false);
 
@@ -214,7 +216,7 @@ ${meta.filter(Boolean).join('\n')}
 ${body}
 
 <footer><div class="wrap">
-  <span>${escapeHtml(s.footer!)}</span>
+  <span>${rich(build, s.footer!.replace('{appStore}', appStoreUrl(site)).replace('{publisher}', site.publisher.url))}</span>
   ${switches ? `<nav class="langs" aria-label="${escapeHtml(s.language!)}">${switches}</nav>` : ''}
   <div class="looks" role="group" aria-labelledby="looksLabel"><span id="looksLabel">${escapeHtml(s.appearance!)}</span><div>${(['auto', 'light', 'dark'] as const).map(look => `<button type="button" data-look="${look}" aria-pressed="${look === 'auto'}">${escapeHtml(s[`look-${look}`]!)}</button>`).join('')}</div></div>
 </div></footer>
@@ -292,7 +294,8 @@ export function topicPage(site: Build, topic: Topic): string {
   ${stuck(site)}
 </article></div></main>`;
   return page(site, {
-    title: `${topic.title} · ${content.site.name}`,
+    // People search for "iPhone" and "Quran app", so a topic's title ends with those words, not with the site's name.
+    title: `${topic.title} · ${s.titleSuffix}`,
     description: plain(topic.answer),
     path: topic.id,
     body,

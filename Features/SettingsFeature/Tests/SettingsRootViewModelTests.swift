@@ -455,6 +455,26 @@ final class SettingsRootViewModelTests: XCTestCase {
         }
     }
 
+    // MARK: Help
+
+    func test_helpRow_opensTheHelpCentersHomePage() {
+        var opened: [HelpTopic?] = []
+        let sut = makeSUT(authenticationClient: nil, openHelpPage: { opened.append($0) })
+
+        sut.openHelp()
+
+        XCTAssertEqual(opened, [nil])
+    }
+
+    func test_learnMoreOnTheSignedOutCard_opensTheHelpPageAboutSigningIn() {
+        var opened: [HelpTopic?] = []
+        let sut = makeSUT(authenticationClient: nil, openHelpPage: { opened.append($0) })
+
+        sut.openSignInHelp()
+
+        XCTAssertEqual(opened, [.signIn])
+    }
+
     // MARK: Private
 
     private func makeSignedOutSignInNudge() -> SyncSignInNudge {
@@ -470,7 +490,8 @@ final class SettingsRootViewModelTests: XCTestCase {
         authenticationClient: (any AuthenticationClient)?,
         legacyDataImportCoordinator: LegacyDataImportCoordinator? = nil,
         likelyReadingBookmark: LikelyReadingBookmark = LikelyReadingBookmark(),
-        navigationController: UINavigationController? = nil
+        navigationController: UINavigationController? = nil,
+        openHelpPage: @escaping (HelpTopic?) -> Void = { _ in }
     ) -> SettingsRootViewModel {
         let navigationController = navigationController ?? UINavigationController()
         let container = AppDependenciesFake(authenticationClient: authenticationClient ?? UnavailableAuthenticationClient())
@@ -489,7 +510,7 @@ final class SettingsRootViewModelTests: XCTestCase {
             appIconService: container.appIconService(),
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
-            helpBuilder: HelpBuilder(container: container),
+            openHelpPage: openHelpPage,
             navigationController: navigationController
         )
     }

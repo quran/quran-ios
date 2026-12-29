@@ -8,6 +8,7 @@
 
 import AdvancedAudioOptionsFeature
 import AppDependencies
+import HelpFeature
 import NoorUI
 import QuranAudioKit
 import ReciterListFeature
@@ -26,6 +27,9 @@ public struct AudioBannerBuilder {
     // MARK: Public
 
     public func build(withListener listener: AudioBannerListener) -> (UIViewController, AudioBannerViewModel) {
+        let openHelp: @MainActor (HelpTopic, UIViewController) -> Void = { [container] topic, presenter in
+            HelpBuilder(container: container).present(topic, from: presenter)
+        }
         let viewModel = AudioBannerViewModel(
             analytics: container.analytics,
             reciterRetreiver: ReciterDataRetriever(),
@@ -36,8 +40,8 @@ public struct AudioBannerBuilder {
                 baseURL: container.filesAppHost,
                 downloader: container.downloadManager
             ),
-            reciterListBuilder: ReciterListBuilder(),
-            advancedAudioOptionsBuilder: AdvancedAudioOptionsBuilder()
+            reciterListBuilder: ReciterListBuilder(openHelp: openHelp),
+            advancedAudioOptionsBuilder: AdvancedAudioOptionsBuilder(openHelp: openHelp)
         )
         let view = AudioBannerView(viewModel: viewModel)
             .enableToastPresenter()

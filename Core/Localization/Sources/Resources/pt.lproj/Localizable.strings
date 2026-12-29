@@ -6,6 +6,10 @@
 "button.ok" = "OK";
 "button.retry" = "Tentar Novamente";
 "button.undo" = "Desfazer";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "Saiba mais";
+/* A link that opens the help page about the text before it. It ends a line or sits under it, such as under "quran_id.footnote" on the Settings sign-in card and after "menu.theme_settings.text-size-hint". Only the first word is capitalized, since it follows a sentence. */
+"link.learn-more" = "Saiba mais";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Carregando…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -127,6 +131,8 @@
 "menu.rotate_to_portrait" = "Girar para retrato";
 "menu.rotate_to_landscape" = "Girar para paisagem";
 "menu.theme_settings" = "Temas e configurações";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Para alterar o tamanho do texto, mude para %@.";
 "theme.light" = "Claro";
 "theme.dark" = "Escuro";
 "theme.match_device" = "Igual ao dispositivo";
@@ -170,6 +176,8 @@
 "reciters.all" = "Todos";
 /* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Todos (%@)";
+/* A line at the end of the reciter list, for someone who scrolled to the end without finding their reciter. "link.learn-more" follows it and opens the help page about asking for a reciter. */
+"reciters.not-found" = "Não encontra um recitador?";
 "audio.playing.action.modify" = "Modificar";
 /* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Reproduzindo %@";
@@ -291,7 +299,7 @@
 "notes.highlights-tip.text" = "Notas guarda apenas o que você escreve. Suas ayahs destacadas estão na aba Favoritos, por cor.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Mostrar destaques";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Seus destaques estão na aba Favoritos.";
 "ayah.menu.copy" = "Copiar";
 "ayah.menu.share" = "Compartilhar...";
@@ -408,6 +416,10 @@
 /* Translation */
 "new.translation_update" = "Atualização de tradução";
 "new.translation_update.details" = "* A tradução russa de “mushaf” foi corrigida, graças a @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Os marcadores mudaram";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* O botão de marcador continua salvando sua página com um toque. Agora ele é um marcador de leitura e acompanha a sua leitura.\n* Cada página que você marcou antes agora é a primeira ayah dela, em Marcadores de páginas antigos.\n* Suas ayahs destacadas estão na aba Favoritos, por cor. Notas guarda apenas o que você escreve.";
 "bookmarks.old-page-bookmarks" = "Marcadores de páginas antigos";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Salvas a partir dos seus marcadores de páginas. Cada página agora é a sua primeira ayah.";
@@ -417,6 +429,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "Cada página que você marcou na versão %@ agora é a primeira ayah dela, em Marcadores de páginas antigos. Para guardar seu lugar durante a leitura, use os marcadores de leitura.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Abrir Marcadores de páginas antigos";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "O que mudou";
 "notes.minimum-length.alert.title" = "A nota é curta demais";
 "notes.minimum-length.alert.body" = "As notas devem ter pelo menos %d caracteres.";
 "notes.maximum-length.alert.title" = "A nota é longa demais";
@@ -567,6 +581,8 @@
 "sync.held.header" = "Não sincronizados · %@";
 /* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Eles ficam neste dispositivo até você corrigi-los. Todo o resto continua sincronizando.";
+/* A link at the end of "sync.held.footer", under the items that are not syncing in Account & Sync and Sync activity. It opens the help page with a fix for each reason. */
+"sync.held.footer.help" = "Como corrigi-los";
 /* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Nota em %@";
 /* An item that doesn't sync: a collection, where %@ is its name. */

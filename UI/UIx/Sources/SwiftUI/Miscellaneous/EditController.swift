@@ -19,12 +19,14 @@ public final class EditController {
     // MARK: Lifecycle
 
     /// A `nil` edit mode hides the Edit button, and `listItems` with it, such as a Share that needs a list
-    /// to act on. `customItems` always show.
+    /// to act on. `idleItems` show until editing starts, such as a Help button that leaves the bar to Done.
+    /// `customItems` always show.
     public init(
         navigationItem: UINavigationItem,
         reload: AnyPublisher<Void, Never>,
         editMode: Binding<EditMode?>,
         listItems: [UIBarButtonItem] = [],
+        idleItems: [UIBarButtonItem] = [],
         customItems: [UIBarButtonItem] = [],
         buttonProvider: @escaping ButtonProvider = { editMode, action in
             UIBarButtonItem(
@@ -35,6 +37,7 @@ public final class EditController {
     ) {
         self.navigationItem = navigationItem
         self.listItems = listItems
+        self.idleItems = idleItems
         self.customItems = customItems
         self.buttonProvider = buttonProvider
         _editMode = editMode
@@ -54,6 +57,7 @@ public final class EditController {
 
     private let navigationItem: UINavigationItem
     private let listItems: [UIBarButtonItem]
+    private let idleItems: [UIBarButtonItem]
     private var customItems: [UIBarButtonItem]
     private let buttonProvider: ButtonProvider
     @Binding private var editMode: EditMode?
@@ -91,10 +95,11 @@ public final class EditController {
             // this changes nothing.
             navigationItem.verticalBarCompressionBehavior = buttonEditModeState?.isEditing == true ? .prefersBarItems : .automatic
         }
+        let idleItems = buttonEditModeState?.isEditing == true ? [] : idleItems
         if let editButton {
-            navigationItem.setRightBarButtonItems([editButton] + listItems + customItems, animated: true)
+            navigationItem.setRightBarButtonItems([editButton] + listItems + idleItems + customItems, animated: true)
         } else {
-            navigationItem.setRightBarButtonItems(customItems, animated: true)
+            navigationItem.setRightBarButtonItems(idleItems + customItems, animated: true)
         }
     }
 }

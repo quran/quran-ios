@@ -6,6 +6,10 @@
 "button.ok" = "OK";
 "button.retry" = "Cuba semula";
 "button.undo" = "Batalkan";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "Ketahui Lebih Lanjut";
+/* A link that opens the help page about the text before it. It ends a line or sits under it, such as under "quran_id.footnote" on the Settings sign-in card and after "menu.theme_settings.text-size-hint". Only the first word is capitalized, since it follows a sentence. */
+"link.learn-more" = "Ketahui lebih lanjut";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "Memuat…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -127,6 +131,8 @@
 "menu.rotate_to_portrait" = "Putar ke potret";
 "menu.rotate_to_landscape" = "Putar ke landskap";
 "menu.theme_settings" = "Tema & Tetapan";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "Untuk menukar saiz teks, beralih ke %@.";
 "theme.light" = "Cerah";
 "theme.dark" = "Gelap";
 "theme.match_device" = "Ikut peranti";
@@ -170,6 +176,8 @@
 "reciters.all" = "Semua";
 /* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "Semua (%@)";
+/* A line at the end of the reciter list, for someone who scrolled to the end without finding their reciter. "link.learn-more" follows it and opens the help page about asking for a reciter. */
+"reciters.not-found" = "Tidak jumpa qari?";
 "audio.playing.action.modify" = "Ubah";
 /* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "Memainkan %@";
@@ -291,7 +299,7 @@
 "notes.highlights-tip.text" = "Nota hanya menyimpan apa yang anda tulis. Ayat yang anda serlahkan berada dalam tab Penanda, mengikut warna.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "Tunjukkan Sorotan";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "Sorotan anda berada dalam tab Penanda.";
 "ayah.menu.copy" = "Salin";
 "ayah.menu.share" = "Kongsi...";
@@ -408,6 +416,10 @@
 /* Translation */
 "new.translation_update" = "Kemas Kini Terjemahan";
 "new.translation_update.details" = "* Terjemahan bahasa Rusia bagi “mushaf” telah dibetulkan — terima kasih kepada @pulatovpro.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "Penanda Telah Berubah";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* Butang penanda buku masih menyimpan halaman anda dengan satu ketikan. Kini ia ialah penanda bacaan, dan ia beralih mengikut bacaan anda.\n* Setiap halaman yang anda tandai sebelum ini kini menjadi ayat pertamanya, dalam Penanda halaman lama.\n* Ayat yang anda serlahkan berada dalam tab Penanda, mengikut warna. Nota hanya menyimpan apa yang anda tulis.";
 "bookmarks.old-page-bookmarks" = "Penanda halaman lama";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "Disimpan daripada penanda halaman anda. Setiap halaman kini menjadi ayat pertamanya.";
@@ -417,6 +429,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "Setiap halaman yang anda tandai dalam versi %@ kini menjadi ayat pertamanya, dalam Penanda halaman lama. Untuk menyimpan tempat anda semasa membaca, gunakan penanda bacaan.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "Buka Penanda halaman lama";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "Apa yang berubah";
 "notes.minimum-length.alert.title" = "Nota terlalu pendek";
 "notes.minimum-length.alert.body" = "Nota mestilah sekurang-kurangnya %d aksara.";
 "notes.maximum-length.alert.title" = "Nota terlalu panjang";
@@ -567,6 +581,8 @@
 "sync.held.header" = "Tidak disegerakkan · %@";
 /* Footer under the list of items that don't sync. */
 "sync.held.footer" = "Item ini kekal pada peranti ini sehingga anda membetulkannya. Yang lain terus disegerakkan.";
+/* A link at the end of "sync.held.footer", under the items that are not syncing in Account & Sync and Sync activity. It opens the help page with a fix for each reason. */
+"sync.held.footer.help" = "Cara membetulkannya";
 /* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "Nota pada %@";
 /* An item that doesn't sync: a collection, where %@ is its name. */

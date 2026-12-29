@@ -3,6 +3,7 @@ import AppDependenciesFake
 import AuthenticationClient
 import AuthenticationClientFake
 import FeaturesSupport
+import HelpFeature
 import MobileCore
 import MobileCoreTestSupport
 import QuranAnnotations
@@ -40,7 +41,8 @@ class BookmarkCollectionsTestCase: XCTestCase {
         likelyReadingBookmark: LikelyReadingBookmark = LikelyReadingBookmark(),
         analytics: AnalyticsLibrarySpy = AnalyticsLibrarySpy(),
         navigationController: UINavigationController? = nil,
-        navigateToReadingBookmark: @escaping (QuranAnnotations.PlacedReadingBookmark) -> Void = { _ in }
+        navigateToReadingBookmark: @escaping (QuranAnnotations.PlacedReadingBookmark) -> Void = { _ in },
+        openHelp: @escaping (HelpTopic) -> Void = { _ in }
     ) -> BookmarkCollectionsViewModel {
         let collectionService = collectionService ?? makeService()
         let readingBookmarkService = readingBookmarkService ?? makeReadingBookmarkService()
@@ -49,7 +51,8 @@ class BookmarkCollectionsTestCase: XCTestCase {
             ayahBookmarkCollectionService: collectionService,
             ayahHighlightService: makeHighlightService(),
             quranTextDataService: makeQuranTextDataService(),
-            navigateToAyah: { _ in }
+            navigateToAyah: { _ in },
+            openHelp: openHelp
         )
         return BookmarkCollectionsViewModel(
             authenticationClient: authenticationClient,
@@ -68,7 +71,8 @@ class BookmarkCollectionsTestCase: XCTestCase {
             ),
             analytics: analytics,
             navigationController: navigationController,
-            navigateToReadingBookmark: navigateToReadingBookmark
+            navigateToReadingBookmark: navigateToReadingBookmark,
+            openHelp: openHelp
         )
     }
 

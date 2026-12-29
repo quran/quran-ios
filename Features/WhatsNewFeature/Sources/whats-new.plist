@@ -12,8 +12,22 @@
 			<string>3.1</string>
 			<key>reveal</key>
 			<string>sync</string>
+			<!-- The bookmarks card shows after "Not Now", so only to people who update from 3.0 or earlier.
+			     To also reach people who already saw this version, move the card to a new entry above this
+			     one whose version is the release that ships it. Keep it in one entry only, or it shows twice. -->
 			<key>items</key>
-			<array/>
+			<array>
+				<dict>
+					<key>title</key>
+					<string>new.bookmarks_changed</string>
+					<key>subtitle</key>
+					<string>new.bookmarks_changed.details</string>
+					<key>image</key>
+					<string>bookmark</string>
+					<key>help</key>
+					<string>bookmarks-in-3-1</string>
+				</dict>
+			</array>
 		</dict>
 		<dict>
 			<key>version</key>

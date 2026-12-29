@@ -42,7 +42,9 @@ final class BookmarkCollectionsViewController: UIHostingController<BookmarkColle
             editMode: Binding(
                 get: { [weak self] in self?.currentEditMode },
                 set: { [weak self] value in self?.viewModel.editMode = value ?? .inactive }
-            )
+            ),
+            // The tab changed the most in 3.1, so it keeps a way to its help page that can't be closed.
+            idleItems: [NavigationBarButton.help { [weak self] in self?.viewModel.openTabHelp() }]
         )
     }
 }

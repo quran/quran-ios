@@ -100,6 +100,14 @@ final class NavigationActionsTests: XCTestCase {
         assertMenuTitle(button, "Books")
     }
 
+    func test_helpButton_isNeutralAndNamedHelp() {
+        let button = NavigationBarButton.help { }
+
+        XCTAssertEqual(button.tintColor, .label)
+        XCTAssertEqual(button.image, NoorSystemImage.help.uiImage)
+        assertMenuTitle(button, l("help.title"))
+    }
+
     func test_shareButton_inheritsWindowTintAndIsTitledInMenus() {
         let button = NavigationBarButton.share(accessibilityLabel: "Share...") { }
 

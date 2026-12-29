@@ -60,6 +60,7 @@ private struct MoreMenuRootView: View {
         case twoPages
         case verticalScrolling
         case theme
+        case help
     }
 
     private var state: MoreMenuControlsState {
@@ -138,8 +139,12 @@ private struct MoreMenuRootView: View {
         case .theme:
             MoreMenuThemeSettingsMenuItem(
                 showFontSize: isVisible(state.fontSize, customCondition: store.mode == .translation),
-                showArabicFontSize: store.showArabicText
+                showArabicFontSize: store.showArabicText,
+                openTextSizeHelp: store.canOpenHelp ? { store.openTextSizeHelp() } : nil
             )
+
+        case .help:
+            MoreMenuHelp { store.openPageHelp() }
         }
     }
 
@@ -154,6 +159,7 @@ private struct MoreMenuRootView: View {
         case .twoPages: isVisible(state.twoPages)
         case .verticalScrolling: isVisible(state.verticalScrolling)
         case .theme: isVisible(state.theme)
+        case .help: store.canOpenHelp
         }
     }
 

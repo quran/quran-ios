@@ -12,16 +12,19 @@ import UIx
 public struct NoorBasicSection<Content: View>: View {
     // MARK: Lifecycle
 
+    /// - Parameter footerLink: Ends the footer with a link, such as "Learn more".
     public init(
         title: String? = nil,
         description: String? = nil,
         footer: String? = nil,
+        footerLink: NoorTextLink? = nil,
         isExpanded: Binding<Bool>? = nil,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.description = description
         self.footer = footer
+        self.footerLink = footerLink
         self.isExpanded = isExpanded
         self.content = content()
     }
@@ -39,7 +42,7 @@ public struct NoorBasicSection<Content: View>: View {
                 } header: {
                     collapsibleHeader(isExpanded: isExpanded)
                 } footer: {
-                    Text(footer)
+                    footerLine(footer)
                 }
             } else {
                 Section(isExpanded: isExpanded) {
@@ -55,13 +58,13 @@ public struct NoorBasicSection<Content: View>: View {
                 } header: {
                     header(title)
                 } footer: {
-                    Text(footer)
+                    footerLine(footer)
                 }
             } else {
                 Section {
                     content
                 } footer: {
-                    Text(footer)
+                    footerLine(footer)
                 }
             }
         } else if let title {
@@ -83,6 +86,7 @@ public struct NoorBasicSection<Content: View>: View {
     /// A line under the title that says what the section is for.
     let description: String?
     let footer: String?
+    let footerLink: NoorTextLink?
     let isExpanded: Binding<Bool>?
     let content: Content
 
@@ -91,6 +95,15 @@ public struct NoorBasicSection<Content: View>: View {
     /// The List adds about this much margin around the header label, outside the Button.
     /// Expanding only the content shape covers that margin without changing the layout.
     private let headerHitSlop: CGFloat = 10
+
+    @ViewBuilder
+    private func footerLine(_ footer: String) -> some View {
+        if let footerLink {
+            NoorLinkedText(footer, link: footerLink)
+        } else {
+            Text(footer)
+        }
+    }
 
     @ViewBuilder
     private func header(_ title: String) -> some View {
@@ -220,9 +233,11 @@ public struct NoorListRows<Item: Identifiable, Row: View>: View {
 public struct NoorSection<Item: Identifiable, ListItem: View>: View {
     // MARK: Lifecycle
 
+    /// - Parameter footerLink: Ends the footer with a link, such as "Learn more".
     public init(
         title: String? = nil,
         footer: String? = nil,
+        footerLink: NoorTextLink? = nil,
         isExpanded: Binding<Bool>? = nil,
         _ items: [Item],
         onDelete: ItemDeletionAction<Item>? = nil,
@@ -231,6 +246,7 @@ public struct NoorSection<Item: Identifiable, ListItem: View>: View {
     ) {
         self.title = title
         self.footer = footer
+        self.footerLink = footerLink
         self.isExpanded = isExpanded
         isEmpty = items.isEmpty
         rows = NoorListRows(
@@ -245,7 +261,7 @@ public struct NoorSection<Item: Identifiable, ListItem: View>: View {
 
     public var body: some View {
         if !isEmpty {
-            NoorBasicSection(title: title, footer: footer, isExpanded: isExpanded) {
+            NoorBasicSection(title: title, footer: footer, footerLink: footerLink, isExpanded: isExpanded) {
                 rows
             }
         }
@@ -255,6 +271,7 @@ public struct NoorSection<Item: Identifiable, ListItem: View>: View {
 
     let title: String?
     let footer: String?
+    let footerLink: NoorTextLink?
     let isExpanded: Binding<Bool>?
     let isEmpty: Bool
     let rows: NoorListRows<Item, ListItem>

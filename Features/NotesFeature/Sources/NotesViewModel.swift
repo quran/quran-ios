@@ -10,6 +10,7 @@ import AuthenticationClient
 import Combine
 import Crashing
 import Foundation
+import HelpFeature
 import LegacyDataMigration
 import Localization
 import MobileCore
@@ -37,13 +38,15 @@ final class NotesViewModel: ObservableObject {
         textRetriever: ShareableVerseTextRetriever,
         navigateTo: @escaping (AyahNumber) -> Void,
         editNote: @escaping (Note) -> Void,
-        showHighlights: @escaping () -> Void
+        showHighlights: @escaping () -> Void,
+        openHelp: @escaping (HelpTopic) -> Void
     ) {
         self.authenticationClient = authenticationClient
         self.quranDataService = quranDataService
         self.noteService = noteService
         self.ayahHighlightService = ayahHighlightService
         showHighlightsAction = showHighlights
+        self.openHelp = openHelp
         hadLegacyHighlights = legacyImportPreferences.hadHighlights
         isHighlightsTipDismissed = notesPreferences.isHighlightsTipDismissed
         self.textService = textService
@@ -89,6 +92,18 @@ final class NotesViewModel: ObservableObject {
         hadLegacyHighlights && !highlights.isEmpty && !isHighlightsTipDismissed
     }
 
+    /// The line under the list that says where highlights are, with a link to what changed. It takes over from
+    /// the card once the card is retired, so an upgrader who comes back for their colored ayahs still finds a
+    /// trace of them. While the card shows, it already says so. Like the card, it leaves search results alone.
+    var showsHighlightsMovedLine: Bool {
+        hadLegacyHighlights && !highlights.isEmpty && isHighlightsTipDismissed && !isSearching
+    }
+
+    /// Whether the list shows search results.
+    var isSearching: Bool {
+        !searchTerm.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     /// Where the user's highlights went, for the empty state.
     var highlightsSummary: NotesHighlightsSummary? {
         guard !highlights.isEmpty else {
@@ -96,7 +111,8 @@ final class NotesViewModel: ObservableObject {
         }
         let colors = Set(highlights.values)
         return NotesHighlightsSummary(
-            colors: Array(HighlightColor.sortedByUsage(in: highlights.values).filter(colors.contains).prefix(4))
+            colors: Array(HighlightColor.sortedByUsage(in: highlights.values).filter(colors.contains).prefix(4)),
+            wereListedInNotes: hadLegacyHighlights
         )
     }
 
@@ -152,6 +168,13 @@ final class NotesViewModel: ObservableObject {
     func dismissHighlightsTip() {
         notesPreferences.isHighlightsTipDismissed = true
         isHighlightsTipDismissed = true
+    }
+
+    /// Opens the help page about what changed in 3.1, from the card, the line under the list or the empty state.
+    /// The card stays: it goes once its highlights have been shown.
+    func openWhatChanged() {
+        logger.info("Notes: open what changed")
+        openHelp(.bookmarksIn3_1)
     }
 
     func navigateTo(_ item: NoteItem) {
@@ -218,6 +241,7 @@ final class NotesViewModel: ObservableObject {
     private let noteService: MobileSyncNoteService
     private let ayahHighlightService: MobileSyncAyahHighlightService
     private let showHighlightsAction: () -> Void
+    private let openHelp: (HelpTopic) -> Void
     private let legacyImportPreferences = LegacyImportPreferences.shared
     private let notesPreferences = NotesPreferences.shared
     private let textService: QuranTextDataService
@@ -329,4 +353,7 @@ final class NotesViewModel: ObservableObject {
 struct NotesHighlightsSummary: Equatable {
     /// Up to four of the colors the user highlighted with, the most used first, as Bookmarks orders them.
     let colors: [HighlightColor]
+    /// Whether an import brought highlights from 3.0, which listed them here. Then "No notes yet" can read as
+    /// "my notes are gone", so the empty state also links to what changed.
+    let wereListedInNotes: Bool
 }

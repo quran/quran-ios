@@ -6,6 +6,7 @@
 //  Copyright © 2020 Quran.com. All rights reserved.
 //
 
+import HelpFeature
 import Localization
 import NoorUI
 
@@ -28,12 +29,30 @@ enum WhatsNewReveal: String, Decodable {
 }
 
 struct WhatsNewItem: Decodable {
+    // MARK: Lifecycle
+
+    init(title: String, subtitle: String, image: String, tags: [WhatsNewTag]?, help: String? = nil) {
+        self.title = title
+        self.subtitle = subtitle
+        self.image = image
+        self.tags = tags
+        self.help = help
+    }
+
     // MARK: Internal
 
     let title: String
     let subtitle: String
     let image: String
     let tags: [WhatsNewTag]?
+    /// The id of the help page with the rest of the story, such as `bookmarks-in-3-1`. The card then ends
+    /// with a Learn More button.
+    let help: String?
+
+    /// The help page the card's Learn More button opens.
+    var helpTopic: HelpTopic? {
+        help.flatMap(HelpTopic.init(rawValue:))
+    }
 
     var localizedTitle: String {
         l(title)

@@ -628,10 +628,12 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "ReciterListFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "NoorUI",
             "ReciterService",
         ], testDependencies: [
+            "HelpFeature",
             "QuranAudio",
             "ReciterService",
             "ReciterServiceFake",
@@ -678,6 +680,7 @@ private func featuresTargets() -> [[Target]] {
             "AppMigrator",
             "AuthenticationClient",
             "FeaturesSupport",
+            "HelpFeature",
             "Localization",
             "UIx",
             "VLogging",
@@ -688,6 +691,7 @@ private func featuresTargets() -> [[Target]] {
             "AnalyticsFake",
             "AppMigrator",
             "AuthenticationClientFake",
+            "HelpFeature",
             mobileCore,
         ]),
 
@@ -720,6 +724,7 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "AdvancedAudioOptionsFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "NoorUI",
             "ReciterListFeature",
@@ -727,9 +732,12 @@ private func featuresTargets() -> [[Target]] {
             "QuranLocalization",
             "UIx",
             "VLogging",
+        ], testDependencies: [
+            "HelpFeature",
         ]),
 
         target(type, name: "AudioBannerFeature", dependencies: [
+            "HelpFeature",
             "QuranAudio",
             "Caching",
             "AppDependencies",
@@ -759,11 +767,13 @@ private func featuresTargets() -> [[Target]] {
         ]),
 
         target(type, name: "MoreMenuFeature", dependencies: [
+            "HelpFeature",
             "NoorUI",
             "QuranTextKit",
             "WordTextService",
         ], testDependencies: [
             "AccessibilityTestSupport",
+            "HelpFeature",
         ]),
 
         target(type, name: "NoteEditorFeature", dependencies: [
@@ -792,6 +802,7 @@ private func featuresTargets() -> [[Target]] {
             "AuthenticationClient",
             "FeaturesSupport",
             "AnnotationsService",
+            "HelpFeature",
             "LegacyDataMigration",
             "NoorUI",
             "Preferences",
@@ -809,6 +820,7 @@ private func featuresTargets() -> [[Target]] {
             "AppDependenciesFake",
             "AuthenticationClient",
             "AuthenticationClientFake",
+            "HelpFeature",
             "LegacyDataMigration",
             "QuranResources",
             "SystemDependenciesFake",
@@ -899,6 +911,7 @@ private func featuresTargets() -> [[Target]] {
             "QuranTextKit",
             "AppDependencies",
             "FeaturesSupport",
+            "HelpFeature",
             "LegacyDataMigration",
             "Preferences",
             "ReadingService",
@@ -910,6 +923,7 @@ private func featuresTargets() -> [[Target]] {
         ], testDependencies: [
             "AppDependenciesFake",
             "AuthenticationClientFake",
+            "HelpFeature",
             "LegacyDataMigration",
             "QuranResources",
             mobileCore,
@@ -963,6 +977,7 @@ private func featuresTargets() -> [[Target]] {
 
         target(type, name: "QuranViewFeature", dependencies: [
             "Crashing",
+            "HelpFeature",
             "UIx",
             "AudioBannerFeature",
             "QuranContentFeature",
@@ -1078,6 +1093,7 @@ private func featuresTargets() -> [[Target]] {
             "CoreDataPersistence",
             "Crashing",
             "FeaturesSupport",
+            "HelpFeature",
             "NoorUI",
             "Preferences",
             "QueuePlayer",

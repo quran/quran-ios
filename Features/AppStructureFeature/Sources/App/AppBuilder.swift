@@ -8,6 +8,7 @@
 
 import AppDependencies
 import AppMigrator
+import HelpFeature
 import UIKit
 import WhatsNewFeature
 
@@ -50,7 +51,10 @@ struct AppBuilder {
             analytics: container.analytics,
             launchVersion: launchVersion,
             appIconCatalog: container.appIconCatalog,
-            authenticationClient: container.authenticationClient
+            authenticationClient: container.authenticationClient,
+            openHelp: { [container] topic, presenter in
+                HelpBuilder(container: container).present(topic, from: presenter)
+            }
         )
     }
 }

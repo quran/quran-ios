@@ -101,6 +101,7 @@ final class AyahSetViewControllerTests: XCTestCase {
                 quranFileURL: QuranResources.quranUthmaniV2Database
             ),
             navigateToAyah: { _ in },
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
     }

@@ -6,6 +6,7 @@
 //  Copyright © 2019 Quran.com. All rights reserved.
 //
 
+import HelpFeature
 import QuranAudio
 import ReciterService
 import UIKit
@@ -14,7 +15,11 @@ import UIx
 public struct ReciterListBuilder {
     // MARK: Lifecycle
 
-    public init() {}
+    /// - Parameter openHelp: Opens a help page over the list. With it, the list ends with a line for someone
+    ///   who can't find their reciter.
+    public init(openHelp: (@MainActor (HelpTopic, UIViewController) -> Void)? = nil) {
+        self.openHelp = openHelp
+    }
 
     // MARK: Public
 
@@ -35,9 +40,21 @@ public struct ReciterListBuilder {
         )
         let viewController = ReciterListViewController(viewModel: viewModel)
         viewModel.listener = listener
+        if let openHelp {
+            viewModel.openHelp = { [weak viewController] topic in
+                guard let viewController else {
+                    return
+                }
+                openHelp(topic, viewController)
+            }
+        }
         if standalone {
             viewController.limitSheetWidthInCompactHeight()
         }
         return viewController
     }
+
+    // MARK: Private
+
+    private let openHelp: (@MainActor (HelpTopic, UIViewController) -> Void)?
 }

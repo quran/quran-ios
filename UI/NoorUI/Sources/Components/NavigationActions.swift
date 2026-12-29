@@ -73,6 +73,12 @@ public enum NavigationBarButton {
         )
     }
 
+    /// Opens the help page about the screen. Neutral like Edit, and meant for very few screens: one that
+    /// changed, or one people keep asking about.
+    public static func help(action: @escaping @MainActor @Sendable () -> Void) -> UIBarButtonItem {
+        secondary(image: .help, accessibilityLabel: l("help.title"), action: action)
+    }
+
     /// Shares a whole list. It inherits the window tint, as it always has.
     public static func share(
         accessibilityLabel: String,
@@ -206,11 +212,13 @@ final class TitledBarButtonItem: UIBarButtonItem {
 @MainActor
 public final class NavigationEditModeController {
     /// `listItems` show only alongside the Edit button, while there is a list to edit.
+    /// `idleItems` show until editing starts, such as a Help button that leaves the bar to Done.
     public init(
         navigationItem: UINavigationItem,
         reload: AnyPublisher<Void, Never>,
         editMode: Binding<EditMode?>,
         listItems: [UIBarButtonItem] = [],
+        idleItems: [UIBarButtonItem] = [],
         customItems: [UIBarButtonItem] = []
     ) {
         controller = EditController(
@@ -218,6 +226,7 @@ public final class NavigationEditModeController {
             reload: reload,
             editMode: editMode,
             listItems: listItems,
+            idleItems: idleItems,
             customItems: customItems,
             buttonProvider: { editMode, action in
                 if editMode.isEditing {

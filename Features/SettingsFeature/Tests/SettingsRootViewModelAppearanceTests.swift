@@ -9,7 +9,6 @@ import AnalyticsFake
 import AppDependenciesFake
 import AppIconFeature
 import AudioDownloadsFeature
-import HelpFeature
 import Localization
 import ReadingSelectorFeature
 import SettingsService
@@ -156,7 +155,7 @@ final class SettingsRootViewModelAppearanceTests: XCTestCase {
             appIconService: appIconService,
             appIconBuilder: AppIconBuilder(container: container),
             accountSyncBuilder: AccountSyncBuilder(container: container),
-            helpBuilder: HelpBuilder(container: container),
+            openHelpPage: { _ in },
             navigationController: navigationController
         )
     }

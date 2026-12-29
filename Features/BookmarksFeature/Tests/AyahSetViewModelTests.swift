@@ -1,4 +1,5 @@
 import Combine
+import HelpFeature
 import Localization
 import MobileCore
 import MobileCoreTestSupport
@@ -116,7 +117,7 @@ final class AyahSetViewModelTests: XCTestCase {
         let sut = makeSUT(collection: collection, service: service)
         XCTAssertEqual(
             sut.content.header,
-            AyahSetHeader(text: l("bookmarks.old-page-bookmarks.explanation"), image: .book)
+            AyahSetHeader(text: l("bookmarks.old-page-bookmarks.explanation"), image: .book, helpTopic: .bookmarksIn3_1)
         )
         let headerRemoved = expectation(description: "Header removed with the last ayah")
         let observation = sut.$content
@@ -575,6 +576,7 @@ final class AyahSetViewModelTests: XCTestCase {
         service: AyahBookmarkCollectionService? = nil,
         quranTextDataService: QuranTextDataService? = nil,
         navigateToAyah: @escaping (AyahNumber) -> Void = { _ in },
+        openHelp: @escaping (HelpTopic) -> Void = { _ in },
         collectionDeleted: @escaping () -> Void = {}
     ) -> AyahSetViewModel {
         let service = service ?? makeService()
@@ -585,6 +587,7 @@ final class AyahSetViewModelTests: XCTestCase {
             ),
             quranTextDataService: quranTextDataService ?? makeQuranTextDataService(),
             navigateToAyah: navigateToAyah,
+            openHelp: openHelp,
             dataSourceDeleted: collectionDeleted
         )
     }
@@ -608,6 +611,7 @@ final class AyahSetViewModelTests: XCTestCase {
             ),
             quranTextDataService: makeQuranTextDataService(),
             navigateToAyah: navigateToAyah,
+            openHelp: { _ in },
             dataSourceDeleted: {}
         )
     }

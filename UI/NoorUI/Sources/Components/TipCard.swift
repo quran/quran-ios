@@ -10,14 +10,16 @@ import UIx
 public struct TipCard: View {
     // MARK: Lifecycle
 
+    /// - Parameter link: A second, quiet action under the main one, such as a link to the help page about the tip.
     public init(
         title: String,
         text: String,
         image: NoorSystemImage,
         action: Action? = nil,
+        link: Action? = nil,
         dismiss: @escaping () -> Void
     ) {
-        self.init(title: title, text: text, action: action, dismiss: dismiss) {
+        self.init(title: title, text: text, action: action, link: link, dismiss: dismiss) {
             image.image
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(Color.accentColor)
@@ -25,10 +27,12 @@ public struct TipCard: View {
     }
 
     /// Shows a custom icon in the system image's slot.
+    /// - Parameter link: A second, quiet action under the main one, such as a link to the help page about the tip.
     public init(
         title: String,
         text: String,
         action: Action? = nil,
+        link: Action? = nil,
         dismiss: @escaping () -> Void,
         @ViewBuilder icon: () -> some View
     ) {
@@ -36,6 +40,7 @@ public struct TipCard: View {
         self.text = text
         self.icon = AnyView(icon())
         self.action = action
+        self.link = link
         self.dismiss = dismiss
     }
 
@@ -88,11 +93,13 @@ public struct TipCard: View {
     @ScaledMetric private var dismissTargetSize = 44.0
     @ScaledMetric private var cornerRadius = 20.0
     @ScaledMetric private var textSpacing = 4.0
+    @ScaledMetric private var linkSpacing = 8.0
 
     private let title: String
     private let text: String
     private let icon: AnyView
     private let action: Action?
+    private let link: Action?
     private let dismiss: () -> Void
 
     private var iconSlot: some View {
@@ -115,6 +122,11 @@ public struct TipCard: View {
             if let action {
                 AccentCapsuleButton(action.title, action: action.perform)
                     .padding(.top, textSpacing)
+            }
+
+            if let link {
+                QuietLinkButton(link.title, action: link.perform)
+                    .padding(.top, linkSpacing)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -143,6 +155,14 @@ public struct TipCard: View {
             text: "It points to something new and offers a way to see it.",
             image: .bookmark,
             action: TipCard.Action("Show Me") {},
+            dismiss: {}
+        )
+        TipCard(
+            title: "A tip with an action and a link",
+            text: "The link is quiet, under the action it comes second to.",
+            image: .bookmark,
+            action: TipCard.Action("Show Me") {},
+            link: TipCard.Action("What changed") {},
             dismiss: {}
         )
         TipCard(

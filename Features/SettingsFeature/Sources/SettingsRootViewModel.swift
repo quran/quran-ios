@@ -43,7 +43,7 @@ final class SettingsRootViewModel: ObservableObject {
         appIconService: AppIconService,
         appIconBuilder: AppIconBuilder,
         accountSyncBuilder: AccountSyncBuilder,
-        helpBuilder: HelpBuilder,
+        openHelpPage: @escaping (HelpTopic?) -> Void,
         navigationController: UINavigationController
     ) {
         appearanceMode = themeService.appearanceMode
@@ -62,7 +62,7 @@ final class SettingsRootViewModel: ObservableObject {
         self.diagnosticsBuilder = diagnosticsBuilder
         self.appIconBuilder = appIconBuilder
         self.accountSyncBuilder = accountSyncBuilder
-        self.helpBuilder = helpBuilder
+        self.openHelpPage = openHelpPage
         self.navigationController = navigationController
 
         themeService.appearanceModePublisher.assign(to: &$appearanceMode)
@@ -79,7 +79,8 @@ final class SettingsRootViewModel: ObservableObject {
     let readingSelectorBuilder: ReadingSelectorBuilder
     let diagnosticsBuilder: DiagnosticsBuilder
     let appIconBuilder: AppIconBuilder
-    let helpBuilder: HelpBuilder
+    /// Opens a page of the help center over Settings, or its home page for `nil`.
+    let openHelpPage: (HelpTopic?) -> Void
 
     /// Whether the app can change its Home Screen icon. The App Icon row hides otherwise.
     let isAppIconAvailable: Bool
@@ -158,11 +159,15 @@ final class SettingsRootViewModel: ObservableObject {
         reviewService.openAppReview()
     }
 
+    /// The Help row: the help center's home page.
     func openHelp() {
-        guard let navigationController else {
-            return
-        }
-        helpBuilder.present(from: navigationController)
+        openHelpPage(nil)
+    }
+
+    /// The signed-out card's Learn more: what a Quran ID is, and what signing in does with what is on the device.
+    func openSignInHelp() {
+        logger.info("Settings: open help about signing in")
+        openHelpPage(.signIn)
     }
 
     func contactUs() {

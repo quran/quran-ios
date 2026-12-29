@@ -24,8 +24,17 @@ struct ReciterListView: View {
             arabicReciters: viewModel.arabicReciters,
             selectedReciter: viewModel.selectedReciter,
             start: { await viewModel.start() },
-            selectAction: { viewModel.selectReciter($0) }
+            selectAction: { viewModel.selectReciter($0) },
+            openMissingReciterHelp: openMissingReciterHelp
         )
+    }
+
+    /// Nil where help can't open, which leaves the line out.
+    private var openMissingReciterHelp: Action? {
+        guard viewModel.canOpenHelp else {
+            return nil
+        }
+        return { [viewModel] in viewModel.openMissingReciterHelp() }
     }
 }
 
@@ -44,6 +53,8 @@ private struct ReciterListViewUI: View {
 
     let start: AsyncAction
     let selectAction: ItemAction<Reciter>
+    /// Opens the help page for someone who reached the end of the list without finding their reciter.
+    let openMissingReciterHelp: Action?
 
     var body: some View {
         if standalone {
@@ -91,6 +102,8 @@ private struct ReciterListViewUI: View {
 
             NoorSection(
                 title: allTitle(languageCode: "ar"),
+                footer: openMissingReciterHelp == nil ? nil : l("reciters.not-found"),
+                footerLink: openMissingReciterHelp.map { NoorTextLink(l("link.learn-more"), action: $0) },
                 arabicReciters,
                 listItem: {
                     listItem($0, recent: false)
@@ -135,7 +148,8 @@ struct ReciterListView_Previews: PreviewProvider {
                 arabicReciters: (10 ... 20).map { reciter(id: $0) },
                 selectedReciter: selectedReciter,
                 start: {},
-                selectAction: { selectedReciter = $0 }
+                selectAction: { selectedReciter = $0 },
+                openMissingReciterHelp: {}
             )
         }
 

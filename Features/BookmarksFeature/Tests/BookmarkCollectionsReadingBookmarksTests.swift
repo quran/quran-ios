@@ -36,7 +36,8 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
         let viewController = BookmarkCollectionsViewController(viewModel: sut)
         await start(sut)
 
-        await waitUntil { viewController.navigationItem.rightBarButtonItems?.count == 1 }
+        // Edit joins the Help button, which is there from the start.
+        await waitUntil { viewController.navigationItem.rightBarButtonItems?.count == 2 }
 
         let systemEditTitle = UIBarButtonItem(barButtonSystemItem: .edit, target: nil, action: nil).title
         XCTAssertEqual(viewController.navigationItem.rightBarButtonItem?.title, systemEditTitle)
@@ -96,7 +97,8 @@ final class BookmarkCollectionsReadingBookmarksTests: BookmarkCollectionsTestCas
 
         let alert = try XCTUnwrap(navigationController.presentedViewController as? UIAlertController)
         XCTAssertEqual(alert.message, l("bookmarks.reading.limit.message-outside-reader"))
-        XCTAssertEqual(alert.actions.map(\.title), [l("button.ok")])
+        XCTAssertEqual(alert.actions.map(\.title), [l("button.learn-more"), l("button.ok")])
+        XCTAssertEqual(alert.preferredAction?.title, l("button.ok"))
         XCTAssertEqual(analytics.events.map(\.name), ["BookmarksReadingBookmarkLimitReached"])
     }
 

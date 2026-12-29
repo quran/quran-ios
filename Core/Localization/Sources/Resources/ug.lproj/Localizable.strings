@@ -6,6 +6,10 @@
 "button.ok" = "جەزملە";
 "button.retry" = "قايتا سىنا";
 "button.undo" = "يېنىۋال";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "تەپسىلاتى";
+/* A link that opens the help page about the text before it. It ends a line or sits under it, such as under "quran_id.footnote" on the Settings sign-in card and after "menu.theme_settings.text-size-hint". Only the first word is capitalized, since it follows a sentence. */
+"link.learn-more" = "تەپسىلاتى";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "يۈكلەۋاتىدۇ…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -127,6 +131,8 @@
 "menu.rotate_to_portrait" = "تىك ھالەتكە ئايلاندۇرۇش";
 "menu.rotate_to_landscape" = "توغرا ھالەتكە ئايلاندۇرۇش";
 "menu.theme_settings" = "ئۆرنەك ۋە تەڭشەك";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "تېكىست چوڭلۇقىنى ئۆزگەرتىش ئۈچۈن «%@» گە ئالمىشىڭ.";
 "theme.light" = "يورۇق";
 "theme.dark" = "قاراڭغۇ";
 "theme.match_device" = "ئۈسكۈنىگە ماس";
@@ -170,6 +176,8 @@
 "reciters.all" = "ھەممىسى";
 /* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "ھەممىسى (%@)";
+/* A line at the end of the reciter list, for someone who scrolled to the end without finding their reciter. "link.learn-more" follows it and opens the help page about asking for a reciter. */
+"reciters.not-found" = "قارىنى تاپالمىدىڭىزمۇ؟";
 "audio.playing.action.modify" = "تەھرىرلەڭ";
 /* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "%@ قويۇلۇۋاتىدۇ";
@@ -291,7 +299,7 @@
 "notes.highlights-tip.text" = "ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ. يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە.";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "يورۇتۇشلارنى كۆرسىتىش";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "يورۇتۇشلىرىڭىز خەتكۈچلەر بەتكۈچىدە.";
 "ayah.menu.copy" = "كۆچۈرۈش";
 "ayah.menu.share" = "ھەمبەھرلەش...";
@@ -408,6 +416,10 @@
 /* Translation */
 "new.translation_update" = "تەرجىمە يېڭىلىنىشى";
 "new.translation_update.details" = "* «مۇشاپ» سۆزىنىڭ رۇسچە تەرجىمىسى تۈزىتىلدى — @pulatovpro غا رەھمەت.";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "خەتكۈچلەر ئۆزگەردى";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* خەتكۈچ توپچىسى بېتىڭىزنى يەنىلا بىر قېتىم بېسىش بىلەن ساقلايدۇ. ئەمدى ئۇ ئوقۇش خەتكۈچى بولۇپ، ئوقۇغانسېرى يۆتكىلىدۇ.\n* ئىلگىرى خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ.\n* يورۇتقان ئايەتلىرىڭىز رەڭ بويىچە خەتكۈچلەر بەتكۈچىدە. ئىزاھاتلار پەقەت سىز يازغانلارنىلا ساقلايدۇ.";
 "bookmarks.old-page-bookmarks" = "كونا بەت خەتكۈچلىرى";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "بەت خەتكۈچلىرىڭىزدىن ساقلانغان. ھەر بىر بەت ئەمدى ئۇنىڭ تۇنجى ئايىتى بولدى.";
@@ -417,6 +429,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "%@ نەشرىدە خەتكۈچلىگەن ھەر بىر بەت ئەمدى «كونا بەت خەتكۈچلىرى» ئىچىدە شۇ بەتنىڭ تۇنجى ئايىتى بولۇپ تۇرىدۇ. ئوقۇۋاتقاندا ئورنىڭىزنى ساقلاش ئۈچۈن ئوقۇش خەتكۈچلىرىنى ئىشلىتىڭ.";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "كونا بەت خەتكۈچلىرىنى ئېچىش";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "نېمە ئۆزگەردى";
 "notes.minimum-length.alert.title" = "خاتىرە بەك قىسقا";
 "notes.minimum-length.alert.body" = "خاتىرە كەم دېگەندە %d ھەرپ بولۇشى كېرەك.";
 "notes.maximum-length.alert.title" = "خاتىرە بەك ئۇزۇن";
@@ -567,6 +581,8 @@
 "sync.held.header" = "ماسقەدەملەنمەيدۇ · %@";
 /* Footer under the list of items that don't sync. */
 "sync.held.footer" = "بۇلار سىز تۈزەتكۈچە بۇ ئۈسكۈنىدە قالىدۇ. باشقا ھەممىسى ماسقەدەملىنىۋېرىدۇ.";
+/* A link at the end of "sync.held.footer", under the items that are not syncing in Account & Sync and Sync activity. It opens the help page with a fix for each reason. */
+"sync.held.footer.help" = "قانداق تۈزىتىش";
 /* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "%@ غا خاتىرە";
 /* An item that doesn't sync: a collection, where %@ is its name. */

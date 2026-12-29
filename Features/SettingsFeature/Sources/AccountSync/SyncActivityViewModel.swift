@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import HelpFeature
 import MobileCore
 import VLogging
 
@@ -13,10 +14,16 @@ import VLogging
 final class SyncActivityViewModel: ObservableObject {
     // MARK: Lifecycle
 
-    init(quranDataService: MobileSyncDataService, showsEveryHeldItem: Bool, editor: HeldItemEditor) {
+    init(
+        quranDataService: MobileSyncDataService,
+        showsEveryHeldItem: Bool,
+        editor: HeldItemEditor,
+        openHelp: @escaping (HelpTopic) -> Void
+    ) {
         self.quranDataService = quranDataService
         self.showsEveryHeldItem = showsEveryHeldItem
         self.editor = editor
+        self.openHelp = openHelp
     }
 
     // MARK: Internal
@@ -51,8 +58,16 @@ final class SyncActivityViewModel: ObservableObject {
         quranDataService.triggerSync(immediately: true)
     }
 
+    /// The link under the items that aren't syncing: the help page has a fix for each reason.
+    func openNotSyncingHelp() {
+        logger.info("Sync activity: open help about items that aren't syncing")
+        openHelp(.notSyncing)
+    }
+
     // MARK: Private
 
+    /// Opens a help page over this screen.
+    private let openHelp: (HelpTopic) -> Void
     private let quranDataService: MobileSyncDataService
 
     private func observeActivity() async {

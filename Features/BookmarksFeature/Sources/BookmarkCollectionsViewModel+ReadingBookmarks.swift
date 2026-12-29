@@ -83,6 +83,13 @@ extension BookmarkCollectionsViewModel {
         }
     }
 
+    /// The limit alert's Learn More: the alert says highlights and collections have no limit, and this page
+    /// says which of them to use for what.
+    func openReadingBookmarkLimitHelp() {
+        logger.info("Bookmarks: open help from the reading bookmark limit")
+        openHelp(.bookmarkHighlightCollectionOrNote)
+    }
+
     func presentRenameReadingBookmark(_ bookmark: ReadingBookmark) {
         readingBookmarkName = bookmark.name ?? ""
         renamingReadingBookmark = bookmark.slot
@@ -111,7 +118,8 @@ extension BookmarkCollectionsViewModel {
 
     private func presentReadingBookmarkLimit() {
         analytics.bookmarksReadingBookmarkLimitReached()
-        navigationController?.present(ReadingBookmarkLimitAlert.make(), animated: true)
+        let alert = ReadingBookmarkLimitAlert.make(learnMore: { [weak self] in self?.openReadingBookmarkLimitHelp() })
+        navigationController?.present(alert, animated: true)
     }
 
     private func restoreClearedReadingBookmark(

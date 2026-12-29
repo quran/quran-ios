@@ -4,6 +4,7 @@ import AuthenticationClient
 import AuthenticationClientFake
 import Combine
 import Foundation
+import HelpFeature
 import Localization
 import MobileCore
 import MobileCoreTestSupport
@@ -90,6 +91,15 @@ final class AccountSyncViewModelTests: XCTestCase {
 
         XCTAssertNotNil(sut.error)
         XCTAssertEqual(navigationController.viewControllers.count, 2)
+    }
+
+    func test_howToFixThese_opensTheHelpPageAboutItemsThatAreNotSyncing() {
+        var opened: [HelpTopic] = []
+        let sut = makeSUT(client: AuthenticationClientFake(), openHelp: { opened.append($0) })
+
+        sut.openNotSyncingHelp()
+
+        XCTAssertEqual(opened, [.notSyncing])
     }
 
     func test_showActivity_opensSyncActivity() {
@@ -379,6 +389,7 @@ final class AccountSyncViewModelTests: XCTestCase {
         client: AuthenticationClientFake,
         signOut: @escaping @MainActor () async throws -> Void = {},
         openWebPage: @escaping @MainActor (URL, UIWindow, @escaping @MainActor (_ wasShown: Bool) -> Void) -> Void = { _, _, _ in },
+        openHelp: @escaping (HelpTopic) -> Void = { _ in },
         navigationController: UINavigationController? = nil
     ) -> AccountSyncViewModel {
         let container = AppDependenciesFake()
@@ -391,6 +402,7 @@ final class AccountSyncViewModelTests: XCTestCase {
             editor: SyncActivityBuilder(container: container).heldItemEditor(navigationController: navigationController),
             signOut: signOut,
             openWebPage: openWebPage,
+            openHelp: openHelp,
             navigationController: navigationController
         )
     }

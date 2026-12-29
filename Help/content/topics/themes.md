@@ -14,7 +14,7 @@ These are 2 separate settings.
   ![The Settings tab with Appearance set to Match Device, above App Icon and Choose Mushaf.](themes-1a.jpg "**Appearance** in the **Settings** tab.")
   ![The Appearance menu with Light, Dark and Match Device; Match Device has a checkmark.](themes-1b.jpg "The 3 choices.")
 - _Page color:_ open a page, tap **•••**, then **Themes & Settings**, and tap a theme.
-  ![The menu under the three-dot button, ending with Themes & Settings.](themes-2.jpg "**Themes & Settings** at the end of the menu.")
+  ![The menu under the three-dot button, ending with Themes & Settings.](themes-2.jpg "**Themes & Settings** near the end of the menu.")
   ![The Themes & Settings panel with 5 theme tiles: Paper, Original, Quiet, Calm and Focus, and a menu set to Match Device beside Themes.](themes-3.jpg#bottom "The 5 themes.")
 
 | Theme | Page color |

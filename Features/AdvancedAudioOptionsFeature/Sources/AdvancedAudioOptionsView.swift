@@ -62,8 +62,17 @@ private struct AdvancedAudioOptionsRootView: View {
             updateToVerseTo: { viewModel.updateToVerseTo($0) },
             selectPlayUpTo: { viewModel.selectPlayUpTo($0) },
             updatePlaybackRate: { viewModel.updatePlaybackRate(to: $0) },
-            recitersViewController: { viewModel.recitersViewController() }
+            recitersViewController: { viewModel.recitersViewController() },
+            openHelp: openHelp
         )
+    }
+
+    /// Nil where help can't open, which leaves the link out.
+    private var openHelp: Action? {
+        guard viewModel.canOpenHelp else {
+            return nil
+        }
+        return { [viewModel] in viewModel.openAudioOptionsHelp() }
     }
 }
 
@@ -89,6 +98,8 @@ struct AdvancedAudioOptionsRootViewUI: View {
     let selectPlayUpTo: (EndAtChoice) -> Void
     let updatePlaybackRate: (Float) -> Void
     let recitersViewController: () -> UIViewController
+    /// Opens the help page about the sheet's options.
+    let openHelp: Action?
 
     @Environment(\.navigator) var navigator: Navigator?
 
@@ -122,7 +133,9 @@ struct AdvancedAudioOptionsRootViewUI: View {
 
             NoorBasicSection(
                 title: l("audio.playback-ayah-range"),
-                footer: l("audio.end-at.description")
+                footer: l("audio.end-at.description"),
+                // The sheet's one link to help, where it already explains itself.
+                footerLink: openHelp.map { NoorTextLink(l("link.learn-more"), action: $0) }
             ) {
                 AyahRangePicker(
                     fromVerse: fromVerse,

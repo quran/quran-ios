@@ -1,5 +1,6 @@
 import AnnotationsService
 import Foundation
+import HelpFeature
 import NoorUI
 import QuranAnnotations
 import QuranKit
@@ -9,6 +10,8 @@ import Utilities
 struct AyahSetHeader: Equatable {
     let text: String
     let image: NoorSystemImage
+    /// The help page with the rest of the story, which a link at the end of the text opens.
+    let helpTopic: HelpTopic?
 }
 
 /// An ayah on an ayah set's page.
@@ -94,7 +97,10 @@ struct BookmarkCollectionAyahSetDataSource: ManageableAyahSetDataSource {
     private nonisolated static func content(_ collection: AyahBookmarkCollection) -> AyahSetContent {
         AyahSetContent(
             title: collection.displayName,
-            header: collection.ayahsHeader.map { AyahSetHeader(text: $0, image: collection.displayImage) },
+            // Only Old Page Bookmarks has a header, and its story is what changed in 3.1.
+            header: collection.ayahsHeader.map {
+                AyahSetHeader(text: $0, image: collection.displayImage, helpTopic: .bookmarksIn3_1)
+            },
             // MobileSync lists a collection's ayahs most recently added first.
             entries: collection.bookmarks.map { AyahSetEntry(ayah: $0.ayah, date: $0.addedDate) },
             highlightColor: nil,

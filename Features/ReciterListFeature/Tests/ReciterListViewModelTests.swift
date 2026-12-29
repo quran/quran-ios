@@ -3,6 +3,7 @@
 //
 
 import Foundation
+import HelpFeature
 import QuranAudio
 import ReciterService
 import ReciterServiceFake
@@ -40,6 +41,18 @@ final class ReciterListViewModelTests: XCTestCase {
         await sut.start()
 
         XCTAssertEqual(sut.selectedReciter, .gaplessReciter)
+    }
+
+    func test_missingReciterLine_opensTheHelpPageAboutAskingForAReciter() {
+        var opened: [HelpTopic] = []
+        let sut = makeSUT(currentReciter: nil)
+        XCTAssertFalse(sut.canOpenHelp, "No line where help can't open")
+
+        sut.openHelp = { opened.append($0) }
+        XCTAssertTrue(sut.canOpenHelp)
+        sut.openMissingReciterHelp()
+
+        XCTAssertEqual(opened, [.requestReciterOrTranslation])
     }
 
     // MARK: Private

@@ -12,6 +12,7 @@ import AudioBannerFeature
 import AyahMenuFeature
 import BookmarksFeature
 import FeaturesSupport
+import HelpFeature
 import MoreMenuFeature
 import NotesFeature
 import QuranContentFeature
@@ -53,6 +54,7 @@ public struct QuranBuilder {
             overlayService: overlayService,
             ayahMenuBuilder: AyahMenuBuilder(container: container),
             moreMenuBuilder: MoreMenuBuilder(),
+            helpBuilder: HelpBuilder(container: container),
             audioBannerBuilder: AudioBannerBuilder(container: container),
             wordPointerBuilder: WordPointerBuilder(container: container),
             contentBuilder: ContentBuilder(container: container, overlayService: overlayService),

@@ -185,7 +185,7 @@ final class AppWhatsNewControllerTests: XCTestCase {
     // MARK: Feature list
 
     func test_featureList_keepsTheSystemTitleOnScreen() {
-        let view = AppWhatsNewView(items: whatsNew.versions.flatMap(\.items), onContinue: {})
+        let view = AppWhatsNewView(items: whatsNew.versions.flatMap(\.items), openHelp: { _ in }, onContinue: {})
         let features = AppWhatsNewViewController(rootView: view)
         let navigationController = UINavigationController(rootViewController: features)
         let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))

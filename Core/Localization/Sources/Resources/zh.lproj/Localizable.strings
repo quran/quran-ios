@@ -6,6 +6,10 @@
 "button.ok" = "确认";
 "button.retry" = "重试";
 "button.undo" = "撤销";
+/* A button that opens the help page about what an alert or a card says, such as in the alert "bookmarks.reading.limit.title" in the Bookmarks tab. */
+"button.learn-more" = "了解更多";
+/* A link that opens the help page about the text before it. It ends a line or sits under it, such as under "quran_id.footnote" on the Settings sign-in card and after "menu.theme_settings.text-size-hint". Only the first word is capitalized, since it follows a sentence. */
+"link.learn-more" = "了解更多";
 /* VoiceOver label or value while something loads. */
 "accessibility.loading" = "正在载入…";
 /* VoiceOver announcement naming a toast's button after its text, such as "Undo button". %@ is the button's name. */
@@ -127,6 +131,8 @@
 "menu.rotate_to_portrait" = "旋转为竖屏";
 "menu.rotate_to_landscape" = "旋转为横屏";
 "menu.theme_settings" = "主题和设置";
+/* A line at the end of Themes & Settings when it is opened in Arabic view, which has no text size rows. %@ is the name of the other reading view, "menu.translation". "link.learn-more" follows it. */
+"menu.theme_settings.text-size-hint" = "要更改文字大小，请切换到“%@”。";
 "theme.light" = "浅色";
 "theme.dark" = "深色";
 "theme.match_device" = "跟随设备";
@@ -170,6 +176,8 @@
 "reciters.all" = "全部";
 /* Title of the section listing every reciter in one language: %@ is the language name, such as "All (English)". */
 "reciters.all-language" = "全部（%@）";
+/* A line at the end of the reciter list, for someone who scrolled to the end without finding their reciter. "link.learn-more" follows it and opens the help page about asking for a reciter. */
+"reciters.not-found" = "找不到诵经者？";
 "audio.playing.action.modify" = "修改";
 /* Toast when audio starts playing: %@ is the ayah range, such as "Al-Baqarah 2:1–10", or a surah name when the whole surah plays. */
 "audio.playing.toast" = "正在播放 %@";
@@ -291,7 +299,7 @@
 "notes.highlights-tip.text" = "笔记只保留您写下的内容。您高亮的经文按颜色列在“收藏”标签页中。";
 /* Opens the Bookmarks tab from the Notes card and empty state. */
 "notes.highlights.show" = "显示高亮";
-/* Notes empty state line when the user has highlights. */
+/* Notes line that says where highlights are, when the user has highlights. It shows in the empty state, and under the list of notes for someone whose highlights were listed in Notes in 3.0, where "bookmarks.what-changed" follows it. */
 "notes.no-data.highlights.text" = "您的高亮在“收藏”标签页中。";
 "ayah.menu.copy" = "拷贝";
 "ayah.menu.share" = "共享…";
@@ -408,6 +416,10 @@
 /* Translation */
 "new.translation_update" = "翻译更新";
 "new.translation_update.details" = "* 修正了“穆沙夫”的俄语翻译 — 感谢 @pulatovpro。";
+/* Title of the What's new card for people who update from 3.0, where the bookmark button bookmarked pages and Notes listed highlights. The card's "button.learn-more" opens the help page about the change. */
+"new.bookmarks_changed" = "书签有变化";
+/* Body of the What's new card "new.bookmarks_changed". Each line starts with "* " and shows as a bullet. Use the same names as "bookmarks.old-page-bookmarks", "tab.bookmarks" and "tab.notes". */
+"new.bookmarks_changed.details" = "* 书签按钮仍然只需点一下即可保存当前页面。它现在是阅读书签，会随你的阅读移动。\n* 你以前加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。\n* 你高亮的经文按颜色列在“收藏”标签页中。笔记只保留你写下的内容。";
 "bookmarks.old-page-bookmarks" = "旧页面书签";
 /* Header of the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.explanation" = "保存自你的页面书签。每一页现在都对应该页的第一节经文。";
@@ -417,6 +429,8 @@
 "bookmarks.old-page-bookmarks-tip.text" = "您在 %@ 版中加入书签的每一页，现在都以该页第一节经文的形式保存在“旧页面书签”中。要在阅读时记住位置，请使用阅读书签。";
 /* Button on the Bookmarks card that opens the Old Page Bookmarks collection. */
 "bookmarks.old-page-bookmarks.open" = "打开旧页面书签";
+/* A link that opens the help page about how bookmarks, highlights and notes changed in version 3.1. It ends the first line of Old Page Bookmarks and the Notes line about highlights, and sits under the button of the Bookmarks and Notes cards about data from 3.0. */
+"bookmarks.what-changed" = "有哪些变化";
 "notes.minimum-length.alert.title" = "笔记太短";
 "notes.minimum-length.alert.body" = "笔记至少需要 %d 个字符。";
 "notes.maximum-length.alert.title" = "笔记太长";
@@ -567,6 +581,8 @@
 "sync.held.header" = "未同步 · %@";
 /* Footer under the list of items that don't sync. */
 "sync.held.footer" = "这些内容会保留在此设备上，直到你修复它们。其他内容会继续同步。";
+/* A link at the end of "sync.held.footer", under the items that are not syncing in Account & Sync and Sync activity. It opens the help page with a fix for each reason. */
+"sync.held.footer.help" = "如何修复";
 /* An item that doesn't sync: a note, where %@ is its verse range, such as "Al-Baqarah 2:255". */
 "sync.held.note" = "%@ 的笔记";
 /* An item that doesn't sync: a collection, where %@ is its name. */

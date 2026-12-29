@@ -61,7 +61,8 @@ final class NotesViewModelTests: XCTestCase {
             ),
             navigateTo: { _ in },
             editNote: { _ in },
-            showHighlights: {}
+            showHighlights: {},
+            openHelp: { _ in }
         )
 
         sut.notes = [item]
@@ -140,7 +141,8 @@ final class NotesViewModelTests: XCTestCase {
             ),
             navigateTo: { _ in },
             editNote: { _ in },
-            showHighlights: {}
+            showHighlights: {},
+            openHelp: { _ in }
         )
         let observed = expectation(description: "Observes persisted note")
         let observation = sut.$notes.sink { notes in
@@ -267,7 +269,8 @@ final class NotesViewModelTests: XCTestCase {
             ),
             navigateTo: { _ in },
             editNote: { _ in },
-            showHighlights: {}
+            showHighlights: {},
+            openHelp: { _ in }
         )
         sut.notes = [NoteItem(note: note, quranText: "Verse")]
         QuranContentStatePreferences.shared.quranMode = .arabic
@@ -305,7 +308,8 @@ final class NotesViewModelTests: XCTestCase {
             ),
             navigateTo: { navigatedAyah = $0 },
             editNote: { _ in },
-            showHighlights: {}
+            showHighlights: {},
+            openHelp: { _ in }
         )
 
         sut.navigateTo(NoteItem(note: note, quranText: nil))
@@ -393,7 +397,10 @@ final class NotesViewModelTests: XCTestCase {
         let task = await start(sut, untilHighlightCount: 15)
         defer { task.cancel() }
 
-        XCTAssertEqual(sut.highlightsSummary, NotesHighlightsSummary(colors: [.purple, .pink, .blue, .green]))
+        XCTAssertEqual(
+            sut.highlightsSummary,
+            NotesHighlightsSummary(colors: [.purple, .pink, .blue, .green], wereListedInNotes: false)
+        )
     }
 
     private func ayah(_ sura: Int, _ ayah: Int) -> AyahNumber {
@@ -432,7 +439,8 @@ final class NotesViewModelTests: XCTestCase {
             ),
             navigateTo: { _ in },
             editNote: { _ in },
-            showHighlights: showHighlights
+            showHighlights: showHighlights,
+            openHelp: { _ in }
         )
     }
 

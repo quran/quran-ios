@@ -14,7 +14,7 @@ Choose the view you are reading in. Arabic view shows the mushaf page. Translati
   ![The menu in Arabic view with 2 rotate buttons; the first is gray because the device is already upright.](text-size-3a.jpg "The 2 rotate buttons in the menu.")
   ![A mushaf page with the device turned sideways: the lines fill the width and only the first 4 fit on the screen.](text-size-3b.jpg "A page with the device turned sideways.")
 - _In Translation view:_ tap **•••**, then **Themes & Settings**. Tap the large **A** beside **Quran Size** or **Translation Size** to make the text bigger. Tap the small **A** to make the text smaller.
-  ![The menu in Translation view, ending with Themes & Settings.](text-size-1.jpg "**Themes & Settings** at the end of the menu.")
+  ![The menu in Translation view, ending with Themes & Settings.](text-size-1.jpg "**Themes & Settings** near the end of the menu.")
   ![Themes & Settings in Translation view with 2 rows, Quran Size and Translation Size, each with a small A and a large A.](text-size-2.jpg "A small **A** and a large **A** for each size.")
 
 ## Good to know

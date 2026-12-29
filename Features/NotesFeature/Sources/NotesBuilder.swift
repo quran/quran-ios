@@ -8,6 +8,7 @@
 
 import AppDependencies
 import FeaturesSupport
+import HelpFeature
 import NoteEditorFeature
 import QuranAnnotations
 import QuranKit
@@ -50,7 +51,13 @@ public struct NotesBuilder {
                 listener?.navigateTo(ayah: verse, lastPage: nil)
             },
             editNote: editNote,
-            showHighlights: showHighlights
+            showHighlights: showHighlights,
+            openHelp: { [container, viewControllerReference] topic in
+                guard let viewController = viewControllerReference.value else {
+                    return
+                }
+                HelpBuilder(container: container).present(topic, from: viewController)
+            }
         )
 
         let viewController = NotesViewController(

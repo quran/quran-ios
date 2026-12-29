@@ -6,6 +6,7 @@
 //
 
 import AppDependencies
+import HelpFeature
 import Localization
 import MobileCore
 import SwiftUI
@@ -30,6 +31,7 @@ struct AccountSyncBuilder {
             editor: syncActivityBuilder.heldItemEditor(navigationController: navigationController),
             signOut: signOut,
             openWebPage: WebAuthenticationPage().open,
+            openHelp: syncActivityBuilder.openHelp(navigationController: navigationController),
             navigationController: navigationController
         )
         let viewController = UIHostingController(rootView: AccountSyncView(viewModel: viewModel))

@@ -960,5 +960,45 @@
    "not-enough-storage"
   ],
   "src": "missing topics audit"
+ },
+ {
+  "q": "cannot sign in",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "login not working",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "sign in error",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "verification code not received",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "forgot password",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
  }
 ]

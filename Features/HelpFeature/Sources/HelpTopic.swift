@@ -16,6 +16,7 @@ public enum HelpTopic: String, CaseIterable, Sendable {
     case bookmarkHighlightCollectionOrNote = "bookmark-highlight-collection-or-note"
     case bookmarksIn3_1 = "bookmarks-in-3-1"
     case buttonsOnAPage = "buttons-on-a-page"
+    case cannotSignIn = "cannot-sign-in"
     case chooseMushaf = "choose-mushaf"
     case chooseReciter = "choose-reciter"
     case collections

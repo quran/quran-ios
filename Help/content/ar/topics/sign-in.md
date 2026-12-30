@@ -3,7 +3,7 @@ title: تسجيل الدخول لرؤية مرجعياتك وملاحظاتك ع
 type: how
 tags: sync, bookmarks, notes
 keywords: دخول, حساب, حساب قرآن, quran id, quran.com, login, مزامنة, نسخة احتياطية, نسخ احتياطي, هاتف جديد, نقل, ايباد, آيباد, اندرويد, أندرويد, الموقع, جهاز آخر, ربط الحساب, مزامنة المرجعيات, إنشاء حساب, حساب جديد, كلمة المرور, كلمة السر, البريد الإلكتروني, ايميل, موقع قرآن
-related: new-phone, what-syncs, sign-out, bookmarks-in-3-1, not-syncing
+related: new-phone, what-syncs, sign-out, bookmarks-in-3-1, cannot-sign-in, not-syncing
 needs: internet
 ---
 

@@ -289,5 +289,33 @@
   "want": [
    "not-enough-storage"
   ]
+ },
+ {
+  "q": "لا أستطيع تسجيل الدخول",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ]
+ },
+ {
+  "q": "تسجيل الدخول لا يعمل",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ]
+ },
+ {
+  "q": "رمز التحقق لم يصل",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ]
+ },
+ {
+  "q": "نسيت كلمة المرور",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ]
  }
 ]

@@ -107,7 +107,7 @@ The other top-level directories are:
 
 * [SwiftUI previews from the terminal](Documentation/Previews.md): run a file's `#Preview`s on a simulator with `make preview`.
 * [Mobile sync local development](Documentation/MobileSyncLocalDevelopment.md): OAuth settings, and building against a local `mobile-core` checkout.
-* [Help center](Help/README.md): the how-to pages for the app's users, written as Markdown topics and built into a static site.
+* [Help center](Help/README.md): the how-to pages for the app's users, live at [ios.quran.app/help](https://ios.quran.app/help/). They are written as Markdown topics and built into a static site.
 
 ## Contributions
 

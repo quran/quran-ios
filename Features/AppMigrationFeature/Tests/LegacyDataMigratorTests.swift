@@ -46,6 +46,28 @@ final class LegacyDataMigratorTests: XCTestCase {
         XCTAssertEqual(notes.map(\.body), ["Legacy note"])
     }
 
+    /// What's New and the Bookmarks and Notes tabs read these once the app shows, so an update from 3.0
+    /// must have recorded them by the time the migration returns.
+    func test_execute_recordsWhatItBroughtOver_beforeTheAppShows() async throws {
+        try stack.write { context in
+            let note = context.newNote("Legacy note", modifiedOn: 1)
+            note.addToVerses(context.newVerse(sura: 1, ayah: 1))
+            _ = context.newPageBookmark(page: 2, mushafID: 0, modifiedOn: 1)
+        }
+
+        await makeMigrator().execute(update: .update(from: "3.0.2", to: "3.1.4"))
+
+        XCTAssertTrue(LegacyImportPreferences.shared.hadPageBookmarks)
+        XCTAssertTrue(LegacyImportPreferences.shared.hadHighlights)
+    }
+
+    func test_execute_recordsNothing_whenThereWasNothingToBringOver() async {
+        await makeMigrator().execute(update: .update(from: "3.0.2", to: "3.1.4"))
+
+        XCTAssertFalse(LegacyImportPreferences.shared.hadPageBookmarks)
+        XCTAssertFalse(LegacyImportPreferences.shared.hadHighlights)
+    }
+
     func test_execute_finishesWhenTheStoreStaysUnreadable() async throws {
         try store.corrupt()
 

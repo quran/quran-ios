@@ -12,7 +12,7 @@ const whole = (latin: string) => new RegExp(`(?<![A-Za-z0-9])${latin}(?![A-Za-z0
 const NAMES: [latin: RegExp, arabic: string][] = [
   [whole('iPhone'), 'آيفون'],
   [whole('iPad'), 'آيباد'],
-  [whole('Quran\\.com'), 'موقع القرآن'],
+  [whole('Quran\\.com'), 'موقع قرآن'],
   [whole('iCloud'), 'آي كلاود'],
   [whole('Wi-?Fi'), 'واي فاي'],
   [whole('App Store'), 'آب ستور'],
@@ -29,7 +29,7 @@ const NAMES: [latin: RegExp, arabic: string][] = [
  *
  * - `code`: an address, a file name, something the reader types.
  * - **a label**: the exact words on a button or a screen. `bun run labels` compares them with the app's Arabic
- *   strings, and some of those write "Quran.com" in Latin.
+ *   strings and iPhone's own. A label that iPhone shows in Latin, such as iCloud in Settings, stays Latin.
  * - «words quoted from a screen or a picture», which is how a picture's description names a label.
  * - the target of a link.
  */
@@ -71,19 +71,28 @@ describe('Arabic pages write product names in Arabic letters', () => {
 
   test('a Latin name in a sentence is found, with the Arabic for it', () => {
     expect(latinNames('أدِر iPhone أو iPad إلى الوضع الأفقي.')).toEqual(['iPhone is آيفون', 'iPad is آيباد']);
-    expect(latinNames('تتزامن مع Quran.com ومع أجهزتك الأخرى.')).toEqual(['Quran.com is موقع القرآن']);
+    expect(latinNames('تتزامن مع Quran.com ومع أجهزتك الأخرى.')).toEqual(['Quran.com is موقع قرآن']);
     expect(latinNames('_iCloud:_ فاستخدم wifi أو Wi-Fi.')).toEqual(['iCloud is آي كلاود', 'wifi is واي فاي']);
     expect(latinNames('يفتح الرابط App Store على Mac، و Google Play على Android.')).toEqual(['App Store is آب ستور', 'Mac is ماك', 'Google Play is جوجل بلاي', 'Android is أندرويد']);
     expect(latinNames('نسخة من TestFlight بحساب Apple من Quran Foundation.')).toEqual(['Apple is آبل', 'TestFlight is تست فلايت', 'Quran Foundation is مؤسسة قرآن']);
   });
 
   test('a label, words quoted from a screen, code and a link target keep their Latin letters', () => {
-    expect(latinNames('اضغط على **أعد المحاولة** إذا ظهرت **لم يقبل Quran.com التغييرات**.')).toEqual([]);
-    expect(latinNames('رسالة «تسجيل الخروج من Quran.com؟» وتحتها «إلغاء».')).toEqual([]);
-    expect(latinNames('القائمة على موقع القرآن (`quran.com`).')).toEqual([]);
-    expect(latinNames('من [موقع القرآن](https://quran.com) على آيفون.')).toEqual([]);
+    expect(latinNames('في تطبيق **الإعدادات** في جهازك، اضغط على **iCloud**.')).toEqual([]);
+    expect(latinNames('تطبيق «الإعدادات» بعد التمرير إلى «التطبيقات»، تحت «Game Center» و«iCloud».')).toEqual([]);
+    expect(latinNames('القائمة على موقع قرآن (`quran.com`).')).toEqual([]);
+    expect(latinNames('من [موقع قرآن](https://quran.com) على آيفون.')).toEqual([]);
     // The words of a link are running text.
-    expect(latinNames('من [Quran.com](https://quran.com).')).toEqual(['Quran.com is موقع القرآن']);
+    expect(latinNames('من [Quran.com](https://quran.com).')).toEqual(['Quran.com is موقع قرآن']);
+  });
+
+  test('the site is «موقع قرآن», a name without the article, in the topics, their keywords and the site\'s own words', () => {
+    const withArticle = /موقع\s+القرآن/;
+    const found = [
+      ...arabic.topics.flatMap(topic => [topic.title, ...topic.keywords, ...topicText(topic), ...topicMedia(topic).map(item => item.alt)].filter(text => withArticle.test(text)).map(text => `ar/topics/${topic.id}.md: "${text}"`)),
+      ...strings(arabic.words, 'ar/site.json').filter(({ text }) => withArticle.test(text)).map(({ at, text }) => `${at}: "${text}"`),
+    ];
+    expect(found).toEqual([]);
   });
 
   test('iOS and version numbers stay as the Arabic screens show them', () => {

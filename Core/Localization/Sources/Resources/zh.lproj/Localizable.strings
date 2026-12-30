@@ -705,11 +705,11 @@
 "new.sync_reveal.title" = "你的古兰经，处处相连";
 /* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "每台设备都记得你读到哪里";
-/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "new.sync_reveal.every_device.subtitle" = "在 iPhone、iPad 和 Quran.com 上查看你的书签、笔记和阅读进度";
 /* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "从阅读到理解";
-/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "new.sync_reveal.go_deeper.subtitle" = "在 Quran.com 上打开同一节经文，阅读它的注释、感悟、课程等内容";
 /* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "以后再说";
@@ -723,7 +723,7 @@
 "quran_id.sign_in" = "使用 Quran ID 登录";
 /* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "无论走到哪里，古兰经都与你同行";
-/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "quran_id.entry.subtitle" = "在古兰经应用、Quran.com 和其他已连接的应用中同步你的阅读历程。";
-/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English; Arabic writes «مؤسسة قرآن» and «موقع قرآن». */
 "quran_id.footnote" = "由 Quran.com 背后的非营利组织 Quran Foundation 提供的免费账户";

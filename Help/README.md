@@ -113,6 +113,7 @@ English is the base. Another language is a folder in `content/` named by its cod
 - **Bold labels** are checked against the app's strings in that language (`<code>.lproj`).
 - **Pictures.** A translation names the same picture files as English. When the media list has the file with the language's code in front, such as `ar-sign-in-1.jpg`, that one is shown; otherwise the English picture is. So pictures can be retaken in a language a few at a time.
 - **Search** reads Arabic with one spelling per letter and without marks or the leading article.
+- **Product names.** Arabic pages write them in Arabic letters: آيفون, آيباد, موقع قرآن for Quran.com. `content/ar/README.md` has the table and the places where Latin letters stay, and `test/arabic-letters.test.ts` checks it.
 
 ```sh
 bun run translation ar sign-in         # is this topic well formed, and does it still match English?

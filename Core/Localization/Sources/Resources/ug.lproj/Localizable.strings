@@ -705,11 +705,11 @@
 "new.sync_reveal.title" = "قۇرئانىڭىز ھەمىشە ئۇلىنىشتا";
 /* What's New sync reveal benefit title, after a bookmark icon: the user's reading place follows them on every device. */
 "new.sync_reveal.every_device.title" = "ھەر بىر ئۈسكۈنىدە ئوقۇغان يېرىڭىز";
-/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English. */
+/* What's New sync reveal benefit detail under "Your place on every device". Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "new.sync_reveal.every_device.subtitle" = "خەتكۈچ، ئىزاھات ۋە ئوقۇش ئىلگىرىلىشىڭىزنى iPhone، iPad ۋە Quran.com دا كۆرۈڭ";
 /* What's New sync reveal benefit title, after a graduation cap icon: Quran.com helps the user move from reading the Quran to understanding it. */
 "new.sync_reveal.go_deeper.title" = "ئوقۇشتىن چۈشىنىشكىچە";
-/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English. */
+/* What's New sync reveal benefit detail under "From reading to understanding": the ayah the user is on opens on Quran.com with its tafsir, reflections and lessons. Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "new.sync_reveal.go_deeper.subtitle" = "ئوخشاش ئايەتنى Quran.com دا ئېچىپ، تەپسىرى، تەپەككۇر، دەرسلەر ۋە باشقىلىرىنى ئوقۇڭ";
 /* What's New sync reveal button that closes it without signing in. */
 "new.sync_reveal.not_now" = "ھازىر ئەمەس";
@@ -723,7 +723,7 @@
 "quran_id.sign_in" = "Quran ID بىلەن كىرىش";
 /* Headline of the Settings card that invites a signed-out user to sign in with Quran ID. */
 "quran_id.entry.title" = "قۇرئانىڭىزنى قەيەرگە بارسىڭىز بىللە ئېلىپ مېڭىڭ";
-/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English. */
+/* Text under "Take your Quran everywhere you go". "The Quran app" is this app. Keep "Quran.com" in English; Arabic writes «موقع قرآن». */
 "quran_id.entry.subtitle" = "قۇرئان ئەپى، Quran.com ۋە باشقا ئۇلانغان ئەپلەردىكى سەپىرىڭىزنى ماسقەدەملەڭ.";
-/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English. */
+/* Footnote under the "Sign in with Quran ID" button. Keep "Quran Foundation" and "Quran.com" in English; Arabic writes «مؤسسة قرآن» and «موقع قرآن». */
 "quran_id.footnote" = "Quran.com نىڭ ئارقىسىدىكى پايدا ئالمايدىغان تەشكىلات Quran Foundation تەمىنلىگەن ھەقسىز ھېسابات";

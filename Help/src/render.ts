@@ -73,6 +73,13 @@ const SEARCH_ICON = (size: number) =>
  */
 const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search),p=q.get('icon');if(p)sessionStorage.setItem('help-icon',p);var i=p||sessionStorage.getItem('help-icon');if(i)d.dataset.icon=i;var t=q.get('theme');if(t)sessionStorage.setItem('help-theme',t);t=t||sessionStorage.getItem('help-theme')||localStorage.getItem('help-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=q.get('app');if(a)sessionStorage.setItem('help-app',a);if(a||sessionStorage.getItem('help-app'))d.dataset.app='1';var f=q.get('search');if(f)sessionStorage.setItem('help-search',f);if((f||sessionStorage.getItem('help-search'))==='app')d.dataset.search='app'}catch(e){}d.classList.add('js')})()`;
 
+/**
+ * Runs right after the footer, before it is drawn. Inside the app the footer's line is plain words: a link there
+ * would open a sheet over the app, and the one on the app's name would show the App Store page of the app the
+ * reader is already in. Each link is replaced by its words, so a screen reader finds no link either.
+ */
+const FOOTER_SCRIPT = `(function(){if(!('app' in document.documentElement.dataset))return;var l=document.querySelectorAll('footer a.ln');for(var i=0;i<l.length;i++)l[i].replaceWith(l[i].textContent)})()`;
+
 const ICON = (paths: string, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 const LINK_ICON = ICON('<path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/><path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>', 'i-link');
 const SHARE_ICON = ICON('<path d="M10 12.5V2.5M6.5 5.5 10 2l3.5 3.5"/><path d="M6 9H4.5v8.5h11V9H14"/>', 'i-share');
@@ -247,6 +254,7 @@ ${body}
   ${switches ? `<nav class="langs" aria-label="${escapeHtml(s.language!)}">${switches}</nav>` : ''}
   <div class="looks" role="group" aria-labelledby="looksLabel"><span id="looksLabel">${escapeHtml(s.appearance!)}</span><div>${(['auto', 'light', 'dark'] as const).map(look => `<button type="button" data-look="${look}" aria-pressed="${look === 'auto'}">${escapeHtml(s[`look-${look}`]!)}</button>`).join('')}</div></div>
 </div></footer>
+<script>${FOOTER_SCRIPT}</script>
 </body></html>
 `;
 }

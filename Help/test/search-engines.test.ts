@@ -22,6 +22,33 @@ test('every page names the app and who publishes it, with a link to each', () =>
   expect(homePage(site)).toContain('<meta name="description" content="Short how-to answers for the Quran app by Quran.com on iPhone and iPad:');
 });
 
+describe('inside the app, the footer', () => {
+  // The script right after the footer, run here with stand-ins for what the browser gives it.
+  const script = html.match(/<\/footer>\n<script>(\(function\(\)\{.*?\}\)\(\))<\/script>/s)![1]!;
+  const run = (dataset: Record<string, string>) => {
+    const links = ['Quran app', 'Quran.com'].map(text => ({ textContent: text, became: undefined as string | undefined, replaceWith(words: string) { this.became = words; } }));
+    const asked: string[] = [];
+    new Function('document', script)({ documentElement: { dataset }, querySelectorAll: (what: string) => (asked.push(what), links) });
+    return { links, asked };
+  };
+
+  test('is plain words: each link is replaced by its text, so nothing opens and a screen reader finds no link', () => {
+    const { links, asked } = run({ app: '1' });
+    expect(asked).toEqual(['footer a.ln']);
+    expect(links.map(link => link.became)).toEqual(['Quran app', 'Quran.com']);
+  });
+
+  test('keeps its links on the web', () => {
+    expect(run({}).links.map(link => link.became)).toEqual([undefined, undefined]);
+    // The links are in the page as it is served, which is what a search engine reads.
+    expect(html.split('<footer>')[1]).toContain('<a class="ln" href="https://quran.com" rel="noopener">Quran.com</a>');
+  });
+
+  test('runs on every page, after the footer it changes', () => {
+    for (const page of [html, homePage(site), notFoundPage(site)]) expect(page).toContain(`</div></footer>\n<script>${script}</script>\n</body></html>`);
+  });
+});
+
 describe('the page data', () => {
   /** Every block of page data in a page, read the way a search engine reads it: the text up to the end of the script element. */
   const blocks = (page: string) => [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]!) as Record<string, unknown>);

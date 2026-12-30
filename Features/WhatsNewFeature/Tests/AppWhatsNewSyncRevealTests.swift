@@ -13,7 +13,6 @@ import AuthenticationClientFake
 import MobileCore
 import UIKit
 import XCTest
-@testable import LegacyDataMigration
 @testable import WhatsNewFeature
 
 /// The 3.1 sync reveal's show rules and its actions.
@@ -24,12 +23,10 @@ final class AppWhatsNewSyncRevealTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         AppWhatsNewVersionStore.reset()
-        LegacyImportPreferences.reset()
     }
 
     override func tearDown() async throws {
         AppWhatsNewVersionStore.reset()
-        LegacyImportPreferences.reset()
         try await super.tearDown()
     }
 

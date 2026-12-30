@@ -24,17 +24,24 @@ enum AppWhatsNewPlan {
     ///     launch argument overrides it, so a fresh install with the argument still presents.
     ///   - launchVersion: How this launch relates to the previous one, captured before
     ///     the launch commits the current app version.
-    ///   - audiences: The audiences this person is in. A card for another audience is left out.
+    ///   - hadBookmarksOrHighlightsIn3_0: Whether page bookmarks or highlights from 3.0 were brought
+    ///     over on this device. With `lastSeenVersion`, it decides the audiences this person is in;
+    ///     a card for another audience is left out.
     init(
         whatsNew: AppWhatsNew,
         lastSeenVersion: String?,
         launchVersion: LaunchVersionUpdate,
-        audiences: Set<WhatsNewAudience>
+        hadBookmarksOrHighlightsIn3_0: Bool
     ) {
         if case .firstLaunch = launchVersion, lastSeenVersion == nil {
             self = whatsNew.versions.latestVersion.map { .markSeen(version: $0) } ?? .none
             return
         }
+        // A fresh install returned above. A first launch with the seen-version argument is not one, here too.
+        let audiences = WhatsNewAudience.audiences(
+            lastSeenVersion: lastSeenVersion,
+            hadBookmarksOrHighlightsIn3_0: hadBookmarksOrHighlightsIn3_0
+        )
 
         let unseenVersions = whatsNew.versions.filter { version in
             guard let lastSeenVersion else {

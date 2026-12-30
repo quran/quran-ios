@@ -70,7 +70,7 @@ public class AppWhatsNewController {
             whatsNew: whatsNew,
             lastSeenVersion: store.lastSeenVersion,
             launchVersion: launchVersion,
-            audiences: audiences
+            hadBookmarksOrHighlightsIn3_0: legacyImportPreferences.hadPageBookmarks || legacyImportPreferences.hadHighlights
         )
         switch plan {
         case .none:
@@ -143,19 +143,9 @@ public class AppWhatsNewController {
     private let appIconCatalog: AppIconCatalog
     private let openHelp: @MainActor (HelpTopic, UIViewController) -> Void
     private let store = AppWhatsNewVersionStore()
+    /// What the import from 3.0 found, read when What's New decides. An update from 3.0 imports its data
+    /// before the app's UI is built, so the findings are already recorded by then.
     private let legacyImportPreferences = LegacyImportPreferences.shared
-
-    /// The audiences this person is in, read when What's New decides.
-    ///
-    /// An update from 3.0 imports its data before the app's UI is built, so the import's findings are
-    /// already recorded by then, on the first launch after the update too.
-    private var audiences: Set<WhatsNewAudience> {
-        var audiences: Set<WhatsNewAudience> = []
-        if legacyImportPreferences.hadPageBookmarks || legacyImportPreferences.hadHighlights {
-            audiences.insert(.hadBookmarksOrHighlightsIn3_0)
-        }
-        return audiences
-    }
 
     /// Records `version` as seen. It never moves back, such as when an older reveal
     /// is dismissed after a signed-in user skipped the newer sync reveal.

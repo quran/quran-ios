@@ -14,8 +14,10 @@ import XCTest
 
 /// Who sees the "Bookmarks Have Changed" card on updating to 3.1.4, with the bundled `whats-new.plist`.
 ///
-/// The card is for people whose page bookmarks or highlights from 3.0 were brought over on this device.
-/// Everyone else is shown what they were shown before the card existed, and ends at 3.1.4 as seen.
+/// The card is for people who used the app before 3.1. A last seen What's New version older than 3.1 says so
+/// for certain. A person already at 3.1 may have installed it fresh, so they get the card only when page
+/// bookmarks or highlights from 3.0 were brought over on this device; otherwise they see nothing and end at
+/// 3.1.4 as seen.
 @MainActor
 final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
     // MARK: Internal
@@ -80,7 +82,7 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
             whatsNew: whatsNew,
             lastSeenVersion: store.lastSeenVersion,
             launchVersion: .sameVersion(version: "3.1.4"),
-            audiences: []
+            hadBookmarksOrHighlightsIn3_0: false
         )
 
         guard case .none = plan else {
@@ -109,18 +111,17 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         ])
     }
 
-    func test_from3_0_withNothingFrom3_0_seesOnlyTheSyncReveal() async throws {
+    func test_from3_0_withNothingFrom3_0_seesTheCardAfterNotNow() async throws {
         store.lastSeenVersion = "3.0.1"
         let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1.4"))
 
         await launch(sut)
         try presentedSyncReveal().rootView.onNotNow()
 
-        XCTAssertNil(presenter.presentedController, "Nothing follows the reveal")
+        XCTAssertEqual(try presentedCards(), [bookmarksCard])
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-        // The card's entry shows this person nothing, so it isn't counted as presented.
         XCTAssertEqual(analytics.events, [
-            .init(name: "PresentingWhatsNew", value: "3.1"),
+            .init(name: "PresentingWhatsNew", value: "3.1.4,3.1"),
             .init(name: "PresentingSyncReveal", value: "3.1"),
             .init(name: "SyncRevealNotNow", value: "3.1"),
         ])
@@ -160,23 +161,25 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
     }
 
-    func test_from3_0_signedIn_withNothingFrom3_0_seesNothing_andEndsAt3_1_4() async {
+    func test_from3_0_signedIn_withNothingFrom3_0_skipsTheSyncReveal_andSeesTheCard() async throws {
         store.lastSeenVersion = "3.0.1"
         let sut = makeSUT(authenticationClient: signedInClient(), launchVersion: .update(from: "3.0.2", to: "3.1.4"))
 
         let versions = await launch(sut)
 
-        XCTAssertEqual(versions.map(\.version), [])
-        XCTAssertNil(presenter.presentedController)
+        XCTAssertEqual(versions.map(\.version), ["3.1.4"])
+        XCTAssertEqual(try presentedCards(), [bookmarksCard])
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-        XCTAssertEqual(analytics.events, [.init(name: "SyncRevealSkippedSignedIn", value: "3.1")])
+        XCTAssertEqual(analytics.events, [
+            .init(name: "SyncRevealSkippedSignedIn", value: "3.1"),
+            .init(name: "PresentingWhatsNew", value: "3.1.4"),
+        ])
     }
 
     // MARK: Updating from 2.6 or older
 
-    func test_from2_6_2_withPageBookmarks_seesTheCardAfterNotNow() async throws {
+    func test_from2_6_2_seesTheCardAfterNotNow() async throws {
         store.lastSeenVersion = "2.6.2"
-        LegacyImportPreferences.shared.hadPageBookmarks = true
         let sut = makeSUT(launchVersion: .update(from: "2.6.8", to: "3.1.4"))
 
         await launch(sut)
@@ -186,18 +189,7 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
     }
 
-    func test_from2_6_2_withNothingToBringOver_seesOnlyTheSyncReveal() async throws {
-        store.lastSeenVersion = "2.6.2"
-        let sut = makeSUT(launchVersion: .update(from: "2.6.8", to: "3.1.4"))
-
-        await launch(sut)
-        try presentedSyncReveal().rootView.onNotNow()
-
-        XCTAssertNil(presenter.presentedController, "Nothing follows the reveal")
-        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-    }
-
-    func test_from2_6_2_signedIn_withNothingToBringOver_seesOnlyTheAppIconReveal() async throws {
+    func test_from2_6_2_signedIn_seesTheCardAfterTheAppIconReveal() async throws {
         store.lastSeenVersion = "2.6.2"
         let sut = makeSUT(authenticationClient: signedInClient(), launchVersion: .update(from: "2.6.8", to: "3.1.4"))
 
@@ -205,19 +197,18 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         try XCTUnwrap(presenter.presentedController as? AppIconRevealViewController).rootView.onContinue()
 
         XCTAssertEqual(versions.map(\.reveal), [nil, .appIcon])
-        XCTAssertNil(presenter.presentedController, "Nothing follows the reveal")
+        XCTAssertEqual(try presentedCards(), [bookmarksCard])
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
         XCTAssertEqual(analytics.events, [
             .init(name: "SyncRevealSkippedSignedIn", value: "3.1"),
-            .init(name: "PresentingWhatsNew", value: "3.0.1"),
+            .init(name: "PresentingWhatsNew", value: "3.1.4,3.0.1"),
             .init(name: "PresentingAppIconReveal", value: "3.0.1"),
             .init(name: "AppIconRevealContinue", value: "3.0.1"),
         ])
     }
 
-    func test_fromBefore2_6_2_withPageBookmarks_seesTheCardAboveTheOlderCards() async throws {
+    func test_fromBefore2_6_2_seesTheCardAboveTheOlderCards() async throws {
         store.lastSeenVersion = "2.6.1"
-        LegacyImportPreferences.shared.hadPageBookmarks = true
         let sut = makeSUT(launchVersion: .update(from: "2.6.1", to: "3.1.4"))
 
         await launch(sut)
@@ -227,14 +218,14 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
     }
 
-    func test_fromBefore2_6_2_withNothingToBringOver_seesOnlyTheOlderCards() async throws {
-        store.lastSeenVersion = "2.6.1"
-        let sut = makeSUT(launchVersion: .update(from: "2.6.1", to: "3.1.4"))
+    /// An update from a version that predates What's New has no last seen version.
+    func test_fromBeforeWhatsNew_seesTheCardAboveTheOlderCards() async throws {
+        let sut = makeSUT(launchVersion: .update(from: "1.19.0", to: "3.1.4"))
 
         await launch(sut)
         try presentedSyncReveal().rootView.onNotNow()
 
-        XCTAssertEqual(try presentedCards(), cardsOf2_6_2)
+        XCTAssertEqual(try presentedCards(), [bookmarksCard] + cardsOf2_6_2)
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
     }
 
@@ -249,6 +240,18 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         XCTAssertNil(presenter.presentedController)
         XCTAssertEqual(store.lastSeenVersion, "3.1.4")
         XCTAssertEqual(analytics.events, [])
+    }
+
+    /// `make run-example-whats-new` launches with `-whats-new.seen-version 0`, also on a first launch.
+    func test_firstLaunchWithTheSeenVersionArgument_showsTheCard() async throws {
+        store.lastSeenVersion = "0"
+        let sut = makeSUT(launchVersion: .firstLaunch(version: "3.1.4"))
+
+        await launch(sut)
+        try presentedSyncReveal().rootView.onNotNow()
+
+        XCTAssertEqual(try presentedCards(), [bookmarksCard] + cardsOf2_6_2)
+        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
     }
 
     func test_withDataFrom3_0_whoSawTheCard_isNotShownItAgain() async {
@@ -272,12 +275,38 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         let cardsWithAnAudience = whatsNew.versions.flatMap(\.items).filter { $0.audience != nil }
 
         XCTAssertEqual(cardsWithAnAudience.map(\.title), [bookmarksCard])
-        XCTAssertEqual(cardsWithAnAudience.map(\.audience), [.hadBookmarksOrHighlightsIn3_0])
+        XCTAssertEqual(cardsWithAnAudience.map(\.audience), [.usedTheAppBefore3_1])
+    }
+
+    /// TestFlight builds bump the sync reveal's entry above the card's. Who the card is for goes by the
+    /// last seen version, not by which entries are unseen.
+    func test_aBumpedSyncReveal_stillLeadsToTheCard_forAnUpdateFrom3_0() async throws {
+        store.lastSeenVersion = "3.0.1"
+        let sut = makeSUT(launchVersion: .update(from: "3.0.2", to: "3.1.4"))
+
+        let versions = await sut.versionsToPresent(in: whatsNewWithABumpedSyncReveal)
+        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
+        try presentedSyncReveal().rootView.onNotNow()
+
+        XCTAssertEqual(try presentedCards(), [bookmarksCard])
+        XCTAssertEqual(store.lastSeenVersion, "3.1.5")
+    }
+
+    func test_aBumpedSyncReveal_bringsNoCard_toSomeoneOn3_1_withNothingFrom3_0() async throws {
+        store.lastSeenVersion = "3.1"
+        let sut = makeSUT(launchVersion: .update(from: "3.1.3", to: "3.1.4"))
+
+        let versions = await sut.versionsToPresent(in: whatsNewWithABumpedSyncReveal)
+        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
+        try presentedSyncReveal().rootView.onNotNow()
+
+        XCTAssertNil(presenter.presentedController, "Nothing follows the reveal")
+        XCTAssertEqual(store.lastSeenVersion, "3.1.5")
     }
 
     func test_anEntryWithNothingForThisPerson_leavesALaterEntryToShowAsUsual() async throws {
         store.lastSeenVersion = "3.1"
-        let cardOnly = WhatsNewVersion(version: "3.1.4", items: [item("new.bookmarks_changed", audience: .hadBookmarksOrHighlightsIn3_0)], reveal: nil)
+        let cardOnly = WhatsNewVersion(version: "3.1.4", items: [item("new.bookmarks_changed", audience: .usedTheAppBefore3_1)], reveal: nil)
         let later = WhatsNewVersion(version: "3.2", items: [item("new.audio_controls")], reveal: nil)
         _ = await makeSUT(launchVersion: .update(from: "3.1.3", to: "3.1.4"))
             .versionsToPresent(in: AppWhatsNew(versions: [cardOnly]))
@@ -296,7 +325,7 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         store.lastSeenVersion = "3.1"
         let mixed = WhatsNewVersion(
             version: "3.1.4",
-            items: [item("new.bookmarks_changed", audience: .hadBookmarksOrHighlightsIn3_0), item("new.audio_controls")],
+            items: [item("new.bookmarks_changed", audience: .usedTheAppBefore3_1), item("new.audio_controls")],
             reveal: nil
         )
         let sut = makeSUT(launchVersion: .update(from: "3.1.3", to: "3.1.4"))
@@ -324,6 +353,13 @@ final class AppWhatsNewBookmarksCardAudienceTests: XCTestCase {
         "new.navigation_updates",
         "new.translation_update",
     ]
+
+    private var whatsNewWithABumpedSyncReveal: AppWhatsNew {
+        AppWhatsNew(versions: [
+            WhatsNewVersion(version: "3.1.5", items: [], reveal: .sync),
+            WhatsNewVersion(version: "3.1.4", items: [item(bookmarksCard, audience: .usedTheAppBefore3_1)], reveal: nil),
+        ])
+    }
 
     private func makeSUT(
         authenticationClient: any AuthenticationClient = AuthenticationClientFake(),

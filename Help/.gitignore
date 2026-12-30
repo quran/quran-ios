@@ -6,7 +6,7 @@ dist/
 .media/
 # The pages `bun run check` builds without pictures, kept apart so the check never empties dist/.
 .check/
-# The sitemap that was live before a deploy, which `bun run indexnow note` saves.
+# What was live before a deploy, which `bun run indexnow note` saves.
 .indexnow/
 # Written by the `cf` tool. A .env file can hold a Cloudflare token.
 .cloudflare/

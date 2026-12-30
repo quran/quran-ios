@@ -74,9 +74,10 @@ jobs:
           HELP_URL: ${{ vars.HELP_URL }}
 
       # IndexNow tells Bing and other search engines which pages changed, so they read them again soon. What changed
-      # is the difference between the sitemap that is live now and the one just built, so this step saves the live
-      # one before the deploy replaces it. Never for a temporary address (HELP_URL), and a failure here does not
-      # stop the deploy. See Help/src/indexnow.ts.
+      # is the difference between the sitemap that is live now and the one just built, so this step notes the live
+      # one before the deploy replaces it. If the live site cannot be read, nothing is sent after the deploy.
+      # Never for a temporary address (HELP_URL), and a failure here does not stop the deploy. See
+      # Help/src/indexnow.ts.
       - name: Note what is live
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios' && vars.HELP_URL == ''
         run: bun run indexnow note

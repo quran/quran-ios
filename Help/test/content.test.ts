@@ -491,13 +491,13 @@ describe('a translation', () => {
 
     test('names the app, its publisher and the devices in Arabic letters', () => {
       const html = topicPage({ content: arabic, base: '/help/ar/', root: '/help/' }, arabic.byId.get('sign-in')!);
-      expect(html).toContain(`<title>${arabic.byId.get('sign-in')!.title} · مساعدة تطبيق القرآن على آيفون</title>`);
+      expect(html).toContain(`<title>${arabic.byId.get('sign-in')!.title} · مساعدة تطبيق قرآن على آيفون</title>`);
       expect(html).toContain(
-        '<span><a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">لتطبيق القرآن</a> من <a class="ln" href="https://quran.com" rel="noopener">موقع قرآن</a> على آيفون وآيباد، الإصدار 3.1.4 وما بعده.</span>',
+        '<span><a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">لتطبيق قرآن</a> من <a class="ln" href="https://quran.com" rel="noopener">موقع قرآن</a> على آيفون وآيباد، الإصدار 3.1.4 وما بعده.</span>',
       );
       const home = homePage({ content: arabic, base: '/help/ar/', root: '/help/' });
-      expect(home).toContain('<p>إجابات قصيرة عن تطبيق القرآن من موقع قرآن على آيفون وآيباد، بالخطوات والصور.</p>');
-      expect(home).toContain('<meta name="description" content="إجابات قصيرة عن طريقة استخدام تطبيق القرآن من موقع قرآن على آيفون وآيباد:');
+      expect(home).toContain('<p>إجابات قصيرة عن تطبيق قرآن من موقع قرآن على آيفون وآيباد، بالخطوات والصور.</p>');
+      expect(home).toContain('<meta name="description" content="إجابات قصيرة عن طريقة استخدام تطبيق قرآن من موقع قرآن على آيفون وآيباد:');
     });
 
     test('has no product name in Latin letters among the site\'s own words', () => {

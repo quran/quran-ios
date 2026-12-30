@@ -86,8 +86,9 @@ describe('Arabic pages write product names in Arabic letters', () => {
     expect(latinNames('من [Quran.com](https://quran.com).')).toEqual(['Quran.com is موقع قرآن']);
   });
 
-  test('the site is «موقع قرآن», a name without the article, in the topics, their keywords and the site\'s own words', () => {
-    const withArticle = /موقع\s+القرآن/;
+  test('the site is «موقع قرآن» and the app «تطبيق قرآن», names without the article, in the topics, their keywords and the site\'s own words', () => {
+    // The same goes for the app: «تطبيق قرآن», as the app's own Arabic strings call it.
+    const withArticle = /(موقع|تطبيق)\s+القرآن/;
     const found = [
       ...arabic.topics.flatMap(topic => [topic.title, ...topic.keywords, ...topicText(topic), ...topicMedia(topic).map(item => item.alt)].filter(text => withArticle.test(text)).map(text => `ar/topics/${topic.id}.md: "${text}"`)),
       ...strings(arabic.words, 'ar/site.json').filter(({ text }) => withArticle.test(text)).map(({ at, text }) => `${at}: "${text}"`),

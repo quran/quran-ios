@@ -18,6 +18,7 @@ const arabic = loadContent(HELP_DIR, 'ar');
 const FIRST = '2026-11-03T09:15:00+02:00';
 const SECOND = '2026-12-01T22:40:00-08:00';
 const THIRD = '2026-12-29T07:05:00+03:00';
+const LAST = '2026-12-30T08:00:00+03:00';
 
 describe('when a page last changed', () => {
   test('is the newest commit that touched its file', () => {
@@ -84,9 +85,30 @@ describe('when a page last changed', () => {
         git(root, ['clone', '-q', '--depth', '1', `file://${repo}`, 'shallow']);
         expect(fileDates(join(root, 'shallow/Help')).size).toBe(0);
         // A clone with the whole history and no file contents, which is what CI makes, has them all.
+        // The old contents of a changed file and of a renamed one are then not in the clone. git would have to
+        // fetch them to look for renames, and here it may not: the dates must come from file names alone.
+        write(repo, 'Help/content/topics/three.md', `${'a line of a topic\n'.repeat(20)}`);
+        git(repo, ['add', '.']);
+        git(repo, ['commit', '-q', '-m', 'fourth'], THIRD);
+        git(repo, ['mv', 'Help/content/topics/three.md', 'Help/content/topics/four.md']);
+        write(repo, 'Help/content/topics/four.md', `${'a line of a topic\n'.repeat(20)}one more line\n`);
+        git(repo, ['add', '.']);
+        git(repo, ['commit', '-q', '-m', 'fifth'], LAST);
         git(repo, ['config', 'uploadpack.allowFilter', 'true']);
         git(root, ['clone', '-q', '--filter=blob:none', `file://${repo}`, 'blobless']);
-        expect(fileDates(join(root, 'blobless/Help')).size).toBe(3);
+        // The clone can no longer reach where it came from, and is told not to fetch. If git needed a file's
+        // contents the command would fail, and there would be no dates.
+        rmSync(repo, { recursive: true, force: true });
+        process.env.GIT_NO_LAZY_FETCH = '1';
+        try {
+          const dates = fileDates(join(root, 'blobless/Help'));
+          expect(dates.get('content/topics/one.md')).toBe(THIRD);
+          expect(dates.get('content/topics/four.md')).toBe(LAST);
+          // Every path git ever saw is there, also one that was renamed away. No page asks for that one.
+          expect([...dates.keys()].sort()).toEqual(['content/ar/topics/one.md', 'content/topics/four.md', 'content/topics/new.md', 'content/topics/one.md', 'content/topics/three.md', 'content/topics/two.md']);
+        } finally {
+          delete process.env.GIT_NO_LAZY_FETCH;
+        }
       } finally {
         rmSync(root, { recursive: true, force: true });
       }

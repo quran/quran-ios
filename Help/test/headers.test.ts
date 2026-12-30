@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from '../src/build.ts';
-import { loadContent, servedFile } from '../src/content.ts';
+import { HELP_DIR, loadContent, servedFile } from '../src/content.ts';
 import { KEEP, headerRules, headersFile, headersFor, parseHeaders } from '../src/headers.ts';
 import { homePage, topicPage } from '../src/render.ts';
 
@@ -88,6 +88,21 @@ describe('an address a browser may keep', () => {
     const icons = JSON.parse(/data-icons="([^"]*)"/.exec(pages)![1]!.replace(/&quot;/g, '"')) as Record<string, string>;
     for (const name of Object.values(icons)) expect(name).toMatch(/^app-icon-[a-z-]+\.png\?v=[0-9a-f]{8}$/);
     expect(pages.match(/<video[^>]* src="\/help\/img\/[^"]+\.mp4\?v=[0-9a-f]{8}" poster="\/help\/img\/[^"]+-still\.jpg\?v=[0-9a-f]{8}"/g)?.length).toBeGreaterThan(0);
+  });
+
+  test('is what an Arabic page names too, with the checksum of the picture it shows: its own, or the English one', () => {
+    const arabic = loadContent(HELP_DIR, 'ar');
+    const translated = { content: arabic, base: '/help/ar/', root: '/help/' };
+    const pages = [homePage(translated), ...arabic.topics.map(topic => topicPage(translated, topic))].join('');
+    const named = [...pages.matchAll(/(?:src|href|poster)="\/help\/img\/([^"]+)"/g)].map(match => match[1]!);
+    expect(named.length).toBeGreaterThan(200);
+    for (const name of named) {
+      const [bare, version] = name.split('?v=');
+      expect(`${name}: ${version}`).toBe(`${name}: ${arabic.media.files[bare!]?.sha256.slice(0, 8)}`);
+    }
+    // Both kinds are there: pictures taken again in Arabic, and English ones not yet taken again.
+    expect(named.some(name => name.startsWith('ar-'))).toBe(true);
+    expect(named.some(name => /^[a-z]+-[^"]*\.jpg/.test(name) && !name.startsWith('ar-'))).toBe(true);
   });
 
   test('of a font is the same in the page and in the stylesheet, so the font loads once', async () => {

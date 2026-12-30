@@ -83,9 +83,10 @@ export function localFile({ lang, media }: Content, file: string): string {
 
 /**
  * The address of a picture or a clip, after img/: its name, then ?v= and the start of its checksum from media.json,
- * such as sign-in-1.jpg?v=3f2a9c1b. A picture that is taken again keeps its name and gets a new address, so a
- * browser can keep a picture for a year and still show the new one. The name of the file itself does not change:
- * an address from an older page still finds the picture.
+ * such as sign-in-1.jpg?v=3f2a9c1b. A browser keeps a picture for a year, so the rule is that a picture is never
+ * changed in place: a changed one gets a new name. This is the second safeguard: a picture that was changed in
+ * place by mistake still gets a new address. The file's own name is left alone, so an address from an older page
+ * still finds the picture.
  */
 export function servedFile({ media }: Content, file: string): string {
   const sum = media.files[file]?.sha256;

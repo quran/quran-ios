@@ -13,9 +13,9 @@ export interface HeaderRule {
 }
 
 /**
- * A browser may keep the file for a year and never ask again. Only for a file whose address changes when its
- * contents do: the pictures, the clips and the fonts, which the pages name with ?v= and the start of the file's
- * checksum.
+ * A browser may keep the file for a year and never ask again. Only for the pictures, the clips and the fonts,
+ * which are never changed in place: a changed file gets a new name (Help/README.md, "Pictures and clips"). As a
+ * second safeguard the pages name each with ?v= and the start of the file's checksum.
  */
 export const KEEP = 'public, max-age=31536000, immutable';
 

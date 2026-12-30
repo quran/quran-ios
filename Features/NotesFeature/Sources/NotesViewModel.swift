@@ -170,11 +170,12 @@ final class NotesViewModel: ObservableObject {
         isHighlightsTipDismissed = true
     }
 
-    /// Opens the help page about what changed in 3.1, from the card, the line under the list or the empty state.
-    /// The card stays: it goes once its highlights have been shown.
+    /// Opens the help page about what changed in the Notes tab in 3.1 and where highlights are now, from the
+    /// card, the line under the list or the empty state. The card stays: it goes once its highlights have
+    /// been shown.
     func openWhatChanged() {
         logger.info("Notes: open what changed")
-        openHelp(.bookmarksIn3_1)
+        openHelp(.notesIn3_1)
     }
 
     func navigateTo(_ item: NoteItem) {

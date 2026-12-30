@@ -3,7 +3,7 @@ title: What changed in bookmarks in 3.1, and where your old bookmarks are
 type: changed
 tags: bookmarks, highlights, collections, notes, sync
 keywords: update, missing, lost, gone, page bookmarks, icloud, old, changed, disappeared, notes disappeared, bookmarks gone, notes gone, why account, instead of icloud, new version, old version, upgrade, old bookmarks, colors gone, tags, migration, updated, bookmarks tab changed, where are my bookmarks, page bookmarks gone, old page bookmarks, red ribbon, new bookmarks, renamed, removed, bring back, unlimited, many bookmarks, many pages, bookmark every page, several pages, one tap, two taps, too many taps, extra tap
-related: reading-bookmark, more-reading-bookmarks, manage-reading-bookmarks, bookmark-highlight-collection-or-note, collections, highlight, sign-in
+related: reading-bookmark, more-reading-bookmarks, manage-reading-bookmarks, bookmark-highlight-collection-or-note, collections, highlight, notes-in-3-1, sign-in
 ---
 
 Your page bookmarks, colors and notes are still in the app. Your bookmarked pages are in a collection named **Old Page Bookmarks**. You can still bookmark a page with 1 tap on the ribbon button {ribbon}. The bookmark is now called a reading bookmark, and a tap on another page moves it there.
@@ -36,7 +36,7 @@ Find what you had before the update.
   ![Version 3.1: the Bookmarks tab has 3 parts. Reading Bookmarks has 1 teal row. Highlights has 5 colors and their counts. Collections has New Collection..., Favorites and Old Page Bookmarks, 2.](bookmarks-in-3-1-4.jpg#bottom "In 3.1, **Old Page Bookmarks** is in the last part of the **Bookmarks** tab.")
   ![The Old Page Bookmarks collection with 2 bookmarks: Ar-Raḥmān 55:68, Page 534 and Al-Baqarah 2:1, Page 2. A line at the top says each page is now its first ayah.](bookmarks-in-3-1-3.jpg "In **Old Page Bookmarks**, each page is its first ayah.")
 - _The card about page bookmarks:_ after the update, a card at the top of the **Bookmarks** tab says **Your page bookmarks are here**. Tap **Open Old Page Bookmarks** on the card to open the same collection. The card goes away after you open the collection or close the card with the X.
-- _Colors on ayahs:_ open the **Bookmarks** tab and tap a color under **Highlights** to see its ayahs. In the **Notes** tab, a card says **Highlights now live in Bookmarks**. **Show Highlights** on that card opens the **Bookmarks** tab.
+- _Colors on ayahs:_ open the **Bookmarks** tab and tap a color under **Highlights** to see its ayahs. In the **Notes** tab, a card says **Highlights now live in Bookmarks**. **Show Highlights** on that card opens the **Bookmarks** tab. See [What changed in the Notes tab in 3.1](notes-in-3-1.md).
   ![The Notes tab after the update. A card says Highlights now live in Bookmarks: Notes keeps only what you write. The card has a Show Highlights button and an X. Under the card is 1 note with its text.](bookmarks-in-3-1-5.jpg)
 - _Notes:_ the notes you wrote are still in the **Notes** tab. If a note had a color, the color is a highlight on the same ayah.
 - _iCloud:_ the app syncs with a Quran ID, not with iCloud. The first time you open the app after the update, a screen named **Your Quran, Connected** offers **Sign in with Quran ID**. If you tapped **Not Now**, [sign in](sign-in.md) from the **Settings** tab. Use the same Quran ID on every device. Each device then sends its bookmarks, highlights and notes to your account, and your account merges them.

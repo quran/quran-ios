@@ -3,7 +3,7 @@ title: A page shows “Downloading…” or will not open
 type: fix
 tags: mushaf, offline
 keywords: blank, loading, downloading, page, error, retry, mushaf, white page, offline, blank page, wont open, not opening, after update, empty page, stuck downloading, cant open, loading forever, no pages, surah wont open, will not open, wont load, page wont open
-related: choose-mushaf, audio-wont-play
+related: choose-mushaf, audio-wont-play, not-enough-storage
 ---
 
 The mushaf you chose is still downloading. Stay connected until the download finishes, or switch to **Hafs, classic Medina, 1405 AH**, which needs no download.
@@ -19,4 +19,4 @@ The mushaf you chose is still downloading. Stay connected until the download fin
 
 - The app keeps 1 downloaded mushaf at a time. If you choose another mushaf and later return, the first mushaf downloads again.
   ![Choosing Madani Mushaf (1441) a second time, after switching away: the progress bar on its card starts again.](page-wont-load-know-1.jpg#bottom "The progress bar on the card while a mushaf downloads.")
-- If the app shows **Not Enough Storage** when it opens, free some storage on your device and tap **Retry**.
+- If the app shows **Not Enough Storage** when it opens, free some storage on your device and tap **Retry**. See [The app says “Not Enough Storage”](not-enough-storage.md).

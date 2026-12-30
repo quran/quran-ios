@@ -3,7 +3,7 @@ title: Audio will not play, or stays on “Downloading…”
 type: fix
 tags: audio, offline
 keywords: no sound, stuck, downloading, error, not working, silent, offline, storage, cant download, cannot download, loading, no progress, download stuck, wont download, not playing, no audio, mute, stops, cant hear, wont play, will not play, audio wont play
-related: stream-audio, audio-downloads, how-far-recitation-plays, send-logs
+related: stream-audio, audio-downloads, how-far-recitation-plays, not-enough-storage, send-logs
 ---
 
 Most of the time the app is waiting to download audio that is not on your device yet. Check your connection, your storage and the **Stream Audio** switch.
@@ -15,7 +15,7 @@ Most of the time the app is waiting to download audio that is not on your device
    ![Settings, Audio Playback, with the Stream Audio switch turned off.](audio-wont-play-3.jpg)
 4. _Make the download smaller:_ the app downloads every surah up to your **Play up to** point before it plays. Set **Play up to** to **Surah** or **Page** in **Settings › Audio Playback**.
    ![The Play up to menu open with the choices Page, ¼ Hizb, Hizb, Juz’, Surah and Quran.](audio-wont-play-4.jpg)
-5. _Free some storage:_ if you see “No available disk space to save the downloads.” open **Settings › Audio Manager** and delete a reciter you do not use.
+5. _Free some storage:_ if you see “No available disk space to save the downloads.” open **Settings › Audio Manager** and delete a reciter you do not use. See [The app says “Not Enough Storage”](not-enough-storage.md).
 6. _Check Audio Manager:_ while a reciter is downloading there, the audio bar shows **Downloading…** and you cannot play. Wait, or open **Settings › Audio Manager** and tap the ring with a square in the middle, at the end of that reciter’s row, to stop the download.
    ![Audio Manager while a reciter downloads: a ring with a square in its middle shows at the end of that reciter’s row.](audio-wont-play-6.jpg)
 

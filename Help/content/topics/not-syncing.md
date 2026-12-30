@@ -3,7 +3,7 @@ title: Something is not syncing
 type: fix
 tags: sync
 keywords: sync, not syncing, failed, missing on other device, held, error, couldn’t sync, sync error, sync problem, not updating, stuck syncing, try again, isnt syncing, wont sync, stopped syncing, bookmarks not syncing
-related: what-syncs, sign-out, send-logs, contact-us, sign-in, notes
+related: what-syncs, sign-out, send-logs, contact-us, sign-in, cannot-sign-in, notes
 ---
 
 Open the **Settings** tab. If the account card says that items are not syncing, tap **Review what isn’t syncing**. The **Account & Sync** screen lists each item that Quran.com did not accept, and how to fix the item. If the last sync failed, the screen also says why.

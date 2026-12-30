@@ -3,7 +3,7 @@ title: Sign in to see your bookmarks and notes on every device
 type: how
 tags: sync, bookmarks, notes
 keywords: sign in, login, account, quran id, quran.com, sync, backup, new phone, transfer, ipad, android, log in, log on, profile, website, other phone, second device, link account, sync bookmarks, sign up, register, create account, password, email, signin, signup
-related: new-phone, what-syncs, sign-out, bookmarks-in-3-1, not-syncing
+related: new-phone, what-syncs, sign-out, bookmarks-in-3-1, cannot-sign-in, not-syncing
 needs: internet
 ---
 

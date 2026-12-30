@@ -121,7 +121,7 @@ final class NotesWhatChangedTests: XCTestCase {
 
     // MARK: The link
 
-    func test_openWhatChanged_opensTheTopicAboutTheUpdate_andKeepsTheCard() async throws {
+    func test_openWhatChanged_opensTheTopicAboutTheNotesTab_andKeepsTheCard() async throws {
         LegacyImportPreferences.shared.hadHighlights = true
         try await highlightService.setHighlight(.yellow, for: [ayah(2, 255)])
         var opened: [HelpTopic] = []
@@ -131,7 +131,7 @@ final class NotesWhatChangedTests: XCTestCase {
 
         sut.openWhatChanged()
 
-        XCTAssertEqual(opened, [.bookmarksIn3_1])
+        XCTAssertEqual(opened, [.notesIn3_1])
         XCTAssertTrue(sut.showsHighlightsTip)
     }
 

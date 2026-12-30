@@ -231,6 +231,7 @@
   "q": "my notes disappeared",
   "n": 21,
   "want": [
+   "notes-in-3-1",
    "bookmarks-in-3-1",
    "sign-in"
   ]
@@ -893,5 +894,111 @@
   "want": [
    "app-crashes"
   ]
+ },
+ {
+  "q": "where are my highlights",
+  "n": 1,
+  "want": [
+   "notes-in-3-1",
+   "highlight"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "colored ayahs missing from notes",
+  "n": 1,
+  "want": [
+   "notes-in-3-1"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "notes tab empty after update",
+  "n": 1,
+  "want": [
+   "notes-in-3-1"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "my notes are gone",
+  "n": 1,
+  "want": [
+   "notes-in-3-1",
+   "bookmarks-in-3-1"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "not enough storage",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "storage full",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "no available disk space",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "out of space",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "cannot sign in",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "login not working",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "sign in error",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "verification code not received",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "forgot password",
+  "n": 1,
+  "want": [
+   "cannot-sign-in"
+  ],
+  "src": "missing topics audit"
  }
 ]

@@ -16,6 +16,7 @@ public enum HelpTopic: String, CaseIterable, Sendable {
     case bookmarkHighlightCollectionOrNote = "bookmark-highlight-collection-or-note"
     case bookmarksIn3_1 = "bookmarks-in-3-1"
     case buttonsOnAPage = "buttons-on-a-page"
+    case cannotSignIn = "cannot-sign-in"
     case chooseMushaf = "choose-mushaf"
     case chooseReciter = "choose-reciter"
     case collections
@@ -33,8 +34,10 @@ public enum HelpTopic: String, CaseIterable, Sendable {
     case missingOption = "missing-option"
     case moreReadingBookmarks = "more-reading-bookmarks"
     case newPhone = "new-phone"
+    case notEnoughStorage = "not-enough-storage"
     case notSyncing = "not-syncing"
     case notes
+    case notesIn3_1 = "notes-in-3-1"
     case oneAyahTranslation = "one-ayah-translation"
     case oneOrTwoPages = "one-or-two-pages"
     case pageWontLoad = "page-wont-load"

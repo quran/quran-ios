@@ -133,9 +133,11 @@ bun run media pull                     # download what media.json lists
 
 To add a picture: take it, run `media add`, name it in a topic, run `media push --yes`, and commit `media.json` with the topic. For a re-record of everything, change `release` in `media.json` to a new tag, such as `help-media-3.2.0`, so the old release keeps serving older builds.
 
+**Never change a picture or a clip in place.** Browsers keep them for a year, so a reader who has the old picture would go on seeing it. A changed picture gets a new name, such as `sign-in-1-v2.jpg`: add it with `media add`, point the topics at the new name, and take the old name's line out of `media.json`. `media add` refuses a file that would change the contents of a name `media.json` already lists, and says so. A re-record of everything follows the same rule: new names. A topic names the same file in every language, so a picture that is taken again in one language only still needs the new name in both: add the other language's picture again under its new name.
+
 The build copies the pictures into `dist/img`, so readers load them from the help host, never from GitHub.
 
-A page names a picture with the start of its checksum after the name, such as `sign-in-1.jpg?v=9f4698da`. The checksum is the one in `media.json`. A picture that is taken again keeps its file name and gets a new address, so a browser can keep each picture for a year and still show the new one at once. See "What a browser keeps" under Hosting.
+A page names a picture with the start of its checksum after the name, such as `sign-in-1.jpg?v=9f4698da`. The checksum is the one in `media.json`. This is a second safeguard, not the rule: if a picture is changed in place by mistake, its address still changes, and browsers load the new one. See "What a browser keeps" under Hosting.
 
 All pictures come from one build of the app: one iPhone size, English, light appearance, with a red box on the control a step names. No picture shows a real account name or email.
 
@@ -199,7 +201,7 @@ CI has not moved yet. A push to `main` still deploys to the review site, through
 
 **What a browser keeps.** The host sends every file with `Cache-Control: public, max-age=0, must-revalidate`: a browser keeps the file and asks the host whether it changed before each use. `_headers` is a list of addresses and the headers the host adds to them; the host reads it and does not serve it. The build writes it (`src/headers.ts`) with two kinds of rule:
 
-- Pictures and clips (`/help/img/*`) and the fonts (`/help/assets/fonts/*.woff2`) get `Cache-Control: public, max-age=31536000, immutable`: a browser keeps them for a year and does not ask again. That is safe only because their addresses change when their contents do. The build adds `?v=` and the start of the file's checksum to each address, in the pages and in the stylesheet. The file names stay as they are, so an address from an older page still finds its file.
+- Pictures and clips (`/help/img/*`) and the fonts (`/help/assets/fonts/*.woff2`) get `Cache-Control: public, max-age=31536000, immutable`: a browser keeps them for a year and does not ask again. That is safe because a picture, a clip or a font is never changed in place: a changed file gets a new name. For a picture or a clip, see "Pictures and clips". A changed font goes into `static/fonts` under a new name, and `src/styles.css` and the font line in `src/render.ts` name it. As a second safeguard, not the rule, the build adds `?v=` and the start of the file's checksum to each address, in the pages and in the stylesheet, so a file that was changed in place by mistake still gets a new address.
 - `search.json`, in each language, gets `X-Robots-Tag: noindex`. It holds every topic's text a second time, and a search engine should list the pages, not that file.
 
 The pages, `search.json`, the stylesheet and the script keep the host's own header, because their addresses stay the same when they change. Do not give them a long life unless the build also gives them an address that changes.

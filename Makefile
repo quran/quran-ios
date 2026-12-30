@@ -74,7 +74,9 @@ WITH_LOCAL_MOBILE_CORE=set -o pipefail; env MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBI
 WITH_LOCAL_MOBILE_CORE_PACKAGE=set -o pipefail; env MOBILE_CORE_PATH="$(MOBILE_CORE_DIR)" MOBILE_CORE_XCFRAMEWORK_PATH="$(MOBILE_CORE_XCFRAMEWORK_PATH)"
 PACKAGE_DERIVED_DATA=$(DERIVED_DATA_DIR)/default
 LOCAL_MOBILE_CORE_DERIVED_DATA=$(DERIVED_DATA_DIR)/local-$(MOBILE_CORE_CONFIGURATION)
-WHATS_NEW_LAUNCH_ARGUMENTS=-whats-new.seen-version 0
+# Shows every What's New entry again. The second argument makes the run count as an update that brought
+# page bookmarks over from 3.0, so cards for that audience show too.
+WHATS_NEW_LAUNCH_ARGUMENTS=-whats-new.seen-version 0 -com.quran.legacy-import.had-page-bookmarks '<true/>'
 LOCAL_SIMULATOR_ENV=env $(if $(QURAN_OAUTH_CLIENT_ID),SIMCTL_CHILD_QURAN_OAUTH_CLIENT_ID="$(QURAN_OAUTH_CLIENT_ID)")
 comma := ,
 simulator-os = $(lastword $(subst $(comma), ,$(1)))

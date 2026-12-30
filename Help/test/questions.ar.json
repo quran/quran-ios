@@ -146,5 +146,112 @@
   "want": [
    "contact-us"
   ]
+ },
+ {
+  "q": "آيفون جديد",
+  "n": 1,
+  "want": [
+   "new-phone"
+  ]
+ },
+ {
+  "q": "نقل المرجعيات إلى آيباد",
+  "n": 1,
+  "want": [
+   "new-phone"
+  ]
+ },
+ {
+  "q": "صفحتين على آيباد",
+  "n": 1,
+  "want": [
+   "one-or-two-pages"
+  ]
+ },
+ {
+  "q": "حساب موقع القرآن",
+  "n": 1,
+  "want": [
+   "sign-in",
+   "delete-account"
+  ]
+ },
+ {
+  "q": "المزامنة مع موقع القرآن",
+  "n": 1,
+  "want": [
+   "sign-in",
+   "what-syncs"
+  ]
+ },
+ {
+  "q": "مرجعياتي في آي كلاود",
+  "n": 1,
+  "want": [
+   "bookmarks-in-3-1"
+  ]
+ },
+ {
+  "q": "واي فاي",
+  "n": 1,
+  "want": [
+   "stream-audio"
+  ]
+ },
+ {
+  "q": "تحديث التطبيق من آب ستور",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ]
+ },
+ {
+  "q": "حساب آبل",
+  "n": 1,
+  "want": [
+   "new-phone"
+  ]
+ },
+ {
+  "q": "new iphone",
+  "n": 1,
+  "want": [
+   "new-phone"
+  ]
+ },
+ {
+  "q": "ipad",
+  "n": 1,
+  "want": [
+   "one-or-two-pages"
+  ]
+ },
+ {
+  "q": "icloud",
+  "n": 1,
+  "want": [
+   "bookmarks-in-3-1"
+  ]
+ },
+ {
+  "q": "quran.com",
+  "n": 1,
+  "want": [
+   "sign-in"
+  ]
+ },
+ {
+  "q": "wi-fi",
+  "n": 1,
+  "want": [
+   "stream-audio"
+  ]
+ },
+ {
+  "q": "app store",
+  "n": 1,
+  "want": [
+   "app-crashes"
+  ]
  }
 ]

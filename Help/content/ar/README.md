@@ -129,6 +129,7 @@ Write a sentence, not a replaced word:
 
 - A name takes no «ال» and joins the letter before it: «على آيفون وآيباد»، «مصمَّم لآيباد أو لآيفون عريض الشاشة».
 - «موقع قرآن» is a proper name: it takes no «ال», and it is masculine. A preposition joins it or stands before it: «حسابك في موقع قرآن»، «لم يقبله موقع قرآن»، «تابعة لموقع قرآن»، «مع موقع قرآن». A page opens «في موقع قرآن», not «على». A second mention close by is «الموقع». After «تطبيق قرآن و», write «وموقع قرآن», never «موقع موقع قرآن».
+- The app is «تطبيق قرآن», also a name without «ال», as the app's own Arabic strings call it: «في تطبيق قرآن», «لتطبيق قرآن». The bold label **القرآن**, the name under the app's icon and in the device's Settings, stays as the screen shows it.
 - Where the reader has to know which site it is, give the address once in the topic, in code form: «موقع قرآن (`quran.com`)». The sign-in and delete-account topics do.
 
 Latin letters stay in 5 places:

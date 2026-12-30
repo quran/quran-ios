@@ -100,8 +100,8 @@ describe('the pages', () => {
     const topic = content.byId.get('sign-in')!;
     const html = topicPage(site, topic);
     // The title ends with the words people search for. The top bar keeps the site's own name.
-    expect(html).toContain(`<title>${topic.title} · Quran app for iPhone help</title>`);
-    expect(html).toContain(`<meta property="og:title" content="${topic.title} · Quran app for iPhone help">`);
+    expect(html).toContain(`<title>${topic.title} · Quran for iPhone help</title>`);
+    expect(html).toContain(`<meta property="og:title" content="${topic.title} · Quran for iPhone help">`);
     expect(html).toContain(`<meta property="og:site_name" content="${content.site.name}">`);
     expect(html).toMatch(new RegExp(`<a class="brand" href="/help/"><img [^>]*>${content.site.name}</a>`));
     expect(html).toContain(`<link rel="canonical" href="${content.site.url}sign-in">`);
@@ -485,6 +485,33 @@ describe('a translation', () => {
     expect(html).toMatch(/<img class="phone[^"]*" src="\/help\/img\//);
   });
 
+  describe('Arabic', () => {
+    const arabic = loadContent(HELP_DIR, 'ar');
+    const own = arabic.words!;
+
+    test('names the app, its publisher and the devices in Arabic letters', () => {
+      const html = topicPage({ content: arabic, base: '/help/ar/', root: '/help/' }, arabic.byId.get('sign-in')!);
+      expect(html).toContain(`<title>${arabic.byId.get('sign-in')!.title} · مساعدة تطبيق القرآن على آيفون</title>`);
+      expect(html).toContain(
+        '<span><a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">لتطبيق القرآن</a> من <a class="ln" href="https://quran.com" rel="noopener">موقع القرآن</a> على آيفون وآيباد، الإصدار 3.1.4 وما بعده.</span>',
+      );
+      const home = homePage({ content: arabic, base: '/help/ar/', root: '/help/' });
+      expect(home).toContain('<p>إجابات قصيرة عن تطبيق القرآن من موقع القرآن على آيفون وآيباد، بالخطوات والصور.</p>');
+      expect(home).toContain('<meta name="description" content="إجابات قصيرة عن طريقة استخدام تطبيق القرآن من موقع القرآن على آيفون وآيباد:');
+    });
+
+    test('has no product name in Latin letters among the site\'s own words', () => {
+      const words = [own.name!, ...Object.values(own.strings!), ...Object.values(own.tags!), ...Object.values(own.needs!), ...Object.values(own.typeLabels!), ...Object.values(own.sections!).flatMap(section => [section.title, section.blurb])];
+      for (const text of words) expect(text).not.toMatch(/iPhone|iPad|Quran\.com/);
+    });
+
+    test('keeps the publisher\'s and the app\'s own names in the page data', () => {
+      const html = topicPage({ content: arabic, base: '/help/ar/', root: '/help/' }, arabic.byId.get('sign-in')!);
+      expect(html).toContain('"publisher":{"@type":"Organization","name":"Quran.com","url":"https://quran.com"}');
+      expect(html).toContain('"about":{"@type":"Thing","name":"Quran - by Quran.com - قرآن"');
+    });
+  });
+
   for (const code of languages().slice(1)) {
     const translated = loadContent(HELP_DIR, code);
 
@@ -498,11 +525,11 @@ describe('a translation', () => {
       const own = translated.words!.strings!;
       expect(html).toContain(`<title>${translated.byId.get('sign-in')!.title} · ${own.titleSuffix}</title>`);
       const footer = html.split('<footer>')[1]!;
-      expect(footer).toContain('href="https://apps.apple.com/app/id1118663303"');
-      expect(footer).toContain('<a class="ln" href="https://quran.com" rel="noopener">Quran.com</a>');
+      expect(footer).toContain('<a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">');
+      expect(footer).toContain('<a class="ln" href="https://quran.com" rel="noopener">');
       expect(own.footer).not.toBe(content.site.strings.footer);
       expect(homePage({ content: translated, base: `/help/${code}/`, root: '/help/' })).toContain(`<p>${own.intro}</p>`);
-      expect(own.intro).toContain('Quran.com');
+      expect(own.intro).not.toBe(content.site.strings.intro);
     });
 
     test(`${code}: is written in the one form the tools write`, () => {

@@ -346,7 +346,7 @@ export function topicPage(site: Build, topic: Topic): string {
   ${stuck(site)}
 </aside></div></main>`;
   return page(site, {
-    // People search for "iPhone" and "Quran app", so a topic's title ends with those words, not with the site's name.
+    // People search for "iPhone", not "iOS", so a topic's title ends with words of its own, not with the site's name.
     title: `${topic.title} · ${s.titleSuffix}`,
     description: plain(topic.answer),
     path: topic.id,

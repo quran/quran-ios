@@ -12,6 +12,7 @@ import Localization
 import NoorUI
 import UIKit
 import XCTest
+@testable import LegacyDataMigration
 @testable import WhatsNewFeature
 
 @MainActor
@@ -21,10 +22,12 @@ final class AppWhatsNewControllerTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         AppWhatsNewVersionStore.reset()
+        LegacyImportPreferences.reset()
     }
 
     override func tearDown() async throws {
         AppWhatsNewVersionStore.reset()
+        LegacyImportPreferences.reset()
         try await super.tearDown()
     }
 
@@ -76,12 +79,13 @@ final class AppWhatsNewControllerTests: XCTestCase {
 
     func test_bundledWhatsNew_revealsAppIconForUpdatesFrom2_6() async {
         store.lastSeenVersion = "2.6.2"
+        LegacyImportPreferences.shared.hadPageBookmarks = true
         let sut = makeSUT(launchVersion: .update(from: "2.6.8", to: "3.0.1"))
 
         let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
             .filter { $0.reveal != .sync }
 
-        // The bookmarks card of 3.1.4 comes along; it shows after the reveal.
+        // The bookmarks card of 3.1.4 comes along for a person with page bookmarks; it shows after the reveal.
         XCTAssertEqual(versions.map(\.version), ["3.1.4", "3.0.1"])
         XCTAssertEqual(versions.map(\.reveal), [nil, .appIcon])
         XCTAssertEqual(versions.flatMap(\.items).map(\.title), ["new.bookmarks_changed"])
@@ -93,9 +97,11 @@ final class AppWhatsNewControllerTests: XCTestCase {
 
         let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
 
-        // The sync reveal shows first; the bookmarks card of 3.1.4 follows "Not Now".
+        // The sync reveal shows first. The entry of 3.1.4 has the bookmarks card only for a person with
+        // bookmarks or highlights from 3.0; either way it comes along, to be marked as seen with the reveal.
         XCTAssertEqual(versions.map(\.version), ["3.1.4", "3.1"])
         XCTAssertEqual(versions.map(\.reveal), [nil, .sync])
+        XCTAssertEqual(versions.flatMap(\.items).count, 0)
     }
 
     // MARK: Reveal actions

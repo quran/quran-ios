@@ -2,16 +2,15 @@
 //  AppWhatsNewHelpTests.swift
 //
 
-import AnalyticsFake
 import AppMigrator
-import AuthenticationClientFake
 import HelpFeature
 import Localization
 import UIKit
 import XCTest
 @testable import WhatsNewFeature
 
-/// The What's new card about bookmarks, and the help page its Learn More button opens.
+/// What the What's new card about bookmarks says, and the help page its Learn More button opens.
+/// `AppWhatsNewBookmarksCardAudienceTests` covers who sees it.
 @MainActor
 final class AppWhatsNewHelpTests: XCTestCase {
     // MARK: Internal
@@ -48,19 +47,6 @@ final class AppWhatsNewHelpTests: XCTestCase {
         XCTAssertNil(card.helpTopic)
     }
 
-    func test_updatingFrom3_0_showsTheBookmarksCardAfterNotNow() async throws {
-        store.lastSeenVersion = "3.0.1"
-        let presenter = PresenterFake()
-        let sut = WhatsNewControllerFactory.make(launchVersion: .update(from: "3.0.2", to: "3.1.4"))
-        let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
-        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
-
-        try XCTUnwrap(presenter.presentedController as? SyncRevealViewController).rootView.onNotNow()
-
-        XCTAssertEqual(try featureList(presentedBy: presenter).rootView.items.map(\.title), ["new.bookmarks_changed"])
-        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-    }
-
     func test_learnMore_opensTheHelpPageOverTheList() throws {
         var opened: [(topic: HelpTopic, presenter: UIViewController)] = []
         let presenter = PresenterFake()
@@ -78,69 +64,7 @@ final class AppWhatsNewHelpTests: XCTestCase {
         XCTAssertNotNil(presenter.presentedController, "What's new stays under the help page")
     }
 
-    /// The card has its own entry above the sync reveal's, so it reaches a person who already saw the reveal.
-    func test_someoneWhoAlreadySaw3_1_isShownTheCardStraightAway() async throws {
-        store.lastSeenVersion = "3.1"
-        let presenter = PresenterFake()
-        let sut = WhatsNewControllerFactory.make(launchVersion: .update(from: "3.1.3", to: "3.1.4"))
-
-        let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
-        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
-
-        XCTAssertEqual(versions.map(\.version), ["3.1.4"])
-        XCTAssertEqual(try featureList(presentedBy: presenter).rootView.items.map(\.title), ["new.bookmarks_changed"])
-        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-    }
-
-    func test_someoneSignedInWhoUpdatesFrom3_0_skipsTheSyncReveal_andIsShownTheCard() async throws {
-        store.lastSeenVersion = "3.0.1"
-        let authenticationClient = AuthenticationClientFake()
-        authenticationClient.authenticationStateValue = .authenticated
-        let presenter = PresenterFake()
-        let sut = WhatsNewControllerFactory.make(
-            authenticationClient: authenticationClient,
-            launchVersion: .update(from: "3.0.2", to: "3.1.4")
-        )
-
-        let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
-        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
-
-        XCTAssertEqual(versions.map(\.version), ["3.1.4"])
-        XCTAssertEqual(try featureList(presentedBy: presenter).rootView.items.map(\.title), ["new.bookmarks_changed"])
-        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-    }
-
-    /// The reveal's events keep the version of its own entry, so its numbers stay comparable across releases.
-    func test_theSyncReveal_isCountedUnderItsOwnVersion_whileTheCardsEntryIsMarkedSeen() async throws {
-        store.lastSeenVersion = "3.0.1"
-        let analytics = AnalyticsLibrarySpy()
-        let presenter = PresenterFake()
-        let sut = WhatsNewControllerFactory.make(analytics: analytics, launchVersion: .update(from: "3.0.2", to: "3.1.4"))
-        let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
-        sut.present(versions, from: presenter, onChooseAnotherIcon: nil)
-
-        try XCTUnwrap(presenter.presentedController as? SyncRevealViewController).rootView.onNotNow()
-
-        XCTAssertEqual(analytics.events, [
-            .init(name: "PresentingWhatsNew", value: "3.1.4,3.1"),
-            .init(name: "PresentingSyncReveal", value: "3.1"),
-            .init(name: "SyncRevealNotNow", value: "3.1"),
-        ])
-        XCTAssertEqual(store.lastSeenVersion, "3.1.4")
-    }
-
-    func test_someoneWhoSawTheCard_isNotShownItAgain() async {
-        store.lastSeenVersion = "3.1.4"
-        let sut = WhatsNewControllerFactory.make(launchVersion: .update(from: "3.1.4", to: "3.1.5"))
-
-        let versions = await sut.versionsToPresent(in: AppWhatsNewController.bundledWhatsNew())
-
-        XCTAssertEqual(versions.map(\.version), [])
-    }
-
     // MARK: Private
-
-    private let store = AppWhatsNewVersionStore()
 
     private let bookmarksItem = WhatsNewItem(
         title: "new.bookmarks_changed",

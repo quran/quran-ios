@@ -11,6 +11,7 @@ import AppMigrator
 import AuthenticationClient
 import FeaturesSupport
 import HelpFeature
+import LegacyDataMigration
 import NoorUI
 import UIKit
 import VLogging
@@ -60,12 +61,16 @@ public class AppWhatsNewController {
 
     /// Applies the show rules and returns the versions to present.
     /// A fresh install records every version as seen and presents nothing.
-    /// Signed-in users skip the sync reveal.
+    /// Signed-in users skip the sync reveal, and a card for an audience shows only to a person in it.
+    ///
+    /// When nothing is left to show, the unseen versions are recorded as seen and nothing is presented.
+    /// Otherwise a version with nothing left stays in the list, so it is marked as seen with the rest.
     func versionsToPresent(in whatsNew: AppWhatsNew) async -> [WhatsNewVersion] {
         let plan = AppWhatsNewPlan(
             whatsNew: whatsNew,
             lastSeenVersion: store.lastSeenVersion,
-            launchVersion: launchVersion
+            launchVersion: launchVersion,
+            audiences: audiences
         )
         switch plan {
         case .none:
@@ -75,7 +80,15 @@ public class AppWhatsNewController {
             store.lastSeenVersion = version
             return []
         case .present(let versions):
-            return await skippingSyncRevealIfSignedIn(versions)
+            let versions = await skippingSyncRevealIfSignedIn(versions)
+            guard versions.contains(where: \.showsSomething) else {
+                if let version = versions.latestVersion {
+                    logger.info("WhatsNew: nothing to show this person, marking \(version) as seen")
+                    markSeen(version)
+                }
+                return []
+            }
+            return versions
         }
     }
 
@@ -96,10 +109,12 @@ public class AppWhatsNewController {
         from parent: UIViewController,
         onChooseAnotherIcon: (() -> Void)?
     ) {
-        guard let latestVersion = versions.latestVersion else {
+        // A version with nothing for this person shows nothing and isn't counted; it is still marked as seen.
+        let shownVersions = versions.filter(\.showsSomething)
+        guard let latestVersion = versions.latestVersion, !shownVersions.isEmpty else {
             return
         }
-        analytics.presentWhatsNew(versions: versions.map(\.version))
+        analytics.presentWhatsNew(versions: shownVersions.map(\.version))
 
         let items = versions.flatMap(\.items)
         // A reveal is counted under its own entry's version, so its numbers stay comparable when a newer
@@ -128,6 +143,19 @@ public class AppWhatsNewController {
     private let appIconCatalog: AppIconCatalog
     private let openHelp: @MainActor (HelpTopic, UIViewController) -> Void
     private let store = AppWhatsNewVersionStore()
+    private let legacyImportPreferences = LegacyImportPreferences.shared
+
+    /// The audiences this person is in, read when What's New decides.
+    ///
+    /// An update from 3.0 imports its data before the app's UI is built, so the import's findings are
+    /// already recorded by then, on the first launch after the update too.
+    private var audiences: Set<WhatsNewAudience> {
+        var audiences: Set<WhatsNewAudience> = []
+        if legacyImportPreferences.hadPageBookmarks || legacyImportPreferences.hadHighlights {
+            audiences.insert(.hadBookmarksOrHighlightsIn3_0)
+        }
+        return audiences
+    }
 
     /// Records `version` as seen. It never moves back, such as when an older reveal
     /// is dismissed after a signed-in user skipped the newer sync reveal.

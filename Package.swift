@@ -681,6 +681,7 @@ private func featuresTargets() -> [[Target]] {
             "AuthenticationClient",
             "FeaturesSupport",
             "HelpFeature",
+            "LegacyDataMigration",
             "Localization",
             "UIx",
             "VLogging",
@@ -692,6 +693,7 @@ private func featuresTargets() -> [[Target]] {
             "AppMigrator",
             "AuthenticationClientFake",
             "HelpFeature",
+            "LegacyDataMigration",
             mobileCore,
         ]),
 

@@ -4,8 +4,11 @@
 <dict>
 	<key>versions</key>
 	<array>
-		<!-- The bookmarks card. It has no reveal of its own, so a person who already saw the sync reveal gets
-		     the card straight away, and a person who updates from 3.0 or earlier gets it after "Not Now".
+		<!-- The bookmarks card. Its audience keeps it for people whose page bookmarks or highlights from 3.0
+		     were brought over on this device; a card without an audience is for everyone. For anyone else
+		     this entry shows nothing and is only marked as seen.
+		     It has no reveal of its own, so a person who already saw the sync reveal gets the card straight
+		     away, and a person who updates from 3.0 or earlier gets it after "Not Now".
 		     Leave this entry at 3.1.4 when the sync reveal below is bumped for TestFlight and reset to 3.1. -->
 		<dict>
 			<key>version</key>
@@ -21,6 +24,8 @@
 					<string>bookmark</string>
 					<key>help</key>
 					<string>bookmarks-in-3-1</string>
+					<key>audience</key>
+					<string>had-bookmarks-or-highlights-in-3.0</string>
 				</dict>
 			</array>
 		</dict>

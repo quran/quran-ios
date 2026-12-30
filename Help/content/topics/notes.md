@@ -3,7 +3,7 @@ title: Write a note on an ayah
 type: how
 tags: notes
 keywords: note, write, reflection, tadabbur, journal, comment, edit note, delete note, annotate, memo, search notes, too short, character limit
-related: bookmark-highlight-collection-or-note, ayah-menu, not-syncing
+related: bookmark-highlight-collection-or-note, ayah-menu, notes-in-3-1, not-syncing
 ---
 
 Tap and hold the ayah, tap **Add Note**, write the note and tap the checkmark at the top. All your notes are in the **Notes** tab.

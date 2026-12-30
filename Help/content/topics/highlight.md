@@ -3,7 +3,7 @@ title: Highlight an ayah
 type: how
 tags: highlights
 keywords: highlight, color, mark, yellow, remove highlight, colour, colouring, coloring, shading, one word, single word, underline, highlighter, unhighlight, mark ayah
-related: bookmark-highlight-collection-or-note, collections, bookmarks-in-3-1
+related: bookmark-highlight-collection-or-note, collections, bookmarks-in-3-1, notes-in-3-1
 ---
 
 Tap and hold the ayah, then tap a color. Your highlights are listed by color in the **Bookmarks** tab.

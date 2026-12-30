@@ -231,6 +231,7 @@
   "q": "my notes disappeared",
   "n": 21,
   "want": [
+   "notes-in-3-1",
    "bookmarks-in-3-1",
    "sign-in"
   ]
@@ -893,5 +894,39 @@
   "want": [
    "app-crashes"
   ]
+ },
+ {
+  "q": "where are my highlights",
+  "n": 1,
+  "want": [
+   "notes-in-3-1",
+   "highlight"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "colored ayahs missing from notes",
+  "n": 1,
+  "want": [
+   "notes-in-3-1"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "notes tab empty after update",
+  "n": 1,
+  "want": [
+   "notes-in-3-1"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "my notes are gone",
+  "n": 1,
+  "want": [
+   "notes-in-3-1",
+   "bookmarks-in-3-1"
+  ],
+  "src": "missing topics audit"
  }
 ]

@@ -35,6 +35,7 @@ public enum HelpTopic: String, CaseIterable, Sendable {
     case newPhone = "new-phone"
     case notSyncing = "not-syncing"
     case notes
+    case notesIn3_1 = "notes-in-3-1"
     case oneAyahTranslation = "one-ayah-translation"
     case oneOrTwoPages = "one-or-two-pages"
     case pageWontLoad = "page-wont-load"

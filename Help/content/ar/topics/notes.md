@@ -3,7 +3,7 @@ title: كتابة ملاحظة على آية
 type: how
 tags: notes
 keywords: ملاحظات, كتابة, تدوين, تدبر, خاطرة, خواطر, تأملات, فوائد, يوميات, تعليق, مذكرة, تعديل ملاحظة, حذف ملاحظة, البحث في الملاحظات, قصيرة جدًا, عدد الأحرف, الحد الأقصى للأحرف, note
-related: bookmark-highlight-collection-or-note, ayah-menu, not-syncing
+related: bookmark-highlight-collection-or-note, ayah-menu, notes-in-3-1, not-syncing
 ---
 
 اضغط مطوّلًا على الآية، ثم اضغط على **اضف ملاحظة**، واكتب ملاحظتك، ثم اضغط على علامة الصح في الأعلى. تجد كل ملاحظاتك في تبويب **الملاحظات**.

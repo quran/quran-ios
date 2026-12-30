@@ -3,7 +3,7 @@ title: تظليل آية بلون
 type: how
 tags: highlights
 keywords: تحديد, تحديدات, تظليل, تلوين, لون, ألوان, تمييز, تعليم آية, أصفر, قلم التحديد, هايلايت, حذف التحديد, إلغاء التحديد, مسح اللون, كلمة واحدة, خط تحت, highlight
-related: bookmark-highlight-collection-or-note, collections, bookmarks-in-3-1
+related: bookmark-highlight-collection-or-note, collections, bookmarks-in-3-1, notes-in-3-1
 ---
 
 اضغط مطوّلًا على الآية، ثم اضغط على لون، فتُظلَّل الآية بهذا اللون. تجد تحديداتك مرتبة حسب اللون في تبويب **المرجعيات**.

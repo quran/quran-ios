@@ -3,7 +3,7 @@ title: تنزيل صوت قارئ أو حذفه
 type: how
 tags: audio, offline
 keywords: بدون إنترنت, بلا إنترنت, بدون نت, أوفلاين, تحميل, مسح, إزالة, تخزين, مساحة, إدارة الصوتيات, طائرة, سفر, وضع الطيران, تنزيل الكل, تحميل المصحف كاملا, مساحة كبيرة, جيجا, تقليل الحجم, تنزيل سورة, حذف الصوت, mp3, استماع بدون إنترنت, تفريغ مساحة
-related: stream-audio, how-far-recitation-plays, audio-wont-play
+related: stream-audio, how-far-recitation-plays, audio-wont-play, not-enough-storage
 needs: download
 ---
 

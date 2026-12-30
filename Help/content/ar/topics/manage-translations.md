@@ -3,7 +3,7 @@ title: إضافة التفاسير والتراجم وإخفاؤها وترتي�
 type: how
 tags: translation, offline
 keywords: تنزيل, تحميل, حذف, مسح, إزالة, ترتيب, إعادة ترتيب, فرز, تفسير, تفاسير, ترجمة, تراجم, لغات, ابن كثير, إضافة تفسير, إضافة ترجمة, تفسيران, حذف تفسير, حذف ترجمة, إصدار أحدث, تحديث, tafsir, tafseer
-related: translation, search
+related: translation, search, not-enough-storage
 needs: download
 ---
 

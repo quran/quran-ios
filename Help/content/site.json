@@ -245,6 +245,7 @@
         "missing-option",
         "audio-wont-play",
         "page-wont-load",
+        "not-enough-storage",
         "app-crashes",
         "not-syncing",
         "bookmarks-in-3-1",

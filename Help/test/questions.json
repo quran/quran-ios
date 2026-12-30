@@ -928,5 +928,37 @@
    "bookmarks-in-3-1"
   ],
   "src": "missing topics audit"
+ },
+ {
+  "q": "not enough storage",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "storage full",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "no available disk space",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
+ },
+ {
+  "q": "out of space",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ],
+  "src": "missing topics audit"
  }
 ]

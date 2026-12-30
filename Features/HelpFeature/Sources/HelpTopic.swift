@@ -33,6 +33,7 @@ public enum HelpTopic: String, CaseIterable, Sendable {
     case missingOption = "missing-option"
     case moreReadingBookmarks = "more-reading-bookmarks"
     case newPhone = "new-phone"
+    case notEnoughStorage = "not-enough-storage"
     case notSyncing = "not-syncing"
     case notes
     case notesIn3_1 = "notes-in-3-1"

@@ -3,7 +3,7 @@ title: Add, hide, reorder or remove translations
 type: how
 tags: translation, offline
 keywords: download, delete, order, remove, tafsir, translations, languages, tafseer, ibn kathir, add translation, english tafsir, reorder, sort, two translations, delete translation, newer version
-related: translation, search
+related: translation, search, not-enough-storage
 needs: download
 ---
 

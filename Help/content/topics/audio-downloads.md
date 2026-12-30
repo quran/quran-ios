@@ -3,7 +3,7 @@ title: Download or delete a reciter’s audio
 type: how
 tags: audio, offline
 keywords: offline, download, delete, remove, storage, space, audio manager, plane, travel, without internet, no internet, download all, too much storage, gb, reduce size, airplane mode, flight mode, download surah, delete audio, mp3, listen offline, free up space
-related: stream-audio, how-far-recitation-plays, audio-wont-play
+related: stream-audio, how-far-recitation-plays, audio-wont-play, not-enough-storage
 needs: download
 ---
 

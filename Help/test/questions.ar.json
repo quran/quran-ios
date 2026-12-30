@@ -275,5 +275,19 @@
   "want": [
    "notes-in-3-1"
   ]
+ },
+ {
+  "q": "مساحة التخزين ممتلئة",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ]
+ },
+ {
+  "q": "لا توجد مساحة كافية",
+  "n": 1,
+  "want": [
+   "not-enough-storage"
+  ]
  }
 ]

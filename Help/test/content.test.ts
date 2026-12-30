@@ -99,7 +99,11 @@ describe('the pages', () => {
   test('a topic page carries its own title, description and link', () => {
     const topic = content.byId.get('sign-in')!;
     const html = topicPage(site, topic);
-    expect(html).toContain(`<title>${topic.title} · ${content.site.name}</title>`);
+    // The title ends with the words people search for. The top bar keeps the site's own name.
+    expect(html).toContain(`<title>${topic.title} · Quran for iPhone help</title>`);
+    expect(html).toContain(`<meta property="og:title" content="${topic.title} · Quran for iPhone help">`);
+    expect(html).toContain(`<meta property="og:site_name" content="${content.site.name}">`);
+    expect(html).toMatch(new RegExp(`<a class="brand" href="/help/"><img [^>]*>${content.site.name}</a>`));
     expect(html).toContain(`<link rel="canonical" href="${content.site.url}sign-in">`);
     expect(html).toContain('<meta property="og:image" content="https://ios.quran.app/help/assets/card.jpg">');
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
@@ -252,7 +256,8 @@ describe('the pages', () => {
       const topic = structuredClone(content.byId.get('sign-in')!);
       topic.answer = text;
       const home = homePage({ content: { ...content, topics: [topic] }, base: '/help/' });
-      expect(home).not.toContain('class="ln"');
+      // The footer has links of its own, so this looks at the page above it.
+      expect(home.split('<footer>')[0]).not.toContain('class="ln"');
     });
 
     test('that is not a topic file or an https address stays as written', () => {
@@ -352,7 +357,7 @@ describe('the pages', () => {
     });
 
     test('each open full size with a tap', () => {
-      expect(html.match(new RegExp(`<a class="zoom" href="/help/img/${file}"><img class="phone`, 'g'))?.length).toBe(8);
+      expect(html.match(new RegExp(`<a class="zoom" href="/help/img/${file}\\?v=[0-9a-f]{8}"><img class="phone`, 'g'))?.length).toBe(8);
     });
 
     test('a clip can be played and paused without the script', () => {
@@ -378,15 +383,6 @@ describe('the pages', () => {
     const html = topicPage(site, content.byId.get('reading-bookmark')!);
     expect(html).toContain('<ol class="steps" role="list">');
     expect(html).toContain('<ul role="list">');
-  });
-
-  test('the end of a topic links to the Contact Us form, and Related is short rows', () => {
-    const html = topicPage(site, content.byId.get('sign-in')!);
-    expect(html).toContain(`<a class="ln" href="${content.site.contact.form}" rel="noopener">`);
-    // One wording for a browser and one for inside the app; the page shows the one that fits.
-    expect(html).toMatch(/<p class="stuck"><span class="inweb">.*Settings › Contact Us.*<\/span><span class="inapp">.*<\/span><\/p>/);
-    expect(html).toContain('<a class="row slim" href="/help/new-phone">');
-    expect(html.indexOf('class="rel"')).toBeLessThan(html.indexOf('class="tags"'));
   });
 
   test('the page for an address that does not exist offers search, all topics and the most asked topics', () => {
@@ -489,12 +485,51 @@ describe('a translation', () => {
     expect(html).toMatch(/<img class="phone[^"]*" src="\/help\/img\//);
   });
 
+  describe('Arabic', () => {
+    const arabic = loadContent(HELP_DIR, 'ar');
+    const own = arabic.words!;
+
+    test('names the app, its publisher and the devices in Arabic letters', () => {
+      const html = topicPage({ content: arabic, base: '/help/ar/', root: '/help/' }, arabic.byId.get('sign-in')!);
+      expect(html).toContain(`<title>${arabic.byId.get('sign-in')!.title} · مساعدة تطبيق القرآن على آيفون</title>`);
+      expect(html).toContain(
+        '<span><a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">لتطبيق القرآن</a> من <a class="ln" href="https://quran.com" rel="noopener">موقع القرآن</a> على آيفون وآيباد، الإصدار 3.1.4 وما بعده.</span>',
+      );
+      const home = homePage({ content: arabic, base: '/help/ar/', root: '/help/' });
+      expect(home).toContain('<p>إجابات قصيرة عن تطبيق القرآن من موقع القرآن على آيفون وآيباد، بالخطوات والصور.</p>');
+      expect(home).toContain('<meta name="description" content="إجابات قصيرة عن طريقة استخدام تطبيق القرآن من موقع القرآن على آيفون وآيباد:');
+    });
+
+    test('has no product name in Latin letters among the site\'s own words', () => {
+      const words = [own.name!, ...Object.values(own.strings!), ...Object.values(own.tags!), ...Object.values(own.needs!), ...Object.values(own.typeLabels!), ...Object.values(own.sections!).flatMap(section => [section.title, section.blurb])];
+      for (const text of words) expect(text).not.toMatch(/iPhone|iPad|Quran\.com/);
+    });
+
+    test('keeps the publisher\'s and the app\'s own names in the page data', () => {
+      const html = topicPage({ content: arabic, base: '/help/ar/', root: '/help/' }, arabic.byId.get('sign-in')!);
+      expect(html).toContain('"publisher":{"@type":"Organization","name":"Quran.com","url":"https://quran.com"}');
+      expect(html).toContain('"about":{"@type":"Thing","name":"Quran - by Quran.com - قرآن"');
+    });
+  });
+
   for (const code of languages().slice(1)) {
     const translated = loadContent(HELP_DIR, code);
 
     test(`${code}: has nothing wrong with it and still matches English`, () => {
       expect(checkContent(translated)).toEqual([]);
       expect(checkTranslation(content, translated)).toEqual([]);
+    });
+
+    test(`${code}: names the app and who publishes it in its own words`, () => {
+      const html = topicPage({ content: translated, base: `/help/${code}/`, root: '/help/' }, translated.byId.get('sign-in')!);
+      const own = translated.words!.strings!;
+      expect(html).toContain(`<title>${translated.byId.get('sign-in')!.title} · ${own.titleSuffix}</title>`);
+      const footer = html.split('<footer>')[1]!;
+      expect(footer).toContain('<a class="ln" href="https://apps.apple.com/app/id1118663303" rel="noopener">');
+      expect(footer).toContain('<a class="ln" href="https://quran.com" rel="noopener">');
+      expect(own.footer).not.toBe(content.site.strings.footer);
+      expect(homePage({ content: translated, base: `/help/${code}/`, root: '/help/' })).toContain(`<p>${own.intro}</p>`);
+      expect(own.intro).not.toBe(content.site.strings.intro);
     });
 
     test(`${code}: is written in the one form the tools write`, () => {

@@ -1,7 +1,8 @@
 // Pictures and clips are not in git. They are files in a GitHub Release, listed in media.json with their size and
 // checksum, and kept locally in Help/.media.
 //
-//   bun run media add <files or folders>   copy new or changed files into .media and list them in media.json
+//   bun run media add <files or folders>   copy new files into .media and list them in media.json
+//                                          (a file that would change a listed name's contents is refused)
 //   bun run media pull                     download what media.json lists and .media lacks
 //   bun run media check                    compare .media with media.json, and list files no topic uses
 //   bun run media push [--yes]             upload what the release lacks (without --yes it only says what it would do)
@@ -50,14 +51,33 @@ function describe(path: string): MediaFile {
   return { ...size, bytes: bytes.length, sha256: sha256(bytes) };
 }
 
+/**
+ * The names that media.json already lists with other contents. A picture or a clip is never changed in place: a
+ * browser keeps it for a year (see headers.ts), so a reader who has the old one would go on seeing it. The changed
+ * file gets a new name instead.
+ */
+export function changedInPlace(manifest: MediaManifest, files: { name: string; sha256: string }[]): string[] {
+  return files.filter(file => manifest.files[file.name] && manifest.files[file.name]!.sha256 !== file.sha256).map(file => file.name);
+}
+
+/** What `media add` says when it refuses files that would change a listed name's contents. */
+export const inPlaceMessage = (names: string[]) =>
+  `${names.length === 1 ? 'This name is' : 'These names are'} already in media.json with other contents: ${names.join(', ')}.\n` +
+  'A picture or a clip is never changed in place, because browsers keep it for a year. Give the new file a new name, such as sign-in-1-v2.jpg, ' +
+  'point the topics at the new name, and take the old name out of media.json. Nothing was added.';
+
 function add(paths: string[]) {
   const manifest = readManifest();
   mkdirSync(MEDIA_DIR, { recursive: true });
   const files = paths.flatMap(path => (statSync(path).isDirectory() ? readdirSync(path).map(name => join(path, name)) : [path])).filter(path => KINDS.test(path));
+  const described = files.map(path => ({ path, name: basename(path), file: describe(path) }));
+  const refused = changedInPlace(manifest, described.map(({ name, file }) => ({ name, sha256: file.sha256 })));
+  if (refused.length) {
+    console.error(inPlaceMessage(refused));
+    process.exit(1);
+  }
   let changed = 0;
-  for (const path of files) {
-    const name = basename(path);
-    const file = describe(path);
+  for (const { path, name, file } of described) {
     if (manifest.files[name]?.sha256 === file.sha256 && existsSync(join(MEDIA_DIR, name))) continue;
     copyFileSync(path, join(MEDIA_DIR, name));
     manifest.files[name] = file;
@@ -69,7 +89,7 @@ function add(paths: string[]) {
     if (name.endsWith('.mp4') && still) Object.assign(file, { w: still.w, h: still.h });
   }
   writeManifest(manifest);
-  console.log(`${changed} of ${files.length} files were new or changed. media.json now lists ${Object.keys(manifest.files).length}.`);
+  console.log(`${changed} of ${files.length} files were added. media.json now lists ${Object.keys(manifest.files).length}.`);
 }
 
 const assetUrl = (manifest: MediaManifest, name: string) => `https://github.com/${manifest.repo}/releases/download/${manifest.release}/${name}`;
@@ -112,7 +132,7 @@ function check() {
   const bytes = [...used].reduce((sum, name) => sum + (manifest.files[name]?.bytes ?? 0), 0);
   console.log(`${used.size} files are used (${(bytes / 1e6).toFixed(1)} MB). media.json lists ${Object.keys(manifest.files).length}.`);
   if (missing.length) console.log(`Not in .media (run: bun run media pull):\n  ${missing.join('\n  ')}`);
-  if (wrong.length) console.log(`Different from media.json (run: bun run media add .media):\n  ${wrong.join('\n  ')}`);
+  if (wrong.length) console.log(`Different from media.json. A picture is never changed in place: give the changed file a new name, or pull the listed one again.\n  ${wrong.join('\n  ')}`);
   if (unused.length) console.log(`Listed but used by no topic:\n  ${unused.join('\n  ')}`);
   if (missing.length || wrong.length) process.exit(1);
 }

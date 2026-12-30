@@ -69,6 +69,7 @@ Keeping these commands green locally should keep the CI workflow green as well.
 - Add a topic for a new feature, a `type: changed` topic when a feature changes for existing users, and remove the topic of a removed feature.
 - Each topic has a translation with the same file name in `Help/content/ar/topics`. Change both together; the check fails where a translation no longer matches English in steps, pictures or links.
 - Run `bun run check` in `Help` after changing a topic or an English string. Pictures are not in git; say in the pull request when a screen they show has changed.
+- Never change a help picture, clip or font in place: browsers keep them for a year. A changed file gets a new name, such as `sign-in-1-v2.jpg`; point the topics at it and take the old name out of `Help/media.json`.
 
 ## Concurrency
 

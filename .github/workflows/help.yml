@@ -38,6 +38,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The whole history: a page's date is the last commit that touched its topic's file. With only the
+          # newest commit, which is the default, the build finds no dates and the pages and the sitemap show none.
+          # The filter leaves out the contents of old files, which the dates do not need. Without it the clone
+          # is about 670 MB; with it, about 150 MB, the same as the newest commit alone.
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -67,6 +73,16 @@ jobs:
         env:
           HELP_URL: ${{ vars.HELP_URL }}
 
+      # IndexNow tells Bing and other search engines which pages changed, so they read them again soon. What changed
+      # is the difference between the sitemap that is live now and the one just built, so this step notes the live
+      # one before the deploy replaces it. If the live site cannot be read, nothing is sent after the deploy.
+      # Never for a temporary address (HELP_URL), and a failure here does not stop the deploy. See
+      # Help/src/indexnow.ts.
+      - name: Note what is live
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios' && vars.HELP_URL == ''
+        run: bun run indexnow note
+        continue-on-error: true
+
       # Only this step sees the Cloudflare token, and only for a push to main in this repository.
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios'
@@ -75,3 +91,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           HELP_URL: ${{ vars.HELP_URL }}
+
+      # One request with the addresses of the pages that are new, changed or gone. It runs only after a deploy
+      # that worked, only for the site's own address, and the job passes whatever IndexNow answers.
+      - name: Tell search engines what changed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'quran/quran-ios' && vars.HELP_URL == ''
+        run: bun run indexnow --send
+        continue-on-error: true

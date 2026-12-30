@@ -110,6 +110,16 @@ export interface Site {
   contact: { form: string; appField: string };
   /** The app's id in the App Store. Safari on an iPhone uses it to offer the app at the top of a page. */
   appStoreId: string;
+  /** The app's name as the App Store writes it. The page data of a topic says the topic is about this app. */
+  appName: string;
+  /** Who publishes the app. The footer of every page links the name to this address, and the page data names it. */
+  publisher: { name: string; url: string };
+  /**
+   * The site's IndexNow key: any 8 to 128 letters, digits and hyphens. It is not a secret. The build writes it to
+   * a file at the top of the hostname, which is how a search engine checks that a list of changed pages comes
+   * from the site itself. See indexnow.ts.
+   */
+  indexNowKey?: string;
   /** What a topic can need before its first step: an id a topic's header names, and the sentence the page shows. */
   needs: Record<string, string>;
   /** Small pictures of the app's buttons that a sentence can show with {name}: the name and its file. */

@@ -2,6 +2,8 @@
 
 Short help topics for the Quran app on iPhone and iPad. Each topic answers one thing a person is trying to do, and has a link the team can paste into a reply: `https://ios.quran.app/help/<topic>`.
 
+The site is live at https://ios.quran.app/help/. It is still hidden from search engines; see Hosting.
+
 Topics are Markdown files. A build turns them into plain web pages: one page per topic, a home page with search, and nothing that needs a server.
 
 ```sh
@@ -131,7 +133,11 @@ bun run media pull                     # download what media.json lists
 
 To add a picture: take it, run `media add`, name it in a topic, run `media push --yes`, and commit `media.json` with the topic. For a re-record of everything, change `release` in `media.json` to a new tag, such as `help-media-3.2.0`, so the old release keeps serving older builds.
 
+**Never change a picture or a clip in place.** Browsers keep them for a year, so a reader who has the old picture would go on seeing it. A changed picture gets a new name, such as `sign-in-1-v2.jpg`: add it with `media add`, point the topics at the new name, and take the old name's line out of `media.json`. `media add` refuses a file that would change the contents of a name `media.json` already lists, and says so. A re-record of everything follows the same rule: new names. A topic names the same file in every language, so a picture that is taken again in one language only still needs the new name in both: add the other language's picture again under its new name.
+
 The build copies the pictures into `dist/img`, so readers load them from the help host, never from GitHub.
+
+A page names a picture with the start of its checksum after the name, such as `sign-in-1.jpg?v=9f4698da`. The checksum is the one in `media.json`. This is a second safeguard, not the rule: if a picture is changed in place by mistake, its address still changes, and browsers load the new one. See "What a browser keeps" under Hosting.
 
 All pictures come from one build of the app: one iPhone size, English, light appearance, with a red box on the control a step names. No picture shows a real account name or email.
 
@@ -147,7 +153,9 @@ The pages follow the device's light or dark setting. The switch in the footer ov
 
 ## The end of a page, and writing to us
 
-Every topic ends with Related, its tags, and a line that links straight to the Contact Us form. The form's address is `contact.form` in `content/site.json`.
+Every topic ends with Related, its tags, and a line that links straight to the Contact Us form. The form's address is `contact.form` in `content/site.json`. These three sit after the topic, outside its `<article>`, so a search engine does not quote another topic's answer as this one's.
+
+The last line says one thing more in a browser, and another inside the app: `stuckWeb` says where the form is in the app, and `stuckApp` says the form already includes the app version and device. That second sentence is true only inside the app, so it is not in the page's text. It waits in an attribute, and the stylesheet draws it in place of the first when the page is inside the app. It is plain words: no bold label and no link.
 
 The app fills one field of that form with its version, device and iOS version. A web page cannot know those. When the app opens a help page it can pass them as `?app=<the same text>`; the page keeps them for the visit and adds them to every link to the form. `contact.appField` names the form field.
 
@@ -161,28 +169,62 @@ Every page has a search field in its top bar, which grows in place when it gets 
 
 ## Search engines and shared links
 
-Every page has a title, a description (the topic's answer), its one address (`rel="canonical"`), and the tags a shared link's preview is built from. The preview picture is the same for every page: `static/card.jpg`. A topic also says where it sits in the site (Help, its section, the topic), which search engines show as a path. `sitemap.xml` lists the home page and every topic, and `robots.txt` at the top of the hostname points to it. A topic with `draft: true` and the page for a missing address ask search engines not to list them. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
+Every page has a title, a description (the topic's answer), its one address (`rel="canonical"`), and the tags a shared link's preview is built from. The preview picture is the same for every page: `static/card.jpg`. `sitemap.xml` lists the home page and every topic, and `robots.txt` at the top of the hostname points to it. A topic with `draft: true` and the page for a missing address ask search engines not to list them. The page for a missing address names no address of its own: it has no `rel="canonical"` and no links to itself in other languages. The font is served with the site, so a page asks no other host for anything. On an iPhone, Safari shows a bar at the top that offers the app; the app's App Store id is `appStoreId` in `content/site.json`.
+
+**Which app.** There are many apps called Quran, so every page says which one it is about. A topic's title ends with the words people search for, "Quran for iPhone help" (`titleSuffix` under `strings`), not with the site's name. The footer of every page names the app and who publishes it, and links both: the App Store page comes from `appStoreId` and the publisher from `publisher` in `content/site.json`.
+
+**Page data.** A page carries blocks of JSON that tell a search engine what the page is, in schema.org's words. A topic has two. One says where it sits in the site (Help, its section, the topic), which search engines show as a path. The other is an `Article` with its title, its answer, its language, its address, the date it was updated, the publisher, and what it is about: the app, by its App Store name (`appName` in `content/site.json`) and its App Store page. The English home page has a `WebSite` block with the site's name and the hostname as a second name, so that a search engine shows "Quran iOS help" above a result and not the name of `quran.app`. Google reads that name only from the home page of a hostname, which is where `/` leads. These blocks win no special look in search results. They say which app and which publisher in a form that machines read without guessing.
+
+**When a topic was updated.** A topic ends with a quiet line, "Updated 29 December 2026". The date is the last commit that touched the topic's own file, so an English topic and its translation each have their own. The same date is in `sitemap.xml`, which is how a search engine chooses what to read again. The home page's date is the newest of its topics' and of `site.json`. The build reads the dates from git (`src/dates.ts`). Where git cannot say, there is no date and nothing fails: a file that was never committed, a folder that is not a git repository, and a shallow clone, where the one commit git has seems to have written every file. A wrong date is worse than none, because a search engine that sees every page change on every build stops reading the dates. So CI fetches the whole history (`fetch-depth: 0` in `.github/workflows/help.yml`).
+
+**Telling search engines what changed.** After a deploy, CI sends one request to IndexNow (indexnow.org) with the addresses of the pages that are new, changed or gone. IndexNow passes the list on to Bing, Yandex, Naver, Seznam and others, which then read those pages within minutes. Google does not take part; it reads `sitemap.xml`. IndexNow asks for changed pages only. So what is sent is the difference between the sitemap that was live before the deploy and the one just built, by each page's date, and a deploy that changed no topic sends nothing. The deploy that lets search engines in sends every page: the live site was hidden before it. The key is `indexNowKey` in `content/site.json`. It is not a secret: the build writes it to a file at the top of the hostname, and IndexNow reads that file to check that the list comes from the site itself. A request that fails does not fail the deploy.
+
+Nothing is sent for a site that search engines are kept out of. The command checks that three times: it is not run with `HELP_URL`, the built folder is not a hidden build (it has the key file, and its pages do not say `noindex`), and the live site serves the key file. Nothing is sent either when the live site could not be read before the deploy, because what changed is then not known; the sitemap still carries the dates. A send uses up what was noted, so run `note` again before the next deploy.
+
+```sh
+bun run indexnow note     # before a deploy: note what is live now
+bun run indexnow          # say what would be sent; sends nothing
+bun run indexnow --send   # after a deploy: send the addresses that changed
+```
+
+**Left out on purpose.** No HowTo or FAQ page data: Google stopped showing both. No `llms.txt` and no Markdown copy of each page: Google says it ignores them, and the pages are already plain HTML that needs no script. No line for each AI crawler in `robots.txt`: `User-agent: *` already lets them all in. No keywords tag.
 
 ## Hosting
 
 The site is a Cloudflare Worker that serves the files in `dist/` and runs no code. `cloudflare.config.ts` holds its settings: the Worker's name and the hostname. The hostname and the path come from `"url"` in `content/site.json`, so the address is written in one place.
 
-`dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, and `_redirects`, which sends `/` to `/help/`. `bun run preview` follows the same rules.
+**Where the site is now.** The help center answers at its own address, https://ios.quran.app/help/. The Worker is in the Cloudflare account that holds the `quran.app` zone, with `ios.quran.app` as its own domain. It is still hidden from search engines there. It was built with `HELP_URL` set to that same address, and a build with `HELP_URL` treats its address as one that will go away. Hidden means four things: every page says `noindex`, `robots.txt` says `Disallow: /`, there is no IndexNow key file, and nothing is sent to search engines. Hiding ends with a build and a deploy without `HELP_URL`. That is a separate step, for when the site is ready to be found.
+
+CI has not moved yet. A push to `main` still deploys to the review site, through the repository variable `HELP_URL`. So `ios.quran.app` is deployed by hand for now; see "To deploy by hand" below.
+
+`dist/` mirrors the addresses. With the path `/help/`, the home page is `dist/help/index.html` and a topic is `dist/help/<id>.html`, served as `/help/<id>` with no slash at the end. The host sends the other spelling of an address to the right one: `/help` to `/help/`, and `/help/<id>/` to `/help/<id>`. Beside `dist/help/` are the files for the whole hostname: `robots.txt`, `favicon.ico`, a page for addresses that do not exist, `_redirects`, which sends `/` to `/help/`, and `_headers`. `bun run preview` follows the same rules.
+
+**What a browser keeps.** The host sends every file with `Cache-Control: public, max-age=0, must-revalidate`: a browser keeps the file and asks the host whether it changed before each use. `_headers` is a list of addresses and the headers the host adds to them; the host reads it and does not serve it. The build writes it (`src/headers.ts`) with two kinds of rule:
+
+- Pictures and clips (`/help/img/*`) and the fonts (`/help/assets/fonts/*.woff2`) get `Cache-Control: public, max-age=31536000, immutable`: a browser keeps them for a year and does not ask again. That is safe because a picture, a clip or a font is never changed in place: a changed file gets a new name. For a picture or a clip, see "Pictures and clips". A changed font goes into `static/fonts` under a new name, and `src/styles.css` and the font line in `src/render.ts` name it. As a second safeguard, not the rule, the build adds `?v=` and the start of the file's checksum to each address, in the pages and in the stylesheet, so a file that was changed in place by mistake still gets a new address.
+- `search.json`, in each language, gets `X-Robots-Tag: noindex`. It holds every topic's text a second time, and a search engine should list the pages, not that file.
+
+The pages, `search.json`, the stylesheet and the script keep the host's own header, because their addresses stay the same when they change. Do not give them a long life unless the build also gives them an address that changes.
+
+The host adds a rule's headers to every answer at a matching address, also to the page for an address that does not exist. So an address under `/help/img/` that has no file is remembered as missing for a year by the browser that asked. No page names such an address: the build fails when a picture a topic names is not there.
 
 ```sh
 bun run deploy:check   # checks the settings and the built files; uploads nothing, needs no account
 bun run deploy         # uploads dist/ and makes it live
 ```
 
-To show the site at a temporary address, such as a Worker's own `workers.dev` address or a hostname in another account, set `HELP_URL` for the build and the deploy: `HELP_URL=https://<worker>.<subdomain>.workers.dev/help/ bun run build`, then the same for `bun run deploy`, with `CLOUDFLARE_ACCOUNT_ID` set to that account. The pages then use that address for links and previews, and ask search engines to stay out, because the address will go away. The first deploy to a new account prints the address; build and deploy again with it.
+To show the site at a temporary address, such as a Worker's own `workers.dev` address or a hostname in another account, set `HELP_URL` for the build and the deploy: `HELP_URL=https://<worker>.<subdomain>.workers.dev/help/ bun run build`, then the same for `bun run deploy`, with `CLOUDFLARE_ACCOUNT_ID` set to that account. The pages then use that address for links and previews, and ask search engines to stay out, because the address will go away. `HELP_URL` can also name the site's own address: the site is then at its address, and hidden. The first deploy to a new account prints the address; build and deploy again with it.
 
-Deploys happen in CI: a push to `main` that changes `Help/` runs the checks, downloads the pictures, builds, and deploys. That step reads two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the repository variable `HELP_URL` when the site is at a temporary address. The token needs to edit Workers and DNS records for the zone of the hostname, and nothing else.
+Deploys happen in CI: a push to `main` that changes `Help/` runs the checks, downloads the pictures, builds, and deploys. When the site is built for its own address, with no `HELP_URL`, CI then tells IndexNow which pages changed. The deploy step reads two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and the repository variable `HELP_URL` when the site is at a temporary address. The token needs to edit Workers and DNS records for the zone of the hostname, and nothing else.
 
-To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && bun run deploy`. The `cf` tool runs on Node.js, not Bun, so both have to be installed.
+To deploy by hand, sign in with `bunx cf auth login` and run `bun run build && bun run deploy`. While the site is hidden, set `HELP_URL=https://ios.quran.app/help/` for both commands. The `cf` tool runs on Node.js, not Bun, so both have to be installed.
 
 ## Not done yet
 
-- The site is live at a temporary address for review, not at the address in `content/site.json`.
+- The site is live at its own address, `https://ios.quran.app/help/`, and still hidden from search engines. Hosting says what hidden means and how it ends.
+- CI still deploys to the review site. `ios.quran.app` is deployed by hand until the repository variable `HELP_URL` is removed and the two Cloudflare secrets are those of the account that holds the `quran.app` zone.
+- Before the site is opened to search engines: check that Cloudflare does not block search engines' and AI assistants' crawlers for the `quran.app` zone. After it is opened: add the site and its sitemap to Google Search Console and Bing Webmaster Tools, and link to it from the App Store page, Quran.com and this repository's README. Until something links to the site, search engines find it slowly.
+- The page data was checked by reading schema.org and Google's documentation. It has not been run through Google's Rich Results Test, which needs pages that Google can reach.
 - The host does not answer requests for part of a file. Clips still played and could be moved through in Safari on an iPhone simulator.
 - The app opens the help center from Settings only; no screen links to the page about itself yet.
 - 15 pictures on Arabic pages are still the English ones: those that need a signed-in app, an iPad or version 3.0, the Diagnostics screen and the Contact Us form.

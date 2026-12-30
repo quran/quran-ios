@@ -2,7 +2,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { buttonNames, isWebLink, labels, linkTargets, linkedTopic } from './inline.ts';
+import { buttonNames, isWebLink, labels, linkTargets, linkedTopic, plain } from './inline.ts';
 import { parseTopic } from './topic.ts';
 import { TOPIC_TYPES, type Lang, type Media, type MediaManifest, type Site, type Theme, type Topic } from './types.ts';
 
@@ -22,6 +22,12 @@ export interface Content {
   sectionOf: Map<string, string>;
   /** For a translation: the words of its own site.json, as written, to see what it has not translated yet. */
   words?: SiteWords;
+  /**
+   * When each page last changed, from git, by the page's path after this language's address: a topic's id, or ""
+   * for the home page. The date is as git writes it, such as 2026-12-29T10:00:00+02:00. A page git has no
+   * history for is not in it. See dates.ts.
+   */
+  updated?: Map<string, string>;
 }
 
 const readJson = <T>(path: string) => JSON.parse(readFileSync(path, 'utf8')) as T;
@@ -73,6 +79,18 @@ export function topicWords({ site }: Content, topic: Topic): string[] {
 export function localFile({ lang, media }: Content, file: string): string {
   const own = `${lang.code}-${file}`;
   return lang.code !== BASE_LANGUAGE && media.files[own] ? own : file;
+}
+
+/**
+ * The address of a picture or a clip, after img/: its name, then ?v= and the start of its checksum from media.json,
+ * such as sign-in-1.jpg?v=3f2a9c1b. A browser keeps a picture for a year, so the rule is that a picture is never
+ * changed in place: a changed one gets a new name. This is the second safeguard: a picture that was changed in
+ * place by mistake still gets a new address. The file's own name is left alone, so an address from an older page
+ * still finds the picture.
+ */
+export function servedFile({ media }: Content, file: string): string {
+  const sum = media.files[file]?.sha256;
+  return sum ? `${file}?v=${sum.slice(0, 8)}` : file;
 }
 
 /** Every file the built site needs from the media folder for this content. */
@@ -179,6 +197,12 @@ export function checkContent(content: Content): string[] {
 
   if (!site.url.endsWith('/')) problems.push('site.json: "url" ends with a slash.');
   if (!isWebLink(site.contact?.form ?? '') || !site.contact.appField) problems.push('site.json: "contact" needs "form", the address of the Contact Us form, and "appField", the form field the app fills in.');
+  if (!/^\d+$/.test(site.appStoreId ?? '')) problems.push('site.json: "appStoreId" is the number of the app in the App Store, such as 1118663303.');
+  // The page draws this sentence from an attribute, which holds plain words only.
+  if (site.strings.stuckApp && plain(site.strings.stuckApp) !== site.strings.stuckApp) problems.push('site.json: "stuckApp" is plain words, with no bold label, link or button picture.');
+  if (!site.appName) problems.push('site.json: "appName" is the name of the app as the App Store writes it.');
+  if (!site.publisher?.name || !isWebLink(site.publisher.url ?? '')) problems.push('site.json: "publisher" needs "name", who publishes the app, and "url", their address.');
+  if (site.indexNowKey !== undefined && !/^[A-Za-z0-9-]{8,128}$/.test(site.indexNowKey)) problems.push('site.json: "indexNowKey" is 8 to 128 letters, digits and hyphens.');
   for (const [id, sections] of sectionOf) {
     if (!byId.has(id)) problems.push(`site.json: section "${sections}" lists "${id}", which has no file in content/topics.`);
     else if (sections.includes(',')) problems.push(`site.json: "${id}" is listed in more than one section: ${sections}.`);
